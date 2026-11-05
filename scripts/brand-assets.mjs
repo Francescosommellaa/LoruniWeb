@@ -32,7 +32,7 @@ for (const [variant, spec] of Object.entries(forms)) {
     const corner = transparent ? 'None' : 'Default'
     const text = tone === 'ink' ? 'dark' : 'Light'
     const source = `Logo/SVG/Type=${spec.type}, background=${background}, Corner=${corner}, Text=${text}.svg`
-    const svg = await readFile(resolve(root, source), 'utf8')
+    const svg = (await readFile(resolve(root, source), 'utf8')).replaceAll('\r\n', '\n')
     const paths = svg.match(/<path\b[^>]*\/>/g)
     if (!paths?.length || /<(script|image|foreignObject)\b/i.test(svg)) throw new Error(`Unexpected artwork: ${source}`)
     const output = `public/brand/${variant}-${tone}.svg`
@@ -43,7 +43,7 @@ for (const [variant, spec] of Object.entries(forms)) {
 
 // Keep the original square canvas for application icons; no promise of transparency for JPG.
 const faviconSource = 'Logo/SVG/Type=Icon, background=Light, Corner=Default, Text=dark.svg'
-const favicon = await readFile(resolve(root, faviconSource), 'utf8')
+const favicon = (await readFile(resolve(root, faviconSource), 'utf8')).replaceAll('\r\n', '\n')
 outputs.set('public/brand/favicon.svg', Buffer.from(favicon.replace('</svg>', '<style>@media(prefers-color-scheme:dark){path{fill:#fafafa}rect{fill:#171717}}</style></svg>')))
 // The supplied ICO remains the fallback in browsers that do not support SVG favicons.
 outputs.set('public/favicon.ico', await readFile(resolve(root, 'Logo/Favicon.ico')))
