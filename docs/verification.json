@@ -1,0 +1,108 @@
+{
+  "checkedAt": "2026-11-05",
+  "viewports": [
+    {
+      "width": 320,
+      "overflow": false,
+      "images": true,
+      "heading": "Tutto parte da un segno.",
+      "fontLoaded": true,
+      "display": "flex"
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "images": true,
+      "heading": "Tutto parte da un segno.",
+      "fontLoaded": true,
+      "display": "flex"
+    },
+    {
+      "width": 810,
+      "overflow": false,
+      "images": true,
+      "heading": "Tutto parte da un segno.",
+      "fontLoaded": true,
+      "display": "flex"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "images": true,
+      "heading": "Tutto parte da un segno.",
+      "fontLoaded": true,
+      "display": "flex"
+    }
+  ],
+  "errors": [],
+  "replayDuring": {
+    "opacity": "0.3834",
+    "transform": "matrix(1, 0, 0, 1, 0, 22.7666)"
+  },
+  "replayFinished": true,
+  "liveReducedMotion": {
+    "disabled": true,
+    "label": "Movimento ridotto attivo"
+  },
+  "reducedOnLoad": true,
+  "keyboard": {
+    "first": "Vai al contenuto",
+    "target": "main",
+    "next": "Rivedi l’animazione"
+  },
+  "artwork": [
+    {
+      "asset": "/brand/full-ink.svg",
+      "status": 200,
+      "contained": true,
+      "paths": 7
+    },
+    {
+      "asset": "/brand/full-paper.svg",
+      "status": 200,
+      "contained": true,
+      "paths": 7
+    },
+    {
+      "asset": "/brand/wordmark-ink.svg",
+      "status": 200,
+      "contained": true,
+      "paths": 6
+    },
+    {
+      "asset": "/brand/wordmark-paper.svg",
+      "status": 200,
+      "contained": true,
+      "paths": 6
+    },
+    {
+      "asset": "/brand/icon-ink.svg",
+      "status": 200,
+      "contained": true,
+      "paths": 1
+    },
+    {
+      "asset": "/brand/icon-paper.svg",
+      "status": 200,
+      "contained": true,
+      "paths": 1
+    }
+  ],
+  "build": {
+    "lint": "0 warnings",
+    "status": "pass",
+    "cssGzipKB": 2.7,
+    "cssKB": 7.79,
+    "projectSkills": 14,
+    "productionAudit": "no known vulnerabilities",
+    "jsGzipKB": 127.94,
+    "brandOriginals": 69,
+    "jsKB": 380.8,
+    "typescript": "strict"
+  },
+  "limits": [
+    "Chromium browser emulation; no physical touch, screen reader or cross-browser certification.",
+    "No full marketing website, CMS, hosting or deployment configured.",
+    "Full Taste browser rubric not run; only tools initialized and smoke checked."
+  ]
+}

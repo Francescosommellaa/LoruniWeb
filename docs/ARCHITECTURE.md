@@ -1,0 +1,11 @@
+# Architettura — 2026-11-05
+
+Nuovo repository `loruni-website`, Vite + React + TypeScript. Entry `src/main.tsx`, schermata iniziale `src/App.tsx`. `StrictMode` rimane attivo. Tailwind usa il plugin Vite ufficiale e un import CSS v4; nessuna configurazione PostCSS o Tailwind v3 sovrapposta.
+
+`src/components/Brand.tsx` è l'unico selettore degli asset del marchio. `Logo/` conserva gli originali; `scripts/brand-assets.mjs` genera i derivati in `public/brand/` senza cambiare i path SVG. Il manifest `docs/brand-assets.json` conserva mapping e SHA256 degli originali. Le immagini usano dimensioni intrinseche per riservare spazio. Il font Manrope è locale e mantiene la propria licenza nel pacchetto Fontsource.
+
+Nessun router, CMS, backend o hosting scelto in questa inizializzazione. Nessuna dipendenza Framer, Lenis, Three.js o WebGL introdotta preventivamente. La pagina di avvio dimostra l'integrazione richiesta; copy e layout non sono il brief finale del sito.
+
+Skill locali portabili in `.agents/skills/`, revisioni upstream e hash normalizzati per gli a capo in `.agents/skills.lock.json`. Gli aggiornamenti richiedono lettura delle differenze, verifica delle licenze e nuova sigillatura tramite `node scripts/check-skills.mjs --seal`; il normale `pnpm skills:check` non riscrive nulla.
+
+Node 24 consigliato (`.nvmrc`), minimo 22.12; pnpm fissato nel campo `packageManager`, lockfile versionato. Avvio `pnpm dev`, produzione `pnpm build`, preview `pnpm preview`. La CI ripete `pnpm check` da un'installazione frozen-lockfile.

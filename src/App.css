@@ -1,0 +1,33 @@
+.site-shell { min-height: 100svh; }
+.site-header { padding: 2rem var(--page-gutter); }
+.brand-home { display: inline-flex; align-items: center; min-height: 44px; }
+.header-brand { width: 132px; height: auto; }
+.header-note { font-size: 0.8125rem; color: var(--color-muted); }
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; column-gap: 4rem; min-height: calc(100svh - 210px); padding: 3rem var(--page-gutter) 2.5rem; }
+.hero-copy { position: relative; z-index: 1; }
+h1 { font-size: clamp(3rem, 6.5vw, 6rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.04em; margin: 0; }
+h1 > span { display: block; }
+.hero-note { margin: 2rem 0 0; color: var(--color-muted); font-size: 1rem; line-height: 1.6; }
+.brand-stage { display: grid; place-items: center; padding: 3rem; }
+.hero-symbol { width: clamp(108px, 14vw, 204px); height: auto; }
+.hero-bottom { grid-column: 1 / -1; align-self: end; padding-top: 4rem; font-size: 0.8125rem; }
+.coming-next { margin: 0; color: var(--color-muted); line-height: 1.6; }
+.replay-button { min-height: 44px; padding: 0.5rem 0; background: transparent; color: var(--color-ink); border: none; text-align: start; }
+.replay-button:hover:enabled { text-decoration: underline; text-underline-offset: 0.3em; }
+.replay-button:disabled { color: var(--color-muted); cursor: default; }
+.site-footer { padding: 1.75rem var(--page-gutter); min-height: 102px; color: var(--color-paper); background: var(--color-ink); font-size: 0.8125rem; }
+.footer-brand { width: 88px; height: auto; }
+
+@media (max-width: 760px) {
+  .site-header { padding-block: 1.25rem; }
+  .header-brand { width: 113px; }
+  .header-note { font-size: 0.75rem; }
+  .hero { grid-template-columns: 1fr; min-height: calc(100svh - 186px); padding-top: 2.5rem; row-gap: 2.5rem; }
+  h1 { font-size: clamp(2.75rem, 10.5vw, 4.75rem); }
+  .hero-note { margin-top: 1.25rem; }
+  .brand-stage { padding: 0.5rem; }
+  .hero-symbol { width: clamp(74px, 17vw, 116px); }
+  .hero-bottom { padding-top: 1rem; gap: 0.25rem; }
+  .coming-next { flex-basis: 100%; }
+  .site-footer { min-height: 102px; }
+}

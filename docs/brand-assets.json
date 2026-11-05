@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "sourceDirectory": "Logo",
+  "sourceFiles": [
+    {
+      "path": "Logo/Favicon.ico",
+      "sha256": "91ff4185fb9df292400512bc31beff6878503757d6f4855d81234620d3e54ac1"
+    },
+    {
+      "path": "Logo/JPG/Type=Icon, background=Dark, Corner=Circle, Text=Light.jpg",
+      "sha256": "ba732ba6e6eec32407e1feaa41719675ba1106a2996f83896c04447dd510804a"
+    },
+    {
+      "path": "Logo/JPG/Type=Icon, background=Dark, Corner=Default, Text=Light.jpg",
+      "sha256": "91ccaea1c161d4cbcdb572e8ddce5d5b8284e354a9eea746168fe5ea79572e4f"
+    },
+    {
+      "path": "Logo/JPG/Type=Icon, background=Dark, Corner=Rounded, Text=Light.jpg",
+      "sha256": "c29882b312708621fe9cc17361f86888b78b2c2819f3ca09dd0b58b12a1f89af"
+    },
+    {
+      "path": "Logo/JPG/Type=Icon, background=Light, Corner=Circle, Text=dark.jpg",
+      "sha256": "ab29b841b8ca9cb486368cca99df1845a214d8da19ac677fa1ec99e9589a78a7"
+    },
+    {
+      "path": "Logo/JPG/Type=Icon, background=Light, Corner=Default, Text=dark.jpg",
+      "sha256": "ab29b841b8ca9cb486368cca99df1845a214d8da19ac677fa1ec99e9589a78a7"
+    },
+    {
+      "path": "Logo/JPG/Type=Icon, background=Light, Corner=Rounded, Text=dark.jpg",
+      "sha256": "0b51c310c2eae90c78474e7e479b12a390570b022b36ce53f1eef3b8587fdc92"
+    },
+    {
+      "path": "Logo/JPG/Type=Icon, background=Transparent, Corner=None, Text=dark.jpg",
+      "sha256": "e13e43b63cb13d32036dd04d16f15432bec079aaaaf691d4447c9ae6c8c882b4"
+    },
+    {
+      "path": "Logo/JPG/Type=Icon, background=Transparent, Corner=None, Text=Light.jpg",
+      "sha256": "f1bb94ac23971226e7d549803b82733e80e71ddca975062d85f5357a20870bea"
+    },
+    {
+      "path": "Logo/JPG/Type=logo, background=Dark, Corner=Circle, Text=Light.jpg",
+      "sha256": "551c96f0e73b4b86e10cae3a968f097b6ca311e0d2da04fb81a226e458c1d379"
+    },
+    {
+      "path": "Logo/JPG/Type=logo, background=Dark, Corner=Default, Text=Light.jpg",
+      "sha256": "a8b1a4621d32bed67c68324fdfdc25ca82e77edf9038fc24e7c80b4ead013518"
+    },
+    {
+      "path": "Logo/JPG/Type=logo, background=Dark, Corner=Rounded, Text=Light.jpg",
+      "sha256": "b2749627217e13faf9c63d0becfb6319ca30ed9888284c3568bdfd74318b3d94"
+    },
+    {
+      "path": "Logo/JPG/Type=logo, background=Light, Corner=Circle, Text=dark.jpg",
+      "sha256": "87b4db29d6bd499b1f457849fd3aba399cc3f1d67bb0e7e8e48af0de8714f852"
+    },
+    {
+      "path": "Logo/JPG/Type=logo, background=Light, Corner=Default, Text=dark.jpg",
+      "sha256": "87b4db29d6bd499b1f457849fd3aba399cc3f1d67bb0e7e8e48af0de8714f852"
+    },
+    {
+      "path": "Logo/JPG/Type=logo, background=Light, Corner=Rounded, Text=dark.jpg",
+      "sha256": "87b4db29d6bd499b1f457849fd3aba399cc3f1d67bb0e7e8e48af0de8714f852"
+    },
+    {
+      "path": "Logo/JPG/Type=logo, background=Transparent, Corner=None, Text=dark.jpg",
+      "sha256": "2386f300cd7bcdac25e7b13ba338effa4737d2339eb3a43cdefd3fede0c5e154"
+    },
+    {
+      "path": "Logo/JPG/Type=logo, background=Transparent, Corner=None, Text=Light.jpg",
+      "sha256": "ac62c9a2e374bff1743015b2b7cb649610aaa2fb2c8a1db5a444caa38ef12fe5"
+    },
+    {
+      "path": "Logo/JPG/Type=Watermark, background=Dark, Corner=Circle, Text=Light.jpg",
+      "sha256": "23457c76c6d9545280b06c152e663353f671d46f907c8f2f7aa7efb19b4f4ea1"
+    },
+    {
+      "path": "Logo/JPG/Type=Watermark, background=Dark, Corner=Default, Text=Light.jpg",
+      "sha256": "59ec8efa428905b543c9c1f73322ad961dcf7581c54dc4a3509d5963541e882c"
+    },
+    {
+      "path": "Logo/JPG/Type=Watermark, background=Dark, Corner=Rounded, Text=Light.jpg",
+      "sha256": "250a13388c754c104d6e729790371ac6ac085ff9cf61ba5a65fcf0dfc780db71"
+    },
+    {
+      "path": "Logo/JPG/Type=Watermark, background=Light, Corner=Circle, Text=dark.jpg",
+      "sha256": "2e7ee645ee1fb09e01aa7f867a4ab861fced6425af3fd8dc37cd8107317c3183"
+    },
+    {
+      "path": "Logo/JPG/Type=Watermark, background=Light, Corner=Default, Text=dark.jpg",
+      "sha256": "2e7ee645ee1fb09e01aa7f867a4ab861fced6425af3fd8dc37cd8107317c3183"
+    },
+    {
+      "path": "Logo/JPG/Type=Watermark, background=Light, Corner=Rounded, Text=dark.jpg",
+      "sha256": "2e7ee645ee1fb09e01aa7f867a4ab861fced6425af3fd8dc37cd8107317c3183"
+    },
+    {
+      "path": "Logo/JPG/Type=Watermark, background=Transparent, Corner=None, Text=dark.jpg",
+      "sha256": "239ee6dee8ae593a7583b13894e9552a5b19afab7065dfe6644857943f903a16"
+    },
+    {
+      "path": "Logo/JPG/Type=Watermark, background=Transparent, Corner=None, Text=Light.jpg",
+      "sha256": "ac62c9a2e374bff1743015b2b7cb649610aaa2fb2c8a1db5a444caa38ef12fe5"
+    },
+    {
+      "path": "Logo/PNG/Type=Icon, background=Dark, Corner=Circle, Text=Light.png",
+      "sha256": "b6c198d44dc76da839ec92476a747289f11224adbb0d10b360d5d377c6d7d496"
+    },
+    {
+      "path": "Logo/PNG/Type=Icon, background=Dark, Corner=Default, Text=Light.png",
+      "sha256": "5398a8653f30ada21ca8a7950e174d85f91702dc8c4e1bf5b13263e17e8554bc"
+    },
+    {
+      "path": "Logo/PNG/Type=Icon, background=Dark, Corner=Rounded, Text=Light.png",
+      "sha256": "1b4eb42642b63498100045bf16a3c8884ea0be02b623373d33318ed1b2a7ed2e"
+    },
+    {
+      "path": "Logo/PNG/Type=Icon, background=Light, Corner=Circle, Text=dark.png",
+      "sha256": "1e7d10176989a379d54b4cf158ab917e2477f7d382344aa53f79331efc6e93ce"
+    },
+    {
+      "path": "Logo/PNG/Type=Icon, background=Light, Corner=Default, Text=dark.png",
+      "sha256": "22d8057507e08b01a2305c17f1992de60df9ffefdc42c200976704755f4f8b18"
+    },
+    {
+      "path": "Logo/PNG/Type=Icon, background=Light, Corner=Rounded, Text=dark.png",
+      "sha256": "04c1993be2020c90cf2101274eb823b899c8e007e47bed4e0854ffe696747fd0"
+    },
+    {
+      "path": "Logo/PNG/Type=Icon, background=Transparent, Corner=None, Text=dark.png",
+      "sha256": "e9a15d34156ec40372df34cad1d5fae84a61cef178f38677935fe18941283f99"
+    },
+    {
+      "path": "Logo/PNG/Type=Icon, background=Transparent, Corner=None, Text=Light.png",
+      "sha256": "c0c7ce3ea780d2b48836709f760e63942fc9688afde938b3f19c3b11729c9b80"
+    },
+    {
+      "path": "Logo/PNG/Type=logo, background=Dark, Corner=Circle, Text=Light.png",
+      "sha256": "026b177e04c00a998b17b0a45fefe46461782ea942aa1091b8f198490d3835fa"
+    },
+    {
+      "path": "Logo/PNG/Type=logo, background=Dark, Corner=Default, Text=Light.png",
+      "sha256": "e27fc27ebf74fca481210c8e7125232d436d111bddc4ef08f4fb930c767e3fac"
+    },
+    {
+      "path": "Logo/PNG/Type=logo, background=Dark, Corner=Rounded, Text=Light.png",
+      "sha256": "0438b5e1a9058367f6bbeb7395197e4886fa483af9b2d648f6fe66ed18b3a6e0"
+    },
+    {
+      "path": "Logo/PNG/Type=logo, background=Light, Corner=Circle, Text=dark.png",
+      "sha256": "7e17acb9506e415cbe39c0643a83709caf32dbf9d6fb504cdf81d499cc9d46c8"
+    },
+    {
+      "path": "Logo/PNG/Type=logo, background=Light, Corner=Default, Text=dark.png",
+      "sha256": "8921b5b12c5e89e368b3bdd483df228c097a2da3a692f9001fb0db043cba5cc1"
+    },
+    {
+      "path": "Logo/PNG/Type=logo, background=Light, Corner=Rounded, Text=dark.png",
+      "sha256": "5709125eb0cb5575b5108bbe4af3da388247b74f4322bb9446e45490b3d703f3"
+    },
+    {
+      "path": "Logo/PNG/Type=logo, background=Transparent, Corner=None, Text=dark.png",
+      "sha256": "fc5555ca4e50353313f02d03585731fd479ce687ea02ac3c78c3a847e04142a3"
+    },
+    {
+      "path": "Logo/PNG/Type=logo, background=Transparent, Corner=None, Text=Light.png",
+      "sha256": "673b5f71740b7d72bcdc4b0e651856f54de4ad2320cabf4d0b87fa07c81961dd"
+    },
+    {
+      "path": "Logo/PNG/Type=Watermark, background=Dark, Corner=Circle, Text=Light.png",
+      "sha256": "b9b6f48c0282ed33272d3854c2dd22637f7ead9adaf61fcb1d10935ac5706cbc"
+    },
+    {
+      "path": "Logo/PNG/Type=Watermark, background=Dark, Corner=Default, Text=Light.png",
+      "sha256": "8c8372b178a520f0417b4609ccf5545e05006f19829022a90f8d2143629e9a03"
+    },
+    {
+      "path": "Logo/PNG/Type=Watermark, background=Dark, Corner=Rounded, Text=Light.png",
+      "sha256": "338882970fb841ebece153c531a05a22666f0388792bac67902e96d9630fd359"
+    },
+    {
+      "path": "Logo/PNG/Type=Watermark, background=Light, Corner=Circle, Text=dark.png",
+      "sha256": "c72476a5f46a4bea3a21d3f7feb96fc4f741a06c381d0fac852174c5f1d22beb"
+    },
+    {
+      "path": "Logo/PNG/Type=Watermark, background=Light, Corner=Default, Text=dark.png",
+      "sha256": "9b14810d072745d8f19da44d7796802a78c85f6178287bef271733929c1799fd"
+    },
+    {
+      "path": "Logo/PNG/Type=Watermark, background=Light, Corner=Rounded, Text=dark.png",
+      "sha256": "03ce78e37437bdff74d44434707b7eae7a74f033974a6f8f5f4aed54634114ce"
+    },
+    {
+      "path": "Logo/PNG/Type=Watermark, background=Transparent, Corner=None, Text=dark.png",
+      "sha256": "8e659e4ac5b18dd8724e449aa791f072581cb3a358f10e136d5ecb77a81aa765"
+    },
+    {
+      "path": "Logo/PNG/Type=Watermark, background=Transparent, Corner=None, Text=Light.png",
+      "sha256": "3f75972bb9f982b1214d0fb564fab53068973ef7bc3cea3cac7938cdfbc3dd0e"
+    },
+    {
+      "path": "Logo/SVG/Type=Icon, background=Dark, Corner=Circle, Text=Light.svg",
+      "sha256": "175a20f4cd698f7e5dae2d323a4f2a551d9c6c71154fcc6a7276660d7c590593"
+    },
+    {
+      "path": "Logo/SVG/Type=Icon, background=Dark, Corner=Default, Text=Light.svg",
+      "sha256": "08a39e29fc8b1f84fdf59ec95c7f251e0ced369c5caa3754734da162f634e578"
+    },
+    {
+      "path": "Logo/SVG/Type=Icon, background=Dark, Corner=Rounded, Text=Light.svg",
+      "sha256": "92d7cd02e05e39ba6d51b3dec08a7a97376c95157efc21371cd5f8fd1f319d6d"
+    },
+    {
+      "path": "Logo/SVG/Type=Icon, background=Light, Corner=Circle, Text=dark.svg",
+      "sha256": "8243a7894b816963f31fb01c762e20c8e3e0440d13267c99062c5aa430b8846d"
+    },
+    {
+      "path": "Logo/SVG/Type=Icon, background=Light, Corner=Default, Text=dark.svg",
+      "sha256": "0dcc213de987eb6b405140b527c149f50a8a9f459ce1c4b7930b5edc5340e309"
+    },
+    {
+      "path": "Logo/SVG/Type=Icon, background=Light, Corner=Rounded, Text=dark.svg",
+      "sha256": "5635949a42443216f203d6e02548463599ec08d0c54b8da117db9b27b41a6dc7"
+    },
+    {
+      "path": "Logo/SVG/Type=logo, background=Dark, Corner=Circle, Text=Light.svg",
+      "sha256": "0cf770fda64e4fb70253ea65d2e8efe7ae8f8ce7de2ae428f078e890a84dc198"
+    },
+    {
+      "path": "Logo/SVG/Type=logo, background=Dark, Corner=Default, Text=Light.svg",
+      "sha256": "4e5bfa7d53a8892d9efe69e3b61f0563e97baf3085cf296a72af03e35eafd997"
+    },
+    {
+      "path": "Logo/SVG/Type=logo, background=Dark, Corner=Rounded, Text=Light.svg",
+      "sha256": "4e6623e765311cda54ee0ab3dcda272748da87f6dca9572158898b63ae96197b"
+    },
+    {
+      "path": "Logo/SVG/Type=logo, background=Light, Corner=Circle, Text=dark.svg",
+      "sha256": "a842068d742be7c7d5fc8fc90a7582e7f2f6c1178119a547a641fb3b3b388d5e"
+    },
+    {
+      "path": "Logo/SVG/Type=logo, background=Light, Corner=Default, Text=dark.svg",
+      "sha256": "fa0ee6936108d95f7eddc37008f63ad37dcff7834373e56224a6c7e2807efb00"
+    },
+    {
+      "path": "Logo/SVG/Type=logo, background=Light, Corner=Rounded, Text=dark.svg",
+      "sha256": "dfff45c7b68e0e610b00f849d0903e929aaa48cacd4d5258c94fe926907270dd"
+    },
+    {
+      "path": "Logo/SVG/Type=logo, background=Transparent, Corner=None, Text=dark.svg",
+      "sha256": "a5e38250716c8961963feee8c4c0112cebceb6eb6b9a2c9b19c0ff38f286a8d0"
+    },
+    {
+      "path": "Logo/SVG/Type=logo, background=Transparent, Corner=None, Text=Light.svg",
+      "sha256": "c319329c1bcb89abbaf4eb9a96f6b721f3026248b15c5c0258acb083e3a50d3f"
+    },
+    {
+      "path": "Logo/SVG/Type=Watermark, background=Dark, Corner=Circle, Text=Light.svg",
+      "sha256": "c8d13b59cdd5ba79ac0ded032001c02b582aca9a7593ad25e3f61e61c6b04040"
+    },
+    {
+      "path": "Logo/SVG/Type=Watermark, background=Dark, Corner=Default, Text=Light.svg",
+      "sha256": "d67b0caf2c06cdeef7598b400d2f7719c23be5d2c0b50a7dbd6b2e53dbe5149c"
+    },
+    {
+      "path": "Logo/SVG/Type=Watermark, background=Dark, Corner=Rounded, Text=Light.svg",
+      "sha256": "2c938ef07f2974fe44fccaff24733a719b7eb704055a5a8181742423163fd08f"
+    },
+    {
+      "path": "Logo/SVG/Type=Watermark, background=Light, Corner=Circle, Text=dark.svg",
+      "sha256": "81c7788af5555a8e4d7149c6025e8f57fda5c8c8df6cd1723b1f48bb1975c3d2"
+    },
+    {
+      "path": "Logo/SVG/Type=Watermark, background=Light, Corner=Default, Text=dark.svg",
+      "sha256": "81353aab360f77c18dd860e7027c0a6b17ba9556cb19910c1885335f0eadf6a1"
+    },
+    {
+      "path": "Logo/SVG/Type=Watermark, background=Light, Corner=Rounded, Text=dark.svg",
+      "sha256": "06a80ab332959763d1e404d17f2d14efebefdc8672d939691c52b405f81c2a86"
+    }
+  ],
+  "derivatives": [
+    {
+      "variant": "full",
+      "tone": "ink",
+      "source": "Logo/SVG/Type=logo, background=Transparent, Corner=None, Text=dark.svg",
+      "output": "public/brand/full-ink.svg",
+      "viewBox": "74.5 109 291 62",
+      "width": 291,
+      "height": 62,
+      "pathsUnchanged": true
+    },
+    {
+      "variant": "full",
+      "tone": "paper",
+      "source": "Logo/SVG/Type=logo, background=Transparent, Corner=None, Text=Light.svg",
+      "output": "public/brand/full-paper.svg",
+      "viewBox": "74.5 109 291 62",
+      "width": 291,
+      "height": 62,
+      "pathsUnchanged": true
+    },
+    {
+      "variant": "wordmark",
+      "tone": "ink",
+      "source": "Logo/SVG/Type=Watermark, background=Light, Corner=Default, Text=dark.svg",
+      "output": "public/brand/wordmark-ink.svg",
+      "viewBox": "106.5 109 227 62",
+      "width": 227,
+      "height": 62,
+      "pathsUnchanged": true
+    },
+    {
+      "variant": "wordmark",
+      "tone": "paper",
+      "source": "Logo/SVG/Type=Watermark, background=Dark, Corner=Default, Text=Light.svg",
+      "output": "public/brand/wordmark-paper.svg",
+      "viewBox": "106.5 109 227 62",
+      "width": 227,
+      "height": 62,
+      "pathsUnchanged": true
+    },
+    {
+      "variant": "icon",
+      "tone": "ink",
+      "source": "Logo/SVG/Type=Icon, background=Light, Corner=Default, Text=dark.svg",
+      "output": "public/brand/icon-ink.svg",
+      "viewBox": "103 79 74 122",
+      "width": 74,
+      "height": 122,
+      "pathsUnchanged": true
+    },
+    {
+      "variant": "icon",
+      "tone": "paper",
+      "source": "Logo/SVG/Type=Icon, background=Dark, Corner=Default, Text=Light.svg",
+      "output": "public/brand/icon-paper.svg",
+      "viewBox": "103 79 74 122",
+      "width": 74,
+      "height": 122,
+      "pathsUnchanged": true
+    }
+  ],
+  "appIcons": {
+    "favicon": "Logo/SVG/Type=Icon, background=Light, Corner=Default, Text=dark.svg",
+    "appleTouchIcon": "Logo/PNG/Type=Icon, background=Dark, Corner=Rounded, Text=Light.png"
+  }
+}
