@@ -9,7 +9,8 @@
     "lint": "oxlint --deny-warnings src scripts vite.config.ts",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
-    "check": "pnpm typecheck && pnpm lint && pnpm brand:check && pnpm skills:check && pnpm build",
+    "check": "pnpm typecheck && pnpm lint && pnpm brand:check && pnpm skills:check && pnpm consent:check && pnpm build",
+    "consent:check": "node --experimental-strip-types scripts/check-consent.mjs",
     "brand:sync": "node scripts/brand-assets.mjs",
     "brand:check": "node scripts/brand-assets.mjs --check",
     "skills:check": "node scripts/check-skills.mjs"

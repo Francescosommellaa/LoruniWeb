@@ -1,0 +1,55 @@
+/* Official CookieConsent CSS is imported first in main.tsx. Keep overrides scoped. */
+#cc-main {
+  --cc-font-family: var(--font-sans);
+  --cc-bg: var(--color-paper);
+  --cc-primary-color: var(--color-ink);
+  --cc-secondary-color: var(--color-muted);
+  --cc-modal-border-radius: 1rem;
+  --cc-btn-border-radius: 0.5rem;
+  --cc-modal-transition-duration: 160ms;
+  --cc-btn-primary-bg: var(--color-ink);
+  --cc-btn-primary-color: var(--color-paper);
+  --cc-btn-primary-border-color: var(--color-ink);
+  --cc-btn-primary-hover-bg: #343434;
+  --cc-btn-primary-hover-color: var(--color-paper);
+  --cc-btn-primary-hover-border-color: #343434;
+  --cc-btn-secondary-bg: var(--color-ink);
+  --cc-btn-secondary-color: var(--color-paper);
+  --cc-btn-secondary-border-color: var(--color-ink);
+  --cc-btn-secondary-hover-bg: #343434;
+  --cc-btn-secondary-hover-color: var(--color-paper);
+  --cc-btn-secondary-hover-border-color: #343434;
+  --cc-separator-border-color: #d4d4d4;
+  --cc-cookie-category-block-bg: #f0f0f0;
+  --cc-cookie-category-block-hover-bg: #e8e8e8;
+  --cc-cookie-category-block-border: #d4d4d4;
+  --cc-toggle-on-bg: var(--color-ink);
+  --cc-toggle-off-bg: var(--color-muted);
+  --cc-toggle-on-knob-bg: var(--color-paper);
+  --cc-toggle-off-knob-bg: var(--color-paper);
+  --cc-toggle-readonly-bg: #dedede;
+  --cc-toggle-readonly-knob-bg: #fff;
+  --cc-toggle-readonly-knob-icon-color: var(--color-ink);
+  --cc-overlay-bg: rgb(23 23 23 / 35%);
+}
+
+#cc-main .cm { max-width: 36rem; border: 1px solid #d4d4d4; box-shadow: 0 12px 48px rgb(23 23 23 / 12%); }
+#cc-main .cm__title { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.035em; }
+#cc-main .cm__desc { font-size: 0.875rem; line-height: 1.65; }
+#cc-main .cm .cm__btns .cm__btn-group { display: grid; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; width: 100%; }
+#cc-main .cm .cm__btn-group .cm__btn { min-width: 0; margin: 0; }
+#cc-main .cm__btn, #cc-main .pm__btn { min-height: 44px; padding-inline: 0.75rem; font-weight: 600; }
+#cc-main .pm__title { letter-spacing: -0.025em; }
+#cc-main .pm__close-btn { min-width: 44px; min-height: 44px; }
+#cc-main :is(button, a):focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+#cc-main .section__toggle:focus-visible ~ .toggle__icon { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+
+@media (max-width: 640px) {
+  #cc-main .cm .cm__btns .cm__btn-group { display: grid !important; grid-template-columns: 1fr; }
+  #cc-main .cm__btn + .cm__btn { margin: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cc-main { --cc-modal-transition-duration: 0s; }
+  #cc-main *, #cc-main *::before, #cc-main *::after { transition: none !important; animation: none !important; }
+}

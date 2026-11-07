@@ -17,6 +17,8 @@ h1 > span { display: block; }
 .replay-button:disabled { color: var(--color-muted); cursor: default; }
 .site-footer { padding: 1.75rem var(--page-gutter); min-height: 102px; color: var(--color-paper); background: var(--color-ink); font-size: 0.8125rem; }
 .footer-brand { width: 88px; height: auto; }
+.site-footer { flex-wrap: wrap; }
+.cookie-preferences { min-height: 44px; padding: 0.5rem 0; border: none; background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
 
 @media (max-width: 760px) {
   .site-header { padding-block: 1.25rem; }

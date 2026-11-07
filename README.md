@@ -19,7 +19,11 @@ pnpm dev
 pnpm check
 ```
 
-Esegue typecheck, lint dei sorgenti del progetto, controllo dei loghi, integrità delle skill e build. I file delle skill sono materiale upstream: non vengono riscritti per soddisfare il lint dell'app. La CI ripete questi controlli su Linux; nessuna suite frontend è stata aggiunta al bootstrap.
+Esegue typecheck, lint dei sorgenti del progetto, controllo dei loghi, integrità delle skill, sei test unitari del consenso e build. I file delle skill sono materiale upstream: non vengono riscritti per soddisfare il lint dell'app. La CI ripete questi controlli su Linux; nessuna suite frontend è stata aggiunta al bootstrap.
+
+## Consenso cookie
+
+CookieConsent 3.2.1 self-hosted con categorie facoltative opt-in, comando nel footer e Consent Mode v2. GTM si carica solo dopo consenso a Statistiche o Marketing. Prima del deploy completare manualmente il bridge e i controlli GA4 nel contenitore, le informative e il collaudo Tag Assistant: [guida esatta](docs/COOKIE-CONSENT.md), [prove locali e limiti](docs/COOKIE-CONSENT-VERIFICATION.md). `pnpm consent:check` esegue i soli test della logica, senza browser o rete.
 
 ## Logo
 

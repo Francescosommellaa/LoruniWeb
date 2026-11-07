@@ -6,6 +6,8 @@ Nuovo repository `loruni-website`, Vite + React + TypeScript. Entry `src/main.ts
 
 Nessun router, CMS, backend o hosting scelto in questa inizializzazione. Nessuna dipendenza Framer, Lenis, Three.js o WebGL introdotta preventivamente. La pagina di avvio dimostra l'integrazione richiesta; copy e layout non sono il brief finale del sito.
 
+Consenso aggiunto il 2026-11-07: CookieConsent 3.2.1 inizializzato una volta in main, moduli `src/lib/cookie-consent.ts` e `consent-mode.ts`, CSS ufficiale con override scoped e comando footer. Default Google nell'head; GTM caricato solo dopo consenso Statistiche o Marketing. Nessun GA4 diretto o Meta Pixel. Bridge nativo GTM, configurazione manuale e informative ancora da completare prima del deploy: [COOKIE-CONSENT.md](COOKIE-CONSENT.md).
+
 Skill locali portabili in `.agents/skills/`, revisioni upstream e hash normalizzati per gli a capo in `.agents/skills.lock.json`. Gli aggiornamenti richiedono lettura delle differenze, verifica delle licenze e nuova sigillatura tramite `node scripts/check-skills.mjs --seal`; il normale `pnpm skills:check` non riscrive nulla.
 
 Node 24 consigliato (`.nvmrc`), minimo 22.12; pnpm fissato nel campo `packageManager`, lockfile versionato. Avvio `pnpm dev`, produzione `pnpm build`, preview `pnpm preview`. La CI ripete `pnpm check` da un'installazione frozen-lockfile.
