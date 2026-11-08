@@ -1,5 +1,24 @@
 # LORUNI — attività successive al collaudo tecnico
 
+## Stato corrente dopo le correzioni privacy
+
+GTM **Live3**, pubblicato8novembre2026alle18:40:24CET: cookieGA4Secure/Lax/180giorni, cookie_updatefalse; Preview e Live10scenari PASS. GA4 proprietà: personalizzazione0/307, granulariOFF, retention eventi/utenti2mesi e resetOFF. Informative locali2026-11-08.4, criteri/basi centralizzati, procedura proporzionata e controllo privacy in CI. [Decisioni e prove](PRIVACY-OPERATIONS.md).
+
+**Chiusi per il perimetro attuale:** basi tecnici/contatti, criteri di conservazione propri, DPO/DPIA non necessari dichiarati dal titolare, MFA confermata, flagcookie e impostazioni pubblicitarie, riferimenti dei fornitori, procedura essenziale richieste/incidenti. Non richiedere nuova conferma DPO/DPIA senza cambiamento del rischio. Non introdurre server per incidenti o consenso come requisito automatico.
+
+| Attività realmente residua | Stato e responsabilità |
+| --- | --- |
+| Dati commerciali futuri | Solo partitaIVA, indirizzo locale, telefono pubblicoLORUNI rimangono vuoti in legalConfig.business. Recapiti attuali del titolare confermati e disponibili. |
+| Condizioni effettive dei fornitori | Aperto: uso commerciale su Hobby e ambitoDPA, ruoli/trasferimenti account, gestione effettiva posta/inoltri. Link e limiti inseriti, nessun accordo inventato. Rinvio a informative terze non equivale a verifica contrattuale. Non risolto senza prova o decisione sul servizio; nessun acquisto/accettazione di termini autorizzati in questa task. |
+| Rilascio dei testi e regole locali | Nuovi testi/.4 e controlli non ancora distribuiti. Nessun commit/push/deploy sito eseguito dall’agente; GTM3 e impostazioni GA4 sono già attivi. |
+| Gestione ordinaria | Titolare: revisione/cancellazione contatti almeno ogni30giorni rispettando scadenze, gestione richieste/incidenti se presenti. Non è un progetto software da costruire né un’automazione di casella già installata. |
+
+Restano limiti di prova (altri browser, screen reader, touch fisico), non una lista infinita di nuove funzionalità. Non rimuovere avvisi contrattuali o approvare automaticamente le informative per dichiarare che mancano soltanto i dati commerciali.
+
+## Registro precedente al nuovo intervento
+
+Le righe seguenti conservano il contesto dell’audit; i punti chiusi sopra non sono richieste ancora aperte.
+
 Aggiornamento 8 novembre 2026. L’autorizzazione successiva del titolare permette correzioni e pubblicazione GTM se i controlli tecnici passano. Non equivale ad approvazione legale delle informative. Stato della pubblicazione e prove finali nel rapporto di collaudo; audit precedente e fonti in [PRIVACY-AUDIT.md](PRIVACY-AUDIT.md).
 
 **GTM Live versione2 pubblicata8novembre2026,13:56:04CET.** [Collaudo](GTM-PRODUCTION-VERIFICATION.md): Preview e rete reale Live PASS, anche revoca multitab e navigazione pubblica. Cookie GA4 ora osservati e inventario locale completato; la relativa riga sotto è una procedura da ripetere alle modifiche, non un dato ancora ignoto. Contratti/privacy restano aperti. Nessun deploy del codice locale eseguito.
@@ -9,7 +28,6 @@ Aggiornamento successivo: il titolare ha distribuito a2aedca su Vercel. SDK/CMP 
 | Area / dato mancante | Perché serve / come recuperarlo | Rischio / priorità | Blocco delle attività |
 | --- | --- | --- | --- |
 | Privacy: basi definitive per funzionamento/sicurezza e contatti, interessi legittimi e bilanciamento | Titolare con consulente: valutare proposte nella tabella trattamenti dell’audit, non consenso universale | Giuridico materiale, alta | Non dimostra un guasto CMP; impedisce approvazione definitiva delle informative |
-| Privacy: eventuale DPO e applicabilità | Conferma del titolare; non presumere nomina o obbligo | Giuridico/documentale, alta | Approvazione informativa aperta |
 | Vercel: compatibilità Hobby con progetto commerciale | Termini §4 e piano Hobby, chiedere chiarimento o scegliere piano compatibile; nessun acquisto autorizzato | Contrattuale materiale, alta | Non è difetto del gate; non acquistare o cambiare piano automaticamente |
 | Hosting: retention complessiva log, copie, sicurezza | Condizioni account e supporto Vercel; 1ora Runtime Logs è solo finestra consultabile | Giuridico/contrattuale, alta | Informativa incompleta; non blocco tecnico automatico GTM |
 | Fornitori: entità, ruoli, accordi effettivamente accettati, paesi/subresponsabili/garanzie trasferimenti e copia | Contratti degli account Google/Vercel/posta e documenti aggiornati; DPA Vercel Pro/Enterprise non attribuito automaticamente a Hobby | Giuridico materiale, alta | Nessuna attestazione di conformità; attività tecniche indipendenti proseguono |

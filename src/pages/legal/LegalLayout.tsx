@@ -35,7 +35,7 @@ export function LegalLayout({ document, sections }: { document: LegalDocument; s
         {!legalPagesAreComplete && (
           <aside className="legal-review" aria-labelledby="legal-review-title">
             <h2 id="legal-review-title">Versione in verifica</h2>
-            <p>I dati del titolare sono confermati. Restano da completare basi giuridiche dei trattamenti tecnici e dei contatti, conservazione, ruoli dei fornitori e trasferimenti. Questa versione è disponibile per la verifica e non è ancora completa per la pubblicazione definitiva.</p>
+            <p>Identità e recapiti attuali del titolare sono confermati. Finalità, basi e criteri di conservazione sono descritti nelle sezioni pertinenti. Restano limiti nella verifica delle condizioni dei fornitori, esplicitati nel testo: questa versione non attesta la conformità legale definitiva. I dati commerciali del locale saranno aggiornati quando disponibili.</p>
           </aside>
         )}
         <div className="legal-grid">

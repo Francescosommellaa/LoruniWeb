@@ -1,4 +1,5 @@
 import * as CookieConsent from 'vanilla-cookieconsent'
+import { privacyPolicy } from './privacy-policy'
 
 let allowed = false
 let loading: Promise<void> | undefined
@@ -8,7 +9,7 @@ export function publicStatisticsUrl(raw: string): string | null {
   try {
     const url = new URL(raw)
     const path = url.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/'
-    if (!['/', '/privacy-policy', '/cookie-policy'].includes(path)) return null
+    if (!(privacyPolicy.publicTelemetryPaths as readonly string[]).includes(path)) return null
     return `${url.origin}${path}`
   } catch {
     return null

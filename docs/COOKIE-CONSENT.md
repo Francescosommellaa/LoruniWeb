@@ -2,6 +2,8 @@
 
 ## Stato corrente — audit 8 novembre 2026
 
+Aggiornamento privacy successivo: **GTM Live3** pubblicatoalle18:40:24CET, cookieGA4Secure/Lax/180giorni, cookie_updatefalse; gate/bridge invariati e10scenari Preview/Live PASS. GA4 pubblicità0/307, granulariOFF, retention2/2mesi/resetOFF. CMP resta2 perché non sono aggiunti servizi/finalità. Decisioni e prove in [PRIVACY-OPERATIONS.md](PRIVACY-OPERATIONS.md); righe Live2/400giorni sono storiche. Durata cookieCMP e percorsi telemetria ora leggono la fonte unica privacy-policy.ts.
+
 Aggiornamento dopo il push del titolare: produzione Vercel **a2aedca Ready**, SDK e CMP revisione2 online. Agente ha completato l’abilitazione Web Analytics incluso in Hobby e verificato collector Web Analytics/Speed Insights HTTP200, gate e revoca, dati presenti in dashboard. Nessun deploy/commit/push del sito da parte dell’agente. [Prove correnti](GTM-PRODUCTION-VERIFICATION.md); le righe che indicano SDK ancora locali descrivono la fase precedente.
 
 Successiva autorizzazione eseguita: GTM **Live versione2**, pubblicata8novembre2026alle13:56:04CET, collaudo Preview e rete Live PASS. Stato, correzioni booleani/raccolte automatiche, inventario GA4 e checklist in [GTM-PRODUCTION-VERIFICATION.md](GTM-PRODUCTION-VERIFICATION.md). Pubblico ancora CMP revisione1; revisione2 e SDK Vercel restano modifiche locali non distribuite.

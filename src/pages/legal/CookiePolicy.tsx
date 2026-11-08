@@ -53,11 +53,11 @@ const sections: LegalSection[] = [
       <p>Vercel serve il sito; ciò comporta la ricezione dei dati tecnici della richiesta anche se rifiuti i cookie facoltativi. Font e marchi sono caricati dal sito.</p>
       <p>{legalAudit.hosting.value}</p>
       <p>{legalAudit.vercelStatistics.value}</p>
-      <p>Documentazione: <a href={legalSources.vercelAnalytics}>Web Analytics</a> e <a href={legalSources.vercelSpeed}>Speed Insights</a>. La conservazione lato fornitore resta da confermare nella Privacy Policy.</p>
-      <p>Google Tag Manager si carica solo dopo consenso a Statistiche o Marketing. La pubblicazione GTM è separata. Prima del consenso il caricamento Google è bloccato. Le pagine informative rimangono accessibili senza scegliere categorie facoltative.</p>
+      <p>Documentazione: <a href={legalSources.vercelAnalytics}>Web Analytics</a> e <a href={legalSources.vercelSpeed}>Speed Insights</a>. Criteri di conservazione e limiti della verifica sono descritti nella <a href="/privacy-policy#conservazione">Privacy Policy</a>.</p>
+      <p>Google Tag Manager si carica solo dopo consenso a Statistiche o Marketing. Prima del consenso il caricamento Google è bloccato. Le pagine informative rimangono accessibili senza scegliere categorie facoltative.</p>
       <p>{legalAudit.production.value}</p>
       <p>{legalAudit.google.value}</p>
-      <p>Informazioni dei fornitori: <a href={legalSources.googlePrivacy}>Google</a>, <a href={legalSources.googlePartners}>servizi Google sui siti partner</a> e <a href={legalSources.vercelPrivacy}>Vercel</a>. Ruoli, conservazione e trasferimenti da confermare sono indicati nella <a href="/privacy-policy">Privacy Policy</a>.</p>
+      <p>Informazioni dei fornitori: <a href={legalSources.googlePrivacy}>Google</a>, <a href={legalSources.googlePartners}>servizi Google sui siti partner</a> e <a href={legalSources.vercelPrivacy}>Vercel</a>. Destinatari, conservazione e trasferimenti, con i relativi limiti verificati, sono descritti nella <a href="/privacy-policy">Privacy Policy</a>.</p>
     </>,
   },
   {

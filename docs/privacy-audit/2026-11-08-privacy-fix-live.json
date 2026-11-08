@@ -1,0 +1,421 @@
+{
+  "date": "2026-11-08T17:42:49.725Z",
+  "mode": "live",
+  "base": "https://loruni.it",
+  "scenarios": [
+    {
+      "name": "first",
+      "events": [],
+      "hits": [],
+      "cookies": [],
+      "scripts": [],
+      "errors": [],
+      "views": 0
+    },
+    {
+      "name": "rejected",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "first",
+          "analytics": false,
+          "marketing": false,
+          "reload": false
+        }
+      ],
+      "hits": [],
+      "cookies": [
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:42:55.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [],
+      "errors": [],
+      "views": 0
+    },
+    {
+      "name": "marketing",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "first",
+          "analytics": false,
+          "marketing": true,
+          "reload": false
+        }
+      ],
+      "hits": [],
+      "cookies": [
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:42:59.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [
+        "/gtm.js"
+      ],
+      "errors": [],
+      "views": 0
+    },
+    {
+      "name": "statistics",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "first",
+          "analytics": true,
+          "marketing": false,
+          "reload": false
+        }
+      ],
+      "hits": [
+        {
+          "event": "page_view",
+          "measurement": "G-M783ZW5QCD",
+          "npa": "1",
+          "gcs": "G101",
+          "gcd": "13q3r3q2q7l1",
+          "status": 204,
+          "containsUserData": false,
+          "pagePath": "/"
+        }
+      ],
+      "cookies": [
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:43:04.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "_ga_M783ZW5QCD",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:04.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "_ga",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:04.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [
+        "/gtm.js"
+      ],
+      "errors": [],
+      "views": 1
+    },
+    {
+      "name": "changed-add-preferences",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "first",
+          "analytics": true,
+          "marketing": false,
+          "reload": false
+        },
+        {
+          "event": "cookie_consent_update",
+          "source": "changed",
+          "analytics": true,
+          "marketing": false,
+          "reload": false
+        }
+      ],
+      "hits": [],
+      "cookies": [
+        {
+          "name": "_ga_M783ZW5QCD",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:04.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "_ga",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:04.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:43:06.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [],
+      "errors": [],
+      "views": 0
+    },
+    {
+      "name": "reload",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "restored",
+          "analytics": true,
+          "marketing": false,
+          "reload": false
+        }
+      ],
+      "hits": [
+        {
+          "event": "page_view",
+          "measurement": "G-M783ZW5QCD",
+          "npa": "1",
+          "gcs": "G101",
+          "gcd": "13q3r3q2q7l1",
+          "status": 204,
+          "containsUserData": false,
+          "pagePath": "/"
+        }
+      ],
+      "cookies": [
+        {
+          "name": "_ga",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:04.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:43:06.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "_ga_M783ZW5QCD",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:09.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [
+        "/gtm.js"
+      ],
+      "errors": [],
+      "views": 1
+    },
+    {
+      "name": "privacy",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "restored",
+          "analytics": true,
+          "marketing": false,
+          "reload": false
+        }
+      ],
+      "hits": [
+        {
+          "event": "page_view",
+          "measurement": "G-M783ZW5QCD",
+          "npa": "1",
+          "gcs": "G101",
+          "gcd": "13q3r3q2q7l1",
+          "status": 204,
+          "containsUserData": false,
+          "pagePath": "/privacy-policy"
+        }
+      ],
+      "cookies": [
+        {
+          "name": "_ga",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:04.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:43:06.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "_ga_M783ZW5QCD",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:16.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [
+        "/gtm.js"
+      ],
+      "errors": [],
+      "views": 1
+    },
+    {
+      "name": "cookies",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "restored",
+          "analytics": true,
+          "marketing": false,
+          "reload": false
+        }
+      ],
+      "hits": [
+        {
+          "event": "page_view",
+          "measurement": "G-M783ZW5QCD",
+          "npa": "1",
+          "gcs": "G101",
+          "gcd": "13q3r3q2q7l1",
+          "status": 204,
+          "containsUserData": false,
+          "pagePath": "/cookie-policy"
+        }
+      ],
+      "cookies": [
+        {
+          "name": "_ga",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:04.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:43:06.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "_ga_M783ZW5QCD",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:23.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [
+        "/gtm.js"
+      ],
+      "errors": [],
+      "views": 1
+    },
+    {
+      "name": "revoked",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "restored",
+          "analytics": false,
+          "marketing": false,
+          "reload": false
+        }
+      ],
+      "hits": [],
+      "cookies": [
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:43:29.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [],
+      "errors": [],
+      "views": 0
+    },
+    {
+      "name": "all",
+      "events": [
+        {
+          "event": "cookie_consent_update",
+          "source": "first",
+          "analytics": true,
+          "marketing": true,
+          "reload": false
+        }
+      ],
+      "hits": [
+        {
+          "event": "page_view",
+          "measurement": "G-M783ZW5QCD",
+          "npa": "1",
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "status": 204,
+          "containsUserData": false,
+          "pagePath": "/"
+        }
+      ],
+      "cookies": [
+        {
+          "name": "loruni_consent",
+          "domain": "loruni.it",
+          "path": "/",
+          "expires": "2027-05-09T17:43:34.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "_ga_M783ZW5QCD",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:34.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        },
+        {
+          "name": "_ga",
+          "domain": ".loruni.it",
+          "path": "/",
+          "expires": "2027-05-07T17:43:34.000Z",
+          "secure": true,
+          "sameSite": "Lax"
+        }
+      ],
+      "scripts": [
+        "/gtm.js"
+      ],
+      "errors": [],
+      "views": 1
+    }
+  ],
+  "status": "PASS"
+}

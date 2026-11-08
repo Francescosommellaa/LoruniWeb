@@ -12,7 +12,9 @@ React, Vite, TypeScript, Tailwind CSS, GSAP e Motion, richiesti dall'utente il 2
 
 ## Product Purpose
 
-Preparare le fondamenta di un nuovo sito web animato per Loruni. Questa task inizializza il progetto: la pagina corrente è una schermata di avvio, non il sito completo.
+LORUNI è un cocktail bar. Il sito previsto è una landing informativa, senza pagamenti, account o prenotazioni online, come confermato dal titolare l’8 novembre 2026. La home corrente è ancora la schermata di avvio; Privacy/Cookie Policy e consenso sono già implementati. Non introdurre funzionalità ecommerce, form, newsletter o nuovi trattamenti per supposizione.
+
+Le decisioni privacy proporzionate sono in `src/lib/privacy-policy.ts` e `docs/PRIVACY-OPERATIONS.md`: le funzionalità future devono applicare scadenza/cancellazione prima di raccogliere dati. Le condizioni effettive dei fornitori restano distinte dalle decisioni del titolare e dalla pubblicazione tecnica.
 
 ## Brand Commitments
 

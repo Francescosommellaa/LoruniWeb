@@ -14,12 +14,11 @@ const sections: LegalSection[] = [
         <p>Email del titolare: <a href={`mailto:${controller.personalEmail}`}>{controller.personalEmail}</a></p>
         <p>Telefono: <a href={`tel:${controller.phone}`}>{controller.phone}</a> · {controller.phoneNote}.</p>
       </address>
-      <Confirmation value={controller.dpo} missing="eventuale nomina e recapito del responsabile della protezione dei dati (DPO), ove applicabile" />
     </>,
   },
   {
     id: 'ambito', title: 'A chi si rivolge questa informativa', content: <>
-      <p>Questa informativa riguarda la visita a loruni.it e la gestione delle richieste inviate ai recapiti indicati. Descrive il sito attuale, senza estendersi automaticamente a futuri servizi o ad altri siti raggiunti tramite collegamenti esterni.</p>
+      <p>Questa informativa riguarda la landing page del cocktail bar LORUNI e le richieste inviate ai recapiti indicati. Il sito non gestisce pagamenti, account o prenotazioni online. Non si estende automaticamente ad altri trattamenti del locale o ai siti raggiunti tramite collegamenti esterni.</p>
       <p>Il riferimento è il <a href={legalSources.gdpr}>Regolamento (UE) 2016/679</a>, insieme al <a href={legalSources.code}>Codice Privacy italiano</a>. Per cookie e preferenze consulta anche la <a href="/cookie-policy">Cookie Policy</a>.</p>
     </>,
   },
@@ -47,13 +46,14 @@ const sections: LegalSection[] = [
       <p>Non inviare informazioni sensibili o documenti non necessari. I collegamenti email e telefono aprono gli strumenti del tuo dispositivo; non inviano messaggi automaticamente.</p>
       <p>{legalAudit.email.value}</p>
       <Confirmation value={confirmations.emailProviders} missing="servizi che ricevono e conservano le comunicazioni, incluso l’instradamento della casella ciao@loruni.it" />
+      <p>Informative dei servizi: <a href={legalSources.googlePrivacy}>posta Google</a> e <a href={legalSources.arubaPrivacy}>Aruba</a>. Puoi chiedere al titolare chiarimenti sulla gestione concreta dei recapiti.</p>
     </>,
   },
   {
     id: 'finalita', title: 'Finalità, basi giuridiche e libertà di scelta', content: <>
       <dl className="legal-definitions">
         <dt>Fornire le pagine, ricordare la scelta e proteggere il servizio</dt>
-        <dd>Trattamenti tecnici distinti dalle statistiche. Il consenso ai cookie facoltativi non è la loro base universale. La base GDPR specifica deve essere confermata dal titolare; il cookie strettamente necessario non richiede il consenso previsto per i tracciatori facoltativi.</dd>
+        <dd>{confirmations.technicalLegalBasis} Il cookie strettamente necessario non richiede il consenso previsto per i tracciatori facoltativi.</dd>
         <dt>Analizzare visite e prestazioni con Google Analytics 4 e gli strumenti Vercel</dt>
         <dd>Solo previa scelta della categoria Statistiche: consenso, articolo 6, paragrafo 1, lettera a), GDPR. Non è necessario per leggere le pagine.</dd>
         <dt>Gestire le richieste inviate ai recapiti</dt>
@@ -64,7 +64,7 @@ const sections: LegalSection[] = [
   },
   {
     id: 'statistiche', title: 'Statistiche e Google Tag Manager', content: <>
-      <p>Il sito integra Google Tag Manager (GTM-TDJ3BSZL) per gestire i tag e predispone Google Analytics 4 (G-M783ZW5QCD) con Consent Mode v2. Il contenitore viene caricato solo dopo consenso a Statistiche o Marketing; la sola categoria Marketing non autorizza Analytics.</p>
+      <p>Il sito utilizza Google Tag Manager (GTM-TDJ3BSZL) per gestire Google Analytics 4 (G-M783ZW5QCD) con Consent Mode v2. Il contenitore viene caricato solo dopo consenso a Statistiche o Marketing; la sola categoria Marketing non autorizza Analytics.</p>
       <p>{legalAudit.google.value}</p>
       <p>{legalAudit.production.value}</p>
       <p>{legalAudit.vercelStatistics.value}</p>
@@ -75,19 +75,20 @@ const sections: LegalSection[] = [
   {
     id: 'destinatari', title: 'Fornitori e destinatari', content: <>
       <ul>
-        <li>Vercel, per hosting e distribuzione delle risorse; dopo il consenso anche per Web Analytics e Speed Insights quando abilitati.</li>
+        <li>Vercel, per hosting e distribuzione delle risorse sul piano Hobby; dopo il consenso anche per Web Analytics e Speed Insights.</li>
         <li>Google, per Tag Manager dopo il consenso pertinente e per Analytics quando è autorizzato e attivo.</li>
         <li>I fornitori di posta e telefonia coinvolti se utilizzi i recapiti di contatto.</li>
       </ul>
       <Confirmation value={confirmations.providerRoles} missing="entità contrattuali, ruoli privacy, accordi applicabili, soggetti autorizzati all’accesso ed eventuali ulteriori destinatari" />
-      <p>Documentazione: <a href={legalSources.vercelPrivacy}>privacy Vercel</a>, <a href={legalSources.googlePrivacy}>privacy Google</a> e <a href={legalSources.googlePartners}>uso dei dati nei servizi Google sui siti partner</a>.</p>
+      <p>Puoi consultare direttamente <a href={legalSources.vercelPrivacy}>privacy Vercel</a>, <a href={legalSources.vercelAnalytics}>privacy Web Analytics</a>, <a href={legalSources.vercelSpeed}>privacy Speed Insights</a>, <a href={legalSources.googlePrivacy}>privacy Google</a>, <a href={legalSources.googlePartners}>servizi Google sui siti partner</a> e <a href={legalSources.arubaPrivacy}>privacy Aruba</a>.</p>
+      <p>Il piano Hobby e i suoi limiti non costituiscono un’esenzione dagli obblighi privacy. Il <a href={legalSources.vercelDpa}>DPA pubblico Vercel</a> dichiara applicazione ai piani Pro ed Enterprise: non viene presentato come accordo applicabile al nostro piano Hobby. I riferimenti dei fornitori integrano questa informativa e non sostituiscono le responsabilità del titolare.</p>
     </>,
   },
   {
     id: 'trasferimenti', title: 'Trattamenti e trasferimenti internazionali', content: <>
       <p>L’utilizzo di fornitori internazionali richiede di verificare dove sono trattati i dati e quali condizioni si applicano all’account del titolare. Non si presume che i dati restino solo nell’Unione europea.</p>
       <Confirmation value={confirmations.internationalTransfers} missing="paesi, destinatari, eventuali decisioni di adeguatezza o altre garanzie effettivamente applicabili e modalità per ottenerne copia" />
-      <p>La documentazione pubblica dei fornitori non dimostra da sola quali accordi siano stati sottoscritti per questo sito.</p>
+      <p>Riferimenti diretti: <a href={legalSources.vercelPrivacy}>Vercel, trasferimenti e diritti</a> e <a href={legalSources.googlePrivacy}>Google, trattamento e trasferimenti</a>. La loro documentazione pubblica non dimostra da sola quali accordi siano stati sottoscritti per questo sito.</p>
     </>,
   },
   {

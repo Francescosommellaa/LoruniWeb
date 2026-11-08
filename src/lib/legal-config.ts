@@ -1,9 +1,11 @@
 // Confirmed by the site owner on 2026-11-08. No company or tax identifier assumed.
 // Keep unresolved facts null until supported by the actual configuration/contracts.
+import { privacyPolicy } from './privacy-policy.ts'
+
 export const legalConfig = {
   updatedOn: '2026-11-08',
   displayDate: '8 novembre 2026',
-  version: '2026-11-08.3',
+  version: '2026-11-08.4',
   siteUrl: 'https://loruni.it',
   controller: {
     name: 'Francesco Sommella',
@@ -13,19 +15,28 @@ export const legalConfig = {
     personalEmail: 'francescosommellaa@gmail.com',
     phone: '3773711446',
     phoneNote: 'Recapito temporaneo del titolare e del servizio clienti',
-    dpo: null as string | null,
+  },
+  // These are future commercial details, not missing identity of the current controller.
+  business: {
+    vatNumber: null as string | null,
+    venueAddress: null as string | null,
+    publicPhone: null as string | null,
+  },
+  providerReview: {
+    status: 'not_verified' as 'not_verified' | 'verified',
+    reason: 'Compatibilità Hobby/uso commerciale e condizioni, ruoli e trasferimenti effettivamente applicabili ai servizi non dimostrati dalla sola documentazione pubblica.',
   },
   confirmations: {
-    technicalLegalBasis: null as string | null,
-    contactLegalBasis: null as string | null,
-    hostingRetention: null as string | null,
-    contactRetention: null as string | null,
-    analyticsRetention: 'Nella proprietà GA4 verificata l’8 novembre 2026: dati evento 2 mesi; dati utente 14 mesi, con reimpostazione alla nuova attività attiva. Questi controlli non determinano la durata di tutti i report aggregati. Eventuali esportazioni e altri archivi richiedono una verifica separata.' as string | null,
-    vercelStatisticsRetention: null as string | null,
-    providerRoles: null as string | null,
-    internationalTransfers: null as string | null,
-    emailProviders: null as string | null,
-    analyticsCookieLifetime: 'Dopo la pubblicazione GTM versione 2, nei test Chromium dell’8 novembre 2026 sono stati osservati _ga e _ga_M783ZW5QCD, dominio .loruni.it e percorso /. Scadenza rilevata: 13 dicembre 2027, circa 400 giorni dalla prova, rinnovata al caricamento successivo. È un riscontro di questo browser, non una durata garantita per ogni dispositivo o il periodo di conservazione dei dati Google.' as string | null,
+    technicalLegalBasis: privacyPolicy.legalBases.technical,
+    contactLegalBasis: privacyPolicy.legalBases.contact,
+    hostingRetention: `LORUNI non ha un database dei visitatori né un archivio proprio dei log di accesso. Eventuali copie diagnostiche create dal titolare devono essere ridotte ai dati necessari ed eliminate entro ${privacyPolicy.retention.diagnosticDaysAfterClosure} giorni dalla chiusura del problema. I dati tecnici ricevuti direttamente da Vercel seguono i criteri del fornitore: necessità di erogazione del servizio, sicurezza e obblighi applicabili. Non è disponibile una durata complessiva verificata per ogni registro o copia della piattaforma.`,
+    contactRetention: `Richieste generali via email o telefono: cancellazione entro ${privacyPolicy.retention.contactDaysAfterClosure} giorni dalla chiusura. Richieste sui diritti privacy: soli elementi necessari a documentare il riscontro per un massimo di ${privacyPolicy.retention.privacyRequestDaysAfterClosure} giorni dalla chiusura. Revisione almeno ogni ${privacyPolicy.retention.reviewIntervalDays} giorni, eliminando anche ciò che scadrebbe prima della revisione successiva, comprese copie e cestino gestibili. Una controversia o uno specifico obbligo possono giustificare la sola conservazione necessaria, con motivo e scadenza documentati; nessuna proroga automatica.`,
+    analyticsRetention: `Nella proprietà GA4, l’8 novembre 2026 sono stati impostati ${privacyPolicy.retention.gaEventMonths} mesi per i dati evento e ${privacyPolicy.retention.gaUserMonths} mesi per i dati utente; rinnovo alla nuova attività disattivato. Google indica applicazione delle modifiche dopo 24 ore. Questi controlli non determinano la conservazione di tutti i report aggregati. LORUNI non prevede esportazioni sistematiche dei dati statistici.`,
+    vercelStatisticsRetention: 'Vercel dichiara che la sessione visitatore di Web Analytics viene eliminata dopo 24 ore; questo non equivale alla cancellazione di tutti i dati aggregati o tecnici. Web Analytics e Speed Insights restano soggetti ai criteri di conservazione del fornitore. La finestra dei report del piano Hobby non è una garanzia sulla conservazione complessiva. LORUNI non crea archivi o esportazioni parallele di questi dati.',
+    providerRoles: 'Il titolare decide finalità e attivazione degli strumenti del sito. Vercel riceve i dati tecnici per hosting/distribuzione e, previo consenso, visite e prestazioni. Google riceve i dati necessari a Tag Manager e Analytics dopo il consenso pertinente. Email e telefonate sono trattate dai servizi usati per quelle comunicazioni: il recapito Gmail utilizza Google; i DNS del dominio indicano instradamento Aruba. I ruoli e le condizioni dei fornitori dipendono dal singolo servizio e dagli accordi applicabili; non si attestano accordi individuali non verificati.',
+    internationalTransfers: 'I fornitori possono trattare dati anche negli Stati Uniti o in altri paesi esterni allo Spazio economico europeo. Le loro informative descrivono localizzazioni e meccanismi di trasferimento, incluse decisioni di adeguatezza o clausole contrattuali ove applicabili. Non viene garantita una localizzazione esclusiva in UE né attestata l’applicabilità di una specifica garanzia al singolo account senza verifica. Puoi chiedere al titolare informazioni e copia dei riferimenti pertinenti.',
+    emailProviders: 'Le email inviate al recapito Gmail sono gestite dal servizio Google. Per il dominio loruni.it i DNS pubblici indicano instradamento sull’infrastruttura Aruba; non permettono di determinare eventuali inoltri, copie o localizzazioni effettive. Le comunicazioni non transitano attraverso un modulo o un database di questo sito. Per informazioni sui servizi consulta le informative Google e Aruba collegate qui sotto.',
+    analyticsCookieLifetime: `Il tag GA4 è configurato con cookie_flags=SameSite=Lax;Secure, cookie_expires=${privacyPolicy.googleTag.cookie_expires} (${privacyPolicy.retention.analyticsCookieDays} giorni) e cookie_update=false. La scadenza di _ga non viene prolungata a ogni pagina. Il cookie di sessione _ga_M783ZW5QCD ha mostrato invece un aggiornamento della scadenza con l’attività: 180 giorni dall’ultimo aggiornamento. I browser possono applicare limiti più brevi; alla revoca vengono rimossi i cookie conosciuti gestibili. La durata dei cookie è distinta dalla conservazione dei dati presso Google.`,
   },
   // Setting this true requires a completed review, not just filling the fields.
   approvedForPublication: false,
@@ -51,7 +62,8 @@ export function getLegalDocument(pathname: string): LegalDocument | undefined {
 
 export const legalPublicationIssues = [
   ...Object.entries(legalConfig.confirmations).filter(([, value]) => !value).map(([key]) => key),
-  ...(!legalConfig.controller.dpo ? ['dpoStatus'] : []),
+  // Transparent text is not evidence of a provider agreement or transfer mechanism.
+  ...(legalConfig.providerReview.status !== 'verified' ? ['providerContractReview'] : []),
   ...(!legalConfig.approvedForPublication ? ['finalReview'] : []),
 ]
 
@@ -80,6 +92,8 @@ export const legalSources = {
   googleRetention: 'https://support.google.com/analytics/answer/7667196?hl=it',
   googleTerms: 'https://business.safety.google/adsprocessorterms/',
   arubaDkim: 'https://guide.aruba.it/hosting-e-domini/email/gestione-email/sicurezza-e-storico-accessi/usare-dkim',
+  arubaPrivacy: 'https://www.aruba.it/informativa_arubaspa.pdf',
+  googleCookieSettings: 'https://developers.google.com/tag-platform/security/guides/customize-cookies',
 }
 
 export interface LegalEvidence {
@@ -92,11 +106,11 @@ export interface LegalEvidence {
 // Evidence is distinct from legal approval and from the publication gate above.
 export const legalAudit = {
   production: {
-    value: 'GTM versione 2 è stato pubblicato l’8 novembre 2026. Nei successivi test Chromium sul dominio pubblico non sono state osservate richieste Analytics prima del consenso, dopo rifiuto o con solo Marketing. Con Statistiche è stata ricevuta una richiesta page_view per documento autorizzato, con risposta HTTP 204 da Google; osservati i cookie _ga e _ga_M783ZW5QCD. La revoca interrompe le nuove misurazioni e rimuove i cookie gestiti, anche tra schede della stessa origine.',
-    status: 'verificato', source: 'GTM Live versione2 e prove Chromium reali; docs/GTM-PRODUCTION-VERIFICATION.md', checkedOn: '2026-11-08',
+    value: 'Le statistiche si avviano dopo consenso. Nei test Chromium sul dominio pubblico, con GTM Live versione3, non sono state osservate richieste Analytics prima del consenso, dopo rifiuto o con solo Marketing. Con Statistiche è stata ricevuta una richiesta page_view per documento autorizzato, con risposta HTTP 204; cookie _ga e _ga_M783ZW5QCD con Secure, SameSite Lax e 180 giorni. La revoca interrompe le nuove misurazioni e rimuove i cookie conosciuti gestibili.',
+    status: 'verificato', source: 'GTM Live versione3 e prove Chromium reali; docs/PRIVACY-OPERATIONS.md', checkedOn: '2026-11-08',
   },
   google: {
-    value: 'Verifica account GA4 dell’8 novembre 2026: Google Signals e misurazione avanzata disattivati; nessun collegamento Google Ads. Le impostazioni della proprietà consentono invece la personalizzazione degli annunci in 307 regioni su 307 e la raccolta granulare di posizione e dispositivo è attiva. Il tag GTM Live imposta allow_google_signals e allow_ad_personalization_signals al booleano false; raccolta automatica di dati forniti dagli utenti e interazioni automatiche aggiuntive del contenitore sono state disattivate. Le impostazioni della proprietà restano un livello distinto da rivalutare.',
+    value: 'Google Analytics 4 viene usato per statistiche facoltative. Google Signals, personalizzazione pubblicitaria e raccolta granulare di posizione e dispositivo sono disattivati nella proprietà; raccolta di dati forniti dagli utenti e misurazione avanzata non sono attivate. Anche il tag imposta allow_google_signals e allow_ad_personalization_signals a false. Non sono aggiunti User-ID, email o numeri di telefono ai dati Analytics.',
     status: 'verificato', source: 'GA4, Amministrazione → Raccolta dei dati / Stream di dati / Collegamenti Google Ads', checkedOn: '2026-11-08',
   },
   hosting: {
@@ -124,21 +138,21 @@ export const cookieInventory = [
   {
     name: '_ga', provider: 'Google Analytics 4',
     purpose: 'Distingue i browser nelle statistiche mediante un identificativo.',
-    category: 'Statistiche', duration: 'Circa 400 giorni osservati in Chromium; scadenza 13 dicembre 2027 nella prova dell’8 novembre 2026, rinnovo al caricamento',
-    origin: 'Proprietario scritto da Google, dominio .loruni.it, path /; SameSite=Lax, Secure non presente nella prova', consent: 'Richiesto: Statistiche',
-    status: 'Osservato dopo consenso con GTM Live versione2; assente dopo rifiuto/solo Marketing e rimosso alla revoca. Scadenze soggette ai browser.',
+    category: 'Statistiche', duration: `${privacyPolicy.retention.analyticsCookieDays} giorni configurati; scadenza non rinnovata a ogni pagina`,
+    origin: 'Proprietario scritto da Google, dominio .loruni.it, path /; SameSite=Lax, Secure', consent: 'Richiesto: Statistiche',
+    status: 'Durata e flag verificati in Chromium con la configurazione corretta dell’8 novembre 2026. Assente dopo rifiuto/solo Marketing e rimosso alla revoca; soggetto ai limiti del browser.',
   },
   {
     name: '_ga_M783ZW5QCD', provider: 'Google Analytics 4',
     purpose: 'Mantiene informazioni sulla sessione statistica.',
-    category: 'Statistiche', duration: 'Circa 400 giorni osservati in Chromium; scadenza 13 dicembre 2027 nella prova dell’8 novembre 2026, rinnovo al caricamento',
-    origin: 'Proprietario scritto da Google, dominio .loruni.it, path /; SameSite=Lax, Secure non presente nella prova', consent: 'Richiesto: Statistiche',
-    status: 'Osservato dopo consenso con GTM Live versione2; assente dopo rifiuto/solo Marketing e rimosso alla revoca. Scadenze soggette ai browser.',
+    category: 'Statistiche', duration: `${privacyPolicy.retention.analyticsCookieDays} giorni dall’ultimo aggiornamento della sessione osservato; il test ha rilevato il rinnovo di questo cookie all’attività`,
+    origin: 'Proprietario scritto da Google, dominio .loruni.it, path /; SameSite=Lax, Secure', consent: 'Richiesto: Statistiche',
+    status: 'Durata e flag verificati in Chromium con la configurazione corretta dell’8 novembre 2026. Assente dopo rifiuto/solo Marketing e rimosso alla revoca; soggetto ai limiti del browser.',
   },
   {
     name: 'Vercel Web Analytics / Speed Insights (senza cookie)', provider: 'Vercel',
     purpose: 'Conteggio delle visite e misurazione delle prestazioni; strumenti diversi dai cookie.',
-    category: 'Statistiche', duration: 'Nessuna scadenza cookie; conservazione lato fornitore da confermare',
+    category: 'Statistiche', duration: 'Nessun cookie; sessione visitatore Web Analytics eliminata dopo 24 ore secondo Vercel. Per gli altri dati valgono i criteri del fornitore, distinti dalla finestra dei report.',
     origin: 'Script e endpoint sul dominio del sito, infrastruttura Vercel', consent: 'Richiesto in questa implementazione: Statistiche',
     status: 'Attivi in produzione dopo consenso nel deployment a2aedca; endpoint di entrambi verificati con HTTP200. Nessun nuovo cookie osservato nelle prove.',
   },

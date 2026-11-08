@@ -1,5 +1,7 @@
 # Informative Privacy e Cookie — 8 novembre 2026
 
+**Aggiornamento corrente2026-11-08.4:** adottate basi e criteri di conservazione in `src/lib/privacy-policy.ts`; DPO/DPIA chiusi per perimetro landing su conferma titolare, MFA confermata. GTM Live3 delle18:40:24CET con Secure/Lax/180giorni e cookie_updatefalse; GA4 personalizzazione0/307, granulariOFF, retention2/2mesi/resetOFF. Link diretti Google/Vercel/Aruba e limiti reali dei fornitori inseriti. Procedura e controlli futuri in [PRIVACY-OPERATIONS.md](PRIVACY-OPERATIONS.md). `approvedForPublication:false`/noindex preservati per verifica sostanziale dei fornitori; partitaIVA/indirizzo locale/telefono pubblico sono soli campi commerciali futuri vuoti. Queste modifiche sono locali; configurazioni GA4/GTM già attive. Le sezioni successive conservano gli snapshot precedenti.
+
 Stato corrente: **pagine pubblicate tecnicamente dal titolare; contenuti ancora incompleti per approvazione definitiva**. Fonti, tabella dei riscontri e percorsi di verifica in [PRIVACY-AUDIT.md](PRIVACY-AUDIT.md); stato tecnico finale e prove in [GTM-PRODUCTION-VERIFICATION.md](GTM-PRODUCTION-VERIFICATION.md); attività aperte in [POST-LAUNCH-TODO.md](POST-LAUNCH-TODO.md).
 
 Il titolare ha distribuito **a2aedca** su Vercel, produzione Ready, con gli SDK ufficiali Web Analytics2.0.1 / Speed Insights2.1.0 e CMP **revisione2**. Su successiva autorizzazione esplicita l’agente ha pubblicato GTM Live **versione2**, l’8 novembre alle **13:56:04 CET**, e abilitato Web Analytics nel piano incluso. Collector Google HTTP204 dopo Statistiche, collector Vercel HTTP200 e ricezione nelle dashboard verificati. Nessun commit, push o deploy del sito eseguito dall’agente; nessun acquisto. Le ultime rettifiche informative `2026-11-08.3` e i report successivi al push restano locali per il prossimo rilascio; non cambiano finalità o revisione CMP.
@@ -78,7 +80,7 @@ Entrambi contengono testo, footer, titolo, descrizione, canonical e robots nell�
 
 | Campo in `legalConfig` | Conferma necessaria |
 | --- | --- |
-| `controller.dpo` | Se sia stato nominato un DPO e il suo contatto, oppure conferma esplicita che non è nominato/applicabile. Valutare anche un eventuale rappresentante, se applicabile. |
+| DPO/DPIA | Chiuso: titolare conferma non necessari per l’attuale landing. Non è un campo mancante; rivalutazione solo al cambio di perimetro/rischio. |
 | `confirmations.technicalLegalBasis` | Base GDPR per funzionamento, gestione della scelta e sicurezza; se si usa il legittimo interesse, specificarlo e valutarlo. Non assumere che il consenso copra tutti i trattamenti. |
 | `confirmations.contactLegalBasis` | Base appropriata alle email, telefonate e richieste realmente gestite. |
 | `confirmations.hostingRetention` | Tipi di log e tempi/criteri reali per hosting, sicurezza, esportazioni e copie; eventuali Log Drains o servizi aggiuntivi. |

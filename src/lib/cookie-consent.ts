@@ -2,6 +2,7 @@ import * as CookieConsent from 'vanilla-cookieconsent'
 import { syncGoogleConsent, type ConsentSelection } from './consent-mode'
 import { getLegalDocument, legalLinksHtml } from './legal-config'
 import { syncVercelStatistics } from './vercel-statistics'
+import { privacyPolicy } from './privacy-policy'
 
 // Increment when purposes/vendors change; update the copy and inventory too.
 export const CONSENT_REVISION = 2
@@ -86,7 +87,7 @@ export function initializeCookieConsent(): Promise<void> {
       path: '/',
       secure: true,
       sameSite: 'Lax',
-      expiresAfterDays: 182,
+      expiresAfterDays: privacyPolicy.retention.consentDays,
     },
     guiOptions: {
       consentModal: { layout: 'box wide', position: 'bottom left', equalWeightButtons: true },

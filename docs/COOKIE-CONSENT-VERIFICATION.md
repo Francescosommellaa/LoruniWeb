@@ -53,3 +53,6 @@ Nuovi servizi Vercel autorizzati dal titolare, gated da Statistiche: vedere [PRI
 # Collaudo finale produzione — 8 novembre 2026
 
 GTM Live2 pubblicato; a2aedca distribuito dal titolare con CMP2 e SDK Vercel. Gate Statistiche e collector reali verificati, dashboard con dati; report e limiti in [GTM-PRODUCTION-VERIFICATION.md](GTM-PRODUCTION-VERIFICATION.md). Nessun deploy sito eseguito dall’agente. Le prove storiche sotto restano datate al relativo snapshot.
+# Correzione privacy8novembre2026 — GTM Live3
+
+Anteprima e Live: dieci scenari realiGoogleHTTP204 PASS, duecookieSecure/Lax/180giorni, _gaexpiry non estesa al reload; rifiuto/soloMarketing/revoca senzaAnalytics. GA4proprietà ads0/307, granulariOFF, retentioneventi/utenti2mesi/resetOFF salvati. Gate/bridge/revisioneCMP2 invariati. Dopo aggiornamento codice, pnpmcheck include3testprivacy oltre6consenso; browserlocale documenti320/390/810/1440, letturasenzaJS, link, tastiera/focus/reducedmotion/StrictMode e7scenariSDKVercel concollector simulati PASS. Fonti e limiti [PRIVACY-OPERATIONS.md](PRIVACY-OPERATIONS.md). Gli snapshot precedenti conservano il loro stato temporale.

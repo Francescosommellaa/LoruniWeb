@@ -1,5 +1,11 @@
 # LORUNI — collaudo e pubblicazione GTM, 8 novembre 2026
 
+## Correzione successiva pubblicata — versione3
+
+**GTM Live3**, LORUNI - Privacy e conservazione cookie - v1.1, pubblicata8novembre2026alle**18:40:24CET**. [Versione](https://tagmanager.google.com/#/versions/accounts/6403291908/containers/285733361/versions/3). Unica modifica nel workspace: parametri del tagGA4, cookie_flags `SameSite=Lax;Secure`, cookie_expires `15552000`, cookie_update `JS - Boolean false`. Gate/bridge/trigger e onceperpage invariati. Prima Preview poi Live,10scenari realiHTTP204 PASS; due cookieSecure/Lax/180giorni, _gaexpiry invariata al reload. [Preview](privacy-audit/2026-11-08-privacy-fix-preview.json), [Live](privacy-audit/2026-11-08-privacy-fix-live.json).
+
+Nella proprietà GA4 disattivati granulari posizione/dispositivo, personalizzazione annunci in tutte307regioni (0consentite); Signals/datiutente restanoOFF. Salvati2mesi eventi/utenti, resetOFF; UI avvisa applicazione dopo24ore. Nessuna eliminazione retroattiva di aggregati attestata. Criteri, fonte ufficiale e procedura in [PRIVACY-OPERATIONS.md](PRIVACY-OPERATIONS.md). Le osservazioni Secureassente/400giorni e307/307 sotto descrivono Live2, non lo stato corrente. Nessuna nuova finalità/servizio: CMP resta revisione2.
+
 ## Aggiornamento dopo il push del titolare
 
 Il titolare ha successivamente pubblicato il commit **a2aedcacdf88ff1cf0f6237c4038909e3e00c79a**. Dashboard Vercel: produzione **Ready**, deployment `3mnozhiMAZDDH65u9gK2XHZoWUFz`, progetto loruni-website/Fra Projects. Gli SDK Vercel e la CMP **revisione2 sono quindi online**, non più soltanto locali. L’agente non ha creato commit/push/deploy del sito.
