@@ -1,10 +1,24 @@
 # LORUNI — collaudo e pubblicazione GTM, 8 novembre 2026
 
+## Aggiornamento dopo il push del titolare
+
+Il titolare ha successivamente pubblicato il commit **a2aedcacdf88ff1cf0f6237c4038909e3e00c79a**. Dashboard Vercel: produzione **Ready**, deployment `3mnozhiMAZDDH65u9gK2XHZoWUFz`, progetto loruni-website/Fra Projects. Gli SDK Vercel e la CMP **revisione2 sono quindi online**, non più soltanto locali. L’agente non ha creato commit/push/deploy del sito.
+
+Completata l’abilitazione **Web Analytics on Hobby, Included in your plan**, senza upgrade/acquisti/accettazione di nuovi termini. Il push da solo non aveva abilitato Web Analytics. Speed Insights distribuito con gli SDK e collector funzionante, nessun Plus attivato. Resta aperta la compatibilità contrattuale Hobby/uso commerciale.
+
+**Prove Vercel reali:** [JSON sanitizzato](privacy-audit/2026-11-08-vercel-live.json). Prima visita/rifiuto/solo Marketing: nessuna richiesta Vercel statistica. Statistiche e tutte le categorie: script200, POST `/_vercel/insights/view`200 e POST `/_vercel/speed-insights/vitals`200; ripristino dopo reload, nessun POST successivo alla revoca nella finestra osservata. URL delle pageview e delle metriche senza query/frammenti, percorsi pubblici; nessun cookie aggiuntivo rispetto a CMP/GA4, nessun errore JavaScript. Un solo script per servizio per documento; i successivi caricamenti nel JSON appartengono a Privacy Policy e reload.
+
+Vercel esclude intenzionalmente `navigator.webdriver` e user agent Headless: i primi tentativi automatizzati caricavano correttamente gli script ma non inviavano metriche, e **non sono stati considerati collaudo collector superato**. Per il controllo di rete è stato usato Chromium headed con profilo isolato e classificatore webdriver sostituito **solo nel test**, senza modificare sito, consenso, autenticazione o protezioni. Web Vitals reali, nessun payload di metriche inventato; navigazione Back nello stesso documento per scaricare il buffer attraverso il normale handler popstate del servizio. Una prova diagnostica precedente aveva usato un evento visibility sintetico; non è la prova finale. I mock dei test locali rimangono separati da questi collector reali.
+
+In Chrome Loruni normale collegate anche le pagine con consenso Statistiche. Dashboard osservate: **Web Analytics 1 visitatore/17 pageview**, **Speed Insights 32 eventi**; GA4 Realtime mostra page_view, first_visit e session_start (28 pageview nello snapshot). Sono conteggi aggregati del collaudo con possibili ritardi, non attribuzione certa di ogni singolo hit, utenti reali o benchmark di prestazione. Fonte di ricezione aggiuntiva alle risposte HTTP.
+
+Le ultime rettifiche di testo rimuovono dal codice l’indicazione Vercel “ancora locale/da attivare” e portano la versione delle informative a `2026-11-08.3`; non aggiungono servizi o finalità, quindi CMP resta2. Queste rettifiche/report successivi al push sono modifiche locali da includere nel prossimo rilascio. `approvedForPublication:false` e noindex restano invariati. Le sezioni seguenti conservano la cronologia del primo collaudo e vanno lette con questo aggiornamento.
+
 ## Pubblicato in produzione
 
 Su autorizzazione esplicita successiva del titolare, pubblicato **GTM-TDJ3BSZL, versione 2**, nome **LORUNI - Consent Mode v2 + GA4 - v1.0**, l’**8 novembre 2026 alle 13:56:04 CET (12:56:04 UTC)**, ambiente Live. [Versione](https://tagmanager.google.com/#/versions/accounts/6403291908/containers/285733361/versions/2). Dashboard: “La versione2 è disponibile online”. Descrizione identica a quella richiesta. Versione precedente identificata: **1, Empty Container**; nessuna regressione critica osservata che richieda ripristino.
 
-Il sito rimane sul deployment `df448ac`: **nessun commit, push o deploy del sito eseguito**. Non erano indispensabili a far funzionare il GTM predisposto. Le modifiche locali di audit/informative e gli SDK Vercel revisione2 restano da rilasciare separatamente; la CMP pubblica esaminata è revisione1. Non confondere versione GTM2 e revisione CMP2.
+Al momento della pubblicazione GTM il sito era ancora sul deployment `df448ac`, con CMP revisione1: non serviva un deploy per attivare il GTM già predisposto. Successivamente il titolare ha pubblicato `a2aedca`, con CMP revisione2 e SDK Vercel, come verificato sopra. Nessun commit, push o deploy del sito eseguito dall’agente. Versione GTM2 e revisione CMP2 sono due identificativi indipendenti.
 
 ## Audit completo del workspace e correzioni
 

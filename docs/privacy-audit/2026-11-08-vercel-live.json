@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-08T17:05:39.320Z",
+  "site": "https://loruni.it",
+  "method": "Chromium headed isolato, collector Vercel reali; classificatore navigator.webdriver sostituito solo nel test. Web Vitals reali scaricati con navigazione Back nello stesso documento; nessun payload inventato.",
+  "scenarios": [
+    {
+      "name": "first",
+      "requests": [],
+      "cookies": [],
+      "errors": []
+    },
+    {
+      "name": "reject",
+      "requests": [],
+      "cookies": [
+        "loruni_consent"
+      ],
+      "errors": []
+    },
+    {
+      "name": "marketing",
+      "requests": [],
+      "cookies": [
+        "loruni_consent"
+      ],
+      "errors": []
+    },
+    {
+      "name": "statistics",
+      "requests": [
+        {
+          "path": "/_vercel/insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/speed-insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/insights/view",
+          "method": "POST",
+          "type": "fetch",
+          "phase": "initial",
+          "status": 200,
+          "fields": [
+            "o",
+            "sv",
+            "sdkn",
+            "sdkv",
+            "r"
+          ],
+          "urls": [
+            {
+              "field": "o",
+              "path": "/",
+              "query": false,
+              "hash": false
+            }
+          ]
+        },
+        {
+          "path": "/_vercel/speed-insights/vitals",
+          "method": "POST",
+          "type": "fetch",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/speed-insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/insights/view",
+          "method": "POST",
+          "type": "fetch",
+          "phase": "initial",
+          "status": 200,
+          "fields": [
+            "o",
+            "sv",
+            "sdkn",
+            "sdkv"
+          ],
+          "urls": [
+            {
+              "field": "o",
+              "path": "/privacy-policy",
+              "query": false,
+              "hash": false
+            }
+          ]
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "reload",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/speed-insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "reload",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/insights/view",
+          "method": "POST",
+          "type": "fetch",
+          "phase": "reload",
+          "status": 200,
+          "fields": [
+            "o",
+            "sv",
+            "sdkn",
+            "sdkv"
+          ],
+          "urls": [
+            {
+              "field": "o",
+              "path": "/privacy-policy",
+              "query": false,
+              "hash": false
+            }
+          ]
+        }
+      ],
+      "cookies": [
+        "loruni_consent"
+      ],
+      "errors": []
+    },
+    {
+      "name": "all",
+      "requests": [
+        {
+          "path": "/_vercel/insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/speed-insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/insights/view",
+          "method": "POST",
+          "type": "fetch",
+          "phase": "initial",
+          "status": 200,
+          "fields": [
+            "o",
+            "sv",
+            "sdkn",
+            "sdkv",
+            "r"
+          ],
+          "urls": [
+            {
+              "field": "o",
+              "path": "/",
+              "query": false,
+              "hash": false
+            }
+          ]
+        },
+        {
+          "path": "/_vercel/speed-insights/vitals",
+          "method": "POST",
+          "type": "fetch",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/speed-insights/script.js",
+          "method": "GET",
+          "type": "script",
+          "phase": "initial",
+          "status": 200
+        },
+        {
+          "path": "/_vercel/insights/view",
+          "method": "POST",
+          "type": "fetch",
+          "phase": "initial",
+          "status": 200,
+          "fields": [
+            "o",
+            "sv",
+            "sdkn",
+            "sdkv"
+          ],
+          "urls": [
+            {
+              "field": "o",
+              "path": "/privacy-policy",
+              "query": false,
+              "hash": false
+            }
+          ]
+        }
+      ],
+      "cookies": [
+        "loruni_consent",
+        "_ga",
+        "_ga_M783ZW5QCD"
+      ],
+      "errors": []
+    }
+  ],
+  "status": "PASS"
+}

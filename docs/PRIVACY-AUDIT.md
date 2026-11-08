@@ -1,5 +1,7 @@
 # Audit privacy LORUNI — 8 novembre 2026
 
+**Aggiornamento finale:** su successiva autorizzazione pubblicato GTM Live2; il titolare ha poi distribuito a2aedca con SDK Vercel e CMP2. Web Analytics abilitato dall’agente nel piano incluso, entrambi i collector reali HTTP200 e dashboard con dati, gate/revoca verificati. Stato corrente, correzioni e prove in [GTM-PRODUCTION-VERIFICATION.md](GTM-PRODUCTION-VERIFICATION.md), attività legali/contrattuali in [POST-LAUNCH-TODO.md](POST-LAUNCH-TODO.md). Le sezioni read-only seguenti sono l’audit cronologico precedente e non lo stato di pubblicazione attuale.
+
 Stato: **informative aggiornate, ancora incomplete per approvazione definitiva**. Base locale e produzione esaminata: `df448ac19ac085d353180931b5a8a056c6bf4ef0`, progetto Vercel `loruni-website`, team Fra Projects. Nessun deploy, commit, push, modifica GTM/GA4 o impostazione Vercel eseguiti. Identità e contatti del titolare restano quelli confermati in `src/lib/legal-config.ts`, senza duplicare qui dati personali.
 
 La richiesta successiva del titolare aggiunge Web Analytics e Speed Insights: implementati **localmente**, dopo consenso Statistiche. Non confondere il nuovo codice con il deployment sottoposto ad audit. Revisione CMP **2**, perché cambiano i servizi; non per la sola modifica dei link. `approvedForPublication:false` e `noindex, follow` conservati.
@@ -12,7 +14,18 @@ La richiesta successiva del titolare aggiunge Web Analytics e Speed Insights: im
 - DNS pubblici MX/TXT/PTR; nessun messaggio, credenziale o variabile segreta consultato.
 - Documentazione ufficiale verificata in data audit. Una fonte pubblica non dimostra accettazione di un contratto o configurazione del singolo account.
 
-## Registro dei riscontri
+## Riscontri successivi alla pubblicazione
+
+| Informazione | Valore / riscontro | Fonte | Stato | Modifica eseguita | Azione residua |
+| --- | --- | --- | --- | --- | --- |
+| Deployment corrente | a2aedca, produzione Ready; CMP2 e SDK Vercel online | Dashboard Vercel e browser pubblico, 8 novembre 2026 | verificato | legalAudit.hosting aggiornato, informative versione2026-11-08.3 | Pubblicare nel prossimo rilascio le sole rettifiche locali successive al push del titolare |
+| GTM Live | Versione2, LORUNI - Consent Mode v2 + GA4 - v1.0, 13:56:04 CET | UI Versioni, Tag Assistant e collector Google reali | verificato | Pubblicato su autorizzazione, dettagli nel rapporto tecnico | Ripetere collaudo se cambiano tag, destinazioni o consensi |
+| Dati automatici / parametri GA4 nel contenitore | Raccolta automatica dati utente e sei rilevamenti eventi disabilitati; send_page_view true, allow_* false con valori booleani | Export workspace e configurazione pubblicata | verificato | Corrette impostazioni prima di Live | Impostazioni pubblicitarie della proprietà ancora da riconciliare |
+| Cookie GA4 dopo Live | _ga e _ga_M783ZW5QCD, .loruni.it, /, circa400giorni in Chromium, Lax, Secure assente | Browser pulito, rete reale Live; JSON sanitizzato | verificato | Inventario e analyticsCookieLifetime compilati | Valutare flag Secure e ricontrollare dopo modifiche, senza generalizzare la durata ad altri browser |
+| Vercel statistiche | Web Analytics incluso abilitato; script e POST view/vitals HTTP200 dopo Statistiche, dashboard con dati | Dashboard progetto e prova Chromium headed con limite webdriver documentato | verificato | Integrazione gated distribuita dal titolare; stato attivo nelle informative locali | Retention, ruoli/accordi e compatibilità Hobby ancora aperti |
+| Collaudo dopo a2aedca | Dieci scenari GA4 Live, navigazione/mobile e revoca multitab PASS | JSON misurazione e navigazione aggiornati alle17:10UTC dell’8 novembre | verificato | Ripetizione sul deployment effettivo con CMP2, nessun doppio page_view osservato | Nessuna certificazione per ogni possibile browser, URL o condizione di rete |
+
+## Registro storico dei riscontri prima di Live
 
 | Informazione | Valore / riscontro | Fonte | Stato | Modifica eseguita | Azione residua |
 | --- | --- | --- | --- | --- | --- |

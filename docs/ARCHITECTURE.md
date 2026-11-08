@@ -1,5 +1,7 @@
 # Architettura — 2026-11-05
 
+Stato finale8novembre: GTM Live2 pubblicato dall’agente su autorizzazione; titolare ha pubblicato a2aedca su Vercel, quindi SDK e CMP revisione2 online. Web Analytics abilitato nel piano incluso; collector Web Analytics/Speed Insights HTTP200 e dashboard con dati. Fonti, limiti e distinzione fra precedente audit read-only e stato attuale in GTM-PRODUCTION-VERIFICATION.md. Restano da rilasciare le ultime sole rettifiche informative/report successivi al push.
+
 Audit 2026-11-08: pagine legali già pubblicate dal titolare, configurazione ed evidenze centralizzate in legal-config.ts. Nuova richiesta Vercel Web Analytics/Speed Insights implementata localmente in vercel-statistics.ts (SDK ufficiali generici, import dinamici dopo consenso Statistiche, beforeSend, revoca prima del reload); revisione CMP2. Consent Bridge e consent-mode.ts invariati. I riferimenti “nessun servizio Vercel statistico” e “revisione invariata” più sotto descrivono lo snapshot precedente. Stato completo e limiti contrattuali/account in PRIVACY-AUDIT.md; nessun deploy automatico.
 
 Nuovo repository `loruni-website`, Vite + React + TypeScript. Entry `src/main.tsx`, schermata iniziale `src/App.tsx`. `StrictMode` rimane attivo. Tailwind usa il plugin Vite ufficiale e un import CSS v4; nessuna configurazione PostCSS o Tailwind v3 sovrapposta.

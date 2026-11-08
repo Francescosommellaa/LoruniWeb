@@ -50,3 +50,6 @@ Screenshot e script browser una tantum in `output/playwright/` (ignorati da Git)
 # Aggiornamento 8 novembre 2026 — revisione2
 
 Nuovi servizi Vercel autorizzati dal titolare, gated da Statistiche: vedere [PRIVACY-AUDIT.md](PRIVACY-AUDIT.md) e [LEGAL-PAGES.md](LEGAL-PAGES.md) per fatti account, prove correnti e limiti. Le prove storiche seguenti riguardano revisione1 e precedono gli SDK Vercel. Nessuna nuova attestazione di Tag Assistant remoto o ingestione Vercel derivata dai soli test locali.
+# Collaudo finale produzione — 8 novembre 2026
+
+GTM Live2 pubblicato; a2aedca distribuito dal titolare con CMP2 e SDK Vercel. Gate Statistiche e collector reali verificati, dashboard con dati; report e limiti in [GTM-PRODUCTION-VERIFICATION.md](GTM-PRODUCTION-VERIFICATION.md). Nessun deploy sito eseguito dall’agente. Le prove storiche sotto restano datate al relativo snapshot.

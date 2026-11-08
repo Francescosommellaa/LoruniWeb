@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-08T12:56:11.594Z",
+  "date": "2026-11-08T17:10:43.808Z",
   "mode": "live",
   "base": "https://loruni.it",
   "scenarios": [
@@ -29,7 +29,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:16.000Z",
+          "expires": "2027-05-09T17:10:51.000Z",
           "secure": true,
           "sameSite": "Lax"
         }
@@ -55,7 +55,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:21.000Z",
+          "expires": "2027-05-09T17:10:56.000Z",
           "secure": true,
           "sameSite": "Lax"
         }
@@ -94,7 +94,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:26.000Z",
+          "expires": "2027-05-09T17:11:01.000Z",
           "secure": true,
           "sameSite": "Lax"
         },
@@ -102,7 +102,7 @@
           "name": "_ga_M783ZW5QCD",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:26.370Z",
+          "expires": "2027-12-13T17:11:01.297Z",
           "secure": false,
           "sameSite": "Lax"
         },
@@ -110,7 +110,7 @@
           "name": "_ga",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:26.370Z",
+          "expires": "2027-12-13T17:11:01.298Z",
           "secure": false,
           "sameSite": "Lax"
         }
@@ -145,7 +145,7 @@
           "name": "_ga_M783ZW5QCD",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:26.370Z",
+          "expires": "2027-12-13T17:11:01.297Z",
           "secure": false,
           "sameSite": "Lax"
         },
@@ -153,7 +153,7 @@
           "name": "_ga",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:26.370Z",
+          "expires": "2027-12-13T17:11:01.298Z",
           "secure": false,
           "sameSite": "Lax"
         },
@@ -161,7 +161,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:27.000Z",
+          "expires": "2027-05-09T17:11:02.000Z",
           "secure": true,
           "sameSite": "Lax"
         }
@@ -198,7 +198,7 @@
           "name": "_ga",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:31.350Z",
+          "expires": "2027-12-13T17:11:06.295Z",
           "secure": false,
           "sameSite": "Lax"
         },
@@ -206,7 +206,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:27.000Z",
+          "expires": "2027-05-09T17:11:02.000Z",
           "secure": true,
           "sameSite": "Lax"
         },
@@ -214,7 +214,7 @@
           "name": "_ga_M783ZW5QCD",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:31.350Z",
+          "expires": "2027-12-13T17:11:06.295Z",
           "secure": false,
           "sameSite": "Lax"
         }
@@ -253,7 +253,7 @@
           "name": "_ga",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:37.556Z",
+          "expires": "2027-12-13T17:11:12.568Z",
           "secure": false,
           "sameSite": "Lax"
         },
@@ -261,7 +261,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:27.000Z",
+          "expires": "2027-05-09T17:11:02.000Z",
           "secure": true,
           "sameSite": "Lax"
         },
@@ -269,7 +269,7 @@
           "name": "_ga_M783ZW5QCD",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:37.556Z",
+          "expires": "2027-12-13T17:11:12.568Z",
           "secure": false,
           "sameSite": "Lax"
         }
@@ -308,7 +308,7 @@
           "name": "_ga",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:44.218Z",
+          "expires": "2027-12-13T17:11:19.127Z",
           "secure": false,
           "sameSite": "Lax"
         },
@@ -316,7 +316,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:27.000Z",
+          "expires": "2027-05-09T17:11:02.000Z",
           "secure": true,
           "sameSite": "Lax"
         },
@@ -324,7 +324,7 @@
           "name": "_ga_M783ZW5QCD",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:44.218Z",
+          "expires": "2027-12-13T17:11:19.127Z",
           "secure": false,
           "sameSite": "Lax"
         }
@@ -352,7 +352,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:50.000Z",
+          "expires": "2027-05-09T17:11:25.000Z",
           "secure": true,
           "sameSite": "Lax"
         }
@@ -389,7 +389,7 @@
           "name": "loruni_consent",
           "domain": "loruni.it",
           "path": "/",
-          "expires": "2027-05-09T12:56:56.000Z",
+          "expires": "2027-05-09T17:11:30.000Z",
           "secure": true,
           "sameSite": "Lax"
         },
@@ -397,7 +397,7 @@
           "name": "_ga_M783ZW5QCD",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:56.255Z",
+          "expires": "2027-12-13T17:11:31.100Z",
           "secure": false,
           "sameSite": "Lax"
         },
@@ -405,7 +405,7 @@
           "name": "_ga",
           "domain": ".loruni.it",
           "path": "/",
-          "expires": "2027-12-13T12:56:56.255Z",
+          "expires": "2027-12-13T17:11:31.100Z",
           "secure": false,
           "sameSite": "Lax"
         }

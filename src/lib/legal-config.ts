@@ -3,7 +3,7 @@
 export const legalConfig = {
   updatedOn: '2026-11-08',
   displayDate: '8 novembre 2026',
-  version: '2026-11-08.2',
+  version: '2026-11-08.3',
   siteUrl: 'https://loruni.it',
   controller: {
     name: 'Francesco Sommella',
@@ -100,8 +100,8 @@ export const legalAudit = {
     status: 'verificato', source: 'GA4, Amministrazione → Raccolta dei dati / Stream di dati / Collegamenti Google Ads', checkedOn: '2026-11-08',
   },
   hosting: {
-    value: 'Il deployment di produzione verificato su Vercel distribuisce risorse statiche; nella scheda Resources non risultano Functions. Web Analytics e Speed Insights risultavano Not Enabled sul deployment esaminato. Questa versione del codice ne prepara l’attivazione dopo consenso, soggetta ad abilitazione Vercel e nuovo deploy.',
-    status: 'verificato', source: 'Vercel, loruni-website, deployment df448ac, Resources e Overview', checkedOn: '2026-11-08',
+    value: 'Vercel distribuisce le risorse del sito. Dopo il deployment a2aedca pubblicato dal titolare l’8 novembre 2026, Web Analytics è stato abilitato nel piano incluso e sono stati verificati gli endpoint reali di Web Analytics e Speed Insights. Entrambi si attivano esclusivamente con Statistiche accettate; le funzioni tecniche di hosting restano distinte dalla misurazione facoltativa.',
+    status: 'verificato', source: 'Vercel produzione a2aedca, dashboard e risposte HTTP200 dei collector; docs/GTM-PRODUCTION-VERIFICATION.md', checkedOn: '2026-11-08',
   },
   email: {
     value: 'I DNS pubblici del dominio indicano un MX su mx.loruni.it, SPF con include Aruba, un record DKIM sul selettore a1 e DMARC con p=none. L’instradamento è riconducibile all’infrastruttura Aruba. Questo non prova dove siano conservati i messaggi, gli inoltri attivi, la firma dei messaggi effettivi o i tempi di conservazione. Il recapito Gmail utilizza inoltre il servizio di posta Google.',
@@ -109,7 +109,7 @@ export const legalAudit = {
   },
   vercelStatistics: {
     value: 'Questa versione integra Vercel Web Analytics per le visite e Speed Insights per le prestazioni, esclusivamente dopo consenso Statistiche. Secondo Vercel non usano cookie; ricevono dati della richiesta e dati tecnici come browser, dispositivo e area geografica, oltre alle pagine o alle metriche di prestazione. Il codice filtra gli URL ai tre percorsi pubblici conosciuti, senza query o frammenti, e non aggiunge eventi personalizzati. Il referrer e i metadati gestiti internamente dagli script restano soggetti al comportamento del fornitore.',
-    status: 'verificato', source: 'SDK ufficiali e src/lib/vercel-statistics.ts; documentazione Vercel; integrazione locale non ancora pubblicata', checkedOn: '2026-11-08',
+    status: 'verificato', source: 'SDK ufficiali, src/lib/vercel-statistics.ts, documentazione Vercel e prove produzione dopo deployment a2aedca', checkedOn: '2026-11-08',
   },
 } satisfies Record<string, LegalEvidence>
 
@@ -140,6 +140,6 @@ export const cookieInventory = [
     purpose: 'Conteggio delle visite e misurazione delle prestazioni; strumenti diversi dai cookie.',
     category: 'Statistiche', duration: 'Nessuna scadenza cookie; conservazione lato fornitore da confermare',
     origin: 'Script e endpoint sul dominio del sito, infrastruttura Vercel', consent: 'Richiesto in questa implementazione: Statistiche',
-    status: 'Integrati in questa versione locale; non attivi nel deployment pubblico esaminato. Nessun nuovo cookie previsto dalla documentazione Vercel; verifica rete dopo deploy necessaria.',
+    status: 'Attivi in produzione dopo consenso nel deployment a2aedca; endpoint di entrambi verificati con HTTP200. Nessun nuovo cookie osservato nelle prove.',
   },
 ]

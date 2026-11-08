@@ -28,7 +28,7 @@ const sections: LegalSection[] = [
   },
   {
     id: 'inventario', title: 'Inventario e stato di verifica', content: <>
-      <p>Il primo audit ha osservato solo il cookie tecnico. Dopo la pubblicazione GTM versione2 sono stati verificati anche i due cookie GA4 elencati, esclusivamente dopo consenso Statistiche. Gli strumenti Vercel aggiunti nel codice locale sono distinti dai cookie e richiedono ancora il rilascio del sito.</p>
+      <p>Il primo audit ha osservato solo il cookie tecnico. Dopo la pubblicazione GTM versione2 sono stati verificati anche i due cookie GA4 elencati, esclusivamente dopo consenso Statistiche. Gli strumenti Vercel sono ora distribuiti sul sito, sono distinti dai cookie e richiedono anch’essi Statistiche.</p>
       <p>Su schermi stretti puoi scorrere la tabella orizzontalmente per leggere tutte le colonne.</p>
       <div className="legal-table-scroll" role="region" aria-label="Inventario cookie, scorrimento orizzontale" tabIndex={0}>
         <table className="legal-table">
