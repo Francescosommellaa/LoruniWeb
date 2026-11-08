@@ -1,4 +1,4 @@
-import { legalConfig, legalDocuments, legalSources } from '../../lib/legal-config'
+import { legalAudit, legalConfig, legalDocuments, legalSources } from '../../lib/legal-config'
 import { showCookiePreferences } from '../../lib/cookie-consent'
 import { Confirmation, LegalLayout, type LegalSection } from './LegalLayout'
 
@@ -36,7 +36,8 @@ const sections: LegalSection[] = [
   {
     id: 'navigazione', title: 'Navigazione, funzionamento e sicurezza', content: <>
       <p>Vercel distribuisce le pagine e le risorse del sito. I dati della connessione sono necessari a ricevere e soddisfare la richiesta del browser; la piattaforma può trattare informazioni tecniche anche per protezione e diagnosi del servizio.</p>
-      <p>Il cookie tecnico ricorda la tua scelta sui consensi. Il font Manrope e i loghi sono serviti dal sito. Non sono stati rilevati Vercel Web Analytics o Speed Insights nelle risorse esaminate.</p>
+      <p>Il cookie tecnico ricorda la tua scelta sui consensi. Il font Manrope e i loghi sono serviti dal sito.</p>
+      <p>{legalAudit.hosting.value}</p>
       <Confirmation value={confirmations.technicalLegalBasis} missing="base giuridica GDPR dei trattamenti tecnici e di sicurezza e, se invocato, lo specifico interesse legittimo" />
     </>,
   },
@@ -44,6 +45,7 @@ const sections: LegalSection[] = [
     id: 'contatti', title: 'Informazioni che scegli di inviarci', content: <>
       <p>Il sito attuale non contiene moduli, account, newsletter, prenotazioni o acquisti. L’uso dei recapiti è facoltativo: un’email o una telefonata comportano la comunicazione dei dati necessari a gestire la richiesta.</p>
       <p>Non inviare informazioni sensibili o documenti non necessari. I collegamenti email e telefono aprono gli strumenti del tuo dispositivo; non inviano messaggi automaticamente.</p>
+      <p>{legalAudit.email.value}</p>
       <Confirmation value={confirmations.emailProviders} missing="servizi che ricevono e conservano le comunicazioni, incluso l’instradamento della casella ciao@loruni.it" />
     </>,
   },
@@ -52,7 +54,7 @@ const sections: LegalSection[] = [
       <dl className="legal-definitions">
         <dt>Fornire le pagine, ricordare la scelta e proteggere il servizio</dt>
         <dd>Trattamenti tecnici distinti dalle statistiche. Il consenso ai cookie facoltativi non è la loro base universale. La base GDPR specifica deve essere confermata dal titolare; il cookie strettamente necessario non richiede il consenso previsto per i tracciatori facoltativi.</dd>
-        <dt>Analizzare l’utilizzo del sito con Google Analytics 4</dt>
+        <dt>Analizzare visite e prestazioni con Google Analytics 4 e gli strumenti Vercel</dt>
         <dd>Solo previa scelta della categoria Statistiche: consenso, articolo 6, paragrafo 1, lettera a), GDPR. Non è necessario per leggere le pagine.</dd>
         <dt>Gestire le richieste inviate ai recapiti</dt>
         <dd><Confirmation value={confirmations.contactLegalBasis} missing="base giuridica appropriata alle richieste effettivamente gestite" /></dd>
@@ -63,14 +65,17 @@ const sections: LegalSection[] = [
   {
     id: 'statistiche', title: 'Statistiche e Google Tag Manager', content: <>
       <p>Il sito integra Google Tag Manager (GTM-TDJ3BSZL) per gestire i tag e predispone Google Analytics 4 (G-M783ZW5QCD) con Consent Mode v2. Il contenitore viene caricato solo dopo consenso a Statistiche o Marketing; la sola categoria Marketing non autorizza Analytics.</p>
-      <p>La configurazione di collaudo comunicata dal titolare disabilita Google Signals e personalizzazione pubblicitaria. La pubblicazione definitiva del contenitore è separata: nell’audit pubblico dell’8 novembre 2026 è stato osservato GTM dopo il consenso, ma non traffico Analytics né cookie GA4.</p>
+      <p>{legalAudit.google.value}</p>
+      <p>{legalAudit.production.value}</p>
+      <p>{legalAudit.vercelStatistics.value}</p>
+      <p>Approfondimenti: <a href={legalSources.vercelAnalytics}>dati Web Analytics</a> e <a href={legalSources.vercelSpeed}>dati Speed Insights</a>. I dati statistici descrivono il solo pubblico che acconsente; le prestazioni possono essere misurate dal momento del consenso.</p>
       <p>Google Ads e Meta Pixel non risultano attivi. Le categorie Preferenze e Marketing non hanno, oggi, servizi facoltativi collegati dal sito. Non sono previsti processi decisionali automatizzati con effetti giuridici o analogamente significativi.</p>
     </>,
   },
   {
     id: 'destinatari', title: 'Fornitori e destinatari', content: <>
       <ul>
-        <li>Vercel, per hosting e distribuzione delle risorse, con i dati tecnici necessari alla connessione.</li>
+        <li>Vercel, per hosting e distribuzione delle risorse; dopo il consenso anche per Web Analytics e Speed Insights quando abilitati.</li>
         <li>Google, per Tag Manager dopo il consenso pertinente e per Analytics quando è autorizzato e attivo.</li>
         <li>I fornitori di posta e telefonia coinvolti se utilizzi i recapiti di contatto.</li>
       </ul>
@@ -90,6 +95,8 @@ const sections: LegalSection[] = [
       <p>Il cookie di consenso rimane sul dispositivo per 182 giorni dalla scelta o dall’ultima modifica, salvo cancellazione anticipata. La durata dei cookie è distinta dalla conservazione dei dati presso i fornitori.</p>
       <Confirmation value={confirmations.hostingRetention} missing="periodi o criteri di conservazione dei dati di navigazione e dei log, comprese eventuali copie o esportazioni" />
       <Confirmation value={confirmations.analyticsRetention} missing="conservazione dei dati Analytics impostata nella proprietà e delle eventuali esportazioni" />
+      <p>La <a href={legalSources.googleRetention}>conservazione GA4</a> è distinta dalla scadenza dei cookie. Per Vercel, la finestra documentata di un’ora dei Runtime Logs su Hobby riguarda la consultazione di quei log: non rappresenta la conservazione complessiva di dati tecnici, backup o altri registri.</p>
+      <Confirmation value={confirmations.vercelStatisticsRetention} missing="conservazione effettiva di Web Analytics e Speed Insights, dati aggregati ed eventuali esportazioni nel piano e negli accordi applicabili" />
       <Confirmation value={confirmations.contactRetention} missing="periodi o criteri per email, telefonate e richieste privacy" />
     </>,
   },

@@ -1,5 +1,7 @@
 # Architettura — 2026-11-05
 
+Audit 2026-11-08: pagine legali già pubblicate dal titolare, configurazione ed evidenze centralizzate in legal-config.ts. Nuova richiesta Vercel Web Analytics/Speed Insights implementata localmente in vercel-statistics.ts (SDK ufficiali generici, import dinamici dopo consenso Statistiche, beforeSend, revoca prima del reload); revisione CMP2. Consent Bridge e consent-mode.ts invariati. I riferimenti “nessun servizio Vercel statistico” e “revisione invariata” più sotto descrivono lo snapshot precedente. Stato completo e limiti contrattuali/account in PRIVACY-AUDIT.md; nessun deploy automatico.
+
 Nuovo repository `loruni-website`, Vite + React + TypeScript. Entry `src/main.tsx`, schermata iniziale `src/App.tsx`. `StrictMode` rimane attivo. Tailwind usa il plugin Vite ufficiale e un import CSS v4; nessuna configurazione PostCSS o Tailwind v3 sovrapposta.
 
 `src/components/Brand.tsx` è l'unico selettore degli asset del marchio. `Logo/` conserva gli originali; `scripts/brand-assets.mjs` genera i derivati in `public/brand/` senza cambiare i path SVG. Il manifest `docs/brand-assets.json` conserva mapping e SHA256 degli originali. Le immagini usano dimensioni intrinseche per riservare spazio. Il font Manrope è locale e mantiene la propria licenza nel pacchetto Fontsource.

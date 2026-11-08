@@ -1,6 +1,16 @@
 # Informative Privacy e Cookie — 8 novembre 2026
 
-Stato: **implementazione tecnica locale completata; contenuti in verifica, non ancora pronti per la pubblicazione definitiva**. Nessun deploy, commit, push o modifica GTM eseguito. Checkout iniziale pulito, base `61724f2` su `main`. Dominio `https://loruni.it`, hosting Vercel confermato da utente e risposte HTTP.
+Stato corrente: **pagine già pubblicate tecnicamente dal titolare; contenuti ancora incompleti per approvazione definitiva**. Audit dell’8 novembre e nuova integrazione locale Vercel in [PRIVACY-AUDIT.md](PRIVACY-AUDIT.md), che sostituisce i riscontri precedenti sotto quando aggiornati. Base audit `df448ac` pulita. Nessun deploy, commit, push o modifica remota eseguiti dall’agente.
+
+Autorizzazione successiva: eseguite correzioni GTM e pubblicata Live versione2 alle13:56:04CET; [rapporto](GTM-PRODUCTION-VERIFICATION.md). GA4 effettivamente attivo dopo Statistiche, cookie _ga e _ga_M783ZW5QCD osservati con circa400giorni in Chromium/rinnovo; inventario aggiornato localmente. Non erano richiesti deploy del sito per GTM. L’affermazione precedente “nessuna modifica remota” descrive solo la fase read-only dell’audit.
+
+Aggiornamento corrente: configurazione GA4 letta dall’account (eventi2mesi, utenti14mesi/reset attivo, Signals e misurazione avanzata off, personalizzazione proprietà consentita307/307: discrepanza da risolvere). DNS dominio riconducibili ad Aruba, DKIM a1 pubblicato, DMARC p=none; account/inoltri/retention da confermare. Dashboard Vercel verificata, Hobby, asset statici, servizi statistici Not Enabled nel deployment auditato. I precedenti limiti del connettore non impediscono questi nuovi riscontri browser.
+
+Su successiva richiesta esplicita del titolare aggiunti gli SDK ufficiali Web Analytics2.0.1 e Speed Insights2.1.0, con gate Statistiche, filtro invii e revoca, senza dipendenze di framework. `src/lib/vercel-statistics.ts`; callback CMP prima del bridge; revisione2 per nuovi servizi. Nessun nuovo cookie introdotto dal codice; documentazione Vercel descrive i due servizi senza cookie. Conservazione/ruoli/contratti non automaticamente confermati. `approvedForPublication:false` e noindex invariati. L’abilitazione dashboard e il deploy rimangono da eseguire manualmente dopo revisione, come dettagliato nel rapporto.
+
+## Snapshot della prima implementazione (precedente all’audit corrente)
+
+Prove ripetute sulla versione locale aggiornata: `pnpm check` PASS; Chromium pagine dirette/refresh/HTML senza JS, footer/banner, Indietro/Avanti/nuova scheda, rifiuto persistente revisione2; responsive320/390/810/1440 senza overflow, focus/tastiera, reduced motion iniziale e live, consenso scaduto, revoca multitab e fallback focus: PASS. Console/errori applicativi assenti nei test. Gate Vercel con SDK ufficiali e script collector simulati: prima visita/rifiuto/Preferenze/Marketing senza script, Statistiche/tutti due script unici, ripristino, filtro URL e percorsi, filtro null all’uscita dopo revoca, revisione1 invalidata: PASS. Collector simulati non dimostrano ingestione reale Vercel; nessun test touch fisico, screen reader o cross-browser.
 
 ## Pagine, struttura e configurazione
 

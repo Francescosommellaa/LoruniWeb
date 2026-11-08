@@ -1,5 +1,11 @@
 # CookieConsent e Consent Mode — 2026-11-07
 
+## Stato corrente — audit 8 novembre 2026
+
+Successiva autorizzazione eseguita: GTM **Live versione2**, pubblicata8novembre2026alle13:56:04CET, collaudo Preview e rete Live PASS. Stato, correzioni booleani/raccolte automatiche, inventario GA4 e checklist in [GTM-PRODUCTION-VERIFICATION.md](GTM-PRODUCTION-VERIFICATION.md). Pubblico ancora CMP revisione1; revisione2 e SDK Vercel restano modifiche locali non distribuite.
+
+La revisione corrente è **2**: richiesta successiva dell’utente integra Web Analytics e Speed Insights di Vercel nella categoria Statistiche. SDK generici ufficiali, dinamici e una sola volta, solo build produzione e consenso valido; filtro `beforeSend` e blocco immediato prima del reload alla revoca. Nessun GA4 diretto, nessun tag GTM modificato. Il bridge mantiene contratto/ordine originali; Vercel non usa cookie_consent_update come trigger e non aggiunge pageview GA4. Fonti, audit pubblico precedente, nuove prove e attivazione manuale in [PRIVACY-AUDIT.md](PRIVACY-AUDIT.md). Le righe seguenti sono lo snapshot storico revisione1; non sono lo stato dei nuovi servizi.
+
 Aggiornamento 2026-11-08: il sito è online su Vercel; l’utente conferma Consent Bridge configurato e test Preview superati, con pubblicazione GTM separata. Le pagine Privacy/Cookie sono ora implementate localmente e collegate alla CMP/footer, ma restano informazioni di trattamento da confermare. Revisione 1 e bridge invariati; sulle informative niente apertura automatica del banner, nessun consenso implicito. Stato e procedura corrente in [LEGAL-PAGES.md](LEGAL-PAGES.md). Le prove del 7 novembre sotto restano riferite al loro snapshot.
 
 Implementazione locale per `https://loruni.it`, CookieConsent **3.2.1** già installato, GTM **GTM-TDJ3BSZL**, GA4 **G-M783ZW5QCD**. Nessun Cookiebot, GA4 diretto, Meta Pixel, dipendenza aggiuntiva, deploy, commit/push o modifica remota del contenitore. Il checkout iniziale era pulito.
