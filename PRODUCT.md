@@ -28,4 +28,4 @@ GSAP per coreografie e scene scroll; Motion per feedback e stato discreto; React
 
 ## Open Decisions
 
-Pubblico principale, obiettivi di conversione, architettura delle pagine, contenuti definitivi, riferimenti visivi e hosting da definire nel brief del sito. Non inventare clienti, servizi, recensioni, contatti o numeri per colmare questi campi.
+Pubblico principale, obiettivi di conversione, architettura commerciale delle pagine, contenuti definitivi e riferimenti visivi da definire nel brief del sito. Hosting Vercel confermato il 2026-11-08; identità e recapiti del titolare confermati nella task informative e centralizzati in `src/lib/legal-config.ts`. Privacy/Cookie Policy implementate, ancora in revisione dei trattamenti prima della pubblicazione definitiva. Non inventare clienti, servizi, recensioni o altri dati per colmare i campi aperti.

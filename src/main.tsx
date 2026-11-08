@@ -1,16 +1,28 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { MotionProvider } from './components/MotionProvider'
 import './index.css'
 import 'vanilla-cookieconsent/dist/cookieconsent.css'
 import './styles/cookie-consent.css'
 import { initializeCookieConsent } from './lib/cookie-consent'
 import App from './App'
+import PrivacyPolicy from './pages/legal/PrivacyPolicy'
+import CookiePolicy from './pages/legal/CookiePolicy'
+import { getLegalDocument } from './lib/legal-config'
+import { applyLegalMetadata } from './lib/legal-metadata'
 
+const legalDocument = getLegalDocument(window.location.pathname)
+if (legalDocument) applyLegalMetadata(legalDocument)
 void initializeCookieConsent()
 
-createRoot(document.getElementById('root')!).render(
+const application = (
   <StrictMode>
-    <MotionProvider><App /></MotionProvider>
-  </StrictMode>,
+    <MotionProvider>
+      {legalDocument?.id === 'privacy' ? <PrivacyPolicy /> : legalDocument?.id === 'cookies' ? <CookiePolicy /> : <App />}
+    </MotionProvider>
+  </StrictMode>
 )
+
+const root = document.getElementById('root')!
+if (legalDocument && root.hasChildNodes()) hydrateRoot(root, application)
+else createRoot(root).render(application)

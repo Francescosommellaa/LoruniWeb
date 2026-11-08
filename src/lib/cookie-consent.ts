@@ -1,5 +1,6 @@
 import * as CookieConsent from 'vanilla-cookieconsent'
 import { syncGoogleConsent, type ConsentSelection } from './consent-mode'
+import { getLegalDocument, legalLinksHtml } from './legal-config'
 
 // Increment when purposes/vendors change; update the copy and inventory too.
 export const CONSENT_REVISION = 1
@@ -71,6 +72,8 @@ export function initializeCookieConsent(): Promise<void> {
   // Outside React effects, with a cached promise: StrictMode cannot double-run it.
   initialization ??= CookieConsent.run({
     mode: 'opt-in',
+    // Reading an information notice must not require a consent decision.
+    autoShow: !getLegalDocument(window.location.pathname),
     revision: CONSENT_REVISION,
     disablePageInteraction: false,
     hideFromBots: false,
@@ -132,6 +135,7 @@ export function initializeCookieConsent(): Promise<void> {
             showPreferencesBtn: 'Personalizza',
             acceptAllBtn: 'Accetta tutti',
             revisionMessage: 'Abbiamo aggiornato le finalità o i servizi. Ti chiediamo di scegliere di nuovo.',
+            footer: legalLinksHtml,
           },
           preferencesModal: {
             title: 'Le tue preferenze sui cookie',
@@ -165,8 +169,8 @@ export function initializeCookieConsent(): Promise<void> {
                 linkedCategory: 'marketing',
               },
               {
-                title: 'Informative in preparazione',
-                description: 'Questa è un’anteprima del sito. Le informative Privacy e Cookie complete devono essere pubblicate prima del lancio. Queste descrizioni spiegano le scelte disponibili e non sostituiscono le informative.',
+                title: 'Informative e diritti',
+                description: `Puoi consultare ${legalLinksHtml} senza accettare cookie facoltativi. Le pagine distinguono le informazioni confermate da quelle ancora in verifica. Aprire un collegamento non modifica la tua scelta.`,
               },
             ],
           },

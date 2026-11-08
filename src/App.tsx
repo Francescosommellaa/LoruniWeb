@@ -5,7 +5,7 @@ import { Brand } from './components/Brand'
 import { useReducedMotionPreference } from './components/MotionProvider'
 import { gsap, useGSAP } from './lib/gsap'
 import { motionTokens } from './lib/motion-tokens'
-import { showCookiePreferences } from './lib/cookie-consent'
+import { SiteFooter } from './components/SiteFooter'
 import './App.css'
 
 export default function App() {
@@ -63,13 +63,7 @@ export default function App() {
           </div>
         </section>
       </main>
-      <footer className="site-footer flex items-center justify-between gap-6">
-        <Brand variant="wordmark" tone="paper" className="footer-brand" />
-        <button type="button" className="cookie-preferences" onClick={showCookiePreferences} aria-haspopup="dialog">
-          Preferenze cookie
-        </button>
-        <span>Un nuovo inizio.</span>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

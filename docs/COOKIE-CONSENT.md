@@ -1,5 +1,7 @@
 # CookieConsent e Consent Mode — 2026-11-07
 
+Aggiornamento 2026-11-08: il sito è online su Vercel; l’utente conferma Consent Bridge configurato e test Preview superati, con pubblicazione GTM separata. Le pagine Privacy/Cookie sono ora implementate localmente e collegate alla CMP/footer, ma restano informazioni di trattamento da confermare. Revisione 1 e bridge invariati; sulle informative niente apertura automatica del banner, nessun consenso implicito. Stato e procedura corrente in [LEGAL-PAGES.md](LEGAL-PAGES.md). Le prove del 7 novembre sotto restano riferite al loro snapshot.
+
 Implementazione locale per `https://loruni.it`, CookieConsent **3.2.1** già installato, GTM **GTM-TDJ3BSZL**, GA4 **G-M783ZW5QCD**. Nessun Cookiebot, GA4 diretto, Meta Pixel, dipendenza aggiuntiva, deploy, commit/push o modifica remota del contenitore. Il checkout iniziale era pulito.
 
 ## Comportamento del sito
@@ -90,9 +92,9 @@ La modalità Basic completa è **da confermare con questo audit e collaudo del c
 
 ## Informative e attività prima della pubblicazione
 
-Nel repository iniziale non esistono Privacy Policy, Cookie Policy, routing legale o dati del titolare confermati. Non sono stati inventati né creati link a pagine inesistenti. Il pannello dichiara che le informative sono in preparazione; questo stato è adatto soltanto all'anteprima.
+Nel repository iniziale del 7 novembre mancavano Privacy/Cookie Policy e dati del titolare. L’8 novembre sono stati aggiunti `/privacy-policy` e `/cookie-policy`, dati del titolare confermati, routing e link nel footer, banner e pannello. Le pagine sono leggibili senza consenso e senza JavaScript nella build. La sezione “Informative in preparazione” è sostituita dai collegamenti reali; nessuna revisione del consenso è stata incrementata per questi link.
 
-Prima del lancio servono: dati reali del titolare e contatti privacy; finalità e basi giuridiche; fornitori/ruoli, destinazioni collegate, trasferimenti e garanzie applicabili; durate reali di cookie e conservazione dati Analytics, diritti e modalità di esercizio; elenco effettivo dei cookie/servizi dopo audit GTM, eventuali obblighi di prova/registrazione del consenso e relativa soluzione. Fare validare le informative da chi segue la privacy, pubblicare le pagine reali, collegarle dal footer e dal pannello, aggiornare il testo “informative in preparazione”. Verificare la corretta configurazione GA4 (Signals, retention, collegamenti, raccolte automatiche). La sola memoria nel browser non è un registro server dei consensi. Nessuna certificazione o dichiarazione automatica di conformità legale.
+Prima della pubblicazione definitiva restano da confermare basi giuridiche tecniche/contatti, conservazione, ruoli e contratti dei fornitori, trasferimenti, eventuale DPO e cookie GA4 dopo pubblicazione GTM. L’elenco campo per campo, le fonti e le prove sono in [LEGAL-PAGES.md](LEGAL-PAGES.md). Le pagine restano in stato di verifica e noindex. La sola memoria nel browser non è un registro server dei consensi; nessuna dichiarazione automatica di conformità legale.
 
 ## Fonti ufficiali consultate
 

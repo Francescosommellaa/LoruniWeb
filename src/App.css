@@ -19,6 +19,8 @@ h1 > span { display: block; }
 .footer-brand { width: 88px; height: auto; }
 .site-footer { flex-wrap: wrap; }
 .cookie-preferences { min-height: 44px; padding: 0.5rem 0; border: none; background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
 
 @media (max-width: 760px) {
   .site-header { padding-block: 1.25rem; }

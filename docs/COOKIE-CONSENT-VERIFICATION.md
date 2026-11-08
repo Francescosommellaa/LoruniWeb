@@ -1,5 +1,7 @@
 # Verifica locale del consenso — 2026-11-07
 
+Aggiornamento 2026-11-08: le prove dell’integrazione delle informative e l’audit pubblico corrente sono in [LEGAL-PAGES.md](LEGAL-PAGES.md). Bridge/Consent Mode e revisione 1 sono preservati. L’utente conferma il collaudo Preview GTM successivo a questo rapporto, con pubblicazione separata; non è una nuova attestazione Tag Assistant di questa task.
+
 Ambiente: Windows, Node 24.13.1, pnpm 11.24.0, repository `A:/Loruni`. Browser Chromium tramite ECC Chrome DevTools e motore Playwright già disponibile, senza installazioni nel progetto. Dev Vite `127.0.0.1:5173` con React StrictMode e build preview `127.0.0.1:4173`. Nessuna pubblicazione o modifica GTM remota.
 
 ## Controlli ripetibili
@@ -44,4 +46,4 @@ Screenshot e script browser una tantum in `output/playwright/` (ignorati da Git)
 - Bridge non ancora installato: nessun `cookie_consent_ready` remoto atteso. Numero effettivo di page_view, consenso aggiuntivo GA4, semantica dell'API nativa e permessi sandbox devono essere verificati dopo la configurazione con Tag Assistant. In locale sono verificati l'emissione singola degli update, il singolo loader e l'assenza di misurazioni prima del consenso negli scenari osservati.
 - Non eseguiti: collaudo `loruni.it` in HTTPS, cookie Secure sul dominio/parent `.loruni.it`, tag pubblicitari reali, tutte le versioni/browser, touch fisico, screen reader o certificazione WCAG. Non è una dichiarazione di conformità privacy.
 - Cookie di altri domini/HttpOnly, dati già trasmessi, altri storage e servizi futuri richiedono inventario/gestione specifici. BroadcastChannel sincronizza le schede della stessa origine; nei browser senza supporto il controllo avviene su focus/ritorno visibile. Non è una sincronizzazione tra host diversi o dispositivi. Nessuna pretesa di cancellazione retroattiva o di registro server dei consensi.
-- Privacy Policy e Cookie Policy ancora assenti: requisiti e procedura GTM esatti in [COOKIE-CONSENT.md](COOKIE-CONSENT.md). Nessun deploy/commit/push autorizzato o eseguito.
+- Limite dello snapshot 2026-11-07: Privacy/Cookie Policy assenti. Superato dall’implementazione locale del 2026-11-08, ancora in revisione dei dati di trattamento: [LEGAL-PAGES.md](LEGAL-PAGES.md). Nessun deploy/commit/push eseguito da queste task.

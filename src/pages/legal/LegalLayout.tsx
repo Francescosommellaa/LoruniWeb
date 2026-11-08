@@ -1,0 +1,59 @@
+import type { ReactNode } from 'react'
+import { Brand } from '../../components/Brand'
+import { SiteFooter } from '../../components/SiteFooter'
+import { legalConfig, legalPagesAreComplete, type LegalDocument } from '../../lib/legal-config'
+import '../../App.css'
+import './legal.css'
+
+export interface LegalSection {
+  id: string
+  title: string
+  content: ReactNode
+}
+
+export function Confirmation({ value, missing }: { value: string | null; missing: string }) {
+  return <p className={!value ? 'legal-pending' : undefined}>{value || `Da confermare: ${missing}.`}</p>
+}
+
+export function LegalLayout({ document, sections }: { document: LegalDocument; sections: LegalSection[] }) {
+  return (
+    <div className="site-shell legal-shell">
+      <a className="skip-link" href="#main">Vai al contenuto</a>
+      <header className="site-header flex items-center justify-between gap-6">
+        <a className="brand-home" href="/" aria-label="Loruni — pagina iniziale">
+          <Brand variant="full" decorative className="header-brand" />
+        </a>
+        <a className="legal-home" href="/">Torna al sito</a>
+      </header>
+      <main id="main" className="legal-main" tabIndex={-1}>
+        <div className="legal-heading">
+          <p className="legal-eyebrow">Informazioni legali</p>
+          <h1>{document.title}</h1>
+          <p className="legal-intro">{document.description}</p>
+          <p className="legal-date">Aggiornamento: <time dateTime={legalConfig.updatedOn}>{legalConfig.displayDate}</time></p>
+        </div>
+        {!legalPagesAreComplete && (
+          <aside className="legal-review" aria-labelledby="legal-review-title">
+            <h2 id="legal-review-title">Versione in verifica</h2>
+            <p>I dati del titolare sono confermati. Restano da completare basi giuridiche dei trattamenti tecnici e dei contatti, conservazione, ruoli dei fornitori e trasferimenti. Questa versione è disponibile per la verifica e non è ancora completa per la pubblicazione definitiva.</p>
+          </aside>
+        )}
+        <div className="legal-grid">
+          <nav className="legal-toc" aria-label={`Indice ${document.title}`}>
+            <p>In questa pagina</p>
+            <ol>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
+          </nav>
+          <article className="legal-body" aria-label={document.title}>
+            {sections.map((section, index) => (
+              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+                <h2 id={`${section.id}-title`}>{index + 1}. {section.title}</h2>
+                {section.content}
+              </section>
+            ))}
+          </article>
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  )
+}

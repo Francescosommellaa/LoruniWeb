@@ -31,6 +31,9 @@
   --cc-toggle-readonly-knob-bg: #fff;
   --cc-toggle-readonly-knob-icon-color: var(--color-ink);
   --cc-overlay-bg: rgb(23 23 23 / 35%);
+  --cc-footer-bg: #f0f0f0;
+  --cc-footer-color: var(--color-muted);
+  --cc-footer-border-color: #d4d4d4;
 }
 
 #cc-main .cm { max-width: 36rem; border: 1px solid #d4d4d4; box-shadow: 0 12px 48px rgb(23 23 23 / 12%); }
@@ -43,6 +46,7 @@
 #cc-main .pm__close-btn { min-width: 44px; min-height: 44px; }
 #cc-main :is(button, a):focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
 #cc-main .section__toggle:focus-visible ~ .toggle__icon { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+#cc-main .cm__footer a, #cc-main .pm__section-desc a { display: inline-block; min-height: 24px; padding-block: 0.25rem; text-decoration: underline; }
 
 @media (max-width: 640px) {
   #cc-main .cm .cm__btns .cm__btn-group { display: grid !important; grid-template-columns: 1fr; }

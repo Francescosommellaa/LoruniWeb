@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-`pnpm build` genera `dist/`; `pnpm preview` serve la build. Nessun deploy è configurato. La schermata iniziale è un punto di partenza, non il sito completo né una direzione visiva finale approvata.
+`pnpm build` genera `dist/`, incluse le due informative statiche; `pnpm preview` serve la build. Hosting Vercel confermato l’8 novembre 2026, senza pubblicazioni automatiche eseguite da queste task. La schermata iniziale è un punto di partenza, non il sito completo né una direzione visiva finale approvata.
 
 ## Qualità
 
@@ -23,7 +23,7 @@ Esegue typecheck, lint dei sorgenti del progetto, controllo dei loghi, integrit�
 
 ## Consenso cookie
 
-CookieConsent 3.2.1 self-hosted con categorie facoltative opt-in, comando nel footer e Consent Mode v2. GTM si carica solo dopo consenso a Statistiche o Marketing. Prima del deploy completare manualmente il bridge e i controlli GA4 nel contenitore, le informative e il collaudo Tag Assistant: [guida esatta](docs/COOKIE-CONSENT.md), [prove locali e limiti](docs/COOKIE-CONSENT-VERIFICATION.md). `pnpm consent:check` esegue i soli test della logica, senza browser o rete.
+CookieConsent 3.2.1 self-hosted con categorie facoltative opt-in, comando nel footer e Consent Mode v2. GTM si carica solo dopo consenso a Statistiche o Marketing. L’utente conferma il collaudo Preview del bridge, con pubblicazione GTM separata. Le informative locali `/privacy-policy` e `/cookie-policy` sono collegate e leggibili senza consenso, ma restano in revisione: [dati mancanti, prove e deploy manuale](docs/LEGAL-PAGES.md). [Guida consenso](docs/COOKIE-CONSENT.md), [prove precedenti](docs/COOKIE-CONSENT-VERIFICATION.md). `pnpm consent:check` esegue i soli test della logica, senza browser o rete.
 
 ## Logo
 
