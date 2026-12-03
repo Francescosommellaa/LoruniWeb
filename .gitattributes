@@ -13,3 +13,8 @@
 *.jpg binary
 *.ico binary
 Logo/** -text
+# Preserve the original user-provided skill bytes, including line endings.
+.agents/skills/context-first-ux/** -text
+
+/.agents/skills/emil-design-eng/** -text
+*.zip binary

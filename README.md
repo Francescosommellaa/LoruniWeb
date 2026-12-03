@@ -1,6 +1,6 @@
 # Loruni website
 
-Nuovo avvio del sito Loruni: React, Vite, TypeScript strict, Tailwind CSS, GSAP e Motion. Repository privata `Francescosommellaa/loruni-website`.
+Nuovo avvio del sito Loruni: React, Vite, TypeScript strict, Tailwind CSS, GSAP e Motion. Repository privata `Francescosommellaa/LoruniWeb`.
 
 ## Avvio
 

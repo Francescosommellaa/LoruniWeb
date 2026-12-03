@@ -172,6 +172,49 @@
       "localAdjustments": [],
       "sha256": "7791d6f5bb0135dc5bb40d11b634e02452ec1edb62fb91731ce4f05083af1694",
       "files": 2
+    },
+    {
+      "name": "context-first-ux",
+      "source": {
+        "type": "user-package",
+        "path": ".agents/skill-references/context-first-ux-v1.0.0.zip",
+        "sha256": "8afcd76b4e772417bec7974b5bff323ec6661557017fb36fab23c8228f5670d6"
+      },
+      "hashEncoding": "raw",
+      "licenseStatus": "not-provided-by-user",
+      "requiredFiles": [
+        "evals/cases.json",
+        "evals/README.md",
+        "README.md",
+        "references/decisions.md",
+        "references/discovery.md",
+        "references/loruni-example.md",
+        "references/patterns.md",
+        "references/sources.md",
+        "references/templates.md",
+        "references/verification.md",
+        "SKILL.md"
+      ],
+      "localAdjustments": [],
+      "sha256": "18c434eeb69933bc678cbe57ac88264135de00cc8d84b138e8dc1e426f8263a1",
+      "files": 11
+    },
+    {
+      "name": "emil-design-eng",
+      "source": {
+        "type": "local-archive",
+        "path": ".agents/skill-references/local-emil-design-eng-2026-12-03.zip",
+        "sha256": "786fc6866a046e22055b2ab3ce55f0fdeb4bac8d9f4fce9069c8da7888706d94",
+        "origin": "Existing reviewed Codex installation, 2026-12-03; generated caches excluded."
+      },
+      "hashEncoding": "raw",
+      "licenseStatus": "not-declared-in-source",
+      "requiredFiles": [
+        "SKILL.md"
+      ],
+      "localAdjustments": [],
+      "sha256": "1b18c2f4941b741ca824dbb36aa995b3bc6e5cc7972bb158623085ed5910fe0a",
+      "files": 1
     }
   ]
 }

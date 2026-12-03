@@ -1,10 +1,12 @@
-# Loruni website — istruzioni operative
+# LoruniWeb — istruzioni operative
 
 ## Progetto corrente
 
-Dal 2026-11-05 `A:/Loruni` è un nuovo progetto, repository privata `Francescosommellaa/loruni-website`. L'utente ha svuotato la precedente app. La migrazione Framer e il suo catalogo sono storico: non ripristinarli o imporne font/componenti senza richiesta.
+Dal 2026-11-05 `A:/LoruniWeb` è un nuovo progetto, repository privata `Francescosommellaa/LoruniWeb`. L'utente ha svuotato la precedente app. La migrazione Framer e il suo catalogo sono storico: non ripristinarli o imporne font/componenti senza richiesta.
 
 Leggere `PRODUCT.md`, `DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/MOTION.md` e `docs/SKILLS.md` per il contesto corrente. Distinguere fatti confermati, implementazione provvisoria e proposte. Preservare lavoro locale e concorrente.
+
+Dal 3 dicembre 2026 la root è `A:/LoruniWeb` e il nome GitHub è `Francescosommellaa/LoruniWeb`. I vecchi nomi nei report datati restano storia. Le skill sono versionate in `.agents/skills/`, secondo l'alternativa richiesta dal titolare; non dipendono da una cartella centrale o da junction. Il Brain condiviso usa il perimetro MCP `web` per questo sito e `general` per informazioni di famiglia, senza importare contratti del gestionale.
 
 ## Brain Loruni
 
@@ -16,8 +18,12 @@ Salvare decisioni, prove, vincoli e questioni durevoli nella stessa task. Rilegg
 
 La richiesta dell'utente e questi vincoli prevalgono sui default delle skill. Leggere solo la skill pertinente, senza caricare tutti i framework insieme. Skill versionate in `.agents/skills/`; provenienza in `.agents/skills.lock.json`.
 
+Per progettazione, redesign, audit UX/UI e modifiche alle interazioni usare `context-first-ux` come riferimento metodologico principale: contesto reale, problema, alternative e accettazione. PRODUCT, DESIGN, contenuti confermati, brand e contratti Motion/GSAP restano autorevoli. Per difetti locali usare la modalità ridotta. Impeccable, Taste ed Emil Kowalski (`emil-design-eng`) sono complementari, da leggere soltanto quando utili. L'esempio Loruni incluso nella skill descrive il gestionale: non trasferirne al sito ruoli, dispositivi, token o funzionalità. Conservare gli originali e documentare separatamente le correzioni proposte e gli esiti delle valutazioni.
+
+- Contesto, progettazione, redesign, audit UX/UI e interazioni: `context-first-ux` prima delle scelte visive.
 - Nuova direzione visiva: `design-taste-frontend` come supporto, dopo aver chiarito il brief reale.
 - Critica, polish e hardening: `impeccable`, con il contesto di questo repository.
+- Dettagli di interazione e movimento utile: `emil-design-eng`, installata localmente come complemento.
 - Decisioni UX specifiche: `ui-ux-pro-max`, ricerca esplicita e verifica del risultato. Non copiare automaticamente il design system generato.
 - GSAP: skill ufficiali `gsap-core`, `gsap-react`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-performance` secondo necessità.
 - Motion: `motion-foundations` e `motion-patterns` ECC come riferimenti; `docs/MOTION.md` e i token reali del progetto prevalgono sugli import di esempio.

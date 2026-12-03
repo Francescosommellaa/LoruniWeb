@@ -14,7 +14,7 @@
     "privacy:check": "node --experimental-strip-types scripts/check-privacy.mjs",
     "brand:sync": "node scripts/brand-assets.mjs",
     "brand:check": "node scripts/brand-assets.mjs --check",
-    "skills:check": "node scripts/check-skills.mjs"
+    "skills:check": "node scripts/check-skills.mjs && node --test scripts/check-skills.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

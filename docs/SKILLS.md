@@ -1,8 +1,15 @@
 # Skill per Loruni — ricerca e setup del 2026-11-05
 
-14 skill sono installate nel progetto, con fonte e commit in `.agents/skills.lock.json`, licenze/notices conservati e hash dei contenuti verificabili con `pnpm skills:check`. Le installazioni globali preesistenti e il plugin ECC non sono stati sostituiti. Nessun hook o servizio esterno è stato attivato implicitamente.
+16 skill sono installate nel progetto, con fonti in `.agents/skills.lock.json`, licenze/notices forniti conservati e hash verificabili con `pnpm skills:check`. Le fonti Git mantengono il commit; il pacchetto utente `context-first-ux` conserva lo ZIP originale e il suo SHA-256. Le installazioni globali e il plugin ECC non sono stati sostituiti. Nessun hook o servizio esterno è stato attivato implicitamente.
 
-## Cosa emerge dai riscontri
+## Context-first UX — 3 dicembre 2026
+
+Il [contratto di integrazione](CONTEXT-FIRST-UX.md) descrive precedenza,
+complementi, provenienza e valutazioni. Context-first UX guida il metodo;
+Impeccable, Taste ed Emil restano complementari. Le regole del sito,
+brand originale, accessibilità e contratti Motion/GSAP restano autorevoli.
+
+## Riscontri storici della preparazione
 
 I commenti e gli issue sono esperienze individuali, non un benchmark comparativo o una garanzia di qualità. Stars e marketing non sono stati usati come misura di efficacia.
 
@@ -21,6 +28,8 @@ La scelta pratica è assegnare ruoli diversi alle skill e conservare le decision
 
 | Bisogno | Skill |
 | --- | --- |
+| Contesto, progettazione, redesign, audit UX/UI e interazioni | `context-first-ux`, riferimento metodologico principale |
+| Dettagli di interazione e movimento utile | `emil-design-eng`, complemento installato localmente |
 | Direzione visiva di una nuova pagina | `design-taste-frontend`, dopo il brief |
 | Critica, polish, hardening, controllo meccanico | `impeccable` |
 | Problema UX concreto / ricerca nei dati | `ui-ux-pro-max` |
@@ -67,3 +76,6 @@ Installazione eseguita con lo skill-installer Codex da revisioni GitHub fissate;
 Prima di aggiornare leggere upstream e differenze, conservare licenze/notices, verificare script e riferimenti, poi sigillare intenzionalmente con `node scripts/check-skills.mjs --seal`. Non eseguire `--seal` per nascondere un controllo fallito. Il normale check verifica, non aggiorna.
 
 Non sono stati aggiunti framework di video generativo, scroll smoothing, WebGL, shadcn o skill di backend senza un bisogno corrente. Gli strumenti browser disponibili nell'ambiente servono per verifiche concrete. La pagina iniziale non richiede una nuova suite frontend.
+
+Emil è ora installato localmente con snapshot originale. La libreria centrale
+sperimentale è stata rimossa; fonti e integrità restano versionate per progetto.
