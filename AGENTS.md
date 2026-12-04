@@ -31,6 +31,39 @@ Per progettazione, redesign, audit UX/UI e modifiche alle interazioni usare `con
 
 Usare le capacità ECC quando utili, senza applicare l'intero workflow. L'installazione di skill non autorizza hook, deploy, servizi esterni, scritture di memoria, creazione di agenti o wizard estranei al lavoro richiesto. Il bootstrap infrastrutturale non è una commissione per disegnare il sito completo: le decisioni di prodotto ancora aperte restano aperte. Il brief animato Loruni prevale sulle restrizioni stilistiche generiche di Taste; gli esempi Next.js delle skill non cambiano lo stack Vite.
 
+## Contract-First
+
+Prima di modificare comportamento, contratti o interazioni, cita la fonte
+corrente e stabilisci cosa deve essere osservabile. Usa le decisioni già
+approvate. Se manca una scelta rilevante o due fonti incompatibili cambiano
+l’esito, chiedi al founder solo quella decisione e lascia ferma la parte
+interessata. Per documentazione e correzioni banali basta la verifica mirata.
+
+Per cambiamenti a sorgenti o contratti, prepara prima dell’implementazione i
+trailer qui sotto dopo l’oggetto e una riga vuota nel messaggio Git. Passa il file a
+ `pnpm contract:check -- --preflight <file>`. Usa gli stessi trailer nel
+commit, incluso il messaggio finale di squash o merge se introduce cambiamenti protetti. `preserved` identifica un vincolo già valido. Per cambiare una
+decisione usa `approved` dopo la risposta del founder, cita l’approvazione
+nel trailer `Contract-Approval` e aggiorna la fonte canonica prima del
+codice. `pending` blocca anche il controllo automatico.
+
+```text
+Contract-Decision: preserved
+Contract-Source: PRODUCT.md
+Contract-Behavior: Risultato osservabile e stato vietato da esercitare
+Contract-Proof: scripts/check-consent.mjs
+```
+
+Ripeti i trailer Source, Behavior o Proof per i soli vincoli davvero toccati.
+La prova deve fallire ripristinando il difetto, o con una variante negativa
+equivalente. Per la UI usa l’interazione e l’esito percepibile sul dispositivo o
+viewport pertinente. Verifica inclusi ed esclusi, visibilità effettiva oltre al
+nome accessibile e conferme dalla fonte autorevole. Controlla i percorsi
+adiacenti di sicurezza, accessibilità e compatibilità che la modifica può
+alterare. Se manca una prova necessaria registra il limite e lascia la modifica
+fuori dalla consegna. L’automazione verifica riferimenti e decisioni dichiarate;
+la corrispondenza tra contratto, asserzioni e comportamento richiede revisione.
+
 ## Logo e UI
 
 `Logo/` contiene gli originali: preservarli. Usare `Brand` per logo completo, wordmark e simbolo. Non ridisegnare il marchio, non ricomporlo come testo, non deformarlo, non usare filtri di colore e non supporre trasparenza nei JPG. Derivati riproducibili con `pnpm brand:sync`, controllo `pnpm brand:check`; provenienza in `docs/brand-assets.json`.
