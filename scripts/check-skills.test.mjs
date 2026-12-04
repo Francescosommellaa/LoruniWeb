@@ -8,11 +8,11 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 function fixture(context) {
-  const directory = mkdtempSync(join(tmpdir(), 'loruni-website-skill-check-'))
+  const directory = mkdtempSync(join(tmpdir(), 'loruni-web-skill-check-'))
   context.after(() => {
     const target = realpathSync(directory)
     assert.equal(dirname(target), realpathSync(tmpdir()))
-    assert.ok(basename(target).startsWith('loruni-website-skill-check-'))
+    assert.ok(basename(target).startsWith('loruni-web-skill-check-'))
     rmSync(target, { recursive: true, force: true })
   })
   const manifest = JSON.parse(readFileSync(join(root, '.agents/skills.lock.json'), 'utf8'))
