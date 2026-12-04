@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-React, Vite, TypeScript, Tailwind CSS, GSAP e Motion, richiesti dall'utente il 2026-11-05. Repository privata `loruni-website`, cartella `A:/Loruni`, pnpm.
+React, Vite, TypeScript, Tailwind CSS, GSAP e Motion, richiesti dall'utente il 2026-11-05. Repository privata `Francescosommellaa/LoruniWeb`, cartella `A:/LoruniWeb`, pnpm.
 
 ## Product Purpose
 
@@ -26,7 +26,7 @@ File originali in `Logo/` (SVG, PNG, JPG e ICO). Nessun contenuto commerciale è
 
 ## Capabilities and Constraints
 
-GSAP per coreografie e scene scroll; Motion per feedback e stato discreto; React per markup e stato. Rispettare la preferenza reduced motion. Il Brain Loruni è accessibile solo via MCP. I vecchi contratti di migrazione Framer sono storia e non descrivono questo nuovo checkout.
+GSAP per coreografie e scene scroll; Motion per feedback e stato discreto; React per markup e stato. Rispettare la preferenza reduced motion. LoruniBrain è accessibile solo via MCP. I vecchi contratti di migrazione Framer sono storia e non descrivono questo nuovo checkout.
 
 ## Open Decisions
 

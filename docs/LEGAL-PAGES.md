@@ -131,7 +131,7 @@ Non sono prove di touch fisico, screen reader, tutti i browser, revisione legale
 
 1. Completare la checklist e la revisione privacy. Confermare nel proprio account quale progetto possiede `loruni.it`: il connettore di questa sessione non lo espone.
 2. Verificare impostazioni del progetto esistente: framework Vite, root della repository website, Node 24, install `pnpm install --frozen-lockfile`, build **`pnpm build`**, output **`dist`**. Non usare il solo `vite build`: salterebbe gli HTML legali. Conservare `vercel.json` nella root.
-3. Eseguire da `A:/Loruni` `pnpm check` e `pnpm preview`. Verificare `/privacy-policy` e `/cookie-policy` oltre alla home e agli asset.
+3. Eseguire da `A:/LoruniWeb` `pnpm check` e `pnpm preview`. Verificare `/privacy-policy` e `/cookie-policy` oltre alla home e agli asset.
 4. Creare prima un deployment Preview del progetto esistente. Se si usa la CLI già installata/autenticata, collegare consapevolmente la directory al progetto corretto con `vercel link`, poi `vercel` per la Preview. Nessuno di questi comandi è stato lanciato qui. In alternativa usare il flusso Git/Preview del progetto; un push su `main` potrebbe pubblicare automaticamente, quindi non usarlo come prova innocua.
 5. Sulla Preview aprire direttamente le due route e quelle con slash, fare refresh, nuova scheda e Indietro/Avanti. Controllare status 200, testo anche senza JS, asset, metadata, footer/banner, rifiuto e rete. Non dichiarare la prova di produzione sulla base della sola preview locale.
 6. Solo dopo approvazione pubblicare/promuovere il deployment verificato; se si usa la CLI, `vercel --prod` è l’azione di produzione da eseguire esplicitamente. Ripetere i controlli su `https://loruni.it/privacy-policy` e `/cookie-policy` in HTTPS.

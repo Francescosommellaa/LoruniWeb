@@ -1,6 +1,6 @@
-# Loruni website
+# LoruniWeb
 
-Nuovo avvio del sito Loruni: React, Vite, TypeScript strict, Tailwind CSS, GSAP e Motion. Repository privata `Francescosommellaa/LoruniWeb`.
+LoruniWeb è il sito pubblico di Loruni, separato dal gestionale interno LoruniApps. Stack: React, Vite, TypeScript strict, Tailwind CSS, GSAP e Motion. Repository privata `Francescosommellaa/LoruniWeb`.
 
 ## Avvio
 
@@ -38,8 +38,8 @@ La generazione mantiene invariati i path originali, adatta solo il canvas dei de
 
 ## Skill e contesto
 
-14 skill locali in `.agents/skills/`, fissate alle revisioni di `.agents/skills.lock.json`. Fonti, riscontri d'uso, comandi e limiti: [docs/SKILLS.md](docs/SKILLS.md). Le nuove skill sono rilevate dall'agente dal turno successivo; in questa task gli strumenti sono stati invocati direttamente.
+16 skill locali in `.agents/skills/`, fissate alle revisioni di `.agents/skills.lock.json`. Fonti, riscontri d'uso, comandi e limiti: [docs/SKILLS.md](docs/SKILLS.md). Le nuove skill sono rilevate dall'agente dal turno successivo; in questa task gli strumenti sono stati invocati direttamente.
 
-Leggere [AGENTS.md](AGENTS.md), [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md), [architettura](docs/ARCHITECTURE.md) e [motion](docs/MOTION.md). Il Brain Loruni mantiene la memoria tramite MCP. Le vecchie note sulla migrazione Framer sono storico, non l'implementazione di questo nuovo repository.
+Leggere [AGENTS.md](AGENTS.md), [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md), [architettura](docs/ARCHITECTURE.md) e [motion](docs/MOTION.md). LoruniBrain mantiene la memoria tramite MCP. Le vecchie note sulla migrazione Framer sono storico, non l'implementazione di questo nuovo repository.
 
-Pubblico, struttura delle pagine, copy definitivo, portfolio, contatti e hosting restano da definire nel brief del sito. Non sono stati inventati contenuti commerciali.
+Il brief commerciale resta aperto: pubblico, struttura delle pagine, copy definitivo, portfolio e recapiti pubblici da mostrare. L’hosting Vercel è già confermato. Per lo stato delle informative e le verifiche di pubblicazione, consultare [il documento dedicato](docs/LEGAL-PAGES.md).

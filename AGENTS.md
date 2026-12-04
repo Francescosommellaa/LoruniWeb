@@ -2,15 +2,15 @@
 
 ## Progetto corrente
 
-Dal 2026-11-05 `A:/LoruniWeb` è un nuovo progetto, repository privata `Francescosommellaa/LoruniWeb`. L'utente ha svuotato la precedente app. La migrazione Framer e il suo catalogo sono storico: non ripristinarli o imporne font/componenti senza richiesta.
+Il sito è ripartito il 5 novembre 2026 su richiesta del titolare. La migrazione Framer e il suo catalogo sono storico: non ripristinarli o imporne font/componenti senza richiesta.
 
 Leggere `PRODUCT.md`, `DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/MOTION.md` e `docs/SKILLS.md` per il contesto corrente. Distinguere fatti confermati, implementazione provvisoria e proposte. Preservare lavoro locale e concorrente.
 
 Dal 3 dicembre 2026 la root è `A:/LoruniWeb` e il nome GitHub è `Francescosommellaa/LoruniWeb`. I vecchi nomi nei report datati restano storia. Le skill sono versionate in `.agents/skills/`, secondo l'alternativa richiesta dal titolare; non dipendono da una cartella centrale o da junction. Il Brain condiviso usa il perimetro MCP `web` per questo sito e `general` per informazioni di famiglia, senza importare contratti del gestionale.
 
-## Brain Loruni
+## LoruniBrain
 
-Usare soltanto i tool MCP `loruni_brain` per il vault, mai filesystem o shell. All'inizio chiamare `get_task_context`, leggere le note pertinenti e verificare il repository corrente. Prima delle scritture chiamare anche `check_ui_task`: per task non UI dichiarare `not_applicable`.
+Usare soltanto i tool MCP `loruni_brain` per il vault `A:/LoruniBrain`, mai filesystem o shell. All'inizio chiamare `get_task_context`, leggere le note pertinenti e verificare il repository corrente. Prima delle scritture chiamare anche `check_ui_task`: per task non UI dichiarare `not_applicable`.
 
 Salvare decisioni, prove, vincoli e questioni durevoli nella stessa task. Rileggere prima di `write_file`, aggiornare `00_System/index.json` per nuove note; chiudere con `append_file` su `00_System/session-log.md` e rileggere. Non trasformare proposte in approvazioni. Nessun segreto o log grezzo. Se MCP manca, segnalare il blocco senza aggirarlo. La memoria globale Codex si modifica solo su richiesta esplicita.
 
