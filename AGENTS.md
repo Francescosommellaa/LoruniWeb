@@ -72,6 +72,21 @@ fallita, correggi il prodotto e riesegui prima lo stesso test invariato, poi
 i controlli pertinenti. Per una prova nuova di regressione, mostra anche che
 fallisce senza la correzione (o con una variante negativa equivalente).
 
+Questa regola vale **anche fuori da Git e dalla CI**: prove locali manuali,
+browser, script temporanei, test scritti durante la task e comandi di debug.
+Prima di modificare il prodotto, fissa la prova di accettazione: contesto,
+passaggi o comando, condizione osservabile e, per la UI, view, dispositivo
+o viewport e stato dell'interfaccia. Conserva nel resoconto l'esito iniziale
+e un riferimento riproducibile alla prova originale, anche se non versionata.
+
+In diagnosi puoi aggiungere prove diverse, ma etichettale come diagnostiche:
+non sostituiscono la prova originale e un loro PASS non chiude il lavoro.
+Se la prova originale non è ripetibile, dichiarala NON VERIFICATA e spiega
+cosa manca; non passare a una prova più facile. A fine task, confronta la prova
+prima/dopo e allega un riscontro pertinente (output, screenshot nel viewport
+stabilito o traccia), senza segreti. Se il criterio cambia dopo approvazione,
+riporta separatamente l'esito del criterio originale e quello del nuovo.
+
 Non cambiare, nemmeno temporaneamente, asserzioni, soglie, baseline/snapshot,
 mock, fixture, selettori o viewport per far sparire un fallimento. Non saltare
 test, ridurre copertura o suite, né usare retry o configurazioni che nascondono
