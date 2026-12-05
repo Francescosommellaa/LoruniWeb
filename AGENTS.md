@@ -64,6 +64,32 @@ alterare. Se manca una prova necessaria registra il limite e lascia la modifica
 fuori dalla consegna. L’automazione verifica riferimenti e decisioni dichiarate;
 la corrispondenza tra contratto, asserzioni e comportamento richiede revisione.
 
+### Integrità dei test: nessun PASS cambiando la prova
+
+Un test fallito resta fallito finché il prodotto non soddisfa lo stesso criterio.
+Riproduci con test, dati, ambiente e comando originali; identifica l'asserzione
+fallita, correggi il prodotto e riesegui prima lo stesso test invariato, poi
+i controlli pertinenti. Per una prova nuova di regressione, mostra anche che
+fallisce senza la correzione (o con una variante negativa equivalente).
+
+Non cambiare, nemmeno temporaneamente, asserzioni, soglie, baseline/snapshot,
+mock, fixture, selettori o viewport per far sparire un fallimento. Non saltare
+test, ridurre copertura o suite, né usare retry o configurazioni che nascondono
+l'esito. Per esempio, un'icona non visibile non supera il test solo perché
+il nodo esiste nel DOM: va verificata la visibilità effettiva nella stessa view.
+
+Se il test, la baseline o il criterio sembrano sbagliati o obsoleti, non
+modificarli in autonomia. Prima chiedi un'approvazione esplicita al founder:
+indica test, errore, fonte che dimostra cosa è sbagliato, diff proposto e
+quale garanzia resta. Un generico «sistema i test» non vale come approvazione
+di cambiare il criterio. Dopo l'approvazione tieni il cambio della prova
+separato e riesegui mostrando che il comportamento errato fallisce ancora.
+
+Nel resoconto indica comando e risultato reale: PASS, FAIL, SALTATO o NON
+ESEGUITO. Riporta anche eventuali esiti intermittenti e limiti di ambiente.
+Se il controllo necessario non passa, non segnare la correzione come verificata
+e non rilasciarla; prosegui solo con il lavoro indipendente.
+
 ## Logo e UI
 
 `Logo/` contiene gli originali: preservarli. Usare `Brand` per logo completo, wordmark e simbolo. Non ridisegnare il marchio, non ricomporlo come testo, non deformarlo, non usare filtri di colore e non supporre trasparenza nei JPG. Derivati riproducibili con `pnpm brand:sync`, controllo `pnpm brand:check`; provenienza in `docs/brand-assets.json`.
