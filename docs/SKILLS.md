@@ -15,7 +15,7 @@ I commenti e gli issue sono esperienze individuali, non un benchmark comparativo
 
 | Strumento | Fonte verificata e riscontro | Impiego nel progetto |
 | --- | --- | --- |
-| Taste 2.5 | [Sorgente](https://github.com/Leonxlnx/taste-skill). Include regole stilistiche, asset e strumenti browser. Un [issue d'uso](https://github.com/Leonxlnx/taste-skill/issues/173) mostra che la sola installazione non basta sempre a ottenere il comportamento atteso. | Supporto alla direzione visiva e al controllo delle soluzioni generiche, richiamato esplicitamente. Le sue regole di categoria non possono impedire il sito animato richiesto da Loruni. Non importare il suo starter HTML o un secondo motore motion sopra React/GSAP. |
+| Taste 2.5 | [Sorgente](https://github.com/Leonxlnx/taste-skill). Include regole stilistiche, asset e strumenti browser. Un [issue d'uso](https://github.com/Leonxlnx/taste-skill/issues/173) mostra che la sola installazione non basta sempre a ottenere il comportamento atteso. | Supporto alla direzione visiva e al controllo delle soluzioni generiche, selezionato quando il brief richiede direzione visiva. Le sue regole di categoria non possono impedire il sito animato richiesto da Loruni. Non importare il suo starter HTML o un secondo motore motion sopra React/GSAP. |
 | Impeccable 4.8 | [Sorgente](https://github.com/pbakaus/impeccable) e [release](https://github.com/pbakaus/impeccable/releases). Ci sono [raccomandazioni di utenti Codex](https://www.reddit.com/r/codex/comments/1tbcid3/what_ai_tools_do_you_guys_use_for_ui_design/), insieme a [segnalazioni Windows/PowerShell](https://github.com/pbakaus/impeccable/issues/760). | Critica, audit e polish. Launcher Windows verificato su questo checkout; contesto reale in PRODUCT.md e DESIGN.md. Detector manuale disponibile, senza installare hook globali. |
 | UI/UX Pro Max | [Sorgente](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). Un [resoconto d'uso](https://www.reddit.com/r/ClaudeAI/comments/1t24gan/few_months_of_frontenddesign_uiuxpromaxskill/) descrive incoerenze anche con più skill sovrapposte; un [issue](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/109) segnala problemi di percorsi Codex su Windows. | Database di guida UX da interrogare per un'esigenza specifica. Percorsi Claude adattati al base-dir della skill nel checkout corrente. Output sempre verificato prima dell'uso. |
 | GSAP ufficiale | [Skill mantenute da GreenSock](https://github.com/greensock/gsap-skills) e [guida React](https://gsap.com/resources/React/). | Fonte primaria per API, cleanup, timeline, scroll e performance, preferita a preset anonimi. |
@@ -24,26 +24,9 @@ I commenti e gli issue sono esperienze individuali, non un benchmark comparativo
 
 La scelta pratica è assegnare ruoli diversi alle skill e conservare le decisioni nel progetto, senza sommare prompt in conflitto.
 
-## Routing
+## Uso per task
 
-| Bisogno | Skill |
-| --- | --- |
-| Contesto, progettazione, redesign, audit UX/UI e interazioni | `context-first-ux`, riferimento metodologico principale |
-| Dettagli di interazione e movimento utile | `emil-design-eng`, complemento installato localmente |
-| Direzione visiva di una nuova pagina | `design-taste-frontend`, dopo il brief |
-| Critica, polish, hardening, controllo meccanico | `impeccable` |
-| Problema UX concreto / ricerca nei dati | `ui-ux-pro-max` |
-| Tween, responsive e reduced motion GSAP | `gsap-core` |
-| React + GSAP e cleanup | `gsap-react` |
-| Sequenze | `gsap-timeline` |
-| Scroll, pin e scrub | `gsap-scrolltrigger` |
-| Prestazioni animazioni | `gsap-performance` |
-| Fondamenti e pattern Motion | `motion-foundations`, `motion-patterns` |
-| Prestazioni e composizione React | `react-best-practices` |
-| Revisione interfaccia e accessibilità | `web-design-guidelines`, `accessibility` |
-| Chiusura e verifiche proporzionate | `verification-loop` |
-
-Le skill sono disponibili dal turno successivo nella normale discovery Codex. Prima di usarne una leggere il suo SKILL.md e soltanto i riferimenti richiesti dal lavoro corrente. La richiesta dell'utente, AGENTS.md, gli asset reali e i contratti del progetto prevalgono.
+La [selezione per task](../AGENTS.md#uso-delle-skill) sostituisce il catalogo automatico di contesto tramite `.codex/config.toml`. Usare le revisioni locali fissate nel manifest, comprese quelle di Impeccable e Taste validate sul sito.
 
 ## Comandi verificati
 

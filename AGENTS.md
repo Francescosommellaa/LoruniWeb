@@ -4,7 +4,7 @@
 
 Il sito è ripartito il 5 novembre 2026 su richiesta del titolare. La migrazione Framer e il suo catalogo sono storico: non ripristinarli o imporne font/componenti senza richiesta.
 
-Leggere `PRODUCT.md`, `DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/MOTION.md` e `docs/SKILLS.md` per il contesto corrente. Distinguere fatti confermati, implementazione provvisoria e proposte. Preservare lavoro locale e concorrente.
+Per la UX leggi le sezioni pertinenti di `PRODUCT.md` e `DESIGN.md`. Apri `docs/MOTION.md` per animazione e reduced motion e `docs/ARCHITECTURE.md` quando cambia la struttura o un confine tecnico. Distinguere fatti confermati, implementazione provvisoria e proposte. Preservare lavoro locale e concorrente.
 
 Dal 3 dicembre 2026 la root è `A:/LoruniWeb` e il nome GitHub è `Francescosommellaa/LoruniWeb`. I vecchi nomi nei report datati restano storia. Le skill sono versionate in `.agents/skills/`, secondo l'alternativa richiesta dal titolare; non dipendono da una cartella centrale o da junction. Il Brain condiviso usa il perimetro MCP `web` per questo sito e `general` per informazioni di famiglia, senza importare contratti del gestionale.
 
@@ -14,22 +14,33 @@ Usare soltanto i tool MCP `loruni_brain` per il vault `A:/LoruniBrain`, mai file
 
 Salvare decisioni, prove, vincoli e questioni durevoli nella stessa task. Rileggere prima di `write_file`, aggiornare `00_System/index.json` per nuove note; chiudere con `append_file` su `00_System/session-log.md` e rileggere. Non trasformare proposte in approvazioni. Nessun segreto o log grezzo. Se MCP manca, segnalare il blocco senza aggirarlo. La memoria globale Codex si modifica solo su richiesta esplicita.
 
-## Skill: routing e precedenza
+## Uso delle skill
 
-La richiesta dell'utente e questi vincoli prevalgono sui default delle skill. Leggere solo la skill pertinente, senza caricare tutti i framework insieme. Skill versionate in `.agents/skills/`; provenienza in `.agents/skills.lock.json`.
+La richiesta del titolare, Contract-First e le fonti del progetto prevalgono
+sugli esempi delle skill. Seleziona in autonomia solo le righe pertinenti.
+Per ogni skill scelta apri `.agents/skills/<nome>/SKILL.md` del repository
+corrente e i soli riferimenti necessari, una volta per task finché validi.
+Per una correzione banale o una verifica ordinaria, usa direttamente il comando
+o la fonte del progetto quando bastano. Per uno stesso nome vale la copia
+locale, fissata in `.agents/skills.lock.json`. Usa le capacità ECC quando
+coprono un'esigenza specifica; l'installazione da sola non autorizza wizard,
+delegazione, hook, servizi a pagamento, deploy o scritture di memoria.
 
-Per progettazione, redesign, audit UX/UI e modifiche alle interazioni usare `context-first-ux` come riferimento metodologico principale: contesto reale, problema, alternative e accettazione. PRODUCT, DESIGN, contenuti confermati, brand e contratti Motion/GSAP restano autorevoli. Per difetti locali usare la modalità ridotta. Impeccable, Taste ed Emil Kowalski (`emil-design-eng`) sono complementari, da leggere soltanto quando utili. L'esempio Loruni incluso nella skill descrive il gestionale: non trasferirne al sito ruoli, dispositivi, token o funzionalità. Conservare gli originali e documentare separatamente le correzioni proposte e gli esiti delle valutazioni.
+| Quando serve | Skill |
+| --- | --- |
+| Progettazione, redesign, audit UX/UI o modifica di interazioni | `context-first-ux` prima delle soluzioni, per contesto reale, alternative e criteri osservabili. Per difetti locali usa la modalità ridotta. |
+| Critica, polish o hardening di una UI esistente | `impeccable`, concentrandoti sui difetti che richiedono la sua verifica. |
+| Direzione visiva di una nuova UI | `design-taste-frontend`, dopo il brief e nel perimetro approvato. |
+| Feedback, gesti, transizioni e altri dettagli di interazione | `emil-design-eng` per il dettaglio di comportamento. |
+| Ricerca UX per un problema preciso | `ui-ux-pro-max`, verificando l'output contro il sito corrente. |
+| GSAP | `gsap-react` per React e cleanup, `gsap-core` per tween e media query, `gsap-timeline` per sequenze, `gsap-scrolltrigger` per scroll, `gsap-performance` per problemi misurati. |
+| Motion e React | `motion-foundations` per fondamenti, `motion-patterns` per un pattern specifico, `react-best-practices` per prestazioni React. |
+| Accessibilità, revisione web, evidenza di consegna | `accessibility`, `web-design-guidelines` o `verification-loop` secondo l'esito da verificare. |
 
-- Contesto, progettazione, redesign, audit UX/UI e interazioni: `context-first-ux` prima delle scelte visive.
-- Nuova direzione visiva: `design-taste-frontend` come supporto, dopo aver chiarito il brief reale.
-- Critica, polish e hardening: `impeccable`, con il contesto di questo repository.
-- Dettagli di interazione e movimento utile: `emil-design-eng`, installata localmente come complemento.
-- Decisioni UX specifiche: `ui-ux-pro-max`, ricerca esplicita e verifica del risultato. Non copiare automaticamente il design system generato.
-- GSAP: skill ufficiali `gsap-core`, `gsap-react`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-performance` secondo necessità.
-- Motion: `motion-foundations` e `motion-patterns` ECC come riferimenti; `docs/MOTION.md` e i token reali del progetto prevalgono sugli import di esempio.
-- React/performance: `react-best-practices`; revisione: `web-design-guidelines`, `accessibility`, `verification-loop`.
-
-Usare le capacità ECC quando utili, senza applicare l'intero workflow. L'installazione di skill non autorizza hook, deploy, servizi esterni, scritture di memoria, creazione di agenti o wizard estranei al lavoro richiesto. Il bootstrap infrastrutturale non è una commissione per disegnare il sito completo: le decisioni di prodotto ancora aperte restano aperte. Il brief animato Loruni prevale sulle restrizioni stilistiche generiche di Taste; gli esempi Next.js delle skill non cambiano lo stack Vite.
+Brand, contenuti confermati e contratti Motion/GSAP del sito sono autorevoli.
+L'esempio Loruni allegato a Context-first UX riguarda il gestionale.
+Preserva lo stack Vite e il brief animato già approvato. Le decisioni di
+prodotto aperte seguono Contract-First. Provenienza in [docs/SKILLS.md](docs/SKILLS.md).
 
 ## Contract-First
 
