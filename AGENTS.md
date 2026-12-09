@@ -10,9 +10,23 @@ Dal 3 dicembre 2026 la root è `A:/LoruniWeb` e il nome GitHub è `Francescosomm
 
 ## LoruniBrain
 
-Usare soltanto i tool MCP `loruni_brain` per il vault `A:/LoruniBrain`, mai filesystem o shell. All'inizio chiamare `get_task_context`, leggere le note pertinenti e verificare il repository corrente. Prima delle scritture chiamare anche `check_ui_task`: per task non UI dichiarare `not_applicable`.
+Per Loruni usa solo MCP `loruni_brain` per il vault `A:/LoruniBrain`.
+All’inizio chiama `get_task_context` con `project: web` e la richiesta
+concreta. Usa `general` per una questione condivisa. Gli estratti orientano la
+ricerca. Apri una nota completa soltanto per un fatto necessario che manca e
+verifica le fonti correnti richieste da Contract-First e dalla task.
+Prima delle scritture chiama anche `check_ui_task` nello stesso perimetro.
+Per lavoro tecnico o documentale inizia la descrizione con `not_applicable`.
 
-Salvare decisioni, prove, vincoli e questioni durevoli nella stessa task. Rileggere prima di `write_file`, aggiornare `00_System/index.json` per nuove note; chiudere con `append_file` su `00_System/session-log.md` e rileggere. Non trasformare proposte in approvazioni. Nessun segreto o log grezzo. Se MCP manca, segnalare il blocco senza aggirarlo. La memoria globale Codex si modifica solo su richiesta esplicita.
+Le decisioni e la verifica live del sito seguono le fonti Web.
+
+Aggiorna la nota proprietaria con fatto durevole, stato, fonte e data.
+Distingui approvato, implementato, proposto e aperto. Rileggi prima di
+`write_file`, usa `includeRevision` e `expectedRevision` quando disponibili
+e aggiorna l’indice se cambia una voce. Chiudi con un riepilogo breve nel
+`00_System/session-log.md` e rileggi gli aggiornamenti. Evita segreti, log
+grezzi e duplicati. Se MCP manca, segnala il blocco e prosegui con le fonti
+del repository. La memoria globale Codex si modifica solo su richiesta esplicita.
 
 ## Uso delle skill
 
