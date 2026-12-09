@@ -102,6 +102,26 @@ test('revocation stops GA immediately and reloads without waiting for blocked GT
   })
 })
 
+test('analytics revocation preserves Marketing and reloads while GTM is pending', async () => {
+  await harness(({ syncGoogleConsent, scripts, timers, dataLayer, reloads }) => {
+    syncGoogleConsent({ ...denied, analytics: true, marketing: true }, 'first', 1)
+    syncGoogleConsent({ ...denied, marketing: true }, 'changed', 1)
+    assert.equal(window['ga-disable-G-M783ZW5QCD'], true)
+    const revoked = updates(dataLayer).at(-1)
+    assert.equal(revoked.consent_source, 'revoked')
+    assert.equal(revoked.consent_analytics, false)
+    assert.equal(revoked.consent_marketing, true)
+    assert.equal(revoked.consent_reload_required, true)
+    syncGoogleConsent(all, 'changed', 1)
+    assert.equal(updates(dataLayer).length, 2)
+    assert.equal(scripts.length, 1)
+    assert.equal(timers.length, 1)
+    assert.equal(timers[0].delay, 0)
+    timers[0].callback()
+    assert.equal(reloads(), 1)
+  })
+})
+
 test('preferences-only revocation does not reload a page without GTM', async () => {
   await harness(({ syncGoogleConsent, timers, dataLayer }) => {
     syncGoogleConsent({ ...denied, preferences: true }, 'first', 1)
