@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-11-05",
+  "reviewedAt": "2026-12-11",
   "scope": "project",
   "digestPolicy": "SHA256 of sorted relative paths and file contents; normalize valid UTF-8 CRLF to LF; exclude bin, .cache, __pycache__, pyc",
   "skills": [
@@ -215,6 +215,18 @@
       "localAdjustments": [],
       "sha256": "1b18c2f4941b741ca824dbb36aa995b3bc6e5cc7972bb158623085ed5910fe0a",
       "files": 1
+    },
+    {
+      "name": "cloudflare-pages-review",
+      "repository": "https://github.com/Francescosommellaa/LoruniWeb",
+      "path": ".agents/skills/cloudflare-pages-review",
+      "license": "Locally authored; proprietary project guidance; see UPSTREAM-LICENSE",
+      "requiredFiles": [],
+      "localAdjustments": [
+        "Original provider-neutral guidance for Cloudflare Pages, Vite, React and existing Loruni project contracts."
+      ],
+      "sha256": "02c9983cd22e39425a60de2e2dbb242dd5993d1269a2d8b7739309abb1536664",
+      "files": 2
     }
   ]
 }

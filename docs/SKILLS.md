@@ -62,3 +62,7 @@ Non sono stati aggiunti framework di video generativo, scroll smoothing, WebGL, 
 
 Emil è ora installato localmente con snapshot originale. La libreria centrale
 sperimentale è stata rimossa; fonti e integrità restano versionate per progetto.
+
+## Aggiornamento Cloudflare — 11 dicembre 2026
+
+La nuova skill locale `cloudflare-pages-review` sostituisce la selezione operativa dei consigli Vercel con regole originali per Pages/Vite, composizione React, performance, accessibilità, sicurezza e deploy gratuiti. Le copie upstream e gli archivi originali rimangono integri per provenienza e audit; non sono dipendenze runtime né istruzioni di hosting attive. Il digest della nuova skill è fissato nel manifest. Nessun aggiornamento o rimozione di controlli esistenti.
