@@ -1,5 +1,7 @@
 # LORUNI — attività successive al collaudo tecnico
 
+> **Aggiornamento 10 dicembre 2026 — migrazione hosting.** Il titolare ha scelto Cloudflare Pages statico (piano gratuito) e la rimozione dei servizi Vercel. Il progetto Git è stato creato; build, pubblicazione, DNS, contratti del fornitore e comportamento live sono ancora da verificare. Il candidato rimuove i due SDK Vercel, aggiorna informative e CMP alla revisione 3; Google/GTM e i relativi gate restano invariati. Le evidenze e le impostazioni Vercel riportate di seguito descrivono il precedente hosting, non la nuova produzione. Nessuna approvazione privacy è implicita.
+
 ## Stato corrente dopo le correzioni privacy
 
 GTM **Live3**, pubblicato8novembre2026alle18:40:24CET: cookieGA4Secure/Lax/180giorni, cookie_updatefalse; Preview e Live10scenari PASS. GA4 proprietà: personalizzazione0/307, granulariOFF, retention eventi/utenti2mesi e resetOFF. Informative locali2026-11-08.4, criteri/basi centralizzati, procedura proporzionata e controllo privacy in CI. [Decisioni e prove](PRIVACY-OPERATIONS.md).

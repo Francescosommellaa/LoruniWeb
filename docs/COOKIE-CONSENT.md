@@ -1,5 +1,7 @@
 # CookieConsent e Consent Mode — 2026-11-07
 
+> **Aggiornamento 10 dicembre 2026 — migrazione hosting.** Il titolare ha scelto Cloudflare Pages statico (piano gratuito) e la rimozione dei servizi Vercel. Il progetto Git è stato creato; build, pubblicazione, DNS, contratti del fornitore e comportamento live sono ancora da verificare. Il candidato rimuove i due SDK Vercel, aggiorna informative e CMP alla revisione 3; Google/GTM e i relativi gate restano invariati. Le evidenze e le impostazioni Vercel riportate di seguito descrivono il precedente hosting, non la nuova produzione. Nessuna approvazione privacy è implicita.
+
 ## Stato corrente — audit 8 novembre 2026
 
 Aggiornamento privacy successivo: **GTM Live3** pubblicatoalle18:40:24CET, cookieGA4Secure/Lax/180giorni, cookie_updatefalse; gate/bridge invariati e10scenari Preview/Live PASS. GA4 pubblicità0/307, granulariOFF, retention2/2mesi/resetOFF. CMP resta2 perché non sono aggiunti servizi/finalità. Decisioni e prove in [PRIVACY-OPERATIONS.md](PRIVACY-OPERATIONS.md); righe Live2/400giorni sono storiche. Durata cookieCMP e percorsi telemetria ora leggono la fonte unica privacy-policy.ts.

@@ -106,7 +106,7 @@ function main([profile, mode, first, second, ...extra]) {
     throw Error("Modalità Contract-First non valida.");
   let base = mode === "--range" ? first : undefined;
   if (mode === "--delivery") {
-    base = process.env.VERCEL_GIT_PREVIOUS_SHA || git(["rev-list", "--first-parent", "HEAD"]).split("\n")
+    base = process.env.DELIVERY_BASE_SHA || git(["rev-list", "--first-parent", "HEAD"]).split("\n")
       .find((sha) => !hasBlob(sha, gatePath));
     if (!base) throw Error("Nessuna base di consegna disponibile nella cronologia Git.");
   }

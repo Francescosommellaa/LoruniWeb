@@ -34,7 +34,7 @@ const sections: LegalSection[] = [
   },
   {
     id: 'navigazione', title: 'Navigazione, funzionamento e sicurezza', content: <>
-      <p>Vercel distribuisce le pagine e le risorse del sito. I dati della connessione sono necessari a ricevere e soddisfare la richiesta del browser; la piattaforma può trattare informazioni tecniche anche per protezione e diagnosi del servizio.</p>
+      <p>Cloudflare distribuisce le pagine e le risorse del sito. I dati della connessione sono necessari a ricevere e soddisfare la richiesta del browser; la piattaforma può trattare informazioni tecniche anche per protezione e diagnosi del servizio.</p>
       <p>Il cookie tecnico ricorda la tua scelta sui consensi. Il font Manrope e i loghi sono serviti dal sito.</p>
       <p>{legalAudit.hosting.value}</p>
       <Confirmation value={confirmations.technicalLegalBasis} missing="base giuridica GDPR dei trattamenti tecnici e di sicurezza e, se invocato, lo specifico interesse legittimo" />
@@ -54,7 +54,7 @@ const sections: LegalSection[] = [
       <dl className="legal-definitions">
         <dt>Fornire le pagine, ricordare la scelta e proteggere il servizio</dt>
         <dd>{confirmations.technicalLegalBasis} Il cookie strettamente necessario non richiede il consenso previsto per i tracciatori facoltativi.</dd>
-        <dt>Analizzare visite e prestazioni con Google Analytics 4 e gli strumenti Vercel</dt>
+        <dt>Analizzare le visite con Google Analytics 4</dt>
         <dd>Solo previa scelta della categoria Statistiche: consenso, articolo 6, paragrafo 1, lettera a), GDPR. Non è necessario per leggere le pagine.</dd>
         <dt>Gestire le richieste inviate ai recapiti</dt>
         <dd><Confirmation value={confirmations.contactLegalBasis} missing="base giuridica appropriata alle richieste effettivamente gestite" /></dd>
@@ -67,28 +67,27 @@ const sections: LegalSection[] = [
       <p>Il sito utilizza Google Tag Manager (GTM-TDJ3BSZL) per gestire Google Analytics 4 (G-M783ZW5QCD) con Consent Mode v2. Il contenitore viene caricato solo dopo consenso a Statistiche o Marketing; la sola categoria Marketing non autorizza Analytics.</p>
       <p>{legalAudit.google.value}</p>
       <p>{legalAudit.production.value}</p>
-      <p>{legalAudit.vercelStatistics.value}</p>
-      <p>Approfondimenti: <a href={legalSources.vercelAnalytics}>dati Web Analytics</a> e <a href={legalSources.vercelSpeed}>dati Speed Insights</a>. I dati statistici descrivono il solo pubblico che acconsente; le prestazioni possono essere misurate dal momento del consenso.</p>
+      <p>I dati statistici descrivono il solo pubblico che acconsente.</p>
       <p>Google Ads e Meta Pixel non risultano attivi. Le categorie Preferenze e Marketing non hanno, oggi, servizi facoltativi collegati dal sito. Non sono previsti processi decisionali automatizzati con effetti giuridici o analogamente significativi.</p>
     </>,
   },
   {
     id: 'destinatari', title: 'Fornitori e destinatari', content: <>
       <ul>
-        <li>Vercel, per hosting e distribuzione delle risorse sul piano Hobby; dopo il consenso anche per Web Analytics e Speed Insights.</li>
+        <li>Cloudflare, per hosting e distribuzione delle risorse e sicurezza tecnica.</li>
         <li>Google, per Tag Manager dopo il consenso pertinente e per Analytics quando è autorizzato e attivo.</li>
         <li>I fornitori di posta e telefonia coinvolti se utilizzi i recapiti di contatto.</li>
       </ul>
       <Confirmation value={confirmations.providerRoles} missing="entità contrattuali, ruoli privacy, accordi applicabili, soggetti autorizzati all’accesso ed eventuali ulteriori destinatari" />
-      <p>Puoi consultare direttamente <a href={legalSources.vercelPrivacy}>privacy Vercel</a>, <a href={legalSources.vercelAnalytics}>privacy Web Analytics</a>, <a href={legalSources.vercelSpeed}>privacy Speed Insights</a>, <a href={legalSources.googlePrivacy}>privacy Google</a>, <a href={legalSources.googlePartners}>servizi Google sui siti partner</a> e <a href={legalSources.arubaPrivacy}>privacy Aruba</a>.</p>
-      <p>Il piano Hobby e i suoi limiti non costituiscono un’esenzione dagli obblighi privacy. Il <a href={legalSources.vercelDpa}>DPA pubblico Vercel</a> dichiara applicazione ai piani Pro ed Enterprise: non viene presentato come accordo applicabile al nostro piano Hobby. I riferimenti dei fornitori integrano questa informativa e non sostituiscono le responsabilità del titolare.</p>
+      <p>Puoi consultare direttamente <a href={legalSources.cloudflarePrivacy}>privacy Cloudflare</a>, <a href={legalSources.googlePrivacy}>privacy Google</a>, <a href={legalSources.googlePartners}>servizi Google sui siti partner</a> e <a href={legalSources.arubaPrivacy}>privacy Aruba</a>.</p>
+      <p>Il <a href={legalSources.cloudflareDpa}>DPA pubblico Cloudflare</a> è un riferimento per la verifica degli accordi applicabili; non attesta da solo le condizioni del singolo account. I riferimenti dei fornitori non sostituiscono le responsabilità del titolare.</p>
     </>,
   },
   {
     id: 'trasferimenti', title: 'Trattamenti e trasferimenti internazionali', content: <>
       <p>L’utilizzo di fornitori internazionali richiede di verificare dove sono trattati i dati e quali condizioni si applicano all’account del titolare. Non si presume che i dati restino solo nell’Unione europea.</p>
       <Confirmation value={confirmations.internationalTransfers} missing="paesi, destinatari, eventuali decisioni di adeguatezza o altre garanzie effettivamente applicabili e modalità per ottenerne copia" />
-      <p>Riferimenti diretti: <a href={legalSources.vercelPrivacy}>Vercel, trasferimenti e diritti</a> e <a href={legalSources.googlePrivacy}>Google, trattamento e trasferimenti</a>. La loro documentazione pubblica non dimostra da sola quali accordi siano stati sottoscritti per questo sito.</p>
+      <p>Riferimenti diretti: <a href={legalSources.cloudflarePrivacy}>Cloudflare, trasferimenti e diritti</a> e <a href={legalSources.googlePrivacy}>Google, trattamento e trasferimenti</a>. La loro documentazione pubblica non dimostra da sola quali accordi siano stati sottoscritti per questo sito.</p>
     </>,
   },
   {
@@ -96,8 +95,7 @@ const sections: LegalSection[] = [
       <p>Il cookie di consenso rimane sul dispositivo per 182 giorni dalla scelta o dall’ultima modifica, salvo cancellazione anticipata. La durata dei cookie è distinta dalla conservazione dei dati presso i fornitori.</p>
       <Confirmation value={confirmations.hostingRetention} missing="periodi o criteri di conservazione dei dati di navigazione e dei log, comprese eventuali copie o esportazioni" />
       <Confirmation value={confirmations.analyticsRetention} missing="conservazione dei dati Analytics impostata nella proprietà e delle eventuali esportazioni" />
-      <p>La <a href={legalSources.googleRetention}>conservazione GA4</a> è distinta dalla scadenza dei cookie. Per Vercel, la finestra documentata di un’ora dei Runtime Logs su Hobby riguarda la consultazione di quei log: non rappresenta la conservazione complessiva di dati tecnici, backup o altri registri.</p>
-      <Confirmation value={confirmations.vercelStatisticsRetention} missing="conservazione effettiva di Web Analytics e Speed Insights, dati aggregati ed eventuali esportazioni nel piano e negli accordi applicabili" />
+      <p>La <a href={legalSources.googleRetention}>conservazione GA4</a> è distinta dalla scadenza dei cookie. Per Cloudflare non è stata verificata una durata complessiva dei dati tecnici, backup o altri registri applicabile all’account.</p>
       <Confirmation value={confirmations.contactRetention} missing="periodi o criteri per email, telefonate e richieste privacy" />
     </>,
   },
