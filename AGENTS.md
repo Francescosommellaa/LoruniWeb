@@ -30,6 +30,8 @@ del repository. La memoria globale Codex si modifica solo su richiesta esplicita
 
 ## Uso delle skill
 
+Dal 11 dicembre 2026, per hosting, deploy, review React e interfaccia su Vite usa prima `.agents/skills/cloudflare-pages-review/SKILL.md`. Le skill Vercel originali restano snapshot storici con attribuzioni intatte, non istruzioni di hosting attive. Non introdurre SDK Vercel, servizi a pagamento o framework estranei allo stack. I deploy Cloudflare Pages seguono `main`; le anteprime automatiche restano disabilitate. Studio richiede Access verificato su tutti gli URL e asset prima della pubblicazione.
+
 La richiesta del titolare, Contract-First e le fonti del progetto prevalgono
 sugli esempi delle skill. Seleziona in autonomia solo le righe pertinenti.
 Per ogni skill scelta apri `.agents/skills/<nome>/SKILL.md` del repository
@@ -48,8 +50,8 @@ delegazione, hook, servizi a pagamento, deploy o scritture di memoria.
 | Feedback, gesti, transizioni e altri dettagli di interazione | `emil-design-eng` per il dettaglio di comportamento. |
 | Ricerca UX per un problema preciso | `ui-ux-pro-max`, verificando l'output contro il sito corrente. |
 | GSAP | `gsap-react` per React e cleanup, `gsap-core` per tween e media query, `gsap-timeline` per sequenze, `gsap-scrolltrigger` per scroll, `gsap-performance` per problemi misurati. |
-| Motion e React | `motion-foundations` per fondamenti, `motion-patterns` per un pattern specifico, `react-best-practices` per prestazioni React. |
-| Accessibilità, revisione web, evidenza di consegna | `accessibility`, `web-design-guidelines` o `verification-loop` secondo l'esito da verificare. |
+| Motion e React | `motion-foundations` per fondamenti, `motion-patterns` per un pattern specifico, `cloudflare-pages-review` per prestazioni React. |
+| Accessibilità, revisione web, evidenza di consegna | `accessibility`, `cloudflare-pages-review` o `verification-loop` secondo l'esito da verificare. |
 
 Brand, contenuti confermati e contratti Motion/GSAP del sito sono autorevoli.
 L'esempio Loruni allegato a Context-first UX riguarda il gestionale.
