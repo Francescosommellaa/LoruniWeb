@@ -51,3 +51,21 @@ test('new browser persistence or direct network integrations require a privacy r
   }
   await inspect('src')
 })
+
+// Hosting migration: fail if runtime SDKs, consent hooks or collector URLs are reintroduced.
+test('no previous hosting analytics integrations remain in runtime or dependencies', async () => {
+  const forbidden = /@vercel\/(?:analytics|speed-insights)|syncVercelStatistics|\/_vercel\//i
+  for (const path of ['package.json', 'pnpm-lock.yaml']) {
+    assert.doesNotMatch(await readFile(path, 'utf8'), forbidden, path)
+  }
+  async function inspect(directory) {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const path = `${directory}/${entry.name}`
+      if (entry.isDirectory()) await inspect(path)
+      else if (/\.tsx?$/.test(path)) {
+        assert.doesNotMatch(await readFile(path, 'utf8'), /Vercel/i, path)
+      }
+    }
+  }
+  await inspect('src')
+})

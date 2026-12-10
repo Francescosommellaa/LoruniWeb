@@ -1,5 +1,7 @@
 # Privacy della landing LORUNI — decisioni operative, 8 novembre 2026
 
+> **Aggiornamento 10 dicembre 2026 — migrazione hosting.** Il titolare ha scelto Cloudflare Pages statico (piano gratuito) e la rimozione dei servizi Vercel. Il progetto Git è stato creato; build, pubblicazione, DNS, contratti del fornitore e comportamento live sono ancora da verificare. Il candidato rimuove i due SDK Vercel, aggiorna informative e CMP alla revisione 3; Google/GTM e i relativi gate restano invariati. Le evidenze e le impostazioni Vercel riportate di seguito descrivono il precedente hosting, non la nuova produzione. Nessuna approvazione privacy è implicita.
+
 Questa procedura riguarda il sito informativo di un cocktail bar, senza pagamenti, account, form o prenotazioni online. Non è una certificazione dell’intera attività fisica. Il titolare ha chiesto di adottare criteri proporzionati, confermato MFA su tutti gli account e confermato DPO/DPIA non necessari per questo perimetro. Sono quindi decisioni chiuse per il sito attuale, da riesaminare soltanto al cambiare di trattamenti e rischio; nessun campo DPO mancante nelle informative.
 
 Fonte unica delle durate e delle basi adottate: `src/lib/privacy-policy.ts`. Le informative usano la configurazione centralizzata. Nessun nuovo database, server CMP, archivio di visitatori o servizio commerciale introdotto.

@@ -1,11 +1,10 @@
 import * as CookieConsent from 'vanilla-cookieconsent'
 import { syncGoogleConsent, type ConsentSelection } from './consent-mode'
 import { getLegalDocument, legalLinksHtml } from './legal-config'
-import { syncVercelStatistics } from './vercel-statistics'
 import { privacyPolicy } from './privacy-policy'
 
 // Increment when purposes/vendors change; update the copy and inventory too.
-export const CONSENT_REVISION = 2
+export const CONSENT_REVISION = 3
 const analyticsCookies = [/^_ga(?:_|$)/, /^_gid$/, /^_gat(?:_|$)/]
 const marketingCookies = [/^_gcl_(?:au|aw|dc|gs|gb)$/]
 
@@ -54,7 +53,6 @@ function installConsentSynchronization() {
   const reconcile = () => {
     if (rememberedCookie === cookieSnapshot()) return
     window['ga-disable-G-M783ZW5QCD'] = true
-    syncVercelStatistics(false)
     window.location.reload()
   }
   if (typeof BroadcastChannel === 'function') {
@@ -80,7 +78,7 @@ export function initializeCookieConsent(): Promise<void> {
     revision: CONSENT_REVISION,
     disablePageInteraction: false,
     hideFromBots: false,
-    manageScriptTags: false, // Google via GTM; Vercel via the statistics gate.
+    manageScriptTags: false, // Google via GTM.
     cookie: {
       name: 'loruni_consent',
       domain: '', // host-only; no cross-subdomain consent assumed
@@ -105,7 +103,6 @@ export function initializeCookieConsent(): Promise<void> {
       const selection = selectionFromCookie(cookie)
       clearRejectedCookies(selection)
       rememberConsent(firstConsent)
-      syncVercelStatistics(selection.analytics)
       syncGoogleConsent(selection, firstConsent ? 'first' : 'restored', CONSENT_REVISION)
       firstConsent = false
     },
@@ -113,7 +110,6 @@ export function initializeCookieConsent(): Promise<void> {
       const selection = selectionFromCookie(cookie)
       clearRejectedCookies(selection)
       rememberConsent(true)
-      syncVercelStatistics(selection.analytics)
       syncGoogleConsent(selection, 'changed', CONSENT_REVISION)
     },
     onModalReady: ({ modalName, modal }) => {
@@ -135,7 +131,7 @@ export function initializeCookieConsent(): Promise<void> {
         it: {
           consentModal: {
             title: 'I cookie, secondo te.',
-            description: 'Usiamo un cookie tecnico per ricordare la tua scelta. Con il tuo consenso attiviamo le statistiche Google Analytics e Vercel Web Analytics e le misure di prestazione Vercel Speed Insights. Preferenze e marketing sono predisposti per servizi futuri. Puoi rifiutare e cambiare idea in qualsiasi momento.',
+            description: 'Usiamo un cookie tecnico per ricordare la tua scelta. Con il tuo consenso attiviamo le statistiche Google Analytics. Preferenze e marketing sono predisposti per servizi futuri. Puoi rifiutare e cambiare idea in qualsiasi momento.',
             acceptNecessaryBtn: 'Rifiuta tutti',
             showPreferencesBtn: 'Personalizza',
             acceptAllBtn: 'Accetta tutti',
@@ -165,7 +161,7 @@ export function initializeCookieConsent(): Promise<void> {
               },
               {
                 title: 'Statistiche',
-                description: 'Autorizza Google Analytics 4 tramite Google Tag Manager, Vercel Web Analytics per le visite e Vercel Speed Insights per le prestazioni. Gli strumenti Vercel non usano cookie secondo la documentazione del fornitore, ma qui richiedono comunque questa scelta. Script e invii restano bloccati se rifiuti; la revoca interrompe gli invii e ricarica la pagina.',
+                description: 'Autorizza Google Analytics 4 tramite Google Tag Manager per misurare le visite. Script e invii restano bloccati se rifiuti; la revoca interrompe gli invii e ricarica la pagina.',
                 linkedCategory: 'analytics',
               },
               {

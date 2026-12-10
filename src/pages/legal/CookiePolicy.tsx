@@ -12,7 +12,7 @@ const sections: LegalSection[] = [
   {
     id: 'gestore', title: 'Chi gestisce il sito', content: <>
       <p>Il titolare è {legalConfig.controller.name}, persona fisica responsabile di loruni.it e del progetto LORUNI. Per identità completa, contatti e diritti consulta la <a href="/privacy-policy#titolare">Privacy Policy</a>.</p>
-      <p>Le informazioni descrivono il sito esaminato l’8 novembre 2026. I servizi indicati come potenziali non sono presentati come già installati.</p>
+      <p>Le informazioni sono aggiornate al 10 dicembre 2026; le prove storiche sui cookie Google risalgono all’8 novembre. I servizi indicati come potenziali non sono presentati come già installati.</p>
     </>,
   },
   {
@@ -20,7 +20,7 @@ const sections: LegalSection[] = [
       <dl className="legal-definitions">
         <dt>Necessari · sempre attivi</dt><dd>Il cookie loruni_consent ricorda la scelta. Non svolge finalità statistiche o pubblicitarie e non si disattiva dal pannello.</dd>
         <dt>Preferenze · facoltative</dt><dd>Categoria predisposta per future funzioni. Attualmente non ha servizi collegati.</dd>
-        <dt>Statistiche · facoltative</dt><dd>Autorizza Google Analytics 4 quando attivo tramite GTM, Vercel Web Analytics e Vercel Speed Insights quando abilitati. Anche per gli strumenti Vercel senza cookie questa implementazione richiede consenso.</dd>
+        <dt>Statistiche · facoltative</dt><dd>Autorizza Google Analytics 4 quando attivo tramite GTM.</dd>
         <dt>Marketing · facoltativo</dt><dd>Categoria predisposta per servizi futuri. Google Ads e Meta Pixel non risultano attivi: la presenza del selettore non dimostra l’uso di cookie pubblicitari.</dd>
       </dl>
       <p>Il consenso per gli strumenti non necessari deve essere una scelta positiva e modificabile, secondo le <a href={legalSources.cookies}>linee guida del Garante</a>. La disciplina dei cookie tecnici non sostituisce gli obblighi informativi e le basi GDPR degli altri trattamenti.</p>
@@ -28,7 +28,7 @@ const sections: LegalSection[] = [
   },
   {
     id: 'inventario', title: 'Inventario e stato di verifica', content: <>
-      <p>Il primo audit ha osservato solo il cookie tecnico. Dopo la pubblicazione GTM versione2 sono stati verificati anche i due cookie GA4 elencati, esclusivamente dopo consenso Statistiche. Gli strumenti Vercel sono ora distribuiti sul sito, sono distinti dai cookie e richiedono anch’essi Statistiche.</p>
+      <p>Il primo audit ha osservato solo il cookie tecnico. Dopo la pubblicazione GTM versione2 sono stati verificati anche i due cookie GA4 elencati, esclusivamente dopo consenso Statistiche. Il codice non integra strumenti statistici del fornitore di hosting.</p>
       <p>Su schermi stretti puoi scorrere la tabella orizzontalmente per leggere tutte le colonne.</p>
       <div className="legal-table-scroll" role="region" aria-label="Inventario cookie, scorrimento orizzontale" tabIndex={0}>
         <table className="legal-table">
@@ -50,14 +50,13 @@ const sections: LegalSection[] = [
   {
     id: 'servizi', title: 'Servizi e richieste verso terzi', content: <>
       <p>CookieConsent è una libreria locale: conserva la scelta sul dispositivo senza inviarla a un servizio CMP commerciale. Non è presente un registro server dei consensi in questa implementazione.</p>
-      <p>Vercel serve il sito; ciò comporta la ricezione dei dati tecnici della richiesta anche se rifiuti i cookie facoltativi. Font e marchi sono caricati dal sito.</p>
+      <p>Cloudflare serve il sito; ciò comporta la ricezione dei dati tecnici della richiesta anche se rifiuti i cookie facoltativi. Font e marchi sono caricati dal sito.</p>
       <p>{legalAudit.hosting.value}</p>
-      <p>{legalAudit.vercelStatistics.value}</p>
-      <p>Documentazione: <a href={legalSources.vercelAnalytics}>Web Analytics</a> e <a href={legalSources.vercelSpeed}>Speed Insights</a>. Criteri di conservazione e limiti della verifica sono descritti nella <a href="/privacy-policy#conservazione">Privacy Policy</a>.</p>
+      <p>Criteri di conservazione e limiti della verifica sono descritti nella <a href="/privacy-policy#conservazione">Privacy Policy</a>.</p>
       <p>Google Tag Manager si carica solo dopo consenso a Statistiche o Marketing. Prima del consenso il caricamento Google è bloccato. Le pagine informative rimangono accessibili senza scegliere categorie facoltative.</p>
       <p>{legalAudit.production.value}</p>
       <p>{legalAudit.google.value}</p>
-      <p>Informazioni dei fornitori: <a href={legalSources.googlePrivacy}>Google</a>, <a href={legalSources.googlePartners}>servizi Google sui siti partner</a> e <a href={legalSources.vercelPrivacy}>Vercel</a>. Destinatari, conservazione e trasferimenti, con i relativi limiti verificati, sono descritti nella <a href="/privacy-policy">Privacy Policy</a>.</p>
+      <p>Informazioni dei fornitori: <a href={legalSources.googlePrivacy}>Google</a>, <a href={legalSources.googlePartners}>servizi Google sui siti partner</a> e <a href={legalSources.cloudflarePrivacy}>Cloudflare</a>. Destinatari, conservazione e trasferimenti, con i relativi limiti verificati, sono descritti nella <a href="/privacy-policy">Privacy Policy</a>.</p>
     </>,
   },
   {
@@ -83,7 +82,7 @@ const sections: LegalSection[] = [
   {
     id: 'aggiornamenti-cookie', title: 'Aggiornamenti e riferimenti', content: <>
       <p>Questa versione è datata {legalConfig.displayDate}. La durata della scelta è 182 giorni; una nuova richiesta può essere necessaria quando cambiano servizi o finalità. Aggiungere i collegamenti alle informative, senza cambiare i trattamenti, non azzera la scelta salvata.</p>
-      <p>Questa versione aggiunge i due strumenti statistici Vercel e porta la revisione del consenso a 2: le precedenti scelte non li autorizzano e viene richiesta una nuova scelta. Sulle informative la lettura resta libera e il pannello è disponibile dal footer.</p>
+      <p>Questa versione elimina gli strumenti statistici del precedente fornitore di hosting e porta la revisione del consenso a 3: viene richiesta una nuova scelta per i servizi rimasti. Sulle informative la lettura resta libera e il pannello è disponibile dal footer.</p>
       <p>Per i tuoi diritti e le richieste al titolare consulta la <a href="/privacy-policy#diritti">Privacy Policy</a>. Per approfondire: <a href={legalSources.cookieFaq}>FAQ cookie del Garante</a>.</p>
     </>,
   },

@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-`pnpm build` genera `dist/`, incluse le due informative statiche; `pnpm preview` serve la build. Hosting Vercel confermato l’8 novembre 2026, senza pubblicazioni automatiche eseguite da queste task. La schermata iniziale è un punto di partenza, non il sito completo né una direzione visiva finale approvata.
+`pnpm build` genera `dist/`, incluse le due informative statiche; `pnpm preview` serve la build. Hosting Cloudflare Pages scelto il 10 dicembre 2026; progetto Git collegato, pubblicazione da verificare. La schermata iniziale è un punto di partenza, non il sito completo né una direzione visiva finale approvata.
 
 ## Qualità
 
@@ -42,4 +42,4 @@ La generazione mantiene invariati i path originali, adatta solo il canvas dei de
 
 Leggere [AGENTS.md](AGENTS.md), [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md), [architettura](docs/ARCHITECTURE.md) e [motion](docs/MOTION.md). LoruniBrain mantiene la memoria tramite MCP. Le vecchie note sulla migrazione Framer sono storico, non l'implementazione di questo nuovo repository.
 
-Il brief commerciale resta aperto: pubblico, struttura delle pagine, copy definitivo, portfolio e recapiti pubblici da mostrare. L’hosting Vercel è già confermato. Per lo stato delle informative e le verifiche di pubblicazione, consultare [il documento dedicato](docs/LEGAL-PAGES.md).
+Il brief commerciale resta aperto: pubblico, struttura delle pagine, copy definitivo, portfolio e recapiti pubblici da mostrare. L’hosting Cloudflare Pages sostituisce la precedente piattaforma; la pubblicazione e le condizioni dell’account vanno verificate. Per lo stato delle informative e le verifiche di pubblicazione, consultare [il documento dedicato](docs/LEGAL-PAGES.md).
