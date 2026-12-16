@@ -1,22 +1,14 @@
 ---
 name: cloudflare-pages-review
-description: Review, build, deploy and troubleshoot Loruni Vite/React static sites on Cloudflare Pages; replaces provider-specific hosting advice and adapts frontend review to the actual stack.
+description: Valuta la consegna statica di LoruniWeb su Cloudflare Pages quando cambiano build, route pubbliche, asset, consenso o configurazione Pages. Escludi le normali revisioni React, UI e motion.
 ---
 
-# Cloudflare Pages and frontend review
+# Consegna della landing
 
-## Scope and sources
-- Read AGENTS.md, the product/design contract and the actual build scripts first. Preserve Vite, React and the existing design system; do not introduce Next.js, server components or hosting SDKs to follow a generic example.
-- Read current official [Pages limits](https://developers.cloudflare.com/pages/platform/limits/), [build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) and [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) before changing infrastructure. Existing Pages projects stay on Pages unless the founder approves another migration.
-- LoruniWeb: Node 24, pinned pnpm, `pnpm check`, output `dist`. Keep both prerendered legal routes, consent gates and provider disclosures. LoruniStudio: Node 24, `npm run check`, output `storybook-static`; preserve Shell, Lab, engine, direct routes and commit manifest. Never weaken a failed test.
+Individua il confine toccato. Usa `AGENTS.md` per Git e autorizzazioni, `package.json` e `.github/workflows/ci.yml` per versione pnpm, Node 24, installazione frozen, cronologia completa, Contract-First e controllo integrale del candidato. Vite produce `dist`. Non cambiare stack o introdurre SDK di hosting.
 
-## React and interface review
-- Apply provider-neutral composition: explicit variants and slots, predictable state ownership, accessible names, keyboard and focus, adequate target sizes, responsive layout and reduced motion. Check actual component usage before refactoring; avoid prop explosion and speculative abstraction.
-- Measure actual frontend performance: avoid unnecessary rerenders, duplicate listeners, layout thrashing, heavy imports and unnecessary network requests. Prefer Vite chunking and static assets; inspect bundle output and browser behavior. Do not copy examples using Vercel Analytics, Speed Insights, Next.js server APIs or platform-specific caching. No new analytics or tracing without an approved privacy review.
-- Review form states, contrast, responsive overflow, asset sizes, loading and error states, semantics and keyboard behavior. Use existing design tokens. Report observed failures with viewport and evidence, not a generic checklist score.
+- **Documenti e percorsi.** Segui `scripts/build-legal-pages.mjs`, `src/main.tsx` e `docs/LEGAL-PAGES.md`. Preserva HTML e metadati delle due informative agli URL diretti, testo leggibile senza JS o consenso, idratazione, asset e percorso della home. Un fallback generico alla home può occultare una route legale mancante.
+- **Rete e privacy.** Per nuovi destinatari o risorse esterne segui `docs/COOKIE-CONSENT.md`, `docs/PRIVACY-OPERATIONS.md` e `src/lib/privacy-policy.ts`. Mantieni default, consenso, revoca e blocco dei caricamenti facoltativi. Una build valida non attesta la configurazione dei fornitori.
+- **Pubblicazione.** Solo se autorizzata, associa lo SHA approvato su `main` a build, directory pubblicata e risposte dei percorsi effettivi. Distingui CI, artefatto e comportamento live. Mantieni anteprime automatiche spente, nessuna modifica implicita a DNS, analytics o servizi.
 
-## Deployment and cost guardrails
-- Production deploys from `main` only; no automatic preview builds unless explicitly approved. Use full Git history for Contract-First, then the complete project check. Verify the deployment commit, build logs, output directory and direct routes. A build success is not a browser or privacy test.
-- Pages Free currently documents 500 builds/month; alert at 490 account-wide, counting attempts and previews where applicable. Do not assert exact quota from retained deployment history. Do not upgrade, add paid services, enable analytics, Functions, databases or Workers for this static setup without founder approval. Static hosting does not require these products.
-- Studio is private: Access must protect both the production hostname and wildcard deployment aliases, with a specific authorized identity, before shipping private assets. No public preview, no reliance on noindex or private Git alone. Check unauthenticated direct asset access as well as root routes; fail closed if protection cannot be verified. New custom domains require their own Access verification before publication.
-- Use Cloudflare Pages native Git integration, not Vercel APIs or redundant Workers. Do not touch DNS, mail or domains without authorization. Keep historical upstream references and notices intact. Verify skills.lock.json with the existing check; never reseal to hide drift.
+Conserva Pages statico gratuito. Per cambi infrastrutturali consulta i [limiti Pages](https://developers.cloudflare.com/pages/platform/limits/) e la [configurazione di build](https://developers.cloudflare.com/pages/configuration/build-configuration/). Allerta di progetto a 490 build dell’account, includendo tentativi e anteprime pertinenti. Non dedurre la quota dai soli deploy visibili. Niente spese o servizi aggiuntivi senza approvazione.

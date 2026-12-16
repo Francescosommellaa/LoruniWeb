@@ -1,3 +1,3 @@
 # Il routing in AGENTS.md indica le skill del progetto da leggere per task.
 [skills]
-include_instructions = false
+include_instructions = true
