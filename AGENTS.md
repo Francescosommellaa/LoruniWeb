@@ -1,5 +1,7 @@
 # LoruniWeb — istruzioni operative
 
+Prima delle fonti applica la sezione LoruniBrain anche in analisi. Riusa il contesto già acquisito per la task. Resta nel progetto assegnato. Limita la lettura alle fonti pertinenti, senza scansioni o ripetizioni. Conserva le letture integrali obbligatorie.
+
 ## Progetto corrente
 
 Il sito è ripartito il 5 novembre 2026 su richiesta del titolare. La migrazione Framer e il suo catalogo sono storico: non ripristinarli o imporne font/componenti senza richiesta.
@@ -23,53 +25,25 @@ Policy approvata dal Founder l'11 dicembre 2026 per LoruniWeb. I due sviluppator
 
 ## LoruniBrain
 
-Per Loruni usa solo MCP `loruni_brain` per il vault `A:/LoruniBrain`.
-All’inizio chiama `get_task_context` con `project: web` e la richiesta
-concreta. Usa `general` per una questione condivisa. Gli estratti orientano la
-ricerca. Apri una nota completa soltanto per un fatto necessario che manca e
-verifica le fonti correnti richieste da Contract-First e dalla task.
-Prima delle scritture chiama anche `check_ui_task` nello stesso perimetro.
-Per lavoro tecnico o documentale inizia la descrizione con `not_applicable`.
+Solo MCP `loruni_brain`. Inizia con `get_task_context` e la richiesta concreta in `web` (`general` per temi condivisi). Per UI e prima delle scritture usa `check_ui_task` nello stesso ambito. Fuori UI inizia con `not_applicable`. Approfondisci solo le note necessarie e verifica le fonti correnti.
 
 Le decisioni e la verifica live del sito seguono le fonti Web.
 
-Aggiorna la nota proprietaria con fatto durevole, stato, fonte e data.
-Distingui approvato, implementato, proposto e aperto. Rileggi prima di
-`write_file`, usa `includeRevision` e `expectedRevision` quando disponibili
-e aggiorna l’indice se cambia una voce. Chiudi con un riepilogo breve nel
-`00_System/session-log.md` e rileggi gli aggiornamenti. Evita segreti, log
-grezzi e duplicati. Se MCP manca, segnala il blocco e prosegui con le fonti
-del repository. La memoria globale Codex si modifica solo su richiesta esplicita.
+Conserva nella nota proprietaria fatti durevoli, data, fonte e stato distinto fra proposto, approvato, attuato e aperto. Rileggi prima di `write_file` e usa `includeRevision` e `expectedRevision` se disponibili. Aggiorna l’indice se cambia una voce. Chiudi con `append_file` su `00_System/session-log.md` e rileggi i salvataggi. Escludi segreti, log grezzi e duplicati. Se MCP manca segnala il blocco e prosegui solo con fonti indipendenti. Memoria globale solo su richiesta esplicita.
 
 ## Uso delle skill
 
-Dal 11 dicembre 2026, per hosting, deploy, review React e interfaccia su Vite usa prima `.agents/skills/cloudflare-pages-review/SKILL.md`. Le skill Vercel originali restano snapshot storici con attribuzioni intatte, non istruzioni di hosting attive. Non introdurre SDK Vercel, servizi a pagamento o framework estranei allo stack. I deploy Cloudflare Pages seguono `main`; le anteprime automatiche restano disabilitate. Studio richiede Access verificato su tutti gli URL e asset prima della pubblicazione.
+Per ogni obiettivo parti dalla fonte diretta o dalla guida locale pertinente in `.agents/skills/<nome>/SKILL.md`. A parità di nome prevale la copia fissata nel [manifest](.agents/skills.lock.json). Aggiungi solo competenze distinte. Richiesta del titolare, Contract-First e contratti prevalgono sugli esempi. Se una guida manca dichiaralo e usa le fonti disponibili. Nessuna skill autorizza download, deleghe, hook, scritture di memoria, servizi, spese o deploy.
 
-La richiesta del titolare, Contract-First e le fonti del progetto prevalgono
-sugli esempi delle skill. Seleziona in autonomia solo le righe pertinenti.
-Per ogni skill scelta apri `.agents/skills/<nome>/SKILL.md` del repository
-corrente e i soli riferimenti necessari, una volta per task finché validi.
-Per una correzione banale o una verifica ordinaria, usa direttamente il comando
-o la fonte del progetto quando bastano. Per uno stesso nome vale la copia
-locale, fissata in `.agents/skills.lock.json`. Usa le capacità ECC quando
-coprono un'esigenza specifica; l'installazione da sola non autorizza wizard,
-delegazione, hook, servizi a pagamento, deploy o scritture di memoria.
-
-| Quando serve | Skill |
+| Esigenza | Prima scelta |
 | --- | --- |
-| Progettazione, redesign, audit UX/UI o modifica di interazioni | `context-first-ux` prima delle soluzioni, per contesto reale, alternative e criteri osservabili. Per difetti locali usa la modalità ridotta. |
-| Critica, polish o hardening di una UI esistente | `impeccable`, concentrandoti sui difetti che richiedono la sua verifica. |
-| Direzione visiva di una nuova UI | `design-taste-frontend`, dopo il brief e nel perimetro approvato. |
-| Feedback, gesti, transizioni e altri dettagli di interazione | `emil-design-eng` per il dettaglio di comportamento. |
-| Ricerca UX per un problema preciso | `ui-ux-pro-max`, verificando l'output contro il sito corrente. |
-| GSAP | `gsap-react` per React e cleanup, `gsap-core` per tween e media query, `gsap-timeline` per sequenze, `gsap-scrolltrigger` per scroll, `gsap-performance` per problemi misurati. |
-| Motion e React | `motion-foundations` per fondamenti, `motion-patterns` per un pattern specifico, `cloudflare-pages-review` per prestazioni React. |
-| Accessibilità, revisione web, evidenza di consegna | `accessibility`, `cloudflare-pages-review` o `verification-loop` secondo l'esito da verificare. |
+| Contenuti già dati da ordinare in un racconto, anche ipotetico | `loruni-web-storytelling` per sequenza, immagini e movimento accessibile. Non riaprire brief o brand. |
+| Bisogni, navigazione o problema di interazione ancora da decidere | `context-first-ux` solo se rimane una scelta UX distinta. Modalità ridotta per un difetto locale. |
+| Feedback, gesti e transizioni discrete | CSS o Motion esistenti. `emil-design-eng` per il dettaglio percettivo quando serve. |
+| GSAP | `gsap-core` per tween e stagger, `gsap-react` per scope, replay e cleanup, `gsap-performance` per costi di rendering identificati. [Timeline e ScrollTrigger](docs/SKILLS.md#sequenze-e-scroll) solo se pertinenti. |
+| Build pubblica, route statiche, asset e consegna Pages | `cloudflare-pages-review` limitata al sito. Per normale lavoro React usa le fonti locali. |
 
-Brand, contenuti confermati e contratti Motion/GSAP del sito sono autorevoli.
-L'esempio Loruni allegato a Context-first UX riguarda il gestionale.
-Preserva lo stack Vite e il brief animato già approvato. Le decisioni di
-prodotto aperte seguono Contract-First. Provenienza in [docs/SKILLS.md](docs/SKILLS.md).
+Usa [fonti e complementi](docs/SKILLS.md) per standard web, audit tecnico, prestazioni e privacy. Preserva il brief animato, lo stack Vite e i vincoli sui costi. Nessun SDK di hosting o framework estraneo introdotto dagli esempi.
 
 ## Contract-First
 
@@ -81,7 +55,7 @@ interessata. Per documentazione e correzioni banali basta la verifica mirata.
 
 Per cambiamenti a sorgenti o contratti, prepara prima dell’implementazione i
 trailer qui sotto dopo l’oggetto e una riga vuota nel messaggio Git. Passa il file a
- `pnpm contract:check -- --preflight <file>`. Usa gli stessi trailer nel
+ `node scripts/contract-check.mjs web --preflight <file>`. Usa gli stessi trailer nel
 commit, incluso il messaggio finale di squash o merge se introduce cambiamenti protetti. `preserved` identifica un vincolo già valido. Per cambiare una
 decisione usa `approved` dopo la risposta del founder, cita l’approvazione
 nel trailer `Contract-Approval` e aggiorna la fonte canonica prima del
@@ -149,7 +123,7 @@ e non rilasciarla; prosegui solo con il lavoro indipendente.
 
 `Logo/` contiene gli originali: preservarli. Usare `Brand` per logo completo, wordmark e simbolo. Non ridisegnare il marchio, non ricomporlo come testo, non deformarlo, non usare filtri di colore e non supporre trasparenza nei JPG. Derivati riproducibili con `pnpm brand:sync`, controllo `pnpm brand:check`; provenienza in `docs/brand-assets.json`.
 
-GSAP per coreografie/scroll, Motion per feedback/stato discreto, CSS per effetti semplici. Un solo writer per proprietà, cleanup scoped e reduced motion. Niente listener scroll/RAF duplicati o stato React per frame. Niente smoothing aggiuntivo senza una necessità dimostrata.
+GSAP per coreografie/scroll, Motion per feedback/stato discreto, CSS per effetti semplici. Un solo writer per proprietà, cleanup scoped e reduced motion. Al cambio della preferenza di movimento, interrompi la coreografia e disabilita anche il replay finché la riduzione è attiva. Mantieni leggibili i contenuti e utilizzabili gli altri controlli. Niente listener scroll/RAF duplicati o stato React per frame. Niente smoothing aggiuntivo senza una necessità dimostrata.
 
 ## Privacy della landing e sviluppi futuri
 

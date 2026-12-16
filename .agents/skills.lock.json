@@ -1,178 +1,9 @@
 {
   "version": 1,
-  "reviewedAt": "2026-12-11",
+  "reviewedAt": "2026-12-15",
   "scope": "project",
-  "digestPolicy": "SHA256 of sorted relative paths and file contents; normalize valid UTF-8 CRLF to LF; exclude bin, .cache, __pycache__, pyc",
+  "digestPolicy": "SHA256 of sorted relative paths and file contents. Normalize UTF-8 CRLF to LF and omit generated caches for standard skills. For hashEncoding raw preserve all bytes and verify original archive separately.",
   "skills": [
-    {
-      "name": "design-taste-frontend",
-      "repository": "https://github.com/Leonxlnx/taste-skill",
-      "revision": "9b4bf937a1f69348126959c15d2f99a73e65699b",
-      "path": "skills/taste-skill",
-      "license": "MIT",
-      "requiredFiles": [
-        "scripts/start.mjs",
-        "scripts/perf.mjs"
-      ],
-      "localAdjustments": [],
-      "sha256": "d50cb10c662e98fe98b86488161f86c3e2d2474ad6fe4b9af4831dc7fd16ab01",
-      "files": 1618
-    },
-    {
-      "name": "impeccable",
-      "repository": "https://github.com/pbakaus/impeccable",
-      "revision": "c8891a9ae865d6ee311836ae5199bfce0fe115b1",
-      "path": ".agents/skills/impeccable",
-      "license": "Apache-2.0",
-      "requiredFiles": [
-        "scripts/impeccable.cmd",
-        "scripts/engine-checksums.txt",
-        "reference/new-work.md"
-      ],
-      "localAdjustments": [],
-      "sha256": "3eeb3bcd2c2f151d56d30c7669e148a028ce7929d25d88e3a333ff939b33c5ed",
-      "files": 65
-    },
-    {
-      "name": "ui-ux-pro-max",
-      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "revision": "b7d5353e0130feb8c5574ef1251f8a1db1873ccb",
-      "path": ".claude/skills/ui-ux-pro-max",
-      "license": "MIT",
-      "requiredFiles": [
-        "scripts/search.py",
-        "scripts/core.py",
-        "data/ux-guidelines.csv"
-      ],
-      "localAdjustments": [
-        "Replace Claude plugin search example path with the project-local Codex .agents path."
-      ],
-      "sha256": "7ebf1b77d1ea6b38f86f9cb6771412493d7c9ede9ca2a72fd6fd0605b116fb87",
-      "files": 75
-    },
-    {
-      "name": "gsap-core",
-      "repository": "https://github.com/greensock/gsap-skills",
-      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-      "path": "skills/gsap-core",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "e67e59404ea7c628ea7830fe4871883b641eb6310d251421d28f4309fe877c3f",
-      "files": 2
-    },
-    {
-      "name": "gsap-react",
-      "repository": "https://github.com/greensock/gsap-skills",
-      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-      "path": "skills/gsap-react",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "81cac6ce1c9b97f0b08e3f2639e8919ee1e166fff95c35ffdec0503f779d6120",
-      "files": 2
-    },
-    {
-      "name": "gsap-scrolltrigger",
-      "repository": "https://github.com/greensock/gsap-skills",
-      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-      "path": "skills/gsap-scrolltrigger",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "40a6846187d33430d88cd47baef833739170793397ce8117a3e206ff19ebe23c",
-      "files": 2
-    },
-    {
-      "name": "gsap-timeline",
-      "repository": "https://github.com/greensock/gsap-skills",
-      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-      "path": "skills/gsap-timeline",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "4466f65d3ad32ff27d99a1308153042e87f109991c43182e4703630b2dd386ea",
-      "files": 2
-    },
-    {
-      "name": "gsap-performance",
-      "repository": "https://github.com/greensock/gsap-skills",
-      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-      "path": "skills/gsap-performance",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "b573d65549fbefc6d1767876aa706b984eb369e1cde74f5ec073e8ba2faefc9e",
-      "files": 2
-    },
-    {
-      "name": "react-best-practices",
-      "repository": "https://github.com/vercel-labs/agent-skills",
-      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
-      "path": "skills/react-best-practices",
-      "license": "not-specified-upstream",
-      "requiredFiles": [
-        "AGENTS.md"
-      ],
-      "localAdjustments": [],
-      "sha256": "2820ded70291a20a90eb490fbcef2b0c4469727c3de24926138367245bf42209",
-      "files": 77
-    },
-    {
-      "name": "web-design-guidelines",
-      "repository": "https://github.com/vercel-labs/agent-skills",
-      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
-      "path": "skills/web-design-guidelines",
-      "license": "not-specified-upstream",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "09653c9ff67886f453860a758a8f6cda32b56216255aaf14ac276f86b8662b12",
-      "files": 2
-    },
-    {
-      "name": "accessibility",
-      "repository": "https://github.com/affaan-m/ECC",
-      "revision": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "path": "skills/accessibility",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "29e6e9e4e8348f11229528adffde9a6970cf523c205e6965e50e6f4b2c13b887",
-      "files": 2
-    },
-    {
-      "name": "motion-foundations",
-      "repository": "https://github.com/affaan-m/ECC",
-      "revision": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "path": "skills/motion-foundations",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "50a89efdbecaf9604508991a3428a922eec3e6c489e818a7b5123d6f905f6fe1",
-      "files": 2
-    },
-    {
-      "name": "motion-patterns",
-      "repository": "https://github.com/affaan-m/ECC",
-      "revision": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "path": "skills/motion-patterns",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "62d4c0657b7b6e260ece9ba60c793e585f5cc1a9fd54f5f1d7c2669617228908",
-      "files": 2
-    },
-    {
-      "name": "verification-loop",
-      "repository": "https://github.com/affaan-m/ECC",
-      "revision": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "path": "skills/verification-loop",
-      "license": "MIT",
-      "requiredFiles": [],
-      "localAdjustments": [],
-      "sha256": "7791d6f5bb0135dc5bb40d11b634e02452ec1edb62fb91731ce4f05083af1694",
-      "files": 2
-    },
     {
       "name": "context-first-ux",
       "source": {
@@ -201,31 +32,72 @@
     },
     {
       "name": "emil-design-eng",
-      "source": {
-        "type": "local-archive",
-        "path": ".agents/skill-references/local-emil-design-eng-2026-12-03.zip",
-        "sha256": "786fc6866a046e22055b2ab3ce55f0fdeb4bac8d9f4fce9069c8da7888706d94",
-        "origin": "Existing reviewed Codex installation, 2026-12-03; generated caches excluded."
-      },
-      "hashEncoding": "raw",
-      "licenseStatus": "not-declared-in-source",
+      "repository": "https://github.com/emilkowalski/skills",
+      "revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+      "path": "skills/emil-design-eng",
+      "license": "MIT",
       "requiredFiles": [
         "SKILL.md"
       ],
       "localAdjustments": [],
-      "sha256": "1b18c2f4941b741ca824dbb36aa995b3bc6e5cc7972bb158623085ed5910fe0a",
-      "files": 1
+      "sha256": "12675c7f71c691be5993ae9800ab9c5303ad6c6830e8f3c16440a4e84b8a6225",
+      "files": 2
+    },
+    {
+      "name": "gsap-core",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "path": "skills/gsap-core",
+      "license": "MIT",
+      "requiredFiles": [],
+      "localAdjustments": [],
+      "sha256": "e67e59404ea7c628ea7830fe4871883b641eb6310d251421d28f4309fe877c3f",
+      "files": 2
+    },
+    {
+      "name": "gsap-react",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "path": "skills/gsap-react",
+      "license": "MIT",
+      "requiredFiles": [],
+      "localAdjustments": [],
+      "sha256": "81cac6ce1c9b97f0b08e3f2639e8919ee1e166fff95c35ffdec0503f779d6120",
+      "files": 2
+    },
+    {
+      "name": "gsap-performance",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "path": "skills/gsap-performance",
+      "license": "MIT",
+      "requiredFiles": [],
+      "localAdjustments": [],
+      "sha256": "b573d65549fbefc6d1767876aa706b984eb369e1cde74f5ec073e8ba2faefc9e",
+      "files": 2
+    },
+    {
+      "name": "loruni-web-storytelling",
+      "repository": "https://github.com/Francescosommellaa/LoruniWeb",
+      "path": ".agents/skills/loruni-web-storytelling",
+      "license": "Proprietary Loruni project guidance. See UPSTREAM-LICENSE.",
+      "requiredFiles": [
+        "SKILL.md"
+      ],
+      "localAdjustments": [],
+      "sha256": "f7a30afda28470569c7439c7deb9ba9d13439e83f2f8a672fc0d5807be420b91",
+      "files": 2
     },
     {
       "name": "cloudflare-pages-review",
       "repository": "https://github.com/Francescosommellaa/LoruniWeb",
       "path": ".agents/skills/cloudflare-pages-review",
-      "license": "Locally authored; proprietary project guidance; see UPSTREAM-LICENSE",
-      "requiredFiles": [],
-      "localAdjustments": [
-        "Original provider-neutral guidance for Cloudflare Pages, Vite, React and existing Loruni project contracts."
+      "license": "Proprietary Loruni project guidance. See UPSTREAM-LICENSE.",
+      "requiredFiles": [
+        "SKILL.md"
       ],
-      "sha256": "02c9983cd22e39425a60de2e2dbb242dd5993d1269a2d8b7739309abb1536664",
+      "localAdjustments": [],
+      "sha256": "549e568363143cf385b48fb217695de0dcd524cd397136a3c5eca33352171c13",
       "files": 2
     }
   ]

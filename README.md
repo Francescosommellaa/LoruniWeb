@@ -38,7 +38,7 @@ La generazione mantiene invariati i path originali, adatta solo il canvas dei de
 
 ## Skill e contesto
 
-16 skill locali in `.agents/skills/`, fissate alle revisioni di `.agents/skills.lock.json`. Fonti, riscontri d'uso, comandi e limiti: [docs/SKILLS.md](docs/SKILLS.md). Le nuove skill sono rilevate dall'agente dal turno successivo; in questa task gli strumenti sono stati invocati direttamente.
+Per scegliere la competenza pertinente segui [il routing](AGENTS.md#uso-delle-skill). Il [manifest](.agents/skills.lock.json) identifica le copie locali. [Fonti specialistiche e provenienza](docs/SKILLS.md).
 
 Leggere [AGENTS.md](AGENTS.md), [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md), [architettura](docs/ARCHITECTURE.md) e [motion](docs/MOTION.md). LoruniBrain mantiene la memoria tramite MCP. Le vecchie note sulla migrazione Framer sono storico, non l'implementazione di questo nuovo repository.
 
