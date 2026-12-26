@@ -226,6 +226,8 @@ header nav a[aria-current] { color: var(--ink); }
 .art i:nth-child(4) { --index: 3; }
 .art i:nth-child(5) { --index: 4; }
 .colori i {
+  /* Keep the same paint order as each flex item loses its animated transform and blur. */
+  z-index: var(--index);
   width: 24%;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -423,82 +425,81 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .action:hover { background: var(--colori-base-vermilion-100); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .indicator.moving { transition: transform 360ms cubic-bezier(.26, .8, .25, 1); }
+  .indicator.moving { transition: transform 400ms ease-in-out; }
   /* Start at the lower edge of Studio. Keep the text hidden while the surface unfolds. */
   #destinations {
     --folded: translateY(calc(-1 * var(--dimensions-spacing-8))) scale(var(--trigger-ratio), .06);
     transform: var(--folded);
     opacity: 0;
     pointer-events: none;
-    transition: transform 160ms ease-in, opacity 70ms ease-in 90ms,
-      display 160ms allow-discrete, overlay 160ms allow-discrete;
+    transition: transform 180ms ease-in-out, opacity 80ms ease-in-out 100ms,
+      display 180ms allow-discrete, overlay 180ms allow-discrete;
   }
   #destinations:popover-open {
     transform: none;
     opacity: 1;
     pointer-events: auto;
-    transition: transform 240ms cubic-bezier(.24, .64, .24, 1);
+    transition: transform 270ms ease-in-out;
   }
-  #destinations a { opacity: 0; transition: opacity 75ms ease-out; }
-  #destinations:popover-open a { opacity: 1; transition: opacity 130ms ease-out 55ms; }
+  #destinations a { opacity: 0; transition: opacity 85ms ease-in-out; }
+  #destinations:popover-open a { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }
   @starting-style {
     #destinations:popover-open { transform: var(--folded); }
     #destinations:popover-open a { opacity: 0; }
   }
-  .switcher button svg { transition: transform 150ms ease-out; }
-  article, .hero, .gallery, .index-title { animation: enter 180ms cubic-bezier(.16, 1, .3, 1); }
+  .switcher button svg { transition: transform 170ms ease-in-out; }
+  article, .hero, .gallery, .index-title { animation: enter 210ms ease-in-out; }
   .hero::after {
     /* Reveal the light by moving the veil, keeping the large blur static. */
     transform-origin: left center;
-    animation: sweep 280ms cubic-bezier(.16, 1, .3, 1);
+    animation: sweep 320ms ease-in-out;
   }
-  .motion-study .trail { animation: dash 420ms cubic-bezier(.16, 1, .3, 1); }
-  .gallery a .cover, a svg, .action { transition: transform 200ms ease-out; }
+  .motion-study .trail { animation: dash 470ms ease-in-out; }
+  .gallery a .cover, a svg, .action { transition: transform 220ms ease-in-out; }
   .action:active { transform: scale(.98); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .gallery a:hover .cover { transform: translateY(-4px); }
   .gallery a:hover > span svg { transform: translate(2px, -2px); }
   :is(.next, .action):hover svg { transform: translateX(4px); }
-  .gallery a:hover .trail { animation: dash 360ms ease-out; }
-  .gallery a:hover .cover { --settle: cubic-bezier(.22, .78, .24, 1); }
+  .gallery a:hover .trail { animation: dash 400ms ease-in-out; }
   .gallery a:hover .colori i {
-    animation: swatch 280ms var(--settle) calc((4 - var(--index)) * 40ms) backwards;
+    animation: swatch 320ms ease-in-out calc((4 - var(--index)) * 35ms) backwards;
   }
-  .gallery a:hover .letters span { --rise: 10cqw; animation: baseline 380ms var(--settle); }
-  .gallery a:hover .letters em { --rise: -10cqw; animation: baseline 360ms var(--settle) 60ms backwards; }
-  .gallery a:hover .gradienti .halo { animation: diffuse 450ms ease-out; }
-  .gallery a:hover .gradienti .art { animation: bloom 450ms cubic-bezier(.45, 0, .35, 1); }
+  .gallery a:hover .letters span { --rise: 10cqw; animation: baseline 420ms ease-in-out; }
+  .gallery a:hover .letters em { --rise: -10cqw; animation: baseline 400ms ease-in-out 54ms backwards; }
+  .gallery a:hover .gradienti .halo { animation: diffuse 460ms ease-in-out; }
+  .gallery a:hover .gradienti .art { animation: bloom 460ms ease-in-out; }
   .gallery a:hover .gradienti .art::after {
     content: "";
     position: absolute;
     inset: 0;
     background: var(--accent);
     opacity: 0;
-    animation: seed 420ms ease-out;
+    animation: seed 450ms ease-in-out;
   }
-  .gallery a:hover .spaziature i { animation: separate 400ms var(--settle); }
+  .gallery a:hover .spaziature i { animation: separate 440ms ease-in-out; }
   .gallery a:hover .dimensioni i {
-    animation: fan 320ms var(--settle) calc((4 - var(--index)) * 30ms) backwards;
+    animation: fan 350ms ease-in-out calc((4 - var(--index)) * 27ms) backwards;
   }
-  .gallery a:hover .dimensioni i:last-child { animation: lead 400ms var(--settle); }
+  .gallery a:hover .dimensioni i:last-child { animation: lead 440ms ease-in-out; }
   .gallery a:hover .raggi g { --delay: 0ms; }
-  .gallery a:hover .raggi g:nth-of-type(2) { --delay: 30ms; }
-  .gallery a:hover .raggi g:nth-of-type(3) { --delay: 60ms; }
+  .gallery a:hover .raggi g:nth-of-type(2) { --delay: 27ms; }
+  .gallery a:hover .raggi g:nth-of-type(3) { --delay: 54ms; }
   .gallery a:hover .raggi .stroke {
     stroke-dasharray: 1;
-    animation: draw 390ms ease-in-out var(--delay) backwards;
+    animation: draw 405ms ease-in-out var(--delay) backwards;
   }
   .gallery a:hover .raggi .glow {
     stroke-dasharray: .22 1.25;
     stroke-width: 8;
     stroke-linecap: round;
     filter: blur(2px);
-    animation: travel 390ms ease-in-out var(--delay);
+    animation: travel 405ms ease-in-out var(--delay);
   }
-  .gallery a:hover .ombre i { --stack: 30.65%; animation: lift 400ms var(--settle); }
+  .gallery a:hover .ombre i { --stack: 30.65%; animation: lift 420ms ease-in-out; }
   .gallery a:hover .ombre i + i { --stack: -30.65%; animation-delay: 35ms; animation-fill-mode: backwards; }
-  .gallery a:hover .marchio img { animation: reveal-mark 420ms ease-in-out; }
+  .gallery a:hover .marchio img { animation: reveal-mark 450ms ease-in-out; }
   .gallery a:hover .marchio .art::before {
     content: "";
     position: absolute;
@@ -506,7 +507,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
     background: var(--colori-base-vermilion-100);
     filter: blur(3cqw);
     opacity: 0;
-    animation: gleam 420ms ease-in-out;
+    animation: gleam 450ms ease-in-out;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -163,7 +163,7 @@ export function Motion() {
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
       <h2>Un gesto per ogni anteprima</h2>
-      <p>Al passaggio del puntatore, il movimento mostra la regola illustrata. Il bianco guida i colori, le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>
+      <p>Ogni gesto accelera e rallenta gradualmente. Il bianco guida i colori e rimane in primo piano anche quando gli altri cerchi si fermano. Le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>
       <p>Un blocco si divide per mostrare gli spazi. Dal quadrato più grande si aprono a ventaglio quelli più piccoli. La luce segue i bordi dal basso lungo la curva. Le ombre separano due superfici.</p>
       <p>Una scia accompagna il movimento. Una fascia di luce rivela il marchio senza deformarlo. Le etichette restano ferme.</p>
       <h2>Una linea che segue la scelta</h2>
@@ -171,7 +171,7 @@ export function Motion() {
       <h2>Il menu nasce dal pulsante</h2>
       <p>Apri Studio nella barra in alto. Il menu parte dal bordo del pulsante, si allarga per accogliere le voci e si richiude nello stesso punto.</p>
       <h2>Cambio di pagina</h2>
-      <p>Al passaggio del puntatore o al focus da tastiera, lo Studio prepara le risorse interne che mancano. La pagina si apre subito e completa il movimento in 180 ms.</p>
+      <p>Al passaggio del puntatore o al focus da tastiera, lo Studio prepara le risorse interne che mancano. La pagina si apre subito e completa il movimento in 210 ms.</p>
       <h2>Movimento ridotto</h2>
       <p>Con la riduzione del movimento attiva, la composizione appare subito nella posizione finale. Se cambi la preferenza durante l’animazione, la scia si ferma.</p>
     </>
