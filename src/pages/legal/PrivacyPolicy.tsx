@@ -35,7 +35,7 @@ const sections: LegalSection[] = [
   {
     id: 'navigazione', title: 'Navigazione, funzionamento e sicurezza', content: <>
       <p>Cloudflare distribuisce le pagine e le risorse del sito. I dati della connessione sono necessari a ricevere e soddisfare la richiesta del browser; la piattaforma può trattare informazioni tecniche anche per protezione e diagnosi del servizio.</p>
-      <p>Il cookie tecnico ricorda la tua scelta sui consensi. Il font Manrope e i loghi sono serviti dal sito.</p>
+      <p>Il cookie tecnico ricorda la tua scelta sui consensi. I caratteri tipografici e i loghi sono serviti dal sito.</p>
       <p>{legalAudit.hosting.value}</p>
       <Confirmation value={confirmations.technicalLegalBasis} missing="base giuridica GDPR dei trattamenti tecnici e di sicurezza e, se invocato, lo specifico interesse legittimo" />
     </>,

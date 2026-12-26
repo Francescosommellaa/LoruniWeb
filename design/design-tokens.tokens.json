@@ -1,0 +1,3066 @@
+{
+  "gradient": {
+    "gradients": {
+      "linear 1": {
+        "description": "",
+        "type": "custom-gradient",
+        "value": {
+          "gradientType": "linear",
+          "rotation": 72.57802117422693,
+          "stops": [
+            {
+              "position": 0,
+              "color": "#1d1d21ff"
+            },
+            {
+              "position": 0.06,
+              "color": "#242121ff"
+            },
+            {
+              "position": 0.15,
+              "color": "#3a2c21ff"
+            },
+            {
+              "position": 0.44,
+              "color": "#b3441fff"
+            },
+            {
+              "position": 0.64,
+              "color": "#e7451dff"
+            },
+            {
+              "position": 0.85,
+              "color": "#f2b58dff"
+            },
+            {
+              "position": 1,
+              "color": "#fff8ebff"
+            }
+          ]
+        },
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "styleId": "S:c928fa81ea0dedd4db2e3d8aeb60bb5ab26bea24,",
+            "exportKey": "gradient"
+          }
+        }
+      },
+      "radial 1": {
+        "description": "",
+        "type": "custom-gradient",
+        "value": {
+          "gradientType": "radial",
+          "rotation": 72.57802208002568,
+          "stops": [
+            {
+              "position": 0,
+              "color": "#fff8ebff"
+            },
+            {
+              "position": 0.14,
+              "color": "#f2b58dff"
+            },
+            {
+              "position": 0.39,
+              "color": "#e7451dff"
+            },
+            {
+              "position": 0.59,
+              "color": "#cd451eff"
+            },
+            {
+              "position": 0.96,
+              "color": "#1d1d21ff"
+            }
+          ]
+        },
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "styleId": "S:ed92d69a0beb4aac83e1e9c362e2b3f1643b2fa4,",
+            "exportKey": "gradient"
+          }
+        }
+      },
+      "linear 2": {
+        "description": "",
+        "type": "custom-gradient",
+        "value": {
+          "gradientType": "linear",
+          "rotation": 17.421980102604323,
+          "stops": [
+            {
+              "position": 0.02,
+              "color": "#e7451dff"
+            },
+            {
+              "position": 1,
+              "color": "#1d1d21ff"
+            }
+          ]
+        },
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "styleId": "S:51a97806897d555f8bbd46528cb3bf48bc2d679a,",
+            "exportKey": "gradient"
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "ui": {
+      "caption": {
+        "type": "custom-fontStyle",
+        "value": {
+          "fontSize": 12,
+          "textDecoration": "none",
+          "fontFamily": "Arimo",
+          "fontWeight": 400,
+          "fontStyle": "normal",
+          "fontStretch": "normal",
+          "letterSpacing": 0,
+          "lineHeight": 16,
+          "paragraphIndent": 0,
+          "paragraphSpacing": 0,
+          "textCase": "none"
+        },
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "styleId": "S:b934ca49d8e0ae2756d163dbfce3b9cbd90bacfc,",
+            "exportKey": "font"
+          }
+        }
+      },
+      "display": {
+        "l": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 48,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 56,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:ae9c3c45046806273958a18f3d98d4eafac2da6d,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "m": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 40,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 48,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:a67e95a6de3ae4dfa4af8b286a59faae5c86608e,",
+              "exportKey": "font"
+            }
+          }
+        }
+      },
+      "heading": {
+        "xl": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 32,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 40,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:4d7115e8f220ec51272b986257ab82e188152c8d,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "l": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 24,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 700,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 32,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:149ac3197d5f7c8ee94987c441ec764134983a47,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "m": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 20,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 600,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 28,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:aa736e7feebaf00e8df380246b5f349b9f4bc6ba,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "s": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 18,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 600,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 24,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:87bd3ef14c00d5c61baca09ee8a8026cc06ef004,",
+              "exportKey": "font"
+            }
+          }
+        }
+      },
+      "body": {
+        "l": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 18,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 28,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:ec5721c04335897f4fe3f0b4a91ca334ded9641f,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "m": {
+          "description": "Testo standard delle interfacce operative",
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 16,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 24,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:56caca41fcccc9877d1e1eec43a8a6f241e1361b,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "s": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 14,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 20,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:e82fdfa40bd34e8b2a5c62d9a07fe548d44d9917,",
+              "exportKey": "font"
+            }
+          }
+        }
+      },
+      "label": {
+        "l": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 16,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 600,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 24,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:caf90c5f76691cec6a94a5c6f7bff94b1018bd07,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "m": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 14,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 600,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 20,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:7871fa8a3407d02a66634ec97ca99d92f1ee780c,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "s": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 12,
+            "textDecoration": "none",
+            "fontFamily": "Arimo",
+            "fontWeight": 600,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 16,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:31c70c15a05bdf7325dbddc11ee03c9a6ee77c79,",
+              "exportKey": "font"
+            }
+          }
+        }
+      }
+    },
+    "brand": {
+      "display": {
+        "xl": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 72,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 80,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:3f2b0276a67560eb8540ebe2537215bebc8e09d8,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "l": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 56,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 64,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:543fcd0bba6354e257c8597d152848f2f58e1a42,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "m": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 48,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 56,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:02d44078e018e009f54c00baa80cb1dbb122ea34,",
+              "exportKey": "font"
+            }
+          }
+        }
+      },
+      "heading": {
+        "l": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 40,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 48,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:d0aa1726a05e185734e2659548b169282e20a356,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "m": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 32,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 40,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:f17f2188c44ff025c2102bf1cd75ae1cc374657a,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "s": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 24,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "normal",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 32,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:982e914168d9d003666ef4fcb6057457796b432d,",
+              "exportKey": "font"
+            }
+          }
+        }
+      },
+      "editorial": {
+        "l": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 48,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "italic",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 56,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:e221cb52339843451eb35f052d2d7016bc842e14,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "m": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 32,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "italic",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 40,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:5ba2fcb0f9287d506693201dfa8e7a7b28a326b1,",
+              "exportKey": "font"
+            }
+          }
+        },
+        "s": {
+          "type": "custom-fontStyle",
+          "value": {
+            "fontSize": 24,
+            "textDecoration": "none",
+            "fontFamily": "Instrument Serif",
+            "fontWeight": 400,
+            "fontStyle": "italic",
+            "fontStretch": "normal",
+            "letterSpacing": 0,
+            "lineHeight": 32,
+            "paragraphIndent": 0,
+            "paragraphSpacing": 0,
+            "textCase": "none"
+          },
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "styleId": "S:257e38f629f7f3be700338d871c81564d1f4bd55,",
+              "exportKey": "font"
+            }
+          }
+        }
+      }
+    }
+  },
+  "effect": {
+    "shadow": {
+      "low": {
+        "description": null,
+        "type": "custom-shadow",
+        "value": {
+          "shadowType": "dropShadow",
+          "radius": 12,
+          "color": "#1d1d211f",
+          "offsetX": 0,
+          "offsetY": 4,
+          "spread": 0
+        },
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "styleId": "S:5a1ac6a0cd636548c08f90c5ff3301e98c3ea6a0,",
+            "exportKey": "effect"
+          }
+        }
+      },
+      "high": {
+        "description": null,
+        "type": "custom-shadow",
+        "value": {
+          "shadowType": "dropShadow",
+          "radius": 32,
+          "color": "#1d1d212e",
+          "offsetX": 0,
+          "offsetY": 12,
+          "spread": 0
+        },
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "styleId": "S:ed16e4b2c644efb5f7c3087e811e44ed82e2fdf0,",
+            "exportKey": "effect"
+          }
+        }
+      }
+    }
+  },
+  "colori base": {
+    "neutral": {
+      "50": {
+        "type": "color",
+        "value": "#fafafaff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1600",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "100": {
+        "type": "color",
+        "value": "#f6f6f6ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1599",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "150": {
+        "type": "color",
+        "value": "#f2f2f2ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1598",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "200": {
+        "type": "color",
+        "value": "#edededff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1597",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "250": {
+        "type": "color",
+        "value": "#e9e9e9ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1596",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "300": {
+        "type": "color",
+        "value": "#e5e5e5ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1595",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "400": {
+        "type": "color",
+        "value": "#bdbdbeff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1594",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "500": {
+        "type": "color",
+        "value": "#959597ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1593",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "600": {
+        "type": "color",
+        "value": "#6d6d6fff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1592",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "800": {
+        "type": "color",
+        "value": "#454548ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1591",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "950": {
+        "type": "color",
+        "value": "#1d1d21ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1590",
+            "exportKey": "variables"
+          }
+        }
+      }
+    },
+    "vermilion": {
+      "100": {
+        "type": "color",
+        "value": "#f6d6ceff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1602",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "200": {
+        "type": "color",
+        "value": "#f2b2a2ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1603",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "300": {
+        "type": "color",
+        "value": "#ef8d75ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1604",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "400": {
+        "type": "color",
+        "value": "#eb6949ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1605",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "500": {
+        "type": "color",
+        "value": "#e7451dff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1606",
+            "exportKey": "variables"
+          }
+        }
+      }
+    },
+    "earth": {
+      "100": {
+        "type": "color",
+        "value": "#cd451eff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1608",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "200": {
+        "type": "color",
+        "value": "#b3441fff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1609",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "300": {
+        "type": "color",
+        "value": "#99441fff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1610",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "400": {
+        "type": "color",
+        "value": "#7f4320ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1611",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "500": {
+        "type": "color",
+        "value": "#654321ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1612",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "600": {
+        "type": "color",
+        "value": "#573b21ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1613",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "700": {
+        "type": "color",
+        "value": "#483421ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1614",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "800": {
+        "type": "color",
+        "value": "#3a2c21ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1615",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "900": {
+        "type": "color",
+        "value": "#2b2521ff",
+        "blendMode": "normal",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori base",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1616",
+            "exportKey": "variables"
+          }
+        }
+      }
+    },
+    "status": {
+      "green": {
+        "100": {
+          "type": "color",
+          "value": "#dcfce7ff",
+          "blendMode": "normal",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori base",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1863",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "800": {
+          "type": "color",
+          "value": "#166534ff",
+          "blendMode": "normal",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori base",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1864",
+              "exportKey": "variables"
+            }
+          }
+        }
+      },
+      "red": {
+        "100": {
+          "type": "color",
+          "value": "#fee2e2ff",
+          "blendMode": "normal",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori base",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1871",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "800": {
+          "type": "color",
+          "value": "#991b1bff",
+          "blendMode": "normal",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori base",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1872",
+              "exportKey": "variables"
+            }
+          }
+        }
+      },
+      "amber": {
+        "100": {
+          "type": "color",
+          "value": "#fef3c7ff",
+          "blendMode": "normal",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori base",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1873",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "800": {
+          "type": "color",
+          "value": "#854d0eff",
+          "blendMode": "normal",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori base",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1874",
+              "exportKey": "variables"
+            }
+          }
+        }
+      },
+      "blue": {
+        "100": {
+          "type": "color",
+          "value": "#dbeafeff",
+          "blendMode": "normal",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori base",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1875",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "800": {
+          "type": "color",
+          "value": "#1e40afff",
+          "blendMode": "normal",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori base",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1876",
+              "exportKey": "variables"
+            }
+          }
+        }
+      }
+    }
+  },
+  "colori semantici": {
+    "brand": {
+      "dominant": {
+        "description": "",
+        "type": "color",
+        "value": "{colori base.neutral.950}",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori semantici",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1722",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "light": {
+        "description": "",
+        "type": "color",
+        "value": "{colori base.neutral.50}",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori semantici",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1723",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "surface": {
+        "description": "",
+        "type": "color",
+        "value": "{colori base.neutral.300}",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori semantici",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1724",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "support": {
+        "description": "",
+        "type": "color",
+        "value": "{colori base.earth.500}",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori semantici",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1725",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "accent": {
+        "description": "",
+        "type": "color",
+        "value": "{colori base.vermilion.500}",
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Colori semantici",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1726",
+            "exportKey": "variables"
+          }
+        }
+      }
+    },
+    "ui": {
+      "background": {
+        "canvas": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.150}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1852",
+              "exportKey": "variables"
+            }
+          }
+        }
+      },
+      "surface": {
+        "default": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.50}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1853",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "subtle": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.200}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1854",
+              "exportKey": "variables"
+            }
+          }
+        }
+      },
+      "text": {
+        "primary": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.950}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1855",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "secondary": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.800}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1856",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "muted": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.600}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1857",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "inverse": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.50}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1858",
+              "exportKey": "variables"
+            }
+          }
+        }
+      },
+      "border": {
+        "subtle": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.400}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1859",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "control": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.neutral.600}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1860",
+              "exportKey": "variables"
+            }
+          }
+        }
+      },
+      "accent": {
+        "default": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.vermilion.500}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1861",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "primary": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.earth.200}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1862",
+              "exportKey": "variables"
+            }
+          }
+        }
+      },
+      "status": {
+        "success": {
+          "foreground": {
+            "description": "",
+            "type": "color",
+            "value": "{colori base.status.green.800}",
+            "extensions": {
+              "org.lukasoppermann.figmaDesignTokens": {
+                "collection": "Colori semantici",
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "variableId": "VariableID:8:1877",
+                "exportKey": "variables"
+              }
+            }
+          },
+          "background": {
+            "description": "",
+            "type": "color",
+            "value": "{colori base.status.green.100}",
+            "extensions": {
+              "org.lukasoppermann.figmaDesignTokens": {
+                "collection": "Colori semantici",
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "variableId": "VariableID:8:1878",
+                "exportKey": "variables"
+              }
+            }
+          }
+        },
+        "error": {
+          "foreground": {
+            "description": "",
+            "type": "color",
+            "value": "{colori base.status.red.800}",
+            "extensions": {
+              "org.lukasoppermann.figmaDesignTokens": {
+                "collection": "Colori semantici",
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "variableId": "VariableID:8:1879",
+                "exportKey": "variables"
+              }
+            }
+          },
+          "background": {
+            "description": "",
+            "type": "color",
+            "value": "{colori base.status.red.100}",
+            "extensions": {
+              "org.lukasoppermann.figmaDesignTokens": {
+                "collection": "Colori semantici",
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "variableId": "VariableID:8:1880",
+                "exportKey": "variables"
+              }
+            }
+          }
+        },
+        "warning": {
+          "foreground": {
+            "description": "",
+            "type": "color",
+            "value": "{colori base.status.amber.800}",
+            "extensions": {
+              "org.lukasoppermann.figmaDesignTokens": {
+                "collection": "Colori semantici",
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "variableId": "VariableID:8:1881",
+                "exportKey": "variables"
+              }
+            }
+          },
+          "background": {
+            "description": "",
+            "type": "color",
+            "value": "{colori base.status.amber.100}",
+            "extensions": {
+              "org.lukasoppermann.figmaDesignTokens": {
+                "collection": "Colori semantici",
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "variableId": "VariableID:8:1882",
+                "exportKey": "variables"
+              }
+            }
+          }
+        },
+        "info": {
+          "foreground": {
+            "description": "",
+            "type": "color",
+            "value": "{colori base.status.blue.800}",
+            "extensions": {
+              "org.lukasoppermann.figmaDesignTokens": {
+                "collection": "Colori semantici",
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "variableId": "VariableID:8:1883",
+                "exportKey": "variables"
+              }
+            }
+          },
+          "background": {
+            "description": "",
+            "type": "color",
+            "value": "{colori base.status.blue.100}",
+            "extensions": {
+              "org.lukasoppermann.figmaDesignTokens": {
+                "collection": "Colori semantici",
+                "scopes": [
+                  "ALL_SCOPES"
+                ],
+                "variableId": "VariableID:8:1884",
+                "exportKey": "variables"
+              }
+            }
+          }
+        }
+      },
+      "action": {
+        "primary": {
+          "description": "",
+          "type": "color",
+          "value": "{colori base.earth.200}",
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Colori semantici",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1902",
+              "exportKey": "variables"
+            }
+          }
+        }
+      }
+    }
+  },
+  "dimensions": {
+    "spacing": {
+      "0": {
+        "type": "dimension",
+        "value": 0,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1821",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "2": {
+        "type": "dimension",
+        "value": 2,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1822",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "4": {
+        "type": "dimension",
+        "value": 4,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1823",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "8": {
+        "type": "dimension",
+        "value": 8,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1824",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "12": {
+        "type": "dimension",
+        "value": 12,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1825",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "16": {
+        "type": "dimension",
+        "value": 16,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1826",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "20": {
+        "type": "dimension",
+        "value": 20,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1827",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "24": {
+        "type": "dimension",
+        "value": 24,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1828",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "32": {
+        "type": "dimension",
+        "value": 32,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1829",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "40": {
+        "type": "dimension",
+        "value": 40,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1830",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "48": {
+        "type": "dimension",
+        "value": 48,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1842",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "64": {
+        "type": "dimension",
+        "value": 64,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1841",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "80": {
+        "type": "dimension",
+        "value": 80,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1840",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "96": {
+        "type": "dimension",
+        "value": 96,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1843",
+            "exportKey": "variables"
+          }
+        }
+      }
+    },
+    "radius": {
+      "none": {
+        "type": "dimension",
+        "value": 0,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1844",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "xs": {
+        "type": "dimension",
+        "value": 2,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1845",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "s": {
+        "type": "dimension",
+        "value": 4,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1846",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "m": {
+        "type": "dimension",
+        "value": 8,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1847",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "l": {
+        "type": "dimension",
+        "value": 12,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1848",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "xl": {
+        "type": "dimension",
+        "value": 16,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1849",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "2xl": {
+        "type": "dimension",
+        "value": 24,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1850",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "full": {
+        "type": "dimension",
+        "value": 9999,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1851",
+            "exportKey": "variables"
+          }
+        }
+      }
+    },
+    "control": {
+      "height": {
+        "compact": {
+          "type": "dimension",
+          "value": 32,
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Dimensions",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1885",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "default": {
+          "type": "dimension",
+          "value": 40,
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Dimensions",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1886",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "touch": {
+          "type": "dimension",
+          "value": 48,
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Dimensions",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1887",
+              "exportKey": "variables"
+            }
+          }
+        },
+        "large": {
+          "type": "dimension",
+          "value": 56,
+          "extensions": {
+            "org.lukasoppermann.figmaDesignTokens": {
+              "collection": "Dimensions",
+              "scopes": [
+                "ALL_SCOPES"
+              ],
+              "variableId": "VariableID:8:1888",
+              "exportKey": "variables"
+            }
+          }
+        }
+      }
+    },
+    "icon": {
+      "s": {
+        "type": "dimension",
+        "value": 16,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1889",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "m": {
+        "type": "dimension",
+        "value": 20,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1890",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "l": {
+        "type": "dimension",
+        "value": 24,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1891",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "xl": {
+        "type": "dimension",
+        "value": 32,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1892",
+            "exportKey": "variables"
+          }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "type": "dimension",
+        "value": 1,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1893",
+            "exportKey": "variables"
+          }
+        }
+      },
+      "strong": {
+        "type": "dimension",
+        "value": 2,
+        "extensions": {
+          "org.lukasoppermann.figmaDesignTokens": {
+            "collection": "Dimensions",
+            "scopes": [
+              "ALL_SCOPES"
+            ],
+            "variableId": "VariableID:8:1894",
+            "exportKey": "variables"
+          }
+        }
+      }
+    }
+  },
+  "typography": {
+    "ui": {
+      "caption": {
+        "fontSize": {
+          "type": "dimension",
+          "value": 12
+        },
+        "textDecoration": {
+          "type": "string",
+          "value": "none"
+        },
+        "fontFamily": {
+          "type": "string",
+          "value": "Arimo"
+        },
+        "fontWeight": {
+          "type": "number",
+          "value": 400
+        },
+        "fontStyle": {
+          "type": "string",
+          "value": "normal"
+        },
+        "fontStretch": {
+          "type": "string",
+          "value": "normal"
+        },
+        "letterSpacing": {
+          "type": "dimension",
+          "value": 0
+        },
+        "lineHeight": {
+          "type": "dimension",
+          "value": 16
+        },
+        "paragraphIndent": {
+          "type": "dimension",
+          "value": 0
+        },
+        "paragraphSpacing": {
+          "type": "dimension",
+          "value": 0
+        },
+        "textCase": {
+          "type": "string",
+          "value": "none"
+        }
+      },
+      "display": {
+        "l": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 48
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 700
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 56
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "m": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 40
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 700
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 48
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        }
+      },
+      "heading": {
+        "xl": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 32
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 700
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 40
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "l": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 24
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 700
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 32
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "m": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 20
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 600
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 28
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "s": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 18
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 600
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 24
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        }
+      },
+      "body": {
+        "l": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 18
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 28
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "m": {
+          "description": "Testo standard delle interfacce operative",
+          "fontSize": {
+            "type": "dimension",
+            "value": 16
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 24
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "s": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 14
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 20
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        }
+      },
+      "label": {
+        "l": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 16
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 600
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 24
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "m": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 14
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 600
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 20
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "s": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 12
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Arimo"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 600
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 16
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        }
+      }
+    },
+    "brand": {
+      "display": {
+        "xl": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 72
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 80
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "l": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 56
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 64
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "m": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 48
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 56
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        }
+      },
+      "heading": {
+        "l": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 40
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 48
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "m": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 32
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 40
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "s": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 24
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "normal"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 32
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        }
+      },
+      "editorial": {
+        "l": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 48
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "italic"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 56
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "m": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 32
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "italic"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 40
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        },
+        "s": {
+          "fontSize": {
+            "type": "dimension",
+            "value": 24
+          },
+          "textDecoration": {
+            "type": "string",
+            "value": "none"
+          },
+          "fontFamily": {
+            "type": "string",
+            "value": "Instrument Serif"
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 400
+          },
+          "fontStyle": {
+            "type": "string",
+            "value": "italic"
+          },
+          "fontStretch": {
+            "type": "string",
+            "value": "normal"
+          },
+          "letterSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "lineHeight": {
+            "type": "dimension",
+            "value": 32
+          },
+          "paragraphIndent": {
+            "type": "dimension",
+            "value": 0
+          },
+          "paragraphSpacing": {
+            "type": "dimension",
+            "value": 0
+          },
+          "textCase": {
+            "type": "string",
+            "value": "none"
+          }
+        }
+      }
+    }
+  }
+}

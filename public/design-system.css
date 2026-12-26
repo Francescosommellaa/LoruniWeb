@@ -1,0 +1,560 @@
+/* Generato da pnpm design:sync */
+:root {
+  --gradient-gradients-linear-1: linear-gradient(72.57802117422693deg, #1d1d21ff 0%, #242121ff 6%, #3a2c21ff 15%, #b3441fff 44%, #e7451dff 64%, #f2b58dff 85%, #fff8ebff 100%);
+  --gradient-gradients-radial-1: radial-gradient(#fff8ebff 0%, #f2b58dff 14%, #e7451dff 39%, #cd451eff 59%, #1d1d21ff 96%);
+  --gradient-gradients-linear-2: linear-gradient(17.421980102604323deg, #e7451dff 2%, #1d1d21ff 100%);
+  --font-ui-caption: var(--typography-ui-caption-font-style) var(--typography-ui-caption-font-weight) var(--typography-ui-caption-font-stretch) var(--typography-ui-caption-font-size)/var(--typography-ui-caption-line-height) var(--typography-ui-caption-font-family), sans-serif;
+  --font-ui-display-l: var(--typography-ui-display-l-font-style) var(--typography-ui-display-l-font-weight) var(--typography-ui-display-l-font-stretch) var(--typography-ui-display-l-font-size)/var(--typography-ui-display-l-line-height) var(--typography-ui-display-l-font-family), sans-serif;
+  --font-ui-display-m: var(--typography-ui-display-m-font-style) var(--typography-ui-display-m-font-weight) var(--typography-ui-display-m-font-stretch) var(--typography-ui-display-m-font-size)/var(--typography-ui-display-m-line-height) var(--typography-ui-display-m-font-family), sans-serif;
+  --font-ui-heading-xl: var(--typography-ui-heading-xl-font-style) var(--typography-ui-heading-xl-font-weight) var(--typography-ui-heading-xl-font-stretch) var(--typography-ui-heading-xl-font-size)/var(--typography-ui-heading-xl-line-height) var(--typography-ui-heading-xl-font-family), sans-serif;
+  --font-ui-heading-l: var(--typography-ui-heading-l-font-style) var(--typography-ui-heading-l-font-weight) var(--typography-ui-heading-l-font-stretch) var(--typography-ui-heading-l-font-size)/var(--typography-ui-heading-l-line-height) var(--typography-ui-heading-l-font-family), sans-serif;
+  --font-ui-heading-m: var(--typography-ui-heading-m-font-style) var(--typography-ui-heading-m-font-weight) var(--typography-ui-heading-m-font-stretch) var(--typography-ui-heading-m-font-size)/var(--typography-ui-heading-m-line-height) var(--typography-ui-heading-m-font-family), sans-serif;
+  --font-ui-heading-s: var(--typography-ui-heading-s-font-style) var(--typography-ui-heading-s-font-weight) var(--typography-ui-heading-s-font-stretch) var(--typography-ui-heading-s-font-size)/var(--typography-ui-heading-s-line-height) var(--typography-ui-heading-s-font-family), sans-serif;
+  --font-ui-body-l: var(--typography-ui-body-l-font-style) var(--typography-ui-body-l-font-weight) var(--typography-ui-body-l-font-stretch) var(--typography-ui-body-l-font-size)/var(--typography-ui-body-l-line-height) var(--typography-ui-body-l-font-family), sans-serif;
+  --font-ui-body-m: var(--typography-ui-body-m-font-style) var(--typography-ui-body-m-font-weight) var(--typography-ui-body-m-font-stretch) var(--typography-ui-body-m-font-size)/var(--typography-ui-body-m-line-height) var(--typography-ui-body-m-font-family), sans-serif;
+  --font-ui-body-s: var(--typography-ui-body-s-font-style) var(--typography-ui-body-s-font-weight) var(--typography-ui-body-s-font-stretch) var(--typography-ui-body-s-font-size)/var(--typography-ui-body-s-line-height) var(--typography-ui-body-s-font-family), sans-serif;
+  --font-ui-label-l: var(--typography-ui-label-l-font-style) var(--typography-ui-label-l-font-weight) var(--typography-ui-label-l-font-stretch) var(--typography-ui-label-l-font-size)/var(--typography-ui-label-l-line-height) var(--typography-ui-label-l-font-family), sans-serif;
+  --font-ui-label-m: var(--typography-ui-label-m-font-style) var(--typography-ui-label-m-font-weight) var(--typography-ui-label-m-font-stretch) var(--typography-ui-label-m-font-size)/var(--typography-ui-label-m-line-height) var(--typography-ui-label-m-font-family), sans-serif;
+  --font-ui-label-s: var(--typography-ui-label-s-font-style) var(--typography-ui-label-s-font-weight) var(--typography-ui-label-s-font-stretch) var(--typography-ui-label-s-font-size)/var(--typography-ui-label-s-line-height) var(--typography-ui-label-s-font-family), sans-serif;
+  --font-brand-display-xl: var(--typography-brand-display-xl-font-style) var(--typography-brand-display-xl-font-weight) var(--typography-brand-display-xl-font-stretch) var(--typography-brand-display-xl-font-size)/var(--typography-brand-display-xl-line-height) var(--typography-brand-display-xl-font-family), serif;
+  --font-brand-display-l: var(--typography-brand-display-l-font-style) var(--typography-brand-display-l-font-weight) var(--typography-brand-display-l-font-stretch) var(--typography-brand-display-l-font-size)/var(--typography-brand-display-l-line-height) var(--typography-brand-display-l-font-family), serif;
+  --font-brand-display-m: var(--typography-brand-display-m-font-style) var(--typography-brand-display-m-font-weight) var(--typography-brand-display-m-font-stretch) var(--typography-brand-display-m-font-size)/var(--typography-brand-display-m-line-height) var(--typography-brand-display-m-font-family), serif;
+  --font-brand-heading-l: var(--typography-brand-heading-l-font-style) var(--typography-brand-heading-l-font-weight) var(--typography-brand-heading-l-font-stretch) var(--typography-brand-heading-l-font-size)/var(--typography-brand-heading-l-line-height) var(--typography-brand-heading-l-font-family), serif;
+  --font-brand-heading-m: var(--typography-brand-heading-m-font-style) var(--typography-brand-heading-m-font-weight) var(--typography-brand-heading-m-font-stretch) var(--typography-brand-heading-m-font-size)/var(--typography-brand-heading-m-line-height) var(--typography-brand-heading-m-font-family), serif;
+  --font-brand-heading-s: var(--typography-brand-heading-s-font-style) var(--typography-brand-heading-s-font-weight) var(--typography-brand-heading-s-font-stretch) var(--typography-brand-heading-s-font-size)/var(--typography-brand-heading-s-line-height) var(--typography-brand-heading-s-font-family), serif;
+  --font-brand-editorial-l: var(--typography-brand-editorial-l-font-style) var(--typography-brand-editorial-l-font-weight) var(--typography-brand-editorial-l-font-stretch) var(--typography-brand-editorial-l-font-size)/var(--typography-brand-editorial-l-line-height) var(--typography-brand-editorial-l-font-family), serif;
+  --font-brand-editorial-m: var(--typography-brand-editorial-m-font-style) var(--typography-brand-editorial-m-font-weight) var(--typography-brand-editorial-m-font-stretch) var(--typography-brand-editorial-m-font-size)/var(--typography-brand-editorial-m-line-height) var(--typography-brand-editorial-m-font-family), serif;
+  --font-brand-editorial-s: var(--typography-brand-editorial-s-font-style) var(--typography-brand-editorial-s-font-weight) var(--typography-brand-editorial-s-font-stretch) var(--typography-brand-editorial-s-font-size)/var(--typography-brand-editorial-s-line-height) var(--typography-brand-editorial-s-font-family), serif;
+  --effect-shadow-low: 0px 4px 12px 0px #1d1d211f;
+  --effect-shadow-high: 0px 12px 32px 0px #1d1d212e;
+  --colori-base-neutral-50: #fafafaff;
+  --colori-base-neutral-100: #f6f6f6ff;
+  --colori-base-neutral-150: #f2f2f2ff;
+  --colori-base-neutral-200: #edededff;
+  --colori-base-neutral-250: #e9e9e9ff;
+  --colori-base-neutral-300: #e5e5e5ff;
+  --colori-base-neutral-400: #bdbdbeff;
+  --colori-base-neutral-500: #959597ff;
+  --colori-base-neutral-600: #6d6d6fff;
+  --colori-base-neutral-800: #454548ff;
+  --colori-base-neutral-950: #1d1d21ff;
+  --colori-base-vermilion-100: #f6d6ceff;
+  --colori-base-vermilion-200: #f2b2a2ff;
+  --colori-base-vermilion-300: #ef8d75ff;
+  --colori-base-vermilion-400: #eb6949ff;
+  --colori-base-vermilion-500: #e7451dff;
+  --colori-base-earth-100: #cd451eff;
+  --colori-base-earth-200: #b3441fff;
+  --colori-base-earth-300: #99441fff;
+  --colori-base-earth-400: #7f4320ff;
+  --colori-base-earth-500: #654321ff;
+  --colori-base-earth-600: #573b21ff;
+  --colori-base-earth-700: #483421ff;
+  --colori-base-earth-800: #3a2c21ff;
+  --colori-base-earth-900: #2b2521ff;
+  --colori-base-status-green-100: #dcfce7ff;
+  --colori-base-status-green-800: #166534ff;
+  --colori-base-status-red-100: #fee2e2ff;
+  --colori-base-status-red-800: #991b1bff;
+  --colori-base-status-amber-100: #fef3c7ff;
+  --colori-base-status-amber-800: #854d0eff;
+  --colori-base-status-blue-100: #dbeafeff;
+  --colori-base-status-blue-800: #1e40afff;
+  --colori-semantici-brand-dominant: var(--colori-base-neutral-950);
+  --colori-semantici-brand-light: var(--colori-base-neutral-50);
+  --colori-semantici-brand-surface: var(--colori-base-neutral-300);
+  --colori-semantici-brand-support: var(--colori-base-earth-500);
+  --colori-semantici-brand-accent: var(--colori-base-vermilion-500);
+  --colori-semantici-ui-background-canvas: var(--colori-base-neutral-150);
+  --colori-semantici-ui-surface-default: var(--colori-base-neutral-50);
+  --colori-semantici-ui-surface-subtle: var(--colori-base-neutral-200);
+  --colori-semantici-ui-text-primary: var(--colori-base-neutral-950);
+  --colori-semantici-ui-text-secondary: var(--colori-base-neutral-800);
+  --colori-semantici-ui-text-muted: var(--colori-base-neutral-600);
+  --colori-semantici-ui-text-inverse: var(--colori-base-neutral-50);
+  --colori-semantici-ui-border-subtle: var(--colori-base-neutral-400);
+  --colori-semantici-ui-border-control: var(--colori-base-neutral-600);
+  --colori-semantici-ui-accent-default: var(--colori-base-vermilion-500);
+  --colori-semantici-ui-accent-primary: var(--colori-base-earth-200);
+  --colori-semantici-ui-status-success-foreground: var(--colori-base-status-green-800);
+  --colori-semantici-ui-status-success-background: var(--colori-base-status-green-100);
+  --colori-semantici-ui-status-error-foreground: var(--colori-base-status-red-800);
+  --colori-semantici-ui-status-error-background: var(--colori-base-status-red-100);
+  --colori-semantici-ui-status-warning-foreground: var(--colori-base-status-amber-800);
+  --colori-semantici-ui-status-warning-background: var(--colori-base-status-amber-100);
+  --colori-semantici-ui-status-info-foreground: var(--colori-base-status-blue-800);
+  --colori-semantici-ui-status-info-background: var(--colori-base-status-blue-100);
+  --colori-semantici-ui-action-primary: var(--colori-base-earth-200);
+  --dimensions-spacing-0: 0rem;
+  --dimensions-spacing-2: 0.125rem;
+  --dimensions-spacing-4: 0.25rem;
+  --dimensions-spacing-8: 0.5rem;
+  --dimensions-spacing-12: 0.75rem;
+  --dimensions-spacing-16: 1rem;
+  --dimensions-spacing-20: 1.25rem;
+  --dimensions-spacing-24: 1.5rem;
+  --dimensions-spacing-32: 2rem;
+  --dimensions-spacing-40: 2.5rem;
+  --dimensions-spacing-48: 3rem;
+  --dimensions-spacing-64: 4rem;
+  --dimensions-spacing-80: 5rem;
+  --dimensions-spacing-96: 6rem;
+  --dimensions-radius-none: 0rem;
+  --dimensions-radius-xs: 0.125rem;
+  --dimensions-radius-s: 0.25rem;
+  --dimensions-radius-m: 0.5rem;
+  --dimensions-radius-l: 0.75rem;
+  --dimensions-radius-xl: 1rem;
+  --dimensions-radius-2xl: 1.5rem;
+  --dimensions-radius-full: 624.9375rem;
+  --dimensions-control-height-compact: 2rem;
+  --dimensions-control-height-default: 2.5rem;
+  --dimensions-control-height-touch: 3rem;
+  --dimensions-control-height-large: 3.5rem;
+  --dimensions-icon-s: 1rem;
+  --dimensions-icon-m: 1.25rem;
+  --dimensions-icon-l: 1.5rem;
+  --dimensions-icon-xl: 2rem;
+  --dimensions-border-default: 1px;
+  --dimensions-border-strong: 2px;
+  --typography-ui-caption-font-size: 0.75rem;
+  --typography-ui-caption-text-decoration: none;
+  --typography-ui-caption-font-family: 'Arimo';
+  --typography-ui-caption-font-weight: 400;
+  --typography-ui-caption-font-style: normal;
+  --typography-ui-caption-font-stretch: normal;
+  --typography-ui-caption-letter-spacing: 0rem;
+  --typography-ui-caption-line-height: 1rem;
+  --typography-ui-caption-paragraph-indent: 0rem;
+  --typography-ui-caption-paragraph-spacing: 0rem;
+  --typography-ui-caption-text-case: none;
+  --typography-ui-display-l-font-size: 3rem;
+  --typography-ui-display-l-text-decoration: none;
+  --typography-ui-display-l-font-family: 'Arimo';
+  --typography-ui-display-l-font-weight: 700;
+  --typography-ui-display-l-font-style: normal;
+  --typography-ui-display-l-font-stretch: normal;
+  --typography-ui-display-l-letter-spacing: 0rem;
+  --typography-ui-display-l-line-height: 3.5rem;
+  --typography-ui-display-l-paragraph-indent: 0rem;
+  --typography-ui-display-l-paragraph-spacing: 0rem;
+  --typography-ui-display-l-text-case: none;
+  --typography-ui-display-m-font-size: 2.5rem;
+  --typography-ui-display-m-text-decoration: none;
+  --typography-ui-display-m-font-family: 'Arimo';
+  --typography-ui-display-m-font-weight: 700;
+  --typography-ui-display-m-font-style: normal;
+  --typography-ui-display-m-font-stretch: normal;
+  --typography-ui-display-m-letter-spacing: 0rem;
+  --typography-ui-display-m-line-height: 3rem;
+  --typography-ui-display-m-paragraph-indent: 0rem;
+  --typography-ui-display-m-paragraph-spacing: 0rem;
+  --typography-ui-display-m-text-case: none;
+  --typography-ui-heading-xl-font-size: 2rem;
+  --typography-ui-heading-xl-text-decoration: none;
+  --typography-ui-heading-xl-font-family: 'Arimo';
+  --typography-ui-heading-xl-font-weight: 700;
+  --typography-ui-heading-xl-font-style: normal;
+  --typography-ui-heading-xl-font-stretch: normal;
+  --typography-ui-heading-xl-letter-spacing: 0rem;
+  --typography-ui-heading-xl-line-height: 2.5rem;
+  --typography-ui-heading-xl-paragraph-indent: 0rem;
+  --typography-ui-heading-xl-paragraph-spacing: 0rem;
+  --typography-ui-heading-xl-text-case: none;
+  --typography-ui-heading-l-font-size: 1.5rem;
+  --typography-ui-heading-l-text-decoration: none;
+  --typography-ui-heading-l-font-family: 'Arimo';
+  --typography-ui-heading-l-font-weight: 700;
+  --typography-ui-heading-l-font-style: normal;
+  --typography-ui-heading-l-font-stretch: normal;
+  --typography-ui-heading-l-letter-spacing: 0rem;
+  --typography-ui-heading-l-line-height: 2rem;
+  --typography-ui-heading-l-paragraph-indent: 0rem;
+  --typography-ui-heading-l-paragraph-spacing: 0rem;
+  --typography-ui-heading-l-text-case: none;
+  --typography-ui-heading-m-font-size: 1.25rem;
+  --typography-ui-heading-m-text-decoration: none;
+  --typography-ui-heading-m-font-family: 'Arimo';
+  --typography-ui-heading-m-font-weight: 600;
+  --typography-ui-heading-m-font-style: normal;
+  --typography-ui-heading-m-font-stretch: normal;
+  --typography-ui-heading-m-letter-spacing: 0rem;
+  --typography-ui-heading-m-line-height: 1.75rem;
+  --typography-ui-heading-m-paragraph-indent: 0rem;
+  --typography-ui-heading-m-paragraph-spacing: 0rem;
+  --typography-ui-heading-m-text-case: none;
+  --typography-ui-heading-s-font-size: 1.125rem;
+  --typography-ui-heading-s-text-decoration: none;
+  --typography-ui-heading-s-font-family: 'Arimo';
+  --typography-ui-heading-s-font-weight: 600;
+  --typography-ui-heading-s-font-style: normal;
+  --typography-ui-heading-s-font-stretch: normal;
+  --typography-ui-heading-s-letter-spacing: 0rem;
+  --typography-ui-heading-s-line-height: 1.5rem;
+  --typography-ui-heading-s-paragraph-indent: 0rem;
+  --typography-ui-heading-s-paragraph-spacing: 0rem;
+  --typography-ui-heading-s-text-case: none;
+  --typography-ui-body-l-font-size: 1.125rem;
+  --typography-ui-body-l-text-decoration: none;
+  --typography-ui-body-l-font-family: 'Arimo';
+  --typography-ui-body-l-font-weight: 400;
+  --typography-ui-body-l-font-style: normal;
+  --typography-ui-body-l-font-stretch: normal;
+  --typography-ui-body-l-letter-spacing: 0rem;
+  --typography-ui-body-l-line-height: 1.75rem;
+  --typography-ui-body-l-paragraph-indent: 0rem;
+  --typography-ui-body-l-paragraph-spacing: 0rem;
+  --typography-ui-body-l-text-case: none;
+  --typography-ui-body-m-font-size: 1rem;
+  --typography-ui-body-m-text-decoration: none;
+  --typography-ui-body-m-font-family: 'Arimo';
+  --typography-ui-body-m-font-weight: 400;
+  --typography-ui-body-m-font-style: normal;
+  --typography-ui-body-m-font-stretch: normal;
+  --typography-ui-body-m-letter-spacing: 0rem;
+  --typography-ui-body-m-line-height: 1.5rem;
+  --typography-ui-body-m-paragraph-indent: 0rem;
+  --typography-ui-body-m-paragraph-spacing: 0rem;
+  --typography-ui-body-m-text-case: none;
+  --typography-ui-body-s-font-size: 0.875rem;
+  --typography-ui-body-s-text-decoration: none;
+  --typography-ui-body-s-font-family: 'Arimo';
+  --typography-ui-body-s-font-weight: 400;
+  --typography-ui-body-s-font-style: normal;
+  --typography-ui-body-s-font-stretch: normal;
+  --typography-ui-body-s-letter-spacing: 0rem;
+  --typography-ui-body-s-line-height: 1.25rem;
+  --typography-ui-body-s-paragraph-indent: 0rem;
+  --typography-ui-body-s-paragraph-spacing: 0rem;
+  --typography-ui-body-s-text-case: none;
+  --typography-ui-label-l-font-size: 1rem;
+  --typography-ui-label-l-text-decoration: none;
+  --typography-ui-label-l-font-family: 'Arimo';
+  --typography-ui-label-l-font-weight: 600;
+  --typography-ui-label-l-font-style: normal;
+  --typography-ui-label-l-font-stretch: normal;
+  --typography-ui-label-l-letter-spacing: 0rem;
+  --typography-ui-label-l-line-height: 1.5rem;
+  --typography-ui-label-l-paragraph-indent: 0rem;
+  --typography-ui-label-l-paragraph-spacing: 0rem;
+  --typography-ui-label-l-text-case: none;
+  --typography-ui-label-m-font-size: 0.875rem;
+  --typography-ui-label-m-text-decoration: none;
+  --typography-ui-label-m-font-family: 'Arimo';
+  --typography-ui-label-m-font-weight: 600;
+  --typography-ui-label-m-font-style: normal;
+  --typography-ui-label-m-font-stretch: normal;
+  --typography-ui-label-m-letter-spacing: 0rem;
+  --typography-ui-label-m-line-height: 1.25rem;
+  --typography-ui-label-m-paragraph-indent: 0rem;
+  --typography-ui-label-m-paragraph-spacing: 0rem;
+  --typography-ui-label-m-text-case: none;
+  --typography-ui-label-s-font-size: 0.75rem;
+  --typography-ui-label-s-text-decoration: none;
+  --typography-ui-label-s-font-family: 'Arimo';
+  --typography-ui-label-s-font-weight: 600;
+  --typography-ui-label-s-font-style: normal;
+  --typography-ui-label-s-font-stretch: normal;
+  --typography-ui-label-s-letter-spacing: 0rem;
+  --typography-ui-label-s-line-height: 1rem;
+  --typography-ui-label-s-paragraph-indent: 0rem;
+  --typography-ui-label-s-paragraph-spacing: 0rem;
+  --typography-ui-label-s-text-case: none;
+  --typography-brand-display-xl-font-size: 4.5rem;
+  --typography-brand-display-xl-text-decoration: none;
+  --typography-brand-display-xl-font-family: 'Instrument Serif';
+  --typography-brand-display-xl-font-weight: 400;
+  --typography-brand-display-xl-font-style: normal;
+  --typography-brand-display-xl-font-stretch: normal;
+  --typography-brand-display-xl-letter-spacing: 0rem;
+  --typography-brand-display-xl-line-height: 5rem;
+  --typography-brand-display-xl-paragraph-indent: 0rem;
+  --typography-brand-display-xl-paragraph-spacing: 0rem;
+  --typography-brand-display-xl-text-case: none;
+  --typography-brand-display-l-font-size: 3.5rem;
+  --typography-brand-display-l-text-decoration: none;
+  --typography-brand-display-l-font-family: 'Instrument Serif';
+  --typography-brand-display-l-font-weight: 400;
+  --typography-brand-display-l-font-style: normal;
+  --typography-brand-display-l-font-stretch: normal;
+  --typography-brand-display-l-letter-spacing: 0rem;
+  --typography-brand-display-l-line-height: 4rem;
+  --typography-brand-display-l-paragraph-indent: 0rem;
+  --typography-brand-display-l-paragraph-spacing: 0rem;
+  --typography-brand-display-l-text-case: none;
+  --typography-brand-display-m-font-size: 3rem;
+  --typography-brand-display-m-text-decoration: none;
+  --typography-brand-display-m-font-family: 'Instrument Serif';
+  --typography-brand-display-m-font-weight: 400;
+  --typography-brand-display-m-font-style: normal;
+  --typography-brand-display-m-font-stretch: normal;
+  --typography-brand-display-m-letter-spacing: 0rem;
+  --typography-brand-display-m-line-height: 3.5rem;
+  --typography-brand-display-m-paragraph-indent: 0rem;
+  --typography-brand-display-m-paragraph-spacing: 0rem;
+  --typography-brand-display-m-text-case: none;
+  --typography-brand-heading-l-font-size: 2.5rem;
+  --typography-brand-heading-l-text-decoration: none;
+  --typography-brand-heading-l-font-family: 'Instrument Serif';
+  --typography-brand-heading-l-font-weight: 400;
+  --typography-brand-heading-l-font-style: normal;
+  --typography-brand-heading-l-font-stretch: normal;
+  --typography-brand-heading-l-letter-spacing: 0rem;
+  --typography-brand-heading-l-line-height: 3rem;
+  --typography-brand-heading-l-paragraph-indent: 0rem;
+  --typography-brand-heading-l-paragraph-spacing: 0rem;
+  --typography-brand-heading-l-text-case: none;
+  --typography-brand-heading-m-font-size: 2rem;
+  --typography-brand-heading-m-text-decoration: none;
+  --typography-brand-heading-m-font-family: 'Instrument Serif';
+  --typography-brand-heading-m-font-weight: 400;
+  --typography-brand-heading-m-font-style: normal;
+  --typography-brand-heading-m-font-stretch: normal;
+  --typography-brand-heading-m-letter-spacing: 0rem;
+  --typography-brand-heading-m-line-height: 2.5rem;
+  --typography-brand-heading-m-paragraph-indent: 0rem;
+  --typography-brand-heading-m-paragraph-spacing: 0rem;
+  --typography-brand-heading-m-text-case: none;
+  --typography-brand-heading-s-font-size: 1.5rem;
+  --typography-brand-heading-s-text-decoration: none;
+  --typography-brand-heading-s-font-family: 'Instrument Serif';
+  --typography-brand-heading-s-font-weight: 400;
+  --typography-brand-heading-s-font-style: normal;
+  --typography-brand-heading-s-font-stretch: normal;
+  --typography-brand-heading-s-letter-spacing: 0rem;
+  --typography-brand-heading-s-line-height: 2rem;
+  --typography-brand-heading-s-paragraph-indent: 0rem;
+  --typography-brand-heading-s-paragraph-spacing: 0rem;
+  --typography-brand-heading-s-text-case: none;
+  --typography-brand-editorial-l-font-size: 3rem;
+  --typography-brand-editorial-l-text-decoration: none;
+  --typography-brand-editorial-l-font-family: 'Instrument Serif';
+  --typography-brand-editorial-l-font-weight: 400;
+  --typography-brand-editorial-l-font-style: italic;
+  --typography-brand-editorial-l-font-stretch: normal;
+  --typography-brand-editorial-l-letter-spacing: 0rem;
+  --typography-brand-editorial-l-line-height: 3.5rem;
+  --typography-brand-editorial-l-paragraph-indent: 0rem;
+  --typography-brand-editorial-l-paragraph-spacing: 0rem;
+  --typography-brand-editorial-l-text-case: none;
+  --typography-brand-editorial-m-font-size: 2rem;
+  --typography-brand-editorial-m-text-decoration: none;
+  --typography-brand-editorial-m-font-family: 'Instrument Serif';
+  --typography-brand-editorial-m-font-weight: 400;
+  --typography-brand-editorial-m-font-style: italic;
+  --typography-brand-editorial-m-font-stretch: normal;
+  --typography-brand-editorial-m-letter-spacing: 0rem;
+  --typography-brand-editorial-m-line-height: 2.5rem;
+  --typography-brand-editorial-m-paragraph-indent: 0rem;
+  --typography-brand-editorial-m-paragraph-spacing: 0rem;
+  --typography-brand-editorial-m-text-case: none;
+  --typography-brand-editorial-s-font-size: 1.5rem;
+  --typography-brand-editorial-s-text-decoration: none;
+  --typography-brand-editorial-s-font-family: 'Instrument Serif';
+  --typography-brand-editorial-s-font-weight: 400;
+  --typography-brand-editorial-s-font-style: italic;
+  --typography-brand-editorial-s-font-stretch: normal;
+  --typography-brand-editorial-s-letter-spacing: 0rem;
+  --typography-brand-editorial-s-line-height: 2rem;
+  --typography-brand-editorial-s-paragraph-indent: 0rem;
+  --typography-brand-editorial-s-paragraph-spacing: 0rem;
+  --typography-brand-editorial-s-text-case: none;
+}
+
+.type-ui-caption {
+  font: var(--font-ui-caption);
+  letter-spacing: var(--typography-ui-caption-letter-spacing);
+  text-decoration: var(--typography-ui-caption-text-decoration);
+  text-transform: var(--typography-ui-caption-text-case);
+  text-indent: var(--typography-ui-caption-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-caption-paragraph-spacing); }
+}
+
+.type-ui-display-l {
+  font: var(--font-ui-display-l);
+  letter-spacing: var(--typography-ui-display-l-letter-spacing);
+  text-decoration: var(--typography-ui-display-l-text-decoration);
+  text-transform: var(--typography-ui-display-l-text-case);
+  text-indent: var(--typography-ui-display-l-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-display-l-paragraph-spacing); }
+}
+
+.type-ui-display-m {
+  font: var(--font-ui-display-m);
+  letter-spacing: var(--typography-ui-display-m-letter-spacing);
+  text-decoration: var(--typography-ui-display-m-text-decoration);
+  text-transform: var(--typography-ui-display-m-text-case);
+  text-indent: var(--typography-ui-display-m-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-display-m-paragraph-spacing); }
+}
+
+.type-ui-heading-xl {
+  font: var(--font-ui-heading-xl);
+  letter-spacing: var(--typography-ui-heading-xl-letter-spacing);
+  text-decoration: var(--typography-ui-heading-xl-text-decoration);
+  text-transform: var(--typography-ui-heading-xl-text-case);
+  text-indent: var(--typography-ui-heading-xl-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-heading-xl-paragraph-spacing); }
+}
+
+.type-ui-heading-l {
+  font: var(--font-ui-heading-l);
+  letter-spacing: var(--typography-ui-heading-l-letter-spacing);
+  text-decoration: var(--typography-ui-heading-l-text-decoration);
+  text-transform: var(--typography-ui-heading-l-text-case);
+  text-indent: var(--typography-ui-heading-l-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-heading-l-paragraph-spacing); }
+}
+
+.type-ui-heading-m {
+  font: var(--font-ui-heading-m);
+  letter-spacing: var(--typography-ui-heading-m-letter-spacing);
+  text-decoration: var(--typography-ui-heading-m-text-decoration);
+  text-transform: var(--typography-ui-heading-m-text-case);
+  text-indent: var(--typography-ui-heading-m-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-heading-m-paragraph-spacing); }
+}
+
+.type-ui-heading-s {
+  font: var(--font-ui-heading-s);
+  letter-spacing: var(--typography-ui-heading-s-letter-spacing);
+  text-decoration: var(--typography-ui-heading-s-text-decoration);
+  text-transform: var(--typography-ui-heading-s-text-case);
+  text-indent: var(--typography-ui-heading-s-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-heading-s-paragraph-spacing); }
+}
+
+.type-ui-body-l {
+  font: var(--font-ui-body-l);
+  letter-spacing: var(--typography-ui-body-l-letter-spacing);
+  text-decoration: var(--typography-ui-body-l-text-decoration);
+  text-transform: var(--typography-ui-body-l-text-case);
+  text-indent: var(--typography-ui-body-l-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-body-l-paragraph-spacing); }
+}
+
+.type-ui-body-m {
+  font: var(--font-ui-body-m);
+  letter-spacing: var(--typography-ui-body-m-letter-spacing);
+  text-decoration: var(--typography-ui-body-m-text-decoration);
+  text-transform: var(--typography-ui-body-m-text-case);
+  text-indent: var(--typography-ui-body-m-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-body-m-paragraph-spacing); }
+}
+
+.type-ui-body-s {
+  font: var(--font-ui-body-s);
+  letter-spacing: var(--typography-ui-body-s-letter-spacing);
+  text-decoration: var(--typography-ui-body-s-text-decoration);
+  text-transform: var(--typography-ui-body-s-text-case);
+  text-indent: var(--typography-ui-body-s-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-body-s-paragraph-spacing); }
+}
+
+.type-ui-label-l {
+  font: var(--font-ui-label-l);
+  letter-spacing: var(--typography-ui-label-l-letter-spacing);
+  text-decoration: var(--typography-ui-label-l-text-decoration);
+  text-transform: var(--typography-ui-label-l-text-case);
+  text-indent: var(--typography-ui-label-l-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-label-l-paragraph-spacing); }
+}
+
+.type-ui-label-m {
+  font: var(--font-ui-label-m);
+  letter-spacing: var(--typography-ui-label-m-letter-spacing);
+  text-decoration: var(--typography-ui-label-m-text-decoration);
+  text-transform: var(--typography-ui-label-m-text-case);
+  text-indent: var(--typography-ui-label-m-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-label-m-paragraph-spacing); }
+}
+
+.type-ui-label-s {
+  font: var(--font-ui-label-s);
+  letter-spacing: var(--typography-ui-label-s-letter-spacing);
+  text-decoration: var(--typography-ui-label-s-text-decoration);
+  text-transform: var(--typography-ui-label-s-text-case);
+  text-indent: var(--typography-ui-label-s-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-ui-label-s-paragraph-spacing); }
+}
+
+.type-brand-display-xl {
+  font: var(--font-brand-display-xl);
+  letter-spacing: var(--typography-brand-display-xl-letter-spacing);
+  text-decoration: var(--typography-brand-display-xl-text-decoration);
+  text-transform: var(--typography-brand-display-xl-text-case);
+  text-indent: var(--typography-brand-display-xl-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-display-xl-paragraph-spacing); }
+}
+
+.type-brand-display-l {
+  font: var(--font-brand-display-l);
+  letter-spacing: var(--typography-brand-display-l-letter-spacing);
+  text-decoration: var(--typography-brand-display-l-text-decoration);
+  text-transform: var(--typography-brand-display-l-text-case);
+  text-indent: var(--typography-brand-display-l-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-display-l-paragraph-spacing); }
+}
+
+.type-brand-display-m {
+  font: var(--font-brand-display-m);
+  letter-spacing: var(--typography-brand-display-m-letter-spacing);
+  text-decoration: var(--typography-brand-display-m-text-decoration);
+  text-transform: var(--typography-brand-display-m-text-case);
+  text-indent: var(--typography-brand-display-m-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-display-m-paragraph-spacing); }
+}
+
+.type-brand-heading-l {
+  font: var(--font-brand-heading-l);
+  letter-spacing: var(--typography-brand-heading-l-letter-spacing);
+  text-decoration: var(--typography-brand-heading-l-text-decoration);
+  text-transform: var(--typography-brand-heading-l-text-case);
+  text-indent: var(--typography-brand-heading-l-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-heading-l-paragraph-spacing); }
+}
+
+.type-brand-heading-m {
+  font: var(--font-brand-heading-m);
+  letter-spacing: var(--typography-brand-heading-m-letter-spacing);
+  text-decoration: var(--typography-brand-heading-m-text-decoration);
+  text-transform: var(--typography-brand-heading-m-text-case);
+  text-indent: var(--typography-brand-heading-m-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-heading-m-paragraph-spacing); }
+}
+
+.type-brand-heading-s {
+  font: var(--font-brand-heading-s);
+  letter-spacing: var(--typography-brand-heading-s-letter-spacing);
+  text-decoration: var(--typography-brand-heading-s-text-decoration);
+  text-transform: var(--typography-brand-heading-s-text-case);
+  text-indent: var(--typography-brand-heading-s-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-heading-s-paragraph-spacing); }
+}
+
+.type-brand-editorial-l {
+  font: var(--font-brand-editorial-l);
+  letter-spacing: var(--typography-brand-editorial-l-letter-spacing);
+  text-decoration: var(--typography-brand-editorial-l-text-decoration);
+  text-transform: var(--typography-brand-editorial-l-text-case);
+  text-indent: var(--typography-brand-editorial-l-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-editorial-l-paragraph-spacing); }
+}
+
+.type-brand-editorial-m {
+  font: var(--font-brand-editorial-m);
+  letter-spacing: var(--typography-brand-editorial-m-letter-spacing);
+  text-decoration: var(--typography-brand-editorial-m-text-decoration);
+  text-transform: var(--typography-brand-editorial-m-text-case);
+  text-indent: var(--typography-brand-editorial-m-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-editorial-m-paragraph-spacing); }
+}
+
+.type-brand-editorial-s {
+  font: var(--font-brand-editorial-s);
+  letter-spacing: var(--typography-brand-editorial-s-letter-spacing);
+  text-decoration: var(--typography-brand-editorial-s-text-decoration);
+  text-transform: var(--typography-brand-editorial-s-text-case);
+  text-indent: var(--typography-brand-editorial-s-paragraph-indent);
+  & > p + p { margin-block-start: var(--typography-brand-editorial-s-paragraph-spacing); }
+}

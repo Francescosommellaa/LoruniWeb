@@ -2,9 +2,9 @@ import { Brand } from './Brand'
 import { showCookiePreferences } from '../lib/cookie-consent'
 import { legalDocuments } from '../lib/legal-config'
 
-export function SiteFooter() {
+export function SiteFooter({ note = 'Un nuovo inizio.' }: { note?: string }) {
   return (
-    <footer className="site-footer flex items-center justify-between gap-6">
+    <footer className="site-footer flex items-center justify-between">
       <Brand variant="wordmark" tone="paper" className="footer-brand" />
       <nav className="footer-links" aria-label="Informazioni legali e consenso">
         {legalDocuments.map(document => (
@@ -14,7 +14,7 @@ export function SiteFooter() {
           Preferenze cookie
         </button>
       </nav>
-      <span>Un nuovo inizio.</span>
+      <span className="footer-note">{note}</span>
     </footer>
   )
 }

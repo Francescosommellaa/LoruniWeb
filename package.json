@@ -10,15 +10,16 @@
     "lint": "oxlint --deny-warnings src scripts vite.config.ts",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
-    "check": "node --test scripts/contract-check.test.mjs && pnpm typecheck && pnpm lint && pnpm brand:check && pnpm skills:check && pnpm consent:check && pnpm privacy:check && pnpm build",
+    "check": "node --test scripts/contract-check.test.mjs && pnpm typecheck && pnpm lint && pnpm design:check && pnpm brand:check && node --test scripts/design-system.test.mjs && pnpm skills:check && pnpm consent:check && pnpm privacy:check && pnpm build",
     "consent:check": "node --experimental-strip-types scripts/check-consent.mjs",
     "privacy:check": "node --experimental-strip-types scripts/check-privacy.mjs",
+    "design:sync": "node scripts/design-system.mjs",
+    "design:check": "node scripts/design-system.mjs --check",
     "brand:sync": "node scripts/brand-assets.mjs",
     "brand:check": "node scripts/brand-assets.mjs --check",
     "skills:check": "node scripts/check-skills.mjs && node --test scripts/check-skills.test.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.3.0",
     "@gsap/react": "^2.1.2",
     "gsap": "3.15.1",
     "lucide-react": "^1.68.0",

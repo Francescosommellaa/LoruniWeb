@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { Brand } from '../../components/Brand'
 import { SiteFooter } from '../../components/SiteFooter'
 import { legalConfig, legalPagesAreComplete, type LegalDocument } from '../../lib/legal-config'
-import '../../App.css'
 import './legal.css'
 
 export interface LegalSection {
@@ -19,9 +18,9 @@ export function LegalLayout({ document, sections }: { document: LegalDocument; s
   return (
     <div className="site-shell legal-shell">
       <a className="skip-link" href="#main">Vai al contenuto</a>
-      <header className="site-header flex items-center justify-between gap-6">
+      <header className="site-header flex items-center justify-between">
         <a className="brand-home" href="/" aria-label="Loruni — pagina iniziale">
-          <Brand variant="full" decorative className="header-brand" />
+          <Brand variant="wordmark" decorative className="header-brand" />
         </a>
         <a className="legal-home" href="/">Torna al sito</a>
       </header>

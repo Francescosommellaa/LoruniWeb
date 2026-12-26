@@ -1,11 +1,52 @@
-# Base visiva di avvio
+# Design System LoruniWeb
 
-Stato: implementazione iniziale del 2026-11-05, non approvazione della direzione finale del sito.
+Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per il sito. Il contratto riguarda la base grafica della home corrente, delle informative, del consenso e di `/logo/`. Contenuti e pubblicazione restano separati.
 
-I soli elementi di identità confermati sono nome e artwork fornito in `Logo/`. Il bianco e nero della schermata iniziale deriva dai loghi, con un carattere Manrope self-hosted come scelta provvisoria di implementazione. Non è una nuova brand guideline approvata.
+## Stili condivisi
 
-`src/index.css` contiene i token di superficie, testo e gutter; `src/App.css` compone la schermata. `src/components/Brand.tsx` sceglie i derivati del logo per ruolo e tono. La dimensione appartiene al consumer; nessun filtro CSS o stretch sui marchi.
+La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CSS generato è caricato anche senza JavaScript. I percorsi diventano nomi CSS in minuscolo con trattini. Le variabili semantiche puntano alle primitive con `var()`. L’azione Danger è esclusa, i colori di stato rimangono disponibili.
 
-Entrata finita di testo e simbolo via GSAP; feedback del pulsante via Motion. Default leggibile prima e dopo le animazioni. Reduced motion rende statica la pagina e disabilita il replay. Nessuna animazione infinita o scroll artificiale.
+```css
+.example {
+  color: var(--colori-semantici-ui-text-primary);
+  background: var(--colori-semantici-ui-surface-default);
+  padding: var(--dimensions-spacing-16);
+  border-radius: var(--dimensions-radius-m);
+  box-shadow: var(--effect-shadow-low);
+  font: var(--font-ui-body-m);
+}
+```
 
-I suggerimenti delle skill, compresi palette e font generati, sono proposte. Non prevalgono sul brief Loruni e non aggiungono requisiti o contenuti al sito.
+Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `className="type-brand-editorial-m"` (Instrument Serif corsivo). Gli stili `font` riusano i campi `typography`. Le grandezze scalabili sono in rem su base 16. Layout, ritaglio delle fotografie, velature di contrasto e movimento rimangono responsabilità del componente. Per i fondi usa ad esempio `background-image: var(--gradient-gradients-linear-1)`. Il radiale usa il centro CSS predefinito perché l’export non dà centro o assi e CSS non prevede una rotazione radiale.
+
+## Logo
+
+Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.
+
+```tsx
+<Logo variant="wordmark" tone="paper" />
+<Logo variant="full" tone="ink" />
+<Logo variant="icon" tone="paper" background="solid" decorative />
+```
+
+In header, footer e altre collocazioni piccole usa `wordmark` senza diciture sotto, oppure `icon` per il solo simbolo. Riserva `full` ai formati grandi.
+
+Scegli `ink` (Nero) su chiaro o `paper` (Bianco) su scuro. Il fondo predefinito è trasparente. `solid` conserva la tavola quadrata con il suo fondo originale. Imposta solo la larghezza e lascia l’altezza automatica. Usa `decorative` se il contesto identifica già il marchio.
+
+| Variante | Tipo nell’export |
+| --- | --- |
+| full | Logo Completo |
+| horizontal | Logo Orizzontale |
+| vertical | Logo Verticale |
+| wordmark | Logotipo |
+| icon | Pittogramma |
+| outline | Outline Pittogramma |
+| badge | Badge |
+
+Per decisione del titolare i nomi fanno fede anche quando la dicitura cambia tra Nero e Bianco per Completo e Orizzontale. Nessun ridisegno o filtro. I 28 originali SVG sono in `Logo/SVG/`. L’unico PNG serve per Apple e il manifest. La sola favicon del browser è `Logo/Favicon Loruni.ico`. `pnpm brand:sync` la copia in `public/favicon.ico` e aggiorna la versione nell’URL in base al contenuto.
+
+## Aggiornamenti
+
+1. Sostituisci l’export in `design/` e gli originali cambiati in `Logo/`. Mantieni i nomi dell’export. Verifica le licenze se cambiano i font locali in `public/fonts/`.
+2. Esegui `pnpm design:sync` per gli stili e `pnpm brand:sync` per i loghi. Il primo rimuove l’azione esclusa dalla copia di progetto. Per nuove geometrie misura l’ingombro e aggiorna i canvas trasparenti in `scripts/brand-assets.mjs`.
+3. Controlla il diff dei derivati, il manifest [brand-assets.json](docs/brand-assets.json) e `pnpm check`. Verifica home, menu mobile, consenso, informative e pagina logo su desktop e mobile con tastiera e movimento ridotto. Non modificare a mano i file generati.

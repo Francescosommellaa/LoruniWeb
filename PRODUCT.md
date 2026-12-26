@@ -12,17 +12,17 @@ React, Vite, TypeScript, Tailwind CSS, GSAP e Motion, richiesti dall'utente il 2
 
 ## Product Purpose
 
-LORUNI è un cocktail bar. Il sito previsto è una landing informativa, senza pagamenti, account o prenotazioni online, come confermato dal titolare l’8 novembre 2026. La home corrente è ancora la schermata di avvio; Privacy/Cookie Policy e consenso sono già implementati. Non introdurre funzionalità ecommerce, form, newsletter o nuovi trattamenti per supposizione.
+LORUNI è un cocktail bar. Il sito previsto è una landing informativa, senza pagamenti, account o prenotazioni online, come confermato dal titolare l’8 novembre 2026. La home corrente è la landing locale in `src/Home.tsx`; Privacy/Cookie Policy e consenso sono già implementati. Non introdurre funzionalità ecommerce, form, newsletter o nuovi trattamenti per supposizione.
 
 Le decisioni privacy proporzionate sono in `src/lib/privacy-policy.ts` e `docs/PRIVACY-OPERATIONS.md`: le funzionalità future devono applicare scadenza/cancellazione prima di raccogliere dati. Le condizioni effettive dei fornitori restano distinte dalle decisioni del titolare e dalla pubblicazione tecnica.
 
 ## Brand Commitments
 
-Usare i loghi forniti in `Logo/`, senza ridisegnarli, deformarli o sostituirli con testo. Logo completo per l'identificazione, wordmark quando il contesto identifica già Loruni, icona per favicon e uso simbolico. Tono scuro su superfici chiare, chiaro su superfici scure.
+Usare i loghi forniti in `Logo/`, senza ridisegnarli, deformarli o sostituirli con testo. Per i formati piccoli di header e footer usare il logotipo senza diciture minute. Riservare il logo completo ai formati grandi, il pittogramma agli usi simbolici e la favicon ICO ufficiale alle schede del browser. Tono scuro su superfici chiare, chiaro su superfici scure.
 
 ## Evidence on Hand
 
-File originali in `Logo/` (SVG, PNG, JPG e ICO). Nessun contenuto commerciale è approvato da questa task. La cartella iniziale non conteneva sorgenti del sito precedente.
+Export Figma in `design/design-tokens.tokens.json` e originali in `Logo/` (SVG, PNG per Apple e ICO). Nessun contenuto commerciale è approvato da questa task. La cartella iniziale non conteneva sorgenti del sito precedente.
 
 ## Capabilities and Constraints
 

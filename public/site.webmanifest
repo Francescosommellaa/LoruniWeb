@@ -5,6 +5,13 @@
   "start_url": "./",
   "display": "browser",
   "background_color": "#fafafa",
-  "theme_color": "#fafafa",
-  "icons": [{ "src": "brand/apple-touch-icon.png", "sizes": "280x280", "type": "image/png", "purpose": "any" }]
+  "theme_color": "#1d1d21",
+  "icons": [
+    {
+      "src": "brand/apple-touch-icon.png",
+      "sizes": "400x400",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

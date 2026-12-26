@@ -3,9 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Logo simbolo LORUNI in PNG." />
+    <meta name="theme-color" content="#1d1d21" />
+    <meta name="description" content="Pittogramma ufficiale Loruni in SVG." />
     <link rel="canonical" href="https://loruni.it/logo/" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/design-system.css" />
+    <link rel="icon" href="/favicon.ico?v=9ad3922c358c" type="image/x-icon" />
     <title>Logo LORUNI</title>
     <style>
       * { box-sizing: border-box; }
@@ -14,23 +17,22 @@
         margin: 0;
         display: grid;
         place-items: center;
-        padding: 2rem;
-        background: #000;
-        color: #fff;
-        font-family: Manrope, Arial, sans-serif;
+        padding: var(--dimensions-spacing-32);
+        background: var(--colori-semantici-brand-dominant);
+        color: var(--colori-semantici-brand-light);
       }
       main { width: min(100%, 36rem); text-align: center; }
-      img { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto 1.5rem; }
-      h1 { margin: 0 0 .75rem; font-size: 1.25rem; font-weight: 500; }
-      a { color: #fff; text-underline-offset: .25em; overflow-wrap: anywhere; }
-      a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+      img { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto var(--dimensions-spacing-24); }
+      h1 { margin: 0 0 var(--dimensions-spacing-12); }
+      a { color: inherit; text-underline-offset: .25em; overflow-wrap: anywhere; }
+      a:focus-visible { outline: var(--dimensions-border-strong) solid; outline-offset: var(--dimensions-spacing-4); }
     </style>
   </head>
-  <body>
+  <body class="type-ui-body-m">
     <main>
-      <img src="/brand/loruni-icon-dark.png" width="512" height="512" alt="Simbolo bianco LORUNI su fondo nero" />
-      <h1>Logo LORUNI</h1>
-      <a href="/brand/loruni-icon-dark.png">Apri l’immagine PNG originale</a>
+      <img src="/brand/icon-paper-solid.svg" width="400" height="400" alt="Simbolo bianco LORUNI su fondo nero" />
+      <h1 class="type-ui-heading-m">Logo LORUNI</h1>
+      <a href="/brand/icon-paper-solid.svg">Apri l’immagine SVG originale</a>
     </main>
   </body>
 </html>

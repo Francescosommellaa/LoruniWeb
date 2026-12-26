@@ -18,37 +18,60 @@ async function inventory(directory) {
 }
 await inventory(resolve(root, 'Logo'))
 
-// Crop only the export canvas, with a safety inset around unchanged original paths.
+// Visible bounds measured on the transparent exports, with a small safety margin.
+// Completo and Orizzontale intentionally follow the filenames in both tones.
 const forms = {
-  full: { type: 'logo', viewBox: '74.5 109 291 62', width: 291, height: 62 },
-  wordmark: { type: 'Watermark', viewBox: '106.5 109 227 62', width: 227, height: 62 },
-  icon: { type: 'Icon', viewBox: '103 79 74 122', width: 74, height: 122 },
+  full: ['Logo Completo', [53, 140, 294, 120]],
+  horizontal: ['Logo Orizzontale', [53, 140, 294, 120]],
+  vertical: ['Logo Verticale', [134, 106, 133, 182]],
+  wordmark: ['Logotipo', [85, 160, 231, 80]],
+  icon: ['Pittogramma', [127, 86, 147, 229]],
+  outline: ['Outline Pittogramma', [127, 86, 147, 229]],
+  badge: ['Badge', [132, 93, 136, 214]],
 }
+const sizes = {}
 const derivatives = []
-for (const [variant, spec] of Object.entries(forms)) {
-  for (const tone of ['ink', 'paper']) {
-    const transparent = variant === 'full'
-    const background = transparent ? 'Transparent' : tone === 'ink' ? 'Light' : 'Dark'
-    const corner = transparent ? 'None' : 'Default'
-    const text = tone === 'ink' ? 'dark' : 'Light'
-    const source = `Logo/SVG/Type=${spec.type}, background=${background}, Corner=${corner}, Text=${text}.svg`
-    const svg = (await readFile(resolve(root, source), 'utf8')).replaceAll('\r\n', '\n')
-    const paths = svg.match(/<path\b[^>]*\/>/g)
-    if (!paths?.length || /<(script|image|foreignObject)\b/i.test(svg)) throw new Error(`Unexpected artwork: ${source}`)
-    const output = `public/brand/${variant}-${tone}.svg`
-    outputs.set(output, Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${spec.width}" height="${spec.height}" viewBox="${spec.viewBox}" fill="none">\n${paths.join('\n')}\n</svg>\n`))
-    derivatives.push({ variant, tone, source, output, viewBox: spec.viewBox, width: spec.width, height: spec.height, pathsUnchanged: true })
+const json = data => Buffer.from(JSON.stringify(data, null, 2) + '\n')
+const square = [0, 0, 400, 400]
+for (const [variant, [type, crop]] of Object.entries(forms)) {
+  sizes[variant] = { width: crop[2], height: crop[3] }
+  for (const [tone, ink] of Object.entries({ ink: 'Nero', paper: 'Bianco' })) {
+    for (const solid of [false, true]) {
+      const source = `Logo/SVG/Colore=${ink}, Tipo=${type}${solid ? '' : ', Sfondo=Trasparente'}.svg`
+      const svg = (await readFile(resolve(root, source), 'utf8')).replaceAll('\r\n', '\n')
+      const canvas = 'width="400" height="400" viewBox="0 0 400 400"'
+      if (!svg.startsWith('<svg ' + canvas) || !/<path\b/.test(svg) ||
+          /<\/?(?!svg\b|path\b|g\b|rect\b|defs\b|clipPath\b|mask\b|use\b)[^/]|[\s:](?:on\w+|style)\s*=|href=(?!"#)|url\((?!#)/i.test(svg)) {
+        throw new Error(`Unexpected artwork: ${source}`)
+      }
+      const box = solid ? square : crop
+      const [, , width, height] = box
+      const viewBox = box.join(' ')
+      const output = `public/brand/${variant}-${tone}${solid ? '-solid' : ''}.svg`
+      outputs.set(output, Buffer.from(svg.replace(canvas, `width="${width}" height="${height}" viewBox="${viewBox}"`)))
+      derivatives.push({ variant, tone, background: solid ? 'solid' : 'transparent', source, output, viewBox, width, height, pathsUnchanged: true })
+    }
   }
 }
-
-// Keep the original square canvas for application icons; no promise of transparency for JPG.
-const faviconSource = 'Logo/SVG/Type=Icon, background=Light, Corner=Default, Text=dark.svg'
-const favicon = (await readFile(resolve(root, faviconSource), 'utf8')).replaceAll('\r\n', '\n')
-outputs.set('public/brand/favicon.svg', Buffer.from(favicon.replace('</svg>', '<style>@media(prefers-color-scheme:dark){path{fill:#fafafa}rect{fill:#171717}}</style></svg>')))
-// The supplied ICO remains the fallback in browsers that do not support SVG favicons.
-outputs.set('public/favicon.ico', await readFile(resolve(root, 'Logo/Favicon.ico')))
-outputs.set('public/brand/apple-touch-icon.png', await readFile(resolve(root, 'Logo/PNG/Type=Icon, background=Dark, Corner=Rounded, Text=Light.png')))
-outputs.set('docs/brand-assets.json', Buffer.from(`${JSON.stringify({ version: 1, sourceDirectory: 'Logo', sourceFiles, derivatives, appIcons: { favicon: faviconSource, appleTouchIcon: 'Logo/PNG/Type=Icon, background=Dark, Corner=Rounded, Text=Light.png' } }, null, 2)}\n`))
+sizes.solid = { width: square[2], height: square[3] }
+outputs.set('src/components/brand-sizes.json', json(sizes))
+const appleTouchIcon = 'Logo/PNG/Colore=Bianco, Tipo=Pittogramma.png'
+const png = await readFile(resolve(root, appleTouchIcon))
+if (png.readUInt32BE(16) !== square[2] || png.readUInt32BE(20) !== square[3]) throw new Error('Check Apple icon and manifest dimensions')
+outputs.set('public/brand/apple-touch-icon.png', png)
+const favicon = 'Logo/Favicon Loruni.ico'
+const ico = await readFile(resolve(root, favicon))
+outputs.set('public/favicon.ico', ico)
+for (const file of ['index.html', 'public/logo/index.html']) {
+  const html = await readFile(resolve(root, file), 'utf8')
+  const version = sha256(ico).slice(0, 12)
+  const updated = html.replace(/favicon\.ico(?:\?v=[0-9a-f]+)?"/, `favicon.ico?v=${version}"`)
+  outputs.set(file, Buffer.from(updated))
+}
+outputs.set('docs/brand-assets.json', json({
+  version: 2, sourceDirectory: 'Logo', sourceFiles, derivatives,
+  appIcons: { favicon, appleTouchIcon },
+}))
 
 for (const [file, content] of outputs) {
   const target = resolve(root, file)
