@@ -1,5 +1,37 @@
 # Ownership del movimento
 
+## Continuità delle interazioni
+
+Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progettazione identifica l’origine del gesto, l’elemento che si muove e il punto di arrivo. Verifica anche il percorso inverso e le interruzioni. Le durate citate sono quelle dello Studio e si possono calibrare sul contesto.
+
+- **Navigazione.** Una sola linea segue la sezione attiva. Parte dalla posizione visibile anche se l’utente cambia direzione e si adatta alla larghezza della nuova voce. Anima la scelta dell’utente. Quando il font arriva in ritardo o la finestra cambia dimensione, allinea subito la linea al testo senza avviare un secondo spostamento. Verifica primo clic a freddo, cambi rapidi e cronologia.
+- **Menu.** La superficie nasce dal bordo del pulsante, inizialmente con la sua larghezza. Si espande verso lo spazio disponibile e si ritrae nello stesso punto. Prova sia il primo fotogramma sia la posizione finale, su desktop e mobile. Mantieni leggibili le voci e verifica Tab, Esc e tocco esterno.
+- **Anteprime.** Mantieni una parentela fra ritmo, accelerazione e sfocatura. Scegli il gesto in base a ciò che ogni immagine racconta. Lascia ferme le etichette, conserva il marchio integro e verifica che al termine ogni elemento coincida con la posizione a riposo. Il tocco apre la destinazione al primo gesto.
+- **Ritmo e sovrapposizioni.** Nello Studio usa `ease-in-out` per accelerare e rallentare gradualmente. Per elementi sovrapposti con arrivo sfalsato, mantieni stabile l’ordine dei livelli. Controlla gli incroci appena prima e dopo la fine del movimento di ogni elemento, quando trasformazioni e filtri smettono di applicarsi.
+- **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
+- **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
+
+### Home e pagine del sito
+
+La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
+
+La galleria mantiene fissi i livelli delle fotografie e muove insieme foto e avanzamento. Nei gusti, il segno più si apre in un meno mentre la descrizione si distende e la foto ritrova il fuoco. Verificare anche più cambi rapidi e la chiusura dell'ultima scelta. In modalità ridotta si passa subito allo stato finale.
+
+Le ancore della home restano native. Su passaggio o focus anticipare una sola volta il documento interno di destinazione fra home e informative. Escludere ancore locali, recapiti e siti esterni. Le informative entrano con un breve spostamento e restano leggibili senza JavaScript.
+
+Dopo la build eseguire `node scripts/check-home-motion.mjs <percorso-playwright>` con Chrome e Playwright già disponibili. Controllare anche visivamente origine, arrivo e inversione del gesto.
+
+### Gesti delle nove anteprime dello Studio
+
+- In Colori il bianco guida l’ingresso e gli altri campioni lo seguono in ordine fino alla loro posizione.
+- In Tipografia le due famiglie convergono da direzioni opposte su una linea di base comune.
+- In Gradienti un punto centrale Vermilion si espande e rivela il radiale.
+- In Spaziature un blocco unico si separa in cinque barre. In Dimensioni il quadrato maggiore parte dal centro e libera gli altri nelle rispettive posizioni.
+- In Raggi e bordi le linee nascono dal basso e una sfumatura segue il loro tracciato, anche lungo le curve concentriche. In Ombre i piani sovrapposti si separano e acquistano profondità.
+- Movimento mantiene la scia rapida originale. In Marchio una fascia luminosa scopre il logotipo senza modificare l’SVG.
+
+## Implementazione
+
 React gestisce markup, semantica e stato discreto. GSAP gestisce coreografie e future scene guidate dallo scroll. Motion (`motion/react`, non un secondo pacchetto `framer-motion`) gestisce feedback e transizioni di stato. CSS basta per hover semplici.
 
 Un writer per proprietà su ogni elemento. Se entrambi i motori servono nello stesso componente, usare wrapper diversi. Niente listener scroll, loop RAF o setState per ogni frame aggiuntivi.

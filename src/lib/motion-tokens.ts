@@ -1,6 +1,7 @@
-/** Starting values for the bootstrap; tune against real page content. Seconds / px. */
+/** Motion timings for Loruni landing choreography (seconds / px). */
 export const motionTokens = {
-  duration: { feedback: 0.18, entrance: 1.05 },
-  distance: { reveal: 24 },
-  stagger: 0.08,
+  duration: { entrance: 0.72 },
+  distance: { reveal: 18 },
+  stagger: 0.065,
+  ease: { editorial: 'sine.inOut' },
 } as const

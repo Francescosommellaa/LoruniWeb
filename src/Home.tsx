@@ -1,0 +1,242 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
+import { Brand } from './components/Brand'
+import { SiteFooter } from './components/SiteFooter'
+import { useReducedMotionPreference } from './components/MotionProvider'
+import { gsap, useGSAP } from './lib/gsap'
+import { motionTokens } from './lib/motion-tokens'
+import { legalConfig } from './lib/legal-config'
+import './Home.css'
+
+const profiles = [
+  {
+    name: 'Fruttato',
+    photo: 'coppa',
+    alt: 'Un cocktail rubino versato in una coppa con una ciliegia.',
+    copy: 'Pensa a una ciliegia appena colta. Prima la dolcezza del frutto, poi quella punta di acidità che ti fa stringere le guance.',
+  },
+  {
+    name: 'Amaro',
+    photo: 'scorza',
+    alt: 'Una scorza d’arancia sprigiona i suoi oli sopra un bicchiere con ghiaccio.',
+    copy: 'Il profumo di una scorza d’arancia sulle dita. Un sorso rotondo, con un finale di erbe amare che resta sul palato.',
+  },
+  {
+    name: 'Secco',
+    photo: 'olive',
+    alt: 'Due olive in un cocktail limpido servito in una coppa ghiacciata.',
+    copy: 'Il vetro freddissimo, un profumo di ginepro e appena un accenno di sale. Se ti piace rubare l’oliva, ci siamo capiti.',
+  },
+]
+
+function Navigation() {
+  const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const indicator = useRef<HTMLSpanElement>(null)
+  const position = useRef('')
+  const [target, setTarget] = useState<HTMLAnchorElement | null>(null)
+
+  useLayoutEffect(() => {
+    const line = indicator.current!
+    if (!target) return
+    const align = (animate: boolean) => {
+      const { left, width } = target.getBoundingClientRect()
+      const x = left - target.parentElement!.getBoundingClientRect().left
+      const transform = `translateX(${x}px) scaleX(${width})`
+      if (transform === position.current) return
+      position.current = transform
+      line.classList.toggle('moving', animate)
+      line.style.transform = transform
+    }
+    align(Number(getComputedStyle(line).opacity) > 0)
+    const observer = new ResizeObserver(() => align(false))
+    observer.observe(target.parentElement!)
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [target])
+  return (
+    <header
+      className="bar-header"
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false)
+          toggle.current?.focus()
+        }
+      }}
+    >
+      <a href="#inizio" onClick={() => setOpen(false)}>
+        <Brand variant="wordmark" tone="paper" />
+      </a>
+      <button
+        ref={toggle}
+        className="bar-toggle"
+        aria-label={open ? 'Chiudi menu' : 'Apri menu'}
+        aria-controls="bar-nav"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <X /> : <Menu />}
+      </button>
+      <nav
+        id="bar-nav" aria-label="Navigazione principale" data-open={open}
+        onClick={() => setOpen(false)}
+        onMouseOver={event => {
+          if (event.target instanceof HTMLAnchorElement && !event.target.matches('.bar-contact')) setTarget(event.target)
+          else if (event.target !== event.currentTarget) setTarget(null)
+        }}
+        onMouseLeave={() => setTarget(null)}
+        onFocus={event => setTarget(event.target.matches('.bar-contact') ? null : event.target as HTMLAnchorElement)}
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setTarget(null) }}
+      >
+        <a href="#bar">Il bar</a>
+        <a href="#cocktail">I cocktail</a>
+        <a className="bar-contact" href="#contatti">Contattaci <ArrowUpRight /></a>
+        <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
+      </nav>
+    </header>
+  )
+}
+
+function Gallery() {
+  const [current, setCurrent] = useState(0)
+  const count = profiles.length
+  function move(direction: number) {
+    setCurrent(previous => (previous + count + direction) % count)
+  }
+
+  return (
+    <>
+      <div className="bar-photos" aria-hidden="true">
+        {profiles.map(({ photo }, index) => (
+          <img
+            key={photo}
+            className={index === current ? 'is-current' : undefined}
+            src={`/home/${photo}.webp`}
+            alt=""
+            fetchPriority={index === 0 ? 'high' : 'low'}
+          />
+        ))}
+      </div>
+      <div className="bar-gallery" role="group" aria-label="Fotografie dei cocktail">
+        <span className="bar-count" aria-live="polite" aria-atomic="true">
+          0{current + 1}
+          <span className="bar-track" aria-hidden="true">
+            <span style={{ transform: `scaleX(${(current + 1) / count})` }} />
+          </span>
+          <span className="sr-only"> di </span>0{count}
+          <span className="sr-only">. {profiles[current].alt}</span>
+        </span>
+        <button aria-label="Foto precedente" onClick={() => move(-1)}><ArrowLeft /></button>
+        <button aria-label="Foto successiva" onClick={() => move(1)}><ArrowRight /></button>
+      </div>
+    </>
+  )
+}
+
+function Cocktails() {
+  const [active, setActive] = useState<number | null>(1)
+
+  return (
+    <section id="cocktail" aria-labelledby="cocktail-title">
+      <div className="bar-tastes">
+        <p className="bar-label">I cocktail</p>
+        <h2 id="cocktail-title">Di cosa hai <em>voglia?</em></h2>
+        <p className="bar-copy">Partiamo da un gusto. Al resto pensiamo insieme, al bancone.</p>
+        {profiles.map(({ name, copy }, index) => (
+          <div className="bar-profile" key={name}>
+            <h3>
+              <button
+                aria-expanded={active === index}
+                aria-controls={`gusto-${index}`}
+                onClick={() => setActive(active === index ? null : index)}
+              >
+                <span aria-hidden="true">0{index + 1}</span>{name}
+                <Plus />
+              </button>
+            </h3>
+            <div className="bar-description" id={`gusto-${index}`} inert={active !== index}>
+              <p className="bar-copy">{copy}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="bar-detail">
+        {profiles.map(({ photo, alt }, index) => (
+          <img key={photo} src={`/home/${photo}.webp`} alt={alt} aria-hidden={index !== (active ?? 1)} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export default function Home() {
+  const root = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotionPreference()
+
+  useGSAP(() => {
+    if (reduced) {
+      root.current?.getAnimations({ subtree: true }).forEach(animation => animation.cancel())
+      return
+    }
+    gsap.from('[data-enter]', {
+      opacity: 0.48,
+      y: motionTokens.distance.reveal,
+      stagger: motionTokens.stagger,
+      duration: motionTokens.duration.entrance,
+      ease: motionTokens.ease.editorial,
+      clearProps: 'opacity,transform',
+    })
+  }, { scope: root, dependencies: [reduced], revertOnUpdate: true })
+
+  return (
+    <div className="loruni-bar" ref={root} id="inizio">
+      <a className="skip-link" href="#main">Vai al contenuto</a>
+      <div className="bar-opening">
+        <Navigation />
+        <main id="main" tabIndex={-1}>
+          <div className="bar-hero">
+            <div className="bar-intro">
+              <p className="bar-label" data-enter>Loruni Cocktail Bar</p>
+              <h1>
+                <span data-enter>Cocktail seri.</span>{' '}
+                <em data-enter>Serate leggere<span>.</span></em>
+              </h1>
+              <div data-enter>
+                <a className="bar-cta" href="#cocktail">Esplora i cocktail <ArrowDownRight /></a>
+              </div>
+            </div>
+            <div className="bar-bottom">
+              <a className="bar-scroll" href="#bar"><ArrowDown /> Scorri</a>
+              <Gallery />
+            </div>
+          </div>
+          <section id="bar" aria-labelledby="bar-title">
+            <img className="bar-friends" src="/home/brindisi.webp" alt="Due amici ridono mentre brindano al bancone." loading="lazy" />
+            <div>
+              <p className="bar-label">Il bar</p>
+              <h2 id="bar-title">Vieni come <em>sei.</em></h2>
+              <p className="bar-copy">
+                Ci piace misurare un cocktail al millilitro e perdere il conto delle ore a chiacchierare.
+                Che tu sappia già cosa bere o abbia solo voglia di sederti, da Loruni c’è posto per te.
+              </p>
+              <a className="bar-link" href="#cocktail">Scegli il tuo gusto <ArrowDown /></a>
+            </div>
+          </section>
+          <Cocktails />
+          <section id="contatti" aria-labelledby="contact-title">
+            <Brand tone="paper" variant="icon" decorative />
+            <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
+            <a className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`}>
+              {legalConfig.controller.privacyEmail} <ArrowUpRight />
+            </a>
+            <a className="bar-top" href="#inizio" aria-label="Torna in alto"><ArrowUp /></a>
+          </section>
+        </main>
+      </div>
+      <SiteFooter note="Cocktail bar · For unique drinks" />
+    </div>
+  )
+}

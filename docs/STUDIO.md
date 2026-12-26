@@ -1,0 +1,29 @@
+# Loruni Studio su Cloudflare Pages
+
+Il 26 dicembre 2026 il Founder ha autorizzato lo Studio pubblico su [loruni-design-studio.pages.dev](https://loruni-design-studio.pages.dev). Questa configurazione sostituisce la proposta iniziale di Workers Static Assets. Al controllo del 26 dicembre 2026 anche `studio.loruni.it` è collegato a questo progetto e risponde senza autenticazione.
+
+| Progetto Pages | Ramo automatico | Directory pubblicata | Destinazione |
+| --- | --- | --- | --- |
+| loruni-design-studio | loruni-dev | dist-studio | loruni-design-studio.pages.dev, studio.loruni.it |
+| loruniweb | main | dist | loruni.it, www.loruni.it |
+
+Entrambi usano la radice della repository privata `Francescosommellaa/LoruniWeb`. Node 24, pnpm 11.24.0, installazione con `pnpm install --frozen-lockfile`. Anteprime automatiche disabilitate. Nessun deploy da GitHub Actions.
+
+## Comandi
+
+- `pnpm studio` compila e serve la preview su `http://127.0.0.1:4174/`. Riavviare dopo le modifiche.
+- `pnpm studio:build` controlla token e marchi e compila solo lo Studio.
+- `pnpm studio:check` confronta lo Studio appena costruito con un `dist/` già generato. Per la verifica completa su checkout pulito usare `pnpm studio:deploy`.
+- `pnpm studio:deploy` esegue `pnpm check` con i controlli condivisi e una build del sito richiesta dal test di isolamento. Poi `pnpm studio:compile` controlla TypeScript e costruisce lo Studio una volta. `pnpm studio:verify` esegue il lint e verifica entrambi gli output. Il comando locale non invia file.
+
+Pages completa la cronologia Git se necessario, esegue `node scripts/contract-check.mjs web --delivery`, quindi `pnpm studio:deploy` e `test -f dist-studio/index.html`. Un errore blocca la distribuzione. Solo Pages carica la directory Studio. Dopo il push confrontare SHA del ramo, deploy canonico e asset serviti senza credenziali. In caso di errore correggere su `loruni-dev`. Per un ripristino remoto usare solo una versione già verificata per uso pubblico e autorizzata.
+
+## Confine pubblico
+
+Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.
+
+`studio/main.tsx` avvia `studio/Studio.tsx`, che gestisce `#panoramica`, `#fondamenti` e `#componenti`. Ogni fondamento ha un indirizzo diretto, ad esempio `#fondamenti/raggi`. I campioni in `studio/foundations.tsx` leggono le variabili e gli alias dal CSS condiviso indicato in [DESIGN.md](../DESIGN.md). La composizione della copertina, i tempi di movimento e gli esempi d’uso sono scelte dello Studio. Il catalogo dei componenti resta in preparazione.
+
+Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
+
+`studio/_headers` limita connessioni, indicizzazione e cache. Questi header non sono autenticazione. Trattare HTML, JS, CSS e asset come leggibili da chiunque. I test verificano isolamento e indicatori noti di divulgazione. Controllare anche manualmente i contenuti e i file introdotti a ogni modifica. Non inserire segreti, riferimenti interni o dati di approvazione nel client.

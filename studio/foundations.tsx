@@ -1,0 +1,196 @@
+import { Brand } from '../src/components/Brand'
+import { markVariants, variants } from './marks'
+
+// Keep the order and names of the shared stylesheet. Resolve aliases only for the displayed values.
+const sheet = document.querySelector<HTMLLinkElement>('link[href="/design-system.css"]')?.sheet
+const root = Array.from(sheet?.cssRules ?? []).find(rule => rule instanceof CSSStyleRule && rule.selectorText === ':root')
+const tokens = root instanceof CSSStyleRule ? root.style : undefined
+const names = tokens ? Array.from(tokens) : []
+const styles = getComputedStyle(document.documentElement)
+const group = (prefix: string) => names.filter(name => name.startsWith('--' + prefix + '-'))
+const value = (name: string) => styles.getPropertyValue(name).trim()
+const css = (name: string) => 'var(' + name + ')'
+const label = (name: string, prefix: string) => name.slice(prefix.length + 3).replaceAll('-', ' ')
+const pixels = (name: string) => {
+  const size = value(name)
+  return size.endsWith('rem') ? parseFloat(size) * 16 + ' px' : size
+}
+
+function Swatches({ prefix, title }: { prefix: string, title: string }) {
+  return (
+    <section>
+      <h2>{title}</h2>
+      <div className="swatches">
+        {group(prefix).map(name => (
+          <div key={name}>
+            <div className="chip" style={{ backgroundColor: css(name) }} />
+            <strong>{label(name, prefix)}</strong>
+            <code>{value(name).replace(/^(#[\da-f]{6})ff$/i, '$1').toUpperCase()}</code>
+          </div>
+        ))}
+      </div>
+      <details>
+        <summary>Variabili CSS</summary>
+        {group(prefix).map(name => (
+          <div className="variable" key={name}>
+            <code>{name}</code>
+            <code>{tokens?.getPropertyValue(name)}</code>
+          </div>
+        ))}
+      </details>
+    </section>
+  )
+}
+
+export function Colors() {
+  return (
+    <>
+      <Swatches title="Marchio" prefix="colori-semantici-brand" />
+      <p>Vermilion 500 è il colore d’accento del marchio. Per le azioni su fondo chiaro usa la tonalità più scura di Action Primary.</p>
+      <Swatches title="Interfaccia" prefix="colori-semantici-ui" />
+      <h2>Stati</h2>
+      <p>Abbina testo e fondo dello stesso stato. Rendi il significato esplicito anche a chi non distingue i colori.</p>
+      <div className="statuses">
+        {Object.entries({success: 'Confermato', error: 'Errore', warning: 'Attenzione', info: 'Informazione'}).map(([id, text]) => (
+          <span key={id} style={{color: css('--colori-semantici-ui-status-' + id + '-foreground'),
+            background: css('--colori-semantici-ui-status-' + id + '-background')}}>{text}</span>
+        ))}
+      </div>
+      <Swatches title="Neutral" prefix="colori-base-neutral" />
+      <Swatches title="Vermilion" prefix="colori-base-vermilion" />
+      <Swatches title="Earth" prefix="colori-base-earth" />
+      <Swatches title="Colori di stato" prefix="colori-base-status" />
+    </>
+  )
+}
+
+export function Typography() {
+  return (
+    <>
+      {(['brand', 'ui'] as const).map(family => (
+        <section key={family}>
+          <h2>{family === 'brand' ? 'Instrument Serif' : 'Arimo'}</h2>
+          <p>{family === 'brand' ? 'Titoli e passaggi editoriali. Usa il corsivo per dare enfasi.' : 'Titoli funzionali, testi di lettura, etichette e didascalie.'}</p>
+          {group('font-' + family).map(name => {
+            const style = name.slice('--font-'.length)
+            const prefix = '--typography-' + style
+            return (
+              <div className="specimen" key={name}>
+                <span className={'type-' + style}>{family === 'brand' ? 'Dopo le sei' : 'Carta dei cocktail'}</span>
+                <div>
+                  <code>.type-{style}</code>
+                  <small>{pixels(prefix + '-font-size')} / {pixels(prefix + '-line-height')} · {value(prefix + '-font-weight')}</small>
+                </div>
+              </div>
+            )
+          })}
+        </section>
+      ))}
+    </>
+  )
+}
+
+export function Gradients() {
+  return (
+    <>
+      {group('gradient-gradients').map(name => (
+        <section key={name}>
+          <h2>{label(name, 'gradient-gradients').replace('linear', 'Lineare').replace('radial', 'Radiale')}</h2>
+          <div className="gradient" style={{backgroundImage: css(name)}} />
+          <code>{name}</code>
+          <details><summary>Composizione CSS</summary><code>{value(name)}</code></details>
+        </section>
+      ))}
+    </>
+  )
+}
+
+export function Scale({ kind }: { kind: 'spacing' | 'radius' | 'control-height' | 'border' | 'icon' }) {
+  const prefix = 'dimensions-' + kind
+  return (
+    <div className={'scale ' + kind}>
+      {group(prefix).map(name => (
+        <div key={name}>
+          <code>{name}</code>
+          <i aria-hidden="true" style={{
+            width: kind === 'spacing' || kind === 'icon' ? css(name) : undefined,
+            height: kind === 'control-height' || kind === 'border' ? css(name) : undefined,
+            borderRadius: kind === 'radius' ? css(name) : undefined,
+          }} />
+          <span>{pixels(name)}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Radii() {
+  return (
+    <>
+      <h2>Raggi concentrici</h2>
+      <div className="geometry">
+        <div className="outer"><div>16 px</div></div>
+        <div>
+          <strong>24 px − 8 px = 16 px</strong>
+          <p>Parti dal raggio esterno e sottrai la distanza fra i due profili, bordo incluso. Qui il raggio 2XL racchiude un XL con 8 px di spazio su ogni lato.</p>
+        </div>
+      </div>
+      <p>La regola vale per profili paralleli. Se lo spazio è pari o superiore al raggio, l’angolo interno diventa retto. Per cerchi e capsule usa Full.</p>
+      <h2>Raggi</h2>
+      <Scale kind="radius" />
+      <h2>Bordi</h2>
+      <Scale kind="border" />
+    </>
+  )
+}
+
+export function Shadows() {
+  return (
+    <div className="shadow-grid">
+      {group('effect-shadow').map(name => (
+        <section key={name}>
+          <div className="shadow-stage"><span style={{boxShadow: css(name)}}>{name.endsWith('low') ? 'Low' : 'High'}</span></div>
+          <code>{name}</code>
+          <code>{value(name)}</code>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+export function Motion() {
+  return (
+    <>
+      <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
+      <h2>Un gesto per ogni anteprima</h2>
+      <p>Ogni gesto accelera e rallenta gradualmente. Il bianco guida i colori e rimane in primo piano anche quando gli altri cerchi si fermano. Le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>
+      <p>Un blocco si divide per mostrare gli spazi. Dal quadrato più grande si aprono a ventaglio quelli più piccoli. La luce segue i bordi dal basso lungo la curva. Le ombre separano due superfici.</p>
+      <p>Una scia accompagna il movimento. Una fascia di luce rivela il marchio senza deformarlo. Le etichette restano ferme.</p>
+      <h2>Una linea che segue la scelta</h2>
+      <p>La linea sotto la sezione attiva scorre verso la nuova voce e si adatta alla sua larghezza. Se cambi direzione, riparte dal punto che ha raggiunto.</p>
+      <h2>Il menu nasce dal pulsante</h2>
+      <p>Apri Studio nella barra in alto. Il menu parte dal bordo del pulsante, si allarga per accogliere le voci e si richiude nello stesso punto.</p>
+      <h2>Cambio di pagina</h2>
+      <p>Al passaggio del puntatore o al focus da tastiera, lo Studio prepara le risorse interne che mancano. La pagina si apre subito e completa il movimento in 210 ms.</p>
+      <h2>Movimento ridotto</h2>
+      <p>Con la riduzione del movimento attiva, la composizione appare subito nella posizione finale. Se cambi la preferenza durante l’animazione, la scia si ferma.</p>
+    </>
+  )
+}
+
+export function Marks() {
+  return (
+    <>
+      <p>Usa la versione nera su chiaro e quella bianca su scuro. Imposta solo la larghezza e conserva le proporzioni originali, senza filtri. La versione con fondo mantiene la tavola quadrata.</p>
+      {markVariants.map(variant => (
+        <section key={variant}>
+          <h2>{variants[variant]}</h2>
+          <div className={'marks ' + variant}>
+            <div><Brand variant={variant} /></div>
+            <div><Brand variant={variant} tone="paper" /></div>
+          </div>
+        </section>
+      ))}
+    </>
+  )
+}

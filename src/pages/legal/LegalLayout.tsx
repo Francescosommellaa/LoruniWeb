@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Brand } from '../../components/Brand'
 import { SiteFooter } from '../../components/SiteFooter'
+import { preparePage } from '../../lib/prepare-page'
 import { legalConfig, legalPagesAreComplete, type LegalDocument } from '../../lib/legal-config'
-import '../../App.css'
 import './legal.css'
 
 export interface LegalSection {
@@ -19,9 +19,9 @@ export function LegalLayout({ document, sections }: { document: LegalDocument; s
   return (
     <div className="site-shell legal-shell">
       <a className="skip-link" href="#main">Vai al contenuto</a>
-      <header className="site-header flex items-center justify-between gap-6">
+      <header className="site-header flex items-center justify-between" onMouseOver={preparePage} onFocus={preparePage}>
         <a className="brand-home" href="/" aria-label="Loruni — pagina iniziale">
-          <Brand variant="full" decorative className="header-brand" />
+          <Brand variant="wordmark" decorative className="header-brand" />
         </a>
         <a className="legal-home" href="/">Torna al sito</a>
       </header>
@@ -43,7 +43,7 @@ export function LegalLayout({ document, sections }: { document: LegalDocument; s
             <p>In questa pagina</p>
             <ol>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
           </nav>
-          <article className="legal-body" aria-label={document.title}>
+          <article className="legal-body" aria-label={document.title} onMouseOver={preparePage} onFocus={preparePage}>
             {sections.map((section, index) => (
               <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
                 <h2 id={`${section.id}-title`}>{index + 1}. {section.title}</h2>

@@ -1,30 +1,30 @@
+import sizes from './brand-sizes.json'
+
 type BrandProps = {
-  variant?: 'full' | 'wordmark' | 'icon'
-  /** ink for a light surface; paper for a dark surface. */
+  variant?: Exclude<keyof typeof sizes, 'solid'>
+  /** ink on light surfaces, paper on dark surfaces. */
   tone?: 'ink' | 'paper'
+  background?: 'transparent' | 'solid'
   decorative?: boolean
   className?: string
 }
 
-const dimensions = {
-  full: { width: 291, height: 62 },
-  wordmark: { width: 227, height: 62 },
-  icon: { width: 74, height: 122 },
-} as const
-
-/** Uses the supplied artwork. Layout and display size belong to the consumer. */
 export function Brand({
-  variant = 'full', tone = 'ink', decorative = false, className,
+  variant = 'full', tone = 'ink', background = 'transparent', decorative = false, className,
 }: BrandProps) {
+  const solid = background === 'solid'
+  const symbol = variant === 'icon' || variant === 'outline'
   return (
     <img
-      src={`${import.meta.env.BASE_URL}brand/${variant}-${tone}.svg`}
-      {...dimensions[variant]}
+      src={`${import.meta.env.BASE_URL}brand/${variant}-${tone}${solid ? '-solid' : ''}.svg`}
+      {...sizes[solid ? 'solid' : variant]}
       className={className}
-      alt={decorative ? '' : variant === 'icon' ? 'Simbolo Loruni' : 'Loruni'}
+      alt={decorative ? '' : symbol ? 'Simbolo Loruni' : 'Loruni'}
       aria-hidden={decorative || undefined}
       decoding="async"
       draggable={false}
     />
   )
 }
+
+export { Brand as Logo }

@@ -5,7 +5,7 @@ import './index.css'
 import 'vanilla-cookieconsent/dist/cookieconsent.css'
 import './styles/cookie-consent.css'
 import { initializeCookieConsent } from './lib/cookie-consent'
-import App from './App'
+import Home from './Home'
 import PrivacyPolicy from './pages/legal/PrivacyPolicy'
 import CookiePolicy from './pages/legal/CookiePolicy'
 import { getLegalDocument } from './lib/legal-config'
@@ -18,7 +18,7 @@ void initializeCookieConsent()
 const application = (
   <StrictMode>
     <MotionProvider>
-      {legalDocument?.id === 'privacy' ? <PrivacyPolicy /> : legalDocument?.id === 'cookies' ? <CookiePolicy /> : <App />}
+      {legalDocument?.id === 'privacy' ? <PrivacyPolicy /> : legalDocument?.id === 'cookies' ? <CookiePolicy /> : <Home />}
     </MotionProvider>
   </StrictMode>
 )

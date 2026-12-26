@@ -8,9 +8,9 @@ Stato finale8novembre: GTM Live2 pubblicato dall’agente su autorizzazione; tit
 
 Audit 2026-11-08: pagine legali già pubblicate dal titolare, configurazione ed evidenze centralizzate in legal-config.ts. Nuova richiesta Vercel Web Analytics/Speed Insights implementata localmente in vercel-statistics.ts (SDK ufficiali generici, import dinamici dopo consenso Statistiche, beforeSend, revoca prima del reload); revisione CMP2. Consent Bridge e consent-mode.ts invariati. I riferimenti “nessun servizio Vercel statistico” e “revisione invariata” più sotto descrivono lo snapshot precedente. Stato completo e limiti contrattuali/account in PRIVACY-AUDIT.md; nessun deploy automatico.
 
-Repository `Francescosommellaa/LoruniWeb`, Vite + React + TypeScript. Entry `src/main.tsx`, schermata iniziale `src/App.tsx`. `StrictMode` rimane attivo. Tailwind usa il plugin Vite ufficiale e un import CSS v4; nessuna configurazione PostCSS o Tailwind v3 sovrapposta.
+Repository `Francescosommellaa/LoruniWeb`, Vite + React + TypeScript. Entry `src/main.tsx`, landing locale `src/Home.tsx`. `StrictMode` rimane attivo. Tailwind usa il plugin Vite ufficiale e un import CSS v4; nessuna configurazione PostCSS o Tailwind v3 sovrapposta.
 
-`src/components/Brand.tsx` è l'unico selettore degli asset del marchio. `Logo/` conserva gli originali; `scripts/brand-assets.mjs` genera i derivati in `public/brand/` senza cambiare i path SVG. Il manifest `docs/brand-assets.json` conserva mapping e SHA256 degli originali. Le immagini usano dimensioni intrinseche per riservare spazio. Il font Manrope è locale e mantiene la propria licenza nel pacchetto Fontsource.
+`src/components/Brand.tsx` è l'unico selettore degli asset del marchio. `Logo/` conserva gli originali; `scripts/brand-assets.mjs` genera i derivati in `public/brand/` senza cambiare i path SVG. Il manifest `docs/brand-assets.json` conserva mapping e SHA256 degli originali. Le immagini usano dimensioni intrinseche per riservare spazio. Dal 26 dicembre 2026 la landing locale e le pagine statiche caricano il [Design System](../DESIGN.md) da `public/design-system.css`, generato da Figma, e i font con licenze locali in `public/fonts/`. Le informative riutilizzano lo stesso CSS anche senza JavaScript. La pagina statica `/logo/` usa il pittogramma SVG con fondo e le stesse favicon adattive di home e Studio.
 
 Nessun router, CMS, backend o hosting scelto in questa inizializzazione. Nessuna dipendenza Framer, Lenis, Three.js o WebGL introdotta preventivamente. La pagina di avvio dimostra l'integrazione richiesta; copy e layout non sono il brief finale del sito.
 
@@ -21,3 +21,9 @@ Aggiornamento 2026-11-08: hosting Vercel confermato, pagine `/privacy-policy` e 
 Per provenienza e manutenzione delle skill seguire [la guida del sito](SKILLS.md). Il preflight documentale usa direttamente lo script Node indicato in [AGENTS.md](../AGENTS.md#contract-first), senza sincronizzare le dipendenze tramite il package manager.
 
 Node 24 consigliato (`.nvmrc`), minimo 22.12; pnpm fissato nel campo `packageManager`, lockfile versionato. Avvio `pnpm dev`, produzione `pnpm build`, preview `pnpm preview`. La CI ripete `pnpm check` da un'installazione frozen-lockfile.
+
+## Studio del Design System
+
+Il 26 dicembre 2026 il Founder ha autorizzato la pubblicazione della struttura iniziale su `loruni-design-studio.pages.dev` da `loruni-dev`. L’ingresso React in `studio/` usa le sorgenti grafiche comuni. Pages distribuisce esclusivamente `dist-studio/`. La landing e le informative restano in `dist/`, pubblicate dal progetto separato `loruniweb` solo da `main`.
+
+Ogni file dello Studio va considerato pubblico. Sono esclusi credenziali, procedure interne, dati di revisione, contenuti della landing e strumenti di misurazione del sito. Il primo componente rimane in attesa di autorizzazione. Al controllo del 26 dicembre 2026 anche `studio.loruni.it` è associato a `loruni-design-studio` e risponde senza autenticazione. Vedi [build e verifica](STUDIO.md).
