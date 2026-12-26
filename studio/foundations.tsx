@@ -163,7 +163,13 @@ export function Motion() {
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
       <h2>Una scia breve</h2>
-      <p>Nello Studio la luce si allunga nella direzione del movimento e si ferma. Il marchio, i testi e i comandi restano nitidi.</p>
+      <p>Al passaggio del puntatore, ogni anteprima scorre nella stessa direzione. La scia si dissolve in 360 ms. Le etichette restano ferme e il marchio conserva le sue proporzioni.</p>
+      <h2>Una linea che segue la scelta</h2>
+      <p>La linea sotto la sezione attiva scorre verso la nuova voce e si adatta alla sua larghezza. Se cambi direzione, riparte dal punto che ha raggiunto.</p>
+      <h2>Il menu nasce dal pulsante</h2>
+      <p>Apri Studio nella barra in alto. Il menu parte dal bordo del pulsante, si allarga per accogliere le voci e si richiude nello stesso punto.</p>
+      <h2>Cambio di pagina</h2>
+      <p>Al passaggio del puntatore o al focus da tastiera, lo Studio prepara le risorse interne che mancano. La pagina si apre subito e completa il movimento in 180 ms.</p>
       <h2>Movimento ridotto</h2>
       <p>Con la riduzione del movimento attiva, la composizione appare subito nella posizione finale. Se cambi la preferenza durante l’animazione, la scia si ferma.</p>
     </>

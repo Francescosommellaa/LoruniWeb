@@ -1,5 +1,17 @@
 # Ownership del movimento
 
+## Continuità delle interazioni
+
+Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progettazione identifica l’origine del gesto, l’elemento che si muove e il punto di arrivo. Verifica anche il percorso inverso e le interruzioni. Le durate citate sono quelle dello Studio e si possono calibrare sul contesto.
+
+- **Navigazione.** Una sola linea segue la sezione attiva. Parte dalla posizione visibile anche se l’utente cambia direzione e si adatta alla larghezza della nuova voce. Verifica primo clic a freddo, cambi rapidi, cronologia, caricamento dei caratteri e ridimensionamento.
+- **Menu.** La superficie nasce dal bordo del pulsante, inizialmente con la sua larghezza. Si espande verso lo spazio disponibile e si ritrae nello stesso punto. Prova sia il primo fotogramma sia la posizione finale, su desktop e mobile. Mantieni leggibili le voci e verifica Tab, Esc e tocco esterno.
+- **Anteprime.** Tutte le immagini della stessa raccolta reagiscono con un movimento coerente. Nello Studio la scia dura 360 ms. Applica la sfocatura al livello grafico, lascia ferme le etichette e conserva il marchio integro. Il tocco apre la destinazione al primo gesto.
+- **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (180 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
+- **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
+
+## Implementazione
+
 React gestisce markup, semantica e stato discreto. GSAP gestisce coreografie e future scene guidate dallo scroll. Motion (`motion/react`, non un secondo pacchetto `framer-motion`) gestisce feedback e transizioni di stato. CSS basta per hover semplici.
 
 Un writer per proprietà su ogni elemento. Se entrambi i motori servono nello stesso componente, usare wrapper diversi. Niente listener scroll, loop RAF o setState per ogni frame aggiuntivi.
