@@ -21,3 +21,9 @@ Aggiornamento 2026-11-08: hosting Vercel confermato, pagine `/privacy-policy` e 
 Per provenienza e manutenzione delle skill seguire [la guida del sito](SKILLS.md). Il preflight documentale usa direttamente lo script Node indicato in [AGENTS.md](../AGENTS.md#contract-first), senza sincronizzare le dipendenze tramite il package manager.
 
 Node 24 consigliato (`.nvmrc`), minimo 22.12; pnpm fissato nel campo `packageManager`, lockfile versionato. Avvio `pnpm dev`, produzione `pnpm build`, preview `pnpm preview`. La CI ripete `pnpm check` da un'installazione frozen-lockfile.
+
+## Studio del Design System
+
+Il 26 dicembre 2026 il Founder ha autorizzato la pubblicazione della struttura iniziale su `loruni-design-studio.pages.dev` da `loruni-dev`. L’ingresso React in `studio/` usa le sorgenti grafiche comuni. Pages distribuisce esclusivamente `dist-studio/`. La landing e le informative restano in `dist/`, pubblicate dal progetto separato `loruniweb` solo da `main`.
+
+Ogni file dello Studio va considerato pubblico. Sono esclusi credenziali, procedure interne, dati di revisione, contenuti della landing e strumenti di misurazione del sito. Il primo componente rimane in attesa di autorizzazione. Il dominio `studio.loruni.it` resta separato con Access riservato al Founder. Vedi [build e verifica](STUDIO.md).
