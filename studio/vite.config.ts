@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { markVariants } from './marks.ts'
 
 const shared = resolve(import.meta.dirname, '../public')
 const headers = readFileSync(resolve(import.meta.dirname, '_headers'), 'utf8')
@@ -28,8 +29,7 @@ export default defineConfig({
         this.emitFile({ type: 'asset', fileName: '_headers', source: headers })
         for (const fileName of [
           'design-system.css', 'favicon.ico', 'favicon-dark.ico',
-          ...['wordmark', 'icon', 'full', 'horizontal', 'vertical', 'outline', 'badge']
-            .flatMap(variant => ['ink', 'paper'].map(tone => `brand/${variant}-${tone}.svg`)),
+          ...markVariants.flatMap(variant => ['ink', 'paper'].map(tone => `brand/${variant}-${tone}.svg`)),
           'fonts/fonts.css', 'fonts/Arimo-VariableFont_wght.ttf', 'fonts/Arimo-Italic-VariableFont_wght.ttf',
           'fonts/InstrumentSerif-Regular.ttf', 'fonts/InstrumentSerif-Italic.ttf',
           'fonts/Arimo-OFL.txt', 'fonts/InstrumentSerif-OFL.txt',

@@ -153,6 +153,14 @@ header nav a[aria-current]::after {
   border-radius: var(--edge);
   container-type: inline-size;
 }
+.art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
 .colori i {
   width: 24%;
   aspect-ratio: 1;
@@ -167,8 +175,9 @@ header nav a[aria-current]::after {
 .tipografia { background: var(--ink); color: var(--paper); gap: 5%; }
 .tipografia span { font: var(--font-brand-display-xl); font-size: 25cqw; }
 .tipografia em { font: var(--font-ui-body-l); font-size: 21cqw; color: var(--colori-base-vermilion-200); }
-.gradienti { background: var(--gradient-gradients-radial-1); }
-.gradienti i, .raggi i:nth-child(n+4), .ombre i:nth-child(n+3) { display: none; }
+.gradienti { background: var(--ink); }
+.gradienti .art { background: var(--gradient-gradients-radial-1); }
+.raggi i:nth-child(n+4), .ombre i:nth-child(n+3) { display: none; }
 .spaziature { gap: 3%; }
 .spaziature i { width: 4%; height: 46%; background: var(--action); }
 .spaziature i:nth-child(2) { width: 6%; }
@@ -355,6 +364,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .action:hover { background: var(--colori-base-vermilion-100); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  article, .hero, .gallery, .index-title { animation: enter 180ms cubic-bezier(.16, 1, .3, 1); }
   .light { animation: sweep 480ms cubic-bezier(.16, 1, .3, 1); }
   .motion-study .trail { animation: dash 420ms cubic-bezier(.16, 1, .3, 1); }
   .gallery a .cover, a svg, .action { transition: transform 200ms ease-out; }
@@ -365,6 +375,18 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .gallery a:hover svg { transform: translate(2px, -2px); }
   :is(.next, .action):hover svg { transform: translateX(4px); }
   .gallery a:hover .trail { animation: dash 360ms ease-out; }
+  .gallery a:hover .art { animation: glide 360ms ease-out; }
+  .gallery a:hover .marchio .art { animation-name: glide-mark; }
+  .gallery a:hover .marchio .art::before {
+    content: "";
+    position: absolute;
+    inset: 30% 50% 30% 0;
+    background: linear-gradient(90deg, transparent, var(--accent));
+    filter: blur(3cqw);
+    opacity: 0;
+    animation: fade-trail 360ms ease-out;
+    z-index: -1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery a .cover, a svg, .action { transition: none; }
@@ -372,6 +394,18 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 @keyframes sweep {
   from { transform: translateX(-6%) scaleX(1.12); }
 }
+@keyframes enter {
+  from { opacity: .8; transform: translateY(var(--dimensions-spacing-8)); }
+}
+@keyframes glide {
+  from { transform: translateX(-58%) scaleX(1.35); filter: blur(3cqw); }
+  to { transform: translateX(0) scaleX(1); filter: blur(0); }
+}
+@keyframes glide-mark {
+  from { transform: translateX(-58%); }
+  to { transform: translateX(0); }
+}
+@keyframes fade-trail { from { opacity: 1; } }
 @keyframes dash {
   from { transform: translateX(-220%) scaleX(1.8); filter: blur(1rem); }
   to { transform: translateX(65%); filter: blur(0); }

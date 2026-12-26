@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { preload } from 'react-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
+import { markVariants } from './marks'
 
 const topics = [
   { id: 'colori', title: 'Colori', intro: 'Vermilion dà risalto ai dettagli. Per testi, azioni e superfici scegli il colore in base alla sua funzione.', content: Colors },
@@ -18,13 +20,41 @@ const topics = [
 const sections = ['Panoramica', 'Fondamenti', 'Componenti']
 const link = (id: string) => '#fondamenti/' + id
 
+// All views share one bundle. Only the artwork and the italic face can still be cold.
+function prepare(id: string) {
+  function warm() {
+    if (id === 'tipografia' || id === 'panoramica') {
+      void document.fonts.load('italic 400 1rem "Instrument Serif"').catch(() => {})
+    }
+    if (id !== 'marchio' && id !== 'panoramica') return
+    const visible = new Set(Array.from(document.images, image => image.getAttribute('src')))
+    function warmMark(variant: string, tone: string) {
+      const src = `${import.meta.env.BASE_URL}brand/${variant}-${tone}.svg`
+      if (!visible.has(src)) preload(src, { as: 'image' })
+    }
+    if (id === 'panoramica') {
+      warmMark('icon', 'paper')
+      warmMark('wordmark', 'paper')
+    } else {
+      for (const variant of markVariants) {
+        warmMark(variant, 'ink')
+        warmMark(variant, 'paper')
+      }
+    }
+  }
+  return { onMouseEnter: warm, onFocus: warm }
+}
+
 function Cover({ id }: { id: string }) {
   return (
     <div className={'cover ' + id} aria-hidden="true">
-      {id === 'marchio' ? <Brand variant="wordmark" tone="paper" decorative />
-        : id === 'tipografia' ? <><span>Aa</span><em>Aa</em></>
-        : id === 'movimento' ? <div className="trail" />
-        : <><i /><i /><i /><i /><i /></>}
+      {id === 'movimento' ? <div className="trail" /> : (
+        <div className="art">
+          {id === 'marchio' ? <Brand variant="wordmark" tone="paper" decorative />
+            : id === 'tipografia' ? <><span>Aa</span><em>Aa</em></>
+            : id !== 'gradienti' && <><i /><i /><i /><i /><i /></>}
+        </div>
+      )}
     </div>
   )
 }
@@ -44,7 +74,7 @@ function Overview() {
       <h2 className="index-title">Fondamenti</h2>
       <div className="gallery">
         {topics.map(({ id, title }) => (
-          <a href={link(id)} key={id}>
+          <a href={link(id)} key={id} {...prepare(id)}>
             <Cover id={id} />
             <span>{title}<ArrowUpRight /></span>
           </a>
@@ -60,7 +90,7 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
     <div className="reader">
       <nav aria-label="Fondamenti">
         {topics.map(item => (
-          <a key={item.id} href={link(item.id)} aria-current={item === topic ? 'page' : undefined}>
+          <a key={item.id} href={link(item.id)} {...prepare(item.id)} aria-current={item === topic ? 'page' : undefined}>
             {item.title}
           </a>
         ))}
@@ -69,7 +99,7 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
         <h1 id="titolo">{topic.title}</h1>
         <p className="lead">{topic.intro}</p>
         <topic.content />
-        <a className="next" href={link(next.id)}>{next.title} <ArrowRight /></a>
+        <a className="next" href={link(next.id)} {...prepare(next.id)}>{next.title} <ArrowRight /></a>
       </article>
     </div>
   )
@@ -116,10 +146,10 @@ export function Studio() {
         document.querySelector('main')?.focus()
       }}>Vai al contenuto</a>
       <header>
-        <a className="identity" href="#panoramica"><Brand variant="wordmark" /><span>Studio</span></a>
+        <a className="identity" href="#panoramica" {...prepare('panoramica')}><Brand variant="wordmark" /><span>Studio</span></a>
         <nav aria-label="Design System">
           {sections.map(item => (
-            <a key={item} href={'#' + item.toLowerCase()} aria-current={section === item ? 'page' : undefined}>
+            <a key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>
               {item}
             </a>
           ))}

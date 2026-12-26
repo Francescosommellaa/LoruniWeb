@@ -1,4 +1,5 @@
 import { Brand } from '../src/components/Brand'
+import { markVariants, variants } from './marks'
 
 // Keep the order and names of the shared stylesheet. Resolve aliases only for the displayed values.
 const sheet = document.querySelector<HTMLLinkElement>('link[href="/design-system.css"]')?.sheet
@@ -169,16 +170,11 @@ export function Motion() {
   )
 }
 
-const variants = {
-  wordmark: 'Logotipo', icon: 'Pittogramma', full: 'Logo completo', horizontal: 'Orizzontale',
-  vertical: 'Verticale', outline: 'Contorno del pittogramma', badge: 'Badge',
-} as const
-
 export function Marks() {
   return (
     <>
       <p>Usa la versione nera su chiaro e quella bianca su scuro. Imposta solo la larghezza e conserva le proporzioni originali, senza filtri. La versione con fondo mantiene la tavola quadrata.</p>
-      {(Object.keys(variants) as (keyof typeof variants)[]).map(variant => (
+      {markVariants.map(variant => (
         <section key={variant}>
           <h2>{variants[variant]}</h2>
           <div className={'marks ' + variant}>
