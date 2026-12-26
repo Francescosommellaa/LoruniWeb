@@ -50,7 +50,7 @@ export function Button({
     >
       <span className="button-content">
         {iconPosition !== 'end' && glyph}
-        {!only && <span>{children}</span>}
+        {!only && <span className="button-label">{children}</span>}
         {iconPosition === 'end' && glyph}
       </span>
       {loading && <Hourglass aria-hidden="true" />}

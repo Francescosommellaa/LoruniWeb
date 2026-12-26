@@ -13,9 +13,9 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 
 ### Button nello Studio
 
-Il passaggio solleva il comando e una linea di luce ne segue il bordo inferiore. Su Link si rinforza la sottolineatura. La pressione riporta il comando verso la superficie. L’uscita anticipata inverte il movimento. L’area attiva deve includere il punto di partenza del gesto.
+Il passaggio solleva il comando e accompagna l’icona finale. Primary, Secondary, Outline e Ghost cambiano colore con una sfumatura morbida sul fondo. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Un passaggio di luce attraversa la sottolineatura stessa, senza aggiungere un secondo tratto. La pressione riporta il comando verso la superficie. L’uscita anticipata inverte il movimento. L’area attiva deve includere il punto di partenza del gesto.
 
-Negli esempi dello Studio l’azione è registrare un’attivazione locale. Solo dopo l’incremento compare il segno di spunta al posto del contenuto, poi torna l’etichetta. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
+Nello Studio la spunta conferma il completamento del passaggio simulato in anteprima o la registrazione di una prova nella matrice. Il semplice confronto delle taglie e il ripristino delle proprietà non mostrano spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 
 ### Home e pagine del sito
 

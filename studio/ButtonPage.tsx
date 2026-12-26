@@ -56,13 +56,13 @@ function useActivations() {
     return () => window.clearTimeout(timer)
   }, [confirmed, count])
 
-  function example(name: string) {
+  function example(name: string, feedback: 'count' | 'confirm') {
     return {
       confirmed: confirmed === name,
       onClick() {
         setCount(n => n + 1)
         setLast(name)
-        setConfirmed(name)
+        setConfirmed(feedback === 'confirm' ? name : '')
       },
     }
   }
@@ -92,16 +92,17 @@ function Playground() {
     <section className="button-lab" aria-label="Configuratore">
       <div className="button-preview">
         <h2>Anteprima</h2>
+        {/* Switch palettes atomically so the old surface never carries the new foreground. */}
         <Button
-          variant={variant} size={size} fullWidth={width === 'full'}
+          key={variant} variant={variant} size={size} fullWidth={width === 'full'}
           {...stateProps(state)}
           {...(icon === 'only'
             ? { iconPosition: icon, icon: <ArrowRight />, 'aria-label': 'Continua' }
             : { children: 'Continua', iconPosition: icon === 'none' ? undefined : icon,
                 icon: icon === 'none' ? undefined : <ArrowRight /> })}
-          {...example('Continua')}
+          {...example('Continua', 'confirm')}
         />
-        <output>{count ? 'Azione eseguita' : 'Attivazioni'} · {count}</output>
+        <output>Passaggi completati · {count}</output>
       </div>
       <div className="button-settings" onChangeCapture={dismiss}>
         <div>
@@ -128,14 +129,14 @@ function Comparison() {
       <div className="button-sizes">
         {keys(sizes).map(size => (
           <div key={size}>
-            <Button size={size} icon={<ArrowRight />} iconPosition="end" {...example(sizes[size])}>Continua</Button>
+            <Button size={size} icon={<ArrowRight />} iconPosition="end" {...example(sizes[size], 'count')}>Continua</Button>
             <span>{sizes[size]} · {pixels('--dimensions-control-height-' + heights[size])}</span>
           </div>
         ))}
       </div>
       <h2>Varianti e stati</h2>
       <p>Hover, pressione e focus sono mostrati anche a riposo. Prova i pulsanti con il puntatore oppure usa Tab e poi Invio o Spazio.</p>
-      <output className="button-result">{last ? last + ' · Attivazioni totali ' + count : 'Nessun esempio attivato'}</output>
+      <output className="button-result">{last ? last + ' · Prove registrate ' + count : 'Nessun esempio attivato'}</output>
       <div className="button-states">
         {keys(variants).map(variant => (
           <section key={variant} aria-label={variants[variant]}>
@@ -145,7 +146,7 @@ function Comparison() {
                 <span>{states[state]}</span>
                 <Button variant={variant} {...stateProps(state)}
                   aria-label={'Prova ' + variants[variant] + ' ' + states[state]}
-                  {...example(variants[variant] + ' · ' + states[state])}>Prova</Button>
+                  {...example(variants[variant] + ' · ' + states[state], 'confirm')}>Prova</Button>
               </div>
             ))}
           </section>
@@ -179,6 +180,7 @@ export function ButtonPage() {
       <ul>
         <li>Inizia con un verbo che descrive il risultato. Per la sola icona assegna un nome accessibile, come «Foto successiva».</li>
         <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
+        <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu o cambiare pagina basta il risultato visibile.</li>
         <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra una clessidra e blocca un secondo invio.</li>
       </ul>
       <a className="next" href="#fondamenti/dimensioni">Dimensioni dei controlli <ArrowRight /></a>

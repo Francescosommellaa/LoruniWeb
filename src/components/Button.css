@@ -8,7 +8,6 @@
   --stroke: transparent;
   --hover: var(--colori-base-vermilion-100);
   --pressed: var(--colori-base-vermilion-200);
-  --light: var(--colori-semantici-brand-accent);
   --lift: var(--dimensions-spacing-2);
   --shade: var(--effect-shadow-low);
 
@@ -68,7 +67,6 @@
   --text: var(--colori-semantici-ui-text-inverse);
   --hover: var(--colori-base-earth-400);
   --pressed: var(--colori-base-earth-800);
-  --light: var(--colori-base-vermilion-200);
 }
 .loruni-button[data-variant="secondary"] {
   --fill: var(--colori-semantici-ui-surface-subtle);
@@ -89,10 +87,14 @@
   --pressed: var(--colori-semantici-ui-text-primary);
   --shade: none;
 }
-.loruni-button[data-variant="link"] .button-content {
-  text-decoration: underline;
-  text-decoration-thickness: var(--underline, var(--dimensions-border-default));
-  text-underline-offset: var(--dimensions-spacing-4);
+.loruni-button[data-variant="link"] .button-label { position: relative; }
+.loruni-button[data-variant="link"] .button-label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--underline, var(--dimensions-border-default));
+  background: currentColor;
+  pointer-events: none;
 }
 
 /* Studio can hold the same visual state for side-by-side comparison. */
@@ -140,6 +142,10 @@
 .loruni-button[aria-busy] { cursor: progress; }
 .loruni-button:is([aria-busy], [data-confirmed]) .button-content { opacity: 0; }
 
+/* Cancel in-flight transitions when motion is reduced or the action becomes unavailable. */
+.loruni-button, .loruni-button .button-content, .loruni-button .button-glyph,
+.loruni-button .button-label::after, .loruni-button > svg { transition: none; }
+
 @media (prefers-reduced-motion: no-preference) {
   .loruni-button:not(:disabled, [aria-disabled]) {
     translate: 0 calc(-1 * var(--lift) * var(--raised, 0));
@@ -156,23 +162,29 @@
   .loruni-button:active:not(:disabled, [aria-disabled])::before {
     top: calc(-1 * (var(--lift) + var(--dimensions-border-default)));
   }
-  .loruni-button:not(:disabled, [aria-disabled], [data-variant="link"])::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    inset: auto var(--dimensions-radius-m) 0;
-    height: var(--dimensions-border-strong);
-    background: linear-gradient(to right, transparent, var(--light), var(--colori-semantici-brand-accent), transparent);
-    transform-origin: left center;
-    transform: scaleX(var(--raised, 0));
-    transition: transform 320ms ease-in-out;
+  /* The soft edge of the fill travels with the icon. Keep the foreground sharp. */
+  .loruni-button:not(:disabled, [aria-disabled], [data-variant="link"], :active, [data-sample="active"]) {
+    background-image: linear-gradient(to right, var(--hover), transparent 50%);
+    background-origin: border-box;
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    background-position-x: calc(100% - var(--raised, 0) * 100%);
+    transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out,
+      background-color 210ms ease-in-out -35ms, background-position-x 210ms ease-in-out;
   }
-  .loruni-button .button-content {
+  /* One continuous underline. The accent crosses the text, never the glyph. */
+  .loruni-button[data-variant="link"]:not(:disabled, [aria-disabled]) .button-label::after {
+    background-image: linear-gradient(to right, var(--hover) 33%, var(--colori-semantici-brand-accent), var(--text) 67%);
+    background-size: 300% 100%;
+    background-position-x: calc(100% - var(--raised, 0) * 100%);
+    transition: background-position-x 320ms ease-in-out, height 170ms ease-in-out;
+  }
+  .loruni-button:not(:disabled, [aria-disabled]) .button-content {
     translate: 0 var(--press, 0);
     transition: translate 170ms ease-in-out;
   }
   .loruni-button:active .button-content { transition-duration: 85ms; }
-  .loruni-button .button-glyph:last-child:not(:only-child) {
+  .loruni-button:not(:disabled, [aria-disabled]) .button-glyph:last-child:not(:only-child) {
     translate: calc(var(--raised, 0) * var(--dimensions-spacing-4)) 0;
     transition: translate 210ms ease-in-out;
   }
@@ -192,6 +204,7 @@
   to { stroke-dasharray: var(--dimensions-spacing-48) 0; }
 }
 @media (forced-colors: active) {
+  .loruni-button[data-variant="link"] .button-label::after { background-color: ButtonText; }
   .loruni-button:is(:focus-visible, [data-sample="focus"]) { outline-color: Highlight; }
   .loruni-button:is(:disabled, [aria-disabled]):not([aria-busy]) { color: GrayText; }
 }

@@ -27,7 +27,7 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 
 - Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px, raggio M. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
 - Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro, Ghost un fondo trasparente e Link testo Earth sottolineato. Link attiva un comando. Per navigare usare un collegamento. Danger è esclusa.
-- Dopo il collaudo del 26 dicembre il titolare ha chiesto un hover più evidente, movimento e conferma percepibile. Su passaggio il pulsante si solleva e prende luce, alla pressione rientra. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
+- Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. Gli altri pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
 - Focus visibile da tastiera. Disabled è nativo. Loading mantiene nome, ingombro e focus e blocca nuove attivazioni. Il tipo predefinito è button. Usa `confirmed` solo dopo un esito positivo noto all’interfaccia. Il clic da solo non dimostra l’esito di un’operazione.
 
 ## Logo
