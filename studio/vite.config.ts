@@ -28,7 +28,8 @@ export default defineConfig({
         this.emitFile({ type: 'asset', fileName: '_headers', source: headers })
         for (const fileName of [
           'design-system.css', 'favicon.ico', 'favicon-dark.ico',
-          'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg',
+          ...['wordmark', 'icon', 'full', 'horizontal', 'vertical', 'outline', 'badge']
+            .flatMap(variant => ['ink', 'paper'].map(tone => `brand/${variant}-${tone}.svg`)),
           'fonts/fonts.css', 'fonts/Arimo-VariableFont_wght.ttf', 'fonts/Arimo-Italic-VariableFont_wght.ttf',
           'fonts/InstrumentSerif-Regular.ttf', 'fonts/InstrumentSerif-Italic.ttf',
           'fonts/Arimo-OFL.txt', 'fonts/InstrumentSerif-OFL.txt',

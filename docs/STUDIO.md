@@ -20,6 +20,8 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Confine pubblico
 
-`studio/main.tsx` contiene l’indice con collegamenti diretti a `#panoramica`, `#fondamenti` e `#componenti`. Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Per gli stili seguire [DESIGN.md](../DESIGN.md). Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
+`studio/main.tsx` avvia `studio/Studio.tsx`, che gestisce `#panoramica`, `#fondamenti` e `#componenti`. Ogni fondamento ha un indirizzo diretto, ad esempio `#fondamenti/raggi`. I campioni in `studio/foundations.tsx` leggono le variabili e gli alias dal CSS condiviso indicato in [DESIGN.md](../DESIGN.md). La composizione della copertina, i tempi di movimento e gli esempi d’uso sono scelte dello Studio. Il catalogo dei componenti resta in preparazione.
+
+Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
 
 `studio/_headers` limita connessioni, indicizzazione e cache. Questi header non sono autenticazione. Trattare HTML, JS, CSS e asset come leggibili da chiunque. I test verificano isolamento e indicatori noti di divulgazione. Controllare anche manualmente i contenuti e i file introdotti a ogni modifica. Non inserire segreti, riferimenti interni o dati di approvazione nel client.

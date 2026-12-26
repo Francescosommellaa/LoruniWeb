@@ -1,0 +1,134 @@
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { Brand } from '../src/components/Brand'
+import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
+
+const topics = [
+  { id: 'colori', title: 'Colori', intro: 'Il vermiglio dà risalto ai dettagli. Per testi, azioni e superfici scegli il colore in base alla sua funzione.', content: Colors },
+  { id: 'tipografia', title: 'Tipografia', intro: 'Due famiglie, una per la voce del marchio e una per l’interfaccia. Ogni campione indica corpo, interlinea e peso.', content: Typography },
+  { id: 'gradienti', title: 'Gradienti', intro: 'Due sfumature lineari e una radiale. Usa le zone più scure per il testo chiaro e lascia libera la parte luminosa.', content: Gradients },
+  { id: 'spaziature', title: 'Spaziature', intro: 'Avvicina gli elementi che appartengono allo stesso gruppo. Aumenta lo spazio tra gruppi e sezioni. Le misure in pixel sono riferite a una base di 16 px.', content: () => <Scale kind="spacing" /> },
+  { id: 'raggi', title: 'Raggi e bordi', intro: 'Per le superfici annidate mantieni, quando possibile, lo stesso centro di curvatura.', content: Radii },
+  { id: 'ombre', title: 'Ombre', intro: 'Low separa appena una superficie dal fondo. High porta un elemento in primo piano. Scegli un solo livello per superficie.', content: Shadows },
+  { id: 'dimensioni', title: 'Dimensioni', intro: 'Distingui la dimensione dell’icona dall’area che risponde al tocco. Nei controlli touch usa l’altezza dedicata.', content: () => <><h2>Altezza dei controlli</h2><Scale kind="control-height" /><h2>Icone</h2><Scale kind="icon" /></> },
+  { id: 'movimento', title: 'Movimento', intro: 'Un passaggio rapido di luce accompagna il cambio di scena. La sfocatura resta sullo sfondo.', content: Motion },
+  { id: 'marchio', title: 'Marchio', intro: 'Per gli spazi piccoli scegli il logotipo o il pittogramma. Riserva il logo completo ai formati grandi.', content: Marks },
+]
+
+const sections = ['Panoramica', 'Fondamenti', 'Componenti']
+const link = (id: string) => '#fondamenti/' + id
+
+function Cover({ id }: { id: string }) {
+  return (
+    <div className={'cover ' + id} aria-hidden="true">
+      {id === 'marchio' ? <Brand variant="wordmark" tone="paper" decorative />
+        : id === 'tipografia' ? <><span>Aa</span><em>Aa</em></>
+        : id === 'movimento' ? <div className="trail" />
+        : <><i /><i /><i /><i /><i /></>}
+    </div>
+  )
+}
+
+function Overview() {
+  return (
+    <>
+      <div className="hero">
+        <div className="light" aria-hidden="true" />
+        <Brand variant="icon" tone="paper" decorative />
+        <div className="hero-copy">
+          <h1 id="titolo">Design <em>System</em></h1>
+          <p>La guida all’identità visiva di Loruni, dai colori del marchio ai dettagli dell’interfaccia.</p>
+          <a className="action" href="#fondamenti">Esplora i fondamenti <ArrowRight /></a>
+        </div>
+      </div>
+      <h2 className="index-title">Fondamenti</h2>
+      <div className="gallery">
+        {topics.map(({ id, title }) => (
+          <a href={link(id)} key={id}>
+            <Cover id={id} />
+            <span>{title}<ArrowUpRight /></span>
+          </a>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function Foundations({ topic }: { topic: typeof topics[number] }) {
+  const next = topics[(topics.indexOf(topic) + 1) % topics.length]
+  return (
+    <div className="reader">
+      <nav aria-label="Fondamenti">
+        {topics.map(item => (
+          <a key={item.id} href={link(item.id)} aria-current={item === topic ? 'page' : undefined}>
+            {item.title}
+          </a>
+        ))}
+      </nav>
+      <article key={topic.id}>
+        <h1 id="titolo">{topic.title}</h1>
+        <p className="lead">{topic.intro}</p>
+        <topic.content />
+        <a className="next" href={link(next.id)}>{next.title} <ArrowRight /></a>
+      </article>
+    </div>
+  )
+}
+
+function Components() {
+  return (
+    <article className="components">
+      <h1 id="titolo">Componenti</h1>
+      <p className="lead">Il catalogo dei componenti è in preparazione. Puoi già consultare le regole per dimensionare i controlli, raccordare gli angoli e dare profondità alle superfici.</p>
+      {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
+        <a className="next" key={id} href={link(id)}>{title} <ArrowRight /></a>
+      )}
+    </article>
+  )
+}
+
+function subscribe(update: () => void) {
+  window.addEventListener('hashchange', update)
+  return () => window.removeEventListener('hashchange', update)
+}
+
+export function Studio() {
+  const hash = useSyncExternalStore(subscribe, () => location.hash)
+  const previous = useRef(hash)
+  const [page, slug] = hash.slice(1).split('/')
+  const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
+  const topic = topics.find(item => item.id === slug) ?? topics[0]
+  const title = section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
+
+  useLayoutEffect(() => {
+    document.title = title + ' · Loruni Studio'
+    if (previous.current !== hash) {
+      previous.current = hash
+      document.querySelector('main')?.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+    }
+  }, [hash, title])
+
+  return (
+    <div className="studio-shell">
+      <a className="skip" href="#contenuto" onClick={event => {
+        event.preventDefault()
+        document.querySelector('main')?.focus()
+      }}>Vai al contenuto</a>
+      <header>
+        <a className="identity" href="#panoramica"><Brand variant="wordmark" /><span>Studio</span></a>
+        <nav aria-label="Design System">
+          {sections.map(item => (
+            <a key={item} href={'#' + item.toLowerCase()} aria-current={section === item ? 'page' : undefined}>
+              {item}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
+        {section === 'Fondamenti' ? <Foundations topic={topic} /> :
+          section === 'Componenti' ? <Components /> : <Overview />}
+      </main>
+    </div>
+  )
+}
