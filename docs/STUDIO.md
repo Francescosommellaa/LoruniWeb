@@ -26,6 +26,8 @@ Nella barra di navigazione il selettore Studio offre due collegamenti. Studio to
 
 In `#componenti/button` la preview e i confronti importano lo stesso Button. Gli stati visivi fissati per confronto non spostano il focus. Le attivazioni aggiornano solo la pagina corrente. Dopo la build eseguire `node scripts/check-button.mjs <percorso-playwright>` con Chrome installato. Aggiungere `https://studio.loruni.it/` come ultimo argomento per ripetere sul deploy.
 
+Per il movimento e la conferma di Button eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` con la stessa opzione per il deploy.
+
 Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
 
 `studio/_headers` limita connessioni, indicizzazione e cache. Questi header non sono autenticazione. Trattare HTML, JS, CSS e asset come leggibili da chiunque. I test verificano isolamento e indicatori noti di divulgazione. Controllare anche manualmente i contenuti e i file introdotti a ogni modifica. Non inserire segreti, riferimenti interni o dati di approvazione nel client.

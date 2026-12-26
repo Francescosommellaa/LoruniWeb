@@ -11,6 +11,12 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
+### Button nello Studio
+
+Il passaggio solleva il comando e una linea di luce ne segue il bordo inferiore. Su Link si rinforza la sottolineatura. La pressione riporta il comando verso la superficie. L’uscita anticipata inverte il movimento. L’area attiva deve includere il punto di partenza del gesto.
+
+Negli esempi dello Studio l’azione è registrare un’attivazione locale. Solo dopo l’incremento compare il segno di spunta al posto del contenuto, poi torna l’etichetta. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
+
 ### Home e pagine del sito
 
 La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.

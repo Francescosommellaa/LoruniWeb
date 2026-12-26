@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
 import { pixels } from './token-values'
@@ -45,13 +45,38 @@ function stateProps(state: State) {
   return { 'data-sample': state, disabled: state === 'disabled', loading: state === 'loading' }
 }
 
+function useActivations() {
+  const [count, setCount] = useState(0)
+  const [last, setLast] = useState('')
+  const [confirmed, setConfirmed] = useState('')
+
+  useEffect(() => {
+    if (!confirmed) return
+    const timer = window.setTimeout(() => setConfirmed(''), 900)
+    return () => window.clearTimeout(timer)
+  }, [confirmed, count])
+
+  function example(name: string) {
+    return {
+      confirmed: confirmed === name,
+      onClick() {
+        setCount(n => n + 1)
+        setLast(name)
+        setConfirmed(name)
+      },
+    }
+  }
+
+  return { count, last, example, dismiss: () => setConfirmed(''), resetCount: () => setCount(0) }
+}
+
 function Playground() {
   const [variant, setVariant] = useState<ButtonVariant>('primary')
   const [size, setSize] = useState<ButtonSize>('medium')
   const [state, setState] = useState<State>('default')
   const [icon, setIcon] = useState<keyof typeof icons>('end')
   const [width, setWidth] = useState<keyof typeof widths>('auto')
-  const [count, setCount] = useState(0)
+  const { count, example, dismiss, resetCount } = useActivations()
 
   function reset() {
     setVariant('primary')
@@ -59,7 +84,8 @@ function Playground() {
     setState('default')
     setIcon('end')
     setWidth('auto')
-    setCount(0)
+    dismiss()
+    resetCount()
   }
 
   return (
@@ -73,11 +99,11 @@ function Playground() {
             ? { iconPosition: icon, icon: <ArrowRight />, 'aria-label': 'Continua' }
             : { children: 'Continua', iconPosition: icon === 'none' ? undefined : icon,
                 icon: icon === 'none' ? undefined : <ArrowRight /> })}
-          onClick={() => setCount(n => n + 1)}
+          {...example('Continua')}
         />
-        <output>Attivazioni · {count}</output>
+        <output>{count ? 'Azione eseguita' : 'Attivazioni'} · {count}</output>
       </div>
-      <div className="button-settings">
+      <div className="button-settings" onChangeCapture={dismiss}>
         <div>
           <h2>Proprietà</h2>
           <Button size="small" variant="ghost" icon={<RotateCcw />} onClick={reset}>Ripristina</Button>
@@ -93,12 +119,7 @@ function Playground() {
 }
 
 function Comparison() {
-  const [last, setLast] = useState('')
-  const [count, setCount] = useState(0)
-  function activate(example: string) {
-    setLast(example)
-    setCount(n => n + 1)
-  }
+  const { count, last, example } = useActivations()
 
   return (
     <>
@@ -107,7 +128,7 @@ function Comparison() {
       <div className="button-sizes">
         {keys(sizes).map(size => (
           <div key={size}>
-            <Button size={size} icon={<ArrowRight />} iconPosition="end" onClick={() => activate(sizes[size])}>Continua</Button>
+            <Button size={size} icon={<ArrowRight />} iconPosition="end" {...example(sizes[size])}>Continua</Button>
             <span>{sizes[size]} · {pixels('--dimensions-control-height-' + heights[size])}</span>
           </div>
         ))}
@@ -124,7 +145,7 @@ function Comparison() {
                 <span>{states[state]}</span>
                 <Button variant={variant} {...stateProps(state)}
                   aria-label={'Prova ' + variants[variant] + ' ' + states[state]}
-                  onClick={() => activate(variants[variant] + ' · ' + states[state])}>Prova</Button>
+                  {...example(variants[variant] + ' · ' + states[state])}>Prova</Button>
               </div>
             ))}
           </section>
@@ -135,8 +156,16 @@ function Comparison() {
 }
 
 export function ButtonPage() {
+  const article = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    // Start the entrance on navigation, even while the examples are being painted.
+    for (const animation of article.current!.getAnimations()) {
+      if (animation.pending) animation.startTime = performance.now()
+    }
+  }, [])
+
   return (
-    <article className="components button-page">
+    <article className="components button-page" ref={article}>
       <a className="button-back" href="#componenti"><ArrowLeft /> Componenti</a>
       <h1 id="titolo">Button</h1>
       <p className="lead">Scegli una variante e prova come risponde al clic, al tocco e alla tastiera.</p>
