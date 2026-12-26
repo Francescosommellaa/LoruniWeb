@@ -43,7 +43,7 @@ Scegli `ink` (Nero) su chiaro o `paper` (Bianco) su scuro. Il fondo predefinito 
 | outline | Outline Pittogramma |
 | badge | Badge |
 
-Per decisione del titolare i nomi fanno fede anche quando la dicitura cambia tra Nero e Bianco per Completo e Orizzontale. Nessun ridisegno o filtro. I 28 originali SVG sono in `Logo/SVG/`. L’unico PNG serve per Apple e il manifest. La sola favicon del browser è `Logo/Favicon Loruni.ico`. `pnpm brand:sync` la copia in `public/favicon.ico` e aggiorna la versione nell’URL in base al contenuto.
+Per decisione del titolare i nomi fanno fede anche quando la dicitura cambia tra Nero e Bianco per Completo e Orizzontale. Nessun ridisegno o filtro. I 28 originali SVG sono in `Logo/SVG/`. L’unico PNG serve per Apple e il manifest. Per le schede del browser il titolare ha scelto `Logo/Logo Nero.ico` in modalità chiara e `Logo/Logo Bianco.ico` in modalità scura. `pnpm brand:sync` genera `public/favicon.ico` e `public/favicon-dark.ico` e aggiorna gli URL in base al contenuto. Sito e Studio usano `prefers-color-scheme`, anche al cambio di tema. Il vecchio ICO rimane solo tra gli originali, fuori dalle build.
 
 ## Aggiornamenti
 

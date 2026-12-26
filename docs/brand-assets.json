@@ -7,6 +7,14 @@
       "sha256": "9ad3922c358c292c252afaa690c964d2d1af5dd6e23d52eea2a1d2e8d0de4b26"
     },
     {
+      "path": "Logo/Logo Bianco.ico",
+      "sha256": "1bf757aa00d43b1bb28c2fae6306a580a83e908d07fbcb0245399eb6889faa87"
+    },
+    {
+      "path": "Logo/Logo Nero.ico",
+      "sha256": "af1c678f0ac1d1e4106e3e656a992987c0d9aeb798a820efe6ec5650ac923648"
+    },
+    {
       "path": "Logo/PNG/Colore=Bianco, Tipo=Pittogramma.png",
       "sha256": "93281e9e67b6f0faaf3b5f40b881bf731f09735b1aee0f25843e09f6ca8b62d1"
     },
@@ -434,7 +442,18 @@
     }
   ],
   "appIcons": {
-    "favicon": "Logo/Favicon Loruni.ico",
+    "favicons": [
+      {
+        "theme": "light",
+        "source": "Logo/Logo Nero.ico",
+        "file": "favicon.ico"
+      },
+      {
+        "theme": "dark",
+        "source": "Logo/Logo Bianco.ico",
+        "file": "favicon-dark.ico"
+      }
+    ],
     "appleTouchIcon": "Logo/PNG/Colore=Bianco, Tipo=Pittogramma.png"
   }
 }

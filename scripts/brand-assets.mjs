@@ -59,18 +59,27 @@ const appleTouchIcon = 'Logo/PNG/Colore=Bianco, Tipo=Pittogramma.png'
 const png = await readFile(resolve(root, appleTouchIcon))
 if (png.readUInt32BE(16) !== square[2] || png.readUInt32BE(20) !== square[3]) throw new Error('Check Apple icon and manifest dimensions')
 outputs.set('public/brand/apple-touch-icon.png', png)
-const favicon = 'Logo/Favicon Loruni.ico'
-const ico = await readFile(resolve(root, favicon))
-outputs.set('public/favicon.ico', ico)
-for (const file of ['index.html', 'public/logo/index.html']) {
+const favicons = [
+  { theme: 'light', source: 'Logo/Logo Nero.ico', file: 'favicon.ico' },
+  { theme: 'dark', source: 'Logo/Logo Bianco.ico', file: 'favicon-dark.ico' },
+]
+for (const { source, file } of favicons) {
+  outputs.set('public/' + file, await readFile(resolve(root, source)))
+}
+for (const file of ['index.html', 'public/logo/index.html', 'studio/index.html']) {
   const html = await readFile(resolve(root, file), 'utf8')
-  const version = sha256(ico).slice(0, 12)
-  const updated = html.replace(/favicon\.ico(?:\?v=[0-9a-f]+)?"/, `favicon.ico?v=${version}"`)
-  outputs.set(file, Buffer.from(updated))
+  const base = file === 'index.html' ? '%BASE_URL%' : '/'
+  const links = favicons.map(({ theme, file: icon }) => {
+    const version = sha256(outputs.get('public/' + icon)).slice(0, 12)
+    return `    <link rel="icon" href="${base}${icon}?v=${version}" type="image/x-icon" media="(prefers-color-scheme: ${theme})" />`
+  })
+  const block = /^(?:    <link rel="icon" [^>]+>\r?\n)+/m
+  if (!block.test(html)) throw new Error(`Missing favicon links: ${file}`)
+  outputs.set(file, Buffer.from(html.replace(block, links.join('\n') + '\n')))
 }
 outputs.set('docs/brand-assets.json', json({
   version: 2, sourceDirectory: 'Logo', sourceFiles, derivatives,
-  appIcons: { favicon, appleTouchIcon },
+  appIcons: { favicons, appleTouchIcon },
 }))
 
 for (const [file, content] of outputs) {

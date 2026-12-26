@@ -1,10 +1,10 @@
 # Loruni Studio su Cloudflare Pages
 
-Il 26 dicembre 2026 il Founder ha autorizzato lo Studio pubblico su [loruni-design-studio.pages.dev](https://loruni-design-studio.pages.dev). Questa configurazione sostituisce la proposta iniziale di Workers Static Assets. Il dominio protetto `studio.loruni.it` rimane sul progetto precedente.
+Il 26 dicembre 2026 il Founder ha autorizzato lo Studio pubblico su [loruni-design-studio.pages.dev](https://loruni-design-studio.pages.dev). Questa configurazione sostituisce la proposta iniziale di Workers Static Assets. Al controllo del 26 dicembre 2026 anche `studio.loruni.it` è collegato a questo progetto e risponde senza autenticazione.
 
 | Progetto Pages | Ramo automatico | Directory pubblicata | Destinazione |
 | --- | --- | --- | --- |
-| loruni-design-studio | loruni-dev | dist-studio | loruni-design-studio.pages.dev |
+| loruni-design-studio | loruni-dev | dist-studio | loruni-design-studio.pages.dev, studio.loruni.it |
 | loruniweb | main | dist | loruni.it, www.loruni.it |
 
 Entrambi usano la radice della repository privata `Francescosommellaa/LoruniWeb`. Node 24, pnpm 11.24.0, installazione con `pnpm install --frozen-lockfile`. Anteprime automatiche disabilitate. Nessun deploy da GitHub Actions.
