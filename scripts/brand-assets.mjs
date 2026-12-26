@@ -19,10 +19,10 @@ async function inventory(directory) {
 await inventory(resolve(root, 'Logo'))
 
 // Visible bounds measured on the transparent exports, with a small safety margin.
-// Completo and Orizzontale intentionally follow the filenames in both tones.
+// The white export swaps the labels. Only full includes “for unique drinks”.
 const forms = {
-  full: ['Logo Completo', [53, 140, 294, 120]],
-  horizontal: ['Logo Orizzontale', [53, 140, 294, 120]],
+  full: [{ ink: 'Logo Completo', paper: 'Logo Orizzontale' }, [53, 140, 294, 120]],
+  horizontal: [{ ink: 'Logo Orizzontale', paper: 'Logo Completo' }, [53, 140, 294, 120]],
   vertical: ['Logo Verticale', [134, 106, 133, 182]],
   wordmark: ['Logotipo', [85, 160, 231, 80]],
   icon: ['Pittogramma', [127, 86, 147, 229]],
@@ -33,9 +33,10 @@ const sizes = {}
 const derivatives = []
 const json = data => Buffer.from(JSON.stringify(data, null, 2) + '\n')
 const square = [0, 0, 400, 400]
-for (const [variant, [type, crop]] of Object.entries(forms)) {
+for (const [variant, [label, crop]] of Object.entries(forms)) {
   sizes[variant] = { width: crop[2], height: crop[3] }
   for (const [tone, ink] of Object.entries({ ink: 'Nero', paper: 'Bianco' })) {
+    const type = typeof label === 'string' ? label : label[tone]
     for (const solid of [false, true]) {
       const source = `Logo/SVG/Colore=${ink}, Tipo=${type}${solid ? '' : ', Sfondo=Trasparente'}.svg`
       const svg = (await readFile(resolve(root, source), 'utf8')).replaceAll('\r\n', '\n')

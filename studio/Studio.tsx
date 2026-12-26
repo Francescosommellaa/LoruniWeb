@@ -4,7 +4,7 @@ import { Brand } from '../src/components/Brand'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 
 const topics = [
-  { id: 'colori', title: 'Colori', intro: 'Il vermiglio dà risalto ai dettagli. Per testi, azioni e superfici scegli il colore in base alla sua funzione.', content: Colors },
+  { id: 'colori', title: 'Colori', intro: 'Vermilion dà risalto ai dettagli. Per testi, azioni e superfici scegli il colore in base alla sua funzione.', content: Colors },
   { id: 'tipografia', title: 'Tipografia', intro: 'Due famiglie, una per la voce del marchio e una per l’interfaccia. Ogni campione indica corpo, interlinea e peso.', content: Typography },
   { id: 'gradienti', title: 'Gradienti', intro: 'Due sfumature lineari e una radiale. Usa le zone più scure per il testo chiaro e lascia libera la parte luminosa.', content: Gradients },
   { id: 'spaziature', title: 'Spaziature', intro: 'Avvicina gli elementi che appartengono allo stesso gruppo. Aumenta lo spazio tra gruppi e sezioni. Le misure in pixel sono riferite a una base di 16 px.', content: () => <Scale kind="spacing" /> },

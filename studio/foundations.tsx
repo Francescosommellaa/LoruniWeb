@@ -45,7 +45,7 @@ export function Colors() {
   return (
     <>
       <Swatches title="Marchio" prefix="colori-semantici-brand" />
-      <p>Il vermiglio identifica il marchio. Per le azioni su fondo chiaro usa la tonalità più scura di Action Primary.</p>
+      <p>Vermilion 500 è il colore d’accento del marchio. Per le azioni su fondo chiaro usa la tonalità più scura di Action Primary.</p>
       <Swatches title="Interfaccia" prefix="colori-semantici-ui" />
       <h2>Stati</h2>
       <p>Abbina testo e fondo dello stesso stato. Rendi il significato esplicito anche a chi non distingue i colori.</p>
