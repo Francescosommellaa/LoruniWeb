@@ -20,6 +20,8 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Confine pubblico
 
+Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.
+
 `studio/main.tsx` avvia `studio/Studio.tsx`, che gestisce `#panoramica`, `#fondamenti` e `#componenti`. Ogni fondamento ha un indirizzo diretto, ad esempio `#fondamenti/raggi`. I campioni in `studio/foundations.tsx` leggono le variabili e gli alias dal CSS condiviso indicato in [DESIGN.md](../DESIGN.md). La composizione della copertina, i tempi di movimento e gli esempi d’uso sono scelte dello Studio. Il catalogo dei componenti resta in preparazione.
 
 Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.

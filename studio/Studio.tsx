@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
@@ -117,6 +117,29 @@ function Components() {
   )
 }
 
+function SiteSwitcher() {
+  const menu = useRef<HTMLDivElement>(null)
+  return (
+    <div className="identity">
+      <a href="#panoramica" {...prepare('panoramica')}><Brand variant="wordmark" /></a>
+      <div className="switcher" onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          menu.current?.hidePopover()
+        }
+      }}>
+        <button type="button" popoverTarget="destinations">Studio <ChevronDown aria-hidden="true" /></button>
+        <div id="destinations" popover="auto" ref={menu}>
+          <a href="#panoramica" aria-current="true" {...prepare('panoramica')}
+            onClick={() => menu.current?.hidePopover()}>
+            Studio <Check aria-hidden="true" />
+          </a>
+          <a href="https://loruni.it/" rel="noreferrer">Sito web <ArrowUpRight aria-hidden="true" /></a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function subscribe(update: () => void) {
   window.addEventListener('hashchange', update)
   return () => window.removeEventListener('hashchange', update)
@@ -146,7 +169,7 @@ export function Studio() {
         document.querySelector('main')?.focus()
       }}>Vai al contenuto</a>
       <header>
-        <a className="identity" href="#panoramica" {...prepare('panoramica')}><Brand variant="wordmark" /><span>Studio</span></a>
+        <SiteSwitcher />
         <nav aria-label="Design System">
           {sections.map(item => (
             <a key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>

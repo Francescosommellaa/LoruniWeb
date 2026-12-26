@@ -26,8 +26,8 @@ p { color: var(--secondary); max-width: 64ch; text-wrap: pretty; }
 img { display: block; height: auto; }
 a { color: inherit; text-decoration: none; }
 svg { width: var(--dimensions-icon-m); height: var(--dimensions-icon-m); stroke-width: 1.75; flex: none; }
-a, summary { touch-action: manipulation; }
-:is(a, summary):focus-visible { outline: var(--dimensions-border-strong) solid var(--action); outline-offset: var(--dimensions-spacing-4); }
+a, summary, button { touch-action: manipulation; }
+:is(a, summary, button):focus-visible { outline: var(--dimensions-border-strong) solid var(--action); outline-offset: var(--dimensions-spacing-4); }
 main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-spacing-80); }
 .studio-shell { width: min(90%, 80rem); margin-inline: auto; }
 .skip { position: absolute; z-index: 3; top: var(--dimensions-spacing-8); background: var(--paper); padding: var(--dimensions-spacing-12); }
@@ -47,9 +47,64 @@ header {
   min-height: var(--dimensions-control-height-touch);
 }
 .identity img { width: 5.75rem; }
-.identity span {
-  padding-left: var(--dimensions-spacing-16);
-  border-left: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle);
+.switcher {
+  --menu-width: 12rem;
+  --trigger-ratio: .54;
+  position: relative;
+  padding-left: var(--dimensions-spacing-4);
+}
+.switcher::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--dimensions-spacing-12);
+  width: var(--dimensions-border-default);
+  height: var(--dimensions-spacing-24);
+  background: var(--colori-semantici-ui-border-subtle);
+}
+.switcher button, #destinations a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  padding: 0 var(--dimensions-spacing-12);
+  min-height: var(--dimensions-control-height-touch);
+  border-radius: var(--dimensions-radius-m);
+}
+.switcher button {
+  min-width: calc(var(--menu-width) * var(--trigger-ratio));
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+.switcher svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
+.switcher:has(:popover-open) button { background: var(--veil); }
+.switcher:has(:popover-open) button svg { transform: rotate(180deg); }
+#destinations {
+  position: absolute;
+  inset: var(--dimensions-spacing-80) auto auto;
+  margin: 0;
+  width: var(--menu-width);
+  transform-origin: top left;
+  border: none;
+  border-radius: var(--dimensions-radius-xl);
+  padding: var(--dimensions-spacing-8);
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--font-ui-label-m);
+  box-shadow: var(--effect-shadow-high);
+}
+#destinations a[aria-current] { color: var(--action); }
+#destinations a:focus-visible { outline-offset: 0; }
+@supports (position-area: bottom) {
+  #destinations {
+    inset: auto;
+    margin-top: var(--dimensions-spacing-8);
+    position-area: bottom span-right;
+    justify-self: start;
+  }
 }
 header nav { gap: var(--dimensions-spacing-32); }
 header nav a {
@@ -359,11 +414,34 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 .motion-study .trail { width: 16%; }
 
 @media (hover: hover) {
+  .switcher button:hover, #destinations a:hover { background: var(--veil); }
   header nav a:hover, .next:hover, .gallery a:hover { color: var(--action); }
   .reader nav a:not([aria-current]):hover { background: var(--veil); }
   .action:hover { background: var(--colori-base-vermilion-100); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Start at the lower edge of Studio. Keep the text hidden while the surface unfolds. */
+  #destinations {
+    --folded: translateY(calc(-1 * var(--dimensions-spacing-8))) scale(var(--trigger-ratio), .06);
+    transform: var(--folded);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 160ms ease-in, opacity 70ms ease-in 90ms,
+      display 160ms allow-discrete, overlay 160ms allow-discrete;
+  }
+  #destinations:popover-open {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    transition: transform 240ms cubic-bezier(.24, .64, .24, 1);
+  }
+  #destinations a { opacity: 0; transition: opacity 75ms ease-out; }
+  #destinations:popover-open a { opacity: 1; transition: opacity 130ms ease-out 55ms; }
+  @starting-style {
+    #destinations:popover-open { transform: var(--folded); }
+    #destinations:popover-open a { opacity: 0; }
+  }
+  .switcher button svg { transition: transform 150ms ease-out; }
   article, .hero, .gallery, .index-title { animation: enter 180ms cubic-bezier(.16, 1, .3, 1); }
   .light { animation: sweep 480ms cubic-bezier(.16, 1, .3, 1); }
   .motion-study .trail { animation: dash 420ms cubic-bezier(.16, 1, .3, 1); }
@@ -389,7 +467,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery a .cover, a svg, .action { transition: none; }
+  .gallery a .cover, a svg, .action, #destinations, #destinations a, .switcher button svg { transition: none; }
 }
 @keyframes sweep {
   from { transform: translateX(-6%) scaleX(1.12); }
@@ -440,6 +518,20 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .hero h1 { font: var(--font-brand-display-m); }
 }
 @media (max-width: 40rem) {
+  #destinations {
+    position-area: none;
+    transform-origin: top right;
+    inset: calc(var(--dimensions-spacing-12) + var(--dimensions-control-height-touch) + var(--dimensions-spacing-8)) 0 auto;
+    margin: 0 auto;
+  }
+  @supports (position-area: bottom) {
+    #destinations {
+      position-area: bottom span-left;
+      justify-self: end;
+      inset: auto;
+      margin: var(--dimensions-spacing-8) 0 0;
+    }
+  }
   .studio-shell { width: calc(100% - var(--dimensions-spacing-32)); }
   header { flex-direction: column; padding-block: var(--dimensions-spacing-12) var(--dimensions-spacing-16); }
   header nav { width: min(100%, 23rem); justify-content: space-between; gap: var(--dimensions-spacing-4); }
