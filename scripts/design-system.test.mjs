@@ -23,13 +23,33 @@ test('ogni combinazione ufficiale mantiene il disegno SVG e il file sorgente cor
   const { derivatives } = JSON.parse(readFileSync('docs/brand-assets.json', 'utf8'))
   assert.equal(new Set(derivatives.map(d => d.output)).size, 28)
   assert.equal(new Set(derivatives.map(d => d.source)).size, 28)
-  for (const { variant, tone, source, output, width, height } of derivatives) {
+  for (const { tone, source, output, width, height } of derivatives) {
     const svg = readFileSync(output, 'utf8')
     assert.ok(source.includes(tone === 'ink' ? 'Colore=Nero' : 'Colore=Bianco'))
-    if (variant === 'full') assert.ok(source.includes('Tipo=Logo Completo'))
-    if (variant === 'horizontal') assert.ok(source.includes('Tipo=Logo Orizzontale'))
     assert.equal(svg.slice(svg.indexOf('>')), readFileSync(source, 'utf8').replaceAll('\r\n', '\n').replace(/^[^>]*/, ''))
     assert.ok(svg.includes(`width="${width}" height="${height}"`))
+  }
+})
+
+test('il completo conserva entrambe le diciture e l’orizzontale solo cocktail bar', () => {
+  const { derivatives } = JSON.parse(readFileSync('docs/brand-assets.json', 'utf8'))
+  // Verified against the artwork, including the reversed labels in the white exports.
+  for (const [variant, tone, color, type] of [
+    ['full', 'ink', 'Nero', 'Logo Completo'],
+    ['full', 'paper', 'Bianco', 'Logo Orizzontale'],
+    ['horizontal', 'ink', 'Nero', 'Logo Orizzontale'],
+    ['horizontal', 'paper', 'Bianco', 'Logo Completo'],
+  ]) {
+    for (const background of ['transparent', 'solid']) {
+      const solid = background === 'solid'
+      const output = `public/brand/${variant}-${tone}${solid ? '-solid' : ''}.svg`
+      const source = `Logo/SVG/Colore=${color}, Tipo=${type}${solid ? '' : ', Sfondo=Trasparente'}.svg`
+      const asset = derivatives.find(item => item.output === output)
+      assert.equal(asset?.variant, variant, output)
+      assert.equal(asset.tone, tone, output)
+      assert.equal(asset.background, background, output)
+      assert.equal(asset.source, source, output)
+    }
   }
 })
 

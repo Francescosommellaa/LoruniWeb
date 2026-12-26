@@ -4,6 +4,8 @@ Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per
 
 ## Stili condivisi
 
+Il nome della famiglia cromatica è **Vermilion**. Mantieni questo nome anche nei testi in italiano.
+
 La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CSS generato è caricato anche senza JavaScript. I percorsi diventano nomi CSS in minuscolo con trattini. Le variabili semantiche puntano alle primitive con `var()`. L’azione Danger è esclusa, i colori di stato rimangono disponibili.
 
 ```css
@@ -33,17 +35,19 @@ In header, footer e altre collocazioni piccole usa `wordmark` senza diciture sot
 
 Scegli `ink` (Nero) su chiaro o `paper` (Bianco) su scuro. Il fondo predefinito è trasparente. `solid` conserva la tavola quadrata con il suo fondo originale. Imposta solo la larghezza e lascia l’altezza automatica. Usa `decorative` se il contesto identifica già il marchio.
 
-| Variante | Tipo nell’export |
+| Variante | Tipo nell’export corrente |
 | --- | --- |
-| full | Logo Completo |
-| horizontal | Logo Orizzontale |
+| full | Nero → Logo Completo, Bianco → Logo Orizzontale |
+| horizontal | Nero → Logo Orizzontale, Bianco → Logo Completo |
 | vertical | Logo Verticale |
 | wordmark | Logotipo |
 | icon | Pittogramma |
 | outline | Outline Pittogramma |
 | badge | Badge |
 
-Per decisione del titolare i nomi fanno fede anche quando la dicitura cambia tra Nero e Bianco per Completo e Orizzontale. Nessun ridisegno o filtro. I 28 originali SVG sono in `Logo/SVG/`. L’unico PNG serve per Apple e il manifest. Per le schede del browser il titolare ha scelto `Logo/Logo Nero.ico` in modalità chiara e `Logo/Logo Bianco.ico` in modalità scura. `pnpm brand:sync` genera `public/favicon.ico` e `public/favicon-dark.ico` e aggiorna gli URL in base al contenuto. Sito e Studio usano `prefers-color-scheme`, anche al cambio di tema. Il vecchio ICO rimane solo tra gli originali, fuori dalle build.
+Il 26 dicembre 2026 il titolare ha precisato che la variante dipende dalle diciture. Il logo completo include «cocktail bar» e «for unique drinks». L’orizzontale include solo «COCKTAIL BAR». Vale per entrambi i toni, con fondo originale e trasparente. I nomi dei file bianchi nell’export corrente sono invertiti. Il generatore corregge l’abbinamento conservando i nomi e i tracciati originali.
+
+Nessun ridisegno o filtro. I 28 originali SVG sono in `Logo/SVG/`. L’unico PNG serve per Apple e il manifest. Per le schede del browser il titolare ha scelto `Logo/Logo Nero.ico` in modalità chiara e `Logo/Logo Bianco.ico` in modalità scura. `pnpm brand:sync` genera `public/favicon.ico` e `public/favicon-dark.ico` e aggiorna gli URL in base al contenuto. Sito e Studio usano `prefers-color-scheme`, anche al cambio di tema. Il vecchio ICO rimane solo tra gli originali, fuori dalle build.
 
 ## Aggiornamenti
 
