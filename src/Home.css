@@ -31,17 +31,29 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 }
 
 .bar-header {
+  --header-inset: clamp(var(--dimensions-spacing-20), 4vh, var(--dimensions-spacing-48));
   position: absolute;
   inset: 0 0 auto;
   z-index: 2;
   justify-content: space-between;
-  padding: clamp(var(--dimensions-spacing-20), 4vh, var(--dimensions-spacing-48)) var(--page-gutter);
+  padding: var(--header-inset) var(--page-gutter);
 }
 
 .bar-header img { width: clamp(6.7rem, 9.5vw, 10.5rem); }
-.bar-header nav { gap: clamp(var(--dimensions-spacing-32), 3.2vw, var(--dimensions-spacing-64)); }
+.bar-header nav { position: relative; gap: clamp(var(--dimensions-spacing-32), 3.2vw, var(--dimensions-spacing-64)); }
 .bar-header a { min-height: var(--dimensions-control-height-touch); font: var(--font-ui-label-l); }
-.bar-header nav a:not(.bar-contact):hover { text-decoration: underline; text-underline-offset: var(--dimensions-spacing-4); }
+.bar-indicator {
+  position: absolute;
+  left: 0;
+  top: calc(50% + var(--dimensions-spacing-16));
+  width: 1px;
+  height: var(--dimensions-border-strong);
+  transform-origin: left;
+  background: var(--colori-semantici-brand-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.bar-indicator[data-visible=true] { opacity: 1; }
 .bar-contact {
   gap: var(--dimensions-spacing-24);
   padding: var(--dimensions-spacing-12) var(--dimensions-spacing-20);
@@ -143,7 +155,7 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 }
 
 .bar-track { width: clamp(var(--dimensions-spacing-64), 7vw, 7.5rem); height: var(--dimensions-border-strong); background: color-mix(in srgb, var(--colori-semantici-brand-light) 28%, transparent); }
-.bar-track span { display: block; height: 100%; background: var(--colori-semantici-brand-accent); }
+.bar-track span { display: block; height: 100%; transform-origin: left; background: var(--colori-semantici-brand-accent); }
 
 .bar-gallery button,
 .bar-top {
@@ -192,7 +204,7 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 }
 
 .bar-friends,
-.bar-detail {
+.bar-detail img {
   width: 100%;
   object-fit: cover;
   object-position: 77% center;
@@ -202,7 +214,9 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .loruni-bar #bar .bar-copy { color: var(--colori-semantici-brand-surface); }
 .loruni-bar #cocktail { color: var(--colori-semantici-brand-dominant); background: var(--colori-semantici-brand-light); }
 .bar-tastes { padding: clamp(var(--dimensions-spacing-64), 7vw, 9rem) var(--page-gutter); }
-.bar-detail { height: 100%; min-height: 0; object-position: 72% center; }
+.bar-detail { position: relative; overflow: hidden; align-self: stretch; }
+.bar-detail img { position: absolute; inset: 0; height: 100%; object-position: 72% center; }
+.bar-detail img[aria-hidden=true] { opacity: 0; }
 .bar-profile { border-top: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-dominant) 25%, transparent); }
 .bar-profile:last-child { border-bottom: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-dominant) 25%, transparent); }
 .bar-profile h3 { font: var(--font-brand-heading-l); }
@@ -218,7 +232,11 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .bar-profile button span { font: var(--font-ui-caption); }
 .bar-profile button svg { margin-left: auto; }
 .bar-profile button[aria-expanded=true] { color: var(--colori-semantici-ui-action-primary); }
-.bar-profile .bar-copy { margin: 0 0 var(--dimensions-spacing-24) var(--dimensions-spacing-48); font: var(--font-ui-body-m); }
+.bar-profile button[aria-expanded=true] svg path:last-child { transform: scaleY(0); }
+.bar-profile svg path { transform-origin: center; }
+.bar-description { display: grid; grid-template-rows: 1fr; padding-bottom: var(--dimensions-spacing-24); }
+.bar-description[inert] { grid-template-rows: 0fr; padding-bottom: 0; opacity: 0; }
+.bar-description .bar-copy { overflow: hidden; margin-left: var(--dimensions-spacing-48); font: var(--font-ui-body-m); }
 .loruni-bar #contatti {
   scroll-margin-bottom: 18rem;
   text-align: center;
@@ -239,24 +257,35 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .loruni-bar .footer-brand { width: 9rem; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .bar-indicator { transition: opacity 160ms ease-in-out; }
+  .bar-indicator.moving { transition: opacity 160ms ease-in-out, transform 380ms ease-in-out; }
   .bar-photos img {
-    transform: scale(1.055);
-    transition: opacity 550ms ease, transform 1.6s var(--ease-out);
+    transform: scale(1.045);
+    transition: opacity 580ms ease-in-out, transform 980ms ease-in-out;
   }
-  .bar-photos img.is-current {
-    transform: none;
-    animation: bar-arrival 1.8s var(--ease-out);
+  .bar-photos img.is-current { transform: none; }
+  @starting-style {
+    .bar-photos img.is-current { transform: scale(1.045); }
   }
-  .bar-detail { animation: bar-focus 450ms ease-out; }
-  .bar-track span { transition: width 450ms var(--ease-out); }
-  .bar-cta, .bar-contact, .bar-gallery button, .bar-top { transition: color 250ms, background-color 250ms; }
-  .bar-cta svg, .bar-link svg, .bar-scroll svg { transition: transform 350ms var(--ease-out); }
-  .bar-cta:hover svg { transform: translate(3px, 3px); }
-  .bar-link:hover svg, .bar-scroll:hover svg { transform: translateY(3px); }
+  .bar-detail img {
+    transition: opacity 460ms ease-in-out, filter 450ms ease-in-out, transform 580ms ease-in-out;
+  }
+  .bar-detail img[aria-hidden=true] { filter: blur(5px); transform: scale(1.04); }
+  .bar-description { transition: grid-template-rows 360ms ease-in-out, padding-bottom 360ms ease-in-out, opacity 290ms ease-in-out; }
+  .bar-profile svg path, .bar-track span { transition: transform 380ms ease-in-out; }
+  .bar-cta, .bar-contact, .bar-gallery button, .bar-top, .bar-profile button {
+    transition: color 250ms ease-in-out, background-color 250ms ease-in-out;
+  }
+  .bar-cta svg, .bar-contact svg, .bar-link svg, .bar-scroll svg, .bar-top svg, .bar-gallery svg {
+    transition: transform 320ms ease-in-out;
+  }
+  .bar-cta:is(:hover, :focus-visible) svg { transform: translate(3px, 3px); }
+  .bar-contact:is(:hover, :focus-visible) svg, #contatti .bar-link:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+  #bar .bar-link:is(:hover, :focus-visible) svg, .bar-scroll:is(:hover, :focus-visible) svg { transform: translateY(3px); }
+  .bar-top:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
+  .bar-gallery button:first-of-type:is(:hover, :focus-visible) svg { transform: translateX(-3px); }
+  .bar-gallery button:last-of-type:is(:hover, :focus-visible) svg { transform: translateX(3px); }
 }
-
-@keyframes bar-arrival { from { transform: scale(1.055); } }
-@keyframes bar-focus { from { opacity: 0.65; } }
 
 @media (max-width: 960px) {
   .loruni-bar h1 { font: var(--font-brand-display-l); }
@@ -285,8 +314,25 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
     gap: var(--dimensions-spacing-8);
     flex-direction: column;
     border-radius: var(--dimensions-radius-xl);
+    box-shadow: var(--effect-shadow-high);
+    clip-path: inset(0 round var(--dimensions-radius-xl));
   }
-  .bar-header nav[data-open=false] { display: none; }
+  .bar-indicator { display: none; }
+  .bar-header nav[data-open=false] {
+    visibility: hidden;
+    pointer-events: none;
+    interactivity: inert;
+    clip-path: inset(0 0 calc(100% - var(--dimensions-control-height-touch)) calc(100% - var(--dimensions-control-height-touch)) round var(--dimensions-spacing-24));
+    transform: translateY(calc(var(--dimensions-spacing-8) - var(--header-inset) - var(--dimensions-control-height-touch)));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar-header nav {
+      transition: clip-path 330ms ease-in-out, transform 330ms ease-in-out, opacity 150ms ease-in-out, visibility 330ms;
+    }
+    .bar-header nav[data-open=false] { opacity: 0; transition-delay: 0s, 0s, 150ms, 0s; }
+    .bar-header nav a { transition: opacity 160ms ease-in-out 110ms; }
+    .bar-header nav[data-open=false] a { opacity: 0; transition-delay: 0s; }
+  }
   .bar-header nav a { width: 100%; justify-content: center; }
   .bar-hero {
     min-height: max(37rem, 100svh);
@@ -308,7 +354,7 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .loruni-bar #bar, .loruni-bar #cocktail { grid-template-columns: 1fr; }
   .loruni-bar #bar { gap: var(--dimensions-spacing-40); }
   .bar-friends { aspect-ratio: 1.1; }
-  .bar-detail { aspect-ratio: 1.2; }
+  .bar-detail { width: 100%; aspect-ratio: 1.2; }
   .bar-top { position: static; margin-top: var(--dimensions-spacing-16); }
   .loruni-bar .site-footer { flex-direction: column; gap: var(--dimensions-spacing-16); }
   .loruni-bar .footer-links { justify-content: center; }

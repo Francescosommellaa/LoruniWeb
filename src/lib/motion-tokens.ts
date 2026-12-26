@@ -1,7 +1,7 @@
 /** Motion timings for Loruni landing choreography (seconds / px). */
 export const motionTokens = {
-  duration: { entrance: 1.05 },
-  distance: { reveal: 28 },
-  stagger: 0.08,
-  ease: { editorial: 'expo.out' },
+  duration: { entrance: 0.72 },
+  distance: { reveal: 18 },
+  stagger: 0.065,
+  ease: { editorial: 'sine.inOut' },
 } as const

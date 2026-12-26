@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Menu, Minus, Plus, X } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { SiteFooter } from './components/SiteFooter'
 import { useReducedMotionPreference } from './components/MotionProvider'
@@ -32,6 +32,28 @@ const profiles = [
 function Navigation() {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
+  const indicator = useRef<HTMLSpanElement>(null)
+  const position = useRef('')
+  const [target, setTarget] = useState<HTMLAnchorElement | null>(null)
+
+  useLayoutEffect(() => {
+    const line = indicator.current!
+    if (!target) return
+    const align = (animate: boolean) => {
+      const { left, width } = target.getBoundingClientRect()
+      const x = left - target.parentElement!.getBoundingClientRect().left
+      const transform = `translateX(${x}px) scaleX(${width})`
+      if (transform === position.current) return
+      position.current = transform
+      line.classList.toggle('moving', animate)
+      line.style.transform = transform
+    }
+    align(Number(getComputedStyle(line).opacity) > 0)
+    const observer = new ResizeObserver(() => align(false))
+    observer.observe(target.parentElement!)
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [target])
   return (
     <header
       className="bar-header"
@@ -58,10 +80,21 @@ function Navigation() {
       >
         {open ? <X /> : <Menu />}
       </button>
-      <nav id="bar-nav" aria-label="Navigazione principale" data-open={open} onClick={() => setOpen(false)}>
+      <nav
+        id="bar-nav" aria-label="Navigazione principale" data-open={open}
+        onClick={() => setOpen(false)}
+        onMouseOver={event => {
+          if (event.target instanceof HTMLAnchorElement && !event.target.matches('.bar-contact')) setTarget(event.target)
+          else if (event.target !== event.currentTarget) setTarget(null)
+        }}
+        onMouseLeave={() => setTarget(null)}
+        onFocus={event => setTarget(event.target.matches('.bar-contact') ? null : event.target as HTMLAnchorElement)}
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setTarget(null) }}
+      >
         <a href="#bar">Il bar</a>
         <a href="#cocktail">I cocktail</a>
         <a className="bar-contact" href="#contatti">Contattaci <ArrowUpRight /></a>
+        <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
       </nav>
     </header>
   )
@@ -91,7 +124,7 @@ function Gallery() {
         <span className="bar-count" aria-live="polite" aria-atomic="true">
           0{current + 1}
           <span className="bar-track" aria-hidden="true">
-            <span style={{ width: `${100 * (current + 1) / count}%` }} />
+            <span style={{ transform: `scaleX(${(current + 1) / count})` }} />
           </span>
           <span className="sr-only"> di </span>0{count}
           <span className="sr-only">. {profiles[current].alt}</span>
@@ -105,7 +138,6 @@ function Gallery() {
 
 function Cocktails() {
   const [active, setActive] = useState<number | null>(1)
-  const selected = profiles[active ?? 1]
 
   return (
     <section id="cocktail" aria-labelledby="cocktail-title">
@@ -122,14 +154,20 @@ function Cocktails() {
                 onClick={() => setActive(active === index ? null : index)}
               >
                 <span aria-hidden="true">0{index + 1}</span>{name}
-                {active === index ? <Minus /> : <Plus />}
+                <Plus />
               </button>
             </h3>
-            <p className="bar-copy" id={`gusto-${index}`} hidden={active !== index}>{copy}</p>
+            <div className="bar-description" id={`gusto-${index}`} inert={active !== index}>
+              <p className="bar-copy">{copy}</p>
+            </div>
           </div>
         ))}
       </div>
-      <img className="bar-detail" key={selected.photo} src={`/home/${selected.photo}.webp`} alt={selected.alt} />
+      <div className="bar-detail">
+        {profiles.map(({ photo, alt }, index) => (
+          <img key={photo} src={`/home/${photo}.webp`} alt={alt} aria-hidden={index !== (active ?? 1)} />
+        ))}
+      </div>
     </section>
   )
 }
@@ -139,9 +177,12 @@ export default function Home() {
   const reduced = useReducedMotionPreference()
 
   useGSAP(() => {
-    if (reduced) return
+    if (reduced) {
+      root.current?.getAnimations({ subtree: true }).forEach(animation => animation.cancel())
+      return
+    }
     gsap.from('[data-enter]', {
-      opacity: 0,
+      opacity: 0.48,
       y: motionTokens.distance.reveal,
       stagger: motionTokens.stagger,
       duration: motionTokens.duration.entrance,

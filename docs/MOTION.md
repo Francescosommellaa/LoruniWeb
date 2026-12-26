@@ -11,6 +11,16 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
+### Home e pagine del sito
+
+La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
+
+La galleria mantiene fissi i livelli delle fotografie e muove insieme foto e avanzamento. Nei gusti, il segno più si apre in un meno mentre la descrizione si distende e la foto ritrova il fuoco. Verificare anche più cambi rapidi e la chiusura dell'ultima scelta. In modalità ridotta si passa subito allo stato finale.
+
+Le ancore della home restano native. Su passaggio o focus anticipare una sola volta il documento interno di destinazione fra home e informative. Escludere ancore locali, recapiti e siti esterni. Le informative entrano con un breve spostamento e restano leggibili senza JavaScript.
+
+Dopo la build eseguire `node scripts/check-home-motion.mjs <percorso-playwright>` con Chrome e Playwright già disponibili. Controllare anche visivamente origine, arrivo e inversione del gesto.
+
 ### Gesti delle nove anteprime dello Studio
 
 - In Colori il bianco guida l’ingresso e gli altri campioni lo seguono in ordine fino alla loro posizione.
