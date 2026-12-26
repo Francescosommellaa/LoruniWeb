@@ -143,24 +143,27 @@ function SiteSwitcher() {
 function SectionNav({ section }: { section: string }) {
   const nav = useRef<HTMLElement>(null)
   const indicator = useRef<HTMLSpanElement>(null)
+  const target = useRef('')
 
   useLayoutEffect(() => {
     const bar = nav.current!
     const line = indicator.current!
     const active = bar.querySelector('a[aria-current]')!
-    const align = () => {
+    const align = (animate: boolean) => {
       const { left, width } = active.getBoundingClientRect()
-      line.style.transform = `translateX(${left - bar.getBoundingClientRect().left}px) scaleX(${width})`
+      const position = `translateX(${left - bar.getBoundingClientRect().left}px) scaleX(${width})`
+      if (position === target.current) return
+      target.current = position
+      line.classList.toggle('moving', animate)
+      line.style.transform = position
     }
-    // Position the initial marker immediately, then interpolate actual section changes.
-    if (line.style.transform) line.classList.add('moving')
-    align()
+    // Animate navigation only. A font swap or reflow should track the label immediately.
+    align(Boolean(target.current))
     // Start with the navigation event even if the previous page is still being composited.
     for (const transition of line.getAnimations()) {
       if (transition.pending) transition.startTime = performance.now()
     }
-    // Font loading and responsive spacing can also move the active link.
-    const resize = new ResizeObserver(align)
+    const resize = new ResizeObserver(() => align(false))
     resize.observe(bar)
     bar.querySelectorAll('a').forEach(item => resize.observe(item))
     return () => resize.disconnect()
