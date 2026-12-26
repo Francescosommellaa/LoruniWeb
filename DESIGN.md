@@ -21,6 +21,14 @@ La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CS
 
 Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `className="type-brand-editorial-m"` (Instrument Serif corsivo). Gli stili `font` riusano i campi `typography`. Le grandezze scalabili sono in rem su base 16. Layout, ritaglio delle fotografie, velature di contrasto e movimento rimangono responsabilità del componente. Per i fondi usa ad esempio `background-image: var(--gradient-gradients-linear-1)`. Il radiale usa il centro CSS predefinito perché l’export non dà centro o assi e CSS non prevede una rotazione radiale.
 
+## Button
+
+Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il sito non lo importa. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.
+
+- Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px, raggio M. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
+- Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro, Ghost un fondo trasparente e Link testo Earth sottolineato. Link attiva un comando. Per navigare usare un collegamento. Danger è esclusa.
+- Risposta immediata con tonalità esistenti, anche con movimento ridotto. Focus visibile da tastiera. Disabled è nativo. Loading mantiene nome, ingombro e focus e blocca nuove attivazioni. Il tipo predefinito è button.
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

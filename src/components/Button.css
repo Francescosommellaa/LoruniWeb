@@ -1,0 +1,114 @@
+.loruni-button {
+  --height: var(--dimensions-control-height-default);
+  --inset: var(--dimensions-spacing-16);
+  --glyph: var(--dimensions-icon-m);
+  --gap-button: var(--dimensions-spacing-8);
+  --fill: transparent;
+  --text: var(--colori-semantici-ui-text-primary);
+  --stroke: transparent;
+  --hover: var(--colori-semantici-ui-surface-subtle);
+  --pressed: var(--colori-semantici-brand-surface);
+
+  box-sizing: border-box;
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  min-block-size: var(--height);
+  max-inline-size: 100%;
+  padding: 0 var(--inset);
+  border: var(--dimensions-border-default) solid var(--stroke);
+  border-radius: var(--dimensions-radius-m);
+  background: var(--fill);
+  color: var(--text);
+  font: var(--font-ui-label-m);
+  text-align: center;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.loruni-button[data-size="small"] {
+  --height: var(--dimensions-control-height-compact);
+  --inset: var(--dimensions-spacing-12);
+  --glyph: var(--dimensions-icon-s);
+  --gap-button: var(--dimensions-spacing-4);
+  font: var(--font-ui-label-s);
+}
+.loruni-button[data-size="large"] {
+  --height: var(--dimensions-control-height-touch);
+  --inset: var(--dimensions-spacing-20);
+  --glyph: var(--dimensions-icon-l);
+  font: var(--font-ui-label-l);
+}
+@media (any-pointer: coarse) {
+  .loruni-button[data-size] { --height: var(--dimensions-control-height-touch); }
+}
+.loruni-button[data-icon-only] {
+  inline-size: var(--height);
+  padding: 0;
+}
+.loruni-button[data-full] { inline-size: 100%; }
+.loruni-button .button-content, .loruni-button > svg { grid-area: 1 / 1; }
+.loruni-button .button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-button);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.loruni-button .button-glyph { display: flex; flex: none; }
+.loruni-button svg { width: var(--glyph); height: var(--glyph); }
+
+.loruni-button[data-variant="primary"] {
+  --fill: var(--colori-semantici-ui-action-primary);
+  --text: var(--colori-semantici-ui-text-inverse);
+  --hover: var(--colori-base-earth-300);
+  --pressed: var(--colori-base-earth-400);
+}
+.loruni-button[data-variant="secondary"] {
+  --fill: var(--colori-semantici-ui-surface-subtle);
+  --hover: var(--colori-semantici-brand-surface);
+  --pressed: var(--colori-semantici-ui-border-subtle);
+}
+.loruni-button[data-variant="outline"] {
+  --stroke: var(--colori-semantici-ui-border-control);
+}
+.loruni-button[data-variant="link"] {
+  --text: var(--colori-semantici-ui-action-primary);
+  --hover: var(--colori-base-earth-300);
+  --pressed: var(--colori-base-earth-500);
+}
+.loruni-button[data-variant="link"] .button-content {
+  text-decoration: underline;
+  text-underline-offset: var(--dimensions-spacing-4);
+}
+
+/* Studio can hold the same visual state for side-by-side comparison. */
+.loruni-button[data-sample="hover"] { --feedback: var(--hover); }
+@media (hover: hover) {
+  .loruni-button:hover { --feedback: var(--hover); }
+}
+.loruni-button:is(:active, [data-sample="active"]) { --feedback: var(--pressed); }
+.loruni-button:not(:disabled, [aria-disabled]) {
+  background: var(--feedback, var(--fill));
+}
+.loruni-button[data-variant="link"]:not(:disabled, [aria-disabled]) {
+  background: transparent;
+  color: var(--feedback, var(--text));
+}
+.loruni-button:is(:focus-visible, [data-sample="focus"]) {
+  outline: var(--dimensions-border-strong) solid var(--colori-semantici-ui-action-primary);
+  outline-offset: var(--dimensions-spacing-2);
+}
+.loruni-button:is(:disabled, [aria-disabled]):not([aria-busy]) {
+  --text: var(--colori-semantici-ui-text-muted);
+  --stroke: var(--colori-semantici-brand-surface);
+  --fill: var(--colori-semantici-ui-background-canvas);
+  cursor: not-allowed;
+}
+.loruni-button[aria-busy] { cursor: progress; }
+.loruni-button[aria-busy] .button-content { opacity: 0; }
+@media (forced-colors: active) {
+  .loruni-button:is(:focus-visible, [data-sample="focus"]) { outline-color: Highlight; }
+  .loruni-button:is(:disabled, [aria-disabled]):not([aria-busy]) { color: GrayText; }
+}

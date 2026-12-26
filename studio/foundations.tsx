@@ -1,20 +1,15 @@
 import { Brand } from '../src/components/Brand'
 import { markVariants, variants } from './marks'
+import { pixels, value } from './token-values'
 
 // Keep the order and names of the shared stylesheet. Resolve aliases only for the displayed values.
 const sheet = document.querySelector<HTMLLinkElement>('link[href="/design-system.css"]')?.sheet
 const root = Array.from(sheet?.cssRules ?? []).find(rule => rule instanceof CSSStyleRule && rule.selectorText === ':root')
 const tokens = root instanceof CSSStyleRule ? root.style : undefined
 const names = tokens ? Array.from(tokens) : []
-const styles = getComputedStyle(document.documentElement)
 const group = (prefix: string) => names.filter(name => name.startsWith('--' + prefix + '-'))
-const value = (name: string) => styles.getPropertyValue(name).trim()
 const css = (name: string) => 'var(' + name + ')'
 const label = (name: string, prefix: string) => name.slice(prefix.length + 3).replaceAll('-', ' ')
-const pixels = (name: string) => {
-  const size = value(name)
-  return size.endsWith('rem') ? parseFloat(size) * 16 + ' px' : size
-}
 
 function Swatches({ prefix, title }: { prefix: string, title: string }) {
   return (

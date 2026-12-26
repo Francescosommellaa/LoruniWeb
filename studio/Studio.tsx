@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
+import { ButtonPage } from './ButtonPage'
 
 const topics = [
   { id: 'colori', title: 'Colori', intro: 'Vermilion dà risalto ai dettagli. Per testi, azioni e superfici scegli il colore in base alla sua funzione.', content: Colors },
@@ -139,7 +140,9 @@ function Components() {
   return (
     <article className="components">
       <h1 id="titolo">Componenti</h1>
-      <p className="lead">Il catalogo dei componenti è in preparazione. Puoi già consultare le regole per dimensionare i controlli, raccordare gli angoli e dare profondità alle superfici.</p>
+      <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
+      <a className="next" href="#componenti/button">Button <ArrowRight /></a>
+      <h2>Fondamenti correlati</h2>
       {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
         <a className="next" key={id} href={link(id)}>{title} <ArrowRight /></a>
       )}
@@ -222,7 +225,8 @@ export function Studio() {
   const [page, slug] = hash.slice(1).split('/')
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topic = topics.find(item => item.id === slug) ?? topics[0]
-  const title = section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
+  const buttonPage = hash === '#componenti/button'
+  const title = buttonPage ? 'Button · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
 
   useLayoutEffect(() => {
     document.title = title + ' · Loruni Studio'
@@ -245,7 +249,7 @@ export function Studio() {
       </header>
       <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
         {section === 'Fondamenti' ? <Foundations topic={topic} /> :
-          section === 'Componenti' ? <Components /> : <Overview />}
+          buttonPage ? <ButtonPage /> : section === 'Componenti' ? <Components /> : <Overview />}
       </main>
     </div>
   )
