@@ -11,6 +11,8 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   const index = readFileSync('dist-studio/index.html', 'utf8')
   assert.match(index, /<title>Loruni Studio/)
   assert.match(index, /noindex/)
+  assert.match(index, /href="\/favicon\.ico\?v=[a-f0-9]+"[^>]*media="\(prefers-color-scheme: light\)"/)
+  assert.match(index, /href="\/favicon-dark\.ico\?v=[a-f0-9]+"[^>]*media="\(prefers-color-scheme: dark\)"/)
   assert.match(index, /href="\/design-system.css"/)
   const headers = readFileSync('dist-studio/_headers', 'utf8')
   assert.match(headers, /Cache-Control: private, no-store/)
@@ -18,12 +20,12 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   assert.match(headers, /frame-ancestors 'none'/)
   for (const file of files('dist-studio')) {
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
-    assert.match(path, /^(index\.html|_headers|assets\/[\w.-]+\.(js|css)|fonts\/[\w.-]+\.(css|txt|ttf)|brand\/[\w-]+\.svg|favicon\.ico|design-system\.css)$/)
+    assert.match(path, /^(index\.html|_headers|assets\/[\w.-]+\.(js|css)|fonts\/[\w.-]+\.(css|txt|ttf)|brand\/[\w-]+\.svg|favicon(?:-dark)?\.ico|design-system\.css)$/)
     if (/\.(html|css|js)$/.test(file)) {
       assert.doesNotMatch(readFileSync(file, 'utf8'), /googletagmanager|dataLayer|cookie-preferences|loruni-bar|privacy-policy|cookie-policy|\/home\//i)
     }
   }
-  for (const asset of ['design-system.css', 'favicon.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
+  for (const asset of ['design-system.css', 'favicon.ico', 'favicon-dark.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
     assert.ok(readFileSync('dist-studio/' + asset).equals(readFileSync('public/' + asset)), asset)
   }
 })

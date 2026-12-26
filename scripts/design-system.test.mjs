@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
@@ -32,12 +33,23 @@ test('ogni combinazione ufficiale mantiene il disegno SVG e il file sorgente cor
   }
 })
 
-test('il browser riceve solo la favicon ICO ufficiale in ogni pagina', () => {
-  for (const file of ['index.html', 'public/logo/index.html']) {
+test('ogni pagina seleziona un solo ICO ufficiale per tema, con versione legata ai byte', () => {
+  const variants = [
+    ['light', 'Logo Nero.ico', 'favicon.ico'],
+    ['dark', 'Logo Bianco.ico', 'favicon-dark.ico'],
+  ]
+  for (const file of ['index.html', 'public/logo/index.html', 'studio/index.html']) {
     const icons = readFileSync(file, 'utf8').match(/<link rel="icon"[^>]+>/g)
-    assert.equal(icons?.length, 1)
-    assert.match(icons[0], /href="(?:%BASE_URL%|\/)favicon\.ico\?v=[a-f0-9]+"/)
+    assert.equal(icons?.length, 2, file)
+    for (const [theme, source, output] of variants) {
+      const expected = readFileSync('Logo/' + source)
+      const version = createHash('sha256').update(expected).digest('hex').slice(0, 12)
+      const matching = icons.filter(tag => tag.includes(`media="(prefers-color-scheme: ${theme})"`))
+      assert.equal(matching.length, 1, file + ' ' + theme)
+      const base = file === 'index.html' ? '%BASE_URL%' : '/'
+      assert.ok(matching[0].includes(`href="${base}${output}?v=${version}"`), file + ' ' + theme)
+      assert.ok(readFileSync('public/' + output).equals(expected), source)
+    }
   }
   assert.ok(!existsSync('Logo/Favicon.ico') && !existsSync('public/brand/favicon.svg'))
-  assert.ok(readFileSync('public/favicon.ico').equals(readFileSync('Logo/Favicon Loruni.ico')))
 })
