@@ -106,20 +106,24 @@ header {
     justify-self: start;
   }
 }
-header nav { gap: var(--dimensions-spacing-32); }
+header nav { position: relative; gap: var(--dimensions-spacing-32); }
 header nav a {
-  position: relative;
   min-height: var(--dimensions-control-height-touch);
   font: var(--font-ui-label-m);
   color: var(--secondary);
 }
 header nav a[aria-current] { color: var(--ink); }
-header nav a[aria-current]::after {
-  content: "";
+.indicator {
+  pointer-events: none;
   position: absolute;
-  inset: auto 0 var(--dimensions-spacing-4);
+  inset: auto auto var(--dimensions-spacing-4) 0;
+  width: 1px;
+  transform-origin: left center;
   height: var(--dimensions-border-strong);
   background: var(--accent);
+}
+@media (forced-colors: active) {
+  .indicator { background: Highlight; }
 }
 .hero {
   position: relative;
@@ -420,6 +424,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .action:hover { background: var(--colori-base-vermilion-100); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .indicator.moving { transition: transform 360ms cubic-bezier(.26, .8, .25, 1); }
   /* Start at the lower edge of Studio. Keep the text hidden while the surface unfolds. */
   #destinations {
     --folded: translateY(calc(-1 * var(--dimensions-spacing-8))) scale(var(--trigger-ratio), .06);
@@ -443,7 +448,11 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   }
   .switcher button svg { transition: transform 150ms ease-out; }
   article, .hero, .gallery, .index-title { animation: enter 180ms cubic-bezier(.16, 1, .3, 1); }
-  .light { animation: sweep 480ms cubic-bezier(.16, 1, .3, 1); }
+  .hero::after {
+    /* Reveal the light by moving the veil, keeping the large blur static. */
+    transform-origin: left center;
+    animation: sweep 280ms cubic-bezier(.16, 1, .3, 1);
+  }
   .motion-study .trail { animation: dash 420ms cubic-bezier(.16, 1, .3, 1); }
   .gallery a .cover, a svg, .action { transition: transform 200ms ease-out; }
   .action:active { transform: scale(.98); }
@@ -467,10 +476,10 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery a .cover, a svg, .action, #destinations, #destinations a, .switcher button svg { transition: none; }
+  .indicator.moving, .gallery a .cover, a svg, .action, #destinations, #destinations a, .switcher button svg { transition: none; }
 }
 @keyframes sweep {
-  from { transform: translateX(-6%) scaleX(1.12); }
+  from { transform: scaleX(1.32); }
 }
 @keyframes enter {
   from { opacity: .8; transform: translateY(var(--dimensions-spacing-8)); }

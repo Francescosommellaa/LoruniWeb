@@ -140,6 +140,44 @@ function SiteSwitcher() {
   )
 }
 
+function SectionNav({ section }: { section: string }) {
+  const nav = useRef<HTMLElement>(null)
+  const indicator = useRef<HTMLSpanElement>(null)
+
+  useLayoutEffect(() => {
+    const bar = nav.current!
+    const line = indicator.current!
+    const active = bar.querySelector('a[aria-current]')!
+    const align = () => {
+      const { left, width } = active.getBoundingClientRect()
+      line.style.transform = `translateX(${left - bar.getBoundingClientRect().left}px) scaleX(${width})`
+    }
+    // Position the initial marker immediately, then interpolate actual section changes.
+    if (line.style.transform) line.classList.add('moving')
+    align()
+    // Start with the navigation event even if the previous page is still being composited.
+    for (const transition of line.getAnimations()) {
+      if (transition.pending) transition.startTime = performance.now()
+    }
+    // Font loading and responsive spacing can also move the active link.
+    const resize = new ResizeObserver(align)
+    resize.observe(bar)
+    bar.querySelectorAll('a').forEach(item => resize.observe(item))
+    return () => resize.disconnect()
+  }, [section])
+
+  return (
+    <nav ref={nav} aria-label="Design System">
+      {sections.map(item => (
+        <a key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>
+          {item}
+        </a>
+      ))}
+      <span className="indicator" aria-hidden="true" ref={indicator} />
+    </nav>
+  )
+}
+
 function subscribe(update: () => void) {
   window.addEventListener('hashchange', update)
   return () => window.removeEventListener('hashchange', update)
@@ -170,13 +208,7 @@ export function Studio() {
       }}>Vai al contenuto</a>
       <header>
         <SiteSwitcher />
-        <nav aria-label="Design System">
-          {sections.map(item => (
-            <a key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>
-              {item}
-            </a>
-          ))}
-        </nav>
+        <SectionNav section={section} />
       </header>
       <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
         {section === 'Fondamenti' ? <Foundations topic={topic} /> :
