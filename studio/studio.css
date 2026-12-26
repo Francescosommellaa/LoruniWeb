@@ -220,6 +220,11 @@ header nav a[aria-current] { color: var(--ink); }
   justify-content: center;
   gap: inherit;
 }
+.art i:nth-child(1) { --index: 0; }
+.art i:nth-child(2) { --index: 1; }
+.art i:nth-child(3) { --index: 2; }
+.art i:nth-child(4) { --index: 3; }
+.art i:nth-child(5) { --index: 4; }
 .colori i {
   width: 24%;
   aspect-ratio: 1;
@@ -231,12 +236,13 @@ header nav a[aria-current] { color: var(--ink); }
 .colori i:nth-child(3) { background: var(--accent); }
 .colori i:nth-child(4) { background: var(--colori-base-vermilion-200); }
 .colori i:last-child { background: var(--paper); }
-.tipografia { background: var(--ink); color: var(--paper); gap: 5%; }
+.tipografia { background: var(--ink); color: var(--paper); }
+.letters { display: flex; align-items: baseline; gap: 5cqw; }
 .tipografia span { font: var(--font-brand-display-xl); font-size: 25cqw; }
 .tipografia em { font: var(--font-ui-body-l); font-size: 21cqw; color: var(--colori-base-vermilion-200); }
 .gradienti { background: var(--ink); }
+.gradienti .halo { position: absolute; inset: 0; }
 .gradienti .art { background: var(--gradient-gradients-radial-1); }
-.raggi i:nth-child(n+4), .ombre i:nth-child(n+3) { display: none; }
 .spaziature { gap: 3%; }
 .spaziature i { width: 4%; height: 46%; background: var(--action); }
 .spaziature i:nth-child(2) { width: 6%; }
@@ -244,17 +250,9 @@ header nav a[aria-current] { color: var(--ink); }
 .spaziature i:nth-child(4) { width: 12%; }
 .spaziature i:last-child { width: 16%; }
 .raggi { background: var(--gradient-gradients-linear-1); }
-.raggi i {
-  position: absolute;
-  top: 23%;
-  left: 27%;
-  width: 80%;
-  height: 100%;
-  border: var(--dimensions-border-strong) solid var(--paper);
-  border-radius: 22cqw 0 0;
-}
-.raggi i:nth-child(2) { top: 35%; left: 33%; border-radius: 16cqw 0 0; }
-.raggi i:nth-child(3) { top: 47%; left: 39%; border-radius: 10cqw 0 0; }
+.raggi svg { width: 100%; height: 100%; }
+.raggi .stroke { stroke: var(--paper); stroke-width: .5; }
+.raggi .glow { opacity: 0; }
 .ombre i {
   width: 31%;
   aspect-ratio: 1.3;
@@ -265,11 +263,12 @@ header nav a[aria-current] { color: var(--ink); }
 }
 .ombre i:nth-child(2) { margin-left: -12%; transform: translateY(14%); box-shadow: var(--effect-shadow-high); }
 .dimensioni { gap: 4%; background: var(--colori-base-vermilion-100); }
-.dimensioni i { width: 5%; aspect-ratio: 1; background: var(--ink); border-radius: 25%; }
-.dimensioni i:nth-child(2) { width: 7%; }
-.dimensioni i:nth-child(3) { width: 9%; }
-.dimensioni i:nth-child(4) { width: 12%; }
-.dimensioni i:last-child { width: 16%; }
+/* Offsets from each square's resting centre to the middle of the cover. */
+.dimensioni i { width: 5%; --offset: 30cqw; aspect-ratio: 1; background: var(--ink); border-radius: 25%; }
+.dimensioni i:nth-child(2) { width: 7%; --offset: 20cqw; }
+.dimensioni i:nth-child(3) { width: 9%; --offset: 8cqw; }
+.dimensioni i:nth-child(4) { width: 12%; --offset: -6.5cqw; }
+.dimensioni i:last-child { width: 16%; --offset: -24.5cqw; }
 .movimento, .motion-study { background: var(--ink); }
 .trail { position: relative; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); transform: translateX(65%); }
 .trail::before {
@@ -459,20 +458,55 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .gallery a:hover .cover { transform: translateY(-4px); }
-  .gallery a:hover svg { transform: translate(2px, -2px); }
+  .gallery a:hover > span svg { transform: translate(2px, -2px); }
   :is(.next, .action):hover svg { transform: translateX(4px); }
   .gallery a:hover .trail { animation: dash 360ms ease-out; }
-  .gallery a:hover .art { animation: glide 360ms ease-out; }
-  .gallery a:hover .marchio .art { animation-name: glide-mark; }
+  .gallery a:hover .cover { --settle: cubic-bezier(.22, .78, .24, 1); }
+  .gallery a:hover .colori i {
+    animation: swatch 280ms var(--settle) calc((4 - var(--index)) * 40ms) backwards;
+  }
+  .gallery a:hover .letters span { --rise: 10cqw; animation: baseline 380ms var(--settle); }
+  .gallery a:hover .letters em { --rise: -10cqw; animation: baseline 360ms var(--settle) 60ms backwards; }
+  .gallery a:hover .gradienti .halo { animation: diffuse 450ms ease-out; }
+  .gallery a:hover .gradienti .art { animation: bloom 450ms cubic-bezier(.45, 0, .35, 1); }
+  .gallery a:hover .gradienti .art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0;
+    animation: seed 420ms ease-out;
+  }
+  .gallery a:hover .spaziature i { animation: separate 400ms var(--settle); }
+  .gallery a:hover .dimensioni i {
+    animation: fan 320ms var(--settle) calc((4 - var(--index)) * 30ms) backwards;
+  }
+  .gallery a:hover .dimensioni i:last-child { animation: lead 400ms var(--settle); }
+  .gallery a:hover .raggi g { --delay: 0ms; }
+  .gallery a:hover .raggi g:nth-of-type(2) { --delay: 30ms; }
+  .gallery a:hover .raggi g:nth-of-type(3) { --delay: 60ms; }
+  .gallery a:hover .raggi .stroke {
+    stroke-dasharray: 1;
+    animation: draw 390ms ease-in-out var(--delay) backwards;
+  }
+  .gallery a:hover .raggi .glow {
+    stroke-dasharray: .22 1.25;
+    stroke-width: 8;
+    stroke-linecap: round;
+    filter: blur(2px);
+    animation: travel 390ms ease-in-out var(--delay);
+  }
+  .gallery a:hover .ombre i { --stack: 30.65%; animation: lift 400ms var(--settle); }
+  .gallery a:hover .ombre i + i { --stack: -30.65%; animation-delay: 35ms; animation-fill-mode: backwards; }
+  .gallery a:hover .marchio img { animation: reveal-mark 420ms ease-in-out; }
   .gallery a:hover .marchio .art::before {
     content: "";
     position: absolute;
-    inset: 30% 50% 30% 0;
-    background: linear-gradient(90deg, transparent, var(--accent));
+    inset: 20% 44%;
+    background: var(--colori-base-vermilion-100);
     filter: blur(3cqw);
     opacity: 0;
-    animation: fade-trail 360ms ease-out;
-    z-index: -1;
+    animation: gleam 420ms ease-in-out;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -484,15 +518,45 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 @keyframes enter {
   from { opacity: .8; transform: translateY(var(--dimensions-spacing-8)); }
 }
-@keyframes glide {
-  from { transform: translateX(-58%) scaleX(1.35); filter: blur(3cqw); }
-  to { transform: translateX(0) scaleX(1); filter: blur(0); }
+@keyframes swatch {
+  from { transform: translateX(calc(-12cqw - var(--index) * 14cqw)); filter: blur(1.6cqw); opacity: 0; }
+  25% { opacity: 1; }
 }
-@keyframes glide-mark {
-  from { transform: translateX(-58%); }
-  to { transform: translateX(0); }
+@keyframes baseline {
+  from { transform: translateY(var(--rise)); opacity: .15; filter: blur(1.5cqw); }
 }
-@keyframes fade-trail { from { opacity: 1; } }
+@keyframes bloom {
+  from { clip-path: circle(2.5cqw at center); }
+  to { clip-path: circle(64cqw at center); }
+}
+@keyframes diffuse { 0% { filter: blur(.5cqw); } 45% { filter: blur(4cqw); } }
+@keyframes seed { 0%, 15% { opacity: 1; } }
+@keyframes separate {
+  0%, 10% { transform: translateX(calc((2 - var(--index)) * 3cqw)) scaleX(1.01); }
+}
+@keyframes fan {
+  from { transform: translateX(var(--offset)) scale(.5); opacity: 0; }
+  35% { opacity: 1; }
+}
+@keyframes lead { 0%, 10% { transform: translateX(var(--offset)); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes travel {
+  from { stroke-dashoffset: .12; }
+  18%, 78% { opacity: .95; }
+  to { stroke-dashoffset: -.88; }
+}
+@keyframes lift {
+  from { transform: translate(var(--stack), 0); box-shadow: none; }
+}
+@keyframes reveal-mark {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes gleam {
+  from { transform: translateX(-22cqw) skewX(-12deg); }
+  30%, 65% { opacity: .75; }
+  to { transform: translateX(22cqw) skewX(-12deg); }
+}
 @keyframes dash {
   from { transform: translateX(-220%) scaleX(1.8); filter: blur(1rem); }
   to { transform: translateX(65%); filter: blur(0); }

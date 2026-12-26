@@ -162,8 +162,10 @@ export function Motion() {
   return (
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
-      <h2>Una scia breve</h2>
-      <p>Al passaggio del puntatore, ogni anteprima scorre nella stessa direzione. La scia si dissolve in 360 ms. Le etichette restano ferme e il marchio conserva le sue proporzioni.</p>
+      <h2>Un gesto per ogni anteprima</h2>
+      <p>Al passaggio del puntatore, il movimento mostra la regola illustrata. Il bianco guida i colori, le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>
+      <p>Un blocco si divide per mostrare gli spazi. Dal quadrato più grande si aprono a ventaglio quelli più piccoli. La luce segue i bordi dal basso lungo la curva. Le ombre separano due superfici.</p>
+      <p>Una scia accompagna il movimento. Una fascia di luce rivela il marchio senza deformarlo. Le etichette restano ferme.</p>
       <h2>Una linea che segue la scelta</h2>
       <p>La linea sotto la sezione attiva scorre verso la nuova voce e si adatta alla sua larghezza. Se cambi direzione, riparte dal punto che ha raggiunto.</p>
       <h2>Il menu nasce dal pulsante</h2>

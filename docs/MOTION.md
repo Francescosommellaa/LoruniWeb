@@ -6,9 +6,18 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 
 - **Navigazione.** Una sola linea segue la sezione attiva. Parte dalla posizione visibile anche se l’utente cambia direzione e si adatta alla larghezza della nuova voce. Anima la scelta dell’utente. Quando il font arriva in ritardo o la finestra cambia dimensione, allinea subito la linea al testo senza avviare un secondo spostamento. Verifica primo clic a freddo, cambi rapidi e cronologia.
 - **Menu.** La superficie nasce dal bordo del pulsante, inizialmente con la sua larghezza. Si espande verso lo spazio disponibile e si ritrae nello stesso punto. Prova sia il primo fotogramma sia la posizione finale, su desktop e mobile. Mantieni leggibili le voci e verifica Tab, Esc e tocco esterno.
-- **Anteprime.** Tutte le immagini della stessa raccolta reagiscono con un movimento coerente. Nello Studio la scia dura 360 ms. Applica la sfocatura al livello grafico, lascia ferme le etichette e conserva il marchio integro. Il tocco apre la destinazione al primo gesto.
+- **Anteprime.** Mantieni una parentela fra ritmo, accelerazione e sfocatura. Scegli il gesto in base a ciò che ogni immagine racconta. Lascia ferme le etichette, conserva il marchio integro e verifica che al termine ogni elemento coincida con la posizione a riposo. Il tocco apre la destinazione al primo gesto.
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (180 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
+
+### Gesti delle nove anteprime dello Studio
+
+- In Colori il bianco guida l’ingresso e gli altri campioni lo seguono in ordine fino alla loro posizione.
+- In Tipografia le due famiglie convergono da direzioni opposte su una linea di base comune.
+- In Gradienti un punto centrale Vermilion si espande e rivela il radiale.
+- In Spaziature un blocco unico si separa in cinque barre. In Dimensioni il quadrato maggiore parte dal centro e libera gli altri nelle rispettive posizioni.
+- In Raggi e bordi le linee nascono dal basso e una sfumatura segue il loro tracciato, anche lungo le curve concentriche. In Ombre i piani sovrapposti si separano e acquistano profondità.
+- Movimento mantiene la scia rapida originale. In Marchio una fascia luminosa scopre il logotipo senza modificare l’SVG.
 
 ## Implementazione
 
