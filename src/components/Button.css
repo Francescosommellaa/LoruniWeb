@@ -1,3 +1,9 @@
+@property --button-front {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .loruni-button {
   --height: var(--dimensions-control-height-default);
   --inset: var(--dimensions-spacing-16);
@@ -61,6 +67,7 @@
 }
 .loruni-button .button-glyph { display: flex; flex: none; }
 .button-wave, .button-liquid { display: none; }
+.button-wave canvas { display: none; }
 .button-liquid canvas { color: var(--hover); }
 .loruni-button[data-variant="outline"] .button-liquid canvas { color: var(--pressed); }
 .loruni-button svg { width: var(--glyph); height: var(--glyph); }
@@ -214,11 +221,28 @@
       transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out,
         background-color 650ms ease-in-out -80ms;
     }
-    .button-wave::before { transition: mask-size 320ms ease-in-out, mask-position 320ms ease-in-out; }
-    .loruni-button:hover .button-wave::before {
-      mask-size: var(--open);
-      mask-position: center, 10% var(--crest), 90% var(--trough);
+    .loruni-button:not([data-sample="hover"]) .button-wave canvas {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      color: var(--hover);
+      background: var(--fill);
+      /* At either endpoint only the button's own solid surface is visible. */
+      opacity: min(1, calc(var(--button-front) * 18), calc((1 - var(--button-front)) * 12));
+      transition: --button-front 320ms ease-in-out;
+    }
+    .loruni-button:not([data-sample="hover"]):hover .button-wave canvas {
+      --button-front: 1;
       transition-duration: 560ms;
+    }
+    .loruni-button[data-variant="outline"] .button-wave canvas {
+      color: color-mix(in srgb, var(--pressed), var(--hover) calc(100% * var(--button-front)));
+    }
+    /* A press cuts into the existing hover colour. Only touch and keyboard
+       need the colour to arrive first when there was no hover. */
+    .loruni-button:hover:is(:active, [data-wave]) .button-wave::before {
+      transition: none;
     }
   }
   .loruni-button:is(:active, [data-wave], [data-sample="active"]):has(> .button-wave) {

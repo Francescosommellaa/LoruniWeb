@@ -15,6 +15,8 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 
 Il passaggio solleva il comando e accompagna l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Un passaggio di luce attraversa la sottolineatura stessa, senza aggiungere un secondo tratto.
 
+Nel collaudo del 27 dicembre 2026 il titolare ha chiesto le stesse correnti della tenuta anche al passaggio. Il fronte accelera e rallenta con `ease-in-out` in entrambi i versi. L’uscita ripercorre le pieghe verso il centro, anche quando si inverte il gesto a metà. A espansione completa il colore resta uniforme e fermo.
+
 Il 27 dicembre 2026 il titolare ha precisato che la pressione fa riemergere il fondo a riposo, anche se trasparente. Se il gesto continua, l’espansione si ferma al 60% della larghezza e il profilo oscilla solo per la durata della pressione. Al rilascio prosegue fino ai bordi. Il clic breve completa lo stesso gesto e non ritarda l’azione. L’uscita anticipata annulla la conferma. L’area attiva deve includere il punto di partenza del gesto.
 
 In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e direzioni differenti, senza ripartire insieme. Il movimento si ferma al rilascio o all’annullamento. I campioni Active sono fermi finché non vengono premuti. Per tutte le varianti verificare che la pressione riporti il controllo sulla superficie mantenendo centrati testo e icona. Link conserva una sola sottolineatura.
