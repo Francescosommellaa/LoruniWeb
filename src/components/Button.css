@@ -60,6 +60,7 @@
   overflow-wrap: anywhere;
 }
 .loruni-button .button-glyph { display: flex; flex: none; }
+.button-wave { display: none; }
 .loruni-button svg { width: var(--glyph); height: var(--glyph); }
 
 .loruni-button[data-variant="primary"] {
@@ -116,7 +117,7 @@
     box-shadow: var(--shade);
   }
 }
-.loruni-button:is(:active, [data-sample="active"]):not(:disabled, [aria-disabled]) {
+.loruni-button:is(:active, [data-wave="contact"], [data-sample="active"]):not(:disabled, [aria-disabled]) {
   --feedback: var(--pressed);
   --raised: 0;
   --press: var(--dimensions-spacing-2);
@@ -162,15 +163,76 @@
   .loruni-button:active:not(:disabled, [aria-disabled])::before {
     top: calc(-1 * (var(--lift) + var(--dimensions-border-default)));
   }
-  /* The soft edge of the fill travels with the icon. Keep the foreground sharp. */
-  .loruni-button:not(:disabled, [aria-disabled], [data-variant="link"], :active, [data-sample="active"]) {
-    background-image: linear-gradient(to right, var(--hover), transparent 50%);
-    background-origin: border-box;
-    background-repeat: no-repeat;
-    background-size: 200% 100%;
-    background-position-x: calc(100% - var(--raised, 0) * 100%);
+  .loruni-button:has(> .button-wave) {
+    isolation: isolate;
     transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out,
-      background-color 210ms ease-in-out -35ms, background-position-x 210ms ease-in-out;
+      background-color 350ms ease-in-out -35ms;
+  }
+  /* Three overlapping, feathered lobes. The outer mask cuts the same shape
+     back out of the hover colour, including over a transparent surface. */
+  .button-wave {
+    --lobe: radial-gradient(ellipse closest-side, black 54%, transparent);
+    --front: var(--lobe), var(--lobe), var(--lobe);
+    --closed: 0% 0%, 0% 0%, 0% 0%;
+    --open: 230% 320%, 110% 200%, 120% 200%;
+    --held: 70% 120%, 40% 88%, 40% 104%;
+    --crest: calc(50% - var(--dimensions-spacing-12));
+    --trough: calc(50% + var(--dimensions-spacing-12));
+    --curl: center, center, 22% var(--crest), 78% var(--trough);
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: calc(var(--dimensions-radius-m) - var(--dimensions-border-default));
+    overflow: hidden;
+    mask-image: linear-gradient(black, black), var(--front);
+    mask-composite: subtract, add, add, add;
+    mask-repeat: no-repeat;
+    mask-position: center, center, center, center;
+    mask-size: 100% 100%, var(--closed);
+  }
+  .button-wave::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--hover);
+    mask-image: var(--front);
+    mask-repeat: no-repeat;
+    mask-position: center, center, center;
+    mask-size: var(--closed);
+  }
+  @media (hover: hover) {
+    .loruni-button:hover:has(> .button-wave) {
+      transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out,
+        background-color 650ms ease-in-out -80ms;
+    }
+    .button-wave::before { transition: mask-size 320ms ease-in-out, mask-position 320ms ease-in-out; }
+    .loruni-button:hover .button-wave::before {
+      mask-size: var(--open);
+      mask-position: center, 10% var(--crest), 90% var(--trough);
+      transition-duration: 560ms;
+    }
+  }
+  .loruni-button:is(:active, [data-wave]):has(> .button-wave) {
+    background-color: var(--fill);
+    transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out;
+  }
+  .loruni-button:is(:active, [data-wave]) .button-wave::before {
+    mask-size: var(--open);
+    mask-position: center, 10% var(--crest), 90% var(--trough);
+    transition: mask-size 210ms ease-in-out, mask-position 210ms ease-in-out;
+  }
+  .loruni-button:is(:active, [data-wave="contact"]) .button-wave {
+    mask-size: 100% 100%, var(--held);
+    transition: mask-size 320ms ease-in-out;
+    animation: button-curl 320ms ease-in-out forwards, button-tide 1650ms ease-in-out 320ms infinite;
+  }
+  .loruni-button[data-wave="release"] { animation: button-release 620ms ease-in-out; }
+  .loruni-button[data-wave="release"] .button-wave {
+    mask-size: 100% 100%, var(--open);
+    transition: mask-size 400ms ease-in-out;
+    animation: button-curl 320ms ease-in-out forwards paused, button-tide 1650ms ease-in-out 320ms infinite paused;
   }
   /* One continuous underline. The accent crosses the text, never the glyph. */
   .loruni-button[data-variant="link"]:not(:disabled, [aria-disabled]) .button-label::after {
@@ -194,6 +256,19 @@
     animation: button-settle 320ms ease-in-out;
   }
   .loruni-button[data-confirmed] > svg path { animation: button-draw 320ms ease-in-out; }
+}
+@keyframes button-curl {
+  to { mask-position: var(--curl); }
+}
+@keyframes button-tide {
+  from, to { mask-position: var(--curl); }
+  25% { mask-position: center, 51% 30%, 27% var(--trough), 80% 50%; }
+  50% { mask-position: center, 48% 60%, 21% 50%, 73% var(--crest); }
+  75% { mask-position: center, 52% 72%, 29% var(--crest), 76% 50%; }
+}
+@keyframes button-release {
+  from, 62% { background-color: var(--fill); }
+  to { background-color: var(--feedback, var(--fill)); }
 }
 @keyframes button-settle {
   from { transform: translateY(var(--dimensions-spacing-4)); }

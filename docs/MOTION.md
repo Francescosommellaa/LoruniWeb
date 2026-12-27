@@ -13,7 +13,9 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 
 ### Button nello Studio
 
-Il passaggio solleva il comando e accompagna l’icona finale. Primary, Secondary, Outline e Ghost cambiano colore con una sfumatura morbida sul fondo. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Un passaggio di luce attraversa la sottolineatura stessa, senza aggiungere un secondo tratto. La pressione riporta il comando verso la superficie. L’uscita anticipata inverte il movimento. L’area attiva deve includere il punto di partenza del gesto.
+Il passaggio solleva il comando e accompagna l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Un passaggio di luce attraversa la sottolineatura stessa, senza aggiungere un secondo tratto.
+
+Il 27 dicembre 2026 il titolare ha precisato che la pressione fa riemergere il fondo a riposo, anche se trasparente. Se il gesto continua, l’espansione si ferma al 60% della larghezza e il profilo oscilla solo per la durata della pressione. Al rilascio prosegue fino ai bordi. Il clic breve completa lo stesso gesto e non ritarda l’azione. L’uscita anticipata annulla la conferma. L’area attiva deve includere il punto di partenza del gesto.
 
 Nello Studio la spunta conferma il completamento del passaggio simulato in anteprima o la registrazione di una prova nella matrice. Il semplice confronto delle taglie e il ripristino delle proprietà non mostrano spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 

@@ -92,9 +92,10 @@ function Playground() {
     <section className="button-lab" aria-label="Configuratore">
       <div className="button-preview">
         <h2>Anteprima</h2>
-        {/* Switch palettes atomically so the old surface never carries the new foreground. */}
+        {/* A new configuration must not inherit the previous palette or an unfinished gesture. */}
         <Button
-          key={variant} variant={variant} size={size} fullWidth={width === 'full'}
+          key={[variant, size, state, icon, width].join('/')}
+          variant={variant} size={size} fullWidth={width === 'full'}
           {...stateProps(state)}
           {...(icon === 'only'
             ? { iconPosition: icon, icon: <ArrowRight />, 'aria-label': 'Continua' }
@@ -169,7 +170,7 @@ export function ButtonPage() {
     <article className="components button-page" ref={article}>
       <a className="button-back" href="#componenti"><ArrowLeft /> Componenti</a>
       <h1 id="titolo">Button</h1>
-      <p className="lead">Scegli una variante e prova come risponde al clic, al tocco e alla tastiera.</p>
+      <p className="lead">Passa sul pulsante, tieni premuto e rilascia. Con la tastiera usa la barra spaziatrice.</p>
       <Playground />
       <Comparison />
       <h2>Quando usarli</h2>
