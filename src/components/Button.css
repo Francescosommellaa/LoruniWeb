@@ -1,3 +1,9 @@
+@property --button-cut {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @property --button-front {
   syntax: "<number>";
   inherits: false;
@@ -66,10 +72,10 @@
   overflow-wrap: anywhere;
 }
 .loruni-button .button-glyph { display: flex; flex: none; }
-.button-wave, .button-liquid { display: none; }
-.button-wave canvas { display: none; }
-.button-liquid canvas { color: var(--hover); }
-.loruni-button[data-variant="outline"] .button-liquid canvas { color: var(--pressed); }
+.button-wave { display: none; }
+.button-wave canvas { color: var(--hover); }
+.loruni-button[data-sample="active"] .button-wave canvas { --button-cut: 0.36; }
+.loruni-button[data-variant="outline"][data-sample="active"] .button-wave canvas { color: var(--pressed); }
 .loruni-button svg { width: var(--glyph); height: var(--glyph); }
 
 .loruni-button[data-variant="primary"] {
@@ -178,12 +184,11 @@
   }
   .loruni-button:has(> .button-wave) {
     isolation: isolate;
-    transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out,
-      background-color 350ms ease-in-out -35ms;
   }
-  /* Three overlapping, feathered lobes. The outer mask cuts the same shape
-     back out of the hover colour, including over a transparent surface. */
-  .button-wave, .button-liquid {
+  /* The two fronts share a surface. A second press reverses the cut
+     from its current value, including partway through a release. */
+  .button-wave {
+    display: block;
     pointer-events: none;
     position: absolute;
     inset: 0;
@@ -191,104 +196,53 @@
     border-radius: calc(var(--dimensions-radius-m) - var(--dimensions-border-default));
     overflow: hidden;
   }
-  .button-wave {
-    --lobe: radial-gradient(ellipse closest-side, black 54%, transparent);
-    --front: var(--lobe), var(--lobe), var(--lobe);
-    --closed: 0% 0%, 0% 0%, 0% 0%;
-    --open: 230% 320%, 110% 200%, 120% 200%;
-    --crest: calc(50% - var(--dimensions-spacing-12));
-    --trough: calc(50% + var(--dimensions-spacing-12));
-    --curl: center, center, 22% var(--crest), 78% var(--trough);
+  .button-wave canvas {
     display: block;
-    mask-image: linear-gradient(black, black), var(--front);
-    mask-composite: subtract, add, add, add;
-    mask-repeat: no-repeat;
-    mask-position: center, center, center, center;
-    mask-size: 100% 100%, var(--closed);
-  }
-  .button-wave::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--hover);
-    mask-image: var(--front);
-    mask-repeat: no-repeat;
-    mask-position: center, center, center;
-    mask-size: var(--closed);
+    width: 100%;
+    height: 100%;
+    background: var(--fill);
+    /* On exit the receding smoke alone carries the colour back to rest. */
+    opacity: min(1, calc(var(--button-front) * 18));
+    transition: --button-front 320ms ease-in-out;
   }
   @media (hover: hover) {
     .loruni-button:hover:has(> .button-wave) {
       transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out,
         background-color 650ms ease-in-out -80ms;
     }
-    .loruni-button:not([data-sample="hover"]) .button-wave canvas {
-      position: relative;
-      display: block;
-      width: 100%;
-      height: 100%;
-      color: var(--hover);
-      background: var(--fill);
-      /* At either endpoint only the button's own solid surface is visible. */
-      opacity: min(1, calc(var(--button-front) * 18), calc((1 - var(--button-front)) * 12));
-      transition: --button-front 320ms ease-in-out;
-    }
-    .loruni-button:not([data-sample="hover"]):hover .button-wave canvas {
+    .loruni-button:where(:not([data-sample="active"])):hover .button-wave canvas {
       --button-front: 1;
+      opacity: min(1, calc(var(--button-front) * 18), calc((1 - var(--button-front)) * 12));
       transition-duration: 560ms;
     }
-    .loruni-button[data-variant="outline"] .button-wave canvas {
-      color: color-mix(in srgb, var(--pressed), var(--hover) calc(100% * var(--button-front)));
-    }
-    /* A press cuts into the existing hover colour. Only touch and keyboard
-       need the colour to arrive first when there was no hover. */
-    .loruni-button:hover:is(:active, [data-wave]) .button-wave::before {
-      transition: none;
-    }
   }
-  .loruni-button:is(:active, [data-wave], [data-sample="active"]):has(> .button-wave) {
+  .loruni-button[data-sample="hover"] .button-wave canvas { --button-front: 1; }
+  .loruni-button[data-variant="outline"] .button-wave canvas {
+    --outline-ink: max(0, 1 - var(--button-cut) / 0.36, (var(--button-cut) - 0.82) / 0.18);
+    color: color-mix(in srgb, var(--pressed), var(--hover) calc(100% * var(--button-front) * var(--outline-ink)));
+  }
+  .loruni-button:is(:active, [data-wave="contact"], [data-sample="active"]):has(> .button-wave) {
     background-color: var(--fill);
     transition: translate 120ms ease-in-out, box-shadow 120ms ease-in-out;
   }
-  .loruni-button[data-variant="link"]:active {
-    transition-duration: 120ms;
+  .loruni-button[data-variant="link"]:active { transition-duration: 120ms; }
+  .loruni-button:is(:active, [data-wave], [data-sample="active"]) .button-wave canvas {
+    opacity: 1;
+    --button-cut: 0.36;
   }
-  .loruni-button:is(:active, [data-wave], [data-sample="active"]) .button-liquid {
-    display: block;
-  }
-  /* A delayed touch :active must not restart the fade during release. */
-  .loruni-button:not([data-sample="active"], [data-wave="release"]):is(:active, [data-wave="contact"]) .button-liquid {
-    animation: button-immerse 240ms ease-in-out;
-  }
-  .button-liquid canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .loruni-button:is(:active, [data-wave="contact"]) .button-liquid canvas {
+  .loruni-button:is(:active, [data-wave="contact"]) .button-wave canvas {
     animation: button-flow 3700ms ease-in-out infinite;
+    transition: --button-front 560ms ease-in-out, --button-cut 320ms ease-in-out;
   }
-  .loruni-button[data-wave="release"] .button-liquid canvas {
-    animation: button-drain 400ms ease-in-out forwards;
+  .loruni-button[data-wave="release"]:has(> .button-wave) {
+    --release-time: 620ms;
+    transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out;
+    animation: button-release var(--release-time) linear;
   }
-  .loruni-button[data-sample="active"] .button-wave {
-    display: none;
-  }
-  .loruni-button[data-sample="active"] { --return: var(--fill); }
-  .loruni-button:is(:active, [data-wave]) .button-wave::before {
-    mask-size: var(--open);
-    mask-position: center, 10% var(--crest), 90% var(--trough);
-    transition: mask-size 210ms ease-in-out, mask-position 210ms ease-in-out;
-  }
-  .loruni-button:is(:active, [data-wave="contact"]) .button-wave {
-    mask-size: 100% 100%, var(--open);
-    transition: mask-size 500ms ease-in-out;
-    animation: button-curl 320ms ease-in-out forwards;
-  }
-  .loruni-button[data-wave="release"] { animation: button-release 620ms ease-in-out; }
-  .loruni-button[data-wave="release"] .button-wave {
-    mask-size: 100% 100%, var(--open);
-    transition: mask-size 400ms ease-in-out;
-    animation: button-curl 320ms ease-in-out forwards paused;
+  .loruni-button[data-wave="release"] .button-wave canvas {
+    animation: button-flow 3700ms ease-in-out infinite paused;
+    --button-cut: 1;
+    transition: --button-front 560ms ease-in-out, --button-cut var(--release-time) ease-in-out;
   }
   /* One continuous underline. The accent crosses the text, never the glyph. */
   .loruni-button[data-variant="link"]:not(:disabled, [aria-disabled]) .button-label::after {
@@ -306,22 +260,12 @@
   }
   .loruni-button[data-confirmed] > svg path { animation: button-draw 320ms ease-in-out; }
 }
-@keyframes button-curl {
-  to { mask-position: var(--curl); }
-}
-@keyframes button-immerse {
-  from { opacity: 0; }
-}
 @keyframes button-flow {
   42% { transform: scaleY(1.13); }
   78% { transform: scaleY(1.04); }
 }
-@keyframes button-drain {
-  to { transform: scale(2.6); opacity: 0; }
-}
 @keyframes button-release {
-  from, 62% { background-color: var(--fill); }
-  to { background-color: var(--return, var(--feedback, var(--fill))); }
+  from, to { background-color: var(--fill); }
 }
 @keyframes button-settle {
   from { transform: translateY(var(--dimensions-spacing-4)); }

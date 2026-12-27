@@ -2,111 +2,117 @@ import { cancelFrame, frame } from 'motion'
 
 const { sin, cos, exp } = Math
 
-// Distort a soft cutout in the hover colour. Alpha exposes the real surface,
-// including the background of an Outline or Ghost button.
-function paint(canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return
-  const style = getComputedStyle(canvas)
-  const ink = style.color
-  // Only the blurred colour field is sampled. Labels and icons remain native.
-  const width = 192, height = 56
-  if (canvas.width !== width) canvas.width = width
-  if (canvas.height !== height) canvas.height = height
-  const mask = ctx.createImageData(width, height)
-  return (time: number, front?: number) => {
-    // Hover traces the same currents in both directions. The original colour
-    // shows through the cutout on press, so its alpha is the inverse.
-    const hover = front !== undefined
-    const spread = hover ? Math.max(front, 0.001) ** 0.58 : 1
-    const span = hover ? 1.7 * spread + 0.75 * spread ** 7 : 1
-    const rise = hover ? 1.55 * spread + spread ** 7 : 1
-    const settle = hover ? Math.min(1, (1 - front) * 3) : 1
-    const left = -0.37 + 0.14 * sin(1.71 * time)
-    const right = 0.36 + 0.13 * cos(2.07 * time)
-    const crest = -0.58 + 0.23 * cos(2.41 * time)
-    const trough = 0.57 + 0.24 * sin(1.93 * time)
-    const roll = 2.8 + 1.8 * sin(2.67 * time)
-    const fold = -3.1 + 1.7 * cos(2.23 * time)
-    const drift = 0.055 * sin(3.21 * time) + 0.025 * sin(4.7 * time)
-    for (let j = 0; j < height; j++) {
-      const y = ((2 * j + 1) / height - 1) / rise
-      // Let the shoulders curl freely while the middle conserves the 60% span.
-      const current = 1 - exp(-10 * y * y)
-      for (let i = 0; i < width; i++) {
-        const x = ((2 * i + 1) / width - 1) / span
-        // Two counter-rotating currents pull the perimeter back into the body.
-        const a = x - left, b = y - crest
-        const angle = current * roll * exp(-12 * a * a - 4 * b * b)
-        const u = left + a * cos(angle) - b * sin(angle) / 2
-        const v = crest + 2 * a * sin(angle) + b * cos(angle)
-        const c = u - right, d = v - trough
-        const turn = current * fold * exp(-11 * c * c - 4 * d * d)
-        const px = right + c * cos(turn) - d * sin(turn) / 2
-        const py = trough + 2 * c * sin(turn) + d * cos(turn)
-        const wave = 0.22 * sin(6 * px + 2.5 * time) + 0.13 * sin(10 * px - 1.7 * time)
-        const radius = (px - drift) / 0.60
-        const depth = (py - wave) / 1.06
-        const distance = radius * radius + depth * depth
-        // A softer fold follows the same distorted contour just inside the rim.
-        const foldDepth = distance - 0.40 - 0.13 * sin(8 * px - 2.8 * time)
-        const inner = 0.36 * current * exp(-42 * foldDepth * foldDepth)
+const width = 192, height = 56
+const held = 0.36
+const expanded = 0.68
+const restore = 0.82
+const clamp = (n: number) => Math.min(1, Math.max(0, n))
+const smooth = (n: number) => n * n * (3 - 2 * n)
+
+// Draw the incoming smoke and cut the original surface back out of it.
+// Both passes use the same coordinates and the same two rotating currents.
+function paintFront(alpha: Uint8ClampedArray, time: number, progress: number, cut: boolean) {
+  const spread = progress ** 0.58
+  const expansion = Math.max(0, progress - 1)
+  const span = cut ? spread + expansion : 1.65 * spread + 0.48 * spread ** 7
+  const rise = cut ? spread + expansion : 1.5 * spread
+  const settle = cut ? 1 - smooth(clamp(expansion)) : smooth(clamp((1 - progress) / 0.26))
+  const left = -0.37 + 0.14 * sin(1.71 * time)
+  const right = 0.36 + 0.13 * cos(2.07 * time)
+  const crest = (cut ? -0.58 : -0.46) + 0.23 * cos(2.41 * time)
+  const trough = (cut ? 0.57 : 0.38) + 0.24 * sin(1.93 * time)
+  const roll = 2.8 + 1.8 * sin(2.67 * time)
+  const fold = -3.1 + 1.7 * cos(2.23 * time)
+  const drift = 0.055 * sin(3.21 * time) + 0.025 * sin(4.7 * time)
+  for (let j = 0; j < height; j++) {
+    const y = ((2 * j + 1) / height - 1) / rise
+    const current = 1 - exp(-10 * y * y)
+    const turbulence = cut ? current : 0.85 + 0.35 * current
+    for (let i = 0; i < width; i++) {
+      const x = ((2 * i + 1) / width - 1) / span
+      const a = x - left, b = y - crest
+      const angle = turbulence * roll * exp(-12 * a * a - 4 * b * b)
+      const u = left + a * cos(angle) - b * sin(angle) / 2
+      const v = crest + 2 * a * sin(angle) + b * cos(angle)
+      const c = u - right, d = v - trough
+      const turn = turbulence * fold * exp(-11 * c * c - 4 * d * d)
+      const px = right + c * cos(turn) - d * sin(turn) / 2
+      const py = trough + 2 * c * sin(turn) + d * cos(turn)
+      const wave = 0.22 * sin(6 * px + 2.5 * time) + 0.13 * sin(10 * px - 1.7 * time)
+      const radius = (px - drift) / 0.60
+      const depth = (py - wave) / 1.06
+      const distance = radius * radius + depth * depth
+      const foldDepth = distance - 0.40 - 0.13 * sin(8 * px - 2.8 * time)
+      const inner = 0.36 * current * exp(-42 * foldDepth * foldDepth)
+      const k = (j * width + i) * 4 + 3
+      if (cut) {
         const edge = Math.max(0, (distance - 0.61) / 0.78)
-        const outside = Math.min(1, edge + inner)
-        mask.data[(j * width + i) * 4 + 3] = 255 * (hover ? 1 - outside * settle : outside)
+        alpha[k] *= Math.min(1, edge + inner) * settle
+      } else {
+        // A narrow folded trail inside a diffuse plume. Keep the centre
+        // dense enough to read the direction even at compact sizes.
+        const fibre = py - wave - 0.19 * sin(11 * px - 3 * py + time)
+        const veil = exp(-10 * fibre * fibre)
+        const curl = exp(-86 * (fibre - 0.32) ** 2) + exp(-65 * (fibre + 0.38) ** 2)
+        const plume = 0.72 * exp(-1.1 * distance) + 0.33 * veil + 0.37 * curl - inner
+        const density = clamp(plume) * smooth(clamp(1.95 - distance))
+        alpha[k] = 255 * (1 - (1 - density) * settle)
       }
+    }
+  }
+}
+
+export function buttonLiquid(canvas: HTMLCanvasElement | null) {
+  if (!canvas) return
+  const sample = canvas.closest('[data-sample="active"]')
+  const style = getComputedStyle(canvas)
+  let mask: ImageData | undefined
+  const update = () => {
+    const animations = canvas.getAnimations()
+    const flow = animations.find(a => a instanceof CSSAnimation && a.animationName === 'button-flow')
+    const time = Number(flow?.currentTime ?? 0) / 1000
+    if (!animations.length) cancelFrame(update)
+    const front = Number(style.getPropertyValue('--button-front'))
+    const cut = Number(style.getPropertyValue('--button-cut'))
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    if (!cut && !front) {
+      ctx.clearRect(0, 0, width, height)
+      return
+    }
+    if (!mask) {
+      canvas.width = width
+      canvas.height = height
+      mask = ctx.createImageData(width, height)
+    }
+    // A quick click lets the outer plume arrive ahead of the returning
+    // colour. Reversing the CSS transition keeps both fronts continuous.
+    // Let the resting surface reach both edges before restoring hover.
+    // Without a pointer over the control there is no second plume to draw.
+    const returning = smooth(clamp((cut - restore) / (1 - restore)))
+    const arrival = cut >= expanded ? front : front + (1 - front) * smooth(clamp(cut / held))
+    if (arrival >= 1) mask.data.fill(255)
+    else if (arrival > 0) paintFront(mask.data, 0.13 + arrival * 1.85, arrival, false)
+    else mask.data.fill(0)
+    if (cut > 0 && cut < expanded) paintFront(mask.data, time, cut / held, true)
+    if (cut >= expanded) {
+      for (let k = 3; k < mask.data.length; k += 4) mask.data[k] *= returning
     }
     ctx.putImageData(mask, 0, 0)
     ctx.globalCompositeOperation = 'source-in'
-    ctx.fillStyle = hover ? style.color : ink
+    ctx.fillStyle = style.color
     ctx.fillRect(0, 0, width, height)
   }
-}
-
-export function hoverLiquid(canvas: HTMLCanvasElement) {
-  const transition = canvas.getAnimations().find(a =>
-    a instanceof CSSTransition && a.transitionProperty === '--button-front')
-  if (!transition) return
-  const draw = paint(canvas)
-  if (!draw) return
-  const style = getComputedStyle(canvas)
-  let previous = -1
-  const update = () => {
-    const front = Number(style.getPropertyValue('--button-front'))
-    if (front === previous || front <= 0 || front >= 1) return
-    previous = front
-    draw(0.17 + front * 1.6, front)
+  const start = () => {
+    update()
+    frame.update(update, true)
   }
-  const stop = () => cancelFrame(update)
-  update()
-  frame.update(update, true)
-  void transition.finished.then(stop, stop)
-}
-
-export function previewLiquid(canvas: HTMLCanvasElement | null) {
-  if (canvas?.closest('[data-sample="active"]')) paint(canvas)?.(0)
-}
-
-export function startLiquid(canvas: HTMLCanvasElement) {
-  const hold = canvas.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === 'button-flow')
-  if (!hold) return
-  const draw = paint(canvas)
-  if (!draw) return
-  const update = () => {
-    if (hold.currentTime !== null) draw(Number(hold.currentTime) / 1000)
-  }
-  const stop = () => {
+  canvas.addEventListener('transitionrun', start)
+  canvas.addEventListener('animationstart', start)
+  if (sample) update()
+  return () => {
     cancelFrame(update)
-    if (!canvas.isConnected || !canvas.closest('[data-sample="active"]')) return
-    // Keep the last moving frame throughout the release, then restore the sample.
-    const drain = canvas.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === 'button-drain')
-    const reset = () => {
-      if (canvas.isConnected && !canvas.getAnimations().some(a => a.playState === 'running')) draw(0)
-    }
-    if (drain) void drain.finished.then(reset, reset)
-    else reset()
+    canvas.removeEventListener('transitionrun', start)
+    canvas.removeEventListener('animationstart', start)
   }
-  update()
-  frame.update(update, true)
-  void hold.finished.then(stop, stop)
 }
