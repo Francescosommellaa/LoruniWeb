@@ -28,6 +28,8 @@ In `#componenti/button` la preview e i confronti importano lo stesso Button. Gli
 
 Per il movimento, la conferma e la sottolineatura di Link eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` e `node scripts/check-button-surface.mjs <percorso-playwright>` con la stessa opzione per il deploy. `node scripts/check-button-wave.mjs <percorso-playwright>` confronta il centro e i bordi nei fotogrammi di passaggio, tenuta e rilascio.
 
+`node scripts/check-button-active.mjs <percorso-playwright>` confronta il movimento interno durante la tenuta, gli Active delle cinque varianti e la pressione reale anche con movimento ridotto. Accetta lo stesso URL opzionale.
+
 Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
 
 `studio/_headers` limita connessioni, indicizzazione e cache. Questi header non sono autenticazione. Trattare HTML, JS, CSS e asset come leggibili da chiunque. I test verificano isolamento e indicatori noti di divulgazione. Controllare anche manualmente i contenuti e i file introdotti a ogni modifica. Non inserire segreti, riferimenti interni o dati di approvazione nel client.

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type ReactElement } from 'react'
 import { Check, Hourglass } from 'lucide-react'
+import { previewLiquid, startLiquid } from './button-liquid'
 import './Button.css'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
@@ -92,7 +93,14 @@ export function Button({
         onClick?.(event)
       }}
     >
-      {wave && <span className="button-wave" ref={surface} aria-hidden="true" />}
+      {wave && <>
+        <span className="button-liquid" aria-hidden="true">
+          <canvas width="1" height="1" ref={previewLiquid} onAnimationStart={event => {
+            if (event.animationName === 'button-flow') startLiquid(event.currentTarget)
+          }} />
+        </span>
+        <span className="button-wave" ref={surface} aria-hidden="true" />
+      </>}
       <span className="button-content">
         {iconPosition !== 'end' && glyph}
         {!only && <span className="button-label">{children}</span>}
