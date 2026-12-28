@@ -9,6 +9,8 @@ import { LinkPage } from './LinkPage'
 import { NavigationLinkPage } from './NavigationLinkPage'
 import { ButtonPage } from './ButtonPage'
 import { TextInputPage } from './TextInputPage'
+import { SelectPage } from './SelectPage'
+import '../src/styles/floating-menu.css'
 import { TextareaPage } from './TextareaPage'
 import { BracePage } from './BracePage'
 import { CursorPage } from './CursorPage'
@@ -148,6 +150,7 @@ const componentPages = [
   { href: '#componenti/link', title: 'Link', page: LinkPage },
   { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
   { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
+  { href: '#componenti/select', title: 'Select', page: SelectPage },
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
   { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
@@ -198,13 +201,13 @@ function SiteSwitcher() {
   return (
     <div className="identity">
       <a href="#panoramica" {...prepare('panoramica')}><Brand variant="wordmark" /></a>
-      <div className="switcher" onBlur={event => {
+      <div className="switcher floating-toggle" onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           menu.current?.hidePopover()
         }
       }}>
-        <button type="button" popoverTarget="destinations">Studio <ChevronDown aria-hidden="true" /></button>
-        <div id="destinations" popover="auto" ref={menu} onClick={event => {
+        <button className="floating-trigger" type="button" popoverTarget="destinations">Studio <ChevronDown className="floating-chevron" aria-hidden="true" /></button>
+        <div className="floating-menu" id="destinations" popover="auto" ref={menu} onClick={event => {
           if (event.target instanceof Element && event.target.closest('a')) menu.current?.hidePopover()
         }}>
           <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>

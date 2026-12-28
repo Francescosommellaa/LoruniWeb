@@ -11,6 +11,10 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
+### Select Sospesa
+
+Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src/styles/floating-menu.css`. Conservare i tempi di apertura, rientro, comparsa delle voci e rotazione del chevron. Misurare il menu ancora inattivo prima del primo fotogramma. Quando si apre verso l’alto invertire l’origine verticale. Quando è più largo del controllo allineare entrambi i bordi al campo all’inizio e alla fine del gesto. Una riapertura durante il rientro riparte dallo stato visibile. La chiusura esclude subito le voci dall’interazione. Verificare anche la riduzione del movimento a menu aperto.
+
 ### Impulso Soft
 
 Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distanza. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
