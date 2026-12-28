@@ -1,10 +1,9 @@
 import './Scia.css'
 
-/** Decorate the text only. The parent link or button owns the interaction. */
-export function Scia({ children, underlined, className = '' }: {
+/** Decorate the text only. The parent link owns the interaction. */
+export function Scia({ children, underlined }: {
   children: string
   underlined?: boolean
-  className?: string
 }) {
-  return <span className={className ? 'scia ' + className : 'scia'} data-underlined={underlined || undefined}>{children}</span>
+  return <span className="scia" data-underlined={underlined || undefined}>{children}</span>
 }

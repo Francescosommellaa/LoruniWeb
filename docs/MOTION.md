@@ -41,9 +41,13 @@ Il 28 dicembre 2026 il titolare ha precisato che la sottolineatura usa il colore
 
 Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambia in corsa. Conservare il contorno del focus e la navigazione al primo tocco. In Panoramica tenere ferme le copertine mentre si muovono i soggetti interni. Nei menu conservare gli indicatori condivisi.
 
+### Link nello Studio
+
+28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Nella navigazione strutturale mantieni una sola freccia anche dopo la visita.
+
 ### Button nello Studio
 
-Al passaggio il comando resta fermo e si muove l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Su Primary e Secondary l’onda copre anche il bordo trasparente durante il passaggio e la pressione. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Scia attraversa la sottolineatura stessa, senza aggiungere un secondo tratto.
+Al passaggio il comando resta fermo e si muove l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Su Primary e Secondary l’onda copre anche il bordo trasparente durante il passaggio e la pressione. Il testo e le icone restano nitidi. Button non ha sottolineatura.
 
 Nel collaudo del 27 dicembre 2026 il titolare ha chiesto le stesse correnti della tenuta anche al passaggio. Il fronte accelera e rallenta con `ease-in-out` in entrambi i versi. L’uscita ripercorre le pieghe verso il centro, anche quando si inverte il gesto a metà. A espansione completa il colore resta uniforme e fermo.
 
@@ -51,7 +55,7 @@ Lo stesso giorno il titolare ha precisato che il passaggio deve evocare il fumo 
 
 Il 27 dicembre 2026 il titolare ha precisato che la pressione fa riemergere il fondo a riposo, anche se trasparente. Se il gesto continua, l’espansione si ferma al 60% della larghezza e il profilo oscilla solo per la durata della pressione. Al rilascio prosegue fino ai bordi. Il clic breve completa lo stesso gesto e non ritarda l’azione. L’uscita anticipata annulla la conferma. L’area attiva deve includere il punto di partenza del gesto.
 
-In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e direzioni differenti, senza ripartire insieme. Il movimento si ferma al rilascio o all’annullamento. I campioni Active sono fermi finché non vengono premuti. Per tutte le varianti verificare che la posizione resti identica a riposo, al passaggio e alla pressione mantenendo centrati testo e icona. Link conserva una sola sottolineatura.
+In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e direzioni differenti, senza ripartire insieme. Il movimento si ferma al rilascio o all’annullamento. I campioni Active sono fermi finché non vengono premuti. Per tutte le varianti verificare che la posizione resti identica a riposo, al passaggio e alla pressione mantenendo centrati testo e icona.
 
 Il 28 dicembre 2026 il titolare ha precisato la sequenza dopo un esito confermato. L’onda del clic raggiunge i bordi e il fondo resta nel colore di riposo finché la spunta è visibile. Ignorare le attivazioni successive senza riavviare la conferma. Solo quando riappare il contenuto, se il puntatore è ancora sul pulsante, far riaffiorare l’hover dal centro senza uno stacco uniforme. Se il puntatore è uscito o il gesto era un tocco senza hover, lasciare il fondo a riposo.
 

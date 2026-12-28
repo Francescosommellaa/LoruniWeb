@@ -2,10 +2,11 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
-import { Scia } from '../src/components/Scia'
+import { Link } from '../src/components/Link'
 import { VisitedLinks } from '../src/components/VisitedLinks'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
+import { LinkPage } from './LinkPage'
 import { ButtonPage } from './ButtonPage'
 import { TextInputPage } from './TextInputPage'
 import { BracePage } from './BracePage'
@@ -104,7 +105,7 @@ function Overview() {
         <div className="hero-copy">
           <h1 id="titolo">Design <em>System</em></h1>
           <p>La guida all’identità visiva di Loruni, dai colori del marchio ai dettagli dell’interfaccia.</p>
-          <a className="action" href="#fondamenti">Esplora i fondamenti <ArrowRight /></a>
+          <Link className="hero-link" href="#fondamenti" icon={ArrowRight}>Esplora i fondamenti</Link>
         </div>
       </div>
       <h2 className="index-title">Fondamenti</h2>
@@ -135,24 +136,31 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
         <h1 id="titolo">{topic.title}</h1>
         <p className="lead">{topic.intro}</p>
         <topic.content />
-        <a className="next" href={link(next.id)} {...prepare(next.id)}><Scia>{next.title}</Scia> <ArrowRight /></a>
+        <Link className="next" href={link(next.id)} {...prepare(next.id)} icon={ArrowRight}>{next.title}</Link>
       </article>
     </div>
   )
 }
+
+const componentPages = [
+  { href: '#componenti/button', title: 'Button', page: ButtonPage },
+  { href: '#componenti/link', title: 'Link', page: LinkPage },
+  { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
+  { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
+  { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
+]
 
 function Components() {
   return (
     <article className="components">
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
-      <a className="next" href="#componenti/button"><Scia>Button</Scia> <ArrowRight /></a>
-      <a className="next" href="#componenti/text-input"><Scia>Text Input</Scia> <ArrowRight /></a>
-      <a className="next" href="#componenti/brace" {...prepare('marchio')}><Scia>Brace</Scia> <ArrowRight /></a>
-      <a className="next" href="#componenti/cursor" {...prepare('cursor')}><Scia>Cursor &amp; Smoke Effect</Scia> <ArrowRight /></a>
+      {componentPages.map(({ href, title, warm }) => (
+        <Link key={href} className="next" href={href} icon={ArrowRight} {...(warm && prepare(warm))}>{title}</Link>
+      ))}
       <h2>Fondamenti correlati</h2>
       {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
-        <a className="next" key={id} href={link(id)}><Scia>{title}</Scia> <ArrowRight /></a>
+        <Link className="next" key={id} href={link(id)} icon={ArrowRight}>{title}</Link>
       )}
     </article>
   )
@@ -233,11 +241,11 @@ export function Studio() {
   const [page, slug] = hash.slice(1).split('/')
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topic = topics.find(item => item.id === slug) ?? topics[0]
-  const buttonPage = hash === '#componenti/button'
-  const textInputPage = hash === '#componenti/text-input'
-  const bracePage = hash === '#componenti/brace'
-  const cursorPage = hash === '#componenti/cursor'
-  const title = textInputPage ? 'Text Input · Componenti' : cursorPage ? 'Cursor & Smoke Effect · Componenti' : buttonPage ? 'Button · Componenti' : bracePage ? 'Brace · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
+  const component = componentPages.find(item => item.href === hash)
+  const Page = component?.page ?? (section === 'Componenti' ? Components : Overview)
+  const title = component ? component.title + ' · Componenti'
+    : section === 'Fondamenti' ? topic.title + ' · Fondamenti'
+    : section === 'Panoramica' ? 'Design System' : section
 
   useLayoutEffect(() => {
     document.title = title + ' · Loruni Studio'
@@ -260,8 +268,7 @@ export function Studio() {
         <SectionNav section={section} />
       </header>
       <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
-        {section === 'Fondamenti' ? <Foundations topic={topic} /> :
-          textInputPage ? <TextInputPage /> : buttonPage ? <ButtonPage /> : bracePage ? <BracePage /> : cursorPage ? <CursorPage /> : section === 'Componenti' ? <Components /> : <Overview />}
+        {section === 'Fondamenti' ? <Foundations topic={topic} /> : <Page />}
       </main>
     </div>
   )

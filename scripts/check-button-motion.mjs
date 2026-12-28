@@ -32,7 +32,7 @@ try {
     await page.waitForTimeout(300)
     const initial = await button.boundingBox()
     if (!touch) {
-      for (const name of ['Primary', 'Secondary', 'Outline', 'Ghost', 'Link']) {
+      for (const name of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
         await page.getByLabel('Variante', { exact: true }).selectOption({ label: name })
         await page.mouse.move(0, 0)
         await page.waitForTimeout(320)

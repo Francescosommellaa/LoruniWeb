@@ -23,15 +23,14 @@ try {
       edge: getComputedStyle(el, '::after').content,
       decoration: [el, content, label].map(n => getComputedStyle(n).textDecorationLine),
       filters: [el, content, label, el.querySelector('svg')].map(n => getComputedStyle(n).filter),
-      line: line.content, lineWidth: parseFloat(line.width), textWidth: label.getBoundingClientRect().width,
-      linePosition: line.backgroundPositionX, fill: getComputedStyle(el).backgroundColor,
+      line: line.content, fill: getComputedStyle(el).backgroundColor,
       gap: el.querySelector('svg').getBoundingClientRect().left - label.getBoundingClientRect().right,
     }
   })
   await button.waitFor()
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(380)
-  for (const name of ['Primary', 'Secondary', 'Outline', 'Ghost', 'Link']) {
+  for (const name of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
     await choose('Variante', name)
     await page.waitForTimeout(360)
     const rest = await frame()
@@ -44,12 +43,9 @@ try {
       assert.equal(item.edge, 'none', name + ' senza linea sul bordo')
       assert.deepEqual(item.filters, ['none', 'none', 'none', 'none'])
       assert.deepEqual(item.decoration, ['none', 'none', 'none'])
-      if (name === 'Link') {
-        assert.notEqual(item.line, 'none')
-        assert.ok(item.lineWidth > 0 && Math.abs(item.lineWidth - item.textWidth) < 1)
-      } else assert.equal(item.line, 'none')
+      assert.equal(item.line, 'none')
     }
-    const key = name === 'Link' ? 'linePosition' : 'fill'
+    const key = 'fill'
     assert.notEqual(mid[key], rest[key], name + ' avvio')
     assert.notEqual(mid[key], end[key], name + ' passaggio progressivo')
     assert.ok(end.gap - rest.gap >= 3.9, name + ' icona finale')
@@ -61,14 +57,14 @@ try {
   await page.waitForTimeout(60)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await button.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
-  assert.notEqual((await frame()).line, 'none')
+  assert.equal((await frame()).line, 'none')
   await choose('Icona', 'Solo icona')
   assert.equal(await button.evaluate(el => getComputedStyle(el.querySelector('.button-glyph'), '::after').content), 'none')
   const sample = page.locator('.button-sizes button').first()
   await sample.click()
   assert.equal(await sample.locator('.lucide-check').count(), 0)
   assert.match(await page.locator('.button-result').innerText(), /Small/)
-  console.log('Superfici, sottolineatura unica e conferma contestuale OK', url)
+  console.log('Superfici, assenza di sottolineatura e conferma contestuale OK', url)
 } finally {
   await browser.close()
   await server?.close()

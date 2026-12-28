@@ -43,23 +43,31 @@ Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo d
 
 Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Usa Earth 300 su chiaro e Vermilion 200 su scuro, con una spunta discreta accanto ai collegamenti isolati e la sottolineatura puntinata nei testi delle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
 
+Nei collegamenti di navigazione con freccia o indicatore proprio, la visita conserva il colore e la descrizione accessibile senza aggiungere una seconda icona. In particolare, il ritorno Componenti in tutte le schede è un unico link con freccia. Conserva la spunta negli esempi espliciti di Visited e sui collegamenti isolati del piè di pagina.
+
 ## Scia
 
 Il 28 dicembre 2026 il titolare ha scelto Scia per i link e ha eliminato il rialzo al passaggio da tutti i pulsanti e collegamenti. L’area attiva e il testo restano fermi. Le icone conservano i propri gesti.
 
 Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il tratto usa il colore del testo a riposo e Border Default. Se il colore cambia al passaggio, indica quello di partenza con `--scia-ink`. Per i link già sottolineati usa `underlined` per conservare il segno a riposo sullo stesso tratto. Mantieni gli indicatori di navigazione e le sottolineature native nei paragrafi delle informative.
 
+## Link
+
+Il 28 dicembre 2026 il titolare ha separato Link da Button. Per raggiungere una destinazione usa Link, un’ancora con href obbligatorio. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
+
+Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il segno di visita dove previsto. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone, senza segno di visita. I link di menu con indicatore comune, le copertine, i marchi, i salti al contenuto e i riferimenti nei paragrafi mantengono le proprie ancore native.
+
 ## Button
 
 Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il 28 dicembre 2026 il titolare ne ha richiesto l’adozione nella landing. Usare Button per menu, galleria e gusti. Conservare le ancore per navigare, il comando delle preferenze e i pulsanti del consenso. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.
 
-- Nella landing `ButtonAnchor` condivide aspetto e onda con `Button`. Contattaci, Esplora i cocktail e Torna in alto restano ancore native, con focus e cronologia del browser.
+- Solo azioni su `<button>`. Le destinazioni appartengono a Link. Nessun controllo interattivo dentro il pulsante.
 - Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px, raggio M. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
-- Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro, Ghost un fondo trasparente e Link testo Earth sottolineato. Link attiva un comando. Per navigare usare un collegamento. Danger è esclusa.
+- Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro e Ghost un fondo trasparente. Danger è esclusa.
 - Su Primary e Secondary il riempimento arriva fino al perimetro anche al passaggio e alla pressione. Nessun filo di colore diverso. Conserva Impulso Soft per il focus visibile e il bordo della variante Outline.
-- Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. Gli altri pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
+- Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. I pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
 - Il 27 dicembre 2026 il titolare ha chiesto un’onda organica sfumata dal centro ai bordi. In pressione riemerge il colore della variante prima del passaggio, compresa la trasparenza. Durante la tenuta l’onda si muove sul posto al 60% della larghezza e al rilascio completa l’espansione. Normale e disabilitato restano invariati.
-- Nella stessa sessione il titolare ha chiesto un movimento meno regolare, con il liquido che si ripiega su se stesso. In Active il contenuto resta centrato nelle cinque varianti. La matrice e il configuratore mostrano un fotogramma della pressione a riposo.
+- Nella stessa sessione il titolare ha chiesto un movimento meno regolare, con il liquido che si ripiega su se stesso. In Active il contenuto resta centrato nelle quattro varianti. La matrice e il configuratore mostrano un fotogramma della pressione a riposo.
 - Focus visibile da tastiera. Disabled è nativo. Loading mantiene nome, ingombro e focus e blocca nuove attivazioni. Il tipo predefinito è button. Usa `confirmed` solo dopo un esito positivo noto all’interfaccia. Il clic da solo non dimostra l’esito di un’operazione.
 - Il 28 dicembre 2026 il titolare ha confermato il blocco del singolo comando mentre mostra la spunta. Conserva nome e focus. Riattiva il comando quando termina la conferma, che nello Studio dura 900 ms. I comandi senza conferma restano ripetibili.
 - In Loading il titolare ha scelto uno shaker da cocktail. Occupa lo stesso spazio dell’icona della taglia corrente e usa il colore del testo. Resta decorativo e il pulsante conserva il proprio nome.

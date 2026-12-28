@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
-import { Button, ButtonAnchor } from './components/Button'
-import { Scia } from './components/Scia'
+import { Button } from './components/Button'
+import { Link } from './components/Link'
 import { Cursor } from './components/cursor/Cursor'
 import { SmokeEffect } from './components/cursor/SmokeEffect'
 import { SiteFooter } from './components/SiteFooter'
@@ -99,8 +99,8 @@ function Navigation() {
       >
         <a href="#bar">Il bar</a>
         <a href="#cocktail">I cocktail</a>
-        <ButtonAnchor className="bar-contact" href="#contatti" variant="secondary"
-          icon={<ArrowUpRight />} iconPosition="end">Contattaci</ButtonAnchor>
+        <Link className="bar-contact" href="#contatti" surface="secondary"
+          icon={ArrowUpRight} iconPosition="end">Contattaci</Link>
         <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
       </nav>
     </header>
@@ -221,12 +221,12 @@ export default function Home() {
                 <em data-enter>Serate leggere<span>.</span></em>
               </h1>
               <div data-enter>
-                <ButtonAnchor className="bar-cta" href="#cocktail" variant="primary"
-                  icon={<ArrowDownRight />} iconPosition="end">Esplora i cocktail</ButtonAnchor>
+                <Link className="bar-cta" href="#cocktail" surface="primary"
+                  icon={ArrowDownRight} iconPosition="end">Esplora i cocktail</Link>
               </div>
             </div>
             <div className="bar-bottom">
-              <a className="bar-scroll" href="#bar"><ArrowDown /> <Scia>Scorri</Scia></a>
+              <Link className="bar-scroll" href="#bar" icon={ArrowDown} iconPosition="start">Scorri</Link>
               <Gallery />
             </div>
           </div>
@@ -240,7 +240,7 @@ export default function Home() {
                 Ci piace misurare un cocktail al millilitro e perdere il conto delle ore a chiacchierare.
                 Che tu sappia già cosa bere o abbia solo voglia di sederti, da Loruni c’è posto per te.
               </p>
-              <a className="bar-link" href="#cocktail"><Scia underlined>Scegli il tuo gusto</Scia> <ArrowDown /></a>
+              <Link className="bar-link" href="#cocktail" underlined icon={ArrowDown}>Scegli il tuo gusto</Link>
             </div>
           </section>
           <Cocktails />
@@ -248,11 +248,9 @@ export default function Home() {
             <SmokeEffect />
             <Brand tone="paper" variant="icon" decorative />
             <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
-            <a className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`}>
-              <Scia underlined>{legalConfig.controller.privacyEmail}</Scia> <ArrowUpRight />
-            </a>
-            <ButtonAnchor className="bar-top" href="#inizio" aria-label="Torna in alto"
-              variant="secondary" icon={<ArrowUp />} iconPosition="only" />
+            <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={ArrowUpRight}>{legalConfig.controller.privacyEmail}</Link>
+            <Link className="bar-top" href="#inizio" aria-label="Torna in alto"
+              surface="secondary" icon={ArrowUp} iconPosition="only" />
           </section>
         </main>
       </div>
