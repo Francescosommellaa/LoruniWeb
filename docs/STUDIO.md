@@ -86,7 +86,7 @@ Dopo la build esegui `node scripts/check-radio.mjs <percorso-playwright>` e la p
 
 ## Switch
 
-In `#componenti/switch` prova le quattro misure su entrambi i fondi. Passa sulla riga in Off e On, poi esci. Il tratto anticipa la direzione di 1 px e rientra. Premi sul testo e sulla capsula. Solo il cursore si comprime e rimbalza come nello Slider. Inverti la direzione prima dell’arrivo e confronta i tratti orizzontale e verticale. Usa Tab e Spazio. In Preferenze verifica che solo gli interruttori attivi e disponibili entrino nel modulo. Ripristina riporta Avvisi su Off e Suoni su On. La prova è locale.
+In `#componenti/switch` prova le quattro misure su entrambi i fondi. Passa sulla riga in Off e On, poi esci. Il tratto ruota di 18° verso la prossima posizione e rientra. Controlla che il suo centro e il cursore restino fermi. Premi sul testo e sulla capsula. Solo il cursore si comprime e rimbalza come nello Slider. Inverti la direzione prima dell’arrivo e confronta i tratti orizzontale e verticale. Usa Tab e Spazio. In Preferenze verifica che solo gli interruttori attivi e disponibili entrino nel modulo. Ripristina riporta Avvisi su Off e Suoni su On. La prova è locale.
 
 Dopo la build esegui `node scripts/check-switch.mjs <percorso-playwright>` a 1440, 390 e 320 px. Controlla l’inversione durante la corsa, il cambio della preferenza di movimento, il focus, i colori forzati e i valori del modulo. Ripeti le verifiche di Checkbox e Radio Button. Con `node scripts/check-disabled-colors.mjs <percorso-playwright>` confronta entrambi gli stati bloccati con quelli disponibili. Verifica le [soglie dello Switch](../DESIGN.md#switch-scatto), i neutri di bordo, fondo, cursore, tratto ed etichetta e l’assenza di variazioni durante la pressione.
 
