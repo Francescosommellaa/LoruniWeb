@@ -33,6 +33,10 @@ Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del 
 
 28 dicembre 2026 · Stessa pressione al 91% e stesso assestamento elastico di Checkbox e Radio Button. Nello Switch la corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms raggiungono il picco al 58% del tempo e rientrano insieme con ease-in-out. Alla rapida inversione riparti dalla posizione visibile e proporziona il superamento alla corsa rimasta. Etichetta e descrizione restano ferme. Con movimento ridotto mostra subito posizione e orientamento finali anche cambiando preferenza durante lo scatto. Nessun replay al ripristino.
 
+### Slider Superficie
+
+28 dicembre 2026 · Al passaggio schiarisci lievemente il riempimento. Comprimi il cursore al 91% in pressione, allargalo durante il trascinamento e riusa il rimbalzo della Checkbox al rilascio. Una nuova pressione interrompe l’assestamento. Posizione, lunghezza del riempimento e valore cambiano insieme senza transizioni, anche invertendo direzione. Impulso Soft resta sul controllo nativo. Con movimento ridotto annulla la deformazione e il rimbalzo senza ripeterli al ripristino.
+
 ### Brace
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Presa nativa, indicatore e scia, sia neutra sia percorsa, passano insieme da 3 a 6 px (un quarto e metà di Spacing 12). Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.

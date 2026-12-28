@@ -3,6 +3,7 @@ import { Link } from '../src/components/Link'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { RadioButton, RadioGroup } from '../src/components/RadioButton'
 import { Switch } from '../src/components/Switch'
+import { Slider } from '../src/components/Slider'
 
 const wrong = { href: '/note', children: 'Note', role: 'button' }
 const state = { href: '/note', children: 'Note', loading: true }
@@ -44,4 +45,12 @@ const state = { href: '/note', children: 'Note', loading: true }
   <Switch label="Avvisi" invalid />
   {/* @ts-expect-error no loading state */}
   <Switch label="Avvisi" loading />
+  <Slider label="Temperatura" min={-10} max={10} step={0.1} defaultValue={-2.5}
+    marks={[-10, 0, 10]} onValueCommit={n => n.toFixed(1)} form="preferenze" />
+  {/* @ts-expect-error a single numeric value */}
+  <Slider label="Volume" value={[1, 2]} />
+  {/* @ts-expect-error no mixed state */}
+  <Slider label="Volume" indeterminate />
+  {/* @ts-expect-error no loading state */}
+  <Slider label="Volume" loading />
 </>

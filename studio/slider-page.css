@@ -1,0 +1,24 @@
+.slider-sizes, .slider-extra {
+  display: grid;
+  gap: var(--dimensions-spacing-12);
+}
+.slider-examples :is(form, .slider-extra) {
+  border-top: var(--dimensions-border-default) solid color-mix(in srgb, currentColor 18%, transparent);
+  padding-top: var(--dimensions-spacing-20);
+}
+.slider-examples .select-example { gap: var(--dimensions-spacing-16); }
+.slider-examples h3 {
+  margin: 0;
+  font: var(--font-ui-label-l);
+}
+.slider-examples .slider-confirmed {
+  display: flex;
+  gap: var(--dimensions-spacing-4);
+  color: inherit;
+  margin: var(--dimensions-spacing-8) 0 0;
+  font: var(--font-ui-body-s);
+}
+.slider-examples output {
+  min-height: 1lh;
+  font: var(--font-ui-label-m);
+}

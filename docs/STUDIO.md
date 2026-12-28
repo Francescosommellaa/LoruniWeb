@@ -74,6 +74,12 @@ In `#componenti/switch` prova le quattro misure su entrambi i fondi. Premi sul t
 
 Dopo la build esegui `node scripts/check-switch.mjs <percorso-playwright>` a 1440, 390 e 320 px. Controlla l’inversione durante la corsa, il cambio della preferenza di movimento, il focus, i colori forzati e i valori del modulo. Ripeti le verifiche di Checkbox e Radio Button. Con `node scripts/check-disabled-colors.mjs <percorso-playwright>` confronta entrambe le posizioni bloccate con la Checkbox e controlla che i colori restino invariati durante la pressione.
 
+## Slider
+
+In `#componenti/slider` confronta le quattro tracce e i due fondi. Prova pressione, trascinamento con inversione e rilascio. In Intensità confronta il dato corrente con l’ultima conferma anche tenendo una freccia premuta. Temperatura va da −10 a 10 °C a passi di 0,1. Verifica esclude Volume. Ripristina riporta i due valori iniziali. Luce ambiente è continua, senza numero a lato.
+
+Dopo la build esegui `node scripts/check-slider.mjs <percorso-playwright>` in Chrome a 1440, 390 e 320 px sui due fondi. La prova confronta le coordinate durante il gesto, le unità, il focus, gli estremi, i valori del modulo e la riduzione del movimento. Il tocco è emulato. Completa sul dispositivo con lettore di schermo e tocco fisico.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.
