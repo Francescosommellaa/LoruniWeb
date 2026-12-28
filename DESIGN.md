@@ -64,6 +64,14 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 - Il 28 dicembre 2026 il titolare ha confermato il blocco del singolo comando mentre mostra la spunta. Conserva nome e focus. Riattiva il comando quando termina la conferma, che nello Studio dura 900 ms. I comandi senza conferma restano ripetibili.
 - In Loading il titolare ha scelto uno shaker da cocktail. Occupa lo stesso spazio dell’icona della taglia corrente e usa il colore del testo. Resta decorativo e il pulsante conserva il proprio nome.
 
+## Field e Text Input
+
+Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
+
+- `TextInput` supporta text, email, password, tel, url e search. Arimo Body M, Radius M, Spacing 12 ai lati. Small, Medium e Large usano Control Height compact, default e touch. Large è il valore iniziale per i moduli pubblici. Su chiaro usa Surface Subtle, su scuro un neutro appena più chiaro di Brand Dominant. Il bordo è trasparente a riposo e neutro al passaggio.
+- Il contenuto e il completamento automatico non certificano la validità. Mostra Error o Success solo con un messaggio e un esito esplicito. Mantieni l’esito leggibile anche al passaggio e al focus. La sola lettura permette selezione e copia. Disabled esclude le azioni. Clear è facoltativo e disponibile solo con testo modificabile. Mostra e nascondi agiscono sullo stesso input password.
+- Usa Impulso Soft sull’intera superficie nativa, Cursor Text nelle aree Cursor e la tinta condivisa di Nebbia nei browser compatibili. Il browser gestisce selezione, compilazione e colori forzati. Nessun movimento aggiuntivo. Le prove dello Studio restano locali alla pagina, senza invio, persistenza o modulo sulla landing.
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

@@ -1,0 +1,42 @@
+.loruni-field {
+  --field-ink: var(--colori-semantici-ui-text-primary);
+  --field-secondary: var(--colori-semantici-ui-text-secondary);
+  --field-muted: var(--colori-semantici-ui-text-muted);
+  --field-fill: var(--colori-semantici-ui-surface-subtle);
+  --field-hover: var(--colori-semantici-ui-border-subtle);
+  --field-error: var(--colori-semantici-ui-status-error-foreground);
+  --field-success: var(--colori-semantici-ui-status-success-foreground);
+  color-scheme: light;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dimensions-spacing-8);
+  min-width: 0;
+  color: var(--field-ink);
+  font: var(--font-ui-body-s);
+  overflow-wrap: anywhere;
+}
+.loruni-field[data-surface="dark"] {
+  --field-ink: var(--colori-semantici-ui-text-inverse);
+  --field-secondary: var(--colori-semantici-brand-surface);
+  --field-muted: var(--colori-semantici-ui-border-subtle);
+  --field-fill: color-mix(in srgb, var(--colori-semantici-brand-dominant), var(--colori-semantici-ui-text-secondary));
+  --field-hover: var(--colori-semantici-ui-border-control);
+  --field-error: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 75%, var(--colori-semantici-ui-status-error-foreground));
+  --field-success: color-mix(in srgb, var(--colori-semantici-ui-status-success-background) 75%, var(--colori-semantici-ui-status-success-foreground));
+  color-scheme: dark;
+}
+.loruni-field[data-validation="error"] { --field-status: var(--field-error); }
+.loruni-field[data-validation="success"] { --field-status: var(--field-success); }
+.field-label { font: var(--font-ui-label-m); }
+.field-hint { color: var(--field-secondary); }
+.field-status {
+  min-height: 1lh;
+  display: flex;
+  gap: var(--dimensions-spacing-4);
+  color: var(--field-status);
+}
+.field-status svg {
+  flex: none;
+  width: var(--dimensions-icon-s);
+  height: 1lh;
+}

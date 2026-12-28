@@ -1,0 +1,98 @@
+.text-input {
+  --height: var(--dimensions-control-height-touch);
+  --icon: var(--dimensions-icon-l);
+  --inset: var(--dimensions-spacing-12);
+  --gap-icon: calc(var(--icon) + var(--dimensions-spacing-8));
+  --start: var(--dimensions-spacing-0);
+  --end: var(--dimensions-spacing-0);
+  --clear: var(--dimensions-spacing-0);
+  --reveal: var(--dimensions-spacing-0);
+  position: relative;
+  color: var(--field-secondary);
+}
+.text-input[data-size="medium"] {
+  --height: var(--dimensions-control-height-default);
+  --icon: var(--dimensions-icon-m);
+}
+.text-input[data-size="small"] {
+  --height: var(--dimensions-control-height-compact);
+  --icon: var(--dimensions-icon-s);
+}
+.text-input:has(.text-input-start) { --start: var(--gap-icon); }
+.text-input:has(.text-input-end span) { --end: var(--gap-icon); }
+.text-input:has(.text-input-clear) { --clear: var(--height); }
+.text-input:has(button:not(.text-input-clear)) { --reveal: var(--height); }
+
+.text-input input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--height);
+  padding-block: 0;
+  padding-inline: calc(var(--inset) + var(--start)) calc(var(--inset) + var(--end) + var(--clear) + var(--reveal));
+  appearance: none;
+  border: var(--dimensions-border-default) solid var(--field-status, transparent);
+  border-radius: var(--dimensions-radius-m);
+  background: var(--field-fill);
+  font: var(--font-ui-body-m);
+  color: var(--field-ink);
+}
+.text-input input::placeholder {
+  color: color-mix(in srgb, var(--field-muted), var(--field-secondary));
+  opacity: 1;
+}
+.text-input input:read-only { color: var(--field-secondary); }
+.text-input input:disabled {
+  color: var(--field-muted);
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  background: color-mix(in srgb, var(--field-fill) 60%, transparent);
+}
+.text-input input:autofill { color: FieldText; background: Field; }
+.text-input input::-ms-reveal { display: none; }
+.text-input:has(.text-input-clear) input::-webkit-search-cancel-button { display: none; }
+
+/* The native element owns the entire surface, including its focus outline. */
+.text-input-start, .text-input-end {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.text-input-start { inset-inline-start: var(--inset); }
+.text-input-end { inset-inline-end: 0; }
+.text-input-end span { margin-inline-end: var(--inset); }
+.text-input svg { display: block; width: var(--icon); height: var(--icon); }
+.text-input button {
+  pointer-events: auto;
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+  width: var(--height);
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: var(--dimensions-radius-m);
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.text-input button:disabled,
+.text-input input:is(:placeholder-shown, :read-only) ~ .text-input-end .text-input-clear {
+  visibility: hidden;
+}
+@media (hover: hover) {
+  .text-input:hover input:read-write { border-color: var(--field-status, var(--field-hover)); }
+  .text-input button:hover { color: var(--field-ink); }
+}
+/* Cursor already targets text and search. Extend its Text state to the other native types. */
+[data-cursor] .text-input input:where(:enabled:not(:active, [type="text"], [type="search"])) {
+  --gesture: text;
+  cursor: var(--cursor-text), text;
+}
+@media (forced-colors: active) {
+  .text-input input { border-color: FieldText; }
+  .text-input input:disabled { border-color: GrayText; color: GrayText; }
+}

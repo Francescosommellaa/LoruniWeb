@@ -7,6 +7,7 @@ import { VisitedLinks } from '../src/components/VisitedLinks'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
 import { ButtonPage } from './ButtonPage'
+import { TextInputPage } from './TextInputPage'
 import { BracePage } from './BracePage'
 import { CursorPage } from './CursorPage'
 
@@ -146,6 +147,7 @@ function Components() {
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
       <a className="next" href="#componenti/button"><Scia>Button</Scia> <ArrowRight /></a>
+      <a className="next" href="#componenti/text-input"><Scia>Text Input</Scia> <ArrowRight /></a>
       <a className="next" href="#componenti/brace" {...prepare('marchio')}><Scia>Brace</Scia> <ArrowRight /></a>
       <a className="next" href="#componenti/cursor" {...prepare('cursor')}><Scia>Cursor &amp; Smoke Effect</Scia> <ArrowRight /></a>
       <h2>Fondamenti correlati</h2>
@@ -232,9 +234,10 @@ export function Studio() {
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topic = topics.find(item => item.id === slug) ?? topics[0]
   const buttonPage = hash === '#componenti/button'
+  const textInputPage = hash === '#componenti/text-input'
   const bracePage = hash === '#componenti/brace'
   const cursorPage = hash === '#componenti/cursor'
-  const title = cursorPage ? 'Cursor & Smoke Effect · Componenti' : buttonPage ? 'Button · Componenti' : bracePage ? 'Brace · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
+  const title = textInputPage ? 'Text Input · Componenti' : cursorPage ? 'Cursor & Smoke Effect · Componenti' : buttonPage ? 'Button · Componenti' : bracePage ? 'Brace · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
 
   useLayoutEffect(() => {
     document.title = title + ' · Loruni Studio'
@@ -258,7 +261,7 @@ export function Studio() {
       </header>
       <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
         {section === 'Fondamenti' ? <Foundations topic={topic} /> :
-          buttonPage ? <ButtonPage /> : bracePage ? <BracePage /> : cursorPage ? <CursorPage /> : section === 'Componenti' ? <Components /> : <Overview />}
+          textInputPage ? <TextInputPage /> : buttonPage ? <ButtonPage /> : bracePage ? <BracePage /> : cursorPage ? <CursorPage /> : section === 'Componenti' ? <Components /> : <Overview />}
       </main>
     </div>
   )
