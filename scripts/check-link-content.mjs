@@ -32,10 +32,14 @@ try {
         assert.equal(await item.locator('svg').getAttribute('aria-hidden'), 'true')
       }
     }
+    await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+    await page.getByLabel('Sottolineatura a riposo').scrollIntoViewIfNeeded()
     const before = await first.boundingBox()
+    const unchanged = box => assert.deepEqual(box, before)
+    assert.throws(() => unchanged({ ...before, y: before.y + 1 }), assert.AssertionError)
     await page.getByLabel('Sottolineatura a riposo').check()
     assert.equal(await first.locator('.scia[data-underlined]').count(), 1)
-    assert.deepEqual(await first.boundingBox(), before)
+    unchanged(await first.boundingBox())
     const inline = page.locator('.link-copy a')
     assert.ok(await inline.evaluate((el, narrow) => {
       const label = el.querySelector('.scia')
