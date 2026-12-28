@@ -11,7 +11,7 @@ export type SelectGroup = { label: string, options: readonly SelectOption[] }
 
 export function SelectOptions({ options, selected, active, ids, choose, message, renderLabel }: {
   options: readonly (SelectOption | SelectGroup)[]
-  selected?: SelectOption
+  selected?: SelectOption | ReadonlySet<string>
   active?: SelectOption
   ids: Map<SelectOption, string>
   choose: (value: string) => void
@@ -19,7 +19,7 @@ export function SelectOptions({ options, selected, active, ids, choose, message,
   renderLabel?: (label: string) => ReactNode
 }) {
   function option(item: SelectOption) {
-    const checked = selected?.value === item.value
+    const checked = selected && !('value' in selected) ? selected.has(item.value) : selected?.value === item.value
     return <div key={item.value} id={ids.get(item)} role="option" aria-selected={checked}
       aria-label={renderLabel ? item.label : undefined}
       aria-disabled={item.disabled || undefined} data-current={active === item || undefined}

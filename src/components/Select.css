@@ -85,7 +85,8 @@
   box-sizing: border-box;
   margin: 0;
   width: max-content;
-  max-height: min(var(--available, 100dvh), calc(8 * var(--dimensions-control-height-touch) + 2 * var(--gap)));
+  --menu-limit: calc(8 * var(--dimensions-control-height-touch) + 2 * var(--gap));
+  max-height: min(var(--available, 100dvh), var(--menu-limit));
   overflow: auto;
   overscroll-behavior: contain;
   color-scheme: light;

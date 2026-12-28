@@ -123,3 +123,29 @@ test('il colore di visita resta confinato ai riferimenti di contenuto', () => {
     assert.ok(allowed(file.replaceAll('\\', '/'), read(file)), file)
   }
 })
+
+test('MultiSelect non può essere annidato in un comando o collegamento', async () => {
+  const { audit } = await import('./control-audit.mjs')
+  for (const source of ['<Button><MultiSelect/></Button>', '<Link href="/"><MultiSelect/></Link>']) {
+    assert.ok(audit({ 'view.tsx': source }).length, source)
+  }
+})
+
+test('MultiSelect deduplica le chiavi tra gruppi e conserva i valori fuori pagina nel modulo', async t => {
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { MultiSelect } = await vite.ssrLoadModule('/src/components/MultiSelect.tsx')
+  const item = { value: 'a', label: 'Ananas' }
+  for (const prop of ['value', 'defaultValue']) {
+    const html = renderToStaticMarkup(element(MultiSelect, {
+      label: 'Frutta', name: 'frutta', [prop]: ['a', 'b', 'a', ''],
+      options: [item, { label: 'Altre', options: [item, { value: 'c', label: 'Ciliegia' }] }],
+      maxSelected: 2, open: true,
+    }))
+    assert.equal(html.match(/role="option"/g)?.length, 2)
+    assert.equal(html.match(/<option /g)?.length, 2)
+    assert.match(html, /<option value="a" selected="">Ananas<\/option>/)
+    assert.match(html, /<option value="b" selected="">b<\/option>/)
+    assert.match(html, /aria-label="Ciliegia" aria-disabled="true"/)
+  }
+})
