@@ -24,8 +24,9 @@ export function BracePage() {
               <Brace surface={surface} label={'Varianti del marchio · ' + title}>
                 <ul>
                   {markVariants.map(variant => (
-                    <li key={variant} aria-label={variants[variant]}>
+                    <li key={variant}>
                       <Brand tone={tone} variant={variant} />
+                      <span>{variants[variant]}</span>
                     </li>
                   ))}
                 </ul>
@@ -34,6 +35,8 @@ export function BracePage() {
           </section>
         ))}
       </div>
+      <h2>Selezione del testo</h2>
+      <p>Seleziona una didascalia e scorri la galleria. Il velo di Nebbia si ferma al bordo e ricompare quando riporti il testo in vista.</p>
       <h2>Una presa più ampia</h2>
       <p>Passa sulla barra e trascina l’indicatore. Il segno si allarga senza spostare le immagini. Con il movimento ridotto lo spessore cambia subito.</p>
       <h2>Scorrimento nativo</h2>

@@ -1,6 +1,23 @@
 import { useLayoutEffect } from 'react'
 import './Nebbia.css'
 
+function scrollport(el: HTMLElement) {
+  const bounds = el.getBoundingClientRect()
+  const left = bounds.left + el.clientLeft
+  const top = bounds.top + el.clientTop
+  const radius = Math.max(0, parseFloat(getComputedStyle(el).borderTopLeftRadius) - el.clientTop)
+  return { left, top, right: left + el.clientWidth, bottom: top + el.clientHeight, radius }
+}
+
+// Clip after blur. Keep the original line ends, even when only a sliver is
+// visible. The moving edge is centred on its endpoint by translateX(-50%).
+function clipPath(clip: ReturnType<typeof scrollport> | undefined, rect: DOMRect, edge?: number) {
+  if (!clip) return 'none'
+  const left = edge === undefined ? (clip.left - rect.left) + 'px' : `calc(50% + ${clip.left - edge}px)`
+  const right = edge === undefined ? (rect.right - clip.right) + 'px' : `calc(50% + ${edge - clip.right}px)`
+  return `inset(${clip.top - rect.top}px ${right} ${rect.bottom - clip.bottom}px ${left} round ${clip.radius}px)`
+}
+
 // Element rectangles include entire panels and images. Measure only selected
 // text fragments, keeping the browser's own wrapping and selection direction.
 function fragments(range: Range) {
@@ -8,6 +25,7 @@ function fragments(range: Range) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   const part = document.createRange()
   const boxes = []
+  const ports = new Map<HTMLElement, ReturnType<typeof scrollport>>()
   for (let node: Node | null = root; node; node = walker.nextNode()) {
     if (node.nodeType !== Node.TEXT_NODE || !range.intersectsNode(node)) continue
     const parent = node.parentElement!
@@ -18,9 +36,14 @@ function fragments(range: Range) {
     const style = getComputedStyle(parent)
     if (style.userSelect === 'none' || style.visibility !== 'visible') continue
     const dark = style.getPropertyValue('--nebbia-surface').trim() === 'dark'
+    const area = parent.closest<HTMLElement>('.brace')
+    if (area && !ports.has(area)) ports.set(area, scrollport(area))
+    const clip = area ? ports.get(area) : undefined
     for (const rect of part.getClientRects()) {
+      if (clip && (rect.bottom <= clip.top || rect.top >= clip.bottom ||
+          rect.right <= clip.left || rect.left >= clip.right)) continue
       if (rect.width && rect.height && rect.bottom > 0 && rect.top < innerHeight &&
-          rect.right > 0 && rect.left < innerWidth) boxes.push({ rect, dark })
+          rect.right > 0 && rect.left < innerWidth) boxes.push({ rect, dark, clip })
     }
   }
   return boxes
@@ -75,16 +98,19 @@ function install() {
     const boxes = fragments(range)
     if (!boxes.length) return clear()
     const reverse = selection.anchorNode === range.endContainer && selection.anchorOffset === range.endOffset
-    const { rect: edge, dark: darkEdge } = reverse ? boxes[0] : boxes[boxes.length - 1]
-    for (const [index, { rect, dark }] of boxes.entries()) {
+    const { rect: edge, dark: darkEdge, clip: edgeClip } = reverse ? boxes[0] : boxes[boxes.length - 1]
+    for (const [index, { rect, dark, clip }] of boxes.entries()) {
       const box = (layer.children.item(index) as HTMLElement | null) ?? layer.appendChild(document.createElement('i'))
       box.toggleAttribute('data-dark', dark)
       box.style.transform = `translate(${rect.left}px, ${rect.top}px)`
       box.style.width = rect.width + 'px'
       box.style.height = rect.height + 'px'
+      box.style.clipPath = clipPath(clip, rect)
     }
     while (layer.childElementCount > boxes.length) layer.lastElementChild!.remove()
-    layer.style.setProperty('--edge-x', (reverse ? edge.left : edge.right) + 'px')
+    const edgeX = reverse ? edge.left : edge.right
+    layer.style.setProperty('--edge-clip', clipPath(edgeClip, edge, edgeX))
+    layer.style.setProperty('--edge-x', edgeX + 'px')
     layer.style.setProperty('--edge-y', edge.top + 'px')
     layer.style.setProperty('--edge-height', edge.height + 'px')
     layer.toggleAttribute('data-dark', darkEdge)
