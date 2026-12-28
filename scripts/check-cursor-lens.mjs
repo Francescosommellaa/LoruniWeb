@@ -9,6 +9,14 @@ const server = process.argv[3] ? null : await preview({
 })
 const url = (process.argv[3] || 'http://127.0.0.1:4199/') + '#componenti/cursor'
 
+// Only Eclissi can round the gradient channels differently between paints.
+function matchesEclipse(a, b) {
+  return a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= (i % 4 === 3 ? 0 : 2))
+}
+assert.ok(matchesEclipse([10, 10, 10, 255], [8, 12, 10, 255]))
+assert.ok(!matchesEclipse([10, 10, 10, 255], [10, 10, 13, 255]))
+assert.ok(!matchesEclipse([10, 10, 10, 255], [10, 10, 10, 254]))
+
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   const errors = []
@@ -35,7 +43,14 @@ try {
   await page.mouse.move(x, y)
   await page.waitForTimeout(250)
   const after = await snapshot()
-  assert.ok(before.equals(after), 'I pixel di Eclissi devono restare identici al passaggio')
+  assert.equal(await stage.getAttribute('data-scene'), 'Eclissi')
+  const [base, active] = await page.evaluate(async list => Promise.all(list.map(async bytes => {
+    const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
+    const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')
+    ctx.drawImage(bitmap, 0, 0)
+    return Array.from(ctx.getImageData(0, 0, bitmap.width, bitmap.height).data)
+  })), [Array.from(before), Array.from(after)])
+  assert.ok(matchesEclipse(base, active), 'Rifrazione o variazione oltre il limite su Eclissi')
   assert.equal(await lens.count(), 0)
   assert.equal(await page.locator('.cursor-optics, feDisplacementMap').count(), 0)
   // Browser screenshots omit the native cursor. Inspect the element under the pointer.
