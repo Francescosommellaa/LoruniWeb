@@ -32,6 +32,11 @@ function refract(lens: HTMLElement, map: SVGFEDisplacementMapElement) {
     last = 0
     lens.hidden = true
   }
+  // Rasterize the filter during entry. A real gesture takes over immediately.
+  lens.hidden = false
+  const warmup = window.setTimeout(() => {
+    if (!last) lens.hidden = true
+  }, 210)
   const stop = track(host, event => {
     const rect = host.getBoundingClientRect()
     const left = event.clientX - rect.left
@@ -56,6 +61,7 @@ function refract(lens: HTMLElement, map: SVGFEDisplacementMapElement) {
   window.addEventListener('scroll', hide, { ...options, capture: true })
   window.addEventListener('resize', hide, options)
   return () => {
+    window.clearTimeout(warmup)
     events.abort()
     stop()
     cancelFrame(settle)
@@ -73,13 +79,12 @@ function Lens() {
         <filter id={id} x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
           {/* Crossed red/green ramps displace the real backdrop toward the centre.
               Only the map is softened. SourceGraphic stays sharp. */}
-          <feFlood x="0%" y="0%" width="50%" height="100%" floodColor="red" />
-          <feGaussianBlur stdDeviation="10 0" edgeMode="duplicate" result="horizontal" />
-          <feFlood x="0%" y="0%" width="100%" height="50%" floodColor="lime" />
-          <feGaussianBlur stdDeviation="0 10" edgeMode="duplicate" result="vertical" />
+          <feFlood x="0%" y="0%" width="50%" height="100%" floodColor="red" result="horizontal" />
+          <feFlood x="0%" y="0%" width="100%" height="50%" floodColor="lime" result="vertical" />
           <feBlend in="horizontal" in2="vertical" mode="screen" result="axes" />
           <feFlood floodColor="black" />
-          <feBlend in="axes" mode="screen" result="map" />
+          <feBlend in="axes" mode="screen" />
+          <feGaussianBlur stdDeviation="10" edgeMode="duplicate" result="map" />
           <feDisplacementMap in="SourceGraphic" in2="map" scale="11" xChannelSelector="R" yChannelSelector="G" ref={map} />
         </filter>
       </defs>

@@ -45,6 +45,7 @@
   z-index: 4;
   mask-image: radial-gradient(circle var(--radius), black 42%, transparent 100%);
 }
+.cursor-lens:not([data-gesture]) { opacity: .004; }
 .cursor-lens:is([data-gesture="rest"], [data-gesture="disabled"]) { --radius: 11px; }
 .cursor-lens[data-gesture="image"] { --radius: 12px; }
 .cursor-lens[data-gesture="press"] { --radius: 8px; }
