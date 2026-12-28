@@ -73,6 +73,8 @@ export function buttonLiquid(canvas: HTMLCanvasElement | null) {
     if (!animations.some(a => a.playState === 'running' || a instanceof CSSTransition)) cancelFrame(update)
     const front = Number(style.getPropertyValue('--button-front'))
     const cut = Number(style.getPropertyValue('--button-cut'))
+    // At transitionrun the canvas can still be blank, before the first mask.
+    if (!mask && !cut && !front) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     if (!cut && !front) {
