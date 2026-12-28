@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { Cursor } from './Cursor'
 import { SmokeEffect } from './SmokeEffect'
@@ -31,9 +31,9 @@ export function CursorPage() {
       <p className="lead" role="status">{available
         ? 'Muovi il mouse sulla scena e cambia direzione. Scegli Originale per confrontare il risultato.'
         : 'Gli effetti sono disattivati su questo dispositivo. Puoi comunque cambiare scena.'}</p>
-      <div className="smoke-lab">
-        <Cursor className="smoke-stage" data-scene={scenes[scene]} enabled={active && cursor}>
-          <SmokeArtwork scene={scenes[scene]} />
+      <Cursor className="smoke-lab" enabled={active && cursor}>
+        <div className="smoke-stage" data-scene={scenes[scene]}>
+          <div className="scene-image" data-image={scene < 2 || undefined}><SmokeArtwork scene={scenes[scene]} /></div>
           {active && <SmokeEffect settings={settings} />}
           <div className="scene-title" aria-live="polite" aria-atomic="true">
             <span>0{scene + 1} / 04</span>
@@ -45,7 +45,7 @@ export function CursorPage() {
             <Button icon={<ArrowRight />} iconPosition="end" size="large"
               onClick={() => setScene(i => (i + 1) % scenes.length)}>Cambia scena</Button>
           </div>
-        </Cursor>
+        </div>
         <div className="smoke-settings">
           <div className="smoke-row">
             <h2>Vortice</h2>
@@ -54,12 +54,12 @@ export function CursorPage() {
           </div>
           <fieldset disabled={!active}>
             {controls.map(([key, label, min, max, step, unit]) =>
-              <label className="smoke-range" key={key}>
-                <span className="smoke-row">{label}<span aria-hidden="true">{settings[key]}{unit}</span></span>
-                <input type="range" min={min} max={max} step={step} value={settings[key]}
+              <div className="smoke-range" key={key}>
+                <span className="smoke-row"><label htmlFor={key}>{label}</label><span aria-hidden="true">{settings[key]}{unit}</span></span>
+                <input id={key} type="range" min={min} max={max} step={step} value={settings[key]}
                   aria-valuetext={settings[key] + unit}
                   onChange={event => setSettings({ ...settings, [key]: event.target.valueAsNumber })} />
-              </label>)}
+              </div>)}
             <div className="smoke-row smoke-bottom">
               <label><input type="checkbox" checked={cursor} onChange={() => setCursor(!cursor)} />Cursore</label>
               <button type="button" onClick={() => {
@@ -69,7 +69,18 @@ export function CursorPage() {
             </div>
           </fieldset>
         </div>
-      </div>
+        <div className="gesture-samples">
+          <label>Campo di testo
+            <input type="text" defaultValue="Vortice" maxLength={32} autoComplete="off" spellCheck="false" />
+          </label>
+          <button type="button" data-card="" onClick={() => setScene(i => (i + 1) % scenes.length)}>
+            <span className="scene-swatch" data-scene={scenes[(scene + 1) % scenes.length]} />
+            <span>Scena successiva<strong>{scenes[(scene + 1) % scenes.length]}</strong></span>
+            <ArrowRight aria-hidden="true" />
+          </button>
+          <a href="#componenti/button">Button <ArrowUpRight aria-hidden="true" /></a>
+        </div>
+      </Cursor>
     </article>
   )
 }

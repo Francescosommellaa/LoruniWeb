@@ -26,6 +26,47 @@
   border-radius: var(--edge);
 }
 .smoke-stage[data-scene="Chiaro"] { background: var(--veil); color: var(--ink); }
+.scene-image { position: absolute; inset: 0; }
+.smoke-lab .scene-image .smoke-art { cursor: auto; }
+.gesture-samples {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: center;
+  gap: var(--gap);
+  font: var(--font-ui-label-m);
+}
+.gesture-samples input, .gesture-samples button {
+  display: flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-16);
+  width: 100%;
+  font: var(--font-ui-body-m);
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--rule);
+  border-radius: var(--dimensions-radius-m);
+  padding: var(--dimensions-spacing-12);
+}
+.gesture-samples input {
+  margin-top: var(--dimensions-spacing-8);
+  border-color: var(--colori-semantici-ui-border-control);
+}
+.gesture-samples input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.gesture-samples button {
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--edge);
+  font: var(--font-ui-body-s);
+}
+.gesture-samples button:hover { border-color: var(--action); }
+.scene-swatch { width: 3rem; height: 3rem; border-radius: var(--dimensions-radius-m); background: var(--gradient-gradients-linear-1); }
+.scene-swatch[data-scene="Eclissi"] { background: radial-gradient(circle at 54% 42%, var(--ink) 44%, var(--accent) 47%, var(--ink)); }
+.scene-swatch[data-scene="Chiaro"] { background: var(--veil); }
+.scene-swatch[data-scene="Scuro"] { background: var(--ink); }
+.gesture-samples button svg { margin-left: auto; }
+.gesture-samples a { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; color: var(--action); }
+.gesture-samples a:hover { text-decoration: underline; }
 /* Rasterize the illustration independently of the moving backdrop. */
 .smoke-art {
   position: absolute;
@@ -94,7 +135,7 @@
   gap: var(--dimensions-spacing-16);
 }
 .smoke-settings :is(fieldset, .compare):disabled { opacity: .58; }
-.smoke-settings :is(input, button):enabled, .smoke-settings label:has(:enabled) { cursor: pointer; }
+:where(.smoke-settings :is(input, button):enabled, .smoke-settings label:has(:enabled)) { cursor: pointer; }
 .smoke-settings input { margin: 0; accent-color: var(--action); }
 .smoke-settings input:focus-visible {
   outline: var(--dimensions-border-strong) solid var(--action);
