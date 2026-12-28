@@ -14,6 +14,17 @@ try {
     await page.waitForSelector('.link-preview')
     await page.evaluate(() => document.fonts.ready)
     const examples = page.locator('.link-preview a')
+    const contrasts = await page.locator('.link-states a').evaluateAll(nodes => {
+      const luminance = color => color.match(/\d+/g).slice(0, 3).reduce((sum, component, i) => {
+        const c = Number(component) / 255
+        return sum + [0.2126, 0.7152, 0.0722][i] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+      }, 0)
+      return nodes.map(el => {
+        const style = getComputedStyle(el)
+        return (luminance(style.backgroundColor) + 0.05) / (luminance(style.color) + 0.05)
+      })
+    })
+    assert.ok(contrasts.length === 5 && contrasts.every(ratio => ratio >= 4.5))
     assert.equal(await examples.count(), 3)
     const first = examples.first()
     const plain = examples.nth(1)
@@ -50,6 +61,14 @@ try {
         (!narrow || range.getClientRects().length > 1) &&
         document.documentElement.scrollWidth <= innerWidth
     }, width === 320))
+    await inline.scrollIntoViewIfNeeded()
+    assert.ok(await inline.evaluate(el => {
+      const label = el.querySelector('.scia')
+      const fragments = Array.from(label.getClientRects())
+      const widths = Array.from(el.querySelectorAll('.scia'), n => getComputedStyle(n, '::after'))
+        .filter(style => style.content !== 'none').map(style => parseFloat(style.width))
+      return widths.length === fragments.length && fragments.every((r, i) => Math.abs(r.width - widths[i]) < 1)
+    }), 'una Scia della larghezza del testo per ogni riga')
     await first.scrollIntoViewIfNeeded()
     await page.waitForTimeout(380)
     assert.ok(await first.evaluate(el => {

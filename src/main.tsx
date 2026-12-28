@@ -2,7 +2,6 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { MotionProvider } from './components/MotionProvider'
 import { SiteNebbia } from './components/SiteNebbia'
-import { VisitedLinks } from './components/VisitedLinks'
 import { ImpulsoSoft } from './components/ImpulsoSoft'
 import './index.css'
 import './components/Brace.css'
@@ -23,7 +22,6 @@ const application = (
   <StrictMode>
     <MotionProvider>
       <SiteNebbia />
-      <VisitedLinks />
       <ImpulsoSoft />
       {legalDocument?.id === 'privacy' ? <PrivacyPolicy /> : legalDocument?.id === 'cookies' ? <CookiePolicy /> : <Home />}
     </MotionProvider>

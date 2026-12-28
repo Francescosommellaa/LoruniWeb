@@ -3,7 +3,6 @@ import { preload } from 'react-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
 import { NavigationLink } from '../src/components/NavigationLink'
-import { VisitedLinks } from '../src/components/VisitedLinks'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
 import { LinkPage } from './LinkPage'
@@ -287,7 +286,6 @@ export function Studio() {
 
   return (
     <div className="studio-shell">
-      <VisitedLinks view={hash} />
       <a className="skip" href="#contenuto" onClick={event => {
         event.preventDefault()
         document.querySelector('main')?.focus()

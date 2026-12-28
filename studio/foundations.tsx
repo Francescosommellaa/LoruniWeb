@@ -198,7 +198,7 @@ export function Motion() {
         <Link href="#fondamenti/colori" icon={ArrowRight}>Colori del marchio</Link>
         <Link href="#componenti/button" icon={ArrowRight}>Varianti di Button</Link>
       </div>
-      <p>Apri un link e torna indietro. Cambia solo il colore del link che hai aperto.</p>
+      <p>Apri un link e torna indietro. Il colore dipende dalla cronologia.</p>
       <h2>Impulso Soft</h2>
       <div className="impulso-study">
         <div>
