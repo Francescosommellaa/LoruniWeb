@@ -1,5 +1,5 @@
+.components.cursor-page, .cursor-page + .component-pages { max-width: 70rem; }
 .components.cursor-page {
-  max-width: 70rem;
   margin-top: var(--dimensions-spacing-16);
   animation: none;
 }

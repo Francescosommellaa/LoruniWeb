@@ -54,7 +54,6 @@ export function LinkPage() {
         <li>Per aprire un menu, cambiare una foto o confermare una scelta usa Button.</li>
         <li>Tieni separati i controlli interattivi. Evita pulsanti dentro link, link dentro pulsanti e collegamenti annidati.</li>
       </ul>
-      <Link className="next" href="#componenti/button" icon={ArrowRight}>Button</Link>
     </article>
   )
 }

@@ -18,6 +18,12 @@ Entrambi usano la radice della repository privata `Francescosommellaa/LoruniWeb`
 
 Pages completa la cronologia Git se necessario, esegue `node scripts/contract-check.mjs web --delivery`, quindi `pnpm studio:deploy` e `test -f dist-studio/index.html`. Un errore blocca la distribuzione. Solo Pages carica la directory Studio. Dopo il push confrontare SHA del ramo, deploy canonico e asset serviti senza credenziali. In caso di errore correggere su `loruni-dev`. Per un ripristino remoto usare solo una versione già verificata per uso pubblico e autorizzata.
 
+## Navigazione tra componenti
+
+Dal 28 dicembre 2026 in fondo a ogni scheda segui l’ordine dell’indice Componenti. A sinistra trovi la scheda precedente e a destra la successiva. Da Link puoi tornare a Button o proseguire verso Text Input. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
+
+Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
 import { Link } from '../src/components/Link'
 import { VisitedLinks } from '../src/components/VisitedLinks'
@@ -150,6 +150,24 @@ const componentPages = [
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
 ]
 
+function ComponentNavigation({ current }: { current: typeof componentPages[number] }) {
+  const index = componentPages.indexOf(current)
+  const previous = componentPages[index - 1]
+  const next = componentPages[index + 1]
+  return (
+    <nav className="component-pages" aria-label="Sfoglia i componenti">
+      {previous && (
+        <Link rel="prev" href={previous.href} icon={ArrowLeft} iconPosition="start"
+          {...(previous.warm && prepare(previous.warm))}>{previous.title}</Link>
+      )}
+      {next && (
+        <Link rel="next" href={next.href} icon={ArrowRight}
+          {...(next.warm && prepare(next.warm))}>{next.title}</Link>
+      )}
+    </nav>
+  )
+}
+
 function Components() {
   return (
     <article className="components">
@@ -269,6 +287,7 @@ export function Studio() {
       </header>
       <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
         {section === 'Fondamenti' ? <Foundations topic={topic} /> : <Page />}
+        {component && <ComponentNavigation current={component} />}
       </main>
     </div>
   )
