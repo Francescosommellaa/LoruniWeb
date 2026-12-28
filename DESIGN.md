@@ -29,7 +29,7 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 ## Brace
 
-Il 28 dicembre 2026 il titolare ha scelto Brace per le barre di scorrimento. Il cursore arrotondato usa Brand Accent (Vermilion 500). La parte di traccia percorsa riprende lo stesso colore attenuato e quella ancora da percorrere resta neutra. L’intensità dipende dal fondo. La barra verticale di pagina è a filo del bordo destro e si espande verso l’interno. Le barre delle regioni interne rimangono centrate.
+Il 28 dicembre 2026 il titolare ha scelto Brace per le barre di scorrimento. Il cursore arrotondato usa Brand Accent (Vermilion 500). La parte di traccia percorsa riprende lo stesso colore attenuato e quella ancora da percorrere resta neutra. L’intensità dipende dal fondo. Nella pagina e nelle regioni interne la barra verticale arriva al bordo destro, quella orizzontale al bordo inferiore. La traccia è di 3 px. L’indicatore si allarga da 3 a 8 px verso il contenuto nella fascia interattiva di 12 px.
 
 Il sito e lo Studio condividono `src/components/Brace.css`. Per una regione interna usa `<Brace label="…" surface="dark">…</Brace>` da `src/components/Brace.tsx` e assegna alla regione un’altezza massima adatta al contenuto. Usa un nome che descriva il contenuto. Il fondo predefinito è chiaro. La classe `brace` permette di mantenere il markup delle aree già accessibili, come le tabelle scorrevoli. [Movimento](docs/MOTION.md#brace) descrive il gesto e le alternative native.
 

@@ -29,47 +29,50 @@
   }
   @supports selector(::-webkit-scrollbar) {
     :where(html, .brace) {
-      --brace-inset: var(--dimensions-spacing-2);
-      --brace-rail: calc((var(--dimensions-spacing-16) - var(--dimensions-spacing-4)) / 2);
+      --brace-gutter: var(--dimensions-spacing-12);
+      --brace-rail: calc(var(--brace-gutter) / 4);
+      --brace-inset: calc((var(--dimensions-spacing-8) - var(--brace-rail)) / 2);
       transition: none;
     }
     /* Chromium can paint the viewport scrollbar from body. Keep the
        inherited inset through body and stop it at the content boundary. */
     body > *, .brace > * { --brace-inset: initial; }
     :where(html, body, .brace)::-webkit-scrollbar {
-      width: var(--dimensions-spacing-16);
-      height: var(--dimensions-spacing-16);
+      width: var(--brace-gutter);
+      height: var(--brace-gutter);
       background: var(--brace-paper);
     }
     :where(html, body, .brace)::-webkit-scrollbar-track-piece {
       border: 0 solid transparent;
       background: var(--brace-neutral) padding-box;
     }
-    :where(html, body, .brace)::-webkit-scrollbar-track-piece:vertical { border-inline-width: var(--brace-rail); }
-    :where(html, body, .brace)::-webkit-scrollbar-track-piece:horizontal { border-block-width: var(--brace-rail); }
+    :where(html, body, .brace)::-webkit-scrollbar-track-piece:vertical {
+      border-left-width: calc(var(--brace-gutter) - var(--brace-rail));
+    }
+    :where(html, body, .brace)::-webkit-scrollbar-track-piece:horizontal {
+      border-top-width: calc(var(--brace-gutter) - var(--brace-rail));
+    }
     :where(html, body, .brace)::-webkit-scrollbar-track-piece:decrement { background-color: var(--brace-progress); }
     :where(html, body, .brace)::-webkit-scrollbar-thumb {
       min-height: var(--dimensions-control-height-compact);
       min-width: var(--dimensions-control-height-compact);
       border: var(--dimensions-spacing-4) solid var(--brace-paper);
-      border-radius: var(--dimensions-radius-full);
       background: var(--colori-semantici-brand-accent) padding-box;
-      box-shadow: inset 0 0 0 var(--brace-inset) var(--brace-paper);
+      /* Keep the native hit area. Offset the radii by the borders so the
+         painted ends stay round as the inner edge moves. */
+      --brace-radius: calc(var(--dimensions-spacing-8) / 2 - var(--brace-inset));
+      --brace-inner: calc(var(--brace-gutter) - var(--brace-radius));
+      --brace-cap: calc(var(--dimensions-spacing-4) + var(--brace-radius));
     }
-    /* Page only. The native hit area stays full width. Offset the outer
-       radii by the borders to keep the painted ends round. */
-    :where(html, body)::-webkit-scrollbar-track-piece:vertical {
-      border-left-width: calc(var(--dimensions-spacing-16) - var(--dimensions-spacing-4));
+    :where(html, body, .brace)::-webkit-scrollbar-thumb:vertical {
+      border-left-width: calc(var(--brace-inner) - var(--brace-radius));
       border-right-width: 0;
+      border-radius: var(--brace-inner) var(--brace-radius) var(--brace-radius) var(--brace-inner) / var(--brace-cap);
     }
-    :where(html, body)::-webkit-scrollbar-thumb:vertical {
-      --brace-radius: calc(var(--dimensions-spacing-4) - var(--brace-inset));
-      --brace-left: calc(var(--dimensions-spacing-16) - var(--brace-radius));
-      border-left-width: calc(var(--brace-left) - var(--brace-radius));
-      border-right-width: 0;
-      border-radius: var(--brace-left) var(--brace-radius) var(--brace-radius) var(--brace-left) /
-        calc(var(--dimensions-spacing-4) + var(--brace-radius));
-      box-shadow: none;
+    :where(html, body, .brace)::-webkit-scrollbar-thumb:horizontal {
+      border-top-width: calc(var(--brace-inner) - var(--brace-radius));
+      border-bottom-width: 0;
+      border-radius: var(--brace-cap) / var(--brace-inner) var(--brace-inner) var(--brace-radius) var(--brace-radius);
     }
     /* Over the native gutter the scroller is hovered but its content is not. */
     @media (hover: hover) {

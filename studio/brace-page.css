@@ -8,6 +8,7 @@
 .brace-study h2 { font: var(--font-ui-label-m); margin: 0 0 var(--dimensions-spacing-12); }
 .brace-frame {
   padding: var(--dimensions-spacing-8);
+  padding-right: 0;
   border: var(--rule);
   border-radius: var(--edge);
 }
