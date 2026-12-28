@@ -203,7 +203,8 @@ try {
     await page.waitForTimeout(1400)
     await audit(page)
     for (const [item, hash] of [['contact', '#contatti'], ['cta', '#cocktail'], ['top', '#inizio']]) {
-      const anchor = page.locator('a.loruni-link.bar-' + item)
+      const anchor = page.locator('a.navigation-link.control-surface.bar-' + item)
+      assert.equal(await anchor.evaluate(el => el.classList.contains('loruni-link')), false)
       assert.equal(await anchor.getAttribute('href'), hash)
       assert.equal(await anchor.locator('canvas').count(), 1)
       if (!touch) {
