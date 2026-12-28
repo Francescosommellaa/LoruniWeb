@@ -28,7 +28,7 @@ In `#componenti/brace` prova le barre native nelle gallerie del marchio su fondo
 
 In `#componenti/button` la preview e i confronti importano lo stesso Button. Gli stati visivi fissati per confronto non spostano il focus. Le attivazioni aggiornano solo la pagina corrente. Dopo la build eseguire `node scripts/check-button.mjs <percorso-playwright>` con Chrome installato. Aggiungere `https://studio.loruni.it/` come ultimo argomento per ripetere sul deploy.
 
-In `#fondamenti/movimento` prova Scia sui due link, su chiaro e su scuro. Dopo entrambe le build esegui `node scripts/check-scia.mjs <percorso-playwright>` in locale. Verifica i pixel della linea e della sfocatura, il ritorno, le inversioni, il focus, il primo tocco e la posizione delle copertine e dei controlli della landing.
+In `#fondamenti/movimento` prova Scia sui due link, su chiaro e su scuro. Confronta il tratto con il colore del testo prima del passaggio. Il bagliore deve restare lieve e svanire all’arrivo. Dopo entrambe le build esegui `node scripts/check-scia.mjs <percorso-playwright>` in locale. Verifica i pixel della linea e della sfocatura, il ritorno, le inversioni, il focus, il primo tocco e la posizione delle copertine e dei controlli della landing.
 
 Apri il primo link, usa Indietro e confrontalo con il secondo. Solo quello aperto deve avere la spunta, il colore di visita e la descrizione “Già visitato”. Apri il secondo con Invio e torna indietro. Ora entrambi devono mostrare lo stato. Dopo le due build esegui `node scripts/check-visited-links.mjs <percorso-playwright>` per verificare anche la navigazione fra home e informativa. Puoi aggiungere l’indirizzo dello Studio come ultimo argomento.
 

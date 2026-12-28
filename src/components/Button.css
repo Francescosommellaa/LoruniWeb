@@ -100,6 +100,7 @@
 }
 .loruni-button[data-variant="link"] {
   --text: var(--colori-semantici-ui-action-primary);
+  --scia-ink: var(--text);
   --hover: var(--colori-base-earth-600);
   --pressed: var(--colori-semantici-ui-text-primary);
   --shade: none;

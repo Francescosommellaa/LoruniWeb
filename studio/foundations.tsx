@@ -163,7 +163,7 @@ export function Motion() {
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
       <h2>Scia</h2>
-      <p>Passa sui link o raggiungili con Tab. Il testo resta fermo e la linea Vermilion si disegna da sinistra a destra. La sfocatura segue la punta e svanisce. Prova a uscire e rientrare a metà del gesto. Con il movimento ridotto la linea appare subito.</p>
+      <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea riprende il colore del link a riposo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
       <div className="scia-study">
         <a href="#fondamenti/colori"><Scia>Colori del marchio</Scia> <ArrowRight aria-hidden="true" /></a>
         <a href="#componenti/button"><Scia>Varianti di Button</Scia> <ArrowRight aria-hidden="true" /></a>

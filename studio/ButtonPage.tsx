@@ -196,7 +196,7 @@ export function ButtonPage() {
       </dl>
       <h2>Testo e interazione</h2>
       <ul>
-        <li>Il pulsante resta fermo al passaggio. Scegli Link per provare Scia sulla linea sotto il testo. Anche con il focus da tastiera la linea diventa Vermilion.</li>
+        <li>Il pulsante resta fermo al passaggio. Scegli Link per provare Scia. La linea mantiene il colore del testo a riposo anche con il focus da tastiera.</li>
         <li>Inizia con un verbo che descrive il risultato. Per la sola icona assegna un nome accessibile, come «Foto successiva».</li>
         <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
         <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu o cambiare pagina basta il risultato visibile.</li>

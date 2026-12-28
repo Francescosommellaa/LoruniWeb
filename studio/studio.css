@@ -322,6 +322,7 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
   border-top: var(--rule);
   font: var(--font-ui-heading-s);
 }
+.next:not([data-visited]) { --scia-ink: var(--ink); }
 .components .next { margin-top: 0; }
 strong, code, small { display: block; font: var(--font-ui-label-m); }
 code, small { color: var(--secondary); font: var(--font-ui-body-s); font-variant-numeric: tabular-nums; }

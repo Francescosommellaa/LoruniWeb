@@ -11,7 +11,7 @@
   /* Explicitly cancel an in-flight transition on a live preference change. */
   transition: none;
 }
-.scia[data-underlined] { --scia-rest: currentColor; }
+.scia[data-underlined] { --scia-rest: var(--scia-ink, currentColor); }
 .scia::after, .scia::before {
   position: absolute;
   pointer-events: none;
@@ -22,7 +22,7 @@
   content: "";
   inset-inline: 0;
   height: var(--dimensions-border-default);
-  background: linear-gradient(to right, var(--colori-semantici-brand-accent) 50%, var(--scia-rest, transparent) 50%);
+  background: linear-gradient(to right, var(--scia-ink, currentColor) 50%, var(--scia-rest, transparent) 50%);
   /* Let the seam clear both edges even when the text spans fractional pixels. */
   background-size: calc(200% + var(--dimensions-spacing-4)) 100%;
   background-repeat: no-repeat;
@@ -38,12 +38,12 @@ a:focus-visible > .scia { --scia-progress: 1; }
   .scia::before {
     content: "";
     right: calc((1 - var(--scia-progress)) * 100%);
-    width: min(var(--dimensions-spacing-40), calc(var(--scia-progress) * 100%));
+    width: min(var(--dimensions-spacing-24), calc(var(--scia-progress) * 100%));
     height: var(--dimensions-spacing-4);
     transform: translateY(35%);
-    background: linear-gradient(to right, transparent, var(--colori-semantici-brand-accent));
+    background: linear-gradient(to right, transparent, var(--scia-ink, currentColor));
     filter: blur(var(--dimensions-spacing-2));
-    opacity: clamp(0, min(var(--scia-progress) * 4, (1 - var(--scia-progress)) * 4), 1);
+    opacity: calc(.3 * clamp(0, min(var(--scia-progress) * 4, (1 - var(--scia-progress)) * 4), 1));
   }
 }
 @media (forced-colors: active) {
