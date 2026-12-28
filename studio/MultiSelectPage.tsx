@@ -115,7 +115,7 @@ export function MultiSelectPage() {
       <dt>Loading, Empty e No Results</dt>
       <dd>Cambia pagina in Distillati e riapri subito. Apri Abbinamenti. Scrivi «zzz» in Cocktail.</dd>
       <dt>Limit Reached e All Selected</dt>
-      <dd>Scegli due cocktail, poi rimuovine uno. In Ghiaccio tutte le voci sono già selezionate.</dd>
+      <dd>In Cocktail cerca «am» per far comparire Seleziona risultati. Con due scelte puoi solo rimuovere voci. In Bicchieri manca Deseleziona tutte perché devi conservarne almeno uno. In Ghiaccio tutte le voci sono già selezionate.</dd>
     </dl>
     <h2>Stati delle opzioni</h2>
     <dl className="input-reference">

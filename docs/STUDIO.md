@@ -48,6 +48,10 @@ Dopo `pnpm studio:deploy` (build e controlli locali) esegui `node scripts/check-
 
 Apri `#componenti/multiselect` dopo Combobox. In Cocktail verifica il campo vuoto, cerca «am», completa con Destra e scegli con ↓ e Invio. Cerca «bollicine» e aggiungi i risultati. Al massimo di due controlla che si possano rimuovere le scelte. Cerca anche in Selezionate e prova la cancellazione globale con un filtro senza risultati. In Bicchieri il minimo è uno. Prova il reset e verifica che FormData.getAll('cocktail') contenga solo le chiavi confermate.
 
+In Cocktail, con quattro risultati e massimo due, verifica il messaggio senza pulsanti collettivi. Filtra per «am» per ottenere l’azione disponibile. In Bicchieri seleziona tutte e tre le voci e rimuovile una alla volta fino al minimo. La cancellazione totale resta assente. Premi due volte il testo informativo e controlla che il focus resti sul campo e il menu aperto.
+
+Con `node scripts/check-disabled-pointer.mjs <percorso-playwright>` controlla su entrambi i fondi che pressione e rilascio sui campi disabilitati, sulle etichette e sulle frecce mantengano il gesto Disabled senza modificare il bordo o spostare il focus sul campo. La prova include il pulsante indisponibile nella scheda Cursor.
+
 In Ingredienti passa da 250 a 300 a zero scelte. Verifica contatore e altezza, scorri fino all’ultima voce e controlla che solo la lista usi Brace. In Distillati cambia pagina tra due scelte e ritrovale entrambe in Selezionate. Nessun servizio esterno.
 
 Dopo `pnpm studio:deploy` (sola build e controlli locali) esegui `node scripts/check-multiselect.mjs <percorso-playwright>` con Chrome. Fondi chiaro e scuro, 1440 × 940, 390 × 844 e 320 × 740, tocco simulato sui due stretti e movimento ridotto a 320. Verifica anche una voce intera e i comandi a 568 × 320, la presa della scrollbar con Chrome a barre visibili e il cambio di preferenza durante una riapertura. Ripeti le verifiche di Combobox, Select, Text Input e Brace indicate sopra. Completa con tastiera virtuale, tocco fisico e lettore di schermo su dispositivo reale.

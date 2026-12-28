@@ -102,10 +102,24 @@ export function MultiSelect({
       required && !count ? 'Scegli almeno una voce.' : ''
   const feedback = errorMessage || (invalid ? 'Scelta non valida.' : problem)
   const error = invalid || (checked && problem)
-  const note = atMax ? 'Limite raggiunto (' + maxSelected + ').' :
-    selectAll && exceeds && !onlySelected ? 'Massimo ' + maxSelected + '. Restringi la ricerca.' :
-      minSelected && atMin ? 'Minimo ' + minSelected + '.' :
-        all && !onlySelected ? 'Tutte le voci disponibili sono selezionate.' : ''
+  const canAdd = selectAll && !onlySelected && !busy && additions.length > 0 && !exceeds
+  const canClear = clearable && count > 0 && minSelected === 0 && !locked
+  function selectionHint() {
+    if (busy) return ''
+    if (atMax) return 'Limite raggiunto (' + maxSelected + ').'
+    if (selectAll && exceeds && !onlySelected) {
+      if (!count) return available.length + ' risultati. Puoi sceglierne al massimo ' + maxSelected + '.'
+      const remaining = maxSelected - count
+      return remaining === 1 ? 'Puoi scegliere ancora una voce.' : 'Puoi scegliere ancora ' + remaining + ' voci.'
+    }
+    if (minSelected > 0) {
+      const minimum = minSelected === 1 ? 'Mantieni almeno una selezione.' : 'Mantieni almeno ' + minSelected + ' selezioni.'
+      const removable = !atMin && available.some(item => selected.has(item.value))
+      return removable ? minimum + ' Tocca una voce per rimuoverla.' : minimum
+    }
+    return all && !onlySelected ? 'Tutte le voci disponibili sono selezionate.' : ''
+  }
+  const note = selectionHint()
 
   function toggle(next: boolean) {
     if (open === next) return
@@ -251,14 +265,13 @@ export function MultiSelect({
               <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
             </div>
           </div>
-          {note && !busy && <div className="floating-caption">{note}</div>}
-          {(selectAll || clearable) && <div className="multiselect-tools">
-            {selectAll && !onlySelected && <Button size="small" variant="secondary"
-              disabled={busy || !additions.length || exceeds}
+          {note && <div className="floating-caption">{note}</div>}
+          {(canAdd || canClear) && <div className="multiselect-tools">
+            {canAdd && <Button size="small" variant="secondary"
               onClick={() => commit([...keys, ...additions.map(item => item.value)])}>
               {'Seleziona risultati (' + available.length + ')'}
             </Button>}
-            {clearable && <Button size="small" variant="ghost" disabled={!count || minSelected > 0 || locked}
+            {canClear && <Button size="small" variant="ghost"
               onClick={() => commit([])}>{'Deseleziona tutte (' + count + ')'}</Button>}
           </div>}
         </div>

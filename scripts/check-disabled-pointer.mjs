@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const browser = await chromium.launch({ channel: 'chrome' })
+const server = await preview({
+  root: 'studio', preview: { host: '127.0.0.1', port: 4287, strictPort: true }, logLevel: 'error',
+})
+const page = await browser.newPage({ viewport: { width: 1440, height: 940 } })
+const errors = []
+page.on('pageerror', error => errors.push(error.message))
+page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+page.setDefaultTimeout(5000)
+
+async function press(target, field) {
+  const appearance = () => field.evaluate(el => {
+    const style = getComputedStyle(el)
+    return [style.borderColor, style.outline, el.matches(':focus'), el.getAttribute('aria-expanded')]
+  })
+  const gesture = () => page.evaluate(() => {
+    const style = getComputedStyle([...document.querySelectorAll(':hover')].at(-1))
+    return [style.getPropertyValue('--gesture').trim(), style.cursor]
+  })
+  await page.mouse.move(1, 1)
+  const before = await appearance()
+  await target.hover()
+  await page.waitForTimeout(210)
+  const hover = await gesture()
+  await page.mouse.down()
+  const down = await gesture()
+  const held = await appearance()
+  await page.mouse.up()
+  assert.equal(before[2], false)
+  assert.deepEqual(held, before)
+  assert.deepEqual(await appearance(), before)
+  assert.equal(hover[0], 'disabled')
+  assert.match(hover[1], /cursor-disabled-.*12 12, not-allowed/)
+  assert.deepEqual(down, hover)
+  assert.deepEqual(await gesture(), hover)
+}
+
+try {
+  for (const [route, label] of [['multiselect', 'Guarnizioni'], ['combobox', 'Guarnizione'],
+    ['select', 'Lingua'], ['text-input', 'Disabilitato'], ['textarea', 'Disabilitato']]) {
+    await page.goto('http://127.0.0.1:4287/#componenti/' + route)
+    for (const surface of ['chiaro', 'scuro']) {
+      const area = page.getByRole('region', { name: 'Fondo ' + surface })
+      const field = area.getByRole(['text-input', 'textarea'].includes(route) ? 'textbox' : 'combobox', { name: label, exact: true })
+      await field.waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+      assert.ok(await field.isDisabled())
+      await press(field, field)
+      await press(area.locator('label').filter({ hasText: label }), field)
+      if (route === 'combobox' || route === 'multiselect') {
+        await press(area.getByRole('button', { name: 'Apri ' + label }), field)
+      }
+      console.log(route, surface, 'OK')
+    }
+  }
+  await page.goto('http://127.0.0.1:4287/#componenti/cursor')
+  const disabled = page.locator('[data-preview="disabled"] button:disabled')
+  await disabled.waitFor()
+  await press(disabled, disabled)
+  assert.deepEqual(errors, [])
+} finally {
+  await browser.close()
+  await server.close()
+}
