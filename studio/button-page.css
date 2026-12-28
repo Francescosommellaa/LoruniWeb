@@ -101,7 +101,11 @@
 .component-guide ul { padding-inline-start: var(--dimensions-spacing-20); }
 .component-guide li + li { margin-top: var(--dimensions-spacing-8); }
 .component-guide li::marker { color: var(--action); }
-.components.component-guide .next { margin-top: var(--dimensions-spacing-40); }
+.button-size-reference {
+  min-height: var(--dimensions-control-height-touch);
+  color: var(--action);
+  font: var(--font-ui-label-m);
+}
 @media (any-pointer: coarse) {
   .button-settings select { min-height: var(--dimensions-control-height-touch); }
 }

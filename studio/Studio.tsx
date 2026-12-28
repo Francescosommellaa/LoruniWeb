@@ -157,12 +157,18 @@ function ComponentNavigation({ current }: { current: typeof componentPages[numbe
   return (
     <nav className="component-pages" aria-label="Sfoglia i componenti">
       {previous && (
-        <Link rel="prev" href={previous.href} icon={ArrowLeft} iconPosition="start"
-          {...(previous.warm && prepare(previous.warm))}>{previous.title}</Link>
+        <div>
+          <small id="previous-component">Precedente</small>
+          <Link rel="prev" aria-describedby="previous-component" href={previous.href} icon={ArrowLeft} iconPosition="start"
+            {...(previous.warm && prepare(previous.warm))}>{previous.title}</Link>
+        </div>
       )}
       {next && (
-        <Link rel="next" href={next.href} icon={ArrowRight}
-          {...(next.warm && prepare(next.warm))}>{next.title}</Link>
+        <div>
+          <small id="next-component">Successivo</small>
+          <Link rel="next" aria-describedby="next-component" href={next.href} icon={ArrowRight}
+            {...(next.warm && prepare(next.warm))}>{next.title}</Link>
+        </div>
       )}
     </nav>
   )
