@@ -16,6 +16,10 @@ const ring = el => el.evaluate(node => {
   return [s.outlineColor, s.outlineWidth, s.outlineOffset, s.outlineStyle]
 })
 const pulseCount = el => el.evaluate(node => node.getAnimations().filter(a => a.id === 'impulso-soft').length)
+const documentBox = el => el.evaluate(node => {
+  const { x, y, width, height } = node.getBoundingClientRect()
+  return { x: x + scrollX, y: y + scrollY, width, height }
+})
 async function freeze(el) {
   const time = await el.evaluate(node => {
     const a = node.getAnimations().find(a => a.id === 'impulso-soft')
@@ -57,9 +61,15 @@ try {
     const study = page.locator('.impulso-study')
     const button = study.locator('button'), field = study.locator('input')
     await study.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-    const before = await button.boundingBox()
+    // The first Tab can scroll the preceding link clear of the sticky header.
+    // Only that scroll is allowed. From the link onward the viewport must stay fixed.
+    const position = await documentBox(button)
     const base = await pixels(page, button)
     await page.keyboard.press('Tab')
+    assert.ok(await links.last().evaluate(el => el.matches(':focus-visible')))
+    assert.deepEqual(await documentBox(button), position)
+    const before = await button.boundingBox()
+    assert.deepEqual(await pixels(page, button), base)
     await page.keyboard.press('Tab')
     assert.ok(await button.evaluate(el => el.matches(':focus-visible')))
     assert.deepEqual(await ring(button), expected)
@@ -67,12 +77,14 @@ try {
     const mid = await pixels(page, button)
     assert.notDeepEqual(mid[8], base[8])
     assert.deepEqual(await button.boundingBox(), before)
+    assert.deepEqual(await documentBox(button), position)
     await button.evaluate(el => el.getAnimations().find(a => a.id === 'impulso-soft').play())
     await page.waitForTimeout(350)
     assert.equal(await pulseCount(button), 0)
     const end = await pixels(page, button)
     assert.deepEqual(end, base.map((rgb, i) => i === 10 || i === 11 ? [231, 69, 29] : rgb))
     assert.deepEqual(await button.boundingBox(), before)
+    assert.deepEqual(await documentBox(button), position)
     await page.keyboard.press('Tab')
     await freeze(field)
     assert.deepEqual(await ring(field), expected)
