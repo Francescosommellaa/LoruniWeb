@@ -16,3 +16,17 @@
 .select-menu {
   --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-500) 60%, var(--colori-base-neutral-600));
 }
+
+@media (forced-colors: none) {
+  :is(.loruni-switch, .loruni-slider) [data-surface="light"] {
+    --disabled-fill: var(--disabled-action-fill);
+    --disabled-ink: var(--disabled-action-ink);
+  }
+  :is(.loruni-switch, .loruni-slider) [data-surface="dark"] {
+    --disabled-fill: var(--disabled-light-ink);
+    --disabled-ink: var(--disabled-light-fill);
+  }
+  :is(.loruni-switch, .loruni-slider) [data-surface="dark"]:has(input:disabled) {
+    --field-muted: var(--colori-base-neutral-500);
+  }
+}

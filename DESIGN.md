@@ -256,6 +256,14 @@ Con puntatore grossolano riserva almeno Touch. Mantieni indipendenti passo e tac
 
 Usa `value` con `onValueChange` oppure `defaultValue`. `onValueCommit` conferma la modifica al termine del gesto o della sequenza di tasti. Il formato visivo e quello annunciato possono includere un’unità. Il valore nel modulo resta numerico. Vedi [movimento](docs/MOTION.md#slider-superficie) e [prova](docs/STUDIO.md#slider).
 
+## RangeSlider Superficie
+
+28 dicembre 2026 · Richiesta del titolare. Due cursori sulla stessa traccia di Slider, con il riempimento fra i centri e la stessa [risposta elastica](docs/MOTION.md#slider-superficie). Il punto più vicino alla pressione determina quale estremo muovere. Minimo e massimo conservano l’ordine e possono coincidere. Da quel punto trascina a sinistra per abbassare il minimo o a destra per alzare il massimo. Con Tab raggiungi prima il minimo e poi il massimo. Home ed End si fermano ai limiti del singolo estremo.
+
+`value`, `defaultValue`, `onValueChange` e `onValueCommit` usano una coppia di numeri. Il modulo contiene due valori con lo stesso `name`, leggibili con `FormData.getAll`. Ogni estremo ha nome accessibile, limiti aggiornati, descrizione e valore formattato. Il primo usa `id`, il secondo aggiunge `-max`.
+
+Per **entrambi gli slider** in Disabled usa la palette dello Switch. La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, attenua testo e valore. Niente ombre o risposta alla pressione. Confronta nel primo gruppo di esempi a parità di posizione su entrambi i fondi.
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

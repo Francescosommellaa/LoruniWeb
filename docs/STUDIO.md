@@ -80,6 +80,12 @@ In `#componenti/slider` confronta le quattro tracce e i due fondi. Prova pressio
 
 Dopo la build esegui `node scripts/check-slider.mjs <percorso-playwright>` in Chrome a 1440, 390 e 320 px sui due fondi. La prova confronta le coordinate durante il gesto, le unità, il focus, gli estremi, i valori del modulo e la riduzione del movimento. Il tocco è emulato. Completa sul dispositivo con lettore di schermo e tocco fisico.
 
+## RangeSlider
+
+Apri `#componenti/range-slider` dopo Slider. Confronta Default e Non disponibile nei due esempi. In Intensità tieni premuta una freccia, confronta l’ultima conferma e rilascia. Muovi entrambi gli estremi, portali a coincidere e separali. Prova la coppia negativa e decimale in Temperatura. Verifica e Ripristina agiscono solo nel modulo locale. Volume è escluso.
+
+Dopo la build esegui `node scripts/check-range-slider.mjs <percorso-playwright>` e ripeti `check-slider.mjs`, `check-disabled-colors.mjs` e `check-switch.mjs`. Chrome su chiaro e scuro a 1440, 390 e 320 px controlla posizione, inversione, coincidenza, focus, form, movimento ridotto e colori forzati. Tocco emulato. Completa con tocco fisico e lettore di schermo su dispositivo.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.

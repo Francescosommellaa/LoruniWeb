@@ -21,6 +21,7 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
     <div className="slider-sizes">
       {sizes.map(([size, value]) => <Slider key={size} size={size} surface={surface}
         label={size[0].toUpperCase() + size.slice(1)} defaultValue={value} formatValue={percent} />)}
+      <Slider label="Non disponibile" surface={surface} defaultValue={60} formatValue={percent} disabled />
     </div>
     <form className="select-example" onChange={() => setResult('')} onSubmit={event => {
       event.preventDefault()
@@ -83,7 +84,7 @@ export function SliderPage() {
       <dt>Dragging e Focus</dt>
       <dd>Il cursore si allarga durante il trascinamento e si assesta in 340 ms. Tab attiva Impulso Soft. Con movimento ridotto rimane il contorno e il valore cambia subito.</dd>
       <dt>Disabled e modulo</dt>
-      <dd>disabled blocca Volume e lo esclude dal modulo. name identifica il dato numerico. form collega un modulo esterno. id, ref, eventi e attributi ARIA raggiungono l’input nativo.</dd>
+      <dd>Confronta Non disponibile con Default allo stesso valore. disabled blocca Volume e lo esclude dal modulo. name identifica il dato numerico. form collega un modulo esterno. id, ref, eventi e attributi ARIA raggiungono l’input nativo.</dd>
     </dl>
   </article>
 }

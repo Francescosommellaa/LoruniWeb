@@ -245,3 +245,24 @@ test('Slider espone un solo range numerico con unità accessibile e non si annid
   assert.equal(html.match(/class="slider-mark"/g).length, 1)
   assert.doesNotMatch(html, /slider-value|aria-busy|indeterminate/)
 })
+
+test('RangeSlider rende due estremi ordinati, nominati e collegati allo stesso modulo', async t => {
+  const { audit } = await import('./control-audit.mjs')
+  assert.ok(audit({ 'view.tsx': '<Button><RangeSlider/></Button>' }).length)
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { RangeSlider } = await vite.ssrLoadModule('/src/components/RangeSlider.tsx')
+  const html = renderToStaticMarkup(element(RangeSlider, {
+    label: 'Prezzo', id: 'prezzo', name: 'euro', form: 'menu', description: 'Scegli',
+    defaultValue: [12, -1], min: 0, max: 10, step: 0.5, 'aria-describedby': 'extra',
+    showValue: false, disabled: true, formatValue: n => n + ' €',
+  }))
+  const inputs = html.match(/<input [^>]+>/g)
+  assert.equal(inputs.length, 2)
+  for (const [i, value] of [0, 10].entries()) {
+    for (const attr of ['type="range"', 'form="menu"', 'name="euro"', 'step="0.5"', 'disabled=""',
+      'aria-describedby="extra prezzo-hint"', 'aria-valuetext="' + value + ' €"', 'value="' + value + '"',
+      'aria-label="Prezzo, ' + (i ? 'massimo' : 'minimo') + '"']) assert.ok(inputs[i].includes(attr), attr)
+  }
+  assert.doesNotMatch(html, /slider-value|aria-busy|indeterminate/)
+})
