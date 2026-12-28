@@ -142,7 +142,11 @@ try {
     assert.notEqual(await link.evaluate(el => getComputedStyle(el, '::before').content), 'none')
     if (!touch) {
       for (const [target, modifiers] of [[links.last(), []], [link, ['Control']]]) {
-        const [opened] = await Promise.all([page.waitForEvent('popup'), target.click({ modifiers })])
+        // Chrome reports Ctrl+click as a new tab without a popup opener.
+        const tab = modifiers.length ? page.context().waitForEvent('page') : page.waitForEvent('popup')
+        const [opened] = await Promise.all([tab, target.click({ modifiers })])
+        assert.notEqual(opened, page)
+        assert.equal(page.context().pages().length, 2)
         await opened.waitForURL(url + await target.getAttribute('href'))
         await opened.close()
         assert.equal(page.url(), url + '#componenti/link')
