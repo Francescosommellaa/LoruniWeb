@@ -131,6 +131,8 @@ async function check(width, height, surface) {
     const disk = el.nextElementSibling
     const mark = disk.firstElementChild
     const box = el.getBoundingClientRect()
+    const diskBox = disk.getBoundingClientRect()
+    const line = mark.getBoundingClientRect()
     const center = part => {
       const rect = part.getBoundingClientRect()
       return rect.left + rect.width / 2
@@ -138,10 +140,19 @@ async function check(width, height, surface) {
     return {
       width: box.width, height: box.height,
       x: center(disk) - box.left, offset: center(mark) - center(disk),
+      y: diskBox.top + diskBox.height / 2 - box.top,
+      offsetY: line.top + line.height / 2 - (diskBox.top + diskBox.height / 2),
+      translate: getComputedStyle(mark).translate,
       scale: getComputedStyle(disk).scale === 'none' ? '1' : getComputedStyle(disk).scale,
       angle: getComputedStyle(mark).rotate,
     }
   })
+  const checkHover = (hover, rest, angle) => {
+    // Rotated bounding boxes can have subpixel rounding at either edge.
+    const { offset, offsetY } = hover
+    assert.ok(Math.abs(offset) < .001 && Math.abs(offsetY) < .001, 'centro del tratto ' + [offset, offsetY])
+    assert.deepEqual(hover, { ...rest, offset, offsetY, translate: 'none', angle })
+  }
   if (touch) {
     const cdp = await page.context().newCDPSession(page)
     await normal.scrollIntoViewIfNeeded()
@@ -168,7 +179,8 @@ async function check(width, height, surface) {
   }
   if (!touch) {
     const rest = await pose(normal)
-    assert.deepEqual(rest, { width: 44, height: 24, x: 32, offset: 0, scale: '1', angle: '90deg' })
+    assert.deepEqual(rest, { width: 44, height: 24, x: 32, y: 12, offset: 0, offsetY: 0,
+      translate: 'none', scale: '1', angle: '90deg' })
     await label(normal).hover()
     await finish(label(normal))
     assert.notEqual(await color(), active)
@@ -176,7 +188,7 @@ async function check(width, height, surface) {
     await page.mouse.down()
     await finish(label(normal))
     assert.deepEqual(await pose(normal), { ...rest, scale: '0.91' })
-    assert.deepEqual(hover, { ...rest, offset: -1 })
+    checkHover(hover, rest, '72deg')
     await page.mouse.up()
     const { frames, scales, duration: bounceDuration } = await normal.evaluate(el => {
       const thumb = el.nextElementSibling
@@ -239,10 +251,30 @@ async function check(width, height, surface) {
     await page.mouse.move(1, 1)
     await finish(label(normal))
     const rest = await pose(normal)
+    assert.deepEqual(rest, { width: 44, height: 24, x: 12, y: 12, offset: 0, offsetY: 0,
+      translate: 'none', scale: '1', angle: '0deg' })
+    await normal.hover()
+    const turn = await normal.evaluate(el => {
+      const mark = el.nextElementSibling.firstElementChild
+      const animation = mark.getAnimations().find(a => a instanceof CSSTransition)
+      animation.pause()
+      animation.currentTime = 70
+      const { duration, easing } = animation.effect.getTiming()
+      return [duration, easing]
+    })
+    assert.deepEqual(turn, [140, 'ease-in-out'])
+    checkHover(await pose(normal), rest, '9deg')
+    await normal.evaluate(el => el.nextElementSibling.firstElementChild.getAnimations()[0].play())
+    await finish(label(normal))
+    checkHover(await pose(normal), rest, '18deg')
+    await page.mouse.move(1, 1)
+    await finish(label(normal))
+    assert.deepEqual(await pose(normal), rest)
     await normal.hover()
     await finish(label(normal))
-    assert.deepEqual(await pose(normal), { ...rest, x: 12, offset: 1, angle: '0deg' })
-    await page.mouse.move(1, 1)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.deepEqual(await pose(normal), rest)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
     await finish(label(normal))
     assert.deepEqual(await pose(normal), rest)
     for (const node of await blocked.all()) {

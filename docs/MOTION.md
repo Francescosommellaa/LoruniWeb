@@ -31,7 +31,7 @@ Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del 
 
 ### Switch Scatto
 
-28 dicembre 2026 · La capsula resta ferma. In pressione solo il cursore si comprime al 91% e al rilascio rimbalza come nello Slider Superficie. Una nuova pressione interrompe il rimbalzo. In hover il tratto anticipa la prossima posizione di 1 px verso destra in Off e verso sinistra in On. Torna al centro in uscita o alla pressione.
+28 dicembre 2026 · La capsula resta ferma. In pressione solo il cursore si comprime al 91% e al rilascio rimbalza come nello Slider Superficie. Una nuova pressione interrompe il rimbalzo. In hover il tratto ruota attorno al proprio centro in 140 ms con ease-in-out, da 0° a 18° in Off e da 90° a 72° in On. Il centro del tratto e il cursore restano fermi su entrambi gli assi. In uscita o alla pressione il tratto recupera l’orientamento di riposo.
 
 La corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms raggiungono il picco al 58% del tempo e rientrano insieme con ease-in-out. Al picco il cursore si espande al 111%. Limita la corsa oltre il punto di arrivo allo spazio rimasto tra il cerchio ingrandito e il bordo interno della capsula. Alla rapida inversione riparti dalla posizione visibile e proporziona il superamento alla corsa rimasta. Etichetta e descrizione restano ferme. Con movimento ridotto mostra subito posizione e orientamento finali anche cambiando preferenza durante lo scatto. Nessun replay al ripristino.
 
