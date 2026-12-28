@@ -1,107 +1,66 @@
-import { useId, useState, type ReactNode } from 'react'
-import { LockKeyhole, Play } from 'lucide-react'
-import { cursorAssets } from '../src/components/cursor/cursor-assets'
-import { useSceneMotion } from '../src/components/cursor/pointer-surface'
+import { useState, type ReactNode } from 'react'
+import { ArrowUpRight, LockKeyhole, Moon } from 'lucide-react'
+import { Button } from '../src/components/Button'
+import { Link } from '../src/components/Link'
+import { TextInput } from '../src/components/TextInput'
+import { Cursor } from '../src/components/cursor/Cursor'
+import type { cursorAssets } from '../src/components/cursor/cursor-assets'
 import './cursor-previews.css'
 
-type Gesture = keyof typeof cursorAssets
-type Demo = {
+type ExampleProps = {
+  kind: keyof typeof cursorAssets
   label: string
   description: string
-  subject: ReactNode
-  surface?: 'dark' | 'light'
-  travel?: 'control' | 'surface' | 'slider'
-  from?: Gesture
+  dark?: boolean
+  children?: ReactNode
 }
 
-const button = <span className="preview-pill">Scopri</span>
-const sunset = <span className="preview-sunset" />
-
-const demos: Record<Gesture, Demo> = {
-  rest: {
-    label: 'Riposo', description: 'Il puntino segue il movimento del mouse.',
-    surface: 'dark', travel: 'surface',
-    subject: <span className="preview-lines" />,
-  },
-  hover: {
-    label: 'Pulsante', description: 'L’anello si allarga sul pulsante.',
-    subject: button,
-  },
-  press: {
-    label: 'Pressione', description: 'L’anello si stringe quando premi.',
-    subject: button, from: 'hover',
-  },
-  text: {
-    label: 'Testo', description: 'Il cursore a I segna il punto di inserimento.',
-    subject: <span className="preview-field">Vortice</span>,
-  },
-  image: {
-    label: 'Immagine', description: 'Due angoli incorniciano il dettaglio.',
-    subject: sunset, travel: 'surface',
-  },
-  card: {
-    label: 'Card', description: 'La freccia indica che puoi aprire la card.',
-    subject: <span className="preview-card">{sunset}Tramonto</span>,
-  },
-  link: {
-    label: 'Link', description: 'La catena segnala un collegamento.',
-    subject: <span className="preview-link">La carta</span>, surface: 'dark',
-  },
-  drag: {
-    label: 'Trascinamento', description: 'Le frecce indicano dove trascinare.',
-    subject: <span className="preview-slider" />, from: 'drag', travel: 'slider',
-  },
-  disabled: {
-    label: 'Non disponibile', description: 'La barra indica che il comando è bloccato.',
-    subject: <span className="preview-pill"><LockKeyhole />Esaurito</span>, surface: 'dark',
-  },
-}
-
-function PreviewScene({ kind, onFinish }: { kind: Gesture; onFinish: () => void }) {
-  const { subject, surface, travel, from = 'rest' } = demos[kind]
-  return <span className="preview-scene" data-surface={surface} data-travel={travel} aria-hidden="true">
-    <span className="preview-target" onAnimationEnd={event => {
-      if (event.animationName === 'preview-travel') onFinish()
-    }}>
-      {subject}
-      <span className="preview-point">
-        {from !== kind && <img className="preview-base" src={cursorAssets[from]} alt="" />}
-        <img className="preview-symbol" src={cursorAssets[kind]} alt="" />
-      </span>
-    </span>
-  </span>
-}
-
-function Gallery({ animate }: { animate: boolean }) {
-  const [playing, play] = useState<Gesture>()
-  const id = useId()
-  if (!animate && playing) play(undefined)
-
-  return <div className="cursor-previews">
-    {(Object.keys(demos) as Gesture[]).map(kind => {
-      const { label, description } = demos[kind]
-      const descriptionId = id + kind
-      return <button key={kind} type="button" aria-disabled={!animate} aria-label={animate ? 'Riproduci ' + label : label}
-        aria-describedby={descriptionId} data-preview={kind} data-playing={playing === kind || undefined}
-        onPointerEnter={event => { if (animate && event.pointerType === 'mouse') play(kind) }}
-        onFocus={event => { if (animate && event.currentTarget.matches(':focus-visible')) play(kind) }}
-        onClick={() => { if (animate) play(kind) }}>
-        <PreviewScene kind={kind} onFinish={() => { if (playing === kind) play(undefined) }} />
-        <span className="preview-caption">
-          <span>{label}</span>
-          {animate && <Play aria-hidden="true" />}
-          <span className="preview-description" id={descriptionId}>{description}</span>
-        </span>
-      </button>
-    })}
-  </div>
+function Example({ kind, label, description, dark, children }: ExampleProps) {
+  return <figure data-preview={kind}>
+    <div className="preview-scene" data-dark={dark || undefined}>{children}</div>
+    <figcaption className="preview-caption">{label}
+      <span>{description}</span>
+    </figcaption>
+  </figure>
 }
 
 export function CursorPreviews() {
-  const animate = useSceneMotion()
+  const [dark, setDark] = useState(false)
+  const [count, setCount] = useState(0)
+  const [level, setLevel] = useState(50)
   return <section className="cursor-examples" aria-labelledby="gestures-title">
     <h2 id="gestures-title">Gesti del cursore</h2>
-    <p>{animate ? 'Passa su un esempio o toccalo per vedere come cambia il cursore.' : 'Come cambia il cursore a seconda del gesto.'}</p>
-    <Gallery animate={animate} />
+    <p>Passa con il mouse sui controlli e provali. Con il tocco puoi usarli direttamente.</p>
+    <Cursor enabled className="cursor-previews">
+      <Example kind="rest" dark label="Riposo" description="Muovi il mouse sulle onde e segui il puntino." />
+      <Example kind="hover" label="Pulsante" dark={dark} description="L’anello si allarga sul pulsante.">
+        <Button type="button" size="large" icon={<Moon />} aria-pressed={dark} onClick={() => setDark(!dark)}>Fondo scuro</Button>
+      </Example>
+      <Example kind="press" label="Pressione" description="Tieni premuto. L’anello si stringe fino al rilascio.">
+        <Button type="button" size="large" onClick={() => setCount(n => n + 1)}>{`Premi · ${count}`}</Button>
+      </Example>
+      <Example kind="text" label="Testo" description="Scegli il punto di inserimento e modifica il nome.">
+        <TextInput label="Nome del cocktail" defaultValue="Vortice" autoComplete="off" />
+      </Example>
+      <Example kind="image" label="Immagine" description="Due angoli incorniciano il dettaglio.">
+        <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />
+      </Example>
+      <Example kind="card" label="Card" description="La freccia indica che puoi aprire la scheda.">
+        <Link data-card="" href="#componenti/button" icon={ArrowUpRight}>Pulsanti</Link>
+      </Example>
+      <Example kind="link" dark label="Link" description="La catena segnala un collegamento.">
+        <Link href="#componenti/link" underlined>Scopri Link</Link>
+      </Example>
+      <Example kind="drag" label="Trascinamento" description="Quando vedi le frecce, trascina la presa.">
+        <div className="preview-slider">
+          <input type="range" aria-label="Percentuale" step={5} value={level}
+            onChange={event => setLevel(event.currentTarget.valueAsNumber)} />
+          <output>{level}%</output>
+        </div>
+      </Example>
+      <Example kind="disabled" dark label="Non disponibile" description="La barra indica che il comando è bloccato.">
+        <Button type="button" size="large" icon={<LockKeyhole />} disabled>Esaurito</Button>
+      </Example>
+    </Cursor>
   </section>
 }
