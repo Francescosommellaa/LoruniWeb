@@ -3,6 +3,7 @@
   --elastic-easing: ease-in-out;
   --elastic-peak: 1.11;
   --elastic-press: .91;
+  --elastic-hover-duration: 140ms;
   --side: var(--dimensions-icon-m);
   --area: var(--dimensions-control-height-default);
   --label-gap: var(--dimensions-spacing-12);
@@ -45,7 +46,7 @@
   cursor: var(--cursor-disabled, not-allowed);
   color: var(--field-muted);
 }
-.elastic-indicator {
+.elastic-indicator, .elastic-frame {
   display: grid;
   width: var(--choice-width, var(--side));
   height: var(--side);
@@ -53,7 +54,7 @@
   scale: 1;
   pointer-events: none;
 }
-.elastic-indicator input {
+:is(.elastic-indicator, .elastic-frame) input {
   appearance: none;
   cursor: inherit;
   pointer-events: auto;
@@ -74,21 +75,24 @@
   }
 }
 @media (forced-colors: none) {
-  .elastic-choice .elastic-indicator input:disabled {
+  .elastic-choice :is(.elastic-indicator, .elastic-frame) input:disabled {
     background: var(--disabled-fill);
     border-color: var(--disabled-ink);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .elastic-indicator input, .elastic-fill { transition: background-color 140ms var(--choice-easing, ease-out); }
+  :is(.elastic-indicator, .elastic-frame) input, .elastic-fill {
+    transition: background-color var(--elastic-hover-duration) var(--choice-easing, ease-out);
+  }
   .elastic-indicator { transition: scale 90ms var(--choice-easing, ease-out); }
   .elastic-indicator[data-bounce] {
     /* Explicitly cancel any release transition still running underneath. */
     transition: none;
     animation: elastic-bounce var(--elastic-duration) var(--elastic-easing);
   }
-  .elastic-choice .field-label:is(:active, :has(input:active)):has(:enabled) .elastic-indicator {
+  .elastic-choice .field-label:is(:active, :has(input:active)):has(:enabled) > .elastic-indicator,
+  .elastic-frame input:enabled[data-press] + .elastic-indicator {
     animation: none;
     scale: var(--elastic-press);
   }
@@ -100,6 +104,6 @@
   to { scale: 1; }
 }
 @media (forced-colors: active) {
-  .elastic-choice .elastic-indicator input { background: Canvas; border-color: CanvasText; }
-  .elastic-choice .elastic-indicator input:disabled { border-color: GrayText; }
+  .elastic-choice :is(.elastic-indicator, .elastic-frame) input { background: Canvas; border-color: CanvasText; }
+  .elastic-choice :is(.elastic-indicator, .elastic-frame) input:disabled { border-color: GrayText; }
 }
