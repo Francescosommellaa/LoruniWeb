@@ -62,6 +62,31 @@ async function check(width, height, surface) {
     await click(node)
     await finish(label(node))
     assert.deepEqual(await appearance(node), selected ? on : off)
+    if (width !== 320) {
+      const peaks = await node.evaluate(el => {
+        const thumb = el.nextElementSibling
+        const box = el.getBoundingClientRect()
+        return [true, false].map(() => {
+          el.click()
+          const motions = el.parentElement.getAnimations({ subtree: true })
+          for (const a of motions) {
+            a.pause()
+            a.currentTime = 197.2
+          }
+          const disk = thumb.getBoundingClientRect()
+          const gap = el.checked ? box.right - disk.right : disk.left - box.left
+          const scale = getComputedStyle(thumb).scale
+          for (const a of motions) a.finish()
+          return { gap, scale, border: parseFloat(getComputedStyle(el).borderWidth) }
+        })
+      })
+      for (const { gap, scale, border } of peaks) {
+        assert.equal(scale, '1.11')
+        assert.ok(Math.round(gap * 1000) / 1000 >= border, name + ' · spazio al picco ' + gap)
+        assert.ok(gap < inset - d * .11 / 2, name + ' · rientro elastico')
+      }
+      assert.equal(await node.isChecked(), selected)
+    }
   }
   assert.ok(!await normal.isChecked())
   const blocked = demo.locator('input:disabled')
