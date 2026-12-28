@@ -8,7 +8,7 @@ type Sample = { x: number, y: number, time: number, dx: number, dy: number, spee
 
 // Integrate along distance, independent of the mouse polling rate. Each part of
 // the path keeps its own direction and lifetime, even after a reversal.
-function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, spread }: SmokeSettings) {
+function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, spread }: SmokeSettings, tone: number) {
   const host = canvas.parentElement!
   const context = canvas.getContext('2d')
   if (!context) return
@@ -37,7 +37,7 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
     density = new Float32Array(w * h)
     pixels = new ImageData(w, h)
     for (let i = 0; i < pixels.data.length; i += 4) {
-      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = 255
+      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = tone
     }
     // Allocate the transparent layer before the first gesture.
     ctx.putImageData(pixels, 0, 0)
@@ -188,14 +188,14 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
 
 const defaults = { intensity: 80, blur: 3, spread: 100, duration: 850 }
 
-export function SmokeEffect({ settings = defaults }: { settings?: SmokeSettings }) {
+export function SmokeEffect({ settings = defaults, lightSurface = false }: { settings?: SmokeSettings, lightSurface?: boolean }) {
   const enabled = useSceneMotion() && 'CanvasRenderingContext2D' in window
   const field = useRef<HTMLCanvasElement>(null)
   const { intensity, blur, spread, duration } = settings
   useLayoutEffect(() => {
     const canvas = field.current
-    if (canvas && intensity) return animateField(canvas, { intensity, blur, spread, duration })
-  }, [enabled, intensity, blur, duration, spread])
+    if (canvas && intensity) return animateField(canvas, { intensity, blur, spread, duration }, lightSurface ? 144 : 255)
+  }, [enabled, intensity, blur, duration, spread, lightSurface])
 
   if (!enabled || !intensity) return null
   return <canvas className="smoke-field" aria-hidden="true" ref={field} />

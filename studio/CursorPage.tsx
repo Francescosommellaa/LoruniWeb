@@ -9,6 +9,7 @@ import { SmokeArtwork } from './SmokeArtwork'
 import './cursor-page.css'
 
 const scenes = ['Tramonto', 'Eclissi', 'Chiaro', 'Scuro']
+
 export function CursorPage() {
   const available = useSceneMotion()
   const [scene, setScene] = useState(0)
@@ -23,7 +24,7 @@ export function CursorPage() {
       <Cursor className="smoke-lab" enabled={available}>
         <div className="smoke-stage" data-scene={scenes[scene]}>
           <div className="scene-image" data-image={scene < 2 || undefined}><SmokeArtwork scene={scenes[scene]} /></div>
-          <SmokeEffect />
+          <SmokeEffect lightSurface={scenes[scene] === 'Chiaro'} />
           <div className="scene-title" aria-live="polite" aria-atomic="true">
             <span>0{scene + 1} / 04</span>
             <em>{scenes[scene]}</em>
