@@ -172,10 +172,14 @@ function Comparison() {
 export function ButtonPage() {
   const article = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
-    // Start the entrance on navigation, even while the examples are being painted.
-    for (const animation of article.current!.getAnimations()) {
-      if (animation.pending) animation.startTime = performance.now()
-    }
+    // The entrance belongs to navigation. Restoring motion should only
+    // restart the live examples, even if the page opened in reduced mode.
+    const page = article.current!
+    const entrance = page.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === 'enter')
+    if (entrance?.pending) entrance.startTime = performance.now()
+    const finish = () => { if (page.isConnected) page.style.animationName = 'none' }
+    if (entrance) void entrance.finished.then(finish, finish)
+    else finish()
   }, [])
 
   return (
@@ -195,7 +199,7 @@ export function ButtonPage() {
         <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
         <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu o cambiare pagina basta il risultato visibile.</li>
         <li>Finché la spunta è visibile, il pulsante ignora altri clic, tocchi e invii da tastiera. In questa anteprima torna disponibile dopo 900 ms.</li>
-        <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra una clessidra e blocca un secondo invio.</li>
+        <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra uno shaker e blocca un secondo invio.</li>
       </ul>
       <a className="next" href="#fondamenti/dimensioni">Dimensioni dei controlli <ArrowRight /></a>
     </article>
