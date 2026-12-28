@@ -116,6 +116,26 @@ async function check(width, height) {
           await page.mouse.move(1, 1)
         }
       }
+      if (route === 'navigation-link') {
+        const plain = page.locator('.disabled-pair[data-surface=' + surface + '] [data-example=available] a.control-surface:not([data-variant])')
+        assert.equal(await plain.count(), 2)
+        for (const link of await plain.all()) {
+          const contrast = async state => {
+            const [ink, fill] = await link.evaluate(el => [
+              getComputedStyle(el.querySelector('svg') || el).color, getComputedStyle(el).backgroundColor,
+            ])
+            const [low, high] = [ink, fill].map(value => luminance(value.match(/\d+/g))).sort((a, b) => a - b)
+            expect(fill.startsWith('rgb(') && (high + .05) / (low + .05) >= 4.5,
+              'NavigationLink ' + surface + ' ' + state + ' ' + ink + ' su ' + fill)
+          }
+          await link.hover()
+          await contrast('hover')
+          await page.mouse.down()
+          await contrast('pressione')
+          await page.mouse.move(1, 1)
+          await page.mouse.up()
+        }
+      }
       const target = {
         checkbox: '.checkbox-square input', 'radio-button': '.radio-circle input',
         slider: '.slider-axis input', 'range-slider': '.range-hit',
