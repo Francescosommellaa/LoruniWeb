@@ -70,7 +70,7 @@ export function SwitchPage() {
       <dt>Testo e superficie</dt>
       <dd>label identifica l’interruttore. labelPosition mette il testo prima (start) o dopo (end) la capsula. description aggiunge un’istruzione. surface adatta il controllo al fondo chiaro o scuro.</dd>
       <dt>Hover, Active e Focus</dt>
-      <dd>Passa sulla riga, poi tieni premuto per comprimere la capsula al 91%. Al rilascio lo scatto si assesta in 340 ms. Tab attiva Impulso Soft. Con movimento ridotto il cambio è immediato.</dd>
+      <dd>Passa sulla riga. Il tratto si sposta di 1 px verso la prossima posizione. Tieni premuto per comprimere solo il cursore al 91%. La capsula resta ferma. Al rilascio il cursore rimbalza come nello Slider e lo scatto si assesta in 340 ms. Tab attiva Impulso Soft. Con movimento ridotto il cambio è immediato.</dd>
       <dt>Disabled</dt>
       <dd>disabled blocca l’interazione. Confronta Vibrazione e Segnale luminoso con Avvisi e Suoni. Negli interruttori bloccati il bordo si fonde con il fondo e il testo si attenua. Posizione e tratto distinguono ancora Off e On.</dd>
       <dt>Modulo</dt>
