@@ -3,7 +3,6 @@
   gap: var(--dimensions-spacing-12);
 }
 .slider-examples :is(form, .slider-extra) {
-  border-top: var(--dimensions-border-default) solid color-mix(in srgb, currentColor 18%, transparent);
   padding-top: var(--dimensions-spacing-20);
 }
 .slider-examples .select-example { gap: var(--dimensions-spacing-16); }

@@ -24,7 +24,7 @@ export function NavigationLinkPage() {
             <h2>Menu {layout.toLowerCase()}</h2>
             <nav aria-label={'Componenti · ' + layout}>
               {destinations.map(([title, href]) => (
-                <NavigationLink matchLocation key={href} href={href}>{title}</NavigationLink>
+                <NavigationLink className="index-entry" matchLocation key={href} href={href}>{title}</NavigationLink>
               ))}
             </nav>
           </section>

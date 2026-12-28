@@ -18,8 +18,7 @@
 .legal-toc > p { margin: 0 0 var(--dimensions-spacing-16); font-weight: var(--typography-ui-label-m-font-weight); }
 .legal-toc ol { margin: 0; padding-left: var(--dimensions-spacing-20); list-style: decimal; }
 .legal-toc li { padding-left: var(--dimensions-spacing-4); margin-bottom: var(--dimensions-spacing-8); }
-.legal-toc a { padding: var(--dimensions-spacing-4) var(--dimensions-spacing-12); }
-.legal-toc a:active { background: var(--colori-semantici-ui-surface-subtle); }
+.legal-toc a { width: 100%; }
 .legal-body { min-width: 0; max-width: 72ch; font: var(--font-ui-body-m); overflow-wrap: anywhere; }
 .legal-body section { margin-bottom: var(--dimensions-spacing-48); scroll-margin-top: var(--dimensions-spacing-32); }
 .legal-body h2 { font: var(--font-ui-heading-l); margin: 0 0 var(--dimensions-spacing-16); }
@@ -44,7 +43,7 @@
 }
 .legal-table { border-collapse: collapse; width: 100%; min-width: 44rem; font: var(--font-ui-body-s); text-align: left; }
 .legal-table caption { text-align: left; padding: var(--dimensions-spacing-16); font-weight: var(--typography-ui-label-m-font-weight); }
-.legal-table th, .legal-table td { vertical-align: top; padding: var(--dimensions-spacing-16); border-top: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle); }
+.legal-table th, .legal-table td { vertical-align: top; padding: var(--dimensions-spacing-16); }
 .legal-table thead { background: var(--colori-semantici-ui-surface-subtle); }
 .legal-table th { font-weight: var(--typography-ui-label-m-font-weight); }
 .legal-table span, .legal-table td strong { display: block; margin-top: var(--dimensions-spacing-8); font-weight: var(--typography-ui-body-s-font-weight); }
@@ -54,7 +53,6 @@
 @media (max-width: 760px) {
   .legal-main { padding-top: var(--dimensions-spacing-32); padding-bottom: var(--dimensions-spacing-48); }
   .legal-grid { grid-template-columns: minmax(0, 1fr); gap: var(--dimensions-spacing-40); }
-  .legal-toc { padding-bottom: var(--dimensions-spacing-32); border-bottom: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle); }
   .legal-review { margin-bottom: var(--dimensions-spacing-32); padding: var(--dimensions-spacing-20); }
   .legal-heading h1 { font: var(--font-ui-display-m); }
   .legal-body h2 { font: var(--font-ui-heading-m); }

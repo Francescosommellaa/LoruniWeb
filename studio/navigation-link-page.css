@@ -39,20 +39,11 @@
 }
 .navigation-preview nav a {
   min-inline-size: var(--dimensions-control-height-touch);
-  background-color: var(--paper);
 }
-.navigation-preview nav .navigation-link:where([href]):not([aria-current]):active {
-  background-color: var(--colori-semantici-ui-surface-subtle);
-}
-@media (hover: hover) {
-  .navigation-preview nav a[aria-current]:hover { background-color: var(--colori-base-neutral-800); }
-}
-.navigation-preview nav a[aria-current]:active { background-color: var(--colori-base-earth-800); }
 .navigation-states, .navigation-sizes, .navigation-surfaces {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
   gap: var(--dimensions-spacing-16);
-  border-block: var(--rule);
   padding-block: var(--dimensions-spacing-20);
   --cell: calc(var(--dimensions-spacing-96) * 2);
 }

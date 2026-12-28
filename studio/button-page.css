@@ -31,7 +31,6 @@
   padding: var(--gap);
   display: grid;
   gap: var(--dimensions-spacing-12);
-  border-inline-start: var(--rule);
 }
 .button-settings > div {
   display: flex;
@@ -72,11 +71,9 @@
   align-items: center;
   gap: var(--dimensions-spacing-8);
   padding-block: var(--dimensions-spacing-20);
-  border-top: var(--rule);
 }
 .button-sizes {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--dimensions-spacing-80) * 2)), 1fr));
-  border-bottom: var(--rule);
   row-gap: var(--dimensions-spacing-20);
 }
 .button-sizes > div, .button-states section > div {
@@ -94,7 +91,6 @@
   display: grid;
   grid-template-columns: var(--dimensions-spacing-96) 1fr;
   gap: var(--dimensions-spacing-16);
-  border-top: var(--rule);
   padding-block: var(--dimensions-spacing-16);
 }
 .component-guide dd, .component-guide ul { margin: 0; color: var(--secondary); }
@@ -111,7 +107,6 @@
 }
 @media (max-width: 50rem) {
   .button-lab { grid-template-columns: minmax(0, 1fr); }
-  .button-settings { border-inline-start: none; border-top: var(--rule); }
   .button-choice { flex-wrap: wrap; }
   .button-preview {
     min-height: calc(var(--dimensions-spacing-96) * 2);

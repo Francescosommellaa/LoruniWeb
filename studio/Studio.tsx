@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore, type ComponentType } from 'react'
 import { preload } from 'react-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
@@ -143,7 +143,7 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
     <div className="reader">
       <nav aria-label="Fondamenti">
         {topics.map(item => (
-          <NavigationLink key={item.id} href={link(item.id)} {...prepare(item.id)} aria-current={item === topic ? 'page' : undefined}>
+          <NavigationLink className="index-entry" key={item.id} href={link(item.id)} {...prepare(item.id)} aria-current={item === topic ? 'page' : undefined}>
             {item.title}
           </NavigationLink>
         ))}
@@ -152,36 +152,62 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
         <h1 id="titolo">{topic.title}</h1>
         <p className="lead">{topic.intro}</p>
         <topic.content />
-        <NavigationLink className="next" href={link(next.id)} {...prepare(next.id)} icon={ArrowRight}>{next.title}</NavigationLink>
+        <NavigationLink className="index-entry next" href={link(next.id)} {...prepare(next.id)} icon={ArrowRight}>{next.title}</NavigationLink>
       </article>
     </div>
   )
 }
 
-const componentPages = [
-  { href: '#componenti/button', title: 'Button', page: ButtonPage },
-  { href: '#componenti/link', title: 'Link', page: LinkPage },
-  { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
-  { href: '#componenti/number-input', title: 'Number Input', page: NumberInputPage },
-  { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
-  { href: '#componenti/select', title: 'Select', page: SelectPage },
-  { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },
-  { href: '#componenti/multiselect', title: 'MultiSelect', page: MultiSelectPage },
-  { href: '#componenti/date-picker', title: 'Date Picker', page: DatePickerPage },
-  { href: '#componenti/time-picker', title: 'Time Picker', page: TimePickerPage },
-  { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
-  { href: '#componenti/radio-button', title: 'Radio Button', page: RadioButtonPage },
-  { href: '#componenti/switch', title: 'Switch', page: SwitchPage },
-  { href: '#componenti/slider', title: 'Slider', page: SliderPage },
-  { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
-  { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },
-  { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
-  { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
-  { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
-  { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
+type IndexEntry = { href: string, title: string, warm?: string }
+type ComponentPage = IndexEntry & { page: ComponentType }
+const componentGroups: { title: string, pages: ComponentPage[] }[] = [
+  {
+    title: 'Azioni e navigazione',
+    pages: [
+      { href: '#componenti/button', title: 'Button', page: ButtonPage },
+      { href: '#componenti/link', title: 'Link', page: LinkPage },
+      { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
+      { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
+    ],
+  },
+  {
+    title: 'Campi di input',
+    pages: [
+      { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
+      { href: '#componenti/number-input', title: 'Number Input', page: NumberInputPage },
+      { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
+      { href: '#componenti/select', title: 'Select', page: SelectPage },
+      { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },
+      { href: '#componenti/multiselect', title: 'MultiSelect', page: MultiSelectPage },
+      { href: '#componenti/date-picker', title: 'Date Picker', page: DatePickerPage },
+      { href: '#componenti/time-picker', title: 'Time Picker', page: TimePickerPage },
+      { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
+      { href: '#componenti/radio-button', title: 'Radio Button', page: RadioButtonPage },
+      { href: '#componenti/switch', title: 'Switch', page: SwitchPage },
+      { href: '#componenti/slider', title: 'Slider', page: SliderPage },
+      { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
+      { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },
+    ],
+  },
+  {
+    title: 'Elementi visivi ed effetti',
+    pages: [
+      { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
+      { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
+    ],
+  },
+]
+const componentPages = componentGroups.flatMap(group => group.pages)
+const indexGroups: { title: string, pages: IndexEntry[] }[] = [
+  ...componentGroups,
+  {
+    title: 'Fondamenti correlati',
+    pages: topics.filter(topic => ['raggi', 'ombre', 'dimensioni'].includes(topic.id))
+      .map(({ id, title }) => ({ href: link(id), title })),
+  },
 ]
 
-function ComponentNavigation({ current }: { current: typeof componentPages[number] }) {
+function ComponentNavigation({ current }: { current: ComponentPage }) {
   const index = componentPages.indexOf(current)
   const previous = componentPages[index - 1]
   const next = componentPages[index + 1]
@@ -210,13 +236,15 @@ function Components() {
     <article className="components">
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
-      {componentPages.map(({ href, title, warm }) => (
-        <NavigationLink key={href} className="next" href={href} icon={ArrowRight} {...(warm && prepare(warm))}>{title}</NavigationLink>
+      {indexGroups.map(group => (
+        <section className="index-group" key={group.title}>
+          <h2>{group.title}</h2>
+          {group.pages.map(({ href, title, warm }) => (
+            <NavigationLink key={href} className="index-entry next" href={href} icon={ArrowRight}
+              {...(warm && prepare(warm))}>{title}</NavigationLink>
+          ))}
+        </section>
       ))}
-      <h2>Fondamenti correlati</h2>
-      {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
-        <NavigationLink className="next" key={id} href={link(id)} icon={ArrowRight}>{title}</NavigationLink>
-      )}
     </article>
   )
 }

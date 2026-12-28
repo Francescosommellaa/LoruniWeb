@@ -187,8 +187,7 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 .bar-detail { position: relative; overflow: hidden; align-self: stretch; }
 .bar-detail img { position: absolute; inset: 0; height: 100%; object-position: 72% center; }
 .bar-detail img[aria-hidden=true] { opacity: 0; }
-.bar-profile { border-top: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-dominant) 25%, transparent); }
-.bar-profile:last-child { border-bottom: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-dominant) 25%, transparent); }
+.bar-profile + .bar-profile { margin-top: var(--dimensions-spacing-8); }
 .bar-profile h3 { font: var(--font-brand-heading-l); }
 .bar-profile .control-surface[data-size] {
   --gap-button: var(--dimensions-spacing-24);

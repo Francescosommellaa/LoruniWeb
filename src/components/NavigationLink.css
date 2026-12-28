@@ -38,8 +38,25 @@
     @media (forced-colors: active) { background: Highlight; }
   }
 }
+.index-entry {
+  padding: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+  color: var(--colori-semantici-ui-text-primary);
+  background-color: var(--colori-semantici-ui-surface-default);
+  font: var(--font-ui-label-m);
+}
+.index-entry:focus-visible {
+  outline-color: var(--colori-semantici-ui-action-primary);
+  outline-offset: var(--dimensions-spacing-2);
+}
 @media (hover: hover) {
-  .legal-toc .navigation-link:where([href]):hover { background: var(--colori-semantici-ui-background-canvas); }
+  .index-entry:where([href]):hover {
+    background-color: var(--colori-semantici-ui-background-canvas);
+    color: var(--colori-semantici-ui-action-primary);
+  }
+}
+.index-entry:where([href]):active {
+  background-color: var(--colori-semantici-ui-surface-subtle);
+  color: var(--colori-semantici-ui-text-primary);
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :where(.navigation-link:not(.control-surface, .scia-anchor)) { transition: background-color 180ms ease-in-out, color 180ms ease-in-out; }

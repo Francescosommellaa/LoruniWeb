@@ -11,7 +11,6 @@
   font: var(--font-ui-label-l);
 }
 .checkbox-examples > :is(form, form + div) {
-  border-top: var(--dimensions-border-default) solid color-mix(in srgb, currentColor 18%, transparent);
   padding-top: var(--dimensions-spacing-20);
 }
 .checkbox-options {

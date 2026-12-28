@@ -58,15 +58,6 @@ header {
   position: relative;
   padding-left: var(--dimensions-spacing-4);
 }
-.switcher::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: var(--dimensions-spacing-12);
-  width: var(--dimensions-border-default);
-  height: var(--dimensions-spacing-24);
-  background: var(--colori-semantici-ui-border-subtle);
-}
 .switcher button {
   min-width: calc(var(--menu-width) * var(--trigger-ratio));
   font: inherit;
@@ -277,7 +268,6 @@ header nav a[aria-current] { color: var(--ink); }
 .marchio img { width: 44%; }
 
 .reader {
-  border-top: var(--rule);
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
   gap: clamp(var(--gap), 7vw, var(--dimensions-spacing-96));
@@ -288,14 +278,7 @@ header nav a[aria-current] { color: var(--ink); }
   top: calc(var(--dimensions-spacing-64) + var(--dimensions-spacing-20));
   align-self: start;
   display: grid;
-  font: var(--font-ui-label-m);
-}
-:is(.reader, .navigation-preview) nav a {
-  display: flex;
-  align-items: center;
-  color: var(--secondary);
-  min-height: var(--dimensions-control-height-touch);
-  padding-inline: var(--dimensions-spacing-16);
+  gap: var(--dimensions-spacing-4);
 }
 :is(.reader, .navigation-preview) nav [aria-current] { background: var(--ink); color: var(--paper); }
 article { max-width: 56rem; }
@@ -308,27 +291,24 @@ article { max-width: 56rem; }
 }
 article h2 { margin-block: var(--dimensions-spacing-32) var(--dimensions-spacing-16); }
 article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
-.next {
-  justify-content: space-between;
-  margin-top: var(--dimensions-spacing-48);
-  padding: var(--gap) var(--dimensions-spacing-16);
-  position: relative;
-  font: var(--font-ui-heading-s);
+.index-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dimensions-spacing-4) var(--dimensions-spacing-32);
 }
-.next::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  border-top: var(--rule);
-  pointer-events: none;
+.index-group + .index-group { margin-top: var(--dimensions-spacing-40); }
+.index-group h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--dimensions-spacing-8);
+  text-wrap: balance;
 }
-.components .next { margin-top: 0; }
+.next { justify-content: space-between; font: var(--font-ui-heading-s); }
+.reader .next { margin-top: var(--dimensions-spacing-48); }
 .component-pages {
   display: flex;
   max-width: 56rem;
   gap: var(--dimensions-spacing-16);
   margin-inline: auto;
-  border-top: var(--rule);
 }
 .component-pages > div { display: grid; }
 .component-pages > div:has([rel="next"]) { margin-inline-start: auto; text-align: end; }
@@ -358,11 +338,19 @@ details code { margin-block: var(--dimensions-spacing-8); }
   justify-content: space-between;
   flex-wrap: wrap;
   column-gap: var(--gap);
-  border-top: var(--rule);
+  row-gap: var(--dimensions-spacing-4);
 }
 .variable code + code { color: var(--action); }
 article section + p { margin-top: var(--dimensions-spacing-16); }
-summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; padding-block: var(--dimensions-spacing-12); width: fit-content; }
+summary {
+  color: var(--action);
+  font: var(--font-ui-label-m);
+  cursor: pointer;
+  padding: var(--dimensions-spacing-12) var(--dimensions-spacing-16);
+  min-height: var(--dimensions-control-height-touch);
+  border-radius: var(--radius-touch);
+  width: fit-content;
+}
 .swatches, .statuses {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
@@ -383,7 +371,6 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 }
 .specimen, .scale > div {
   padding-block: var(--dimensions-spacing-16);
-  border-top: var(--rule);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -544,11 +531,14 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 }
 
 @media (hover: hover) {
-  .switcher button:hover { background: var(--veil); }
-  header nav a:where([href]):hover, .next:where([href]):hover, .gallery a:where([href]):hover { color: var(--action); }
-  :is(.reader, .navigation-preview) nav a:where([href]):not([aria-current]):hover, .next:where([href]):hover { background: var(--veil); }
+  .switcher button:hover, summary:hover { background: var(--veil); }
+  header nav a:where([href]):hover, .gallery a:where([href]):hover { color: var(--action); }
+  :is(.reader, .navigation-preview) nav a[aria-current]:hover { background: var(--colori-base-neutral-800); }
   .hero-link:where([href]):hover { background: var(--colori-base-vermilion-100); }
 }
+:is(.reader, .navigation-preview) nav a[aria-current]:active { background: var(--colori-base-earth-800); }
+.switcher button:active, #destinations a:active, summary:active { background: var(--colori-semantici-ui-surface-subtle); }
+header nav a:where([href]):active, .gallery a:where([href]):active { color: var(--colori-base-earth-600); }
 @media (prefers-reduced-motion: no-preference) {
   .indicator.moving { transition: transform 400ms ease-in-out; }
   article, .hero, .gallery, .index-title { animation: enter 210ms ease-in-out; }
@@ -687,10 +677,9 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .reader nav {
     position: static;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--dimensions-spacing-4);
     margin-bottom: var(--dimensions-spacing-32);
   }
-  .reader nav a { justify-content: center; text-align: center; padding-inline: var(--dimensions-spacing-4); background: var(--veil); }
+  .reader nav a { justify-content: center; text-align: center; padding-inline: var(--dimensions-spacing-4); }
   header nav { gap: var(--dimensions-spacing-20); }
   .hero h1 { font: var(--font-brand-display-m); }
 }
@@ -710,6 +699,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
     }
   }
   .studio-shell { width: calc(100% - var(--dimensions-spacing-32)); }
+  .index-group { grid-template-columns: minmax(0, 1fr); }
   header { --header-inset: var(--dimensions-spacing-4); flex-direction: column; }
   header nav { width: min(100%, 23rem); justify-content: space-between; gap: var(--dimensions-spacing-4); }
   .identity img { width: 4.75rem; }
@@ -735,5 +725,5 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 22rem) {
-  .reader nav { font: var(--font-ui-label-s); }
+  .reader nav a { font: var(--font-ui-label-s); }
 }

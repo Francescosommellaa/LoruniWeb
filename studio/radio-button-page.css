@@ -1,5 +1,4 @@
 .radio-examples > :is(.radio-group, form):not(:last-child) {
-  border-bottom: var(--dimensions-border-default) solid color-mix(in srgb, currentColor 18%, transparent);
   padding-bottom: var(--dimensions-spacing-20);
 }
 .radio-examples output {

@@ -37,4 +37,3 @@
 }
 .brace-study li span { font: var(--font-ui-caption); }
 .brace-study img { width: 100%; height: 6rem; object-fit: contain; }
-.brace-study li + li { border-top: var(--dimensions-border-default) solid var(--brace-neutral); }

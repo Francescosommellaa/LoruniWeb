@@ -43,7 +43,7 @@ export function LegalLayout({ document, sections }: { document: LegalDocument; s
         <div className="legal-grid">
           <nav className="legal-toc" aria-label={`Indice ${document.title}`}>
             <p>In questa pagina</p>
-            <ol>{sections.map(section => <li key={section.id}><NavigationLink matchLocation href={`#${section.id}`}>{section.title}</NavigationLink></li>)}</ol>
+            <ol>{sections.map(section => <li key={section.id}><NavigationLink className="index-entry" matchLocation href={`#${section.id}`}>{section.title}</NavigationLink></li>)}</ol>
           </nav>
           <article className="legal-body" aria-label={document.title} onMouseOver={preparePage} onFocus={preparePage}>
             {sections.map((section, index) => (

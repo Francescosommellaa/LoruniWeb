@@ -19,7 +19,6 @@
   overflow: hidden;
 }
 .switch-examples form {
-  border-top: var(--dimensions-border-default) solid color-mix(in srgb, currentColor 18%, transparent);
   padding-top: var(--dimensions-spacing-20);
 }
 .switch-examples h3 {

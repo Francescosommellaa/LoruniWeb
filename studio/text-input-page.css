@@ -36,7 +36,6 @@
 .input-reference dt, .input-reference dd {
   margin: 0;
   padding-block: var(--dimensions-spacing-16);
-  border-top: var(--rule);
 }
 .input-reference dt { font: var(--font-ui-label-l); padding-right: var(--dimensions-spacing-12); }
 .input-reference dd { color: var(--secondary); }
@@ -44,5 +43,5 @@
   .input-examples { padding: var(--dimensions-spacing-16); }
   .input-reference { display: block; }
   .input-reference dt { padding-bottom: var(--dimensions-spacing-4); }
-  .input-reference dd { padding-top: 0; border-top: none; }
+  .input-reference dd { padding-top: 0; }
 }
