@@ -1,11 +1,12 @@
-import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
-import { ControlSurface, type ControlContent } from './ControlSurface'
+import { ControlSurface, type ControlContent, type ControlSize, type ControlVariant } from './ControlSurface'
+import { checkControl, type CommandProps } from './control-contract'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
-export type ButtonSize = 'small' | 'medium' | 'large'
+export type ButtonVariant = ControlVariant
+export type ButtonSize = ControlSize
 
-export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'aria-busy' | 'role'> & ControlContent & {
+export type ButtonProps = Omit<CommandProps, 'children'> & ControlContent & {
   variant?: ButtonVariant
   size?: ButtonSize
   fullWidth?: boolean
@@ -14,11 +15,13 @@ export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'ar
   confirmed?: boolean
 }
 
-export function Button({
-  variant = 'primary', size = 'medium', fullWidth, loading, disabled, confirmed,
-  icon, iconPosition = 'start', children, className, type = 'button',
-  onClick, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, 'aria-disabled': unavailable, ...props
-}: ButtonProps) {
+export function Button(input: ButtonProps) {
+  checkControl('Button', input)
+  const {
+    variant = 'primary', size = 'medium', fullWidth, loading, disabled, confirmed,
+    icon, iconPosition = 'start', children, className, type = 'button',
+    onClick, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, 'aria-disabled': unavailable, ...props
+  } = input
   const blocked = loading || unavailable === true || unavailable === 'true'
   const [phase, setPhase] = useState<'contact' | 'release' | 'return'>()
   const surface = useRef<HTMLSpanElement>(null)

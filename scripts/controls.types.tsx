@@ -1,0 +1,29 @@
+import { Button } from '../src/components/Button'
+import { Link } from '../src/components/Link'
+import { NavigationLink } from '../src/components/NavigationLink'
+
+const wrong = { href: '/note', children: 'Note', role: 'button' }
+const state = { href: '/note', children: 'Note', loading: true }
+;<>
+  <Button onClick={() => history.back()}>Indietro</Button>
+  <Link href="/note" inline>Note</Link>
+  <NavigationLink href="/note" matchLocation>Note</NavigationLink>
+  {/* @ts-expect-error a spread cannot silently replace the role */}
+  <Link {...wrong} />
+  {/* @ts-expect-error no anchor props on commands */}
+  <Button {...state} />
+  {/* @ts-expect-error no loading on anchors */}
+  <NavigationLink {...state} />
+  {/* @ts-expect-error no synthetic navigation */}
+  <Button variant="link">Vai</Button>
+  {/* @ts-expect-error current belongs to menu entries */}
+  <Link href="/" aria-current="page">Home</Link>
+  {/* @ts-expect-error current is not pressed */}
+  <Button aria-current="page">Home</Button>
+  {/* @ts-expect-error no activation overrides */}
+  <Link href="/" onKeyDown={() => {}}>Home</Link>
+  {/* @ts-expect-error no visited preview on navigation */}
+  <NavigationLink href="/" data-sample="visited">Home</NavigationLink>
+  {/* @ts-expect-error required destination */}
+  <NavigationLink>Home</NavigationLink>
+</>

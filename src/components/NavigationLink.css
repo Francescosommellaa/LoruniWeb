@@ -1,11 +1,11 @@
-:where(.navigation-link) {
+:where(.navigation-link:not(.scia-anchor)) {
   display: inline-flex;
   align-items: center;
   gap: var(--dimensions-spacing-8);
   text-decoration: none;
   touch-action: manipulation;
 }
-:where(.navigation-link:not(.control-surface)) {
+:where(.navigation-link:not(.control-surface, .scia-anchor)) {
   min-height: var(--dimensions-control-height-touch);
   max-inline-size: 100%;
   overflow-wrap: anywhere;
@@ -41,7 +41,7 @@
   .legal-toc .navigation-link:hover { background: var(--colori-semantici-ui-background-canvas); }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :where(.navigation-link:not(.control-surface)) { transition: background-color 180ms ease-in-out, color 180ms ease-in-out; }
+  :where(.navigation-link:not(.control-surface, .scia-anchor)) { transition: background-color 180ms ease-in-out, color 180ms ease-in-out; }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (hover: hover) {
   .navigation-link[data-variant="ghost"] .button-glyph:first-child:not(:only-child) {

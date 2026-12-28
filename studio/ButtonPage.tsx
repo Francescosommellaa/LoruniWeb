@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
 import { Link } from '../src/components/Link'
+import { ControlChoice } from './ControlChoice'
 import { ComponentsLink } from './ComponentsLink'
 import { pixels } from './token-values'
 import './button-page.css'
@@ -197,13 +198,14 @@ export function ButtonPage() {
       </dl>
       <h2>Testo e interazione</h2>
       <ul>
-        <li>Il pulsante resta fermo al passaggio. Usa Button per un’azione, Link per i contenuti e NavigationLink per i menu e i ritorni.</li>
+        <li>Il pulsante resta fermo al passaggio. L’onda si espande dal centro.</li>
         <li>Inizia con un verbo che descrive il risultato. Per la sola icona assegna un nome accessibile, come «Foto successiva».</li>
         <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
         <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu basta il risultato visibile.</li>
         <li>Finché la spunta è visibile, il pulsante ignora altri clic, tocchi e invii da tastiera. In questa anteprima torna disponibile dopo 900 ms.</li>
         <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra uno shaker e blocca un secondo invio.</li>
       </ul>
+      <ControlChoice />
     </article>
   )
 }

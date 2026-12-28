@@ -50,6 +50,8 @@ In `#componenti/textarea` prova Elastica sui due fondi. Aggiungi e cancella righ
 
 Apri le schede da Componenti e torna all’indice dalla freccia. Il ritorno e le voci dell’indice sono link con una sola icona, anche dopo la visita. Ripristina e Cambia scena sono comandi locali.
 
+Le tre schede condividono «Quale controllo usare» in `ControlChoice.tsx`. Vedi [criteri di scelta](../DESIGN.md#comandi-riferimenti-e-percorsi) e [audit e limiti](CONTROLS-AUDIT.md). `pnpm check` verifica anche contratti TypeScript, alias, composizione e rendering. Dopo le due build, `pnpm controls:dom` usa Chrome di sistema (o `CHROME_BIN`) su loopback, senza installazioni. Quality esegue anche questo controllo. Pages mantiene il comando di build senza dipendere da Chrome.
+
 In `#componenti/navigation-link` confronta la pagina corrente con le altre destinazioni nei due menu e nei quattro stati. Le [prove di NavigationLink](NAVIGATION-LINK.md#prova) coprono anche taglie, superfici, cronologia, ritorni Ghost e separazione dalle visite nel footer.
 
 In `#componenti/link` prova le tre anteprime con Tab, Invio, il menu contestuale e il primo tocco. Sposta le icone e attiva la linea a riposo, poi confronta il paragrafo su più righe. Esegui `node scripts/check-link-content.mjs <percorso-playwright>` per verificare geometria, area touch e testo. Torna indietro per controllare la visita e confronta i cinque stati. Dopo le due build esegui `node scripts/check-link.mjs <percorso-playwright>` per navigazione, superfici, Scia, Impulso Soft e controlli annidati. `pnpm check` include l’audit JSX con casi negativi in `scripts/link.test.mjs`.

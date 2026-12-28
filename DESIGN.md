@@ -56,6 +56,18 @@ Il 28 dicembre 2026 il titolare ha scelto Nebbia per la selezione del testo nel 
 
 Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo di 0,75 px. L’opacità stabile è del 20% su chiaro e del 28% su scuro. Mantieni una sola intensità anche tra righe ravvicinate e frammenti contigui. In Brace limita il colore all’area interna visibile, compresi gli angoli. Mantieni liberi bordo e barra di scorrimento.
 
+## Comandi, riferimenti e percorsi
+
+28 dicembre 2026 · La funzione decide il componente. Default, Hover, Active (pressione) e Focus visible valgono per tutti. L’icona non cambia il ruolo e non può contenere un altro controllo.
+
+| Scelta | Esempio | Proprietà distintive | Stati esclusivi |
+| --- | --- | --- | --- |
+| Button, comando su `button` | Apri menu, cambia foto, conferma, torna indietro nella cronologia | `variant`, `size`, `fullWidth`, `disabled`, `loading`, `confirmed` | Disabled, Loading, Confirmed |
+| Link, riferimento su `a` | Consulta l’informativa, scrivi al locale | `href`, `inline`, `underlined` | Visited secondo il browser |
+| NavigationLink, percorso su `a` | Menu, indice, Esplora i cocktail, Successivo | `href`, `surface`, `size`, `fullWidth`, posizione di menu | Current solo nel gruppo che indica la posizione |
+
+Nessun Button Link, ruolo sostitutivo, destinazione fittizia o comando su un’ancora. Non intercettare l’attivazione per navigare. Per le eccezioni native e le prove vedi [audit dei controlli](docs/CONTROLS-AUDIT.md).
+
 ## Link già visitati
 
 Il 28 dicembre 2026 il titolare ha scelto :visited nativo. Per i contenuti usa solo il colore Earth 700 su chiaro o Vermilion 300 su scuro. Mantieni icone, sottolineature, ingombro ed effetti. Il browser decide in base alla cronologia. Un indirizzo aperto dal menu può risultare visitato anche nel testo. Menu, ritorni, pagina corrente, marchi, salti di accessibilità, telefono ed email mantengono il proprio aspetto. Nessuna spunta o descrizione aggiunta dall’app.
@@ -75,6 +87,8 @@ Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impul
 ## NavigationLink
 
 28 dicembre 2026 · Il titolare distingue menu e ritorni dai collegamenti di contenuto. Usa NavigationLink per la struttura di navigazione, compresi gli indici, le schede e le loro frecce. Mostra la posizione corrente con aria-current e l’indicatore del menu, senza Scia, spunta o colore di visita. Componenti, Torna al sito e i collegamenti Precedente e Successivo in fondo alle schede usano la stessa superficie Ghost. La freccia precede il nome a sinistra per il ritorno e lo segue a destra per l’avanzamento. Nelle schede mantieni l’etichetta di direzione sopra il nome, nella stessa area cliccabile. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone. Marchi, salti di accessibilità e riferimenti nei paragrafi mantengono le proprie ancore native.
+
+Eccezione approvata il 28 dicembre 2026. «Scorri» e «Scegli il tuo gusto» guidano fra sezioni con NavigationLink e conservano Scia, icone, area attiva e linea a riposo esistenti, senza Visited. CTA, ritorni e direzioni non acquisiscono Current per coincidenza di indirizzo.
 
 La [scheda tecnica di NavigationLink](docs/NAVIGATION-LINK.md) descrive taglie, larghezza, icone e nomi accessibili. Il percorso determina l’unica voce con `aria-current="page"` in ciascun menu. Hover, pressione e focus mantengono leggibile la posizione. «Torna a Fondamenti» indica una destinazione. «Torna indietro» nella cronologia richiede Button.
 
