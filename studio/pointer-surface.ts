@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 const fine = matchMedia('(hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) and (forced-colors: none)')
+const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)')
 const supported = CSS.supports('backdrop-filter', 'url("#smoke")') &&
   CSS.supports('mask-image', 'radial-gradient(black,transparent)') && 'SVGFEDisplacementMapElement' in window
 function subscribe(update: () => void) {
@@ -10,6 +11,15 @@ function subscribe(update: () => void) {
 
 export function usePointerEffects() {
   return useSyncExternalStore(subscribe, () => supported && fine.matches)
+}
+
+function subscribeMotion(update: () => void) {
+  motion.addEventListener('change', update)
+  return () => motion.removeEventListener('change', update)
+}
+
+export function useSmokeEffects() {
+  return useSyncExternalStore(subscribeMotion, () => motion.matches && 'CanvasRenderingContext2D' in window)
 }
 
 // Attach only to the containing surface. Native clicks, focus and capture stay with the control.

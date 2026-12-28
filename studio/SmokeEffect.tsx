@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { cancelFrame, frame } from 'motion'
-import { track, usePointerEffects } from './pointer-surface'
+import { useSmokeEffects } from './pointer-surface'
 import './smoke.css'
 
 export type SmokeSettings = { intensity: number, blur: number, spread: number, duration: number }
@@ -42,15 +42,25 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
     // Allocate the transparent layer before the first gesture.
     ctx.putImageData(pixels, 0, 0)
   }
-  function move(event: PointerEvent) {
-    if (event.type !== 'pointermove') return
-    const from = previous
+  function start(event: PointerEvent) {
+    if (!event.isPrimary || event.button !== 0 || !['mouse', 'touch'].includes(event.pointerType)) return
+    if ((event.target as Element).closest('button, a, input, textarea, select, [role="button"], [contenteditable]')) return
     previous = event
-    if (!from) return
+  }
+  function finish(event: PointerEvent) {
+    if (previous?.pointerId === event.pointerId) previous = null
+  }
+  function move(event: PointerEvent) {
+    const from = previous
+    if (!from || event.pointerId !== from.pointerId) return
+    if (!(event.buttons & 1)) return finish(event)
+    previous = event
     const vx = event.clientX - from.clientX, vy = event.clientY - from.clientY
     const distance = Math.hypot(vx, vy)
     if (!distance) return
     const rect = host.getBoundingClientRect()
+    if (event.clientX < rect.left || event.clientX >= rect.right ||
+        event.clientY < rect.top || event.clientY >= rect.bottom) return finish(event)
     const dt = Math.max(1, event.timeStamp - from.timeStamp)
     const speed = Math.min(1, distance / (dt * 1.6))
     const steps = Math.ceil(distance / 5)
@@ -157,21 +167,27 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
     ctx.putImageData(pixels, 0, 0, x0, y0, x1 - x0, y1 - y0)
   }
 
-  const stop = track(host, move, clear)
-  function leave() { previous = null }
-  host.addEventListener('pointerleave', leave)
+  const events = new AbortController()
+  const options = { signal: events.signal, passive: true }
+  host.addEventListener('pointerdown', start, options)
+  host.addEventListener('pointermove', move, options)
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'] as const) {
+    host.addEventListener(type, finish, options)
+  }
+  window.addEventListener('blur', clear, options)
+  document.addEventListener('visibilitychange', clear, options)
   const observer = new ResizeObserver(resize)
   resize()
   observer.observe(host)
   return () => {
     observer.disconnect()
-    host.removeEventListener('pointerleave', leave)
-    stop()
+    events.abort()
+    clear()
   }
 }
 
 export function SmokeEffect({ settings }: { settings: SmokeSettings }) {
-  const enabled = usePointerEffects()
+  const enabled = useSmokeEffects()
   const field = useRef<HTMLCanvasElement>(null)
   const { intensity, blur, spread, duration } = settings
   useLayoutEffect(() => {

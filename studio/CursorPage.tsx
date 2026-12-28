@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { Cursor } from './Cursor'
 import { SmokeEffect } from './SmokeEffect'
-import { usePointerEffects } from './pointer-surface'
+import { usePointerEffects, useSmokeEffects } from './pointer-surface'
 import { SmokeArtwork } from './SmokeArtwork'
 import './cursor-page.css'
 
@@ -17,7 +17,8 @@ const controls = [
 const defaults = { intensity: 80, blur: 3, spread: 100, duration: 850 }
 
 export function CursorPage() {
-  const available = usePointerEffects()
+  const available = useSmokeEffects()
+  const pointer = usePointerEffects()
   const [scene, setScene] = useState(0)
   const [cursor, setCursor] = useState(true)
   const [original, setOriginal] = useState(false)
@@ -29,7 +30,7 @@ export function CursorPage() {
       <a className="button-back" href="#componenti"><ArrowLeft /> Componenti</a>
       <h1 id="titolo">Cursor <em>&amp; Smoke Effect</em></h1>
       <p className="lead" role="status">{available
-        ? 'Muovi il mouse sulla scena e cambia direzione. Scegli Originale per confrontare il risultato.'
+        ? 'Tieni premuto e trascina sulla scena per creare il fumo. Scegli Originale per confrontare il risultato.'
         : 'Gli effetti sono disattivati su questo dispositivo. Puoi comunque cambiare scena.'}</p>
       <Cursor className="smoke-lab" enabled={active && cursor}>
         <div className="smoke-stage" data-scene={scenes[scene]}>
@@ -61,7 +62,7 @@ export function CursorPage() {
                   onChange={event => setSettings({ ...settings, [key]: event.target.valueAsNumber })} />
               </div>)}
             <div className="smoke-row smoke-bottom">
-              <label><input type="checkbox" checked={cursor} onChange={() => setCursor(!cursor)} />Cursore</label>
+              {pointer && <label><input type="checkbox" checked={cursor} onChange={() => setCursor(!cursor)} />Cursore</label>}
               <button type="button" onClick={() => {
                 setCursor(true)
                 setSettings(defaults)
