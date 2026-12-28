@@ -21,12 +21,12 @@ try {
   await next.waitFor()
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(380)
-  await page.getByLabel('Intensità', { exact: true }).press('Home')
+  assert.equal(await page.locator('.smoke-settings, .gesture-samples').count(), 0)
   await next.click()
   await page.mouse.move(0, 0)
   await page.waitForTimeout(1100)
   const box = await stage.boundingBox()
-  const x = Math.round(box.x + 400), y = Math.round(box.y + 180)
+  const x = Math.round(box.x + box.width * 400 / 784), y = Math.round(box.y + box.height * 180 / 448)
   const lens = page.locator('.cursor-lens')
   const snapshot = () => page.screenshot({ clip: { x: x - 24, y: y - 24, width: 48, height: 48 } })
   const before = await snapshot()
@@ -63,6 +63,28 @@ try {
   await page.mouse.move(0, 0)
   await page.mouse.up()
   assert.ok(!await lens.isVisible())
+  // Exercise native controls in the reusable Cursor surface without publishing a second demo.
+  for (const kind of ['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled']) {
+    assert.ok(await page.locator(`[data-preview="${kind}"] .preview-symbol`).isVisible())
+  }
+  await page.locator('.smoke-lab').evaluate(host => {
+    const row = document.createElement('div')
+    row.className = 'gesture-probe'
+    const field = document.createElement('input')
+    field.type = 'text'
+    field.setAttribute('aria-label', 'Campo di testo')
+    const card = document.createElement('button')
+    card.dataset.card = ''
+    card.textContent = 'Scena successiva'
+    card.onclick = () => host.querySelector('.scene-buttons button:last-child').click()
+    const link = document.createElement('a')
+    link.href = '#componenti/button'
+    link.textContent = 'Button'
+    const slider = document.createElement('input')
+    slider.type = 'range'
+    row.append(field, card, link, slider)
+    host.append(row)
+  })
   const field = page.getByRole('textbox', { name: 'Campo di testo' })
   await field.hover()
   assert.equal(await gesture(), 'text')
@@ -80,6 +102,7 @@ try {
   assert.equal(await gesture(), 'link')
   await page.locator('input[type=range]').first().hover()
   assert.equal(await gesture(), 'drag')
+  await page.locator('.gesture-probe').evaluate(row => row.remove())
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.ok(!await lens.isVisible(), 'Stop immediato del filtro appena la preferenza cambia')
   await lens.waitFor({ state: 'detached', timeout: 250 })
