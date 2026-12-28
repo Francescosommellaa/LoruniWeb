@@ -51,7 +51,7 @@ try {
     } else {
       const cursor = locator => locator.evaluate(el => getComputedStyle(el).cursor)
       await page.mouse.move(1100, 300)
-      assert.match(await cursor(home), /cursor-rest-.*16 16/)
+      assert.match(await cursor(home), /cursor-rest-.*12 12/)
       await page.mouse.move(1250, 360, { steps: 6 })
       assert.ok(!await smoke())
       await page.mouse.down()

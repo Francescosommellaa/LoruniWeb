@@ -64,8 +64,7 @@ try {
     const [active, cursor] = await gesture()
     assert.equal(active, kind)
     const asset = kind === 'button' ? 'hover' : kind
-    const center = kind === 'text' ? '12 12' : '16 16'
-    assert.ok(cursor.includes('/cursor-' + asset + '-') && cursor.includes(') ' + center + ','), cursor)
+    assert.ok(cursor.includes('/cursor-' + asset + '-') && cursor.includes(') 12 12,'), cursor)
   }
   await checkGesture('image')
   await next.hover()

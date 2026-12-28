@@ -29,11 +29,11 @@ try {
     assert.equal(await tile.getAttribute('data-preview'), state)
     const icon = tile.locator('.preview-symbol')
     assert.match(await icon.getAttribute('src'), new RegExp('/cursor-' + state + '-'))
-    assert.ok(await icon.evaluate(async (img, size) => {
+    assert.ok(await icon.evaluate(async img => {
       await img.decode()
-      return img.naturalWidth === size && img.naturalHeight === size &&
+      return img.naturalWidth === 24 && img.naturalHeight === 24 &&
         img.getBoundingClientRect().width >= 32 && getComputedStyle(img).opacity === '1'
-    }, state === 'text' ? 24 : 32), state)
+    }), state)
     await tile.hover()
     await page.waitForTimeout(330)
     assert.equal(await page.locator('[data-playing]').count(), 1)

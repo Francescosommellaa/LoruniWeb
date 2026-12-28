@@ -23,20 +23,20 @@ assert.ok(!matchesEclipse([10, 10, 10, 255], [10, 10, 10, 254]))
 // Check the browser's hotspot and inspect the actual decoded artwork at that point.
 async function checkCursor(target, state, fallback) {
   const css = await target.evaluate(el => getComputedStyle(el).cursor)
-  const match = /^url\("([^"]+\/cursor-(rest|hover|press)-[\w-]+\.svg)"\) 16 16, (auto|pointer)$/.exec(css)
+  const match = /^url\("([^"]+\/cursor-(rest|hover|press)-[\w-]+\.svg)"\) 12 12, (auto|pointer)$/.exec(css)
   assert.equal(match?.[2], state, css)
   assert.equal(match[3], fallback)
   const { size, center, ring } = await target.evaluate(async (_, src) => {
     const image = new Image()
     image.src = src
     await image.decode()
-    const ctx = new OffscreenCanvas(32, 32).getContext('2d')
+    const ctx = new OffscreenCanvas(24, 24).getContext('2d')
     ctx.drawImage(image, 0, 0)
-    const alpha = x => ctx.getImageData(x, 16, 1, 1).data[3]
-    return { size: [image.naturalWidth, image.naturalHeight], center: alpha(16),
-      ring: Array.from({ length: 16 }, (_, x) => alpha(x)).findIndex(a => a > 80) }
+    const alpha = x => ctx.getImageData(x, 12, 1, 1).data[3]
+    return { size: [image.naturalWidth, image.naturalHeight], center: alpha(12),
+      ring: Array.from({ length: 12 }, (_, x) => alpha(x)).findIndex(a => a > 80) }
   }, match[1])
-  assert.deepEqual(size, [32, 32])
+  assert.deepEqual(size, [24, 24])
   assert.ok(center > 240 && ring >= 0)
   return ring
 }
