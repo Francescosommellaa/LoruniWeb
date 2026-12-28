@@ -4,6 +4,7 @@ import { NavigationLink } from '../src/components/NavigationLink'
 import { RadioButton, RadioGroup } from '../src/components/RadioButton'
 import { Switch } from '../src/components/Switch'
 import { Slider } from '../src/components/Slider'
+import { RangeSlider } from '../src/components/RangeSlider'
 
 const wrong = { href: '/note', children: 'Note', role: 'button' }
 const state = { href: '/note', children: 'Note', loading: true }
@@ -53,4 +54,12 @@ const state = { href: '/note', children: 'Note', loading: true }
   <Slider label="Volume" indeterminate />
   {/* @ts-expect-error no loading state */}
   <Slider label="Volume" loading />
+  <RangeSlider label="Prezzo" name="prezzo" value={[2, 8]} onValueChange={([a, b]) => a + b}
+    onValueCommit={pair => pair[1].toFixed(2)} step={0.5} formatValue={v => v + ' €'} />
+  {/* @ts-expect-error both endpoints are required */}
+  <RangeSlider label="Prezzo" value={5} />
+  {/* @ts-expect-error no third endpoint */}
+  <RangeSlider label="Prezzo" value={[0, 5, 10]} />
+  {/* @ts-expect-error no loading state */}
+  <RangeSlider label="Prezzo" loading />
 </>

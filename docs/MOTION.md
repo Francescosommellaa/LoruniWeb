@@ -37,6 +37,8 @@ Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del 
 
 28 dicembre 2026 · Al passaggio schiarisci lievemente il riempimento. Comprimi il cursore al 91% in pressione, allargalo durante il trascinamento e riusa il rimbalzo della Checkbox al rilascio. Una nuova pressione interrompe l’assestamento. Posizione, lunghezza del riempimento e valore cambiano insieme senza transizioni, anche invertendo direzione. Impulso Soft resta sul controllo nativo. Con movimento ridotto annulla la deformazione e il rimbalzo senza ripeterli al ripristino.
 
+Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Impulso Soft segue il singolo estremo. Mantieni fermo il secondo valore durante una corsa e nel ritorno. Quando i due coincidono, la direzione del nuovo gesto sceglie quale separare. Con Disabled entrambi restano fermi.
+
 ### Brace
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Presa nativa, indicatore e scia, sia neutra sia percorsa, passano insieme da 3 a 6 px (un quarto e metà di Spacing 12). Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.

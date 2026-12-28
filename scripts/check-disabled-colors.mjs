@@ -143,6 +143,38 @@ async function check(width, height) {
       }
     }
   }
+  for (const route of ['slider', 'range-slider']) {
+    await visit(route)
+    for (const surface of ['chiaro', 'scuro']) {
+      const area = page.getByRole('region', { name: 'Fondo ' + surface })
+      const off = area.locator('.loruni-slider:has(input:disabled)').first()
+      const on = area.locator('.loruni-slider:has(input:enabled)').first()
+      const light = disabledChoice.get('chiaro')
+      const dark = disabledChoice.get('scuro')
+      const [rail, fill, text, limit] = surface === 'chiaro'
+        ? [dark.ink, dark.fill, light.label, 1.60]
+        : [light.ink, light.fill, [149, 149, 151], 2.30]
+      const sample = async () => ({
+        rail: (await paint(off.locator('.slider-track'))).fill,
+        fill: (await paint(off.locator('.slider-fill'))).fill,
+        disks: await Promise.all((await off.locator('.slider-thumb').all()).map(async el => (await paint(el)).fill)),
+        label: (await paint(off.locator('.field-label'))).ink,
+        value: (await paint(off.locator('.slider-value'))).ink,
+      })
+      const state = await sample()
+      assert.deepEqual(state, { rail, fill, disks: route === 'slider' ? [rail] : [rail, rail], label: text, value: text })
+      const background = ratio(rail, (await paint(on.locator('.slider-track'))).fill)
+      assert.ok(background >= limit && ratio(rail, fill) >= 4.5)
+      assert.ok(ratio(text, (await paint(off.locator('.field-label'))).fill) >= 4.5)
+      console.log(width, route, surface, 'fondo', background.toFixed(2), 'cursore', ratio(rail, fill).toFixed(2))
+      await off.locator('.slider-track').scrollIntoViewIfNeeded()
+      const box = await off.locator('.slider-track').boundingBox()
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await page.mouse.down()
+      assert.deepEqual(await sample(), state)
+      await page.mouse.up()
+    }
+  }
   for (const [route, field, disabled, option, neighbor] of [
     ['select', 'Ruolo', 'Lingua', 'Responsabile', 'Barista'],
     ['combobox', 'Prodotto', 'Guarnizione', 'Negroni', 'Americano'],
