@@ -23,7 +23,7 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 ### Disabled
 
-28 dicembre 2026 · Il titolare ha scelto di distinguere lo stato disabilitato solo con i colori. Mantieni le icone e le spunte esistenti, l’altezza, il movimento e il comportamento. Prima del passaggio e senza puntatore, usa un fondo neutro pieno distinto dal riposo, dal passaggio e dalla pressione. Coordina testo, icone, contatore ed etichetta. Evita di rendere trasparente l’intero controllo. Il menu flottante usa la coppia chiara anche sopra un campo scuro. Sola lettura, caricamento e conferma restano stati distinti. In colori forzati conserva i colori di sistema.
+28 dicembre 2026 · Il titolare ha scelto di distinguere lo stato disabilitato solo con i colori. Mantieni le icone e le spunte esistenti, l’altezza, il movimento e il comportamento. Prima del passaggio e senza puntatore, usa un fondo neutro pieno distinto dal riposo, dal passaggio e dalla pressione. Coordina testo, icone, contatore ed etichetta. Evita di rendere trasparente l’intero controllo. Checkbox conserva lo stesso fondo disabilitato nei tre stati, con spunta o tratto leggibili quando presenti. Il menu flottante usa la coppia chiara anche sopra un campo scuro. Sola lettura, caricamento e conferma restano stati distinti. In colori forzati conserva i colori di sistema.
 
 `src/styles/disabled.css` usa i neutri Figma. Verifica `node scripts/check-disabled-colors.mjs <percorso-playwright>` dopo la build su entrambi i fondi. Le prove sul colore richiedono almeno 4,5 a 1 tra testo e fondo e almeno 1,25 a 1 tra il fondo bloccato e il corrispondente disponibile nelle prove. Completa con ispezione visiva e collaudo con le persone.
 

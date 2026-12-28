@@ -65,6 +65,30 @@ async function check(width, height) {
     await page.mouse.move(1, 1)
   }
 
+  await visit('checkbox')
+  for (const surface of ['chiaro', 'scuro']) {
+    const area = page.getByRole('region', { name: 'Fondo ' + surface })
+    const box = name => area.getByRole('checkbox', { name, exact: true })
+    for (const [name, available, mark] of [
+      ['Non disponibile', 'Arancia'],
+      ['Limone', 'Menta', 0],
+      ['Selezione parziale bloccata', 'Tutte le guarnizioni', 1],
+    ]) {
+      const off = box(name)
+      const square = off.locator('..')
+      assert.ok(await off.isDisabled())
+      assert.equal(await square.evaluate(el => getComputedStyle(el).opacity), '1', name)
+      const { fill } = await paint(off)
+      assert.ok(ratio(fill, (await paint(box(available))).fill) >= 1.25, name + ' · fondo ' + surface)
+      const label = await paint(off.locator('xpath=ancestor::label'))
+      assert.ok(ratio(label.ink, label.fill) >= 4.5, name + ' · etichetta')
+      if (mark !== undefined) {
+        const glyph = square.locator('svg').nth(mark)
+        assert.equal(await glyph.evaluate(el => getComputedStyle(el).opacity), '1')
+        assert.ok(ratio((await paint(glyph)).ink, fill) >= 4.5, name + ' · segno')
+      }
+    }
+  }
   for (const [route, field, disabled, option, neighbor] of [
     ['select', 'Ruolo', 'Lingua', 'Responsabile', 'Barista'],
     ['combobox', 'Prodotto', 'Guarnizione', 'Negroni', 'Americano'],

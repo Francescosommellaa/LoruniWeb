@@ -123,6 +123,8 @@
 .select-menu [role="option"][aria-disabled="true"] {
   background: var(--disabled-fill);
   color: var(--disabled-ink);
+}
+:where(.select-menu) [role="option"][aria-disabled="true"] {
   cursor: not-allowed;
 }
 .select-menu [role="option"]:not([aria-disabled]):active {
