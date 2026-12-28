@@ -5,7 +5,15 @@
   initial-value: 0;
 }
 
+/* Only the hover angle transitions. The snap follows the disk without delay. */
+@property --switch-anticipation {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .loruni-switch {
+  --switch-hover-angle: 18deg;
   --choice-fill: var(--colori-semantici-ui-surface-subtle);
   --choice-ink: var(--colori-semantici-brand-dominant);
   --choice-easing: var(--elastic-easing);
@@ -73,7 +81,7 @@
   width: var(--dimensions-spacing-8);
   height: var(--dimensions-border-strong);
   background: var(--colori-semantici-ui-border-control);
-  rotate: calc(90deg * var(--switch-position));
+  rotate: calc(90deg * var(--switch-position) + var(--switch-anticipation));
 }
 .switch-track input:checked + .switch-thumb > span { background: var(--choice-ink); }
 @media (forced-colors: none) {
@@ -91,12 +99,12 @@
   .switch-track[data-bounce] {
     animation: switch-snap var(--elastic-duration) var(--elastic-easing);
   }
-  .switch-thumb > span { transition: translate var(--elastic-hover-duration) var(--elastic-easing); }
+  .switch-thumb > span { transition: --switch-anticipation var(--elastic-hover-duration) var(--elastic-easing); }
   .field-label:hover .switch-track[data-anticipate] input:enabled + .switch-thumb > span {
-    translate: var(--dimensions-border-default);
+    --switch-anticipation: var(--switch-hover-angle);
   }
   .field-label:hover .switch-track[data-anticipate] input:enabled:checked + .switch-thumb > span {
-    translate: calc(-1 * var(--dimensions-border-default));
+    --switch-anticipation: calc(-1 * var(--switch-hover-angle));
   }
 }
 .switch-track input:disabled + .switch-thumb,
