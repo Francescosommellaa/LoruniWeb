@@ -65,18 +65,8 @@
     :where(html, body, .brace)::-webkit-scrollbar-thumb {
       min-height: var(--dimensions-control-height-compact);
       min-width: var(--dimensions-control-height-compact);
-      border: 0 solid var(--brace-paper);
-      background: var(--colori-semantici-brand-accent) padding-box;
-      --brace-radius: calc(var(--brace-gutter) / 2);
-      --brace-cap: calc(var(--dimensions-spacing-4) + var(--brace-radius));
-    }
-    :where(html, body, .brace)::-webkit-scrollbar-thumb:vertical {
-      border-block-width: var(--dimensions-spacing-4);
-      border-radius: var(--brace-radius) / var(--brace-cap);
-    }
-    :where(html, body, .brace)::-webkit-scrollbar-thumb:horizontal {
-      border-inline-width: var(--dimensions-spacing-4);
-      border-radius: var(--brace-cap) / var(--brace-radius);
+      border-radius: var(--dimensions-radius-full);
+      background: var(--colori-semantici-brand-accent);
     }
     /* Over the native gutter the scroller is hovered but its content is not. */
     @media (hover: hover) {
