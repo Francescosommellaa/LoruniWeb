@@ -233,7 +233,7 @@ function SiteSwitcher() {
       }}>
         <button className="floating-trigger" type="button" popoverTarget="destinations">Studio <ChevronDown className="floating-chevron" aria-hidden="true" /></button>
         <div className="floating-menu" id="destinations" popover="auto" ref={menu} onClick={event => {
-          if (event.target instanceof Element && event.target.closest('a')) menu.current?.hidePopover()
+          if (event.target instanceof Element && event.target.closest('a[href]')) menu.current?.hidePopover()
         }}>
           <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
             Studio <Check aria-hidden="true" />
@@ -253,7 +253,9 @@ function SectionNav({ section }: { section: string }) {
   useLayoutEffect(() => {
     const bar = nav.current!
     const line = indicator.current!
-    const active = bar.querySelector('a[aria-current]')!
+    const active = bar.querySelector('a[aria-current]')
+    line.hidden = !active
+    if (!active) return
     const align = (animate: boolean) => {
       const { left, width } = active.getBoundingClientRect()
       const position = `translateX(${left - bar.getBoundingClientRect().left}px) scaleX(${width})`

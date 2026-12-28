@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowRight, House } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, House } from 'lucide-react'
 import { NavigationLink } from '../src/components/NavigationLink'
+import { DisabledComparison } from './DisabledComparison'
 import { ControlChoice } from './ControlChoice'
 import { ComponentsLink } from './ComponentsLink'
 import './navigation-link-page.css'
@@ -63,9 +64,25 @@ export function NavigationLinkPage() {
         <NavigationLink href="#panoramica" surface="ghost" icon={House} aria-label="Panoramica" />
         <div><NavigationLink href="#fondamenti/raggi" surface="secondary" fullWidth icon={ArrowRight}>Raggi e bordi delle superfici nei Fondamenti</NavigationLink></div>
       </div>
+      <DisabledComparison>
+        {({ disabled }) => <>
+          <NavigationLink disabled={disabled} href="#componenti/button">Button</NavigationLink>
+          <NavigationLink disabled={disabled} href="#fondamenti/ombre" size="small">Ombre</NavigationLink>
+          <NavigationLink disabled={disabled} href="#fondamenti/colori" surface="primary" icon={ArrowRight}>Colori</NavigationLink>
+          <NavigationLink disabled={disabled} href="#fondamenti/dimensioni" surface="secondary" size="small">Dimensioni</NavigationLink>
+          <NavigationLink disabled={disabled} href="#fondamenti" surface="ghost" icon={ArrowLeft} iconPosition="start">Fondamenti</NavigationLink>
+          <NavigationLink disabled={disabled} href="#panoramica" icon={House} aria-label="Pagina iniziale" />
+          <NavigationLink disabled={disabled} href="#fondamenti/raggi" surface="secondary" fullWidth icon={ArrowRight}>Raggi e bordi delle superfici</NavigationLink>
+          <NavigationLink disabled={disabled} href="#fondamenti/tipografia"><span aria-hidden="true">Aa</span>Tipografia</NavigationLink>
+          <NavigationLink disabled={disabled} href="https://loruni.it/#bar" scia="plain" icon={ArrowDown} iconPosition="start">Scorri</NavigationLink>
+          <NavigationLink disabled={disabled} href="https://loruni.it/#cocktail" scia="underlined" icon={ArrowDown}>Scegli il tuo gusto</NavigationLink>
+        </>}
+      </DisabledComparison>
+      <p>In Disabled la voce resta nella stessa posizione. Il menu omette Current e le icone, l’onda e il tratto di Scia restano fermi.</p>
       <h2>Proprietà</h2>
       <dl>
-        <div><dt>href</dt><dd>Indirizzo obbligatorio. L’ancora conserva il menu contestuale e l’apertura in una nuova scheda.</dd></div>
+        <div><dt>href</dt><dd>Indirizzo obbligatorio. Quando disponibile, l’ancora conserva il menu contestuale e l’apertura in una nuova scheda.</dd></div>
+        <div><dt>disabled</dt><dd>Mantieni un indirizzo valido nelle proprietà. Finché il link è disabilitato, il browser lo espone senza destinazione e Tab lo salta.</dd></div>
         <div><dt>children</dt><dd>Testo che identifica la destinazione. Omettilo per mostrare solo l’icona.</dd></div>
         <div><dt>aria-current</dt><dd>Nel menu passa page alla voce risolta dal percorso. Per confrontare direttamente l’indirizzo, frammento incluso, usa matchLocation. Le visite non cambiano l’aspetto.</dd></div>
         <div><dt>icon</dt><dd>Icona facoltativa. Il nome accessibile viene dal testo o dall’etichetta.</dd></div>

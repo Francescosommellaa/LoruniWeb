@@ -26,6 +26,15 @@
   --disabled-mark: color-mix(in srgb, var(--colori-base-neutral-400) 45%, var(--colori-base-neutral-300));
 }
 
+/* Content and navigation without a painted ControlSurface share the action ink. */
+:is(.loruni-link, .navigation-link)[aria-disabled="true"]:not([data-variant]) {
+  color: var(--disabled-action-ink);
+  border-color: transparent;
+  box-shadow: none;
+  transition: none;
+}
+:where(.loruni-link, .navigation-link)[aria-disabled="true"] { cursor: not-allowed; }
+
 /* A floating list can be light even when the trigger is dark. */
 .select-menu {
   --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-500) 60%, var(--colori-base-neutral-600));
@@ -39,5 +48,6 @@
     --disabled-label: GrayText;
     --disabled-edge: GrayText;
     --disabled-ink: GrayText;
+    --disabled-action-ink: GrayText;
   }
 }

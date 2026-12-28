@@ -20,11 +20,17 @@
 }
 .disabled-pair[data-surface="dark"] {
   --nebbia-surface: dark;
+  --visited-ink: var(--colori-base-vermilion-300);
   color: var(--paper);
   background: var(--ink);
   border-color: var(--ink);
 }
-.disabled-pair [data-example] > .loruni-button { justify-self: start; }
+.disabled-pair [data-example] > :is(.loruni-button, a) { justify-self: start; }
+.disabled-pair [data-example] > p { margin: 0; color: inherit; max-width: 24ch; }
+.disabled-pair .navigation-link.scia-anchor {
+  min-height: var(--dimensions-control-height-touch);
+  margin-block: 0;
+}
 /* Transparent commands inherit the sample's ink at rest. */
 .disabled-pair[data-surface="dark"] [data-example="available"] > :is([data-variant="ghost"], [data-variant="outline"]) {
   --text: var(--paper);

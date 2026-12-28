@@ -38,13 +38,13 @@
   }
 }
 @media (hover: hover) {
-  .legal-toc .navigation-link:hover { background: var(--colori-semantici-ui-background-canvas); }
+  .legal-toc .navigation-link:where([href]):hover { background: var(--colori-semantici-ui-background-canvas); }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :where(.navigation-link:not(.control-surface, .scia-anchor)) { transition: background-color 180ms ease-in-out, color 180ms ease-in-out; }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (hover: hover) {
-  .navigation-link[data-variant="ghost"] .button-glyph:first-child:not(:only-child) {
+  .navigation-link:where([href])[data-variant="ghost"] .button-glyph:first-child:not(:only-child) {
     translate: calc(-1 * var(--icon-shift, 0px)) 0;
     transition: translate 210ms ease-in-out;
   }

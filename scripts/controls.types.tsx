@@ -10,6 +10,14 @@ const wrong = { href: '/note', children: 'Note', role: 'button' }
 const state = { href: '/note', children: 'Note', loading: true }
 ;<>
   <Button onClick={() => history.back()}>Indietro</Button>
+  <Link disabled href="/note">Note</Link>
+  <NavigationLink disabled href="/note" surface="ghost">Note</NavigationLink>
+  {/* @ts-expect-error the disabled state owns the ARIA attribute */}
+  <Link href="/note" aria-disabled="true">Note</Link>
+  {/* @ts-expect-error the disabled state owns the ARIA attribute */}
+  <NavigationLink href="/note" aria-disabled>Note</NavigationLink>
+  {/* @ts-expect-error disabled still requires a destination */}
+  <Link disabled>Note</Link>
   <Link href="/note" inline>Note</Link>
   <NavigationLink href="/note" matchLocation>Note</NavigationLink>
   {/* @ts-expect-error a spread cannot silently replace the role */}

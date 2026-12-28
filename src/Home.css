@@ -251,12 +251,12 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
   .bar-detail img[aria-hidden=true] { filter: blur(5px); transform: scale(1.04); }
   .bar-description { transition: grid-template-rows 360ms ease-in-out, padding-bottom 360ms ease-in-out, opacity 290ms ease-in-out; }
   .bar-profile svg path, .bar-track span { transition: transform 380ms ease-in-out; }
-  .bar-link svg, .bar-scroll svg, .bar-top svg, .bar-gallery svg {
+  .bar-link:where([href]) svg, .bar-scroll:where([href]) svg, .bar-top:where([href]) svg, .bar-gallery svg {
     transition: transform 320ms ease-in-out;
   }
-  #contatti .bar-link:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
-  #bar .bar-link:is(:hover, :focus-visible) svg, .bar-scroll:is(:hover, :focus-visible) svg { transform: translateY(3px); }
-  .bar-top:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
+  #contatti .bar-link:where([href]):is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+  #bar .bar-link:where([href]):is(:hover, :focus-visible) svg, .bar-scroll:where([href]):is(:hover, :focus-visible) svg { transform: translateY(3px); }
+  .bar-top:where([href]):is(:hover, :focus-visible) svg { transform: translateY(-3px); }
   .bar-gallery button:first-of-type:is(:hover, :focus-visible) svg { transform: translateX(-3px); }
   .bar-gallery button:last-of-type:is(:hover, :focus-visible) svg { transform: translateX(3px); }
 }
@@ -302,7 +302,7 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
     .bar-header nav[data-open=false] a { opacity: 0; transition-delay: 0s; }
   }
   .bar-header nav a { width: 100%; justify-content: center; }
-  .bar-header nav a:not(.control-surface):is(:active, :focus-visible) {
+  .bar-header nav a:where([href]):not(.control-surface):is(:active, :focus-visible) {
     background: color-mix(in srgb, currentColor 12%, transparent);
   }
   .bar-hero {

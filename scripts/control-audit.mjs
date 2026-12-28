@@ -187,17 +187,27 @@ export function audit(files) {
         if (anchor && !callable(component) && !props.some(([k]) => k === 'href') && !unknownSpread) report('href assente')
         if (tag === 'NavigationLink') {
           if (props.some(([k]) => k === 'matchLocation' || k === 'aria-current') && !menuContext(node)) report('Current fuori menu')
-          if (props.some(([k]) => k === 'scia') && !(file === 'src/Home.tsx' &&
-            literal('className').some(c => c === 'bar-scroll' || c === 'bar-link'))) report('Scia fuori deroga')
+          if (props.some(([k]) => k === 'scia')) {
+            const home = file === 'src/Home.tsx' && literal('className').some(c => c === 'bar-scroll' || c === 'bar-link')
+            const example = file === 'studio/NavigationLinkPage.tsx' && node.children.length === 1 && (
+              literal('scia').includes('plain') && node.children[0].value === 'Scorri' ||
+              literal('scia').includes('underlined') && node.children[0].value === 'Scegli il tuo gusto')
+            if (!home && !example) report('Scia fuori deroga')
+          }
         }
         for (const [key, value] of props) {
           if (!key) continue
           const constants = values(value).filter(n => n.type === 'Literal').map(n => n.value)
+          if (tag === 'a' && key === 'disabled') report('disabled non valido su a')
           if (anchor && key === 'href' && (!value || constants.some(v => !validDestination(v)))) report('href non valido')
           if (button && /^on/.test(key) && navigates(value)) report('navigazione simulata')
           // Native roots implement the public contract and own their computed DOM states.
           if (tag === 'button' && file === 'src/components/Button.tsx' &&
             ['aria-busy', 'data-confirmed', 'data-wave'].includes(key)) continue
+          if (tag === 'a' && ['src/components/Link.tsx', 'src/components/NavigationLink.tsx'].includes(file) &&
+            (key === 'role' && value?.value === 'link' || key === 'aria-disabled' && value?.value === true ||
+              key === 'onMouseDownCapture' && value?.name === 'preventAutoscroll') &&
+            !attributes.some(a => a.name?.name === key)) continue
           if (tag === 'a' && file === 'src/components/NavigationLink.tsx' && key === 'aria-current') continue
           if (tag === 'button' && file === 'src/components/Select.tsx' && ['role', 'aria-busy'].includes(key) &&
               literal('role').includes('combobox') && literal('className').includes('select-trigger')) continue

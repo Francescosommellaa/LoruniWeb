@@ -47,11 +47,12 @@ function subscribe(update: () => void) {
 const managed = () => () => {}
 
 export function NavigationLink(props: NavigationLinkProps) {
-  const attributes = anchorAttributes('NavigationLink', props, props.children)
-  const { href, className, matchLocation, scia, children, icon: Icon, surface, size, fullWidth,
+  const { className, matchLocation, scia, children, icon: Icon, surface, size, fullWidth,
     iconPosition = children == null ? 'only' : 'end', 'aria-current': current, ...anchor } = props
-  const matches = useSyncExternalStore(matchLocation ? subscribe : managed,
-    () => !!matchLocation && new URL(href, document.baseURI).href === location.href, () => false)
+  const attributes = anchorAttributes('NavigationLink', props, children, anchor)
+  const track = matchLocation && !props.disabled
+  const matches = useSyncExternalStore(track ? subscribe : managed,
+    () => !!track && new URL(props.href, document.baseURI).href === location.href, () => false)
   if ((children == null || typeof children === 'string' && !children.trim()) &&
       !anchor['aria-label']?.trim() && !anchor['aria-labelledby']?.trim()) {
     throw new Error('NavigationLink con sola icona richiede un nome accessibile')
@@ -61,8 +62,8 @@ export function NavigationLink(props: NavigationLinkProps) {
   const controlSize = control ? size ?? (surface === 'ghost' ? 'medium' : 'large') : undefined
   const classes = ['navigation-link', scia && 'scia-anchor', controlSize && 'control-surface', className]
   return (
-    <a {...anchor} {...attributes} href={href} className={classes.filter(Boolean).join(' ')}
-      aria-current={matches ? 'page' : current}
+    <a key={props.disabled ? 'disabled' : 'available'} {...attributes} className={classes.filter(Boolean).join(' ')}
+      aria-current={props.disabled ? undefined : matches ? 'page' : current}
       data-variant={surface} data-size={controlSize}
       data-full={fullWidth || undefined}
       data-icon-only={iconPosition === 'only' || undefined}>
@@ -71,7 +72,7 @@ export function NavigationLink(props: NavigationLinkProps) {
             <Scia underlined={scia === 'underlined'}>{children}</Scia>
           </SciaContent>
         : controlSize
-        ? <ControlSurface wave={!!surface} icon={icon} iconPosition={iconPosition}>
+        ? <ControlSurface wave={!!surface && !props.disabled} icon={icon} iconPosition={iconPosition}>
             {children ? <span>{children}</span> : undefined}
           </ControlSurface>
         : <>{iconPosition === 'start' && icon}{children}{iconPosition === 'end' && icon}</>}

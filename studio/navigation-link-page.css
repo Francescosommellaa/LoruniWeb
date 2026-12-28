@@ -41,7 +41,7 @@
   min-inline-size: var(--dimensions-control-height-touch);
   background-color: var(--paper);
 }
-.navigation-preview nav .navigation-link:not([aria-current]):active {
+.navigation-preview nav .navigation-link:where([href]):not([aria-current]):active {
   background-color: var(--colori-semantici-ui-surface-subtle);
 }
 @media (hover: hover) {

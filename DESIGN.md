@@ -23,7 +23,7 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 ### Disabled
 
-28 dicembre 2026 · Il titolare ha scelto l’attenuazione selettiva. La regola sostituisce il fondo pieno obbligatorio. In Studio mostra per ogni controllo la stessa configurazione iniziale disponibile e Disabled su chiaro e scuro, con lo stesso testo, valore, scelta, icone e dimensioni. Includi combinazioni parziali, estremi e comandi interni. Link, NavigationLink e i componenti senza uno stato di indisponibilità conservano il loro contratto.
+28 dicembre 2026 · Il titolare ha scelto l’attenuazione selettiva. La regola sostituisce il fondo pieno obbligatorio. In Studio mostra per ogni controllo la stessa configurazione iniziale disponibile e Disabled su chiaro e scuro, con lo stesso testo, valore, scelta, icone e dimensioni. Includi combinazioni parziali, estremi e comandi interni. Dal 29 dicembre 2026 la regola include ogni variante di Link e NavigationLink.
 
 - Usa i ruoli di `src/styles/disabled.css` derivati dai token Figma. Attenua etichetta, suggerimenti, valori, contatori, icone e bordi esistenti. Riduci il contrasto dei riempimenti che già esistono, togli il rilievo delle ombre. Conserva segni, selezioni, posizioni, geometria e contenuti. Niente sfondi dedicati, opacità d’insieme, lucchetti, simboli aggiunti, veli, trame o sfocature.
 - Ghost e Outline restano trasparenti, solo Outline conserva il bordo. I comandi interni trasparenti e le voci nei menu flottanti mantengono il fondo sottostante. Se è indisponibile una sola azione, come un passo al limite, attenua solo quel comando. Mantieni le azioni ancora ammesse.
@@ -74,8 +74,8 @@ Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo d
 | Scelta | Esempio | Proprietà distintive | Stati esclusivi |
 | --- | --- | --- | --- |
 | Button, comando su `button` | Apri menu, cambia foto, conferma, torna indietro nella cronologia | `variant`, `size`, `fullWidth`, `disabled`, `loading`, `confirmed` | Disabled, Loading, Confirmed |
-| Link, riferimento su `a` | Consulta l’informativa, scrivi al locale | `href`, `inline`, `underlined` | Visited secondo il browser |
-| NavigationLink, percorso su `a` | Menu, indice, Esplora i cocktail, Successivo | `href`, `surface`, `size`, `fullWidth`, posizione di menu | Current solo nel gruppo che indica la posizione |
+| Link, riferimento su `a` | Consulta l’informativa, scrivi al locale | `href`, `disabled`, `inline`, `underlined` | Visited secondo il browser |
+| NavigationLink, percorso su `a` | Menu, indice, Esplora i cocktail, Successivo | `href`, `disabled`, `surface`, `size`, `fullWidth`, posizione di menu | Current solo nel gruppo che indica la posizione |
 
 Nessun Button Link, ruolo sostitutivo, destinazione fittizia o comando su un’ancora. Non intercettare l’attivazione per navigare. Per le eccezioni native e le prove vedi [audit dei controlli](docs/CONTROLS-AUDIT.md).
 
@@ -91,9 +91,11 @@ Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il t
 
 ## Link
 
-Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento di contenuto usa Link. Link e NavigationLink sono ancore con href obbligatorio. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
+Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento di contenuto usa Link. Link e NavigationLink richiedono una destinazione valida. Quando disponibili rendono un’ancora con href. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
 
-Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Il focus visibile segue il contenuto, mentre l’area touch del link autonomo rimane ampia. Nel testo eredita la tipografia e sottolinea sempre il testo. Nei link autonomi la linea a riposo è facoltativa. Le icone iniziali o finali restano fuori dal tratto. Per una nuova scheda usa noopener e comunica l’apertura alle tecnologie assistive. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
+29 dicembre 2026 · Su richiesta del titolare entrambe le primitive accettano `disabled` booleano. Secondo [ARIA in HTML del W3C](https://www.w3.org/TR/html-aria/#el-a), in Disabled rendi `<a role="link" aria-disabled="true">` senza `href`, attributo HTML `disabled`, destinazione alternativa o attributi di apertura. Conserva il nome accessibile, ometti l’annuncio di nuova scheda. Il componente gestisce ruolo e stato. Escludi Tab, attivazione, prefetch al passaggio, Current e Visited. Ferma subito Scia, onda e movimento delle icone. Mantieni eventuali linee a riposo nello stesso inchiostro attenuato del testo. Le superfici seguono ControlSurface. Alla riattivazione ripristina la navigazione nativa. Verifica i confronti in Studio con `node scripts/check-disabled-links.mjs <percorso-playwright>`.
+
+Da disponibile il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Il focus visibile segue il contenuto, mentre l’area touch del link autonomo rimane ampia. Nel testo eredita la tipografia e sottolinea sempre il testo. Nei link autonomi la linea a riposo è facoltativa. Le icone iniziali o finali restano fuori dal tratto. Per una nuova scheda usa noopener e comunica l’apertura alle tecnologie assistive. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
 
 ## NavigationLink
 

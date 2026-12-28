@@ -175,6 +175,10 @@ header nav a[aria-current] { color: var(--ink); }
   border-radius: var(--round);
   font: var(--font-ui-label-m);
 }
+.hero .hero-link[aria-disabled="true"] {
+  background: var(--disabled-pale);
+  color: var(--disabled-on-pale);
+}
 .hero .hero-link:focus-visible { outline-color: var(--paper); }
 .index-title { margin-block: var(--dimensions-spacing-40) var(--gap); font: var(--font-brand-heading-l); }
 .gallery {
@@ -540,9 +544,9 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 
 @media (hover: hover) {
   .switcher button:hover { background: var(--veil); }
-  header nav a:hover, .next:hover, .gallery a:hover { color: var(--action); }
-  :is(.reader, .navigation-preview) nav a:not([aria-current]):hover, .next:hover { background: var(--veil); }
-  .hero-link:hover { background: var(--colori-base-vermilion-100); }
+  header nav a:where([href]):hover, .next:where([href]):hover, .gallery a:where([href]):hover { color: var(--action); }
+  :is(.reader, .navigation-preview) nav a:where([href]):not([aria-current]):hover, .next:where([href]):hover { background: var(--veil); }
+  .hero-link:where([href]):hover { background: var(--colori-base-vermilion-100); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .indicator.moving { transition: transform 400ms ease-in-out; }
@@ -554,20 +558,20 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   }
   .motion-study .trail { animation: dash 470ms ease-in-out; }
   a svg, .hero-link { transition: transform 220ms ease-in-out; }
-  .hero-link:active { transform: scale(.98); }
+  .hero-link:where([href]):active { transform: scale(.98); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .gallery a:hover > span svg { transform: translate(2px, -2px); }
-  :is(.next, .hero-link):is(:hover, :focus-visible):not(:active) svg { transform: translateX(var(--dimensions-spacing-4)); }
-  .gallery a:hover .trail { animation: dash 400ms ease-in-out; }
-  .gallery a:hover .colori i {
+  .gallery a:where([href]):hover > span svg { transform: translate(2px, -2px); }
+  :is(.next, .hero-link):where([href]):is(:hover, :focus-visible):not(:active) svg { transform: translateX(var(--dimensions-spacing-4)); }
+  .gallery a:where([href]):hover .trail { animation: dash 400ms ease-in-out; }
+  .gallery a:where([href]):hover .colori i {
     animation: swatch 320ms ease-in-out calc((4 - var(--index)) * 35ms) backwards;
   }
-  .gallery a:hover .letters span { --rise: 10cqw; animation: baseline 420ms ease-in-out; }
-  .gallery a:hover .letters em { --rise: -10cqw; animation: baseline 400ms ease-in-out 54ms backwards; }
-  .gallery a:hover .gradienti .halo { animation: diffuse 460ms ease-in-out; }
-  .gallery a:hover .gradienti .art { animation: bloom 460ms ease-in-out; }
-  .gallery a:hover .gradienti .art::after {
+  .gallery a:where([href]):hover .letters span { --rise: 10cqw; animation: baseline 420ms ease-in-out; }
+  .gallery a:where([href]):hover .letters em { --rise: -10cqw; animation: baseline 400ms ease-in-out 54ms backwards; }
+  .gallery a:where([href]):hover .gradienti .halo { animation: diffuse 460ms ease-in-out; }
+  .gallery a:where([href]):hover .gradienti .art { animation: bloom 460ms ease-in-out; }
+  .gallery a:where([href]):hover .gradienti .art::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -575,29 +579,29 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
     opacity: 0;
     animation: seed 450ms ease-in-out;
   }
-  .gallery a:hover .spaziature i { animation: separate 440ms ease-in-out; }
-  .gallery a:hover .dimensioni i {
+  .gallery a:where([href]):hover .spaziature i { animation: separate 440ms ease-in-out; }
+  .gallery a:where([href]):hover .dimensioni i {
     animation: fan 350ms ease-in-out calc((4 - var(--index)) * 27ms) backwards;
   }
-  .gallery a:hover .dimensioni i:last-child { animation: lead 440ms ease-in-out; }
-  .gallery a:hover .raggi g { --delay: 0ms; }
-  .gallery a:hover .raggi g:nth-of-type(2) { --delay: 27ms; }
-  .gallery a:hover .raggi g:nth-of-type(3) { --delay: 54ms; }
-  .gallery a:hover .raggi .stroke {
+  .gallery a:where([href]):hover .dimensioni i:last-child { animation: lead 440ms ease-in-out; }
+  .gallery a:where([href]):hover .raggi g { --delay: 0ms; }
+  .gallery a:where([href]):hover .raggi g:nth-of-type(2) { --delay: 27ms; }
+  .gallery a:where([href]):hover .raggi g:nth-of-type(3) { --delay: 54ms; }
+  .gallery a:where([href]):hover .raggi .stroke {
     stroke-dasharray: 1;
     animation: draw 405ms ease-in-out var(--delay) backwards;
   }
-  .gallery a:hover .raggi .glow {
+  .gallery a:where([href]):hover .raggi .glow {
     stroke-dasharray: .22 1.25;
     stroke-width: 8;
     stroke-linecap: round;
     filter: blur(2px);
     animation: travel 405ms ease-in-out var(--delay);
   }
-  .gallery a:hover .ombre i { --stack: 30.65%; animation: lift 420ms ease-in-out; }
-  .gallery a:hover .ombre i + i { --stack: -30.65%; animation-delay: 35ms; animation-fill-mode: backwards; }
-  .gallery a:hover .marchio img { animation: reveal-mark 450ms ease-in-out; }
-  .gallery a:hover .marchio .art::before {
+  .gallery a:where([href]):hover .ombre i { --stack: 30.65%; animation: lift 420ms ease-in-out; }
+  .gallery a:where([href]):hover .ombre i + i { --stack: -30.65%; animation-delay: 35ms; animation-fill-mode: backwards; }
+  .gallery a:where([href]):hover .marchio img { animation: reveal-mark 450ms ease-in-out; }
+  .gallery a:where([href]):hover .marchio .art::before {
     content: "";
     position: absolute;
     inset: 20% 44%;
