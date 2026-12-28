@@ -18,6 +18,7 @@ const box = el => el.evaluate(node => {
   const root = node === document.documentElement
   const r = node.getBoundingClientRect()
   return {
+    root,
     x: root ? 0 : r.left + node.clientLeft, y: root ? 0 : r.top + node.clientTop,
     width: node.clientWidth, height: node.clientHeight, top: node.scrollTop, total: node.scrollHeight,
     gutter: root ? innerWidth - node.clientWidth : node.offsetWidth - node.clientWidth - 2 * node.clientLeft,
@@ -27,7 +28,7 @@ const box = el => el.evaluate(node => {
 async function pixels(r) {
   const clip = { x: Math.round(r.x + r.width), y: Math.round(r.y), width: r.gutter, height: r.height }
   const shot = await page.screenshot({ clip })
-  return page.evaluate(async bytes => {
+  const result = await page.evaluate(async ({ bytes, root }) => {
     const img = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
     const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d')
     ctx.drawImage(img, 0, 0)
@@ -37,11 +38,21 @@ async function pixels(r) {
       rgb(x, y).join() === '231,69,29').filter(Boolean).length)
     const first = rows.findIndex(n => n > 0)
     const last = rows.findLastIndex(n => n > 0)
+    const trackX = root ? img.width - 2 : Math.floor(img.width / 2)
+    const middle = Math.floor((first + last) / 2)
     return {
       first, last, thickness: Math.max(...rows), cap: rows[first],
-      before: rgb(Math.floor(img.width / 2), 12), after: rgb(Math.floor(img.width / 2), img.height - 12),
+      before: rgb(trackX, 12), after: rgb(trackX, img.height - 12),
+      edge: rgb(img.width - 1, middle),
+      edgeBefore: rgb(img.width - 1, 12), edgeAfter: rgb(img.width - 1, img.height - 12),
     }
-  }, Array.from(shot))
+  }, { bytes: Array.from(shot), root: r.root })
+  if (r.root) {
+    assert.deepEqual(result.edge, [231, 69, 29], 'Indicatore a filo del bordo destro')
+    assert.deepEqual(result.edgeBefore, result.before, 'Traccia superiore a filo')
+    assert.deepEqual(result.edgeAfter, result.after, 'Traccia inferiore a filo')
+  }
+  return result
 }
 
 async function exercise(el, name) {
@@ -98,6 +109,28 @@ try {
   await page.goto(url)
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(450)
+
+  // Both extremes of the native 16px page gutter must grab the thumb.
+  const root = page.locator('html')
+  const initial = await box(root)
+  assert.equal(initial.gutter, 16)
+  const rest = await pixels(initial)
+  assert.equal(rest.thickness, 4)
+  const y = Math.round((rest.first + rest.last) / 2)
+  for (const x of [initial.width, initial.width + initial.gutter - 1]) {
+    await page.mouse.move(x, y)
+    await page.waitForTimeout(350)
+    assert.equal((await pixels(initial)).thickness, 8)
+    await page.mouse.down()
+    await page.mouse.move(x, y + 60, { steps: 6 })
+    await page.mouse.up()
+    assert.ok((await box(root)).top > 0, 'Presa della barra a x=' + x)
+    await page.mouse.move(20, 20)
+    await page.evaluate(() => scrollTo(0, 0))
+    await page.waitForTimeout(350)
+    assert.deepEqual(await box(root), initial)
+    assert.deepEqual(await pixels(initial), rest)
+  }
   const samples = page.locator('.brace-study .brace')
   console.log('Anteprime', await samples.count(), 'Barra pagina', await box(page.locator('html')))
   assert.equal(await samples.count(), 2)
