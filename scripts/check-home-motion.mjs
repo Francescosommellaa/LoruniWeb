@@ -7,6 +7,15 @@ const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwrig
 const browser = await chromium.launch({ channel: 'chrome' })
 const server = await preview({ preview: { host: '127.0.0.1', port: 4188, strictPort: true }, logLevel: 'error' })
 const url = 'http://127.0.0.1:4188/'
+function localRequest(address, type) {
+  if (address.startsWith(url) || address.startsWith('data:')) return true
+  // Cursor transitions decode local SVG frames as images.
+  return type === 'image' && address.startsWith('blob:') && new URL(address).origin === new URL(url).origin
+}
+assert.ok(localRequest('blob:' + url + 'frame', 'image'))
+assert.ok(!localRequest('blob:' + url + 'frame', 'script'))
+assert.ok(!localRequest('blob:http://127.0.0.1:4189/frame', 'image'))
+assert.ok(!localRequest('https://example.org/frame', 'image'))
 const failures = []
 try {
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
@@ -14,9 +23,13 @@ try {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: mobile })
     const errors = []
     const requests = []
+    const external = []
     page.on('pageerror', e => errors.push(e.message))
     page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
-    page.on('request', r => requests.push(r.url()))
+    page.on('request', r => {
+      requests.push(r.url())
+      if (!localRequest(r.url(), r.resourceType())) external.push(r.url())
+    })
     const check = (condition, name) => { if (!condition) failures.push(width + ' ' + name) }
     const nav = page.locator('#bar-nav')
     const buttons = page.locator('.bar-profile button')
@@ -81,7 +94,7 @@ try {
     await privacy.click()
     check(await page.locator('.legal-main').isVisible() && !await moving(page.locator('.legal-main')), 'informativa ridotta')
     check(!errors.length, 'console ' + errors.join())
-    check(requests.every(r => r.startsWith(url) || r.startsWith('data:')), 'richieste esterne')
+    check(external.length === 0, 'richieste esterne')
     await page.close()
   }
 } finally {
