@@ -148,6 +148,7 @@ function Comparison() {
           </div>
         ))}
       </div>
+      <Link className="button-size-reference" href="#fondamenti/dimensioni" underlined>Dimensioni dei controlli nei Fondamenti</Link>
       <h2>Varianti e stati</h2>
       <p>Hover, pressione e focus sono mostrati anche a riposo. Prova i pulsanti con il puntatore oppure usa Tab e poi Invio o Spazio.</p>
       <output className="button-result">{last ? last + ' · Prove registrate ' + count : 'Nessun esempio attivato'}</output>
@@ -203,7 +204,6 @@ export function ButtonPage() {
         <li>Finché la spunta è visibile, il pulsante ignora altri clic, tocchi e invii da tastiera. In questa anteprima torna disponibile dopo 900 ms.</li>
         <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra uno shaker e blocca un secondo invio.</li>
       </ul>
-      <Link className="next" href="#fondamenti/dimensioni" icon={ArrowRight}>Dimensioni dei controlli</Link>
     </article>
   )
 }

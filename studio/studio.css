@@ -336,19 +336,32 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
 .component-pages {
   display: flex;
   max-width: 56rem;
-  gap: var(--gap);
+  gap: var(--dimensions-spacing-16);
   margin-inline: auto;
   border-top: var(--rule);
   font: var(--font-ui-heading-s);
 }
+.component-pages > div { display: grid; }
+.component-pages > div:has([rel="next"]) { margin-inline-start: auto; text-align: end; }
+/* Keep the direction inside the link's focus ring and touch target. */
+.component-pages small {
+  grid-area: 1 / 1;
+  align-self: start;
+  padding: var(--dimensions-spacing-16) var(--dimensions-spacing-8) 0;
+  pointer-events: none;
+  z-index: 1;
+}
 .component-pages a {
+  grid-area: 1 / 1;
   display: flex;
   align-items: center;
   gap: var(--dimensions-spacing-8);
-  padding: var(--gap) var(--dimensions-spacing-8);
+  padding: calc(var(--dimensions-spacing-20) + var(--typography-ui-body-s-line-height))
+    var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+  border-radius: var(--dimensions-radius-m);
   text-wrap: balance;
 }
-.component-pages [rel="next"] { margin-inline-start: auto; text-align: end; }
+.component-pages [rel="next"] { justify-content: end; }
 .component-pages a:not([data-visited]) { --scia-ink: var(--ink); }
 .component-pages a[data-visited]::before { content: none; }
 strong, code, small { display: block; font: var(--font-ui-label-m); }

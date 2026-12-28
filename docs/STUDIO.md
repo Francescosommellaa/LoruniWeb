@@ -22,7 +22,9 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 Dal 28 dicembre 2026 in fondo a ogni scheda segui l’ordine dell’indice Componenti. A sinistra trovi la scheda precedente e a destra la successiva. Da Link puoi tornare a Button o proseguire verso Text Input. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
 
-Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
+Il fondo della scheda è riservato ai componenti. Precedente e Successivo indicano la direzione sopra il nome della destinazione. In Button il riferimento a Dimensioni dei controlli nei Fondamenti si trova accanto agli esempi di dimensione.
+
+Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
 
 ## Confine pubblico
 
