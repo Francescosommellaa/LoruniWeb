@@ -27,7 +27,7 @@
 .legal-body ul { padding-left: var(--dimensions-spacing-20); margin-block: 0 var(--dimensions-spacing-16); list-style: disc; }
 .legal-body li { margin-bottom: var(--dimensions-spacing-12); }
 .legal-body address { font-style: normal; }
-.legal-body a:hover { text-decoration-thickness: var(--dimensions-border-strong); }
+.legal-body a:where([href]):hover { text-decoration-thickness: var(--dimensions-border-strong); }
 .legal-body a { text-decoration-line: underline; }
 .legal-pending { padding-left: var(--dimensions-spacing-16); border-left: var(--dimensions-border-strong) solid var(--colori-semantici-ui-text-secondary); font: var(--font-ui-body-s); color: var(--colori-semantici-ui-text-secondary); }
 .legal-definitions { margin: 0 0 var(--dimensions-spacing-24); }

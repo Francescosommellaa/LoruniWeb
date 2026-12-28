@@ -22,7 +22,7 @@
     --gesture: drag;
     cursor: var(--cursor-drag), grab;
   }
-  [data-cursor] :is(button, a[href], [data-card], [role="option"]) :is(img, svg, [role="img"]) {
+  [data-cursor] :is(button, a[href], a[aria-disabled="true"], [data-card], [role="option"]) :is(img, svg, [role="img"]) {
     --gesture: inherit;
     cursor: inherit;
   }
@@ -35,7 +35,7 @@
   [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label,
   [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label label,
   [data-cursor] .loruni-field :is(button, input, textarea):disabled,
-  [data-cursor] .control-surface:disabled:not([aria-busy], [data-confirmed]),
+  [data-cursor] .control-surface:is(:disabled, [aria-disabled="true"]):not([aria-busy], [data-confirmed]),
   [data-cursor] :is(:disabled, [aria-disabled="true"]):not(fieldset) {
     --gesture: disabled;
     cursor: var(--cursor-disabled), not-allowed;

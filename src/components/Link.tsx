@@ -49,11 +49,11 @@ function InlineText({ children }: { children: string }) {
 
 export function Link(props: LinkProps) {
   const { children, icon: Icon, iconPosition = 'end', inline, underlined, className = '', ...anchor } = props
-  const attributes = anchorAttributes('Link', props, children)
+  const attributes = anchorAttributes('Link', props, children, anchor)
   if (!children.trim()) throw new Error('Link richiede un testo')
   const icon = Icon && <Icon aria-hidden="true" />
   return (
-    <a {...anchor} {...attributes} data-inline={inline || undefined}
+    <a key={props.disabled ? 'disabled' : 'available'} {...attributes} data-inline={inline || undefined}
       className={['loruni-link', 'scia-anchor', className].filter(Boolean).join(' ')}>
       <SciaContent icon={icon} position={iconPosition} inline={inline}>
         {inline ? <InlineText>{children}</InlineText> : <Scia underlined={underlined}>{children}</Scia>}

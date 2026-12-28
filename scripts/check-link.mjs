@@ -11,7 +11,8 @@ const errors = []
 async function audit(page) {
   const nested = 'a, button, input, select, textarea, summary, details, [role=button], [role=link], [tabindex], [contenteditable]'
   assert.deepEqual(await page.locator(':is(a, button, summary, [role=link], [role=button]) :is(' + nested +
-    '), a:not([href]), a[href=""], a[href="#"], a[role=button], button[role=link], button[href], .loruni-button:not(button), .loruni-link:not(a[href])')
+    '), a:not([href], :is(.loruni-link,.navigation-link)[role=link][aria-disabled=true]), a[href][aria-disabled], ' +
+    'a[aria-disabled]:is([tabindex],[target],[download],[aria-current]), a[disabled], a[href=""], a[href="#"], a[role=button], button[role=link], button[href], .loruni-button:not(button), .loruni-link:not(a)')
     .evaluateAll(nodes => nodes.map(n => n.outerHTML.slice(0, 100))), [])
 }
 

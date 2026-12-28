@@ -1,69 +1,13 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
+import { distinguish, paint, ratio } from './disabled-contrast.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
 const server = await preview({
   root: 'studio', preview: { host: '127.0.0.1', port: 4326, strictPort: true }, logLevel: 'error',
 })
-
-// Composite the actual solid backgrounds, including transparent rows and color-mix.
-async function paint(node) {
-  assert.ok(await node.isVisible())
-  return node.evaluate(el => {
-    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
-    const layers = []
-    for (let box = el; box; box = box.parentElement) {
-      layers.unshift(getComputedStyle(box).backgroundColor)
-      if (box.matches(':popover-open')) break
-    }
-    function rgb(...colors) {
-      for (const color of colors) {
-        ctx.fillStyle = color
-        ctx.fillRect(0, 0, 1, 1)
-      }
-      return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
-    }
-    const style = getComputedStyle(el, el.matches(':placeholder-shown') ? '::placeholder' : null)
-    const colors = { fill: rgb('white', ...layers), ink: rgb(style.color) }
-    if (el.matches('input[role="switch"]')) colors.border = rgb(style.borderTopColor)
-    return colors
-  })
-}
-
-function ratio(a, b) {
-  const luminance = rgb => rgb.reduce((sum, n, i) => {
-    const c = n / 255
-    return sum + [0.2126, 0.7152, 0.0722][i] * (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)
-  }, .05)
-  const pair = [luminance(a), luminance(b)]
-  return Math.max(...pair) / Math.min(...pair)
-}
-
-async function distinguish(off, on, name) {
-  assert.ok(await off.isDisabled(), name)
-  const inactive = await paint(off)
-  const available = await paint(on)
-  // Local visual regression targets, independent of formal conformance.
-  if (name === 'outline' || name === 'ghost') {
-    const frame = el => {
-      const css = getComputedStyle(el)
-      return [css.backgroundColor, css.borderTopColor]
-    }
-    const [fill, border] = await off.evaluate(frame)
-    assert.equal(fill, 'rgba(0, 0, 0, 0)', name)
-    assert.deepEqual(inactive.fill, available.fill)
-    assert.equal(border === fill, name === 'ghost')
-    if (name === 'outline') assert.notEqual(border, (await on.evaluate(frame))[1])
-    assert.ok(ratio(inactive.ink, available.ink) >= 3, name)
-  } else {
-    assert.ok(ratio(inactive.fill, available.fill) >= 1.25, name + ' · fondi troppo simili')
-  }
-  assert.ok(ratio(inactive.fill, inactive.ink) >= 4.5, name + ' · testo poco leggibile')
-  assert.notDeepEqual(inactive.ink, available.ink, name)
-  return inactive
-}
 
 const comparisons = {
   button: 4, 'text-input': 1, textarea: 1, 'number-input': 2, select: 1, combobox: 1,

@@ -85,8 +85,10 @@ try {
     const icon = guide.getByRole('link', { name: 'Panoramica', exact: true })
     assert.ok(await icon.evaluate(a => a.innerText === '' && a.offsetWidth === a.offsetHeight && !!a.querySelector('svg[aria-hidden=true]')))
     assert.ok(await guide.evaluate(el => document.documentElement.scrollWidth <= innerWidth &&
-      !el.querySelector('a :is(a, button, input, [tabindex]), a[data-visited], a[role], .scia') &&
-      [...el.querySelectorAll('a')].every(a => a.hasAttribute('href') && a.scrollWidth <= a.clientWidth + 1 &&
+      !el.querySelector('a :is(a, button, input, [tabindex]), a[data-visited], a[disabled], .scia:not(.disabled-pair .scia)') &&
+      [...el.querySelectorAll('a')].every(a => a.matches(
+        'a[href]:not([role],[aria-disabled]), .disabled-pair [data-example=disabled] a.navigation-link[role=link][aria-disabled=true]:not([href],[tabindex],[aria-current])'
+      ) && a.scrollWidth <= a.clientWidth + 1 &&
         (!matchMedia('(any-pointer: coarse)').matches || (a.offsetHeight >= 48 && a.offsetWidth >= 48)))))
     const regular = menus.first().locator('a')
     await regular.nth(1).focus()

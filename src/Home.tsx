@@ -90,9 +90,11 @@ function Navigation() {
       />
       <nav
         id="bar-nav" aria-label="Navigazione principale" data-open={open}
-        onClick={() => setOpen(false)}
+        onClick={event => {
+          if (event.target instanceof Element && event.target.closest('a[href]')) setOpen(false)
+        }}
         onMouseOver={event => {
-          if (event.target instanceof HTMLAnchorElement && !event.target.matches('.bar-contact')) setTarget(event.target)
+          if (event.target instanceof HTMLAnchorElement && event.target.matches('[href]:not(.bar-contact)')) setTarget(event.target)
           else if (event.target !== event.currentTarget) setTarget(null)
         }}
         onMouseLeave={() => setTarget(null)}
@@ -151,7 +153,7 @@ function Cocktails() {
   const [active, setActive] = useState<number | null>(1)
 
   return (
-    <section id="cocktail" aria-labelledby="cocktail-title">
+    <section id="cocktail" data-surface="light" aria-labelledby="cocktail-title">
       <div className="bar-tastes">
         <p className="bar-label">I cocktail</p>
         <h2 id="cocktail-title">Di cosa hai <em>voglia?</em></h2>
@@ -209,7 +211,7 @@ export default function Home() {
   }, { scope: root, dependencies: [reduced], revertOnUpdate: true })
 
   return (
-    <Cursor className="loruni-bar" ref={root} id="inizio" enabled={!reduced}>
+    <Cursor className="loruni-bar" data-surface="dark" ref={root} id="inizio" enabled={!reduced}>
       <a className="skip-link" href="#main">Vai al contenuto</a>
       <div className="bar-opening">
         <Navigation />

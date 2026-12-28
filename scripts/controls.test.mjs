@@ -32,8 +32,18 @@ test('anche passando props a runtime si rifiutano stati estranei e destinazioni 
         for (const href of [undefined, 1, '', '  ', ' # ', 'java\nscript:void(0)', 'data:text/plain,x', 'https://', 'http://[', 'https:', 'mailto:', 'tel: ']) {
           assert.throws(() => render({ href }), String(href))
         }
-        forbidden.push({ disabled: true }, { loading: true }, { confirmed: true }, { 'aria-pressed': false },
-          { 'aria-disabled': true }, { 'aria-busy': true }, { onClick() {} }, { onKeyDown() {} }, { onPointerUpCapture() {} })
+        assert.equal(render({ disabled: false }), render({}))
+        const off = render({ disabled: true, target: '_blank', rel: 'opener', download: true, ping: '/log',
+          tabIndex: 0, autoFocus: true, draggable: true, accessKey: 's', contentEditable: true,
+          'aria-label': 'Destinazione', 'aria-describedby': 'nota', 'data-sample': 'hover',
+          ...(name === 'NavigationLink' && { 'aria-current': 'page', surface: 'primary' }) })
+        for (const attr of ['role="link"', 'aria-disabled="true"', 'aria-label="Destinazione"', 'aria-describedby="nota"']) {
+          assert.ok(off.includes(attr), attr)
+        }
+        assert.doesNotMatch(off, / (href|disabled|target|rel|download|ping|tabindex|autofocus|draggable|accesskey|contenteditable|aria-current|data-sample)=|nuova scheda|canvas/i)
+        assert.throws(() => render({ disabled: true, href: '#' }))
+        forbidden.push({ disabled: 'false' }, { loading: true }, { confirmed: true }, { 'aria-pressed': false },
+          { 'aria-disabled': true }, { 'aria-busy': true }, { onClick() {} }, { onMouseDown() {} }, { onKeyDown() {} }, { onPointerUpCapture() {} })
         const blank = render({ target: '_blank', rel: 'opener nofollow' })
         assert.match(blank, /rel="nofollow noopener"/)
         assert.match(blank, /nuova scheda/)
@@ -64,6 +74,7 @@ test('analisi oltre il singolo tag JSX', async () => {
     'const openPage = window.open; <button onClick={() => openPage("/")}/>',
     'const props = () => ({onClick: save}); <NavigationLink href="/" {...props()}/>',
     'const url = "#"; <Link href={url}>Go</Link>',
+    '<a href="/x" disabled/>', '<Link href="/x" aria-disabled/>', '<NavigationLink href="/x" disabled="false"/>',
     '<a href="/x" onClick={e => e.preventDefault()}/>',
     '<Link href="/" onPointerDown={save}/>', '<NavigationLink href="/" aria-busy/>',
     '<NavigationLink href="/" data-sample="visited"/>', '<Button aria-current="true"/>',

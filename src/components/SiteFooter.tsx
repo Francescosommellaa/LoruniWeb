@@ -6,7 +6,7 @@ import { preparePage } from '../lib/prepare-page'
 
 export function SiteFooter({ note = 'Un nuovo inizio.' }: { note?: string }) {
   return (
-    <footer className="site-footer flex items-center justify-between">
+    <footer data-surface="dark" className="site-footer flex items-center justify-between">
       <Brand variant="wordmark" tone="paper" className="footer-brand" />
       <nav className="footer-links" aria-label="Informazioni legali e consenso" onMouseOver={preparePage} onFocus={preparePage}>
         {legalDocuments.map(document => (

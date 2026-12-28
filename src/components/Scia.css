@@ -68,16 +68,22 @@
   translate: 0 -50%;
   height: max(100%, var(--dimensions-control-height-touch));
 }
+.scia-anchor[aria-disabled="true"] {
+  --scia-ink: currentColor;
+  --scia-target: 0;
+  .scia { transition: none; }
+  .scia::before { content: none; }
+}
 .scia-anchor { --scia-ink: var(--link-ink, currentColor); }
-.scia-anchor:is(:focus-visible, [data-sample="focus"], [data-sample="hover"], [data-sample="active"], :active) {
+.scia-anchor:where([href]):is(:focus-visible, [data-sample="focus"], [data-sample="hover"], [data-sample="active"], :active) {
   --scia-target: 1;
 }
 @media (hover: hover) {
-  .scia-anchor:hover { --scia-target: 1; }
+  .scia-anchor:where([href]):hover { --scia-target: 1; }
 }
-.scia-anchor:is(:active, [data-sample="active"]) .scia::after {
+.scia-anchor:where([href]):is(:active, [data-sample="active"]) .scia::after {
   height: var(--dimensions-border-strong);
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .scia-anchor .scia::after { transition: height 170ms ease-in-out; }
+  .scia-anchor:where([href]) .scia::after { transition: height 170ms ease-in-out; }
 }

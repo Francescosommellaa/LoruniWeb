@@ -13,6 +13,15 @@
   border-radius: var(--edge);
   padding: var(--dimensions-spacing-16);
 }
+.disabled-pair [data-example] > a { justify-self: start; }
+.disabled-pair [data-example] > p { margin: 0; color: inherit; max-width: 24ch; }
+@media (any-pointer: coarse) {
+  .disabled-pair .navigation-link { min-inline-size: var(--dimensions-control-height-touch); }
+}
+.disabled-pair .navigation-link.scia-anchor {
+  min-height: var(--dimensions-control-height-touch);
+  margin-block: 0;
+}
 .disabled-pair > div { min-width: 0; }
 .disabled-pair h3 {
   margin: 0 0 var(--dimensions-spacing-16);
@@ -20,6 +29,7 @@
 }
 .disabled-pair[data-surface="dark"] {
   --nebbia-surface: dark;
+  --visited-ink: var(--colori-base-vermilion-300);
   color: var(--paper);
   background: var(--ink);
   border-color: var(--ink);

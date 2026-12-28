@@ -13,12 +13,15 @@ const chrome = process.env.CHROME_BIN || ({
 function inspect() {
   const parent = 'a,button,summary,[role=button],[role=link]'
   const child = parent + ',input,select,textarea,details,label,iframe,[controls],[tabindex],[contenteditable],[role=switch],[role=checkbox],[role=menuitem]'
+  const disabled = 'a:is(.loruni-link,.navigation-link)[role=link][aria-disabled=true]' +
+    ':not([href],[disabled],[tabindex],[accesskey],[autofocus],[contenteditable],[draggable],[target],[rel],[ping],[download],[aria-current],[data-sample],[data-wave])'
   const invalid = [
-    ':is(' + parent + ') :is(' + child + ')', 'a:not([href])', 'button[href]', 'a[role]', 'button[role]',
-    '.loruni-button:not(button)', '.loruni-button[aria-current]', '.loruni-link:not(a[href])',
-    '.loruni-link[aria-current]', '.navigation-link:not(a[href])', '.navigation-link.loruni-link',
-    'a:is([disabled],[aria-disabled],[aria-busy],[aria-pressed],[data-confirmed],[data-visited])',
-    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link) .scia',
+    ':is(' + parent + ') :is(' + child + ')', 'button[href]', 'button[role]',
+    'a:not([href],' + disabled + ')', 'a:is([role],[aria-disabled]):not(' + disabled + ')',
+    '.loruni-button:not(button)', '.loruni-button[aria-current]', '.loruni-link:not(a)',
+    '.loruni-link[aria-current]', '.navigation-link:not(a)', '.navigation-link.loruni-link',
+    'a:is([disabled],[aria-busy],[aria-pressed],[data-confirmed],[data-visited])',
+    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor) .scia',
     '.navigation-link[aria-current]:not(#bar-nav a,.legal-toc a,header nav a,.reader nav a,#destinations a,.navigation-preview a,.navigation-states a)',
   ].join(',')
   const sample = document.createElement('button')
@@ -27,6 +30,11 @@ function inspect() {
   const count = (selector, n) => require(document.querySelectorAll(selector).length === n, selector)
   try {
     require(sample.querySelector(invalid), 'sonda negativa annidamento')
+    for (const extra of ['href="/x"', 'tabindex="0"', 'target="_blank"', 'aria-current="page"', 'disabled']) {
+      const probe = document.createElement('div')
+      probe.innerHTML = '<a class="loruni-link" role="link" aria-disabled="true" ' + extra + '>Prova</a>'
+      require(probe.querySelector(invalid), 'sonda Disabled ' + extra)
+    }
     const violation = document.querySelector(invalid)
     require(!violation, violation?.outerHTML.slice(0, 100))
     require(document.querySelector('main a[href]'), 'pagina vuota')
@@ -57,12 +65,29 @@ function inspect() {
     } else {
       count('header nav a[aria-current=page]', 1)
       count('main article h1', 1)
+      if (['#componenti/link', '#componenti/navigation-link', '#componenti/button'].includes(location.hash)) {
+        const article = document.querySelector('article').innerText
+        require(article.includes('Focus visible e Disabled') && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
+      }
       if (location.hash.startsWith('#componenti/')) {
         require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
           h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
       }
       if (location.hash === '#componenti/navigation-link') count('.navigation-preview nav [aria-current=page]', 2)
       if (location.hash === '#componenti/link') count('.link-states a[data-sample=visited]', 1)
+      for (const [slug, n] of [['link', 5], ['navigation-link', 10]]) {
+        if (location.hash !== '#componenti/' + slug) continue
+        for (const surface of ['light', 'dark']) {
+          const pair = '.disabled-pair[data-surface=' + surface + '] '
+          count(pair + '[data-example=disabled] ' + disabled, n)
+          count(pair + '[data-example=available] a[href]', n)
+          if (slug === 'navigation-link') {
+            const strokes = [...document.querySelectorAll(pair + '.scia')]
+            require(strokes.length === 4 && strokes.every(s => s.textContent ===
+              (s.hasAttribute('data-underlined') ? 'Scegli il tuo gusto' : 'Scorri')), 'Scia fuori deroga')
+          }
+        }
+      }
       if (location.hash === '#componenti/button') count('.button-states button[aria-busy=true]', 4)
     }
     document.body.dataset.controls = 'ok'
