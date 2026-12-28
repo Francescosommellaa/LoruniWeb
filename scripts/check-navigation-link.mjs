@@ -1,10 +1,8 @@
 // After pnpm studio:deploy. Supply the path of the existing Playwright installation.
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
+import { closeProfile, earth, freshPage, inkPixels, nativeVisit, vermilion } from './link-browser.mjs'
 import { preview } from 'vite'
 
-const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
-const browser = await chromium.launch({ channel: 'chrome' })
 const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port, strictPort: true }, logLevel: 'error' })
 const studio = await serve('studio', 4255)
 const site = await serve('.', 4256)
@@ -29,14 +27,14 @@ async function navigation(page, selector) {
 }
 
 try {
-  const probe = await browser.newPage()
+  const probe = await freshPage()
   await probe.setContent('<a class="navigation-link" href="/prova" data-visited>Prova</a>')
   await assert.rejects(navigation(probe, 'a'), e => e instanceof assert.AssertionError && e.actual?.[0] === '/prova')
   await probe.close()
 
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
     const touch = width < 700
-    const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
+    const page = await freshPage({ viewport: { width, height }, hasTouch: touch })
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
     page.on('response', r => { if (r.status() >= 400) errors.push([r.status(), new URL(r.url()).pathname]) })
@@ -52,7 +50,14 @@ try {
     await page.locator('.link-preview a').last().focus()
     await page.keyboard.press('Shift+Tab')
     assert.deepEqual(await content.evaluate(ring), linkRing)
-    // Opening the same destination from navigation must not mark the content link.
+    for (const item of [sample, content]) {
+      assert.ok(await item.evaluate(el => {
+        const label = el.querySelector('.scia').getBoundingClientRect()
+        const icon = el.querySelector('svg').getBoundingClientRect()
+        return el.getBoundingClientRect().height <= Math.max(label.height, icon.height) + 4
+      }), 'contorno aderente al contenuto')
+    }
+    // Navigation stays neutral even when the browser recognises the destination.
     const menu = page.locator('header nav')
     await follow(menu.locator('[href="#fondamenti"]'))
     const topics = page.locator('.reader nav')
@@ -62,6 +67,7 @@ try {
     await page.waitForSelector('h1:text-is("Ombre")')
     await navigation(page, '.reader nav a, header nav a, .next')
     assert.equal(await topics.locator('[aria-current=page]').innerText(), 'Ombre')
+    assert.equal(await inkPixels(topics.locator('[href="#fondamenti/colori"]'), earth), 0)
     await follow(menu.locator('[href="#componenti"]'))
     await follow(page.locator('main a[href="#componenti/link"]'))
     await content.waitFor()
@@ -75,7 +81,7 @@ try {
     await page.goBack()
     await page.goBack()
     await content.waitFor()
-    assert.equal(await content.getAttribute('aria-description'), 'Già visitato')
+    await nativeVisit(content, earth)
     await navigation(page, '.components-link')
     await navigation(page, '.component-pages a')
     const back = page.locator('.components-link')
@@ -126,17 +132,17 @@ try {
     assert.equal(await page.locator('.legal-home').getAttribute('href'), '/')
     await page.goBack()
     await footer.waitFor()
-    assert.equal(await footer.getAttribute('aria-description'), 'Già visitato')
+    await nativeVisit(footer, vermilion)
     assert.equal(await footer.evaluate(el => getComputedStyle(el, '::before').content), 'none')
-    assert.equal(await footer.evaluate(el => getComputedStyle(el).color), 'rgb(242, 178, 162)')
+    assert.equal(await footer.getAttribute('data-visited'), null)
     assert.equal(await footer.locator('svg').count(), 0)
     await navigation(page, '#bar-nav a')
     assert.deepEqual(errors, [])
-    console.log(width, 'Raggio, ritorni Ghost, navigazione corrente e visite isolate OK')
+    console.log(width, 'Raggio, ritorni Ghost, navigazione corrente e visite native OK')
     await page.close()
   }
 } finally {
-  await browser.close()
+  await closeProfile()
   await studio.close()
   await site.close()
 }
