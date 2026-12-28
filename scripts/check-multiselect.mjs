@@ -190,7 +190,9 @@ async function checkLandscape() {
   assert.ok(await page.locator(':popover-open').getByText('4 risultati. Puoi sceglierne al massimo 2.').isVisible())
   await field.fill('am')
   await page.waitForTimeout(330)
-  const action = page.getByRole('button', { name: 'Seleziona risultati (1)' })
+  assert.deepEqual(await list.getByRole('option').evaluateAll(rows => rows.map(el => el.getAttribute('aria-label'))),
+    ['Americano', 'Uva e sambuco'])
+  const action = page.getByRole('button', { name: 'Seleziona risultati (2)' })
   assert.ok(await action.isEnabled())
   const rect = await action.boundingBox()
   assert.ok(rect.y >= 0 && rect.y + rect.height <= 320)
