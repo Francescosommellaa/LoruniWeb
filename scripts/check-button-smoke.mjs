@@ -19,8 +19,8 @@ try {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(420)
 
-  const pixels = async time => {
-    await button.evaluate(async (el, ms) => {
+  const pixels = async (time, target = button) => {
+    await target.evaluate(async (el, ms) => {
       for (const a of el.getAnimations({ subtree: true })) {
         if (a.playState === 'running') {
           a.pause()
@@ -29,7 +29,7 @@ try {
       }
       for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
     }, time)
-    const png = await page.screenshot({ clip: await button.boundingBox() })
+    const png = await page.screenshot({ clip: await target.boundingBox() })
     return page.evaluate(async bytes => {
       const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }))
       const { width, height } = bitmap
@@ -58,7 +58,7 @@ try {
   const jump = before.reduce((sum, v, i) => sum + Math.abs(v - after[i]), 0) / before.length
   console.log({ strands, jump })
   await page.mouse.up()
-  assert.match(await count.innerText(), /\b2\b/)
+  assert.match(await count.innerText(), /\b1\b/)
   assert.ok(strands >= 10, 'volute ancora visibili verso la fine del passaggio')
   assert.ok(jump < 5, 'la seconda pressione conserva il colore visibile durante il rilascio')
   await page.evaluate(() => document.getAnimations().forEach(a => a.play()))
@@ -71,9 +71,27 @@ try {
     const { x, y, width, height } = el.getBoundingClientRect()
     return [x + width / 2, y + height / 2]
   }), { delay: 32 })
-  assert.match(await count.innerText(), /\b4\b/)
+  assert.match(await count.innerText(), /\b2\b/)
   await page.waitForTimeout(1050)
   assert.equal(await button.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
+  // The size examples do not confirm an outcome. They remain repeatable.
+  const repeat = page.locator('.button-sizes button').first()
+  await repeat.hover()
+  await page.waitForTimeout(600)
+  await page.mouse.down()
+  await page.waitForTimeout(45)
+  await page.mouse.up()
+  const first = (await pixels(310, repeat)).flat()
+  await page.mouse.down()
+  const second = (await pixels(1, repeat)).flat()
+  await page.mouse.up()
+  assert.ok(first.reduce((sum, v, i) => sum + Math.abs(v - second[i]), 0) / first.length < 5)
+  assert.match(await page.locator('.button-result').innerText(), /\b2\b/)
+  await repeat.evaluate(el => el.getAnimations({ subtree: true }).forEach(a => a.play()))
+  await page.waitForTimeout(1000)
+  await repeat.dblclick({ delay: 32 })
+  assert.match(await page.locator('.button-result').innerText(), /\b4\b/)
+  assert.equal(await repeat.locator('.lucide-check').count(), 0)
   console.log('Fumo, seconda pressione e doppio clic in ingresso OK', url)
 } finally {
   await browser.close()

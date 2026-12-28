@@ -23,6 +23,8 @@ Il 27 dicembre 2026 il titolare ha precisato che la pressione fa riemergere il f
 
 In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e direzioni differenti, senza ripartire insieme. Il movimento si ferma al rilascio o all’annullamento. I campioni Active sono fermi finché non vengono premuti. Per tutte le varianti verificare che la pressione riporti il controllo sulla superficie mantenendo centrati testo e icona. Link conserva una sola sottolineatura.
 
+Il 28 dicembre 2026 il titolare ha precisato la sequenza dopo un esito confermato. L’onda del clic raggiunge i bordi e il fondo resta nel colore di riposo finché la spunta è visibile. Ignorare le attivazioni successive senza riavviare la conferma. Solo quando riappare il contenuto, se il puntatore è ancora sul pulsante, far riaffiorare l’hover dal centro senza uno stacco uniforme. Se il puntatore è uscito o il gesto era un tocco senza hover, lasciare il fondo a riposo.
+
 Nello Studio la spunta conferma il completamento del passaggio simulato in anteprima o la registrazione di una prova nella matrice. Il semplice confronto delle taglie e il ripristino delle proprietà non mostrano spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 
 ### Home e pagine del sito

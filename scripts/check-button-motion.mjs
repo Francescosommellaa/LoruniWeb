@@ -67,9 +67,15 @@ try {
     await button.focus()
     await page.keyboard.press('Enter')
     await page.keyboard.press('Space')
+    const point = await button.boundingBox()
+    const input = touch ? page.touchscreen : page.mouse
+    const x = point.x + point.width / 2, y = point.y + point.height / 2
+    if (touch) await input.tap(x, y)
+    else await input.click(x, y)
     await page.waitForTimeout(180)
     await confirmed()
-    assert.match(await output.innerText(), /\b3\b/)
+    assert.match(await output.innerText(), /\b1\b/)
+    assert.equal(await button.getAttribute('aria-disabled'), 'true')
     assert.ok(await button.evaluate(el => document.activeElement === el))
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await moving(), false)
@@ -78,12 +84,15 @@ try {
     assert.equal(await label.evaluate(el => getComputedStyle(el.parentElement).opacity), '1')
     await page.keyboard.press('Space')
     await confirmed()
+    assert.match(await output.innerText(), /\b2\b/)
+    await page.keyboard.press('Enter')
+    assert.match(await output.innerText(), /\b2\b/)
     assert.equal(await moving(), false)
     for (const state of ['Disabled', 'Loading']) {
       await page.getByLabel('Stato', { exact: true }).selectOption({ label: state })
       await button.evaluate(el => el.click())
       assert.equal(await check.count(), 0)
-      assert.match(await output.innerText(), /\b4\b/)
+      assert.match(await output.innerText(), /\b2\b/)
     }
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     const sample = page.locator('.button-states button').first()

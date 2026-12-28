@@ -30,6 +30,8 @@ Per il movimento, la conferma e la sottolineatura di Link eseguire anche `node s
 
 `node scripts/check-button-active.mjs <percorso-playwright>` confronta il movimento interno durante la tenuta, gli Active delle cinque varianti e la pressione reale anche con movimento ridotto. Accetta lo stesso URL opzionale.
 
+Durante i 900 ms della spunta lo stesso pulsante ignora ulteriori attivazioni, anche da tastiera. Verificare anche `check-button-smoke.mjs`, `check-button-hover.mjs` e `check-button-return.mjs` con gli stessi argomenti. La conferma è locale. Per un modulo reale bloccare l’azione durante la richiesta con `loading` e gestire limiti di frequenza e invii duplicati sul server.
+
 Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
 
 `studio/_headers` limita connessioni, indicizzazione e cache. Questi header non sono autenticazione. Trattare HTML, JS, CSS e asset come leggibili da chiunque. I test verificano isolamento e indicatori noti di divulgazione. Controllare anche manualmente i contenuti e i file introdotti a ogni modifica. Non inserire segreti, riferimenti interni o dati di approvazione nel client.

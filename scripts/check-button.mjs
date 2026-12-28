@@ -48,6 +48,14 @@ try {
     }
     assert.match(await count.innerText(), /\b1\b/)
     await button.focus()
+    const check = button.locator('.lucide-check')
+    assert.ok(await check.isVisible())
+    assert.equal(await button.getAttribute('aria-disabled'), 'true')
+    await page.keyboard.press('Space')
+    await button.evaluate(el => { for (let i = 0; i < 50; i++) el.click() })
+    assert.match(await count.innerText(), /\b1\b/)
+    await check.waitFor({ state: 'detached', timeout: 1600 })
+    assert.ok(await button.isEnabled())
     await page.keyboard.press('Space')
     assert.match(await count.innerText(), /\b2\b/)
     for (const [size, pixels] of [['Small', 32], ['Medium', 40], ['Large', 48]]) {
