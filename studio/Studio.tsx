@@ -19,6 +19,7 @@ import { CheckboxPage } from './CheckboxPage'
 import { RadioButtonPage } from './RadioButtonPage'
 import { SwitchPage } from './SwitchPage'
 import { SliderPage } from './SliderPage'
+import { FileUploadPage } from './FileUploadPage'
 import { RangeSliderPage } from './RangeSliderPage'
 import { ComboboxPage } from './ComboboxPage'
 import '../src/styles/floating-menu.css'
@@ -171,6 +172,7 @@ const componentPages = [
   { href: '#componenti/switch', title: 'Switch', page: SwitchPage },
   { href: '#componenti/slider', title: 'Slider', page: SliderPage },
   { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
+  { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
   { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
