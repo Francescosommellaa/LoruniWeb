@@ -6,14 +6,16 @@ export function VisitedLinks({ view = '' }: { view?: string }) {
   const opened = useRef(new Set<string>())
   useLayoutEffect(() => {
     const root = document.getElementById('root')!
-    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href]')).filter(link =>
+    // Keep the original positions in history entries, including formerly textual returns.
+    const slots = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href]')).filter(link =>
       link.textContent?.trim() && /^https?:$/.test(link.protocol) &&
-      !link.matches('.control-surface, .skip, .skip-link, [download]'))
+      !link.matches('.control-surface:not([data-variant="ghost"]), .skip, .skip-link, [download]'))
+    const links = new Set(slots.filter(link => !link.matches('.navigation-link')))
     const visited = opened.current
     const saved = history.state?.loruniVisited
     if (Array.isArray(saved)) {
       for (const index of saved) {
-        if (Number.isInteger(index) && links[index]) visited.add(links[index].href)
+        if (Number.isInteger(index) && links.has(slots[index])) visited.add(slots[index].href)
       }
     }
 
@@ -33,14 +35,14 @@ export function VisitedLinks({ view = '' }: { view?: string }) {
     function activate(event: MouseEvent) {
       if (event.defaultPrevented || event.button > 1 || !(event.target instanceof Element)) return
       const link = event.target.closest('a')
-      if (!link || !links.includes(link) || link.hasAttribute('aria-current')) return
+      if (!link || !links.has(link) || link.hasAttribute('aria-current')) return
       visited.add(link.href)
       sync()
       // Back may rebuild the source document instead of restoring it from cache.
       // Store only positions in this entry, never URLs or labels.
       if (link.getAttribute('href')?.startsWith('#') || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return
-      const loruniVisited = links.flatMap((item, index) => visited.has(item.href) ? [index] : [])
+      const loruniVisited = slots.flatMap((item, index) => links.has(item) && visited.has(item.href) ? [index] : [])
       try {
         history.replaceState({ ...history.state, loruniVisited }, '')
       } catch {

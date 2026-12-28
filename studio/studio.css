@@ -194,7 +194,7 @@ header nav a[aria-current] { color: var(--ink); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--dimensions-spacing-32) var(--gap);
 }
-.gallery a { border-radius: var(--edge); }
+.gallery a { display: block; border-radius: var(--edge); }
 .gallery a > span {
   justify-content: space-between;
   padding-top: var(--dimensions-spacing-8);
@@ -297,7 +297,7 @@ header nav a[aria-current] { color: var(--ink); }
   display: grid;
   font: var(--font-ui-label-m);
 }
-.reader nav a {
+:is(.reader, .navigation-preview) nav a {
   display: flex;
   align-items: center;
   color: var(--secondary);
@@ -305,17 +305,9 @@ header nav a[aria-current] { color: var(--ink); }
   min-height: var(--dimensions-control-height-touch);
   padding-inline: var(--dimensions-spacing-16);
 }
-.reader nav [aria-current] { background: var(--ink); color: var(--paper); }
+:is(.reader, .navigation-preview) nav [aria-current] { background: var(--ink); color: var(--paper); }
 article { max-width: 56rem; }
-.components-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dimensions-spacing-8);
-  min-height: var(--dimensions-control-height-touch);
-  margin-bottom: var(--dimensions-spacing-8);
-  color: var(--action);
-  font: var(--font-ui-label-m);
-}
+.components-link { margin-bottom: var(--dimensions-spacing-8); }
 .components { margin: var(--dimensions-spacing-48) auto; }
 .lead {
   font: var(--font-ui-body-l);
@@ -327,11 +319,17 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
 .next {
   justify-content: space-between;
   margin-top: var(--dimensions-spacing-48);
-  padding-block: var(--gap);
-  border-top: var(--rule);
+  padding: var(--gap) var(--dimensions-spacing-16);
+  position: relative;
   font: var(--font-ui-heading-s);
 }
-.next:not([data-visited]) { --scia-ink: var(--ink); }
+.next::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: var(--rule);
+  pointer-events: none;
+}
 .components .next { margin-top: 0; }
 .component-pages {
   display: flex;
@@ -490,9 +488,6 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   width: var(--dimensions-spacing-12);
   height: var(--dimensions-spacing-8);
 }
-/* Structural navigation already has a direction or a current-page indicator. */
-:is(header, .reader nav, .gallery) a[data-visited]::before,
-a:is(.next, .components-link, .hero-link)[data-visited]::before { content: none; }
 .scia-study a:focus-visible { position: relative; z-index: 1; }
 .impulso-study {
   display: grid;
@@ -569,7 +564,7 @@ a:is(.next, .components-link, .hero-link)[data-visited]::before { content: none;
 @media (hover: hover) {
   .switcher button:hover, #destinations a:hover { background: var(--veil); }
   header nav a:hover, .next:hover, .gallery a:hover { color: var(--action); }
-  .reader nav a:not([aria-current]):hover { background: var(--veil); }
+  :is(.reader, .navigation-preview) nav a:not([aria-current]):hover, .next:hover { background: var(--veil); }
   .hero-link:hover { background: var(--colori-base-vermilion-100); }
   .component-pages a:hover { color: var(--action); }
 }
@@ -609,7 +604,7 @@ a:is(.next, .components-link, .hero-link)[data-visited]::before { content: none;
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .gallery a:hover > span svg { transform: translate(2px, -2px); }
-  :is(.next, .hero-link):hover svg { transform: translateX(4px); }
+  :is(.next, .hero-link):is(:hover, :focus-visible):not(:active) svg { transform: translateX(var(--dimensions-spacing-4)); }
   .gallery a:hover .trail { animation: dash 400ms ease-in-out; }
   .gallery a:hover .colori i {
     animation: swatch 320ms ease-in-out calc((4 - var(--index)) * 35ms) backwards;

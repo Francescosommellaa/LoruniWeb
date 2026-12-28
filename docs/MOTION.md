@@ -45,7 +45,11 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### Link nello Studio
 
-28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Nella navigazione strutturale mantieni una sola freccia anche dopo la visita.
+28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Il raggio di Link riprende Radius M di Button anche con il contorno Impulso Soft.
+
+### NavigationLink
+
+28 dicembre 2026. Per tornare all’indice o al sito usa la superficie Ghost con onda e freccia verso sinistra. Nelle righe di navigazione il fondo sfuma e la freccia accompagna la direzione. La barra mantiene il suo indicatore mobile e i menu distinguono la posizione corrente. Nessuna Scia o traccia di visita su queste ancore. Lascia il testo fermo, consenti l’inversione del gesto e arresta le transizioni con movimento ridotto.
 
 ### Button nello Studio
 

@@ -197,7 +197,7 @@ export function ButtonPage() {
       </dl>
       <h2>Testo e interazione</h2>
       <ul>
-        <li>Il pulsante resta fermo al passaggio. Usa Button per un’azione e Link per raggiungere una destinazione.</li>
+        <li>Il pulsante resta fermo al passaggio. Usa Button per un’azione, Link per i contenuti e NavigationLink per i menu e i ritorni.</li>
         <li>Inizia con un verbo che descrive il risultato. Per la sola icona assegna un nome accessibile, come «Foto successiva».</li>
         <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
         <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu basta il risultato visibile.</li>

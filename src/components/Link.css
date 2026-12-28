@@ -3,7 +3,7 @@
   align-items: center;
   gap: var(--dimensions-spacing-8);
 }
-.loruni-link { text-decoration: none; }
+.loruni-link { border-radius: var(--dimensions-radius-m); text-decoration: none; }
 .loruni-link:where(:not([data-visited], [data-sample="visited"])) {
   --scia-ink: var(--link-ink, currentColor);
 }

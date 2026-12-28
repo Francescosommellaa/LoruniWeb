@@ -16,7 +16,7 @@ export function LinkPage() {
     <article className="components component-guide">
       <ComponentsLink />
       <h1 id="titolo">Link</h1>
-      <p className="lead">Un link porta a una destinazione. Prova a raggiungerla con Tab e Invio, poi torna indietro.</p>
+      <p className="lead">Un link collega un testo a un contenuto, come la Privacy Policy nel footer. Prova Tab e Invio, poi torna indietro.</p>
       <section className="link-preview" aria-label="Anteprima">
         <div>
           <span>In questa scheda</span>
@@ -44,14 +44,13 @@ export function LinkPage() {
         <div><dt>href</dt><dd>Indirizzo obbligatorio. Può indicare una pagina, una sezione o un recapito.</dd></div>
         <div><dt>children</dt><dd>Testo che identifica la destinazione anche fuori dal paragrafo.</dd></div>
         <div><dt>target, rel</dt><dd>Per una nuova scheda usa _blank con noopener e avvisa chi legge.</dd></div>
-        <div><dt>icon</dt><dd>Con iconPosition scegli start, end oppure only. Per la sola icona specifica la destinazione in aria-label.</dd></div>
+        <div><dt>icon</dt><dd>Con iconPosition scegli start o end per affiancare l’icona al testo.</dd></div>
         <div><dt>underlined</dt><dd>Mantiene la linea a riposo. Scia percorre lo stesso tratto.</dd></div>
-        <div><dt>surface</dt><dd>Riservata alle superfici Primary e Secondary già usate nella home. L’onda resta visibile e il segno di visita è escluso.</dd></div>
       </dl>
       <h2>Quando usarlo</h2>
       <ul>
         <li>Link genera un’ancora HTML. Lascia al browser la copia dell’indirizzo e l’apertura in un’altra scheda dal menu contestuale.</li>
-        <li>Per aprire un menu, cambiare una foto o confermare una scelta usa Button.</li>
+        <li>Per tornare all’indice o passare da una sezione all’altra usa NavigationLink. Per aprire un menu, cambiare una foto o confermare una scelta usa Button.</li>
         <li>Tieni separati i controlli interattivi. Evita pulsanti dentro link, link dentro pulsanti e collegamenti annidati.</li>
       </ul>
     </article>
