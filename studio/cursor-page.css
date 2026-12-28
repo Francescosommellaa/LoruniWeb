@@ -5,12 +5,6 @@
 }
 .cursor-page .lead { max-width: none; }
 .cursor-page h1 em, .scene-title em { font-family: var(--typography-brand-editorial-l-font-family), serif; }
-.smoke-lab {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 19rem;
-  gap: var(--dimensions-spacing-32);
-  align-items: stretch;
-}
 .smoke-stage {
   position: relative;
   isolation: isolate;
@@ -19,7 +13,8 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: start;
-  min-height: 28rem;
+  aspect-ratio: 1.75;
+  min-height: 19rem;
   background: var(--ink);
   color: var(--paper);
   padding: clamp(1rem, 3vw, 2.5rem);
@@ -32,46 +27,6 @@
   user-select: none;
   -webkit-touch-callout: none;
 }
-.smoke-lab .scene-image .smoke-art { cursor: auto; }
-.gesture-samples {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  align-items: center;
-  gap: var(--gap);
-  font: var(--font-ui-label-m);
-}
-.gesture-samples input, .gesture-samples button {
-  display: flex;
-  align-items: center;
-  gap: var(--dimensions-spacing-16);
-  width: 100%;
-  font: var(--font-ui-body-m);
-  color: var(--ink);
-  background: var(--paper);
-  border: var(--rule);
-  border-radius: var(--dimensions-radius-m);
-  padding: var(--dimensions-spacing-12);
-}
-.gesture-samples input {
-  margin-top: var(--dimensions-spacing-8);
-  border-color: var(--colori-semantici-ui-border-control);
-}
-.gesture-samples input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-.gesture-samples button {
-  cursor: pointer;
-  text-align: left;
-  border-radius: var(--edge);
-  font: var(--font-ui-body-s);
-}
-.gesture-samples button:hover { border-color: var(--action); }
-.scene-swatch { width: 3rem; height: 3rem; border-radius: var(--dimensions-radius-m); background: var(--gradient-gradients-linear-1); }
-.scene-swatch[data-scene="Eclissi"] { background: radial-gradient(circle at 54% 42%, var(--ink) 44%, var(--accent) 47%, var(--ink)); }
-.scene-swatch[data-scene="Chiaro"] { background: var(--veil); }
-.scene-swatch[data-scene="Scuro"] { background: var(--ink); }
-.gesture-samples button svg { margin-left: auto; }
-.gesture-samples a { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; color: var(--action); }
-.gesture-samples a:hover { text-decoration: underline; }
 /* Rasterize the illustration independently of the moving backdrop. */
 .smoke-art {
   position: absolute;
@@ -105,77 +60,15 @@
 .scene-title em { font: var(--font-brand-editorial-l); letter-spacing: normal; }
 .scene-buttons { position: relative; display: flex; gap: var(--dimensions-spacing-8); }
 .scene-buttons button:focus-visible { outline-color: currentColor; box-shadow: 0 0 0 4px var(--ink); }
-.smoke-settings { display: grid; grid-template-rows: auto 1fr; font: var(--font-ui-label-m); }
-.smoke-row, .smoke-bottom label, .smoke-settings button {
-  display: flex;
-  align-items: center;
-  gap: var(--dimensions-spacing-8);
-}
-.smoke-row { justify-content: space-between; }
-.smoke-settings h2 { font: var(--font-ui-heading-s); margin: 0; }
-.smoke-settings button {
-  min-height: var(--dimensions-control-height-default);
-  font: inherit;
-  color: var(--action);
-  background: none;
-  border: none;
-  padding: 0;
-}
-.smoke-settings .compare {
-  border-radius: var(--round);
-  padding-inline: var(--dimensions-spacing-16);
-  border: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-control);
-  color: var(--ink);
-}
-.smoke-settings .compare[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-.smoke-settings fieldset {
-  display: grid;
-  padding: 0;
-  margin: var(--dimensions-spacing-16) 0 0;
-  border: none;
-  min-width: 0;
-  gap: var(--dimensions-spacing-16);
-}
-.smoke-settings :is(fieldset, .compare):disabled { opacity: .58; }
-:where(.smoke-settings :is(input, button):enabled, .smoke-settings label:has(:enabled)) { cursor: pointer; }
-.smoke-settings input { margin: 0; accent-color: var(--action); }
-.smoke-settings input:focus-visible {
-  outline: var(--dimensions-border-strong) solid var(--action);
-  outline-offset: var(--dimensions-spacing-2);
-}
-.smoke-range { display: grid; }
-.smoke-range input { width: 100%; min-height: var(--dimensions-control-height-compact); }
-.smoke-range span span { color: var(--secondary); font: var(--font-ui-body-s); font-variant-numeric: tabular-nums; }
-.smoke-bottom { padding-top: var(--dimensions-spacing-12); border-top: var(--rule); }
-.smoke-bottom label { min-height: var(--dimensions-control-height-default); }
-.smoke-bottom input { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
-.smoke-bottom svg { width: var(--dimensions-icon-s); }
-@media (hover: hover) {
-  .smoke-settings button:enabled:hover { text-decoration: underline; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .cursor-page { transition: translate 210ms ease-in-out, opacity 210ms ease-in-out; }
   @starting-style {
     .cursor-page { translate: 0 var(--dimensions-spacing-8); opacity: .8; }
   }
-  .smoke-settings button { transition: color 160ms ease-in-out, background-color 160ms ease-in-out; }
-}
-@media (forced-colors: active) {
-  .compare[aria-pressed="true"] { outline: 2px solid Highlight; }
-}
-@media (max-width: 65rem) {
-  .smoke-lab { grid-template-columns: 1fr; gap: var(--gap); }
-  .smoke-stage { min-height: 0; aspect-ratio: 1.58; }
-  .smoke-settings fieldset { grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
-  .smoke-bottom { grid-column: 1 / -1; }
-  .smoke-settings { display: block; max-width: 38rem; width: 100%; justify-self: center; }
 }
 @media (max-width: 38rem) {
   .cursor-page h1 { font-size: clamp(2.1rem, 8.6vw, 3rem); line-height: 1.1; }
-  .smoke-stage { aspect-ratio: 1; min-height: 19rem; }
+  .smoke-stage { aspect-ratio: 1; }
   .scene-title em { font-size: 2rem; }
   .smoke-art { width: 115%; left: -9%; }
   .smoke-stage:is([data-scene="Tramonto"], [data-scene="Eclissi"])::after {
@@ -185,5 +78,4 @@
   }
   .scene-buttons { gap: var(--dimensions-spacing-4); }
   .scene-buttons button[data-size] { padding-inline: var(--dimensions-spacing-12); }
-  .smoke-settings fieldset { grid-template-columns: 1fr; }
 }

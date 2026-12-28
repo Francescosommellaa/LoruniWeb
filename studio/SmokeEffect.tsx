@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { cancelFrame, frame } from 'motion'
-import { useSmokeEffects } from './pointer-surface'
+import { useSceneMotion } from './pointer-surface'
 import './smoke.css'
 
 export type SmokeSettings = { intensity: number, blur: number, spread: number, duration: number }
@@ -186,8 +186,10 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
   }
 }
 
-export function SmokeEffect({ settings }: { settings: SmokeSettings }) {
-  const enabled = useSmokeEffects()
+const defaults = { intensity: 80, blur: 3, spread: 100, duration: 850 }
+
+export function SmokeEffect({ settings = defaults }: { settings?: SmokeSettings }) {
+  const enabled = useSceneMotion() && 'CanvasRenderingContext2D' in window
   const field = useRef<HTMLCanvasElement>(null)
   const { intensity, blur, spread, duration } = settings
   useLayoutEffect(() => {

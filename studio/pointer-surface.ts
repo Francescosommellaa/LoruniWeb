@@ -18,8 +18,8 @@ function subscribeMotion(update: () => void) {
   return () => motion.removeEventListener('change', update)
 }
 
-export function useSmokeEffects() {
-  return useSyncExternalStore(subscribeMotion, () => motion.matches && 'CanvasRenderingContext2D' in window)
+export function useSceneMotion() {
+  return useSyncExternalStore(subscribeMotion, () => motion.matches)
 }
 
 // Attach only to the containing surface. Native clicks, focus and capture stay with the control.

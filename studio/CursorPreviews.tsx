@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check, LockKeyhole, Play, Plus } from 'lucide-react'
 import { cursorAssets } from './Cursor'
-import { useSmokeEffects } from './pointer-surface'
+import { useSceneMotion } from './pointer-surface'
 import './cursor-previews.css'
 
 const demos = [
@@ -43,7 +43,7 @@ function Gallery({ animate }: { animate: boolean }) {
 }
 
 export function CursorPreviews() {
-  const animate = useSmokeEffects()
+  const animate = useSceneMotion()
   return <section className="cursor-examples" aria-labelledby="gestures-title">
     <h2 id="gestures-title">Gesti del cursore</h2>
     <p>{animate ? 'Passa su un esempio o toccalo per vedere il gesto al rallentatore.' : 'I nove stati del cursore, in dettaglio.'}</p>
