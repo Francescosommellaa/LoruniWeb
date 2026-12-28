@@ -19,6 +19,7 @@ const box = el => el.evaluate(node => {
   const r = node.getBoundingClientRect()
   const content = node.querySelector(root ? 'main' : 'ul, table').getBoundingClientRect()
   return {
+    corner: root ? 0 : parseFloat(getComputedStyle(node).borderTopRightRadius),
     content: [content.x + node.scrollLeft, content.y + node.scrollTop, content.width, content.height],
     x: root ? 0 : r.left + node.clientLeft, y: root ? 0 : r.top + node.clientTop,
     width: node.clientWidth, height: node.clientHeight, top: node.scrollTop, total: node.scrollHeight,
@@ -28,9 +29,9 @@ const box = el => el.evaluate(node => {
 })
 
 // Measure the native gutter separately from the space reserved for expansion.
-async function expandedBox(el, rest, size = 8, horizontal = false) {
+async function expandedBox(el, rest, size = 6, horizontal = false) {
   const current = await box(el)
-  const delta = size - 4
+  const delta = size - 3
   assert.deepEqual(current, horizontal
     ? { ...rest, height: rest.height - delta, total: rest.total - delta, bottomGutter: size }
     : { ...rest, width: rest.width - delta, gutter: size })
@@ -42,7 +43,7 @@ async function pixels(r, horizontal = false) {
     ? { x: Math.round(r.x), y: Math.round(r.y + r.height), width: r.width, height: r.bottomGutter }
     : { x: Math.round(r.x + r.width), y: Math.round(r.y), width: r.gutter, height: r.height }
   const shot = await page.screenshot({ clip })
-  const result = await page.evaluate(async ({ bytes, horizontal }) => {
+  const result = await page.evaluate(async ({ bytes, horizontal, corner }) => {
     const img = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
     const width = horizontal ? img.height : img.width
     const height = horizontal ? img.width : img.height
@@ -58,15 +59,22 @@ async function pixels(r, horizontal = false) {
     const trackX = width - 2
     const trackWidth = y => Array.from({ length: width }, (_, x) => rgb(x, y).join())
       .filter(color => color === rgb(trackX, y).join()).length
+    const start = corner + 12
+    const end = height - corner - 12
+    const colors = ['231,69,29', '244,192,179', '118,47,31', '229,229,229', '69,69,72']
+    const clear = y => Array.from({ length: width }, (_, x) => rgb(x, y).join())
+      .every(color => !colors.includes(color))
     const middle = Math.floor((first + last) / 2)
     return {
       first, last, thickness: Math.max(...rows), cap: rows[first],
-      before: rgb(trackX, 12), after: rgb(trackX, height - 12),
-      beforeWidth: trackWidth(12), afterWidth: trackWidth(height - 12),
+      cornersClear: Array.from({ length: corner }, (_, y) => clear(y) && clear(height - y - 1)).every(Boolean),
+      before: rgb(trackX, start), after: rgb(trackX, end),
+      beforeWidth: trackWidth(start), afterWidth: trackWidth(end),
       edge: rgb(width - 1, middle),
-      edgeBefore: rgb(width - 1, 12), edgeAfter: rgb(width - 1, height - 12),
+      edgeBefore: rgb(width - 1, start), edgeAfter: rgb(width - 1, end),
     }
-  }, { bytes: Array.from(shot), horizontal })
+  }, { bytes: Array.from(shot), horizontal, corner: r.corner })
+  assert.ok(result.cornersClear, 'Traccia e indicatore fuori dagli angoli della cornice')
   assert.deepEqual(result.edge, [231, 69, 29], 'Indicatore a filo del bordo esterno')
   assert.deepEqual(result.edgeBefore, result.before, 'Traccia iniziale a filo')
   assert.deepEqual(result.edgeAfter, result.after, 'Traccia finale a filo')
@@ -78,16 +86,16 @@ async function exercise(el, name) {
   await page.waitForTimeout(350)
   const r = await box(el)
   assert.ok(r.total > r.height && r.top === 0)
-  assert.equal(r.gutter, 4, name + ' presa a riposo')
+  assert.equal(r.gutter, 3, name + ' presa a riposo')
   const rest = await pixels(r)
-  assert.equal(rest.thickness, 4)
+  assert.equal(rest.thickness, 3)
   assert.equal(rest.afterWidth, 3)
-  assert.ok(rest.first >= 0 && rest.first < 10 && rest.cap < rest.thickness)
-  const x = r.x + r.width + r.gutter / 2
+  assert.ok(rest.first >= r.corner && rest.first < r.corner + 10 && rest.cap < rest.thickness)
+  const x = r.x + r.width + Math.floor(r.gutter / 2)
   const y = Math.round(r.y + (rest.first + rest.last) / 2)
   await page.mouse.move(r.x + r.width - 1, y)
   await page.waitForTimeout(350)
-  assert.deepEqual(await box(el), r, name + ' il quinto pixel non attiva la barra')
+  assert.deepEqual(await box(el), r, name + ' il quarto pixel non attiva la barra')
   await page.mouse.move(x, y)
   const mid = await el.evaluate(node => {
     const a = node.getAnimations().find(a => a.transitionProperty === '--brace-inset')
@@ -97,24 +105,25 @@ async function exercise(el, name) {
     return parseFloat(getComputedStyle(node).getPropertyValue('--brace-inset'))
   })
   assert.ok(mid > 0 && mid < 2, name + ' spessore intermedio')
-  assert.equal((await pixels(await expandedBox(el, r, 6))).thickness, 6)
+  assert.equal((await pixels(await expandedBox(el, r, 5))).thickness, 5)
   await el.evaluate(node => node.getAnimations().filter(a => a.transitionProperty === '--brace-inset').forEach(a => a.finish()))
   const active = await expandedBox(el, r)
   const hover = await pixels(active)
-  assert.equal(hover.thickness, 8)
+  assert.equal(hover.thickness, 6)
   assert.equal(hover.afterWidth, 6)
   await page.mouse.down()
-  const distance = Math.round((r.height - r.height ** 2 / r.total) / 2)
+  const travel = (r.height - 2 * r.corner) * (1 - r.height / r.total)
+  const distance = Math.round(travel / 2)
   await page.mouse.move(x - 28, y + distance, { steps: 8 })
   await page.waitForTimeout(250)
   const halfway = await box(el)
   const fraction = halfway.top / (r.total - r.height)
   assert.ok(Math.abs(fraction - 0.5) < 0.025, name + ' precisione a metà')
   assert.equal(halfway.width, active.width)
-  assert.equal(halfway.gutter, 8)
+  assert.equal(halfway.gutter, 6)
   assert.deepEqual(halfway.content, r.content)
   const drag = await pixels(halfway)
-  assert.equal(drag.thickness, 8)
+  assert.equal(drag.thickness, 6)
   assert.equal(drag.beforeWidth, 6)
   assert.equal(drag.afterWidth, 6)
   assert.ok(drag.before[0] - drag.before[1] > 15 && drag.before[0] - drag.before[1] < 145)
@@ -128,7 +137,7 @@ async function exercise(el, name) {
   assert.equal(end.top, r.total - r.height)
   assert.deepEqual(end, { ...r, top: end.top })
   const final = await pixels(end)
-  assert.ok(final.last > r.height - 11 && final.thickness === 4)
+  assert.ok(final.last < r.height - r.corner && final.last > r.height - r.corner - 11 && final.thickness === 3)
   assert.equal(final.beforeWidth, 3)
   assert.deepEqual(final.before, drag.before)
   console.log(name, { fraction, progress: drag.before, track: drag.after, width: r.width })
@@ -143,18 +152,18 @@ try {
   // Both extremes of the native gutter must grab the thumb.
   const root = page.locator('html')
   const initial = await box(root)
-  assert.equal(initial.gutter, 4)
+  assert.equal(initial.gutter, 3)
   const rest = await pixels(initial)
-  assert.equal(rest.thickness, 4)
+  assert.equal(rest.thickness, 3)
   assert.equal(rest.afterWidth, 3)
   const y = Math.round((rest.first + rest.last) / 2)
-  for (const x of [initial.width, initial.width + initial.gutter - 1, initial.width - 4]) {
+  for (const x of [initial.width, initial.width + initial.gutter - 1, initial.width - 3]) {
     await page.mouse.move(Math.max(initial.width, x), y)
     await page.waitForTimeout(350)
     await page.mouse.move(x, y)
     await page.waitForTimeout(300)
     const hover = await pixels(await expandedBox(root, initial))
-    assert.equal(hover.thickness, 8)
+    assert.equal(hover.thickness, 6)
     assert.equal(hover.afterWidth, 6)
     await page.mouse.down()
     await page.mouse.move(x, y + 60, { steps: 6 })
@@ -171,6 +180,7 @@ try {
   assert.equal(await samples.count(), 2)
   const [light, dark] = await samples.all()
   for (const sample of [light, dark]) {
+    assert.equal((await box(sample)).corner, 8)
     assert.equal(await sample.evaluate(el => el.parentElement.getBoundingClientRect().right
       - el.parentElement.clientLeft - el.getBoundingClientRect().right), 0, 'Barra a filo della cornice')
   }
@@ -194,7 +204,7 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const l = await box(light)
   await page.mouse.move(l.x + l.width + l.gutter - 1, l.y + 20)
-  assert.equal((await pixels(await expandedBox(light, l))).thickness, 8)
+  assert.equal((await pixels(await expandedBox(light, l))).thickness, 6)
   assert.equal(await light.evaluate(el => el.getAnimations().length), 0)
   await page.emulateMedia({ forcedColors: 'active' })
   assert.equal(await dark.evaluate(el => getComputedStyle(el).scrollbarColor), 'auto')
@@ -210,23 +220,24 @@ try {
   const table = page.locator('.legal-table-scroll')
   await table.evaluate(el => scrollBy({ top: el.getBoundingClientRect().bottom - 540, behavior: 'instant' }))
   const t = await box(table)
-  assert.equal(t.bottomGutter, 4)
+  assert.equal(t.bottomGutter, 3)
+  assert.equal(t.corner, 8)
   const rail = await pixels(t, true)
-  assert.equal(rail.thickness, 4)
+  assert.equal(rail.thickness, 3)
   assert.equal(rail.afterWidth, 3)
   assert.deepEqual(rail.after, a.after)
   const grab = t.x + Math.round((rail.first + rail.last) / 2)
   await page.mouse.move(grab, t.y + t.height - 1)
   await page.waitForTimeout(350)
-  assert.deepEqual(await box(table), t, 'La quinta riga non attiva la barra')
-  for (const y of [t.y + t.height, t.y + t.height + t.bottomGutter - 1, t.y + t.height - 4]) {
+  assert.deepEqual(await box(table), t, 'La quarta riga non attiva la barra')
+  for (const y of [t.y + t.height, t.y + t.height + t.bottomGutter - 1, t.y + t.height - 3]) {
     await page.mouse.move(grab, Math.max(t.y + t.height, y))
     await page.waitForTimeout(350)
     await page.mouse.move(grab, y)
     await page.waitForTimeout(300)
-    const active = await expandedBox(table, t, 8, true)
+    const active = await expandedBox(table, t, 6, true)
     const hover = await pixels(active, true)
-    assert.equal(hover.thickness, 8)
+    assert.equal(hover.thickness, 6)
     assert.equal(hover.afterWidth, 6)
     await page.mouse.down()
     await page.mouse.move(grab + 60, y, { steps: 6 })
