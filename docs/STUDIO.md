@@ -36,6 +36,8 @@ In `#componenti/cursor` le illustrazioni SVG Tramonto ed Eclissi e i fondi Chiar
 
 Per ripetere la prova usare `Cursor` come superficie o un contenitore posizionato e ritagliato per il solo `SmokeEffect`. Inserire il filtro dopo l’immagine, prima delle etichette. I tre SVG locali del cursore sono esclusivi dello Studio. Eseguire `node scripts/check-cursor.mjs <percorso-playwright>` dopo la build, poi ripetere aggiungendo `https://studio.loruni.it/`. Il confronto dei pixel in Chrome include il ripristino dell’immagine a riposo. Controllare anche visivamente le correnti e il contrasto sui quattro fondi.
 
+Per la diagnosi a freddo eseguire `node scripts/measure-cursor.mjs <percorso-playwright>` con lo stesso URL opzionale. Cinque avvii distinti di Chrome a 1440 × 960, movimento dopo 500 ms e 75 posizioni con pause di 15 ms. Registrare tutti i risultati, inclusi i picchi. Gli intervalli fra callback di animazione dipendono anche da GPU e frequenza del display. La prova non misura la latenza fisica del puntatore. Per il primo gesto controllare anche la pagina appena visibile, prima del termine dell’ingresso.
+
 Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
 
 `studio/_headers` limita connessioni, indicizzazione e cache. Questi header non sono autenticazione. Trattare HTML, JS, CSS e asset come leggibili da chiunque. I test verificano isolamento e indicatori noti di divulgazione. Controllare anche manualmente i contenuti e i file introdotti a ogni modifica. Non inserire segreti, riferimenti interni o dati di approvazione nel client.

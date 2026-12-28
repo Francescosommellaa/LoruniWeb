@@ -13,24 +13,16 @@ export function usePointerEffects() {
 }
 
 // Attach only to the containing surface. Native clicks, focus and capture stay with the control.
-export function track(layer: HTMLElement, move: (x: number, y: number, event: PointerEvent) => void,
-  clear: () => void, fadeOnLeave = false) {
-  const host = layer.parentElement!
+export function track(host: HTMLElement, move: (event: PointerEvent) => void, clear: () => void) {
   const events = new AbortController()
   const options = { signal: events.signal, passive: true }
   function sample(event: PointerEvent) {
     if (event.pointerType !== 'mouse' || !fine.matches) return clear()
-    const rect = host.getBoundingClientRect()
-    move(event.clientX - rect.left, event.clientY - rect.top, event)
+    move(event)
   }
   host.addEventListener('pointermove', sample, options)
   host.addEventListener('pointerdown', sample, options)
   host.addEventListener('pointerup', sample, options)
-  if (!fadeOnLeave) {
-    host.addEventListener('pointerleave', clear, options)
-    window.addEventListener('scroll', clear, { ...options, capture: true })
-    window.addEventListener('resize', clear, options)
-  }
   host.addEventListener('pointercancel', clear, options)
   window.addEventListener('blur', clear, options)
   document.addEventListener('visibilitychange', clear, options)

@@ -1,4 +1,4 @@
-.smoke-filter, .smoke-field, .smoke-cursor {
+.smoke-filter, .smoke-field {
   position: absolute;
   left: 0;
   top: 0;
@@ -6,6 +6,7 @@
 }
 .smoke-filter { width: 0; height: 0; }
 .smoke-field {
+  will-change: transform, opacity;
   width: 210px;
   height: 210px;
   mask-image: radial-gradient(closest-side, black 5%, #000c 35%, transparent 98%);
@@ -22,35 +23,6 @@
   opacity: var(--smoke-level, 0);
   z-index: -1;
 }
-.smoke-cursor {
-  display: none;
-  z-index: 4;
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-  box-shadow: 0 1px 5px #0005;
-}
-.smoke-cursor::before {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border-radius: 50%;
-  border: 1px solid var(--paper);
-  box-shadow: 0 0 0 1px #1d1d2170;
-  transition: transform 160ms ease-in-out, background-color 160ms ease-in-out;
-}
-.smoke-cursor[data-state="hover"]::before { transform: scale(1.38); }
-.smoke-cursor[data-state="press"]::before {
-  transition-duration: 90ms;
-  transform: scale(.7);
-  border-color: var(--accent);
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .cursor-live, .cursor-live :is(button:enabled, a[href]) { cursor: none; }
-  .cursor-live .smoke-cursor { display: block; }
-}
 @media (prefers-reduced-motion: reduce), (any-pointer: coarse), (forced-colors: active) {
-  .smoke-field, .smoke-cursor { display: none; }
+  .smoke-field { display: none; }
 }
