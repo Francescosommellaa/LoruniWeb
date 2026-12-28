@@ -92,6 +92,12 @@ Eccezione approvata il 28 dicembre 2026. «Scorri» e «Scegli il tuo gusto» gu
 
 La [scheda tecnica di NavigationLink](docs/NAVIGATION-LINK.md) descrive taglie, larghezza, icone e nomi accessibili. Il percorso determina l’unica voce con `aria-current="page"` in ciascun menu. Hover, pressione e focus mantengono leggibile la posizione. «Torna a Fondamenti» indica una destinazione. «Torna indietro» nella cronologia richiede Button.
 
+## BackToTop
+
+28 dicembre 2026 · Usa `BackToTop` per «Torna in alto». Passa `href="#inizio"` per un percorso nativo con NavigationLink, oppure `onReturn` per un comando Button che conserva l’indirizzo. Il contenitore gestisce scorrimento, focus e interruzioni. Comunica con `atBottom` quando mostrare il controllo e con `background` il fondo chiaro o scuro. Mantieni fissa l’area attiva durante la trasformazione della linea in cerchio.
+
+Vedi [Movimento](docs/MOTION.md#scorrimento-della-home-e-dello-studio) e la scheda Studio `#componenti/back-to-top`. Dopo le due build esegui `node scripts/check-back-to-top.mjs <percorso-playwright>` e `node scripts/check-page-scroll.mjs <percorso-playwright>`.
+
 ## Button
 
 Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il 28 dicembre 2026 il titolare ne ha richiesto l’adozione nella landing. Usare Button per menu, galleria e gusti. Conservare le ancore per navigare, il comando delle preferenze e i pulsanti del consenso. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.

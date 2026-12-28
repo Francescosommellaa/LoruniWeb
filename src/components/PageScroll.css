@@ -12,52 +12,6 @@
   padding-bottom: max(var(--dimensions-spacing-8), env(safe-area-inset-bottom));
   text-align: center;
 }
-/* Keep the pointer target stationary as the surface folds into a circle. */
-.page-end .control-surface[data-icon-only] {
-  --shade: none;
-  --control-radius: var(--dimensions-radius-full);
-  inline-size: calc(3 * var(--height));
-  background: transparent;
-  isolation: isolate;
-  pointer-events: none;
-}
-.page-end[data-bottom] .control-surface[data-icon-only] { pointer-events: auto; }
-.page-end .control-surface::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 calc(-1 * var(--dimensions-border-default));
-  margin-inline: auto;
-  width: var(--circle, var(--line-length, 0px));
-  height: var(--circle, var(--dimensions-spacing-4));
-  border-radius: var(--dimensions-radius-full);
-  background: var(--feedback, var(--fill));
-  z-index: -2;
-}
-.page-end[data-bottom] { --line-length: 100%; }
-.page-end .control-surface .button-wave {
-  width: var(--height);
-  margin-inline: auto;
-  clip-path: inset(calc(100% - var(--circle, 0px)) 0 0 round var(--dimensions-radius-full));
-}
-.page-end .control-surface:focus-visible,
-.page-end[data-bottom] .control-surface:is(:hover, :active) { --circle: var(--height); --arrow: 1; }
-@media (hover: none), (any-pointer: coarse) {
-  .page-end[data-bottom] .control-surface { --circle: var(--height); --arrow: 1; }
-}
-.page-end .control-surface .button-content {
-  opacity: var(--arrow, 0);
-  translate: 0 calc((1 - var(--arrow, 0)) * var(--dimensions-spacing-20));
-  scale: var(--arrow, 0);
-}
 @media (prefers-reduced-motion: no-preference) {
   .scroll-header { transition: translate 300ms ease-in-out, background-color 240ms ease-in-out; }
-  .page-end .control-surface::after { transition: width 360ms ease-in-out, height 360ms ease-in-out; }
-  .page-end .control-surface .button-wave { transition: clip-path 360ms ease-in-out; }
-  .page-end .control-surface .button-content {
-    transition: opacity 300ms ease-in-out, translate 360ms ease-in-out, scale 360ms ease-in-out;
-  }
-}
-@media (forced-colors: active) {
-  .page-end .control-surface::after { background: ButtonText; }
-  .page-end .button-content { color: ButtonFace; forced-color-adjust: none; }
 }

@@ -1,18 +1,17 @@
-import { useLayoutEffect, useRef } from 'react'
-import { ArrowUp } from 'lucide-react'
-import { Button } from './Button'
-import { NavigationLink } from './NavigationLink'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { BackToTop } from './BackToTop'
 import './PageScroll.css'
 
 export function PageScroll({ home = false }: { home?: boolean }) {
   const end = useRef<HTMLDivElement>(null)
+  const [atBottom, setAtBottom] = useState(false)
   const destination = useRef<HTMLElement | null>(null)
 
   useLayoutEffect(() => {
     const edge = end.current!
     const shell = edge.parentElement!
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const position = { previous: 0, limit: 0 }
+    const position = { previous: 0, limit: 0, bottom: false }
 
     function update() {
       const { previous, limit } = position
@@ -22,7 +21,11 @@ export function PageScroll({ home = false }: { home?: boolean }) {
         position.previous = y
       }
       shell.toggleAttribute('data-scrolled', y > 1)
-      edge.toggleAttribute('data-bottom', limit > 0 && limit - y <= 1)
+      const bottom = limit > 0 && limit - y <= 1
+      if (bottom !== position.bottom) {
+        position.bottom = bottom
+        setAtBottom(bottom)
+      }
     }
     function measure() {
       position.limit = Math.max(0, document.documentElement.scrollHeight - innerHeight)
@@ -83,9 +86,8 @@ export function PageScroll({ home = false }: { home?: boolean }) {
   return (
     <div className="page-end" ref={end}>
       {home
-        ? <NavigationLink className="bar-top" href="#inizio" aria-label="Torna in alto"
-            surface="secondary" icon={ArrowUp} iconPosition="only" />
-        : <Button size="large" aria-label="Torna in alto" icon={<ArrowUp />} iconPosition="only" onClick={returnToTop} />}
+        ? <BackToTop className="bar-top" href="#inizio" background="dark" atBottom={atBottom} />
+        : <BackToTop onReturn={returnToTop} atBottom={atBottom} />}
     </div>
   )
 }

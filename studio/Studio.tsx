@@ -8,6 +8,7 @@ import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } f
 import { markVariants } from './marks'
 import { LinkPage } from './LinkPage'
 import { NavigationLinkPage } from './NavigationLinkPage'
+import { BackToTopPage } from './BackToTopPage'
 import { ButtonPage } from './ButtonPage'
 import { TextInputPage } from './TextInputPage'
 import { SelectPage } from './SelectPage'
@@ -159,6 +160,7 @@ const componentPages = [
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
   { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
+  { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
 ]
 
 function ComponentNavigation({ current }: { current: typeof componentPages[number] }) {
