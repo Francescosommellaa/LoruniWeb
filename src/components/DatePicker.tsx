@@ -5,6 +5,7 @@ import { allowed, displayDate, editDate, parseDate, todayLocal, valid, type Date
 import { PickerField, type PickerProps } from './PickerField'
 
 export type DatePickerProps = DateLimits & PickerProps & {
+  selectionOnly?: boolean
   defaultMonth?: string
   locale?: string
   showToday?: boolean
@@ -16,7 +17,7 @@ const display = (value: string) => valid(value) ? displayDate(value) : value
 export function DatePicker(props: DatePickerProps) {
   const {
     defaultMonth, locale = 'it-IT', showToday = true, showOutsideDays = true, minDate, maxDate,
-    placeholder = 'GG/MM/AAAA', onOpenChange,
+    placeholder = props.selectionOnly ? 'Scegli una data' : 'GG/MM/AAAA', onOpenChange,
   } = props
   const [today, setToday] = useState(todayLocal)
   return <PickerField {...props} placeholder={placeholder} popupName="calendario" icon={CalendarDays}
@@ -34,7 +35,7 @@ export function DatePicker(props: DatePickerProps) {
       let initial = valid(panel.selected) ? panel.selected : month && valid(month) ? month : today
       if (minDate && valid(minDate) && initial < minDate) initial = minDate
       if (maxDate && valid(maxDate) && initial > maxDate) initial = maxDate
-      return <DateCalendar {...panel} {...{ initial, today, locale, showToday, showOutsideDays,
+      return <DateCalendar {...panel} surface={props.surface} {...{ initial, today, locale, showToday, showOutsideDays,
         minDate, maxDate, isDateDisabled: props.isDateDisabled }} />
     }}
   </PickerField>

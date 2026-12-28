@@ -6,6 +6,11 @@ import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
 
+const availability = {
+  defaultMonth: '2024-02', minDate: '2024-02-05', maxDate: '2024-03-15', showToday: false,
+  isDateDisabled: (date: string) => date === '2024-02-14',
+}
+
 function Examples({ surface }: { surface: 'light' | 'dark' }) {
   const title = 'date-' + surface
   const [value, setValue] = useState('')
@@ -33,15 +38,15 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
       <output aria-label="Valore del modulo">{result}</output>
     </form>
     <DatePicker surface={surface} label="Data archiviata" defaultValue="2024-02-29" disabled />
-    <DatePicker surface={surface} size="compact" label="Disponibilità" fullWidth={false}
-      defaultMonth="2024-02" placeholder="Scegli una data" minDate="2024-02-05" maxDate="2024-03-15"
-      isDateDisabled={date => date === '2024-02-14'} showToday={false}
-      description="Dal 5 febbraio al 15 marzo 2024, escluso il 14 febbraio." />
+    <DatePicker {...availability} surface={surface} size="compact" label="Disponibilità" fullWidth={false}
+      selectionOnly description="Solo calendario. Dal 5 febbraio al 15 marzo 2024, escluso il 14 febbraio." />
     <DatePicker surface={surface} size="default" label="Data da rivedere" value={review} onValueChange={setReview}
       invalid={review === '2024-02-29'} errorMessage="Scegli una data diversa dal 29 febbraio." clearable />
     <DatePicker surface={surface} size="large" label="Prima apertura" defaultValue="2024-03-01"
       locale="en-GB" showOutsideDays={false} clearable
       description="Calendario in inglese. Vedi solo i giorni del mese aperto." />
+    <DatePicker {...availability} surface={surface} size="compact" label="Data con limiti" fullWidth={false}
+      description="Digita una data con gli stessi limiti di Disponibilità." />
   </section>
 }
 
@@ -73,7 +78,7 @@ export function DatePickerPage() {
       <dt>Valore</dt>
       <dd>value controlla la data. defaultValue inizializza il campo autonomo. onValueChange riceve YYYY-MM-DD o una stringa vuota. clearable aggiunge Cancella.</dd>
       <dt>Calendario</dt>
-      <dd>open e onOpenChange controllano l’apertura. defaultMonth indica il mese iniziale a campo vuoto. minDate e maxDate includono gli estremi. isDateDisabled esclude singoli giorni.</dd>
+      <dd>Con selectionOnly premi il campo per scegliere dal calendario. open e onOpenChange controllano l’apertura. defaultMonth indica il mese iniziale a campo vuoto. minDate e maxDate includono gli estremi. isDateDisabled esclude singoli giorni.</dd>
       <dt>Presentazione</dt>
       <dd>label identifica il campo, placeholder suggerisce il formato e description spiega i vincoli. size offre compact, default, touch e large. fullWidth usa lo spazio disponibile. surface sceglie il fondo.</dd>
       <dt>Lingua e giorni</dt>
