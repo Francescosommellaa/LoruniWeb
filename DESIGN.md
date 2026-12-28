@@ -125,7 +125,7 @@ Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nat
 
 ## Select
 
-28 dicembre 2026 · Il titolare ha scelto **Sospesa**. Una scelta singola da valori predefiniti. Usa Field e Superficie con le quattro altezze geometriche. Condividi con Studio/Sito web la superficie flottante, l’ombra High, il passaggio, la spunta, i raggi concentrici e il movimento reversibile. Riserva i link alla navigazione. Nessun campo di ricerca, testo libero o selezione multipla.
+28 dicembre 2026 · Il titolare ha scelto **Sospesa**. Usa Select per scelte singole e circoscritte, come ruolo e aliquota IVA. Il controllo non è editabile. Una lettera sposta il focus per iniziale senza filtrare l’elenco. Usa Field e Superficie con le quattro altezze geometriche. Condividi con Studio/Sito web la superficie flottante, l’ombra High, il passaggio, la spunta, i raggi concentrici e il movimento reversibile. Riserva i link alla navigazione. Nessun campo di ricerca, testo libero o selezione multipla.
 
 Il valore confermato conserva colore Action Primary e spunta senza riempimento permanente. Passaggio, pressione e focus da tastiera sono indipendenti. Apertura, errore e valore possono coesistere. Nessuna variazione di ingombro durante il gesto. Il menu si adatta allo spazio e scorre al proprio interno. La demo rimane locale allo Studio.
 
@@ -147,13 +147,13 @@ Invio e Spazio aprono o confermano. Frecce, Home, Fine e iniziale spostano il ri
 
 ## Combobox
 
-28 dicembre 2026 · Il titolare ha scelto **Assistita**. Una scelta singola con ricerca. Field e l’input nativo di Superficie conservano il focus. La lista usa opzioni, spunta, geometria e movimento di Select Sospesa. Solo la lista scorre con Brace. Il completamento è testo secondario in linea, senza animazione. Il tratto corrispondente nella voce ha maggior peso tipografico.
+28 dicembre 2026 · Il titolare ha scelto **Assistita**. Usa Combobox per cercare un prodotto, un ingrediente o un fornitore in un catalogo ampio. Il campo editabile offre ricerca, filtraggio dinamico e completamento predittivo. Field e l’input nativo di Superficie conservano il focus. La lista usa opzioni, spunta, geometria e movimento di Select Sospesa. Solo la lista scorre con Brace. Il completamento è testo secondario in linea, senza animazione. Il tratto corrispondente nella voce ha maggior peso tipografico.
 
 | Proprietà | Uso |
 | --- | --- |
-| `label`, `id`, `description`, `aria-describedby`, `placeholder`, `icon`, `size`, `surface`, `fullWidth` | Come Select. Touch predefinita. Il nome accessibile viene dall’etichetta visibile. |
+| `label`, `id`, `description`, `aria-describedby`, `placeholder`, `icon`, `size`, `surface`, `fullWidth` | Lente di ricerca predefinita, sostituibile con `icon`. Usa un invito specifico come «Cerca un prodotto». Senza `placeholder` compare «Cerca nell’elenco». Touch predefinita. Il nome accessibile viene dall’etichetta visibile. |
 | `value`, `defaultValue`, `onValueChange`, `clearable` | Valore confermato come Select. Solo una voce abilitata può essere scelta. Cancella azzera anche la ricerca. |
-| `inputValue`, `onInputValueChange`, `autoComplete` | Testo modificabile controllato oppure interno. Il suggerimento facoltativo (attivo di base) deriva da un prefisso di etichetta abilitata, con cursore in fondo, senza selezione o composizione. Destra lo accetta solo come testo. |
+| `inputValue`, `onInputValueChange`, `autoComplete` | Testo modificabile controllato oppure interno. Il suggerimento facoltativo (attivo di base) deriva da un prefisso di etichetta abilitata, con cursore in fondo, senza selezione o composizione. Destra completa e attiva quella voce senza selezionarla. Invio la conferma subito. Una modifica azzera la voce attiva. Con `loadOptions` il completamento mantiene i risultati già caricati fino alla prossima modifica. |
 | `options`, `filter` | Voci e gruppi come Select, con `keywords` opzionali. Ignora accenti e maiuscole, privilegia i prefissi, mantiene i gruppi. Un predicato (voce, ricerca) sostituisce il filtro. Con false si usa l’ordine ricevuto. |
 | `loadOptions`, `loading`, `emptyMessage`, `noResultsMessage` | Ricerca asincrona facoltativa (testo, AbortSignal) con risultati già filtrati. Solo l’ultima risposta può apparire. Passa in options le scelte iniziali. Distingui elenco vuoto, ricerca senza esito e caricamento. |
 | `open`, `onOpenChange` | Apertura controllata o interna. Le frecce verticali attivano una voce. Invio la conferma. Nessuna prima scelta automatica. Escape, Tab, uscita e clic esterno scartano la ricerca e ripristinano l’etichetta confermata. Tab prosegue nell’ordine naturale. |

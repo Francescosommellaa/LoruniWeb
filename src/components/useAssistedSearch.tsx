@@ -18,7 +18,7 @@ export function useAssistedSearch({
   text: string
   choose: (value: string) => void
   toggle: (open: boolean) => void
-  edit: (text: string) => void
+  edit: (text: string, acceptedValue?: string) => void
   restore: () => void
 }) {
   const [cursor, setCursor] = useState<string>()
@@ -48,7 +48,7 @@ export function useAssistedSearch({
       case 'ArrowRight':
         if (candidate && suffix && atEnd(event.currentTarget)) {
           event.preventDefault()
-          edit(candidate.label)
+          edit(candidate.label, candidate.value)
         }
         break
       case 'Enter':

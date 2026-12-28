@@ -2,7 +2,7 @@ import {
   useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState,
   type ComponentPropsWithRef,
 } from 'react'
-import { ChevronDown, X } from 'lucide-react'
+import { ChevronDown, Search, X } from 'lucide-react'
 import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
 import type { SelectProps } from './Select'
@@ -59,7 +59,7 @@ function useResults(options: ComboboxOptions, query: string, filter: ComboboxFil
 export function Combobox({
   id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = '', onValueChange, inputValue, onInputValueChange, filter, options, loadOptions,
-  autoComplete = true, placeholder = 'Cerca', size = 'touch', icon, fullWidth = true, clearable, loading,
+  autoComplete = true, placeholder = 'Cerca nell’elenco', size = 'touch', icon = <Search />, fullWidth = true, clearable, loading,
   emptyMessage = 'Nessuna opzione disponibile.', noResultsMessage = 'Nessun risultato.',
   open: controlledOpen, onOpenChange, ref, form, name, onBlur, ...native
 }: ComboboxProps) {
@@ -70,7 +70,7 @@ export function Combobox({
   const listId = useId()
   const [local, setLocal] = useState(defaultValue)
   const [saved, setSaved] = useState<ComboboxOption>()
-  const [draft, setDraft] = useState<string>()
+  const [draft, setDraft] = useState<{ text: string, prefix?: string }>()
   const [expanded, setExpanded] = useState(false)
   const [missing, setMissing] = useState(false)
   const open = !disabled && (controlledOpen ?? expanded)
@@ -80,9 +80,11 @@ export function Combobox({
   const choice = found ?? ((loadOptions || filter === false) && saved?.value === key ? saved : undefined)
   const selected = choice?.value && !choice.disabled ? choice : undefined
   const confirmed = selected?.label ?? ''
-  const text = inputValue ?? draft ?? confirmed
+  const text = inputValue ?? draft?.text ?? confirmed
   const query = draft !== undefined || text !== confirmed ? text : ''
-  const { results, pending, failed } = useResults(options, query, filter, loadOptions, open)
+  // Keep the accepted remote row available for Enter without a second request.
+  const lookup = loadOptions && draft?.text === text ? draft.prefix ?? query : query
+  const { results, pending, failed } = useResults(options, lookup, filter, loadOptions, open)
   const busy = loading || pending
   const { items, enabled, ids, active, activeId, highlight, inputEvents, completion, suggestion, setComposing, setCursor } =
     useAssistedSearch({ results, busy, listId, open, query, autoComplete, editing: draft !== undefined,
@@ -108,9 +110,9 @@ export function Combobox({
     toggle(false)
   }
 
-  function edit(next: string) {
-    setDraft(next)
-    setCursor(undefined)
+  function edit(next: string, acceptedValue?: string) {
+    setDraft({ text: next, prefix: acceptedValue ? query : undefined })
+    setCursor(acceptedValue)
     onInputValueChange?.(next)
     toggle(true)
   }
