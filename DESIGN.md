@@ -196,6 +196,17 @@ Prova [Assistita nello Studio](docs/STUDIO.md#combobox). Testo libero, selezione
 
 Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le scelte abilitate. Tab raggiunge i comandi e prosegue fuori dal campo. Esc e uscita chiudono senza perdere scelte. Vedi [prove nello Studio](docs/STUDIO.md#multiselect).
 
+## Date Picker
+
+28 dicembre 2026 · Il titolare ha approvato **Navigatore Assistito** per una singola data civile. Usa Field e Superficie con le quattro altezze di Select. Il pulsante calendario apre la superficie Sospesa con ombra High, raggi concentrici e Brace se manca spazio. Mantieni sei settimane da lunedì e lo stesso ingombro per dodici mesi e dodici anni. Le frecce cambiano mese, anno o decennio secondo la griglia. Mese e anno spostano soltanto il riferimento.
+
+- `value`, `defaultValue` e `onValueChange` usano `YYYY-MM-DD` gregoriano, anni 0001–9999, o stringa vuota. Nessuna conversione di fuso. `locale` localizza i nomi, di base italiani. Il campo usa sempre GG/MM/AAAA. Accetta anche otto cifre e incolla ISO. Non aggiustare numeri impossibili, troncare cifre o sostituire date fuori dai limiti.
+- `minDate` e `maxDate` includono gli estremi. `isDateDisabled` riceve la data civile. Un mese o anno senza giorni disponibili è disabilitato. `defaultMonth` (YYYY-MM o data intera) indica il punto di partenza a campo vuoto, altrimenti parti dalla selezione o da oggi. `open` e `onOpenChange` controllano il menu. `showToday` e `showOutsideDays` sono attivi di base. `clearable` aggiunge i comandi Cancella.
+- `label`, `id`, `description`, `placeholder`, `fullWidth`, `surface` e `size` seguono i campi condivisi. `required` richiede la data. `invalid` ed `errorMessage` segnalano l'esito esterno. Il controllo visibile convalida la bozza. Solo il valore coerente e confermato partecipa al modulo con `name`. Il reset torna a defaultValue. Il chiamante ripristina le proprietà controllate.
+- Invio e uscita dal campo confermano il testo valido. Esc ripristina la conferma precedente. La scelta del giorno o Oggi conferma subito. Il contorno Action Primary identifica la scelta, la sottolineatura il periodo corrente, Impulso Soft il focus. Mantieni separati Hover, Active e selezione. Nei tre livelli applica la [regola Disabled](#disabled) del menu anche alla pressione, senza fascia di fondo. Il campo disabilitato conserva segni e geometria, senza focus o dati nel modulo.
+
+Vedi [prove in Studio](docs/STUDIO.md#date-picker).
+
 ## Checkbox Elastica
 
 28 dicembre 2026 · Scelta del titolare. L’indicatore quadrato ha un raggio dedicato di 6 px alla base di 16 px. L’export Figma passa da S a M. In `geometry.css` il token condiviso `--radius-indicator` sottrae Border Strong a Radius M. Il bordo interno e Impulso Soft seguono il profilo. Le aree interattive usano Control Height, con minimo Touch su puntatori grossolani.
