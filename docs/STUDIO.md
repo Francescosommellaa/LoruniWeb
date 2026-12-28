@@ -38,7 +38,9 @@ In `#componenti/brace` prova le barre native nelle gallerie del marchio su fondo
 
 In `#componenti/text-input` prova i sei tipi sui due fondi con dati di fantasia. Dopo la build esegui `node scripts/check-text-input.mjs <percorso-playwright>` in Chrome per verificare misure, stati, selezione, comandi e tastiera a 1440, 390 e 320 px. Esegui anche `node scripts/check-text-input-autofill.mjs <percorso-playwright>` per il riempimento nativo con dati sintetici. Entrambe le prove accettano l’URL dello Studio come ultimo argomento. Verifica separatamente su dispositivo le tastiere, le maniglie e i suggerimenti del browser.
 
-Apri le sei schede da Componenti e torna all’indice dalla freccia. Il ritorno e le voci dell’indice sono link con una sola icona, anche dopo la visita. Ripristina e Cambia scena sono comandi locali.
+In `#componenti/textarea` prova Elastica sui due fondi. Aggiungi e cancella righe in Messaggio, incolla un elenco in Ingredienti e riduci la larghezza con una selezione attiva. Dopo la build esegui `node scripts/check-textarea.mjs <percorso-playwright>` a 1440, 390 e 320 px e `node scripts/check-textarea-autofill.mjs <percorso-playwright>` per il riempimento nativo su più righe. Per ripetere sullo Studio pubblicato aggiungi il suo URL con la barra finale. Prova anche lo scorrimento della ricetta in sola lettura.
+
+Apri le schede da Componenti e torna all’indice dalla freccia. Il ritorno e le voci dell’indice sono link con una sola icona, anche dopo la visita. Ripristina e Cambia scena sono comandi locali.
 
 In `#componenti/navigation-link` prova i ritorni Ghost, le voci di menu e i percorsi tra componenti. Verifica che il menu indichi la pagina corrente senza segnare le visite. Dopo entrambe le build esegui `node scripts/check-navigation-link.mjs <percorso-playwright>` per confrontare raggio, movimento e stato del footer al ritorno dalle informative.
 

@@ -10,6 +10,7 @@ import { LinkPage } from './LinkPage'
 import { NavigationLinkPage } from './NavigationLinkPage'
 import { ButtonPage } from './ButtonPage'
 import { TextInputPage } from './TextInputPage'
+import { TextareaPage } from './TextareaPage'
 import { BracePage } from './BracePage'
 import { CursorPage } from './CursorPage'
 
@@ -147,6 +148,7 @@ const componentPages = [
   { href: '#componenti/button', title: 'Button', page: ButtonPage },
   { href: '#componenti/link', title: 'Link', page: LinkPage },
   { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
+  { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
   { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },

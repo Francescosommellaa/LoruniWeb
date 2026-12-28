@@ -84,6 +84,14 @@ Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’et
 - Il contenuto e il completamento automatico non certificano la validità. Mostra Error o Success solo con un messaggio e un esito esplicito. Mantieni l’esito leggibile anche al passaggio e al focus. La sola lettura permette selezione e copia. Disabled esclude le azioni. Clear è facoltativo e disponibile solo con testo modificabile. Mostra e nascondi agiscono sullo stesso input password.
 - Usa Impulso Soft sull’intera superficie nativa, Cursor Text nelle aree Cursor e la tinta condivisa di Nebbia nei browser compatibili. Il browser gestisce selezione, compilazione e colori forzati. Nessun movimento aggiuntivo. Le prove dello Studio restano locali alla pagina, senza invio, persistenza o modulo sulla landing.
 
+## Textarea
+
+Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nativo dentro `Field`, con i colori e gli stati di Superficie, Arimo Body M (16/24 px), Radius M, 12 px ai lati e 10 px sopra e sotto. Nessuna azione, icona aggiuntiva o animazione di altezza.
+
+- Parti da 3 righe e cresci fino a 8, configurabili con `minRows` e `maxRows`. Conta anche le righe a capo per larghezza. Oltre il limite scorri dentro il campo. Alla cancellazione torna verso il minimo. Conserva valore, selezione e focus anche al cambio di larghezza. Escludi il ridimensionamento manuale.
+- `showCount` mostra sotto il campo a destra la lunghezza nativa e, se presente, `maxLength`. `minLength` e `maxLength` sono facoltativi. Il conteggio non assegna un esito. Riusa la validazione di Field anche con focus, sola lettura e testo precompilato.
+- Mantieni Impulso Soft, Cursor Text, selezione nativa con tinta Nebbia e classe Brace sulla zona scorrevole dove supportata. Lascia al browser compilazione automatica, gesti e colori forzati.
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

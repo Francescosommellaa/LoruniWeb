@@ -1,0 +1,54 @@
+.loruni-textarea {
+  --textarea-frame: calc(var(--dimensions-spacing-20) + 2 * var(--dimensions-border-default));
+  --brace-corner: calc(var(--dimensions-radius-m) - var(--dimensions-border-default));
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  field-sizing: content;
+  height: var(--textarea-height, auto);
+  resize: none;
+  overflow: auto;
+  /* Keep the whole first and last line visible around the native caret. */
+  scroll-padding-block: var(--dimensions-spacing-16);
+  appearance: none;
+  padding: calc(var(--dimensions-spacing-20) / 2) var(--dimensions-spacing-12);
+  border: var(--dimensions-border-default) solid var(--field-status, transparent);
+  border-radius: var(--dimensions-radius-m);
+  background: var(--field-fill);
+  font: var(--font-ui-body-m);
+  color: var(--field-ink);
+}
+.loruni-textarea::placeholder {
+  color: color-mix(in srgb, var(--field-muted), var(--field-secondary));
+  opacity: 1;
+}
+.loruni-textarea:read-only { color: var(--field-secondary); }
+.loruni-textarea:disabled {
+  color: var(--field-muted);
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  background: color-mix(in srgb, var(--field-fill) 60%, transparent);
+}
+.loruni-textarea:autofill { color: FieldText; background: Field; }
+@media (hover: hover) {
+  .loruni-textarea:read-write:hover { border-color: var(--field-status, var(--field-hover)); }
+}
+@media (forced-colors: active) {
+  .loruni-textarea { border-color: FieldText; }
+  .loruni-textarea:disabled { border-color: GrayText; color: GrayText; }
+}
+
+.loruni-field:has(> .textarea-count) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.loruni-field:has(> .textarea-count) > :is(.field-label, textarea, .field-status) {
+  grid-column: 1 / -1;
+}
+.textarea-count {
+  grid-area: 3 / 2;
+  color: var(--field-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.loruni-textarea ~ .field-status svg { display: none; }
