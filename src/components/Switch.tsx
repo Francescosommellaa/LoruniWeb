@@ -28,6 +28,7 @@ export function Switch({
   const previous = useRef(selected)
   const [hover, setHover] = useState<MediaQueryList | null>(null)
   const center = () => setHover(null)
+  const release = () => input.current?.removeAttribute('data-press')
 
   useLayoutEffect(() => {
     hover?.addEventListener('change', center)
@@ -38,6 +39,7 @@ export function Switch({
     const disk = thumb.current!
     const track = disk.parentElement!
     if (input.current!.matches(':disabled')) {
+      release()
       delete track.dataset.bounce
       delete disk.dataset.bounce
     } else if (previous.current !== selected) {
@@ -59,7 +61,25 @@ export function Switch({
       const motion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)')
       if (motion.matches) setHover(motion)
     }}
-    onPointerLeave={center} onPointerDown={center} onKeyDown={center}>
+    onPointerLeave={event => {
+      center()
+      if (event.pointerType === 'mouse') release()
+    }}
+    onKeyDown={event => {
+      center()
+      if (event.key === ' ' && !event.defaultPrevented) input.current!.dataset.press = 'keyboard'
+    }}
+    onKeyUp={event => { if (event.key === ' ') release() }}
+    onBlur={() => { if (input.current?.dataset.press === 'keyboard') release() }}
+    onPointerDown={event => {
+      center()
+      // Touch can defer :active until after the finger is lifted.
+      if (!event.isPrimary || event.button !== 0 || event.defaultPrevented) return
+      if (event.target instanceof Element && event.target.closest('label') && input.current!.matches(':enabled')) {
+        input.current!.dataset.press = 'active'
+      }
+    }}
+    onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
     <Field inline id={id} label={label} surface={surface} required={required} disabled={disabled}
       helperText={description} aria-describedby={describedBy}>
       {control => <span className="switch-track elastic-frame" data-anticipate={hover ? '' : undefined}>
