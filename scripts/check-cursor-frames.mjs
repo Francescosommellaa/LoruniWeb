@@ -47,7 +47,7 @@ try {
     const field = page.locator('[data-preview="text"] input')
     await field.hover()
     await page.emulateMedia({ forcedColors: 'active' })
-    await page.locator('[data-cursor]').waitFor({ state: 'detached', timeout: 500 })
+    await page.waitForFunction(() => !document.querySelector('[data-cursor]'), null, { timeout: 500 })
     assert.doesNotMatch(await field.evaluate(el => getComputedStyle(el).cursor), /url\(/)
     await field.fill('Tramonto')
     assert.equal(await field.inputValue(), 'Tramonto')
