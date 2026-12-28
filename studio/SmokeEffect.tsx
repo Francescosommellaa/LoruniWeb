@@ -16,6 +16,7 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
   const path: Sample[] = []
   let previous: PointerEvent | null = null
   let scale = 0, arc = 0
+  let x0 = 0, y0 = 0, x1 = 0, y1 = 0
   let density: Float32Array, pixels: ImageData
 
   function clear() {
@@ -74,6 +75,10 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
     const w = canvas.width
     const left = Math.max(0, Math.floor(x - radius)), right = Math.min(w, Math.ceil(x + radius))
     const top = Math.max(0, Math.floor(y - radius)), bottom = Math.min(canvas.height, Math.ceil(y + radius))
+    x0 = Math.min(x0, left)
+    y0 = Math.min(y0, top)
+    x1 = Math.max(x1, right)
+    y1 = Math.max(y1, bottom)
     const inv = 1 / (radius * radius)
     for (let j = top; j < bottom; j++) {
       const row = 1 - (j - y) * (j - y) * inv
@@ -96,6 +101,10 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
     if (first) path.splice(0, first)
     density.fill(0)
     const w = canvas.width, h = canvas.height
+    // Collect the bounds of the live kernels, including their soft edges.
+    x0 = w
+    y0 = h
+    x1 = y1 = 0
     const size = spread / 100
     for (const s of path) {
       const t = (now - s.time) / duration
@@ -117,11 +126,11 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
     // The alpha limit keeps even overlapping passes translucent.
     const time = now * .001
     const warp = size * scale * (11.5 - blur * .5)
-    for (let j = 0; j < h; j++) {
+    for (let j = y0; j < y1; j++) {
       const y = j / scale
       const a = Math.sin(y * .084 + time) + .48 * Math.sin(y * .148 - time * 2)
       const b = Math.cos(y * .049 - time * 1.6)
-      for (let i = 0; i < w; i++) {
+      for (let i = x0; i < x1; i++) {
         const index = j * w + i
         const base = density[index]
         if (base < .001) {
@@ -144,7 +153,8 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
         pixels.data[index * 4 + 3] = intensity * 1.85 * d / (.85 + d)
       }
     }
-    ctx.putImageData(pixels, 0, 0)
+    ctx.clearRect(0, 0, w, h)
+    ctx.putImageData(pixels, 0, 0, x0, y0, x1 - x0, y1 - y0)
   }
 
   const stop = track(host, move, clear)
