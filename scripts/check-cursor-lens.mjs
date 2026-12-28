@@ -74,9 +74,9 @@ try {
   await page.mouse.move(0, 0)
   await page.mouse.up()
   assert.ok(!await lens.isVisible())
-  // Exercise native controls in the reusable Cursor surface without publishing a second demo.
+  // Keep the independent gesture probe in the smoke surface too.
   for (const kind of ['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled']) {
-    assert.ok(await page.locator(`[data-preview="${kind}"] .preview-symbol`).isVisible())
+    assert.ok(await page.locator(`[data-preview="${kind}"] .preview-scene`).isVisible())
   }
   await page.locator('.smoke-lab').evaluate(host => {
     const row = document.createElement('div')

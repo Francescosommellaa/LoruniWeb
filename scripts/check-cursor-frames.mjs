@@ -23,52 +23,38 @@ try {
       assert.match(await caption.innerText(), sign, kind)
       assert.ok(await caption.getByText(sign).isVisible(), kind)
       assert.ok(await tile.evaluate(el => el.scrollWidth <= el.clientWidth), kind)
-      assert.equal(await tile.getAttribute('aria-disabled'), 'true')
+      const scene = tile.locator('.preview-scene')
+      assert.ok(await scene.isVisible())
+      assert.ok(await scene.evaluate(el => {
+        const bounds = el.getBoundingClientRect()
+        const control = el.querySelector('button, a, input, [role="img"]') ?? el
+        const rect = control.getBoundingClientRect()
+        return rect.width >= 32 && rect.height >= 24 && rect.left >= bounds.left - 1 &&
+          rect.right <= bounds.right + 1 && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1
+      }), kind + ' a ' + width)
     }
-
+    const slider = page.locator('[data-preview="drag"] input')
+    assert.ok(await slider.isVisible())
+    await slider.focus()
+    await page.keyboard.press('Home')
+    for (let n = 0; n <= 100; n += 5) {
+      if (n) await page.keyboard.press('ArrowRight')
+      assert.equal(await slider.inputValue(), String(n))
+      assert.equal(await page.locator('[data-preview="drag"] output').innerText(), n + '%')
+    }
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await page.locator('[data-preview][aria-disabled="false"]').first().waitFor()
-    for (const kind of Object.keys(signs)) {
-      const tile = page.locator(`[data-preview="${kind}"]`)
-      await tile.hover()
-      const failures = await tile.evaluate(el => {
-        const scene = el.querySelector('.preview-scene')
-        const point = scene.querySelector('.preview-point')
-        const thumb = scene.querySelector('.preview-slider')
-        const animations = scene.getAnimations({ subtree: true })
-        if (!animations.length) return ['nessun movimento']
-        const errors = []
-        for (let step = 0; step <= 20; step++) {
-          for (const animation of animations) {
-            animation.pause()
-            animation.currentTime = animation.effect.getTiming().duration * step / 20
-          }
-          const box = scene.getBoundingClientRect()
-          const p = point.getBoundingClientRect()
-          if (p.left < box.left || p.right > box.right || p.top < box.top || p.bottom > box.bottom) {
-            errors.push('cursore tagliato al ' + step * 5 + '%')
-          }
-          if (thumb) {
-            const t = thumb.getBoundingClientRect()
-            if (Math.abs(t.right - (p.left + p.width / 2)) > 1) errors.push('fuori asse al ' + step * 5 + '%')
-          }
-        }
-        return errors
-      })
-      assert.deepEqual(failures, [], kind + ' a ' + width)
-    }
+    await page.locator('.cursor-previews[data-cursor]').waitFor()
+    const field = page.locator('[data-preview="text"] input')
+    await field.hover()
     await page.emulateMedia({ forcedColors: 'active' })
-    await page.locator('[data-playing]').waitFor({ state: 'detached', timeout: 500 })
-    const rest = page.locator('[data-preview="rest"]')
-    await rest.scrollIntoViewIfNeeded()
-    assert.equal(await rest.getAttribute('aria-disabled'), 'true')
-    // A real pointer can still reach an aria-disabled element.
-    const box = await rest.boundingBox()
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
-    assert.equal(await page.locator('[data-playing]').count(), 0)
+    await page.locator('[data-cursor]').waitFor({ state: 'detached', timeout: 500 })
+    assert.doesNotMatch(await field.evaluate(el => getComputedStyle(el).cursor), /url\(/)
+    await field.fill('Tramonto')
+    assert.equal(await field.inputValue(), 'Tramonto')
+    assert.equal(await page.locator('[data-playing], .preview-point').count(), 0)
     await page.close()
   }
-  console.log('Fotogrammi PASS, didascalie, inquadratura, trascinamento e colori forzati')
+  console.log('Cursor PASS, didascalie, ingombri, 21 posizioni dello slider e colori forzati')
 } finally {
   await browser.close()
   await server.close()

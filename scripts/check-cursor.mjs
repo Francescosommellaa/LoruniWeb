@@ -76,7 +76,9 @@ try {
     if (!touch) await checkCursor(stage, 'rest', 'auto')
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(380)
-    assert.equal(await page.locator('input[type=range], .smoke-settings, .gesture-samples').count(), 0)
+    assert.equal(await page.locator('.smoke-lab input[type=range], .smoke-settings, .gesture-samples').count(), 0)
+    assert.equal(await page.locator('input[type=range]').count(), 1)
+    assert.ok(await page.locator('[data-preview="drag"] input[type=range]').isVisible())
     assert.equal(await page.getByRole('button', { name: 'Originale' }).count(), 0)
     assert.equal(await page.locator('[data-preview]').count(), 9)
     for (const name of ['Tramonto', 'Eclissi', 'Chiaro', 'Scuro']) {

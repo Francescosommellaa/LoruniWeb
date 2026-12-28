@@ -22,52 +22,85 @@ try {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(380)
   const tiles = page.locator('[data-preview]')
-  const states = ['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled']
-  assert.equal(await tiles.count(), states.length)
-  for (const [i, state] of states.entries()) {
-    const tile = tiles.nth(i)
-    assert.equal(await tile.getAttribute('data-preview'), state)
-    const icon = tile.locator('.preview-symbol')
-    assert.match(await icon.getAttribute('src'), new RegExp('/cursor-' + state + '-'))
-    assert.ok(await icon.evaluate(async img => {
-      await img.decode()
-      return img.naturalWidth === 24 && img.naturalHeight === 24 &&
-        img.getBoundingClientRect().width >= 32 && getComputedStyle(img).opacity === '1'
-    }), state)
-    await tile.hover()
-    await page.waitForTimeout(330)
-    assert.equal(await page.locator('[data-playing]').count(), 1)
-    assert.ok(await tile.evaluate(el => el.hasAttribute('data-playing')))
-    const point = tile.locator('.preview-point')
-    const from = await point.boundingBox()
-    await page.waitForTimeout(660)
-    const to = await point.boundingBox()
-    assert.ok(Math.abs(from.x - to.x) > 12, state)
-    assert.ok(await icon.evaluate(img => Number(getComputedStyle(img).opacity) > .9))
+  const targets = {
+    rest: '.preview-scene', hover: 'button', press: 'button', text: 'input', image: '[role="img"]',
+    card: 'a[data-card]', link: 'a', drag: 'input[type=range]', disabled: 'button:disabled',
   }
-  await page.waitForTimeout(1900)
-  assert.equal(await page.locator('[data-playing]').count(), 0)
-  await page.mouse.move(0, 0)
-  await tiles.first().focus()
+  assert.equal(await tiles.count(), 9)
+  assert.equal(await page.locator('.preview-point, .preview-symbol, [data-playing]').count(), 0)
+  const target = kind => page.locator('[data-preview="' + kind + '"]').locator(targets[kind])
+  for (const [i, kind] of Object.keys(targets).entries()) {
+    assert.equal(await tiles.nth(i).getAttribute('data-preview'), kind)
+    const control = target(kind)
+    assert.ok(await control.isVisible(), kind)
+    await control.hover()
+    if (kind === 'press') await page.mouse.down()
+    await page.waitForTimeout(200)
+    const { gesture, cursor, size } = await page.evaluate(async () => {
+      const style = getComputedStyle([...document.querySelectorAll(':hover')].at(-1))
+      const cursor = style.cursor
+      const img = new Image()
+      img.src = cursor.split('"')[1]
+      await img.decode()
+      return { gesture: style.getPropertyValue('--gesture').trim(), cursor, size: [img.naturalWidth, img.naturalHeight] }
+    })
+    assert.equal(gesture, kind === 'hover' ? 'button' : kind)
+    assert.ok(cursor.includes('/cursor-' + kind + '-') && cursor.includes(') 12 12,'), cursor)
+    assert.deepEqual(size, [24, 24])
+    if (kind === 'press') {
+      await page.mouse.up()
+      assert.match(await control.innerText(), /1/)
+      await page.waitForTimeout(200)
+      assert.match(await control.evaluate(el => getComputedStyle(el).cursor), /cursor-hover-/)
+    }
+  }
+  assert.ok(await target('disabled').isDisabled())
+  await target('hover').focus()
   await page.keyboard.press('Enter')
-  assert.ok(await tiles.first().evaluate(el => el.hasAttribute('data-playing')))
+  assert.equal(await target('hover').getAttribute('aria-pressed'), 'true')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Space')
+  assert.match(await target('press').innerText(), /2/)
+  await target('text').fill('Agrumi')
+  assert.equal(await target('text').inputValue(), 'Agrumi')
+  const drag = target('drag')
+  await drag.scrollIntoViewIfNeeded()
+  const box = await drag.boundingBox()
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * .85, box.y + box.height / 2, { steps: 10 })
+  await page.mouse.up()
+  assert.ok(Number(await drag.inputValue()) > 75)
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.locator('[data-playing]').waitFor({ state: 'detached', timeout: 250 })
-  await tiles.nth(1).hover()
+  await target('hover').hover()
   assert.ok(await tiles.evaluateAll(nodes => nodes.every(el => el.getAnimations({ subtree: true }).length === 0)))
+  assert.doesNotMatch(await target('hover').evaluate(el => getComputedStyle(el).cursor), /url\(/)
+  assert.equal(await target('text').inputValue(), 'Agrumi')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  assert.equal(await page.locator('[data-playing]').count(), 0)
+  for (const [kind, hash] of [['card', '#componenti/button'], ['link', '#componenti/link']]) {
+    const destination = new URL(hash, url).href
+    await target(kind).click()
+    await page.waitForURL(destination)
+    await page.goBack()
+    await tiles.first().waitFor()
+  }
   for (const width of [390, 320]) {
     const mobile = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true })
     await mobile.goto(url)
-    const drag = mobile.locator('[data-preview="drag"]')
-    await drag.tap()
-    assert.ok(await drag.evaluate(el => el.hasAttribute('data-playing') && document.documentElement.scrollWidth <= innerWidth))
-    assert.equal(await mobile.locator('.cursor-lens').count(), 0)
+    const range = mobile.locator('[data-preview="drag"] input')
+    await range.scrollIntoViewIfNeeded()
+    const bounds = await range.boundingBox()
+    await mobile.touchscreen.tap(bounds.x + bounds.width * .8, bounds.y + bounds.height / 2)
+    assert.ok(Number(await range.inputValue()) > 65)
+    const press = mobile.locator('[data-preview="press"] button')
+    await press.tap()
+    assert.match(await press.innerText(), /1/)
+    assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    assert.equal(await mobile.locator('.cursor-lens, [data-cursor], .preview-point').count(), 0)
     await mobile.close()
   }
-  console.log('Anteprime PASS, nove SVG, movimento, ritorno, tastiera, preferenza ridotta e touch emulato')
   assert.deepEqual(errors, [])
+  console.log('Cursor PASS, nove gesti nativi, azioni, tastiera, movimento ridotto e touch emulato')
 } finally {
   await browser.close()
   await server?.close()
