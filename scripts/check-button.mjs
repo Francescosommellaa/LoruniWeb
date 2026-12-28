@@ -35,7 +35,8 @@ try {
     const choose = (name, label) => page.getByLabel(name, { exact: true }).selectOption({ label })
     const layout = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
     assert.ok(await layout())
-    assert.equal(await page.locator('.button-states button').count(), 30)
+    assert.equal(await page.locator('.button-states button').count(), 24)
+    assert.deepEqual(await page.getByLabel('Variante', { exact: true }).locator('option').allTextContents(), ['Primary', 'Secondary', 'Outline', 'Ghost'])
     assert.doesNotMatch(await page.locator('article').innerText(), /danger/i)
     assert.equal(await button.evaluate(el => el.type), 'button')
     if (touch) await button.tap()
@@ -62,7 +63,7 @@ try {
       await choose('Dimensione', size)
       assert.equal((await button.boundingBox()).height, touch ? 48 : pixels)
     }
-    for (const variant of ['Primary', 'Secondary', 'Outline', 'Ghost', 'Link']) {
+    for (const variant of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
       await choose('Variante', variant)
       const style = () => button.evaluate(el => {
         const { backgroundColor, color, borderColor } = getComputedStyle(el)
