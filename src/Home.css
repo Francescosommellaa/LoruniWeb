@@ -8,7 +8,7 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 }
 
 .loruni-bar[data-cursor] { overflow: clip; }
-.loruni-bar svg:not(.cursor-optics, .loruni-button svg) {
+.loruni-bar svg:not(.loruni-button svg) {
   flex: none;
   stroke-width: 1.5;
   width: var(--dimensions-icon-m);

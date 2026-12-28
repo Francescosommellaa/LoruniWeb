@@ -61,7 +61,7 @@
 .scene-buttons { position: relative; display: flex; gap: var(--dimensions-spacing-8); }
 .scene-buttons button:focus-visible { outline-color: currentColor; box-shadow: 0 0 0 4px var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
-  /* The lens is positioned in this surface, which must stay still during entry. */
+  /* Keep the interaction surface still during entry. */
   .cursor-page { transition: opacity 210ms ease-in-out; }
   @starting-style {
     .cursor-page { opacity: .8; }
