@@ -6,7 +6,7 @@ import { usePointerEffects } from './pointer-surface'
 import './cursor.css'
 
 const cursors = Object.fromEntries(Object.entries(cursorAssets).map(([name, src]) =>
-  [`--cursor-${name}`, `url("${src}") ${name === 'text' ? '12 12' : '16 16'}`])) as CSSProperties
+  [`--cursor-${name}`, `url("${src}") 12 12`])) as CSSProperties
 
 export function Cursor({ enabled, style, children, ...props }: ComponentProps<'div'> & { enabled: boolean }) {
   const available = usePointerEffects()
