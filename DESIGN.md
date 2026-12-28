@@ -115,6 +115,8 @@ Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’et
 - Il contenuto e il completamento automatico non certificano la validità. Mostra Error o Success solo con un messaggio e un esito esplicito. Mantieni l’esito leggibile anche al passaggio e al focus. La sola lettura permette selezione e copia. Disabled esclude le azioni. Clear è facoltativo e disponibile solo con testo modificabile. Mostra e nascondi agiscono sullo stesso input password.
 - Usa Impulso Soft sull’intera superficie nativa, Cursor Text nelle aree Cursor e la tinta condivisa di Nebbia nei browser compatibili. Il browser gestisce selezione, compilazione e colori forzati. Nessun movimento aggiuntivo. Le prove dello Studio restano locali alla pagina, senza invio, persistenza o modulo sulla landing.
 
+Il 28 dicembre 2026 il titolare ha segnalato un falso focus alla pressione sui campi disabilitati. Mantieni bordo e stato di riposo anche tenendo premuto. Nelle aree Cursor il gesto Disabled resta sulla superficie, sull’etichetta associata e sui comandi disabilitati. Evita il gesto Press anche su aria-disabled. Mantieni focus e gesto nativi per i controlli disponibili e i fallback previsti.
+
 ## Textarea
 
 Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nativo dentro `Field`, con i colori e gli stati di Superficie, Arimo Body M (16/24 px), Radius L costante, 12 px ai lati e 10 px sopra e sotto. Nessuna azione, icona aggiuntiva o animazione di altezza.
@@ -175,6 +177,8 @@ Prova [Assistita nello Studio](docs/STUDIO.md#combobox). Testo libero, selezione
 | `label`, `placeholder`, `icon`, `size`, `fullWidth`, `surface`, `description`, `errorMessage`, `emptyMessage`, `noResultsMessage` | Come Combobox. Distingui elenco vuoto, nessuna scelta e ricerca senza risultati. |
 | `open`, `onOpenChange`, `loading`, `disabled` | Il menu resta aperto dopo ogni modifica e la ricerca torna vuota. In caricamento conserva i valori ed escludi azioni sui risultati in arrivo. Disabled esclude interazioni e invio. |
 | `name`, `form`, `required`, `invalid` | Solo le chiavi confermate entrano nel modulo con nome ripetuto. Required richiede almeno una scelta alla verifica. Il reset ripristina i dati iniziali, a carico del chiamante se controllati. |
+
+28 dicembre 2026 · Il titolare ha approvato la visualizzazione delle sole azioni collettive eseguibili. Nascondi l’aggiunta senza nuove voci, durante il caricamento o se il blocco supera il massimo. Nascondi l’azzeramento senza scelte, con minimo positivo o con scelte bloccate. Se mancano entrambe, togli anche la riga. Spiega in chiaro il limite, quante voci sono disponibili o come rimuoverle. La spiegazione resta testo e non chiude il menu.
 
 Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le scelte abilitate. Tab raggiunge i comandi e prosegue fuori dal campo. Esc e uscita chiudono senza perdere scelte. Vedi [prove nello Studio](docs/STUDIO.md#multiselect).
 

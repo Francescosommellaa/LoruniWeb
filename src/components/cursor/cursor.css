@@ -28,10 +28,12 @@
   }
   [data-cursor]:active, [data-cursor] [data-image]:active { --gesture: press; cursor: var(--cursor-press), auto; }
   [data-cursor] [role="option"]:not([aria-disabled="true"]):active,
-  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, textarea, select, [draggable="true"]):active {
+  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, textarea, select, [draggable="true"]):active:where(:not(:disabled, [aria-disabled="true"])) {
     --gesture: press;
     cursor: var(--cursor-press), pointer;
   }
+  [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) .field-label label,
+  [data-cursor] .loruni-field :is(button, input, textarea):disabled,
   [data-cursor] .control-surface:disabled:not([aria-busy], [data-confirmed]),
   [data-cursor] :is(:disabled, [aria-disabled="true"]):not(fieldset) {
     --gesture: disabled;
