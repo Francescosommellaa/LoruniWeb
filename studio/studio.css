@@ -33,7 +33,7 @@ main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-
 .skip { position: absolute; z-index: 3; top: var(--dimensions-spacing-8); background: var(--paper); padding: var(--dimensions-spacing-12); }
 .skip:not(:focus) { transform: translateY(-150%); }
 
-header, .identity, header nav, header nav a, .gallery a > span, .action, .next {
+header, .identity, header nav, header nav a, .gallery a > span, .hero-link, .next {
   display: flex;
   align-items: center;
 }
@@ -177,7 +177,7 @@ header nav a[aria-current] { color: var(--ink); }
 .hero-copy { position: relative; max-width: 55%; }
 .hero h1 { font: var(--font-brand-display-xl); }
 .hero p { margin-block: var(--dimensions-spacing-16) var(--dimensions-spacing-32); max-width: 38ch; color: inherit; font: var(--font-ui-body-l); }
-.action {
+.hero-link {
   width: fit-content;
   gap: var(--dimensions-spacing-16);
   background: var(--paper);
@@ -187,7 +187,7 @@ header nav a[aria-current] { color: var(--ink); }
   border-radius: var(--round);
   font: var(--font-ui-label-m);
 }
-.hero .action:focus-visible { outline-color: var(--paper); }
+.hero .hero-link:focus-visible { outline-color: var(--paper); }
 .index-title { margin-block: var(--dimensions-spacing-40) var(--gap); font: var(--font-brand-heading-l); }
 .gallery {
   display: grid;
@@ -307,6 +307,15 @@ header nav a[aria-current] { color: var(--ink); }
 }
 .reader nav [aria-current] { background: var(--ink); color: var(--paper); }
 article { max-width: 56rem; }
+.components-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  min-height: var(--dimensions-control-height-touch);
+  margin-bottom: var(--dimensions-spacing-8);
+  color: var(--action);
+  font: var(--font-ui-label-m);
+}
 .components { margin: var(--dimensions-spacing-48) auto; }
 .lead {
   font: var(--font-ui-body-l);
@@ -450,15 +459,9 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   width: var(--dimensions-spacing-12);
   height: var(--dimensions-spacing-8);
 }
-:is(.reader nav, .hero, #destinations) a[data-visited]::before {
-  inset-inline: var(--dimensions-spacing-2) auto;
-}
-a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
-.gallery a[data-visited]::before {
-  inset-inline-end: var(--dimensions-spacing-32);
-  top: auto;
-  bottom: var(--dimensions-spacing-8);
-}
+/* Structural navigation already has a direction or a current-page indicator. */
+:is(header, .reader nav, .gallery) a[data-visited]::before,
+a:is(.next, .components-link, .hero-link)[data-visited]::before { content: none; }
 .scia-study a:focus-visible { position: relative; z-index: 1; }
 .impulso-study {
   display: grid;
@@ -536,7 +539,7 @@ a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
   .switcher button:hover, #destinations a:hover { background: var(--veil); }
   header nav a:hover, .next:hover, .gallery a:hover { color: var(--action); }
   .reader nav a:not([aria-current]):hover { background: var(--veil); }
-  .action:hover { background: var(--colori-base-vermilion-100); }
+  .hero-link:hover { background: var(--colori-base-vermilion-100); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .indicator.moving { transition: transform 400ms ease-in-out; }
@@ -569,12 +572,12 @@ a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
     animation: sweep 320ms ease-in-out;
   }
   .motion-study .trail { animation: dash 470ms ease-in-out; }
-  a svg, .action { transition: transform 220ms ease-in-out; }
-  .action:active { transform: scale(.98); }
+  a svg, .hero-link { transition: transform 220ms ease-in-out; }
+  .hero-link:active { transform: scale(.98); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .gallery a:hover > span svg { transform: translate(2px, -2px); }
-  :is(.next, .action):hover svg { transform: translateX(4px); }
+  :is(.next, .hero-link):hover svg { transform: translateX(4px); }
   .gallery a:hover .trail { animation: dash 400ms ease-in-out; }
   .gallery a:hover .colori i {
     animation: swatch 320ms ease-in-out calc((4 - var(--index)) * 35ms) backwards;
@@ -624,7 +627,7 @@ a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .indicator.moving, a svg, .action, #destinations, #destinations a, .switcher button svg { transition: none; }
+  .indicator.moving, a svg, .hero-link, #destinations, #destinations a, .switcher button svg { transition: none; }
 }
 @keyframes sweep {
   from { transform: scaleX(1.32); }
@@ -701,10 +704,6 @@ a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
     margin-bottom: var(--dimensions-spacing-32);
   }
   .reader nav a { justify-content: center; text-align: center; padding-inline: var(--dimensions-spacing-4); background: var(--veil); }
-  .reader nav a[data-visited]::before, header nav a[data-visited]::before {
-    inset-inline: auto var(--dimensions-spacing-4);
-    top: var(--dimensions-spacing-8);
-  }
   header nav { gap: var(--dimensions-spacing-20); }
   .hero h1 { font: var(--font-brand-display-m); }
 }
@@ -735,7 +734,7 @@ a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
   .light::after { top: 19%; left: -8%; width: 135%; height: 90%; }
   .hero::after { background: linear-gradient(transparent 5%, var(--ink) 53%); }
   .hero p { margin: var(--dimensions-spacing-12) auto var(--dimensions-spacing-24); }
-  .action { margin: auto; }
+  .hero-link { margin: auto; }
   .index-title { font: var(--font-brand-heading-m); margin-top: var(--dimensions-spacing-32); }
   .gallery { gap: var(--dimensions-spacing-20) var(--dimensions-spacing-12); }
   .gallery a > span { font: var(--font-ui-label-m); }

@@ -17,6 +17,41 @@ async function audit(page) {
     .evaluateAll(nodes => nodes.map(n => n.outerHTML.slice(0, 100))), [])
 }
 
+async function componentNavigation(page, touch) {
+  const follow = target => touch ? target.tap() : target.click()
+  const main = page.getByRole('main')
+  const sections = page.getByRole('navigation', { name: 'Design System' })
+  await follow(sections.getByRole('link', { name: 'Panoramica' }))
+  await page.waitForURL(url + '#panoramica')
+  await follow(sections.getByRole('link', { name: 'Componenti' }))
+  await page.waitForURL(url + '#componenti')
+  for (const slug of ['button', 'link', 'text-input', 'brace', 'cursor']) {
+    const href = '#componenti/' + slug
+    const entry = main.locator('a[href="' + href + '"]')
+    await follow(entry)
+    await page.waitForURL(url + href)
+    const back = main.getByRole('link', { name: 'Componenti', exact: true })
+    await back.waitFor()
+    assert.equal(await back.getAttribute('href'), '#componenti')
+    assert.equal(await back.locator('svg').count(), 1)
+    assert.ok(await back.locator('svg.lucide-arrow-left').isVisible())
+    assert.equal(await back.evaluate(el => getComputedStyle(el, '::before').content), 'none', slug + ' senza doppia icona')
+    assert.equal(await main.getByRole('button', { name: 'Componenti' }).count(), 0)
+    await audit(page)
+    if (slug === 'cursor' || slug === 'button') {
+      const action = main.getByRole('button', { name: slug === 'cursor' ? 'Cambia scena' : 'Ripristina', exact: true })
+      await follow(action)
+      assert.equal(page.url(), url + href)
+      assert.equal(await action.getAttribute('href'), null)
+    }
+    await follow(back)
+    await page.waitForURL(url + '#componenti')
+    await entry.waitFor()
+    assert.equal(await entry.evaluate(el => getComputedStyle(el, '::before').content), 'none')
+    assert.equal(await entry.locator('svg').count(), 1)
+  }
+}
+
 function frame(el) {
   const label = el.querySelector('.scia')
   const icon = el.querySelector('svg')
@@ -99,6 +134,7 @@ try {
     page.on('pageerror', e => errors.push(e.message))
     page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
     await page.goto(url + '#componenti')
+    await componentNavigation(page, touch)
     const entry = page.getByRole('link', { name: 'Link', exact: true })
     assert.ok(await entry.isVisible(), 'Link raggiungibile da Componenti')
     await entry.click()
@@ -154,7 +190,7 @@ try {
     }
     for (const route of ['button', 'text-input', 'brace', 'cursor']) {
       await page.goto(url + '#componenti/' + route)
-      await page.waitForSelector('article .button-back')
+      await page.locator('article').getByRole('link', { name: 'Componenti', exact: true }).waitFor()
       await audit(page)
     }
     await page.goto('http://127.0.0.1:4248/')

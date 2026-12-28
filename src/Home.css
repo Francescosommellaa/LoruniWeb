@@ -44,6 +44,9 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   padding: var(--header-inset) var(--page-gutter);
 }
 
+.bar-header nav a[data-visited]::before,
+.loruni-bar a:is(.bar-link, .bar-scroll)[data-visited]::before { content: none; }
+
 .bar-header img { width: clamp(6.7rem, 9.5vw, 10.5rem); }
 .bar-header nav { position: relative; gap: clamp(var(--dimensions-spacing-32), 3.2vw, var(--dimensions-spacing-64)); }
 .bar-header a { min-height: var(--dimensions-control-height-touch); font: var(--font-ui-label-l); }

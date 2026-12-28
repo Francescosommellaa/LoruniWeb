@@ -105,7 +105,7 @@ function Overview() {
         <div className="hero-copy">
           <h1 id="titolo">Design <em>System</em></h1>
           <p>La guida all’identità visiva di Loruni, dai colori del marchio ai dettagli dell’interfaccia.</p>
-          <a className="action" href="#fondamenti">Esplora i fondamenti <ArrowRight /></a>
+          <Link className="hero-link" href="#fondamenti" icon={ArrowRight}>Esplora i fondamenti</Link>
         </div>
       </div>
       <h2 className="index-title">Fondamenti</h2>

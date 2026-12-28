@@ -1,7 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
+import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
 import { Link } from '../src/components/Link'
+import { ComponentsLink } from './ComponentsLink'
 import { pixels } from './token-values'
 import './button-page.css'
 
@@ -184,7 +185,7 @@ export function ButtonPage() {
 
   return (
     <article className="components component-guide" ref={article}>
-      <Link className="button-back" href="#componenti" icon={ArrowLeft} iconPosition="start">Componenti</Link>
+      <ComponentsLink />
       <h1 id="titolo">Button</h1>
       <p className="lead">Passa sul pulsante, tieni premuto e rilascia. Con la tastiera usa la barra spaziatrice.</p>
       <Playground />

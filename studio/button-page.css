@@ -1,13 +1,4 @@
 .components.component-guide { margin-top: var(--dimensions-spacing-16); }
-.button-back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dimensions-spacing-8);
-  min-height: var(--dimensions-control-height-touch);
-  margin-bottom: var(--dimensions-spacing-8);
-  color: var(--action);
-  font: var(--font-ui-label-m);
-}
 .component-guide .lead { max-width: none; }
 .button-lab {
   display: grid;

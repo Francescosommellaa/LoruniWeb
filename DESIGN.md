@@ -43,6 +43,8 @@ Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo d
 
 Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Usa Earth 300 su chiaro e Vermilion 200 su scuro, con una spunta discreta accanto ai collegamenti isolati e la sottolineatura puntinata nei testi delle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
 
+Nei collegamenti di navigazione con freccia o indicatore proprio, la visita conserva il colore e la descrizione accessibile senza aggiungere una seconda icona. In particolare, il ritorno Componenti in tutte le schede è un unico link con freccia. Conserva la spunta negli esempi espliciti di Visited e sui collegamenti isolati del piè di pagina.
+
 ## Scia
 
 Il 28 dicembre 2026 il titolare ha scelto Scia per i link e ha eliminato il rialzo al passaggio da tutti i pulsanti e collegamenti. L’area attiva e il testo restano fermi. Le icone conservano i propri gesti.

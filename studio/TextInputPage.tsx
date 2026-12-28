@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { ArrowLeft, Globe, LockKeyhole, Mail, Moon, Phone, Search, Sun } from 'lucide-react'
+import { Globe, LockKeyhole, Mail, Moon, Phone, Search, Sun } from 'lucide-react'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { FieldValidation } from '../src/components/Field'
-import { Link } from '../src/components/Link'
+import { ComponentsLink } from './ComponentsLink'
 import { TextInput } from '../src/components/TextInput'
 import './text-input-page.css'
 
@@ -42,7 +42,7 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 
 export function TextInputPage() {
   return <article className="components input-page">
-    <Link className="button-back" href="#componenti" icon={ArrowLeft} iconPosition="start">Componenti</Link>
+    <ComponentsLink />
     <h1 id="titolo">Text Input</h1>
     <p className="lead">Superficie · Scrivi, seleziona e cancella il testo sui due fondi. Prova con dati di fantasia. L’asterisco indica un campo obbligatorio.</p>
     <Cursor enabled className="input-study">

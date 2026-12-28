@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from '../src/components/Link'
+import { ComponentsLink } from './ComponentsLink'
 import './link-page.css'
 
 const states = [
@@ -13,7 +14,7 @@ const states = [
 export function LinkPage() {
   return (
     <article className="components component-guide">
-      <Link className="button-back" href="#componenti" icon={ArrowLeft} iconPosition="start">Componenti</Link>
+      <ComponentsLink />
       <h1 id="titolo">Link</h1>
       <p className="lead">Un link porta a una destinazione. Prova a raggiungerla con Tab e Invio, poi torna indietro.</p>
       <section className="link-preview" aria-label="Anteprima">
@@ -33,7 +34,7 @@ export function LinkPage() {
         {states.map(([state, title, slug]) => (
           <div key={state}>
             <span>{state}</span>
-            <Link href={'#fondamenti/' + slug} data-sample={state.toLowerCase()} icon={ArrowRight}>{title}</Link>
+            <Link href={'#fondamenti/' + slug} data-sample={state.toLowerCase()} icon={state === 'Visited' ? undefined : ArrowRight}>{title}</Link>
           </div>
         ))}
       </div>
