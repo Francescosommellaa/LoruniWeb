@@ -29,6 +29,16 @@ Durante Loading si muove soltanto lo shaker da cocktail. Due scosse diagonali co
 
 Nello Studio la spunta conferma il completamento del passaggio simulato in anteprima o la registrazione di una prova nella matrice. Il semplice confronto delle taglie e il ripristino delle proprietà non mostrano spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 
+### Cursor e SmokeEffect nello Studio
+
+Il 28 dicembre 2026 il titolare ha chiesto tre prove da confrontare. Velo allunga i colori nella direzione del gesto, Vortice piega la superficie e ruota mentre si dissolve, Brace concentra il Vermilion in filamenti. La scelta grafica resta aperta. Nessuna delle tre è attiva sul sito.
+
+Il centro di Cursor coincide con il punto del mouse. Solo l’anello si apre sul comando e si stringe alla pressione. Nascondere il puntatore di sistema soltanto con il cursore visibile nella scena. Ripristinarlo all’uscita, allo scorrimento, alla perdita di focus e all’annullamento.
+
+SmokeEffect funziona anche con il puntatore di sistema. Un filtro SVG sullo sfondo campiona un’area limitata, deforma i colori già presenti e sfuma lungo il gesto. Il campo segue la velocità, si accorcia al cambio di direzione e si disperde verso l’alto quando il mouse si ferma. Motion aggiorna solo il campo attivo e interrompe il lavoro alla fine della dissolvenza. Sul Button la luce si ferma al fondo. Testi, icone, focus e onda mantengono il comportamento di Button.
+
+Con touch, movimento ridotto o colori forzati escludere entrambi gli effetti. Verificare anche la variazione della preferenza durante il gesto, le inversioni e il rilascio fuori dal comando. La scena deve restare navigabile e il confronto Originale deve conservare le regolazioni.
+
 ### Home e pagine del sito
 
 La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.

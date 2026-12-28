@@ -5,6 +5,7 @@ import { Brand } from '../src/components/Brand'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
 import { ButtonPage } from './ButtonPage'
+import { CursorPage } from './CursorPage'
 
 const topics = [
   { id: 'colori', title: 'Colori', intro: 'Vermilion dà risalto ai dettagli. Per testi, azioni e superfici scegli il colore in base alla sua funzione.', content: Colors },
@@ -24,7 +25,7 @@ const link = (id: string) => '#fondamenti/' + id
 // All views share one bundle. Only the artwork and the italic face can still be cold.
 function prepare(id: string) {
   function warm() {
-    if (id === 'tipografia' || id === 'panoramica') {
+    if (id === 'tipografia' || id === 'panoramica' || id === 'cursor') {
       void document.fonts.load('italic 400 1rem "Instrument Serif"').catch(() => {})
     }
     if (id !== 'marchio' && id !== 'panoramica') return
@@ -142,6 +143,7 @@ function Components() {
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
       <a className="next" href="#componenti/button">Button <ArrowRight /></a>
+      <a className="next" href="#componenti/cursor" {...prepare('cursor')}>Cursor &amp; Smoke Effect <ArrowRight /></a>
       <h2>Fondamenti correlati</h2>
       {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
         <a className="next" key={id} href={link(id)}>{title} <ArrowRight /></a>
@@ -226,7 +228,8 @@ export function Studio() {
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topic = topics.find(item => item.id === slug) ?? topics[0]
   const buttonPage = hash === '#componenti/button'
-  const title = buttonPage ? 'Button · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
+  const cursorPage = hash === '#componenti/cursor'
+  const title = cursorPage ? 'Cursor & Smoke Effect · Componenti' : buttonPage ? 'Button · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
 
   useLayoutEffect(() => {
     document.title = title + ' · Loruni Studio'
@@ -249,7 +252,7 @@ export function Studio() {
       </header>
       <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
         {section === 'Fondamenti' ? <Foundations topic={topic} /> :
-          buttonPage ? <ButtonPage /> : section === 'Componenti' ? <Components /> : <Overview />}
+          buttonPage ? <ButtonPage /> : cursorPage ? <CursorPage /> : section === 'Componenti' ? <Components /> : <Overview />}
       </main>
     </div>
   )

@@ -32,6 +32,10 @@ Per il movimento, la conferma e la sottolineatura di Link eseguire anche `node s
 
 Durante i 900 ms della spunta lo stesso pulsante ignora ulteriori attivazioni, anche da tastiera. Verificare anche `check-button-smoke.mjs`, `check-button-hover.mjs` e `check-button-return.mjs` con gli stessi argomenti. La conferma è locale. Per un modulo reale bloccare l’azione durante la richiesta con `loading` e gestire limiti di frequenza e invii duplicati sul server.
 
+In `#componenti/cursor` le illustrazioni SVG Tramonto ed Eclissi e i fondi Chiaro e Scuro servono a confrontare [tre interpretazioni sperimentali](MOTION.md#cursor-e-smokeeffect-nello-studio). Le frecce sono Button reali. Originale sospende entrambi gli effetti, Cursore lascia provare il solo fumo e l’intensità a zero il solo puntatore. Una durata minore accelera la dissolvenza. Le impostazioni restano nella pagina.
+
+Per ripetere la prova montare `SmokeEffect` e, se serve, `Cursor` come figli diretti di una superficie posizionata e ritagliata, dopo l’immagine e con le etichette sopra il filtro. Eseguire `node scripts/check-cursor.mjs <percorso-playwright>` dopo la build, poi ripetere aggiungendo `https://studio.loruni.it/`. Il confronto dei pixel in Chrome include il ripristino dell’immagine a riposo. Controllare anche visivamente le correnti e il contrasto sui quattro fondi.
+
 Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
 
 `studio/_headers` limita connessioni, indicizzazione e cache. Questi header non sono autenticazione. Trattare HTML, JS, CSS e asset come leggibili da chiunque. I test verificano isolamento e indicatori noti di divulgazione. Controllare anche manualmente i contenuti e i file introdotti a ogni modifica. Non inserire segreti, riferimenti interni o dati di approvazione nel client.
