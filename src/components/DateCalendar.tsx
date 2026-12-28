@@ -1,26 +1,18 @@
-import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
+import { useMemo, useState, type KeyboardEvent } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   allowed, availablePeriod, monthGrid, pad, shiftDay, shiftMonth, valid, yearLabel, type DateLimits,
 } from './calendar-date'
-import { positionSelect, prepareSelect, revealOption } from './select-position'
+import { usePickerMenu } from './usePickerMenu'
+import type { PickerPanelProps } from './PickerField'
 
 type View = 'days' | 'months' | 'years'
-type CalendarProps = DateLimits & {
-  id: string
-  label: string
-  open: boolean
-  input: RefObject<HTMLInputElement | null>
+type CalendarProps = DateLimits & PickerPanelProps & {
   initial: string
-  selected: string
   today: string
   locale: string
   showOutsideDays: boolean
   showToday: boolean
-  clearable?: boolean
-  empty: boolean
-  choose: (value: string) => void
-  close: () => void
 }
 
 function labels(locale: string) {
@@ -42,12 +34,11 @@ function pageStep(view: View) {
 }
 
 export function DateCalendar(props: CalendarProps) {
-  const { open, initial, input, selected, today, locale, choose, minDate, maxDate } = props
-  const menu = useRef<HTMLDivElement>(null)
+  const { open, initial, selected, today, locale, choose, minDate, maxDate } = props
+  const { menu, requestGridFocus, dialog } = usePickerMenu(props)
   const [view, setView] = useState<View>('days')
   const [cursor, setCursor] = useState('')
   const [wasOpen, setWasOpen] = useState(false)
-  const focusGrid = useRef(false)
   const names = useMemo(() => labels(locale), [locale])
   if (wasOpen !== open) {
     setWasOpen(open)
@@ -56,30 +47,6 @@ export function DateCalendar(props: CalendarProps) {
       setView('days')
     }
   }
-
-  useLayoutEffect(() => {
-    const popup = menu.current
-    if (!popup) return
-    if (!open) {
-      if (popup.matches(':popover-open')) popup.hidePopover()
-      return
-    }
-    const field = input.current!
-    prepareSelect(field, popup)
-    popup.showPopover()
-    focusGrid.current = true
-    return positionSelect(field, popup)
-  }, [open, input])
-
-  useLayoutEffect(() => {
-    if (!open || !focusGrid.current) return
-    focusGrid.current = false
-    const popup = menu.current!
-    const target = popup.querySelector<HTMLButtonElement>('[data-date][tabindex="0"]')
-      ?? popup.querySelector<HTMLButtonElement>('.date-month')!
-    target.focus({ preventScroll: true })
-    revealOption(popup, target.id)
-  })
 
   // Defer all grid nodes until first open. Keep them during the reverse fold.
   if (!cursor) return null
@@ -106,7 +73,7 @@ export function DateCalendar(props: CalendarProps) {
 
   function move(next: string, nextView = view, focus = true) {
     if (!next) return
-    focusGrid.current = focus
+    requestGridFocus(focus)
     setView(nextView)
     setCursor(next)
   }
@@ -164,15 +131,13 @@ export function DateCalendar(props: CalendarProps) {
   }
 
   const unit = years ? 'Decennio' : days ? 'Mese' : 'Anno'
-  return <div id={props.id} ref={menu} role="dialog" aria-label={'Calendario ' + props.label}
-    className="select-menu floating-menu brace date-calendar" popover="manual" inert={!open} aria-hidden={!open}
-    onPointerDown={event => { if (!(event.target as Element).closest('button:enabled')) event.preventDefault() }}
-    onBeforeToggle={event => { if (event.newState === 'closed' && open) props.close() }}>
+  return <div {...dialog} aria-label={'Calendario ' + props.label}
+    className="select-menu floating-menu brace picker-menu date-calendar">
     <div className="select-items floating-caption">
       <div className="date-nav">
         <button type="button" aria-label={unit + ' precedente'} disabled={!page(-1)}
           onClick={() => turn(-1)}><ChevronLeft aria-hidden="true" /></button>
-        <button type="button" className="date-month" id={props.id + '-month'} aria-label="Scegli mese"
+        <button type="button" className="date-month" data-picker-fallback id={props.id + '-month'} aria-label="Scegli mese"
           aria-description={names.months[month - 1]} aria-pressed={view === 'months'}
           onClick={() => move(cursor, view === 'months' ? 'days' : 'months')}>
           {names.months[month - 1]}
@@ -183,7 +148,7 @@ export function DateCalendar(props: CalendarProps) {
           onClick={() => turn(1)}><ChevronRight aria-hidden="true" /></button>
       </div>
       <span className="select-info" role="status" aria-atomic="true">{title}</span>
-      <div role="grid" aria-label={title} className="date-grid" data-view={view}>
+      <div role="grid" aria-label={title} className="picker-grid" data-view={view}>
         {days && <div role="row" className="date-week">
           {names.weekdays.map((name, i) => <span key={i} role="columnheader" aria-label={names.full[i]}>{name}</span>)}
         </div>}
@@ -209,7 +174,7 @@ export function DateCalendar(props: CalendarProps) {
             })}
           </div>)}
       </div>
-      {(props.showToday || props.clearable) && <div className="date-actions">
+      {(props.showToday || props.clearable) && <div className="picker-actions">
         {props.showToday && <button type="button" disabled={!allowed(today, props)} onClick={() => choose(today)}>Oggi</button>}
         {props.clearable && <button type="button" disabled={props.empty} onClick={() => choose('')}>Cancella</button>}
       </div>}

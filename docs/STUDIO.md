@@ -64,6 +64,14 @@ Apri con ↓ o il pulsante calendario. Verifica le frecce, Home e Fine, Pagina s
 
 `pnpm check` include `scripts/date-picker.test.mjs`. Dopo la build locale dello Studio esegui `node scripts/check-date-picker.mjs <percorso-playwright>` con Chrome. Verifica entrambi i fondi a 1440 × 960, 390 × 844, 320 × 640 e 568 × 320, fusi diversi, tocco simulato, movimento ridotto, inversione della chiusura, colori forzati e contrasto Disabled. Controlla separatamente la tastiera virtuale, il tocco fisico e la lettura delle date con un lettore di schermo.
 
+## Time Picker
+
+In `#componenti/time-picker` prova i due fondi, le quattro taglie e la larghezza compatta. In Inizio serata digita 2037 e premi Invio. Verifica deve mostrare 20:37. Sostituisci i minuti con 60, prova l’invio e premi Esc nel campo. La bozza non può lasciare in FormData l’orario precedente. Prova anche Cancella, Adesso e Ripristina.
+
+Apri con ↓. Usa frecce, Home e Fine per la riga, Pagina su e giù per gli estremi disponibili. Invio o Spazio scelgono la cella. Passa da Ore a Gruppi e Minuti, poi torna indietro dai comandi superiori. Il focus si sposta indipendentemente dal bordo di selezione. In Turno notturno confronta 23:45 e 00:45. Il gruppo 10–19 delle 00 è bloccato perché 00:15 è escluso e il passo è 15. In Aperitivo controlla il passo di cinque minuti e Adesso senza arrotondamenti.
+
+`pnpm check` include `scripts/time-picker.test.mjs`. Dopo la build locale esegui `node scripts/check-time-picker.mjs <percorso-playwright>` e la prova originale di [Date Picker](#date-picker) per le primitive condivise. Chrome su chiaro e scuro a 1440 × 960, 390 × 844, 320 × 640 e 568 × 320. Verifica il tocco emulato, la riapertura durante la chiusura, il cambio di preferenza del movimento, i colori forzati, il contrasto Disabled e lo scorrimento Brace. Completa con tastiera virtuale, tocco e lettore di schermo su dispositivo reale.
+
 ## Checkbox
 
 In `#componenti/checkbox` confronta le quattro misure e i due fondi. Prova Tab e Spazio, il clic sul testo lungo e l’inversione rapida. In Guarnizioni, Menta è selezionata e Arancia libera. Limone resta selezionato e disabilitato. Verifica senza scelte e senza conferma per distinguere i due messaggi, correggi una scelta alla volta e ripristina. I dati del modulo rimangono nella pagina.
