@@ -20,7 +20,11 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Dal 28 dicembre 2026 in fondo a ogni scheda segui l’ordine dell’indice Componenti. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso Text Input. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
+Il 29 dicembre 2026 il titolare ha approvato l’indice per responsabilità. Azioni e navigazione raccoglie Button, Link, NavigationLink e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Brace e Cursor & Smoke Effect. Fondamenti correlati rimanda a Raggi e bordi, Ombre e Dimensioni, fuori dalla sequenza delle schede.
+
+In fondo a ogni scheda segui l’ordine dell’indice Componenti anche al cambio di gruppo. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso NavigationLink. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
+
+Separa le voci con spaziature e titoli, senza divisori. Conserva i bordi dei controlli e delle anteprime. Per le righe di navigazione usa il minimo Touch con Radius L. Distingui passaggio, pressione e focus da tastiera senza spostare testo e icone a riposo. Mantieni riconoscibile la pagina corrente.
 
 Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano lo stesso Ghost di Componenti. La direzione rimane visibile sopra il nome della destinazione e si può cliccare anche sull’etichetta. In Button il riferimento a Dimensioni dei controlli nei Fondamenti si trova accanto agli esempi di dimensione.
 
