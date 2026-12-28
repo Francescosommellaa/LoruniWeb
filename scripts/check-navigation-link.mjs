@@ -76,6 +76,7 @@ try {
     await content.waitFor()
     assert.equal(await content.getAttribute('aria-description'), 'Già visitato')
     await navigation(page, '.components-link')
+    await navigation(page, '.component-pages a')
     const back = page.locator('.components-link')
     assert.equal(await back.getAttribute('data-variant'), 'ghost')
     assert.equal(await back.locator('canvas').count(), 1)

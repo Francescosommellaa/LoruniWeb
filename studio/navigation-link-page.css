@@ -28,6 +28,9 @@
     center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
 }
 .navigation-preview section:last-child h2 { background: var(--paper); }
+@media (width > 22rem) {
+  .component-guide.navigation-guide dl div { grid-template-columns: 7rem minmax(0, 1fr); }
+}
 @media (max-width: 24rem) {
   .navigation-guide h1 { font: var(--font-brand-display-m); }
 }

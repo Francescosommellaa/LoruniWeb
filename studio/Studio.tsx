@@ -161,15 +161,15 @@ function ComponentNavigation({ current }: { current: typeof componentPages[numbe
       {previous && (
         <div>
           <small id="previous-component">Precedente</small>
-          <Link rel="prev" aria-describedby="previous-component" href={previous.href} icon={ArrowLeft} iconPosition="start"
-            {...(previous.warm && prepare(previous.warm))}>{previous.title}</Link>
+          <NavigationLink rel="prev" aria-describedby="previous-component" href={previous.href} icon={ArrowLeft} iconPosition="start"
+            {...(previous.warm && prepare(previous.warm))}>{previous.title}</NavigationLink>
         </div>
       )}
       {next && (
         <div>
           <small id="next-component">Successivo</small>
-          <Link rel="next" aria-describedby="next-component" href={next.href} icon={ArrowRight}
-            {...(next.warm && prepare(next.warm))}>{next.title}</Link>
+          <NavigationLink rel="next" aria-describedby="next-component" href={next.href} icon={ArrowRight}
+            {...(next.warm && prepare(next.warm))}>{next.title}</NavigationLink>
         </div>
       )}
     </nav>

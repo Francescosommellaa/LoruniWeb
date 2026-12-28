@@ -360,8 +360,6 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
   text-wrap: balance;
 }
 .component-pages [rel="next"] { justify-content: end; }
-.component-pages a:not([data-visited]) { --scia-ink: var(--ink); }
-.component-pages a[data-visited]::before { content: none; }
 strong, code, small { display: block; font: var(--font-ui-label-m); }
 code, small { color: var(--secondary); font: var(--font-ui-body-s); font-variant-numeric: tabular-nums; }
 code { user-select: all; }
@@ -561,7 +559,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   header nav a:hover, .next:hover, .gallery a:hover { color: var(--action); }
   :is(.reader, .navigation-preview) nav a:not([aria-current]):hover, .next:hover { background: var(--veil); }
   .hero-link:hover { background: var(--colori-base-vermilion-100); }
-  .component-pages a:hover { color: var(--action); }
+  .component-pages a:hover { color: var(--action); background: var(--veil); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .indicator.moving { transition: transform 400ms ease-in-out; }

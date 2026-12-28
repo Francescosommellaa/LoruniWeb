@@ -20,7 +20,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Dal 28 dicembre 2026 in fondo a ogni scheda segui l’ordine dell’indice Componenti. A sinistra trovi la scheda precedente e a destra la successiva. Da Link puoi tornare a Button o proseguire verso Text Input. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
+Dal 28 dicembre 2026 in fondo a ogni scheda segui l’ordine dell’indice Componenti. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso Text Input. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
 
 Il fondo della scheda è riservato ai componenti. Precedente e Successivo indicano la direzione sopra il nome della destinazione. In Button il riferimento a Dimensioni dei controlli nei Fondamenti si trova accanto agli esempi di dimensione.
 
