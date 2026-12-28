@@ -79,6 +79,7 @@ export function animateCursor(host: HTMLElement) {
     cancel()
     gesture = next as Gesture
     if (current === cursorAssets[gesture]) return
+    let progress = 0
     const from = visible
     const to = still(gesture)
     const start = performance.now()
@@ -93,7 +94,9 @@ export function animateCursor(host: HTMLElement) {
       tick = requestAnimationFrame(step)
       if (pending) return
       // Prepare for the next paint, allowing half a 60 Hz frame for decoding.
-      const t = easeInOut(Math.min(1, (elapsed + 8) / duration))
+      // A late paint can skip the entire cross-fade. Limit each advance from
+      // the last decoded frame, keeping the original deadline and easing.
+      const t = Math.min(progress + 0.4, easeInOut(Math.min(1, (elapsed + 8) / duration)))
       const weights = from.map((w, i) => w + (to[i] - w) * t)
       const image = new Image()
       const url = URL.createObjectURL(draw(weights))
@@ -103,6 +106,7 @@ export function animateCursor(host: HTMLElement) {
         if (pending !== url) return
         pending = ''
         if (current.startsWith('blob:')) URL.revokeObjectURL(current)
+        progress = t
         visible = weights
         current = url
         show()
