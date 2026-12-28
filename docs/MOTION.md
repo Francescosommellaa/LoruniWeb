@@ -11,6 +11,12 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
+### Nebbia
+
+Il 28 dicembre 2026 il titolare ha richiesto la selezione nativa con un velo Vermilion. Seguire i frammenti di testo selezionati su ogni riga. Durante il trascinamento il bordo più sfumato accompagna l’estremo mobile della selezione anche quando supera il punto di partenza. Al rilascio o annullamento svanisce solo la sfumatura in movimento. Quando la selezione si chiude, togliere il velo.
+
+Non cambiare la selezione, il focus, gli appunti o i gesti del browser. Un trascinamento iniziato sul testo non avvia il fumo. Lo sfondo conserva il gesto esistente. Con la tastiera o il movimento ridotto mostrare il velo stabile. Lasciare la selezione di sistema in colori forzati e quella nativa nei campi di modifica. Provare anche scorrimento, ridimensionamento e cambio della preferenza durante il gesto.
+
 ### Scia
 
 Il 28 dicembre 2026 il titolare ha richiesto una sottolineatura Vermilion condivisa e la rimozione del rialzo. Al passaggio o al focus visibile il tratto avanza da sinistra a destra. Una breve sfocatura accompagna il fronte, si dissolve prima dell’arrivo e lascia una linea nitida. All’uscita il tratto rientra verso sinistra. Se il gesto si inverte, proseguire dalla posizione visibile. Non sfocare testo e icone.
