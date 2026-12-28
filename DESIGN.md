@@ -37,7 +37,7 @@ Il sito e lo Studio condividono `src/components/Brace.css`. Per una regione inte
 
 Il 28 dicembre 2026 il titolare ha scelto Nebbia per la selezione del testo nel sito e nello Studio. Il velo semitrasparente usa Brand Accent (Vermilion 500) ed è più intenso su fondo scuro. I bordi sono morbidi anche a riposo. I caratteri restano nitidi. La selezione, le maniglie touch e la copia appartengono al browser. Vedi [Movimento](docs/MOTION.md#nebbia).
 
-Per la rifinitura del 28 dicembre usa Radius M e una sfocatura di 1,5 px sul velo, con intensità del 32% su chiaro e del 44% su scuro. In Brace limita il colore all’area interna visibile, compresi gli angoli. Mantieni liberi bordo e barra di scorrimento.
+Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo di 0,75 px. L’opacità stabile è del 20% su chiaro e del 28% su scuro. Mantieni una sola intensità anche tra righe ravvicinate e frammenti contigui. In Brace limita il colore all’area interna visibile, compresi gli angoli. Mantieni liberi bordo e barra di scorrimento.
 
 ## Link già visitati
 

@@ -77,7 +77,7 @@ async function test(page, area, text, axis, dark = false) {
     const s = getComputedStyle(el)
     return [s.backgroundColor, s.borderRadius, s.filter, Number(s.opacity)]
   })
-  assert.deepEqual(style, ['rgb(231, 69, 29)', '8px', 'blur(1.5px)', dark ? 0.44 : 0.32])
+  assert.deepEqual(style, ['rgb(231, 69, 29)', '8px', 'blur(0.75px)', dark ? 0.28 : 0.20])
   console.log(axis, dark ? 'scuro' : 'chiaro', 'ritaglio, uscita e rientro OK', style)
 }
 

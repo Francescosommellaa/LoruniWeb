@@ -27,7 +27,9 @@ Non intercettare rotella, tasti o tocco. Non aggiungere inerzia, ritardi o anima
 
 In una regione Brace ritaglia per ogni riga sia il velo sia il fronte sfumato. Segui lo scorrimento verticale e orizzontale anche durante il trascinamento. Conserva la selezione nativa quando il testo esce dal riquadro e ridisegna il velo al rientro. Il testo selezionato fuori dal riquadro mantiene il proprio velo indipendente.
 
-Il 28 dicembre 2026 il titolare ha richiesto la selezione nativa con un velo Vermilion. Seguire i frammenti di testo selezionati su ogni riga. Durante il trascinamento il bordo più sfumato accompagna l’estremo mobile della selezione anche quando supera il punto di partenza. Al rilascio o annullamento svanisce solo la sfumatura in movimento. Quando la selezione si chiude, togliere il velo.
+Il 28 dicembre 2026 il titolare ha richiesto la selezione nativa con un velo Vermilion più leggero. Unire i frammenti contigui sulla stessa riga e contenere il velo entro l’interlinea, anche nei titoli in Instrument Serif. Applicare la sfocatura solo al colore, lasciando nitidi i caratteri.
+
+Durante il trascinamento sfumare soltanto il lato esterno dell’estremo mobile, anche quando supera il punto di partenza. Al rilascio o annullamento dissolvere la sfumatura in 180 ms. Rimane il solo velo stabile, identico alla selezione da tastiera. Quando la selezione si chiude, togliere il velo.
 
 Non cambiare la selezione, il focus, gli appunti o i gesti del browser. Un trascinamento iniziato sul testo non avvia il fumo. Lo sfondo conserva il gesto esistente. Con la tastiera o il movimento ridotto mostrare il velo stabile. Lasciare la selezione di sistema in colori forzati e quella nativa nei campi di modifica. Provare anche scorrimento, ridimensionamento e cambio della preferenza durante il gesto.
 
