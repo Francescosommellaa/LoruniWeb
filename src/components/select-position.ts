@@ -69,7 +69,10 @@ export function positionSelect(trigger: HTMLElement, menu: HTMLElement) {
     const list = menu.querySelector<HTMLElement>('.brace-window')
     const row = list?.querySelector<HTMLElement>('[role="option"]') ?? list?.querySelector<HTMLElement>('.floating-caption')
     if (!list || !row || list.clientHeight >= row.offsetHeight || !menu.matches(':popover-open')) return
-    trigger.scrollIntoView({ block: menu.hasAttribute('data-above') ? 'end' : 'start', behavior: 'instant' })
+    // The focused input reserves scroll margin for the returning navigation.
+    // Align its same-sized surface so that margin cannot displace the popup.
+    const surface = trigger.closest('.loruni-select') ?? trigger
+    surface.scrollIntoView({ block: menu.hasAttribute('data-above') ? 'end' : 'start', behavior: 'instant' })
     place()
   }
   fit()
