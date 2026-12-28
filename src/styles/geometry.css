@@ -6,6 +6,7 @@
   --radius-large: var(--dimensions-radius-xl);
   --radius-card: var(--dimensions-radius-xl);
   --radius-card-inner: calc(var(--radius-card) - var(--dimensions-border-default));
+  --radius-indicator: calc(var(--dimensions-radius-m) - var(--dimensions-border-strong));
 }
 
 :where(.control-surface, .navigation-link, .text-input, .loruni-textarea, [data-control-height]) {
