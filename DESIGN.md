@@ -188,6 +188,24 @@ Prova [Assistita nello Studio](docs/STUDIO.md#combobox). Testo libero, selezione
 
 Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le scelte abilitate. Tab raggiunge i comandi e prosegue fuori dal campo. Esc e uscita chiudono senza perdere scelte. Vedi [prove nello Studio](docs/STUDIO.md#multiselect).
 
+## Checkbox Elastica
+
+28 dicembre 2026 · Scelta del titolare. L’indicatore quadrato ha un raggio dedicato di 6 px alla base di 16 px. L’export Figma passa da S a M. In `geometry.css` il token condiviso `--radius-indicator` sottrae Border Strong a Radius M. Il bordo interno e Impulso Soft seguono il profilo. Le aree interattive usano Control Height, con minimo Touch su puntatori grossolani.
+
+| size | Quadrato | Area minima con mouse |
+| --- | ---: | ---: |
+| compact | Icon S · 16 px | 32 px |
+| default (iniziale) | Icon M · 20 px | 40 px |
+| touch | Icon L · 24 px | 48 px |
+| large | Icon L · 24 px | 56 px |
+
+- Usa `label` per il nome visibile. L’intera riga attiva l’input nativo. Il quadrato resta allineato alla prima riga del testo. `surface` sceglie light o dark. Fondo neutro a riposo, scuro con segno chiaro quando selezionato o parziale.
+- Scegli `checked` con `onCheckedChange(boolean)` oppure `defaultChecked`. `indeterminate` controlla la proprietà nativa e il trattino. Il valore booleano determina invio e obbligatorietà. Il chiamante aggiorna le proprietà controllate anche al reset.
+- `name`, `value`, `form`, `required`, `disabled`, `ref`, attributi ARIA ed eventi raggiungono l’input. Field associa `description` ed `errorMessage`. `invalid` blocca la validazione nativa anche con la casella spuntata.
+- Per la selezione collettiva conta solo le opzioni abilitate. A zero scelte lascia vuoto, con parte delle scelte mostra il trattino, con tutte mostra la spunta. A lista utile vuota disabilita il comando. Conserva le opzioni bloccate. Valida il gruppo sul fieldset, separatamente da ciascun required.
+
+Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUDIO.md#checkbox).
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

@@ -149,3 +149,25 @@ test('MultiSelect deduplica le chiavi tra gruppi e conserva i valori fuori pagin
     assert.match(html, /aria-label="Ciliegia" aria-disabled="true"/)
   }
 })
+
+test('Checkbox conserva il campo nativo, le associazioni e il confine dei comandi', async t => {
+  const { audit } = await import('./control-audit.mjs')
+  for (const source of ['<Button><Checkbox/></Button>', '<Link href="/"><Checkbox/></Link>']) {
+    assert.ok(audit({ 'view.tsx': source }).length, source)
+  }
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { Checkbox } = await vite.ssrLoadModule('/src/components/Checkbox.tsx')
+  const html = renderToStaticMarkup(element(Checkbox, {
+    id: 'ice', label: 'Ghiaccio', description: 'A cubetti', 'aria-describedby': 'extra',
+    name: 'ice', value: 'yes', form: 'drink', defaultChecked: true, disabled: true, required: true,
+    invalid: true, errorMessage: 'Scelta non disponibile.',
+  }))
+  const input = html.match(/<input [^>]+>/)[0]
+  for (const attr of ['type="checkbox"', 'name="ice"', 'value="yes"', 'form="drink"', 'checked=""',
+    'disabled=""', 'required=""', 'aria-invalid="true"', 'aria-describedby="extra ice-hint ice-status"']) {
+    assert.ok(input.includes(attr), attr)
+  }
+  assert.match(html, /<label [^>]*for="ice"/)
+  assert.match(html, /Scelta non disponibile\./)
+})

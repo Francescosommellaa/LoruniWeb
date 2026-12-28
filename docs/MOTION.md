@@ -21,6 +21,10 @@ Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distan
 
 Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
 
+### Checkbox Elastica
+
+28 dicembre 2026 · L’etichetta e l’area di attivazione restano ferme. Durante la pressione il quadrato si comprime al 91%. Al cambio visibile in entrambe le direzioni riparte dalla scala corrente, raggiunge il 76%, supera la misura al 111% e si assesta al 100% in 340 ms. La spunta e il trattino compaiono dentro il quadrato. Una nuova pressione interrompe il rimbalzo. Impulso Soft rimane sull’input nativo. Nessun rimbalzo al montaggio o al ripristino delle preferenze. Con movimento ridotto mostra subito il risultato.
+
 ### Brace
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Presa nativa, indicatore e scia, sia neutra sia percorsa, passano insieme da 3 a 6 px (un quarto e metà di Spacing 12). Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.
