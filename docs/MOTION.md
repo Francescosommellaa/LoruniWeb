@@ -23,6 +23,8 @@ Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una pr
 
 Sulla pagina e nelle regioni interne, traccia e indicatore arrivano fino al bordo destro per lo scorrimento verticale e al bordo inferiore per quello orizzontale. La barra si allarga verso sinistra o verso l’alto e torna a riposo mantenendo fermo il bordo esterno. Compensa la variazione nello spazio interno dei contenuti. Il quarto pixel dal bordo non attiva la barra a riposo. Dopo l’espansione anche il sesto pixel consente il trascinamento. Nelle cornici arrotondate riserva a ogni estremità il raggio interno prima di calcolare la corsa. Sulla pagina usa la corsa intera. Arrotonda le due estremità esterne della traccia con Radius Full. La parte percorsa e quella neutra mantengono il profilo semicircolare anche durante il cambio di spessore.
 
+L’indicatore arrotondato poggia direttamente sulla traccia. Mantieni entrambe le giunzioni continue, senza bordi del colore di fondo tra le parti, anche durante il trascinamento.
+
 Non intercettare rotella, tasti o tocco. Non aggiungere inerzia, ritardi o animazioni di posizione. In colori forzati usa la barra di sistema. Se il browser espone solo i colori della barra, mantieni i colori di indicatore e traccia. Le barre a scomparsa seguono le preferenze del dispositivo.
 
 ### Nebbia
