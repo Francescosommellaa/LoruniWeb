@@ -287,6 +287,12 @@ Usa `value` con `onValueChange` oppure `defaultValue`. `onValueCommit` conferma 
 
 Per **entrambi gli slider** in Disabled usa la palette dello Switch. La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, attenua testo e valore. Niente ombre o risposta alla pressione. Confronta nel primo gruppo di esempi a parità di posizione su entrambi i fondi.
 
+## File Upload
+
+28 dicembre 2026 · Il titolare ha approvato **Superficie** (campo e lista), **Deposito** (rilascio esteso) e **Raccolta** (griglia) solo come simulazione in Studio con contratto di sicurezza. Riusa Field, le superfici di Select, Button, Impulso Soft, il rimbalzo elastico e Brace sui due fondi. Disabled accanto all’esempio disponibile. Al limite mantieni la rimozione. Il deposito ha sempre un’alternativa da tastiera.
+
+I file locali restano Selezionati, senza invio, anteprima, progresso o approvazione. Solo i campioni dichiarati possono mostrare gli stati successivi. La fine del trasferimento porta a Verifica. Solo dopo esito positivo si vede l’anteprima di esempio. Nessun PDF reale senza CDR. Vedi [contratto e condizioni per la produzione](docs/FILE-UPLOAD.md).
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

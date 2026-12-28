@@ -102,6 +102,12 @@ Apri `#componenti/range-slider` dopo Slider. Confronta Default e Non disponibile
 
 Dopo la build esegui `node scripts/check-range-slider.mjs <percorso-playwright>` e ripeti `check-slider.mjs`, `check-disabled-colors.mjs` e `check-switch.mjs`. Chrome su chiaro e scuro a 1440, 390 e 320 px controlla posizione, inversione, coincidenza, focus, form, movimento ridotto e colori forzati. Tocco emulato. Completa con tocco fisico e lettore di schermo su dispositivo.
 
+## File Upload
+
+Il 28 dicembre 2026 il titolare ha autorizzato la simulazione e il [contratto di sicurezza](FILE-UPLOAD.md). In `#componenti/file-upload` confronta Superficie, Deposito e Raccolta su entrambi i fondi. Prova Controlla a vuoto, aggiungi due immagini e rimuovine una. Trascina un file fuori e dentro Deposito. In Raccolta completa Aurora, riprova Alba e annulla. Verifica che il PDF rifiutato non si possa aprire né ritentare.
+
+Dopo `pnpm studio:deploy` (sola verifica locale) esegui `node scripts/check-file-upload.mjs <percorso-playwright>` con Chrome. Prova i due fondi a 1440 × 940, 390 × 844 e 320 × 740, tocco emulato e movimento ridotto a 320. Il test di policy è incluso in `pnpm check`. Verifica separatamente dispositivo fisico e lettore di schermo. Nessun test client certifica il server.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.

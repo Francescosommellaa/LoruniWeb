@@ -1,0 +1,123 @@
+[data-upload] { min-width: 0; }
+[data-upload]:not([data-full]) { width: min(100%, 20rem); }
+.upload-caption { font: var(--font-ui-label-m); }
+.upload-trigger > * { pointer-events: none; }
+.upload-trigger .elastic-indicator {
+  margin: 0;
+  place-items: center;
+}
+.upload-control .upload-trigger {
+  height: auto;
+  min-height: var(--height);
+  justify-content: flex-start;
+  color: var(--field-ink);
+}
+.upload-trigger:disabled { color: var(--disabled-ink); }
+.upload-trigger[aria-disabled]:enabled { cursor: not-allowed; }
+.upload-count {
+  margin-inline-start: auto;
+  font: var(--font-ui-label-s);
+  white-space: nowrap;
+}
+[data-upload="deposito"] .upload-trigger {
+  display: grid;
+  justify-items: center;
+  justify-content: center;
+  align-content: center;
+  min-height: calc(3 * var(--height));
+  padding: var(--dimensions-spacing-16);
+  border-style: dashed;
+  border-color: var(--field-status, var(--field-hover));
+  text-align: center;
+}
+[data-upload="deposito"] .upload-trigger:enabled:hover {
+  border-color: var(--field-status, var(--field-ink));
+}
+.upload-alternative, [data-upload="deposito"] .upload-count {
+  margin: 0;
+  font: var(--font-ui-body-s);
+  color: var(--field-secondary);
+}
+.upload-control .upload-trigger[data-drag]:enabled {
+  border-color: var(--field-status, var(--colori-semantici-brand-accent));
+  box-shadow: var(--effect-shadow-low);
+  background: color-mix(in srgb, var(--field-fill) 90%, var(--colori-semantici-brand-accent));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .upload-trigger:enabled:not([aria-disabled]):active .elastic-indicator {
+    animation: none;
+    scale: var(--elastic-press);
+  }
+  .upload-trigger[data-drag] .elastic-indicator { scale: var(--elastic-peak); }
+}
+.upload-results:empty { display: none; }
+.upload-results ul {
+  --pad: var(--dimensions-spacing-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 23rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  padding: var(--dimensions-spacing-4);
+  margin: calc(-1 * var(--dimensions-spacing-4));
+  gap: var(--pad);
+}
+.upload-results li {
+  display: flex;
+  align-items: center;
+  gap: var(--pad);
+  padding: var(--pad);
+  border-radius: var(--radius-card);
+  background: var(--field-fill);
+  min-width: 0;
+}
+.upload-results li > svg { flex: none; width: var(--dimensions-icon-m); }
+.upload-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--dimensions-spacing-2);
+  color: var(--field-secondary);
+}
+.upload-info strong { color: var(--field-ink); font: var(--font-ui-label-m); }
+.upload-info progress { width: 100%; height: var(--dimensions-spacing-8); }
+.upload-stage, .upload-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-4);
+}
+.upload-stage svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
+[data-stage="Approvato"] .upload-stage { color: var(--field-success); }
+:is([data-stage="Errore"],[data-stage="Rifiutato"]) .upload-stage { color: var(--field-error); }
+[data-upload="raccolta"] ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  max-height: 32rem;
+}
+[data-upload="raccolta"] li {
+  align-items: stretch;
+  flex-direction: column;
+  box-shadow: var(--effect-shadow-low);
+}
+[data-upload="raccolta"] li > svg {
+  align-self: center;
+  height: 5rem;
+  width: var(--dimensions-icon-l);
+  color: var(--field-secondary);
+}
+.upload-actions { justify-content: flex-end; }
+.upload-preview {
+  width: 3rem;
+  height: 3rem;
+  border-radius: calc(var(--radius-card) - var(--pad));
+  background: var(--gradient-gradients-linear-1);
+}
+[data-upload="raccolta"] .upload-preview { width: 100%; height: 5rem; }
+.upload-preview[data-art="sole"] { background: var(--gradient-gradients-radial-1); }
+.upload-preview[data-art="aurora"] { background: var(--gradient-gradients-linear-2); }
+@media (forced-colors: active) {
+  .upload-results li { border: 1px solid CanvasText; }
+  .upload-trigger[data-drag] { outline: 2px solid Highlight; }
+  .upload-trigger:disabled { color: GrayText; }
+}
