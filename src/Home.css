@@ -2,29 +2,34 @@
 html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 
 .loruni-bar {
-  --line: color-mix(in srgb, var(--colori-semantici-brand-light) 42%, transparent);
   background: var(--colori-semantici-brand-dominant);
   color: var(--colori-semantici-brand-light);
   font: var(--font-ui-body-m);
 }
 
-.loruni-bar svg {
+.loruni-bar[data-cursor] { overflow: clip; }
+.loruni-bar svg:not(.cursor-optics, .loruni-button svg) {
   flex: none;
   stroke-width: 1.5;
   width: var(--dimensions-icon-m);
   height: var(--dimensions-icon-m);
 }
 
-.loruni-bar main section[id] { scroll-margin-top: 0; }
+.loruni-bar main section[id] { position: relative; scroll-margin-top: 0; }
+.loruni-bar main > :has(> .smoke-field) { touch-action: pan-y pinch-zoom; }
+.bar-intro { position: relative; align-self: flex-start; max-width: 100%; }
+.bar-photos, .loruni-bar .loruni-button { user-select: none; }
+.loruni-bar #cocktail .bar-tastes { position: relative; z-index: 1; }
+.loruni-bar .loruni-button:focus-visible { outline-color: var(--colori-semantici-brand-light); }
+.loruni-bar #cocktail .loruni-button:focus-visible { outline-color: var(--colori-semantici-ui-action-primary); }
 .bar-opening { position: relative; }
 .bar-header,
 .bar-header nav,
-.bar-header a,
+.bar-header a:not(.loruni-button),
 .bar-gallery,
 .bar-count,
 .bar-scroll,
 .bar-label,
-.bar-cta,
 .bar-link {
   display: flex;
   align-items: center;
@@ -54,16 +59,7 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   pointer-events: none;
 }
 .bar-indicator[data-visible=true] { opacity: 1; }
-.bar-contact {
-  gap: var(--dimensions-spacing-24);
-  padding: var(--dimensions-spacing-12) var(--dimensions-spacing-20);
-  border: var(--dimensions-border-default) solid var(--line);
-  border-radius: var(--dimensions-radius-full);
-  background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 18%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-.bar-toggle { display: none; }
+.bar-header .bar-toggle { display: none; }
 .bar-hero {
   isolation: isolate;
   position: relative;
@@ -129,16 +125,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .loruni-bar h1 > * { display: block; }
 .loruni-bar h1 em span { color: var(--colori-semantici-brand-accent); }
 
-.bar-cta {
-  gap: var(--dimensions-spacing-40);
-  padding: var(--dimensions-spacing-16) var(--dimensions-spacing-24);
-  width: fit-content;
-  font: var(--font-ui-label-l);
-  background: var(--colori-semantici-brand-light);
-  color: var(--colori-semantici-brand-dominant);
-  border-radius: var(--dimensions-radius-full);
-}
-
 .bar-scroll,
 .bar-gallery {
   position: absolute;
@@ -156,24 +142,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 
 .bar-track { width: clamp(var(--dimensions-spacing-64), 7vw, 7.5rem); height: var(--dimensions-border-strong); background: color-mix(in srgb, var(--colori-semantici-brand-light) 28%, transparent); }
 .bar-track span { display: block; height: 100%; transform-origin: left; background: var(--colori-semantici-brand-accent); }
-
-.bar-gallery button,
-.bar-top {
-  display: grid;
-  place-items: center;
-  width: var(--dimensions-control-height-touch);
-  height: var(--dimensions-control-height-touch);
-  border: var(--dimensions-border-default) solid var(--line);
-  border-radius: var(--dimensions-radius-full);
-}
-
-.bar-toggle svg, .bar-top svg, .bar-profile svg { width: var(--dimensions-icon-l); height: var(--dimensions-icon-l); }
-.bar-gallery button:hover,
-.bar-contact:hover,
-.bar-top:hover {
-  background: var(--colori-semantici-brand-light);
-  color: var(--colori-semantici-brand-dominant);
-}
 
 .loruni-bar h2 {
   font: var(--font-brand-display-l);
@@ -220,17 +188,21 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .bar-profile { border-top: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-dominant) 25%, transparent); }
 .bar-profile:last-child { border-bottom: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-dominant) 25%, transparent); }
 .bar-profile h3 { font: var(--font-brand-heading-l); }
-.bar-profile button {
-  display: flex;
-  gap: var(--dimensions-spacing-24);
-  width: 100%;
-  align-items: center;
-  padding-block: var(--dimensions-spacing-20);
+.bar-profile .loruni-button[data-size] {
+  --gap-button: var(--dimensions-spacing-24);
+  font: inherit;
+  padding: var(--dimensions-spacing-20) 0;
   text-align: left;
 }
-
-.bar-profile button span { font: var(--font-ui-caption); }
-.bar-profile button svg { margin-left: auto; }
+.bar-profile .button-content { width: 100%; }
+.bar-profile button::after {
+  content: attr(data-index) / "";
+  grid-area: 1 / 1;
+  justify-self: start;
+  font: var(--font-ui-caption);
+}
+.bar-profile .button-label { margin-left: var(--dimensions-spacing-48); }
+.bar-profile .button-glyph { margin: 0 var(--dimensions-spacing-8) 0 auto; }
 .bar-profile button[aria-expanded=true] { color: var(--colori-semantici-ui-action-primary); }
 .bar-profile button[aria-expanded=true] svg path:last-child { transform: scaleY(0); }
 .bar-profile svg path { transform-origin: center; }
@@ -252,9 +224,14 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .loruni-bar #contatti img { width: var(--dimensions-spacing-48); }
 .loruni-bar #contatti h2 { font: var(--font-brand-display-xl); }
 .loruni-bar #contatti .bar-link { font: var(--font-ui-heading-m); }
-.bar-top { position: absolute; bottom: var(--dimensions-spacing-32); right: var(--page-gutter); }
+.loruni-bar .bar-top { position: absolute; bottom: var(--dimensions-spacing-32); right: var(--page-gutter); }
 .loruni-bar .site-footer { background: var(--colori-semantici-brand-dominant); }
 .loruni-bar .footer-brand { width: 9rem; }
+
+/* Cancel transitions even before the next matchMedia change event reaches React. */
+@media (prefers-reduced-motion: reduce) {
+  .loruni-bar * { transition-property: none; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .bar-indicator { transition: opacity 160ms ease-in-out; }
@@ -273,14 +250,10 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .bar-detail img[aria-hidden=true] { filter: blur(5px); transform: scale(1.04); }
   .bar-description { transition: grid-template-rows 360ms ease-in-out, padding-bottom 360ms ease-in-out, opacity 290ms ease-in-out; }
   .bar-profile svg path, .bar-track span { transition: transform 380ms ease-in-out; }
-  .bar-cta, .bar-contact, .bar-gallery button, .bar-top, .bar-profile button {
-    transition: color 250ms ease-in-out, background-color 250ms ease-in-out;
-  }
-  .bar-cta svg, .bar-contact svg, .bar-link svg, .bar-scroll svg, .bar-top svg, .bar-gallery svg {
+  .bar-link svg, .bar-scroll svg, .bar-top svg, .bar-gallery svg {
     transition: transform 320ms ease-in-out;
   }
-  .bar-cta:is(:hover, :focus-visible) svg { transform: translate(3px, 3px); }
-  .bar-contact:is(:hover, :focus-visible) svg, #contatti .bar-link:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+  #contatti .bar-link:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
   #bar .bar-link:is(:hover, :focus-visible) svg, .bar-scroll:is(:hover, :focus-visible) svg { transform: translateY(3px); }
   .bar-top:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
   .bar-gallery button:first-of-type:is(:hover, :focus-visible) svg { transform: translateX(-3px); }
@@ -296,15 +269,7 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 }
 
 @media (max-width: 699px) {
-  .bar-toggle {
-    display: grid;
-    width: var(--dimensions-control-height-touch);
-    height: var(--dimensions-control-height-touch);
-    place-items: center;
-    border-radius: var(--dimensions-radius-full);
-    background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 56%, transparent);
-    border: var(--dimensions-border-default) solid var(--line);
-  }
+  .bar-header .bar-toggle { display: grid; }
   .bar-header nav {
     position: absolute;
     inset: calc(100% - var(--dimensions-spacing-8)) var(--page-gutter) auto;
@@ -346,7 +311,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .loruni-bar h2, .loruni-bar #contatti h2 { font: var(--font-brand-heading-l); }
   .bar-label::before { width: var(--dimensions-spacing-32); }
   .loruni-bar h1 { font: var(--font-brand-display-m); margin-block: var(--dimensions-spacing-16) var(--dimensions-spacing-32); }
-  .bar-cta { font: var(--font-ui-label-m); padding: var(--dimensions-spacing-16) var(--dimensions-spacing-20); gap: var(--dimensions-spacing-24); }
   .bar-scroll, .bar-gallery { bottom: var(--dimensions-spacing-24); min-height: var(--dimensions-control-height-touch); }
   .bar-gallery { gap: var(--dimensions-spacing-8); }
   .bar-count { font: var(--font-ui-caption); gap: var(--dimensions-spacing-8); margin-right: var(--dimensions-spacing-8); }
@@ -355,7 +319,7 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .loruni-bar #bar { gap: var(--dimensions-spacing-40); }
   .bar-friends { aspect-ratio: 1.1; }
   .bar-detail { width: 100%; aspect-ratio: 1.2; }
-  .bar-top { position: static; margin-top: var(--dimensions-spacing-16); }
+  .loruni-bar .bar-top { position: static; margin-top: var(--dimensions-spacing-16); }
   .loruni-bar .site-footer { flex-direction: column; gap: var(--dimensions-spacing-16); }
   .loruni-bar .footer-links { justify-content: center; }
 }

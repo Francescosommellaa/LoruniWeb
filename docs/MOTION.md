@@ -31,7 +31,7 @@ Nello Studio la spunta conferma il completamento del passaggio simulato in antep
 
 ### Cursor e SmokeEffect nello Studio
 
-Il 28 dicembre 2026, dopo il confronto fra tre prove, il titolare ha chiesto di concentrarsi su una sola. Nello Studio resta Vortice. La scelta per il sito resta aperta.
+Il 28 dicembre 2026, dopo il confronto fra tre prove, il titolare ha chiesto di concentrarsi su una sola. Nello Studio resta Vortice. La successiva adozione nella landing è descritta sotto.
 
 Il browser muove Cursor dal primo gesto. Il centro degli SVG di 32 px resta sul punto del mouse (16, 16). L’anello si apre sul comando e si stringe alla pressione. Lasciare sempre disponibile il puntatore di sistema fin dal caricamento delle immagini. Non nasconderlo e non sostituirlo con un elemento aggiornato da JavaScript.
 
@@ -50,6 +50,8 @@ Con movimento ridotto o colori forzati escludere entrambi gli effetti. Verificar
 Il 28 dicembre 2026 il titolare ha rimosso le regolazioni, il confronto e i campioni separati. Alla scena seguono direttamente le nove anteprime. Conservare il fumo bianco sui fondi scuri e usare un grigio neutro leggero su Chiaro per rendere leggibile il gesto. Mantenere intensità 80%, sfocatura 3 px, diffusione 100% e dissolvenza 850 ms.
 
 ### Home e pagine del sito
+
+Il 28 dicembre 2026 il titolare ha richiesto Cursor, SmokeEffect e Button sulla landing. Usare la lente con puntatore fine e fumo al trascinamento nelle sezioni della home, grigio sul fondo chiaro. Escludere l’avvio della scia dai comandi, garantire scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati fermano lente e fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
 
 La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
 

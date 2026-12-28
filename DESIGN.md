@@ -23,8 +23,9 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 ## Button
 
-Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il sito non lo importa. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.
+Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il 28 dicembre 2026 il titolare ne ha richiesto l’adozione nella landing. Usare Button per menu, galleria e gusti. Conservare le ancore per navigare, il comando delle preferenze e i pulsanti del consenso. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.
 
+- Nella landing `ButtonAnchor` condivide aspetto e onda con `Button`. Contattaci, Esplora i cocktail e Torna in alto restano ancore native, con focus e cronologia del browser.
 - Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px, raggio M. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
 - Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro, Ghost un fondo trasparente e Link testo Earth sottolineato. Link attiva un comando. Per navigare usare un collegamento. Danger è esclusa.
 - Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. Gli altri pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).

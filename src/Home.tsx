@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
+import { Button, ButtonAnchor } from './components/Button'
+import { Cursor } from './components/cursor/Cursor'
+import { SmokeEffect } from './components/cursor/SmokeEffect'
 import { SiteFooter } from './components/SiteFooter'
 import { useReducedMotionPreference } from './components/MotionProvider'
 import { gsap, useGSAP } from './lib/gsap'
@@ -70,16 +73,18 @@ function Navigation() {
       <a href="#inizio" onClick={() => setOpen(false)}>
         <Brand variant="wordmark" tone="paper" />
       </a>
-      <button
+      <Button
         ref={toggle}
         className="bar-toggle"
+        size="large"
+        variant="secondary"
+        icon={open ? <X /> : <Menu />}
+        iconPosition="only"
         aria-label={open ? 'Chiudi menu' : 'Apri menu'}
         aria-controls="bar-nav"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-      >
-        {open ? <X /> : <Menu />}
-      </button>
+      />
       <nav
         id="bar-nav" aria-label="Navigazione principale" data-open={open}
         onClick={() => setOpen(false)}
@@ -93,7 +98,8 @@ function Navigation() {
       >
         <a href="#bar">Il bar</a>
         <a href="#cocktail">I cocktail</a>
-        <a className="bar-contact" href="#contatti">Contattaci <ArrowUpRight /></a>
+        <ButtonAnchor className="bar-contact" href="#contatti" variant="secondary"
+          icon={<ArrowUpRight />} iconPosition="end">Contattaci</ButtonAnchor>
         <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
       </nav>
     </header>
@@ -129,8 +135,10 @@ function Gallery() {
           <span className="sr-only"> di </span>0{count}
           <span className="sr-only">. {profiles[current].alt}</span>
         </span>
-        <button aria-label="Foto precedente" onClick={() => move(-1)}><ArrowLeft /></button>
-        <button aria-label="Foto successiva" onClick={() => move(1)}><ArrowRight /></button>
+        <Button size="large" variant="secondary" icon={<ArrowLeft />} iconPosition="only"
+          aria-label="Foto precedente" onClick={() => move(-1)} />
+        <Button size="large" icon={<ArrowRight />} iconPosition="only"
+          aria-label="Foto successiva" onClick={() => move(1)} />
       </div>
     </>
   )
@@ -148,14 +156,19 @@ function Cocktails() {
         {profiles.map(({ name, copy }, index) => (
           <div className="bar-profile" key={name}>
             <h3>
-              <button
+              <Button
+                size="large"
+                variant="ghost"
+                fullWidth
+                icon={<Plus />}
+                iconPosition="end"
+                data-index={String(index + 1).padStart(2, '0')}
                 aria-expanded={active === index}
                 aria-controls={`gusto-${index}`}
                 onClick={() => setActive(active === index ? null : index)}
               >
-                <span aria-hidden="true">0{index + 1}</span>{name}
-                <Plus />
-              </button>
+                {name}
+              </Button>
             </h3>
             <div className="bar-description" id={`gusto-${index}`} inert={active !== index}>
               <p className="bar-copy">{copy}</p>
@@ -165,9 +178,10 @@ function Cocktails() {
       </div>
       <div className="bar-detail">
         {profiles.map(({ photo, alt }, index) => (
-          <img key={photo} src={`/home/${photo}.webp`} alt={alt} aria-hidden={index !== (active ?? 1)} />
+          <img key={photo} src={`/home/${photo}.webp`} alt={alt} draggable={false} aria-hidden={index !== (active ?? 1)} />
         ))}
       </div>
+      <SmokeEffect lightSurface />
     </section>
   )
 }
@@ -192,12 +206,13 @@ export default function Home() {
   }, { scope: root, dependencies: [reduced], revertOnUpdate: true })
 
   return (
-    <div className="loruni-bar" ref={root} id="inizio">
+    <Cursor className="loruni-bar" ref={root} id="inizio" enabled={!reduced}>
       <a className="skip-link" href="#main">Vai al contenuto</a>
       <div className="bar-opening">
         <Navigation />
         <main id="main" tabIndex={-1}>
           <div className="bar-hero">
+            <SmokeEffect />
             <div className="bar-intro">
               <p className="bar-label" data-enter>Loruni Cocktail Bar</p>
               <h1>
@@ -205,7 +220,8 @@ export default function Home() {
                 <em data-enter>Serate leggere<span>.</span></em>
               </h1>
               <div data-enter>
-                <a className="bar-cta" href="#cocktail">Esplora i cocktail <ArrowDownRight /></a>
+                <ButtonAnchor className="bar-cta" href="#cocktail" variant="primary"
+                  icon={<ArrowDownRight />} iconPosition="end">Esplora i cocktail</ButtonAnchor>
               </div>
             </div>
             <div className="bar-bottom">
@@ -214,7 +230,8 @@ export default function Home() {
             </div>
           </div>
           <section id="bar" aria-labelledby="bar-title">
-            <img className="bar-friends" src="/home/brindisi.webp" alt="Due amici ridono mentre brindano al bancone." loading="lazy" />
+            <img className="bar-friends" src="/home/brindisi.webp" alt="Due amici ridono mentre brindano al bancone." loading="lazy" draggable={false} />
+            <SmokeEffect />
             <div>
               <p className="bar-label">Il bar</p>
               <h2 id="bar-title">Vieni come <em>sei.</em></h2>
@@ -227,16 +244,18 @@ export default function Home() {
           </section>
           <Cocktails />
           <section id="contatti" aria-labelledby="contact-title">
+            <SmokeEffect />
             <Brand tone="paper" variant="icon" decorative />
             <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
             <a className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`}>
               {legalConfig.controller.privacyEmail} <ArrowUpRight />
             </a>
-            <a className="bar-top" href="#inizio" aria-label="Torna in alto"><ArrowUp /></a>
+            <ButtonAnchor className="bar-top" href="#inizio" aria-label="Torna in alto"
+              variant="secondary" icon={<ArrowUp />} iconPosition="only" />
           </section>
         </main>
       </div>
       <SiteFooter note="Cocktail bar · For unique drinks" />
-    </div>
+    </Cursor>
   )
 }

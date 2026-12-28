@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type ReactElement } from 'react'
+import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type ReactElement, type Ref } from 'react'
 import { Check } from 'lucide-react'
 import { buttonLiquid } from './button-liquid'
 import './Button.css'
@@ -19,6 +19,38 @@ export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'ar
   confirmed?: boolean
 }
 
+function ButtonFace({ icon, iconPosition, children, wave, surface }: {
+  icon?: ReactElement
+  iconPosition?: Content['iconPosition']
+  children?: string
+  wave: boolean
+  surface?: Ref<HTMLSpanElement>
+}) {
+  const glyph = icon && <span className="button-glyph" aria-hidden="true">{icon}</span>
+  return <>
+    {wave && <span className="button-wave" ref={surface} aria-hidden="true">
+      <canvas width="1" height="1" ref={buttonLiquid} />
+    </span>}
+    <span className="button-content">
+      {iconPosition !== 'end' && glyph}
+      {iconPosition !== 'only' && <span className="button-label">{children}</span>}
+      {iconPosition === 'end' && glyph}
+    </span>
+  </>
+}
+
+// Keep native fragment navigation, including keyboard activation and history.
+export function ButtonAnchor({ icon, iconPosition, children, className, variant, ...props }: Content & {
+  href: `#${string}`
+  className: string
+  variant: 'primary' | 'secondary'
+}) {
+  return <a {...props} className={'loruni-button ' + className} data-size="large"
+    data-variant={variant} data-icon-only={iconPosition === 'only' || undefined}>
+    <ButtonFace icon={icon} iconPosition={iconPosition} wave>{children}</ButtonFace>
+  </a>
+}
+
 export function Button({
   variant = 'primary', size = 'medium', fullWidth, loading, disabled, confirmed,
   icon, iconPosition = 'start', children, className, type = 'button',
@@ -32,7 +64,6 @@ export function Button({
   const showCheck = confirmed && !blocked && !disabled
   const locked = blocked || showCheck
   const only = iconPosition === 'only'
-  const glyph = icon && <span className="button-glyph" aria-hidden="true">{icon}</span>
 
   // Arm the return for asynchronous success too. The caller decides when
   // the check disappears, independently of the preceding press.
@@ -111,16 +142,7 @@ export function Button({
         onClick?.(event)
       }}
     >
-      {wave && (
-        <span className="button-wave" ref={surface} aria-hidden="true">
-          <canvas width="1" height="1" ref={buttonLiquid} />
-        </span>
-      )}
-      <span className="button-content">
-        {iconPosition !== 'end' && glyph}
-        {!only && <span className="button-label">{children}</span>}
-        {iconPosition === 'end' && glyph}
-      </span>
+      <ButtonFace icon={icon} iconPosition={iconPosition} wave={wave} surface={surface}>{children}</ButtonFace>
       {loading && (
         <svg className="button-shaker" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

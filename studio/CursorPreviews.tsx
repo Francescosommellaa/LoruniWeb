@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { LockKeyhole, Play } from 'lucide-react'
-import { cursorAssets } from './cursor-assets'
-import { useSceneMotion } from './pointer-surface'
+import { cursorAssets } from '../src/components/cursor/cursor-assets'
+import { useSceneMotion } from '../src/components/cursor/pointer-surface'
 import './cursor-previews.css'
 
 type Gesture = keyof typeof cursorAssets

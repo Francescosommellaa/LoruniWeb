@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Button } from '../src/components/Button'
-import { Cursor } from './Cursor'
+import { Cursor } from '../src/components/cursor/Cursor'
 import { CursorPreviews } from './CursorPreviews'
-import { SmokeEffect } from './SmokeEffect'
-import { useSceneMotion } from './pointer-surface'
+import { SmokeEffect } from '../src/components/cursor/SmokeEffect'
+import { useSceneMotion } from '../src/components/cursor/pointer-surface'
 import { SmokeArtwork } from './SmokeArtwork'
 import './cursor-page.css'
 
