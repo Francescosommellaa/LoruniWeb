@@ -34,11 +34,11 @@ export function LinkPage() {
         {states.map(([state, title, slug]) => (
           <div key={state}>
             <span>{state}</span>
-            <Link href={'#fondamenti/' + slug} data-sample={state.toLowerCase()} icon={state === 'Visited' ? undefined : ArrowRight}>{title}</Link>
+            <Link href={'#fondamenti/' + slug} data-sample={state.toLowerCase()} icon={ArrowRight}>{title}</Link>
           </div>
         ))}
       </div>
-      <p>Ogni esempio apre una pagina. Visited mostra in anticipo il segno di visita. Nei testi delle informative lo stesso stato usa una sottolineatura puntinata.</p>
+      <p>Ogni esempio apre una pagina. Dopo la visita cambia solo il colore. La freccia e la sottolineatura restano le stesse.</p>
       <h2>Proprietà</h2>
       <dl>
         <div><dt>href</dt><dd>Indirizzo obbligatorio. Può indicare una pagina, una sezione o un recapito.</dd></div>

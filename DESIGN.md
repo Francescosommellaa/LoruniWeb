@@ -41,9 +41,9 @@ Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo d
 
 ## Link già visitati
 
-Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Usa Earth 300 su chiaro e Vermilion 200 su scuro, con una spunta discreta accanto ai collegamenti isolati e la sottolineatura puntinata nei testi delle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
+Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Su indicazione del titolare cambia solo il colore. Usa Earth 300 su chiaro e Vermilion 200 su scuro. Lascia invariate icone e sottolineature, comprese quelle nelle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
 
-La visita riguarda i contenuti. Per esempio, aprendo Privacy Policy dal footer e tornando indietro si vede la spunta su quel link. Menu e ritorni non segnano la destinazione come visitata, anche quando lo stesso indirizzo compare nel testo.
+La visita riguarda i contenuti. Per esempio, aprendo Privacy Policy dal footer e tornando indietro cambia solo il colore di quel link. Menu e ritorni non segnano la destinazione come visitata, anche quando lo stesso indirizzo compare nel testo.
 
 ## Scia
 
@@ -55,7 +55,7 @@ Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il t
 
 Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento di contenuto usa Link. Link e NavigationLink sono ancore con href obbligatorio. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
 
-Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il segno di visita dove previsto. Il raggio del link è M come in Button. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
+Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link è M come in Button. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
 
 ## NavigationLink
 

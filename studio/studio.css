@@ -483,11 +483,6 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .scia-study a:first-child { border-radius: var(--edge) var(--edge) 0 0; }
   .scia-study a:last-child { border-radius: 0 0 var(--edge) var(--edge); }
 }
-.scia-study a[data-visited]::before {
-  inset-inline: var(--dimensions-spacing-12) auto;
-  width: var(--dimensions-spacing-12);
-  height: var(--dimensions-spacing-8);
-}
 .scia-study a:focus-visible { position: relative; z-index: 1; }
 .impulso-study {
   display: grid;
