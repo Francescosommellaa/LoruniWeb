@@ -111,7 +111,7 @@ export function Scale({ kind }: { kind: 'spacing' | 'radius' | 'control-height' 
       {group(prefix).map(name => (
         <div key={name}>
           <code>{name}</code>
-          <i aria-hidden="true" style={{
+          <i aria-hidden="true" data-control-height={kind === 'control-height' ? label(name, prefix) : undefined} style={{
             width: kind === 'spacing' || kind === 'icon' ? css(name) : undefined,
             height: kind === 'control-height' || kind === 'border' ? css(name) : undefined,
             borderRadius: kind === 'radius' ? css(name) : undefined,
@@ -135,6 +135,8 @@ export function Radii() {
         </div>
       </div>
       <p>La regola vale per profili paralleli. Se lo spazio è pari o superiore al raggio, l’angolo interno diventa retto. Per cerchi e capsule usa Full.</p>
+      <h2>Controlli rettangolari</h2>
+      <p>Usa 8 px per Compact, 12 px per Default e Touch, 16 px per Large. Il Button Large usa l’altezza Touch di 48 px. Il raggio resta di 12 px anche quando un campo di testo cresce su più righe.</p>
       <h2>Raggi</h2>
       <Scale kind="radius" />
       <h2>Bordi</h2>

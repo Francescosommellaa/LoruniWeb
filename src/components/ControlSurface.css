@@ -32,7 +32,6 @@
   max-inline-size: 100%;
   padding: 0 var(--inset);
   border: var(--dimensions-border-default) solid var(--stroke);
-  border-radius: var(--dimensions-radius-m);
   background: var(--fill);
   color: var(--text);
   font: var(--font-ui-label-m);
@@ -162,7 +161,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: calc(var(--dimensions-radius-m) - var(--dimensions-border-default));
+    border-radius: var(--control-inner-radius);
     overflow: hidden;
   }
   /* Filled variants paint through the transparent border, including during a hold. */

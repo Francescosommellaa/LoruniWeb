@@ -10,7 +10,7 @@
 .legal-intro { margin: var(--dimensions-spacing-24) 0 var(--dimensions-spacing-16); font: var(--font-ui-body-l); }
 .legal-date { color: var(--colori-semantici-ui-text-secondary); font: var(--font-ui-body-s); }
 .legal-shell .site-header { flex-wrap: wrap; gap: var(--dimensions-spacing-8); }
-.legal-review { max-width: 74rem; padding: var(--dimensions-spacing-24); margin-bottom: var(--dimensions-spacing-64); border: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle); border-radius: var(--dimensions-radius-l); background: var(--colori-semantici-ui-surface-subtle); }
+.legal-review { max-width: 74rem; padding: var(--dimensions-spacing-24); margin-bottom: var(--dimensions-spacing-64); border: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle); border-radius: var(--radius-card); background: var(--colori-semantici-ui-surface-subtle); }
 .legal-review h2 { font: var(--font-ui-label-l); margin: 0 0 var(--dimensions-spacing-12); }
 .legal-review p { margin: 0; font: var(--font-ui-body-s); max-width: 78ch; }
 .legal-grid { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); gap: clamp(var(--dimensions-spacing-32), 6vw, var(--dimensions-spacing-96)); align-items: start; }
@@ -33,7 +33,7 @@
 .legal-definitions { margin: 0 0 var(--dimensions-spacing-24); }
 .legal-definitions dt { font-weight: var(--typography-ui-label-m-font-weight); margin-top: var(--dimensions-spacing-24); }
 .legal-definitions dd { margin: var(--dimensions-spacing-8) 0 var(--dimensions-spacing-16); }
-.legal-preferences { min-height: var(--dimensions-control-height-touch); padding: var(--dimensions-spacing-12) var(--dimensions-spacing-16); border: var(--dimensions-border-default) solid var(--colori-semantici-ui-action-primary); border-radius: var(--dimensions-radius-m); background: var(--colori-semantici-ui-action-primary); color: var(--colori-semantici-ui-text-inverse); font: var(--font-ui-label-m); }
+.legal-preferences { min-height: var(--dimensions-control-height-touch); padding: var(--dimensions-spacing-12) var(--dimensions-spacing-16); border: var(--dimensions-border-default) solid var(--colori-semantici-ui-action-primary); border-radius: var(--radius-touch); background: var(--colori-semantici-ui-action-primary); color: var(--colori-semantici-ui-text-inverse); font: var(--font-ui-label-m); }
 .legal-table-scroll {
   --brace-corner: var(--dimensions-radius-m);
   max-width: 100%;

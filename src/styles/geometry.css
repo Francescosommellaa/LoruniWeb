@@ -1,0 +1,27 @@
+/* Geometry follows the height token, independently of the public size name. */
+:root {
+  --radius-compact: var(--dimensions-radius-m);
+  --radius-default: var(--dimensions-radius-l);
+  --radius-touch: var(--dimensions-radius-l);
+  --radius-large: var(--dimensions-radius-xl);
+  --radius-card: var(--dimensions-radius-xl);
+  --radius-card-inner: calc(var(--radius-card) - var(--dimensions-border-default));
+}
+
+:where(.control-surface, .navigation-link, .text-input, .loruni-textarea, [data-control-height]) {
+  --control-radius: var(--radius-touch);
+  --control-inner-radius: calc(var(--control-radius) - var(--dimensions-border-default));
+}
+:is(.control-surface, .navigation-link, .text-input)[data-size="small"],
+[data-control-height="compact"] { --control-radius: var(--radius-compact); }
+:is(.control-surface, .navigation-link, .text-input)[data-size="medium"],
+[data-control-height="default"] { --control-radius: var(--radius-default); }
+[data-control-height="large"] { --control-radius: var(--radius-large); }
+
+/* Only actions and navigation promote their minimum height on coarse pointers. */
+@media (any-pointer: coarse) {
+  :is(.control-surface, .navigation-link)[data-size] { --control-radius: var(--radius-touch); }
+}
+
+[data-control-height], .control-surface[data-size], .text-input :is(input, button), .loruni-textarea,
+:where(.navigation-link) { border-radius: var(--control-radius); }

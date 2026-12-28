@@ -4,8 +4,8 @@
   --cc-bg: var(--colori-semantici-ui-surface-default);
   --cc-primary-color: var(--colori-semantici-ui-text-primary);
   --cc-secondary-color: var(--colori-semantici-ui-text-secondary);
-  --cc-modal-border-radius: var(--dimensions-radius-xl);
-  --cc-btn-border-radius: var(--dimensions-radius-m);
+  --cc-modal-border-radius: var(--radius-card);
+  --cc-btn-border-radius: var(--radius-touch);
   --cc-modal-transition-duration: 160ms;
   --cc-btn-primary-bg: var(--colori-semantici-ui-text-primary);
   --cc-btn-primary-color: var(--colori-semantici-ui-surface-default);

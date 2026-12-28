@@ -21,6 +21,23 @@ La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CS
 
 Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `className="type-brand-editorial-m"` (Instrument Serif corsivo). Gli stili `font` riusano i campi `typography`. Le grandezze scalabili sono in rem su base 16. Layout, ritaglio delle fotografie, velature di contrasto e movimento rimangono responsabilità del componente. Per i fondi usa ad esempio `background-image: var(--gradient-gradients-linear-1)`. Il radiale usa il centro CSS predefinito perché l’export non dà centro o assi e CSS non prevede una rotazione radiale.
 
+## Geometria
+
+28 dicembre 2026 · La taglia geometrica segue il token di altezza del controllo. La tabella usa la base di 16 px. Per nuovi controlli rettangolari usa `data-control-height` con il nome del livello in minuscolo. La regola condivisa in `src/styles/geometry.css` applica il raggio senza imporre dimensioni.
+
+| Control Height | Altezza | Radius | Raggio |
+| --- | ---: | --- | ---: |
+| Compact | 32 px | M | 8 px |
+| Default | 40 px | L | 12 px |
+| Touch | 48 px | L | 12 px |
+| Large | 56 px | XL | 16 px |
+
+Button, NavigationLink e TextInput traducono Small, Medium e Large in Compact, Default e Touch. Quando il controllo passa al minimo touch passa anche al suo raggio. TextInput conserva la propria altezza. Textarea resta Touch durante la crescita. Il testo su più righe e le etichette delle direzioni non cambiano livello.
+
+Per profili paralleli somma al raggio interno il padding e l’eventuale bordo esterno. Partendo dall’esterno sottrai la stessa distanza, fino a zero. Il selettore Studio/Sito web mantiene XL all’esterno, Spacing 8 e M all’interno. Una maschera a filo eredita il raggio. Una maschera dentro il bordo sottrae lo spessore. Nei gruppi arrotonda solo gli angoli esposti. Mantieni liberi i contorni di focus.
+
+Una scheda usa XL e allinea il profilo della copertina a quello del focus anche quando passa a L su mobile. Contenuti indipendenti, testo, indicatori, cerchi, capsule e barre native conservano la propria geometria. Verifica le taglie, le maschere e le eccezioni con `node scripts/check-geometry.mjs <percorso-playwright>` dopo le due build.
+
 ## Impulso Soft
 
 Il 28 dicembre 2026 il titolare ha scelto Impulso Soft per il focus di sito e Studio. Contorno continuo Brand Accent (Vermilion 500) di Border Strong, distante Spacing 2 dal controllo. Il contorno segue i raggi del componente. Mantieni liberi almeno 4 px attorno al controllo per non tagliare il segno.
@@ -55,7 +72,7 @@ Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il t
 
 Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento di contenuto usa Link. Link e NavigationLink sono ancore con href obbligatorio. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
 
-Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link è M come in Button. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
+Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
 
 ## NavigationLink
 
@@ -68,7 +85,7 @@ La [scheda tecnica di NavigationLink](docs/NAVIGATION-LINK.md) descrive taglie, 
 Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il 28 dicembre 2026 il titolare ne ha richiesto l’adozione nella landing. Usare Button per menu, galleria e gusti. Conservare le ancore per navigare, il comando delle preferenze e i pulsanti del consenso. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.
 
 - Solo azioni su `<button>`. Per le destinazioni usa Link o NavigationLink. Nessun controllo interattivo dentro il pulsante.
-- Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px, raggio M. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
+- Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px. Il raggio segue la tabella Geometria. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
 - Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro e Ghost un fondo trasparente. Danger è esclusa.
 - Su Primary e Secondary il riempimento arriva fino al perimetro anche al passaggio e alla pressione. Nessun filo di colore diverso. Conserva Impulso Soft per il focus visibile e il bordo della variante Outline.
 - Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. I pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
@@ -82,13 +99,13 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 
 Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
 
-- `TextInput` supporta text, email, password, tel, url e search. Arimo Body M, Radius M, Spacing 12 ai lati. Small, Medium e Large usano Control Height compact, default e touch. Large è il valore iniziale per i moduli pubblici. Su chiaro usa Surface Subtle, su scuro un neutro appena più chiaro di Brand Dominant. Il bordo è trasparente a riposo e neutro al passaggio.
+- `TextInput` supporta text, email, password, tel, url e search. Arimo Body M, raggio per altezza, Spacing 12 ai lati. Small, Medium e Large usano Control Height compact, default e touch. Large è il valore iniziale per i moduli pubblici. Su chiaro usa Surface Subtle, su scuro un neutro appena più chiaro di Brand Dominant. Il bordo è trasparente a riposo e neutro al passaggio.
 - Il contenuto e il completamento automatico non certificano la validità. Mostra Error o Success solo con un messaggio e un esito esplicito. Mantieni l’esito leggibile anche al passaggio e al focus. La sola lettura permette selezione e copia. Disabled esclude le azioni. Clear è facoltativo e disponibile solo con testo modificabile. Mostra e nascondi agiscono sullo stesso input password.
 - Usa Impulso Soft sull’intera superficie nativa, Cursor Text nelle aree Cursor e la tinta condivisa di Nebbia nei browser compatibili. Il browser gestisce selezione, compilazione e colori forzati. Nessun movimento aggiuntivo. Le prove dello Studio restano locali alla pagina, senza invio, persistenza o modulo sulla landing.
 
 ## Textarea
 
-Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nativo dentro `Field`, con i colori e gli stati di Superficie, Arimo Body M (16/24 px), Radius M, 12 px ai lati e 10 px sopra e sotto. Nessuna azione, icona aggiuntiva o animazione di altezza.
+Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nativo dentro `Field`, con i colori e gli stati di Superficie, Arimo Body M (16/24 px), Radius L costante, 12 px ai lati e 10 px sopra e sotto. Nessuna azione, icona aggiuntiva o animazione di altezza.
 
 - Parti da 3 righe e cresci fino a 8, configurabili con `minRows` e `maxRows`. Conta anche le righe a capo per larghezza. Oltre il limite scorri dentro il campo. Alla cancellazione torna verso il minimo. Conserva valore, selezione e focus anche al cambio di larghezza. Escludi il ridimensionamento manuale.
 - `showCount` mostra sotto il campo a destra la lunghezza nativa e, se presente, `maxLength`. `minLength` e `maxLength` sono facoltativi. Il conteggio non assegna un esito. Riusa la validazione di Field anche con focus, sola lettura e testo precompilato.

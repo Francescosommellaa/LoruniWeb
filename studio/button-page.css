@@ -17,7 +17,7 @@
   grid-template-rows: auto 1fr auto;
   place-items: center;
   gap: var(--dimensions-spacing-24);
-  border-radius: inherit;
+  border-radius: var(--radius-card-inner) 0 0 var(--radius-card-inner);
   background: radial-gradient(var(--line) var(--dimensions-border-default), transparent var(--dimensions-border-default))
     center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
 }
@@ -53,7 +53,7 @@
   color: var(--ink);
   background: var(--paper);
   border: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-control);
-  border-radius: var(--dimensions-radius-m);
+  border-radius: var(--radius-default);
   font: var(--font-ui-label-m);
 }
 .button-settings select:hover { background: var(--veil); }
@@ -107,13 +107,16 @@
   font: var(--font-ui-label-m);
 }
 @media (any-pointer: coarse) {
-  .button-settings select { min-height: var(--dimensions-control-height-touch); }
+  .button-settings select { min-height: var(--dimensions-control-height-touch); border-radius: var(--radius-touch); }
 }
 @media (max-width: 50rem) {
   .button-lab { grid-template-columns: minmax(0, 1fr); }
   .button-settings { border-inline-start: none; border-top: var(--rule); }
   .button-choice { flex-wrap: wrap; }
-  .button-preview { min-height: calc(var(--dimensions-spacing-96) * 2); }
+  .button-preview {
+    min-height: calc(var(--dimensions-spacing-96) * 2);
+    border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
+  }
   .button-states section {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: var(--dimensions-spacing-20);

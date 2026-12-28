@@ -1,3 +1,5 @@
+@import '../src/styles/geometry.css';
+
 :root {
   --ink: var(--colori-semantici-ui-text-primary);
   --secondary: var(--colori-semantici-ui-text-secondary);
@@ -8,7 +10,7 @@
   --action: var(--colori-semantici-ui-action-primary);
   --rule: var(--dimensions-border-default) solid var(--line);
   --gap: var(--dimensions-spacing-24);
-  --edge: var(--dimensions-radius-xl);
+  --edge: var(--radius-card);
   --round: var(--dimensions-radius-full);
 }
 * { box-sizing: border-box; }
@@ -301,7 +303,6 @@ header nav a[aria-current] { color: var(--ink); }
   display: flex;
   align-items: center;
   color: var(--secondary);
-  border-radius: var(--dimensions-radius-m);
   min-height: var(--dimensions-control-height-touch);
   padding-inline: var(--dimensions-spacing-16);
 }
@@ -404,7 +405,6 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 .scale span { text-align: right; font: var(--font-ui-label-m); font-variant-numeric: tabular-nums; }
 .scale i { display: block; background: var(--action); height: var(--dimensions-spacing-16); }
 .radius i { height: var(--dimensions-spacing-48); }
-.control-height i { border-radius: var(--dimensions-radius-m); }
 .icon i { height: auto; aspect-ratio: 1; }
 .geometry, .shadow-stage {
   display: flex;
@@ -420,8 +420,9 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 .outer {
   flex: none;
   background: var(--colori-base-vermilion-200);
-  padding: var(--dimensions-spacing-8);
-  border-radius: var(--dimensions-radius-2xl);
+  --frame-inset: var(--dimensions-spacing-8);
+  padding: var(--frame-inset);
+  border-radius: calc(var(--edge) + var(--frame-inset));
 }
 .outer div {
   display: grid;
@@ -459,6 +460,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   container-type: inline-size;
 }
 .scia-study a {
+  --edge: var(--radius-card-inner);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -525,7 +527,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   min-height: var(--dimensions-control-height-touch);
   padding-inline: var(--dimensions-spacing-12);
   border: var(--rule);
-  border-radius: var(--dimensions-radius-m);
+  border-radius: var(--radius-touch);
   color: var(--ink);
   background-color: var(--paper);
   font: var(--font-ui-body-s);
@@ -751,9 +753,9 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   .hero p { margin: var(--dimensions-spacing-12) auto var(--dimensions-spacing-24); }
   .hero-link { margin: auto; }
   .index-title { font: var(--font-brand-heading-m); margin-top: var(--dimensions-spacing-32); }
-  .gallery { gap: var(--dimensions-spacing-20) var(--dimensions-spacing-12); }
+  .gallery { --edge: var(--dimensions-radius-l); gap: var(--dimensions-spacing-20) var(--dimensions-spacing-12); }
   .gallery a > span { font: var(--font-ui-label-m); }
-  .cover { aspect-ratio: 1.4; border-radius: var(--dimensions-radius-l); }
+  .cover { aspect-ratio: 1.4; }
   .ombre i { border-radius: var(--dimensions-radius-m); }
   .scale > div { grid-template-columns: minmax(0,1fr) 5rem; gap: var(--dimensions-spacing-8); }
   .scale i { grid-row: 2; }
