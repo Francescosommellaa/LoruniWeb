@@ -131,6 +131,12 @@ Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’et
 
 Il 28 dicembre 2026 il titolare ha segnalato un falso focus alla pressione sui campi disabilitati. Mantieni bordo e stato di riposo anche tenendo premuto. Nelle aree Cursor il gesto Disabled resta sulla superficie, sull’etichetta associata e sui comandi disabilitati. Evita il gesto Press anche su aria-disabled. Mantieni focus e gesto nativi per i controlli disponibili e i fallback previsti.
 
+## Number Input
+
+28 dicembre 2026 · Il titolare ha scelto Superficie con comandi discreti a destra e Contatore con comandi ampi ai lati. Entrambi usano Field, Text Input Superficie e le sue taglie Small, Medium e Large. In Contatore riserva almeno Touch ai comandi e centra il numero. Conserva l’area di presa durante il movimento. Ogni pulsante ha il proprio focus e stato. Blocca solo il passo che oltrepasserebbe un limite.
+
+Lo stesso editor conserva anche il segno e la virgola provvisori. Invio o uscita confermano una bozza valida. Escape torna all’ultima conferma. Nessuna correzione automatica. Il passo vale per i comandi e le frecce verticali. Il modulo riceve solo il valore confermato senza simboli e con punto decimale. Il vuoto è distinto da zero. Gli importi usano unità intere alla precisione della valuta, le percentuali seguono i punti dello Slider. Vedi [la prova in Studio](docs/STUDIO.md#number-input).
+
 ## Textarea
 
 Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nativo dentro `Field`, con i colori e gli stati di Superficie, Arimo Body M (16/24 px), Radius L costante, 12 px ai lati e 10 px sopra e sotto. Nessuna azione, icona aggiuntiva o animazione di altezza.

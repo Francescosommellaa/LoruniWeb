@@ -28,6 +28,18 @@ Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwrigh
 
 Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
 
+## Number Input
+
+28 dicembre 2026 · Apri `#componenti/number-input`. Prova Superficie e Contatore sui due fondi. Prezzo è controllato e Bicchieri usa il valore iniziale. Verifica legge il modulo in memoria. Ripristina riporta anche l’ultima conferma al valore iniziale. La scheda non effettua invii.
+
+- `src/components/NumberInput.tsx` accetta `value` oppure `defaultValue` di tipo `number | null`. Il vuoto è `null`. In modalità controllata riporta il valore di `onValueChange` in `value`. Le bozze complete entro i limiti e il vuoto aggiornano la scelta. Il testo incompleto o errato resta nell’editor. Escape ripristina anche il dato controllato. `onValueCommit` segnala la conferma con Invio, all’uscita o a ogni passo eseguito. Un campo obbligatorio vuoto blocca il modulo.
+- `name` identifica un solo valore confermato, senza separatori di gruppo o unità. Con una bozza valida resta il dato precedente fino alla conferma. Una bozza pendente impedisce l’invio nativo. Un errore esclude il dato. Il vuoto facoltativo confermato produce una stringa vuota e lo zero produce `0`. `readOnly` permette la copia e conserva il dato nel modulo. `disabled` lo esclude.
+- `number-model.ts` usa il formato locale di `Intl.NumberFormat`. Il formato iniziale è `decimal`, con locale `it-IT` e passo 1. `percent` usa punti percentuali, per esempio 12,5 per 12,5%. `currency` usa unità maggiori, EUR salvo diversa indicazione. Le cifre decimali ammesse derivano da `precision`, in sua assenza dalla valuta o dal passo. Con euro il passo 0,01 vale un centesimo. Il passo deve essere positivo e rappresentabile, come i limiti, alla precisione scelta. La digitazione non deve essere multipla del passo.
+- Per sommare, il modello ricava le unità intere dalle cifre decimali. Rifiuta cifre eccedenti, gruppi irregolari, interi oltre il limite sicuro e perdite di cifre nel ritorno a `number`. Copia e incolla seguono il locale. All’ingresso nel campo il numero è modificabile senza gruppi e simboli. Su schermi stretti un importo che non entra per intero è riportato anche sotto il campo.
+- `mode` accetta `superficie` o `contatore`. `size` accetta `small`, `medium` o `large` (iniziale). Su touch le aree attive arrivano almeno a Touch. `repeatOnHold` è disattivato salvo richiesta. La ripetizione del pulsante termina al limite, al rilascio, all’uscita del puntatore o all’annullamento.
+
+Esegui `node --test scripts/number-input.test.mjs`, poi `pnpm studio:deploy` e `node scripts/check-number-input.mjs <percorso-playwright>`. Chrome a 1440 × 940, 390 × 844 e 320 × 740, entrambi i fondi, tocco simulato sui due stretti. Verifica anche il cambio di preferenza durante l’assestamento e l’interruzione della pressione. Completa con tastiera virtuale, tocco reale e lettore di schermo.
+
 ## Select
 
 Con il mouse passa sulle voci, sulle icone e sulla spunta. Verifica Hover e Press di Cursor e il cursore Disabled su Responsabile. In Fascia oraria trascina la presa di Brace fino in fondo e risali. La presa si allarga verso l’interno senza spostare le opzioni. Esegui `node scripts/check-select-pointer.mjs <percorso-playwright>` con le barre native visibili. Il comando controlla anche i pixel di indicatore e traccia sui due fondi. Aggiungi l’URL con barra finale per verificare lo Studio pubblicato.

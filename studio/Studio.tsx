@@ -11,6 +11,7 @@ import { NavigationLinkPage } from './NavigationLinkPage'
 import { BackToTopPage } from './BackToTopPage'
 import { ButtonPage } from './ButtonPage'
 import { TextInputPage } from './TextInputPage'
+import { NumberInputPage } from './NumberInputPage'
 import { SelectPage } from './SelectPage'
 import { MultiSelectPage } from './MultiSelectPage'
 import { DatePickerPage } from './DatePickerPage'
@@ -161,6 +162,7 @@ const componentPages = [
   { href: '#componenti/button', title: 'Button', page: ButtonPage },
   { href: '#componenti/link', title: 'Link', page: LinkPage },
   { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
+  { href: '#componenti/number-input', title: 'Number Input', page: NumberInputPage },
   { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
   { href: '#componenti/select', title: 'Select', page: SelectPage },
   { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },

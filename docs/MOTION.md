@@ -21,6 +21,10 @@ Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distan
 
 Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
 
+### Number Input
+
+28 dicembre 2026 · Usa Impulso Soft sull’elemento nativo. Al passaggio evidenzia il singolo comando. In pressione comprimi il suo contenuto al 91% e riusa l’assestamento elastico al rilascio. Una pressione prolungata produce un solo gesto. Accompagna il nuovo numero con un breve spostamento verticale nella direzione del passo, senza dissolvenze o ritardi. Durante la digitazione mantieni ferma la riga. Con movimento ridotto interrompi subito gli effetti e non riprenderli al ritorno.
+
 ### Checkbox Elastica
 
 28 dicembre 2026 · L’etichetta e l’area di attivazione restano ferme. Durante la pressione il quadrato si comprime al 91%. Al cambio visibile in entrambe le direzioni riparte dalla scala corrente, raggiunge il 76%, supera la misura al 111% e si assesta al 100% in 340 ms. La spunta e il trattino compaiono dentro il quadrato. Una nuova pressione interrompe il rimbalzo. Impulso Soft rimane sull’input nativo. Nessun rimbalzo al montaggio o al ripristino delle preferenze. Con movimento ridotto mostra subito il risultato.

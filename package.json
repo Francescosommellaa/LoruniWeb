@@ -18,7 +18,7 @@
     "typecheck": "tsc -b --pretty false",
     "controls:types": "tsc --ignoreConfig --noEmit --strict --skipLibCheck --target es2023 --module esnext --moduleResolution bundler --jsx react-jsx --allowImportingTsExtensions --types vite/client scripts/controls.types.tsx",
     "controls:dom": "node scripts/check-controls-dom.mjs",
-    "check": "node --test scripts/contract-check.test.mjs && pnpm typecheck && pnpm lint && pnpm design:check && pnpm brand:check && node --experimental-strip-types --test scripts/design-system.test.mjs scripts/link.test.mjs scripts/controls.test.mjs scripts/date-picker.test.mjs scripts/time-picker.test.mjs scripts/file-upload.test.mjs && pnpm controls:types && pnpm skills:check && pnpm consent:check && pnpm privacy:check && pnpm build",
+    "check": "node --test scripts/contract-check.test.mjs && pnpm typecheck && pnpm lint && pnpm design:check && pnpm brand:check && node --experimental-strip-types --test scripts/design-system.test.mjs scripts/link.test.mjs scripts/controls.test.mjs scripts/date-picker.test.mjs scripts/time-picker.test.mjs scripts/file-upload.test.mjs scripts/number-input.test.mjs && pnpm controls:types && pnpm skills:check && pnpm consent:check && pnpm privacy:check && pnpm build",
     "consent:check": "node --experimental-strip-types scripts/check-consent.mjs",
     "privacy:check": "node --experimental-strip-types scripts/check-privacy.mjs",
     "design:sync": "node scripts/design-system.mjs",
