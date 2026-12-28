@@ -1,6 +1,6 @@
 .navigation-preview {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: 2fr 3fr;
   border: var(--rule);
   border-radius: var(--edge);
 }
@@ -28,8 +28,58 @@
     center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
 }
 .navigation-preview section:last-child h2 { background: var(--paper); }
-@media (width > 22rem) {
-  .component-guide.navigation-guide dl div { grid-template-columns: 7rem minmax(0, 1fr); }
+.navigation-preview section:last-child nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+@media (max-width: 24rem) {
+  .navigation-preview section:last-child nav a { padding-inline: var(--dimensions-spacing-8); }
+}
+.navigation-preview nav a {
+  min-inline-size: var(--dimensions-control-height-touch);
+  background-color: var(--paper);
+}
+.navigation-preview nav .navigation-link:not([aria-current]):active {
+  background-color: var(--colori-semantici-ui-surface-subtle);
+}
+@media (hover: hover) {
+  .navigation-preview nav a[aria-current]:hover { background-color: var(--colori-base-neutral-800); }
+}
+.navigation-preview nav a[aria-current]:active { background-color: var(--colori-base-earth-800); }
+.navigation-states, .navigation-sizes, .navigation-surfaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
+  gap: var(--dimensions-spacing-16);
+  border-block: var(--rule);
+  padding-block: var(--dimensions-spacing-20);
+  --cell: calc(var(--dimensions-spacing-96) * 2);
+}
+.navigation-states { --cell: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-40)); }
+:is(.navigation-states, .navigation-sizes, .navigation-surfaces) > div {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--dimensions-spacing-12);
+}
+:is(.navigation-sizes, .navigation-surfaces) > div { grid-template-rows: minmax(var(--dimensions-control-height-touch), auto) auto; }
+:is(.navigation-states, .navigation-sizes, .navigation-surfaces) > div > span {
+  color: var(--secondary);
+  font: var(--font-ui-body-s);
+  text-transform: capitalize;
+}
+.navigation-width {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--dimensions-spacing-16);
+}
+@media (max-width: 48rem) {
+  .navigation-preview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (width > 24rem) {
+  .component-guide.navigation-guide dl div { grid-template-columns: calc(var(--dimensions-spacing-64) * 2) minmax(0, 1fr); }
 }
 @media (max-width: 24rem) {
   .navigation-guide h1 { font: var(--font-brand-display-m); }

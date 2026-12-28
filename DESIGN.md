@@ -61,6 +61,8 @@ Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impul
 
 28 dicembre 2026 · Il titolare distingue menu e ritorni dai collegamenti di contenuto. Usa NavigationLink per la struttura di navigazione, compresi gli indici, le schede e le loro frecce. Mostra la posizione corrente con aria-current e l’indicatore del menu, senza Scia, spunta o colore di visita. Componenti, Torna al sito e i collegamenti Precedente e Successivo in fondo alle schede usano la stessa superficie Ghost. La freccia precede il nome a sinistra per il ritorno e lo segue a destra per l’avanzamento. Nelle schede mantieni l’etichetta di direzione sopra il nome, nella stessa area cliccabile. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone. Marchi, salti di accessibilità e riferimenti nei paragrafi mantengono le proprie ancore native.
 
+La [scheda tecnica di NavigationLink](docs/NAVIGATION-LINK.md) descrive taglie, larghezza, icone e nomi accessibili. Il percorso determina l’unica voce con `aria-current="page"` in ciascun menu. Hover, pressione e focus mantengono leggibile la posizione. «Torna a Fondamenti» indica una destinazione. «Torna indietro» nella cronologia richiede Button.
+
 ## Button
 
 Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il 28 dicembre 2026 il titolare ne ha richiesto l’adozione nella landing. Usare Button per menu, galleria e gusti. Conservare le ancore per navigare, il comando delle preferenze e i pulsanti del consenso. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.

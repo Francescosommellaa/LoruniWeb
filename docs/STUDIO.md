@@ -42,7 +42,7 @@ In `#componenti/textarea` prova Elastica sui due fondi. Aggiungi e cancella righ
 
 Apri le schede da Componenti e torna all’indice dalla freccia. Il ritorno e le voci dell’indice sono link con una sola icona, anche dopo la visita. Ripristina e Cambia scena sono comandi locali.
 
-In `#componenti/navigation-link` prova i ritorni Ghost, le voci di menu e i percorsi tra componenti. Verifica che il menu indichi la pagina corrente senza segnare le visite. Dopo entrambe le build esegui `node scripts/check-navigation-link.mjs <percorso-playwright>` per confrontare raggio, movimento e stato del footer al ritorno dalle informative.
+In `#componenti/navigation-link` confronta la pagina corrente con le altre destinazioni nei due menu e nei quattro stati. Le [prove di NavigationLink](NAVIGATION-LINK.md#prova) coprono anche taglie, superfici, cronologia, ritorni Ghost e separazione dalle visite nel footer.
 
 In `#componenti/link` prova i due collegamenti con Tab, Invio, il menu contestuale e il primo tocco. Torna indietro per controllare la visita e confronta i cinque stati. Dopo le due build esegui `node scripts/check-link.mjs <percorso-playwright>` per navigazione, superfici, Scia, Impulso Soft e controlli annidati. `pnpm check` include l’audit JSX con casi negativi in `scripts/link.test.mjs`.
 
