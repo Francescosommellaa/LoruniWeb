@@ -14,6 +14,7 @@ import { TextInputPage } from './TextInputPage'
 import { SelectPage } from './SelectPage'
 import { MultiSelectPage } from './MultiSelectPage'
 import { CheckboxPage } from './CheckboxPage'
+import { RadioButtonPage } from './RadioButtonPage'
 import { ComboboxPage } from './ComboboxPage'
 import '../src/styles/floating-menu.css'
 import { TextareaPage } from './TextareaPage'
@@ -159,6 +160,7 @@ const componentPages = [
   { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },
   { href: '#componenti/multiselect', title: 'MultiSelect', page: MultiSelectPage },
   { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
+  { href: '#componenti/radio-button', title: 'Radio Button', page: RadioButtonPage },
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
   { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },

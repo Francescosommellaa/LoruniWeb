@@ -1,6 +1,7 @@
 import { Button } from '../src/components/Button'
 import { Link } from '../src/components/Link'
 import { NavigationLink } from '../src/components/NavigationLink'
+import { RadioButton, RadioGroup } from '../src/components/RadioButton'
 
 const wrong = { href: '/note', children: 'Note', role: 'button' }
 const state = { href: '/note', children: 'Note', loading: true }
@@ -26,4 +27,13 @@ const state = { href: '/note', children: 'Note', loading: true }
   <NavigationLink href="/" data-sample="visited">Home</NavigationLink>
   {/* @ts-expect-error required destination */}
   <NavigationLink>Home</NavigationLink>
+  <RadioGroup label="Formato" name="size" defaultValue="s" orientation="horizontal">
+    <RadioButton label="Corto" value="s" />
+    {/* @ts-expect-error selection belongs to RadioGroup */}
+    <RadioButton label="Lungo" value="l" checked />
+    {/* @ts-expect-error no mixed state */}
+    <RadioButton label="Medio" value="m" indeterminate />
+  </RadioGroup>
+  {/* @ts-expect-error no loading state */}
+  <RadioGroup label="Bicchiere" loading />
 </>

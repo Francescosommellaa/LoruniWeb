@@ -1,70 +1,4 @@
-.loruni-checkbox {
-  --side: var(--dimensions-icon-m);
-  --area: var(--dimensions-control-height-default);
-  --label-gap: var(--dimensions-spacing-12);
-  min-width: 0;
-}
-.loruni-checkbox[data-size="compact"] {
-  --side: var(--dimensions-icon-s);
-  --area: var(--dimensions-control-height-compact);
-}
-.loruni-checkbox[data-size="touch"] {
-  --side: var(--dimensions-icon-l);
-  --area: var(--dimensions-control-height-touch);
-}
-.loruni-checkbox[data-size="large"] {
-  --side: var(--dimensions-icon-l);
-  --area: var(--dimensions-control-height-large);
-}
-.loruni-checkbox .loruni-field { gap: 0; }
-.loruni-checkbox .field-label {
-  display: grid;
-  grid-template-columns: var(--side) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--label-gap);
-  line-height: max(var(--typography-ui-label-m-line-height), var(--side));
-  padding-block: calc((var(--area) - 1lh) / 2);
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-}
-@media (any-pointer: coarse) {
-  .loruni-checkbox .field-label {
-    padding-block: calc((max(var(--area), var(--dimensions-control-height-touch)) - 1lh) / 2);
-  }
-}
-.loruni-checkbox :is(.field-hint, .field-status) {
-  margin-inline-start: calc(var(--side) + var(--label-gap));
-}
-.loruni-checkbox .field-label:has(:disabled) {
-  --gesture: disabled;
-  cursor: var(--cursor-disabled, not-allowed);
-  color: var(--field-muted);
-}
-.checkbox-square {
-  display: grid;
-  width: var(--side);
-  height: var(--side);
-  margin-block-start: calc((1lh - var(--side)) / 2);
-  scale: 1;
-  pointer-events: none;
-}
-.checkbox-square input {
-  appearance: none;
-  cursor: inherit;
-  pointer-events: auto;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  grid-area: 1 / 1;
-  margin: 0;
-  background: var(--field-fill);
-  border: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-control);
-  border-radius: var(--radius-indicator);
-}
-.loruni-checkbox [data-surface="dark"] input {
-  border-color: var(--colori-semantici-ui-border-subtle);
-}
+.checkbox-square input { border-radius: var(--radius-indicator); }
 .checkbox-square input:is(:checked, :indeterminate) {
   background: var(--colori-semantici-brand-dominant);
 }
@@ -84,18 +18,11 @@
   scale: 1;
 }
 @media (hover: hover) {
-  .loruni-checkbox .field-label:hover input:enabled {
-    background: color-mix(in srgb, var(--field-fill) 90%, var(--field-ink));
-  }
   .loruni-checkbox .field-label:hover input:enabled:is(:checked, :indeterminate) {
     background: var(--colori-semantici-ui-text-secondary);
   }
 }
 @media (forced-colors: none) {
-  .loruni-checkbox .checkbox-square input:disabled {
-    background: var(--disabled-fill);
-    border-color: var(--disabled-ink);
-  }
   .checkbox-square input:disabled ~ svg { color: var(--disabled-ink); }
 }
 .loruni-checkbox .checkbox-square input[aria-invalid="true"] {
@@ -103,28 +30,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .checkbox-square input { transition: background-color 140ms ease-out; }
   .checkbox-square svg { transition: opacity 120ms ease-out, scale 180ms ease-out; }
-  .checkbox-square { transition: scale 90ms ease-out; }
-  .checkbox-square[data-bounce] {
-    /* Explicitly cancel any release transition still running underneath. */
-    transition: none;
-    animation: checkbox-bounce 340ms ease-in-out;
-  }
-  .loruni-checkbox .field-label:is(:active, :has(input:active)):has(:enabled) .checkbox-square {
-    animation: none;
-    scale: .91;
-  }
-}
-@keyframes checkbox-bounce {
-  from { scale: var(--from-scale); }
-  20% { scale: .76; }
-  58% { scale: 1.11; }
-  to { scale: 1; }
 }
 @media (forced-colors: active) {
-  .loruni-checkbox .checkbox-square input { background: Canvas; border-color: CanvasText; }
   .checkbox-square svg { color: CanvasText; }
-  .loruni-checkbox .checkbox-square input:disabled { border-color: GrayText; }
   .checkbox-square input:disabled ~ svg { color: GrayText; }
 }

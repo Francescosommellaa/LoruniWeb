@@ -171,3 +171,34 @@ test('Checkbox conserva il campo nativo, le associazioni e il confine dei comand
   assert.match(html, /<label [^>]*for="ice"/)
   assert.match(html, /Scelta non disponibile\./)
 })
+
+test('RadioGroup associa nome, descrizioni e valore nativo senza controlli annidati', async t => {
+  const { audit } = await import('./control-audit.mjs')
+  for (const source of ['<Button><RadioGroup/></Button>', '<Link href="/"><RadioButton/></Link>']) {
+    assert.ok(audit({ 'view.tsx': source }).length, source)
+  }
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { RadioGroup, RadioButton } = await vite.ssrLoadModule('/src/components/RadioButton.tsx')
+  for (const prop of ['value', 'defaultValue']) {
+    const html = renderToStaticMarkup(element(RadioGroup, {
+      label: 'Formato', id: 'group', name: 'formato', form: 'drink', [prop]: 'short',
+      description: 'Scegli una misura', 'aria-describedby': 'extra', required: true,
+    }, element(RadioButton, { id: 'short', label: 'Corto', value: 'short', description: 'Piccolo' }),
+    element(RadioButton, { label: 'Lungo', value: 'long', disabled: true })))
+    assert.match(html, /aria-describedby="extra group-hint"/)
+    assert.match(html, /<label [^>]*for="short"/)
+    const inputs = html.match(/<input [^>]+>/g)
+    assert.equal(inputs.length, 2)
+    for (const input of inputs) {
+      for (const attr of ['type="radio"', 'name="formato"', 'form="drink"']) assert.ok(input.includes(attr), attr)
+      assert.doesNotMatch(input, /aria-checked|aria-busy|indeterminate/)
+    }
+    assert.match(inputs[0], /checked=""/)
+    assert.match(inputs[0], /value="short"/)
+    assert.match(inputs[0], /required=""/)
+    assert.match(inputs[0], /short-hint/)
+    assert.doesNotMatch(inputs[1], /checked=""/)
+    assert.match(inputs[1], /disabled=""/)
+  }
+})
