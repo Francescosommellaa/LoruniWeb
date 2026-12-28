@@ -26,7 +26,9 @@ async function paint(node) {
       return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
     }
     const style = getComputedStyle(el, el.matches(':placeholder-shown') ? '::placeholder' : null)
-    return { fill: rgb('white', ...layers), ink: rgb(style.color) }
+    const colors = { fill: rgb('white', ...layers), ink: rgb(style.color) }
+    if (el.matches('input[role="switch"]')) colors.border = rgb(style.borderTopColor)
+    return colors
   })
 }
 
@@ -99,7 +101,14 @@ async function check(width, height) {
   for (const surface of ['chiaro', 'scuro']) {
     const area = page.getByRole('region', { name: 'Fondo ' + surface })
     const toggle = name => area.getByRole('switch', { name, exact: true })
-    const reference = disabledChoice.get(surface)
+    const light = disabledChoice.get('chiaro')
+    const dark = disabledChoice.get('scuro')
+    const reference = surface === 'chiaro'
+      ? { fill: dark.ink, disk: dark.fill, label: light.label, minimum: 1.60 }
+      : { fill: light.ink, disk: light.fill, label: [149, 149, 151], minimum: 2.30 }
+    assert.deepEqual([reference.fill, reference.disk, reference.label], surface === 'chiaro'
+      ? [[189, 189, 190], [69, 69, 72], [109, 109, 111]]
+      : [[87, 87, 90], [211, 211, 211], [149, 149, 151]])
     for (const [name, available] of [['Vibrazione', 'Avvisi'], ['Segnale luminoso', 'Suoni']]) {
       const field = toggle(name)
       const track = field.locator('..')
@@ -109,6 +118,7 @@ async function check(width, height) {
       assert.ok(await field.isDisabled())
       const sample = async () => ({
         fill: (await paint(field)).fill,
+        border: (await paint(field)).border,
         disk: (await paint(disk)).fill,
         line: (await paint(line)).fill,
         label: (await paint(label)).ink,
@@ -118,10 +128,11 @@ async function check(width, height) {
       const background = ratio(state.fill, (await paint(toggle(available))).fill)
       const mark = ratio(state.disk, state.line)
       console.log(width, name, surface, 'fondo', background.toFixed(2), 'tratto', mark.toFixed(2))
-      assert.ok(background >= 1.25, name + ' · fondo ' + surface)
+      assert.ok(background >= reference.minimum, name + ' · fondo ' + surface)
       assert.ok(mark >= 4.5 && ratio(state.fill, state.disk) >= 4.5, name + ' · cursore e tratto')
       assert.ok(ratio(state.label, (await paint(label)).fill) >= 4.5, name + ' · etichetta')
-      assert.deepEqual(state, { fill: reference.fill, disk: reference.ink, line: reference.fill, label: reference.label, scale: 1 })
+      assert.deepEqual(state, { fill: reference.fill, border: reference.fill, disk: reference.disk,
+        line: reference.fill, label: reference.label, scale: 1 })
       if (!touch) {
         await label.hover()
         await page.mouse.down()
