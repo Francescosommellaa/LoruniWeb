@@ -18,40 +18,43 @@ const box = el => el.evaluate(node => {
   const root = node === document.documentElement
   const r = node.getBoundingClientRect()
   return {
-    root,
     x: root ? 0 : r.left + node.clientLeft, y: root ? 0 : r.top + node.clientTop,
     width: node.clientWidth, height: node.clientHeight, top: node.scrollTop, total: node.scrollHeight,
     gutter: root ? innerWidth - node.clientWidth : node.offsetWidth - node.clientWidth - 2 * node.clientLeft,
+    bottomGutter: node.offsetHeight - node.clientHeight - 2 * node.clientTop,
   }
 })
 
-async function pixels(r) {
-  const clip = { x: Math.round(r.x + r.width), y: Math.round(r.y), width: r.gutter, height: r.height }
+async function pixels(r, horizontal = false) {
+  const clip = horizontal
+    ? { x: Math.round(r.x), y: Math.round(r.y + r.height), width: r.width, height: r.bottomGutter }
+    : { x: Math.round(r.x + r.width), y: Math.round(r.y), width: r.gutter, height: r.height }
   const shot = await page.screenshot({ clip })
-  const result = await page.evaluate(async ({ bytes, root }) => {
+  const result = await page.evaluate(async ({ bytes, horizontal }) => {
     const img = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
-    const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d')
+    const width = horizontal ? img.height : img.width
+    const height = horizontal ? img.width : img.height
+    const ctx = new OffscreenCanvas(width, height).getContext('2d')
+    if (horizontal) ctx.setTransform(0, 1, 1, 0, 0, 0)
     ctx.drawImage(img, 0, 0)
-    const { data } = ctx.getImageData(0, 0, img.width, img.height)
-    const rgb = (x, y) => Array.from(data.slice((y * img.width + x) * 4, (y * img.width + x) * 4 + 3))
-    const rows = Array.from({ length: img.height }, (_, y) => Array.from({ length: img.width }, (_, x) =>
+    const { data } = ctx.getImageData(0, 0, width, height)
+    const rgb = (x, y) => Array.from(data.slice((y * width + x) * 4, (y * width + x) * 4 + 3))
+    const rows = Array.from({ length: height }, (_, y) => Array.from({ length: width }, (_, x) =>
       rgb(x, y).join() === '231,69,29').filter(Boolean).length)
     const first = rows.findIndex(n => n > 0)
     const last = rows.findLastIndex(n => n > 0)
-    const trackX = root ? img.width - 2 : Math.floor(img.width / 2)
+    const trackX = width - 2
     const middle = Math.floor((first + last) / 2)
     return {
       first, last, thickness: Math.max(...rows), cap: rows[first],
-      before: rgb(trackX, 12), after: rgb(trackX, img.height - 12),
-      edge: rgb(img.width - 1, middle),
-      edgeBefore: rgb(img.width - 1, 12), edgeAfter: rgb(img.width - 1, img.height - 12),
+      before: rgb(trackX, 12), after: rgb(trackX, height - 12),
+      edge: rgb(width - 1, middle),
+      edgeBefore: rgb(width - 1, 12), edgeAfter: rgb(width - 1, height - 12),
     }
-  }, { bytes: Array.from(shot), root: r.root })
-  if (r.root) {
-    assert.deepEqual(result.edge, [231, 69, 29], 'Indicatore a filo del bordo destro')
-    assert.deepEqual(result.edgeBefore, result.before, 'Traccia superiore a filo')
-    assert.deepEqual(result.edgeAfter, result.after, 'Traccia inferiore a filo')
-  }
+  }, { bytes: Array.from(shot), horizontal })
+  assert.deepEqual(result.edge, [231, 69, 29], 'Indicatore a filo del bordo esterno')
+  assert.deepEqual(result.edgeBefore, result.before, 'Traccia iniziale a filo')
+  assert.deepEqual(result.edgeAfter, result.after, 'Traccia finale a filo')
   return result
 }
 
@@ -60,9 +63,9 @@ async function exercise(el, name) {
   await page.waitForTimeout(350)
   const r = await box(el)
   assert.ok(r.total > r.height && r.top === 0)
-  assert.equal(r.gutter, 16, name + ' fascia stabile')
+  assert.equal(r.gutter, 12, name + ' fascia stabile')
   const rest = await pixels(r)
-  assert.equal(rest.thickness, 4)
+  assert.equal(rest.thickness, 3)
   assert.ok(rest.first >= 0 && rest.first < 10 && rest.cap < rest.thickness)
   const x = r.x + r.width + r.gutter / 2
   const y = Math.round(r.y + (rest.first + rest.last) / 2)
@@ -99,7 +102,7 @@ async function exercise(el, name) {
   const end = await box(el)
   assert.equal(end.top, r.total - r.height)
   const final = await pixels(r)
-  assert.ok(final.last > r.height - 11 && final.thickness === 4)
+  assert.ok(final.last > r.height - 11 && final.thickness === 3)
   assert.deepEqual(final.before, drag.before)
   console.log(name, { fraction, progress: drag.before, track: drag.after, width: r.width })
   return drag
@@ -110,12 +113,12 @@ try {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(450)
 
-  // Both extremes of the native 16px page gutter must grab the thumb.
+  // Both extremes of the native gutter must grab the thumb.
   const root = page.locator('html')
   const initial = await box(root)
-  assert.equal(initial.gutter, 16)
+  assert.equal(initial.gutter, 12)
   const rest = await pixels(initial)
-  assert.equal(rest.thickness, 4)
+  assert.equal(rest.thickness, 3)
   const y = Math.round((rest.first + rest.last) / 2)
   for (const x of [initial.width, initial.width + initial.gutter - 1]) {
     await page.mouse.move(x, y)
@@ -135,6 +138,10 @@ try {
   console.log('Anteprime', await samples.count(), 'Barra pagina', await box(page.locator('html')))
   assert.equal(await samples.count(), 2)
   const [light, dark] = await samples.all()
+  for (const sample of [light, dark]) {
+    assert.equal(await sample.evaluate(el => el.parentElement.getBoundingClientRect().right
+      - el.parentElement.clientLeft - el.getBoundingClientRect().right), 0, 'Barra a filo della cornice')
+  }
   const a = await exercise(light, 'Chiaro')
   const b = await exercise(dark, 'Scuro')
   assert.ok(a.after[0] > b.after[0] + 90)
@@ -164,6 +171,34 @@ try {
   await page.getByRole('button', { name: 'Rifiuta tutti' }).click()
   await page.waitForTimeout(1400)
   await exercise(page.locator('html'), 'Home')
+  await page.setViewportSize({ width: 540, height: 844 })
+  await page.goto('http://127.0.0.1:4216/cookie-policy')
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(500)
+  const table = page.locator('.legal-table-scroll')
+  await table.evaluate(el => scrollBy({ top: el.getBoundingClientRect().bottom - 540, behavior: 'instant' }))
+  const t = await box(table)
+  assert.equal(t.bottomGutter, 12)
+  const rail = await pixels(t, true)
+  assert.equal(rail.thickness, 3)
+  assert.deepEqual(rail.after, a.after)
+  const grab = t.x + Math.round((rail.first + rail.last) / 2)
+  for (const y of [t.y + t.height, t.y + t.height + t.bottomGutter - 1]) {
+    await page.mouse.move(grab, y)
+    await page.waitForTimeout(350)
+    assert.equal((await pixels(t, true)).thickness, 8)
+    assert.deepEqual(await box(table), t)
+    await page.mouse.down()
+    await page.mouse.move(grab + 60, y, { steps: 6 })
+    await page.mouse.up()
+    assert.ok(await table.evaluate(el => el.scrollLeft > 0))
+    assert.deepEqual((await pixels(t, true)).before, a.before)
+    await page.mouse.move(20, 20)
+    await table.evaluate(el => { el.scrollLeft = 0 })
+    await page.waitForTimeout(350)
+    assert.deepEqual(await pixels(t, true), rail)
+  }
+  console.log('Barra orizzontale a filo e presa su entrambi i bordi OK')
   for (const [width, height] of [[390, 844], [320, 740]]) {
     const mobile = await browser.newPage({ viewport: { width, height }, hasTouch: true, isMobile: true })
     await mobile.goto(url)
