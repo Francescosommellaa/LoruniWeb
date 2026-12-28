@@ -59,7 +59,7 @@ Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impul
 
 ## NavigationLink
 
-28 dicembre 2026 · Il titolare distingue menu e ritorni dai collegamenti di contenuto. Usa NavigationLink per la struttura di navigazione, compresi gli indici, le schede e le loro frecce. Mostra la posizione corrente con aria-current e l’indicatore del menu, senza Scia, spunta o colore di visita. I ritorni Componenti e Torna al sito usano la superficie Ghost con freccia iniziale. Le righe di avanzamento mantengono una sola freccia finale. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone. Marchi, salti di accessibilità e riferimenti nei paragrafi mantengono le proprie ancore native.
+28 dicembre 2026 · Il titolare distingue menu e ritorni dai collegamenti di contenuto. Usa NavigationLink per la struttura di navigazione, compresi gli indici, le schede e le loro frecce. Mostra la posizione corrente con aria-current e l’indicatore del menu, senza Scia, spunta o colore di visita. Componenti, Torna al sito e i collegamenti Precedente e Successivo in fondo alle schede usano la stessa superficie Ghost. La freccia precede il nome a sinistra per il ritorno e lo segue a destra per l’avanzamento. Nelle schede mantieni l’etichetta di direzione sopra il nome, nella stessa area cliccabile. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone. Marchi, salti di accessibilità e riferimenti nei paragrafi mantengono le proprie ancore native.
 
 ## Button
 

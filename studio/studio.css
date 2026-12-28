@@ -337,7 +337,6 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
   gap: var(--dimensions-spacing-16);
   margin-inline: auto;
   border-top: var(--rule);
-  font: var(--font-ui-heading-s);
 }
 .component-pages > div { display: grid; }
 .component-pages > div:has([rel="next"]) { margin-inline-start: auto; text-align: end; }
@@ -345,21 +344,18 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
 .component-pages small {
   grid-area: 1 / 1;
   align-self: start;
-  padding: var(--dimensions-spacing-16) var(--dimensions-spacing-8) 0;
+  padding: var(--dimensions-spacing-16) var(--dimensions-spacing-16) 0;
   pointer-events: none;
   z-index: 1;
 }
 .component-pages a {
   grid-area: 1 / 1;
-  display: flex;
-  align-items: center;
-  gap: var(--dimensions-spacing-8);
-  padding: calc(var(--dimensions-spacing-20) + var(--typography-ui-body-s-line-height))
-    var(--dimensions-spacing-8) var(--dimensions-spacing-16);
-  border-radius: var(--dimensions-radius-m);
+  padding-block: calc(var(--dimensions-spacing-20) + var(--typography-ui-body-s-line-height)) var(--dimensions-spacing-16);
+  justify-items: start;
+  text-align: inherit;
   text-wrap: balance;
 }
-.component-pages [rel="next"] { justify-content: end; }
+.component-pages [rel="next"] { justify-items: end; }
 strong, code, small { display: block; font: var(--font-ui-label-m); }
 code, small { color: var(--secondary); font: var(--font-ui-body-s); font-variant-numeric: tabular-nums; }
 code { user-select: all; }
@@ -559,7 +555,6 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   header nav a:hover, .next:hover, .gallery a:hover { color: var(--action); }
   :is(.reader, .navigation-preview) nav a:not([aria-current]):hover, .next:hover { background: var(--veil); }
   .hero-link:hover { background: var(--colori-base-vermilion-100); }
-  .component-pages a:hover { color: var(--action); background: var(--veil); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .indicator.moving { transition: transform 400ms ease-in-out; }
@@ -645,8 +640,6 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
     opacity: 0;
     animation: gleam 450ms ease-in-out;
   }
-  .component-pages [rel="prev"]:is(:hover, :focus-visible):not(:active) svg { transform: translateX(calc(-1 * var(--dimensions-spacing-4))); }
-  .component-pages [rel="next"]:is(:hover, :focus-visible):not(:active) svg { transform: translateX(var(--dimensions-spacing-4)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .indicator.moving, a svg, .hero-link, #destinations, #destinations a, .switcher button svg { transition: none; }

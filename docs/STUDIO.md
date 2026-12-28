@@ -22,7 +22,9 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 Dal 28 dicembre 2026 in fondo a ogni scheda segui l’ordine dell’indice Componenti. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso Text Input. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
 
-Il fondo della scheda è riservato ai componenti. Precedente e Successivo indicano la direzione sopra il nome della destinazione. In Button il riferimento a Dimensioni dei controlli nei Fondamenti si trova accanto agli esempi di dimensione.
+Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano lo stesso Ghost di Componenti. La direzione rimane visibile sopra il nome della destinazione e si può cliccare anche sull’etichetta. In Button il riferimento a Dimensioni dei controlli nei Fondamenti si trova accanto agli esempi di dimensione.
+
+Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwright>` per confrontare i due collegamenti con Componenti. Verifica l’onda, lo spostamento delle frecce e il ritorno allo stato iniziale.
 
 Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
 

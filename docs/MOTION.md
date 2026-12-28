@@ -49,7 +49,7 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### NavigationLink
 
-28 dicembre 2026. Per tornare all’indice o al sito usa la superficie Ghost con onda e freccia verso sinistra. Nelle righe di navigazione il fondo sfuma e la freccia accompagna la direzione. La barra mantiene il suo indicatore mobile e i menu distinguono la posizione corrente. Nessuna Scia o traccia di visita su queste ancore. Lascia il testo fermo, consenti l’inversione del gesto e arresta le transizioni con movimento ridotto.
+28 dicembre 2026. Per tornare all’indice o al sito usa la superficie Ghost con onda e freccia verso sinistra. Precedente e Successivo nelle schede usano lo stesso Ghost di Componenti. L’onda copre anche l’etichetta di direzione. La freccia si muove una sola volta verso l’esterno, a sinistra per Precedente e a destra per Successivo. Nelle altre righe di navigazione il fondo sfuma e la freccia accompagna la direzione. La barra mantiene il suo indicatore mobile e i menu distinguono la posizione corrente. Nessuna Scia o traccia di visita su queste ancore. Lascia il testo fermo, consenti l’inversione del gesto e arresta le transizioni con movimento ridotto.
 
 ### Button nello Studio
 
