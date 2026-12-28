@@ -114,15 +114,24 @@ try {
         const toggle = page.getByLabel('Disabilita i tre link')
         const samples = page.locator('.link-preview a')
         const original = await samples.evaluateAll(nodes => nodes.map(a => [a.href, a.target, a.ariaLabel]))
-        const accent = await paint(samples.first())
+        const accents = await Promise.all((await samples.all()).map(paint))
         await samples.first().focus()
         // Toggle during focus without transferring focus to the checkbox.
         await toggle.evaluate(input => input.click())
         assert.equal(await page.locator('.link-preview [aria-disabled=true]:not([href],[target],:focus)').count(), 3)
-        const inactive = await paint(samples.first())
-        assert.ok(ratio(inactive.ink, inactive.fill) >= 4.5)
-        assert.deepEqual(inactive.ink, (await paint(page.locator('.disabled-pair[data-surface=light] [data-example=disabled] a').first())).ink)
-        console.log(width, 'diagnostica Link terracotta e Disabled', ratio(accent.ink, inactive.ink).toFixed(2))
+        const neutral = await paint(page.locator('.disabled-pair[data-surface=light] [data-example=disabled] a').first())
+        // The approved exception applies only to these exact colors on this surface.
+        assert.equal(accents.length, 3)
+        for (const [i, accent] of accents.entries()) {
+          const inactive = await paint(samples.nth(i))
+          assert.deepEqual(accent, { ink: [179, 68, 31], fill: [250, 250, 250] })
+          assert.deepEqual(inactive, { ink: [109, 109, 111], fill: [250, 250, 250] })
+          assert.deepEqual(inactive.ink, neutral.ink)
+          assert.ok(ratio(accent.ink, accent.fill) >= 4.5)
+          assert.ok(ratio(inactive.ink, inactive.fill) >= 4.5)
+          assert.ok(ratio(accent.ink, inactive.ink) >= 1.08)
+        }
+        console.log(width, 'Link terracotta su chiaro', ratio(accents[0].ink, neutral.ink).toFixed(2))
         await toggle.uncheck()
         assert.deepEqual(await samples.evaluateAll(nodes => nodes.map(a => [a.href, a.target, a.ariaLabel])), original)
       }
