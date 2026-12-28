@@ -29,14 +29,25 @@
   }
   @supports selector(::-webkit-scrollbar) {
     :where(html, .brace) {
-      --brace-gutter: var(--dimensions-spacing-12);
-      --brace-rail: calc(var(--brace-gutter) / 4);
-      --brace-inset: calc((var(--dimensions-spacing-8) - var(--brace-rail)) / 2);
+      --brace-inset: var(--dimensions-spacing-2);
+      --brace-gutter: round(nearest, var(--dimensions-spacing-8) - 2 * var(--brace-inset), var(--dimensions-border-default));
+      --brace-rail: calc(var(--brace-gutter) * 3 / 4);
+      --brace-space: calc(var(--dimensions-spacing-8) - var(--brace-gutter));
       transition: none;
     }
     /* Chromium can paint the viewport scrollbar from body. Keep the
        inherited inset through body and stop it at the content boundary. */
     body > *, .brace > * { --brace-inset: initial; }
+    /* The spare space belongs to the content, so only the actual scrollbar
+       starts hover. Keep the sum constant as the native gutter grows. */
+    @media (hover: hover) {
+      body {
+        padding-right: clamp(0px, 100vw - 100%, var(--brace-space));
+        background-color: var(--brace-paper);
+      }
+      .brace-window > div { padding-right: var(--brace-space); }
+      .brace-horizontal-content { min-width: min-content; padding-bottom: var(--brace-space); }
+    }
     :where(html, body, .brace)::-webkit-scrollbar {
       width: var(--brace-gutter);
       height: var(--brace-gutter);
@@ -56,23 +67,18 @@
     :where(html, body, .brace)::-webkit-scrollbar-thumb {
       min-height: var(--dimensions-control-height-compact);
       min-width: var(--dimensions-control-height-compact);
-      border: var(--dimensions-spacing-4) solid var(--brace-paper);
+      border: 0 solid var(--brace-paper);
       background: var(--colori-semantici-brand-accent) padding-box;
-      /* Keep the native hit area. Offset the radii by the borders so the
-         painted ends stay round as the inner edge moves. */
-      --brace-radius: calc(var(--dimensions-spacing-8) / 2 - var(--brace-inset));
-      --brace-inner: calc(var(--brace-gutter) - var(--brace-radius));
+      --brace-radius: calc(var(--brace-gutter) / 2);
       --brace-cap: calc(var(--dimensions-spacing-4) + var(--brace-radius));
     }
     :where(html, body, .brace)::-webkit-scrollbar-thumb:vertical {
-      border-left-width: calc(var(--brace-inner) - var(--brace-radius));
-      border-right-width: 0;
-      border-radius: var(--brace-inner) var(--brace-radius) var(--brace-radius) var(--brace-inner) / var(--brace-cap);
+      border-block-width: var(--dimensions-spacing-4);
+      border-radius: var(--brace-radius) / var(--brace-cap);
     }
     :where(html, body, .brace)::-webkit-scrollbar-thumb:horizontal {
-      border-top-width: calc(var(--brace-inner) - var(--brace-radius));
-      border-bottom-width: 0;
-      border-radius: var(--brace-cap) / var(--brace-inner) var(--brace-inner) var(--brace-radius) var(--brace-radius);
+      border-inline-width: var(--dimensions-spacing-4);
+      border-radius: var(--brace-cap) / var(--brace-radius);
     }
     /* Over the native gutter the scroller is hovered but its content is not. */
     @media (hover: hover) {

@@ -19,9 +19,9 @@ Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del 
 
 ### Brace
 
-Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Cambia solo lo spessore visibile, da 3 px (un quarto di Spacing 12) a Spacing 8 nella stessa fascia Spacing 12. Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.
+Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. La presa nativa e l’indicatore passano insieme da Spacing 4 a Spacing 8. La scia occupa tre quarti della presa, da 3 a 6 px, sia nella parte percorsa sia in quella neutra. Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.
 
-Sulla pagina e nelle regioni interne, traccia e indicatore arrivano fino al bordo destro per lo scorrimento verticale e al bordo inferiore per quello orizzontale. La traccia resta di 3 px. L’indicatore si allarga verso sinistra o verso l’alto e torna a riposo mantenendo fermo il bordo esterno. L’intera fascia di 12 px resta interattiva.
+Sulla pagina e nelle regioni interne, traccia e indicatore arrivano fino al bordo destro per lo scorrimento verticale e al bordo inferiore per quello orizzontale. La barra si allarga verso sinistra o verso l’alto e torna a riposo mantenendo fermo il bordo esterno. Compensa la variazione nello spazio interno dei contenuti. Il quinto pixel dal bordo non attiva la barra a riposo. Dopo l’espansione anche l’ottavo pixel consente il trascinamento.
 
 Non intercettare rotella, tasti o tocco. Non aggiungere inerzia, ritardi o animazioni di posizione. In colori forzati usa la barra di sistema. Se il browser espone solo i colori della barra, mantieni i colori di indicatore e traccia. Le barre a scomparsa seguono le preferenze del dispositivo.
 
