@@ -1,0 +1,11 @@
+.select-example {
+  display: grid;
+  gap: var(--dimensions-spacing-8);
+  grid-template-columns: minmax(0, 1fr);
+}
+.select-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-8);
+}
+.select-example > button { justify-self: start; }

@@ -109,6 +109,28 @@ Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nat
 - `showCount` mostra sotto il campo a destra la lunghezza nativa e, se presente, `maxLength`. `minLength` e `maxLength` sono facoltativi. Il conteggio non assegna un esito. Riusa la validazione di Field anche con focus, sola lettura e testo precompilato.
 - Mantieni Impulso Soft, Cursor Text, selezione nativa con tinta Nebbia e classe Brace sulla zona scorrevole dove supportata. Lascia al browser compilazione automatica, gesti e colori forzati.
 
+## Select
+
+28 dicembre 2026 · Il titolare ha scelto **Sospesa**. Una scelta singola da valori predefiniti. Usa Field e Superficie con le quattro altezze geometriche. Condividi con Studio/Sito web la superficie flottante, l’ombra High, il passaggio, la spunta, i raggi concentrici e il movimento reversibile. Riserva i link alla navigazione. Nessun campo di ricerca, testo libero o selezione multipla.
+
+Il valore confermato conserva colore Action Primary e spunta senza riempimento permanente. Passaggio, pressione e focus da tastiera sono indipendenti. Apertura, errore e valore possono coesistere. Nessuna variazione di ingombro durante il gesto. Il menu si adatta allo spazio e scorre al proprio interno. La demo rimane locale allo Studio.
+
+| Proprietà | Uso |
+| --- | --- |
+| `label`, `id`, `description`, `aria-describedby` | Etichetta visibile obbligatoria. Field genera l’identificativo se manca e associa istruzioni interne, esterne ed esito. |
+| `options` | Elenco di voci con `value` stringa univoca non vuota, `label`, `icon` decorativa e `disabled` facoltativi. Per un gruppo usa `{ label, options }`. Un solo livello. |
+| `value`, `defaultValue`, `onValueChange` | Usa il valore controllato oppure quello iniziale. Il cambio comunica soltanto una scelta confermata o la stringa vuota. Il valore deve corrispondere a una voce disponibile. |
+| `placeholder`, `icon`, `clearable` | Suggerimento a campo vuoto, icona iniziale decorativa e comando di cancellazione facoltativo. Il comando restituisce il focus al campo. |
+| `size`, `fullWidth`, `surface` | `compact`, `default`, `touch` (predefinita) o `large`. Di base occupa la larghezza disponibile. Fondo `light` o `dark`. |
+| `name`, `form`, `autoComplete`, `required`, `disabled` | Un select nativo nascosto partecipa al modulo e alla validazione. Il reset ripristina defaultValue. In modalità controllata il chiamante gestisce il reset. Disabled esclude il campo dal modulo. |
+| `invalid`, `errorMessage` | Esito esplicito o obbligatorietà non soddisfatta alla verifica. Il messaggio spiega come correggere il valore. Passa invalid anche quando è falso per riservare la riga. |
+| `loading`, `emptyMessage` | Annuncia il caricamento ed esclude le scelte finché dura. Con elenco vuoto mostra il messaggio senza voci fittizie. |
+| `ref`, `autoFocus`, `onFocus`, `onBlur` | Riguardano il controllo visibile. Il focus resta sul pulsante con ruolo combobox di sola selezione. La listbox usa aria-activedescendant sul controllo e aria-selected sulle opzioni. |
+
+Default mostra la superficie neutra. Hover e Active cambiano il bordo, Focus conserva Impulso Soft, Open ruota il chevron. Filled e Invalid restano leggibili anche a menu aperto. Disabled blocca scelta e cancellazione. Loading ed Empty mantengono consultabile il messaggio. Nella lista Default e Selected hanno fondo neutro. Hover e Active variano il fondo anche in Selected + Hover e Selected + Active. Il focus da tastiera contorna la voce esplorata. Le voci Disabled non ricevono il focus.
+
+Invio e Spazio aprono o confermano. Frecce, Home, Fine e iniziale spostano il riferimento attivo senza cambiare valore. Tab prosegue, Esc e il clic esterno chiudono. La scelta confermata chiude il menu. Per le prove vedi [Studio](docs/STUDIO.md#select).
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

@@ -28,6 +28,12 @@ Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwrigh
 
 Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
 
+## Select
+
+Apri `#componenti/select` dopo Textarea. Confronta Sospesa su entrambi i fondi. Prova Verifica senza Cocktail, scegli una voce, riapri e passa dalla voce selezionata a una diversa. Controlla la spunta durante la pressione, annulla con Esc, cancella e ripristina. Cambia il bicchiere per risolvere l’errore. Alterna caricamento e opzioni di Distillato. In Ingredienti prova una voce lunga, poi apri vicino al margine inferiore e cambia la dimensione della finestra.
+
+Dopo `pnpm studio:deploy` esegui `node scripts/check-select.mjs <percorso-playwright>` con Chrome. Per la versione pubblicata aggiungi l’URL dello Studio con barra finale. A 1440, 390 e 320 px il controllo confronta superficie, ombra e selezione con Studio/Sito web, verifica gruppi, tastiera, modulo, scroll e riduzione del movimento. A 390 px verifica anche i fotogrammi iniziale e finale di un menu più largo del campo. Il tocco è emulato. Prova separatamente lettore di schermo e dispositivo fisico.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.

@@ -1,0 +1,123 @@
+.loruni-select {
+  --height: var(--dimensions-control-height-touch);
+  --icon: var(--dimensions-icon-l);
+  --inset: var(--dimensions-spacing-12);
+  --gap: var(--dimensions-spacing-8);
+  position: relative;
+  min-width: 0;
+  color: var(--field-secondary);
+}
+.loruni-select:not([data-full]) {
+  width: min(100%, var(--menu-width));
+}
+.loruni-select[data-control-height="compact"] {
+  --height: var(--dimensions-control-height-compact);
+  --icon: var(--dimensions-icon-s);
+}
+.loruni-select[data-control-height="default"] {
+  --height: var(--dimensions-control-height-default);
+  --icon: var(--dimensions-icon-m);
+}
+.loruni-select[data-control-height="large"] { --height: var(--dimensions-control-height-large); }
+.loruni-select button {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  height: var(--height);
+  color: inherit;
+  border-radius: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.select-trigger {
+  width: 100%;
+  gap: var(--gap);
+  padding: 0 var(--inset);
+  border: var(--dimensions-border-default) solid var(--field-status, transparent);
+  background: var(--field-fill);
+  font: var(--font-ui-body-m);
+  text-align: start;
+}
+.select-value {
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--field-ink);
+}
+.select-value[data-placeholder] { color: color-mix(in srgb, var(--field-muted), var(--field-secondary)); }
+.loruni-select:has(.select-clear) .select-value { margin-inline-end: var(--height); }
+.select-clear {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: calc(var(--inset) + var(--icon) + var(--gap));
+  width: var(--height);
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.loruni-select svg { display: block; width: var(--icon); height: var(--icon); flex: none; }
+@media (hover: hover) {
+  .loruni-select:hover .select-trigger:enabled { border-color: var(--field-status, var(--field-hover)); }
+  .loruni-select .select-clear:hover { color: var(--field-ink); }
+}
+.loruni-select .select-trigger:is(:active, [aria-expanded="true"]) {
+  border-color: var(--field-status, var(--colori-semantici-ui-border-control));
+}
+.loruni-select .select-trigger:disabled {
+  cursor: not-allowed;
+  background: color-mix(in srgb, var(--field-fill) 60%, transparent);
+}
+.select-trigger:disabled, .select-trigger:disabled .select-value { color: var(--field-muted); }
+.select-info {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+  overflow: hidden;
+}
+.select-menu {
+  --icon: var(--dimensions-icon-s);
+  --trigger-ratio: 1;
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  width: max-content;
+  max-height: min(var(--available, 100dvh), calc(8 * var(--dimensions-control-height-touch) + 2 * var(--gap)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  color-scheme: light;
+  overflow-wrap: anywhere;
+}
+.select-menu[data-above] { --fold-offset: var(--gap); }
+.select-menu .floating-caption {
+  padding: var(--gap) var(--inset);
+  font: var(--font-ui-body-s);
+  color: var(--colori-semantici-ui-text-secondary);
+}
+.select-menu [role="option"] {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.select-menu .select-label { flex: 1; min-width: 0; }
+.select-menu [aria-selected="false"]::after { content: ""; flex: 0 0 var(--icon); }
+.select-menu [role="option"][aria-disabled] {
+  color: var(--colori-semantici-ui-text-muted);
+  cursor: not-allowed;
+}
+.select-menu [role="option"]:not([aria-disabled]):active {
+  background: var(--colori-semantici-ui-surface-subtle);
+}
+.select-menu [data-current] {
+  outline: var(--dimensions-border-strong) solid var(--colori-semantici-brand-accent);
+  outline-offset: calc(-1 * var(--dimensions-border-strong));
+}
+@media (forced-colors: active) {
+  .select-trigger { border-color: ButtonText; }
+  .select-menu { outline: var(--dimensions-border-default) solid CanvasText; }
+  .select-menu [data-current] { outline-color: Highlight; }
+  .select-menu [aria-disabled], .select-trigger:disabled .select-value { color: GrayText; }
+}
