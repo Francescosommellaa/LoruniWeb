@@ -39,7 +39,9 @@ Il 28 dicembre 2026 il titolare ha richiesto una lente ottica dentro il cerchio.
 
 Il 28 dicembre 2026 il titolare ha richiesto fumo bianco e semitrasparente che resti sulla traiettoria del mouse. SmokeEffect funziona anche con il puntatore di sistema. Solo il movimento genera fumo. Densità, dispersione e turbolenza variano con la velocità e la direzione. Ogni tratto sale di 26 px, si espande fino al 30% e conserva la dissolvenza cubica di Vortice (850 ms, regolabile da 200 a 1600 ms). Lasciare visibile la superficie anche dopo più passaggi. All’uscita interrompere l’emissione e lasciare dissipare la scia. Motion si ferma al termine. Testi, icone, focus e onda mantengono il comportamento di Button.
 
-Con touch, movimento ridotto o colori forzati escludere entrambi gli effetti. Verificare anche la variazione della preferenza durante il gesto, le inversioni e il rilascio fuori dal comando. La scena deve restare navigabile e il confronto Originale deve conservare le regolazioni.
+Il 28 dicembre 2026, dopo la prova del fumo, il titolare ne ha confermato l’aspetto e ha limitato l’emissione al trascinamento con tasto principale premuto o dito sulla scena. Il solo passaggio, una pressione ferma e i comandi non generano fumo. Al rilascio o annullamento si esaurisce la scia esistente. Su touch mantenere il puntatore di sistema, lo zoom a due dita e lo scorrimento fuori dalla scena. Originale restituisce anche la scena allo scorrimento. Sul desktop alleggerire l’anello e ridurre i simboli mantenendo differenze fra gesti e rifrazione.
+
+Con movimento ridotto o colori forzati escludere entrambi gli effetti. Verificare anche la variazione della preferenza durante il gesto, le inversioni e il rilascio fuori dal comando. La scena deve restare navigabile e il confronto Originale deve conservare le regolazioni.
 
 ### Home e pagine del sito
 
