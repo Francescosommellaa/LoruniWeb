@@ -35,33 +35,28 @@ try {
   await page.mouse.move(x, y)
   await page.waitForTimeout(250)
   const after = await snapshot()
-  assert.ok(!before.equals(after), 'La lente deve piegare le linee anche senza fumo')
-  const changes = await page.evaluate(async list => {
-    const [base, active] = await Promise.all(list.map(async bytes => {
-      const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
-      const ctx = new OffscreenCanvas(48, 48).getContext('2d')
-      ctx.drawImage(bitmap, 0, 0)
-      return ctx.getImageData(0, 0, 48, 48).data
-    }))
-    let bent = 0, outside = 0
-    for (let i = 0; i < base.length; i += 4) {
-      const radius = Math.hypot((i / 4) % 48 - 23.5, Math.floor(i / 192) - 23.5)
-      const delta = Math.abs(base[i] - active[i])
-      if (radius < 10 && delta > 28) bent++
-      if (radius > 17 && delta > 2) outside++
-    }
-    return { bent, outside }
-  }, [Array.from(before), Array.from(after)])
-  assert.ok(changes.bent > 40 && changes.outside === 0, JSON.stringify(changes))
-  const gesture = () => lens.getAttribute('data-gesture')
-  assert.equal(await gesture(), 'image')
-  assert.ok(await lens.isVisible())
-  const bounds = await lens.boundingBox()
-  assert.ok(Math.abs(bounds.x + bounds.width / 2 - x) <= 1 && Math.abs(bounds.y + bounds.height / 2 - y) <= 1)
+  assert.ok(before.equals(after), 'I pixel di Eclissi devono restare identici al passaggio')
+  assert.equal(await lens.count(), 0)
+  assert.equal(await page.locator('.cursor-optics, feDisplacementMap').count(), 0)
+  // Browser screenshots omit the native cursor. Inspect the element under the pointer.
+  const gesture = () => page.evaluate(() => {
+    const target = Array.from(document.querySelectorAll(':hover')).at(-1)
+    if (!target) return null
+    const style = getComputedStyle(target)
+    return [style.getPropertyValue('--gesture').trim(), style.cursor]
+  })
+  async function checkGesture(kind) {
+    const [active, cursor] = await gesture()
+    assert.equal(active, kind)
+    const asset = kind === 'button' ? 'hover' : kind
+    const center = kind === 'text' ? '12 12' : '16 16'
+    assert.ok(cursor.includes('/cursor-' + asset + '-') && cursor.includes(') ' + center + ','), cursor)
+  }
+  await checkGesture('image')
   await next.hover()
-  assert.equal(await gesture(), 'button')
+  await checkGesture('button')
   await page.mouse.down()
-  assert.equal(await gesture(), 'press')
+  await checkGesture('press')
   await page.mouse.move(0, 0)
   await page.mouse.up()
   assert.ok(!await lens.isVisible())
@@ -89,28 +84,30 @@ try {
   })
   const field = page.getByRole('textbox', { name: 'Campo di testo' })
   await field.hover()
-  assert.equal(await gesture(), 'text')
+  await checkGesture('text')
   await field.click()
+  await checkGesture('text')
   await page.keyboard.press('Control+a')
   await page.keyboard.type('Vortice')
   assert.equal(await field.inputValue(), 'Vortice')
   assert.ok(!await lens.isVisible())
   const card = page.getByRole('button', { name: /Scena successiva/ })
   await card.hover()
-  assert.equal(await gesture(), 'card')
+  await checkGesture('card')
   await card.click()
   assert.ok(await stage.getByText('Chiaro', { exact: true }).isVisible())
   await page.getByRole('link', { name: 'Button' }).hover()
-  assert.equal(await gesture(), 'link')
+  await checkGesture('link')
   await page.locator('input[type=range]').first().hover()
-  assert.equal(await gesture(), 'drag')
+  await checkGesture('drag')
   await page.locator('.gesture-probe').evaluate(row => row.remove())
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  assert.ok(!await lens.isVisible(), 'Stop immediato del filtro appena la preferenza cambia')
+  assert.ok(!await lens.isVisible(), 'Nessuna lente al cambio di preferenza')
+  await page.locator('.smoke-lab[data-cursor]').waitFor({ state: 'detached', timeout: 250 })
   await lens.waitFor({ state: 'detached', timeout: 250 })
   assert.equal(await lens.count(), 0)
   assert.ok(await page.evaluate(() => !localStorage.length && !sessionStorage.length))
-  console.log('Cursor PASS, rifrazione su Eclissi e gesti', changes)
+  console.log('Cursor PASS, Eclissi invariata, nessuna lente e gesti nativi')
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()
