@@ -98,9 +98,9 @@ function Navigation() {
         onFocus={event => setTarget(event.target.matches('.bar-contact') ? null : event.target as HTMLAnchorElement)}
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setTarget(null) }}
       >
-        <NavigationLink href="#bar">Il bar</NavigationLink>
-        <NavigationLink href="#cocktail">I cocktail</NavigationLink>
-        <NavigationLink className="bar-contact" href="#contatti" surface="secondary"
+        <NavigationLink matchLocation href="#bar">Il bar</NavigationLink>
+        <NavigationLink matchLocation href="#cocktail">I cocktail</NavigationLink>
+        <NavigationLink matchLocation className="bar-contact" href="#contatti" surface="secondary"
           icon={ArrowUpRight} iconPosition="end">Contattaci</NavigationLink>
         <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
       </nav>
@@ -227,7 +227,7 @@ export default function Home() {
               </div>
             </div>
             <div className="bar-bottom">
-              <Link className="bar-scroll" href="#bar" icon={ArrowDown} iconPosition="start">Scorri</Link>
+              <NavigationLink scia="plain" className="bar-scroll" href="#bar" icon={ArrowDown} iconPosition="start">Scorri</NavigationLink>
               <Gallery />
             </div>
           </div>
@@ -241,7 +241,7 @@ export default function Home() {
                 Ci piace misurare un cocktail al millilitro e perdere il conto delle ore a chiacchierare.
                 Che tu sappia già cosa bere o abbia solo voglia di sederti, da Loruni c’è posto per te.
               </p>
-              <Link className="bar-link" href="#cocktail" underlined icon={ArrowDown}>Scegli il tuo gusto</Link>
+              <NavigationLink scia="underlined" className="bar-link" href="#cocktail" icon={ArrowDown}>Scegli il tuo gusto</NavigationLink>
             </div>
           </section>
           <Cocktails />

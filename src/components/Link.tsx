@@ -1,13 +1,10 @@
-import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type CSSProperties } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Scia } from './Scia'
+import { anchorAttributes, type ContentAnchorProps } from './control-contract'
+import { Scia, SciaContent } from './Scia'
 import './Link.css'
 
-export type AnchorProps = Omit<ComponentPropsWithRef<'a'>,
-  'children' | 'role' | 'aria-disabled' | 'aria-pressed' | 'onClick' | 'onClickCapture'
-> & { href: string }
-
-export type LinkProps = Omit<AnchorProps, 'dangerouslySetInnerHTML' | 'aria-busy'> & {
+export type LinkProps = ContentAnchorProps & {
   children: string
   icon?: LucideIcon
   iconPosition?: 'start' | 'end'
@@ -50,29 +47,17 @@ function InlineText({ children }: { children: string }) {
   )
 }
 
-export function Link({
-  children, icon: Icon, iconPosition = 'end', inline, underlined, className = '', href,
-  target, rel, 'aria-label': label, ...anchor
-}: LinkProps) {
-  if (!href.trim() || href.trim() === '#' || /^javascript:/i.test(href.trim())) {
-    throw new Error('Link richiede una destinazione')
-  }
+export function Link(props: LinkProps) {
+  const { children, icon: Icon, iconPosition = 'end', inline, underlined, className = '', ...anchor } = props
+  const attributes = anchorAttributes('Link', props, children)
   if (!children.trim()) throw new Error('Link richiede un testo')
   const icon = Icon && <Icon aria-hidden="true" />
-  const blank = target?.toLowerCase() === '_blank'
-  const tokens = blank ? rel?.toLowerCase().split(/\s+/).filter(t => t && t !== 'opener') : undefined
   return (
-    <a {...anchor} href={href} target={target} data-inline={inline || undefined}
-      rel={blank ? [...new Set([...(tokens ?? []), 'noopener'])].join(' ') : rel}
-      aria-description={blank && anchor['aria-labelledby']
-        ? [anchor['aria-description'], 'Apertura in una nuova scheda'].filter(Boolean).join('. ')
-        : anchor['aria-description']}
-      aria-label={blank ? `${label ?? children} (nuova scheda)` : label}
-      className={['loruni-link', className].filter(Boolean).join(' ')}>
-      {!inline && <span className="link-hit" aria-hidden="true" />}
-      {iconPosition === 'start' && icon}
-      {inline ? <InlineText>{children}</InlineText> : <Scia underlined={underlined}>{children}</Scia>}
-      {iconPosition === 'end' && icon}
+    <a {...anchor} {...attributes} data-inline={inline || undefined}
+      className={['loruni-link', 'scia-anchor', className].filter(Boolean).join(' ')}>
+      <SciaContent icon={icon} position={iconPosition} inline={inline}>
+        {inline ? <InlineText>{children}</InlineText> : <Scia underlined={underlined}>{children}</Scia>}
+      </SciaContent>
     </a>
   )
 }

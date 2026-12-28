@@ -2,6 +2,9 @@ import type { ReactElement, Ref } from 'react'
 import { buttonLiquid } from './button-liquid'
 import './ControlSurface.css'
 
+export type ControlVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
+export type ControlSize = 'small' | 'medium' | 'large'
+
 export type ControlContent =
   | { children: string, icon?: ReactElement, iconPosition?: 'start' | 'end' }
   | { children?: never, icon: ReactElement, iconPosition: 'only', 'aria-label': string }

@@ -12,7 +12,7 @@ interattivi, neppure nelle icone o nelle copertine.
 | --- | --- |
 | `href` | Indirizzo obbligatorio. L’ancora lascia al browser Invio, menu contestuale e apertura in un’altra scheda. |
 | `children` | Testo che identifica la destinazione. Nelle schede senza superficie sono ammessi anche contenuti illustrati non interattivi. |
-| `aria-current` | `page` per la pagina aperta. Per gli indici con alias o sottopagine passa il valore calcolato dal router a ogni voce, `undefined` per le altre. Se omesso, il componente confronta l’indirizzo esatto con quello del documento, compreso il frammento. |
+| `aria-current` | `page` per la pagina aperta. Per gli indici con alias o sottopagine passa il valore calcolato dal router a ogni voce, `undefined` per le altre. Per i menu senza router usa `matchLocation` per confrontare l’indirizzo esatto, frammento incluso. Senza queste proprietà non viene indicata la posizione. Non usarle su CTA, ritorni e direzioni. |
 | `icon`, `iconPosition` | Icona Lucide facoltativa. `start` per il ritorno, `end` di default. Per la sola icona ometti il testo. Anche `only` resta valido. |
 | `aria-label` | Obbligatorio per la sola icona in assenza di `aria-labelledby` riferito a un testo visibile. |
 | `surface` | Omettila per le voci semplici. Usa `primary` e `secondary` per dare evidenza, `ghost` per i ritorni. |
@@ -29,7 +29,7 @@ identifica l’ambiente corrente con `true`, distinto dalla pagina.
 La posizione resta visibile a riposo, al passaggio, durante la pressione
 e al focus. La barra e l’indice mantengono gli indicatori propri. Sulle
 superfici un tratto fisso interno resta sopra l’onda, separato dal focus
-esterno. Non aggiungere Scia, spunte o animazioni di conferma.
+esterno. Niente spunte di conferma. Solo «Scorri» e «Scegli il tuo gusto» usano `scia="plain"` e `scia="underlined"` rispettivamente. Nessuna visita anche in questi due casi.
 
 ## Prova
 

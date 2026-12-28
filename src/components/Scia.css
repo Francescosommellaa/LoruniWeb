@@ -45,3 +45,39 @@
 @media (forced-colors: active) {
   .scia::after { background: currentColor; }
 }
+
+:where(.scia-anchor) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  position: relative;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.scia-anchor { border-radius: var(--dimensions-radius-m); text-decoration: none; }
+/* Leave room for the hit area outside the focus ring. The paired Scia
+   study has its own full-height surfaces and outer corners. */
+.scia-anchor:not([data-inline], .scia-study a, p a) {
+  min-height: auto;
+  margin-block: max(0px, calc((var(--dimensions-control-height-touch) - 1lh) / 2));
+}
+.scia-anchor .link-hit {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  translate: 0 -50%;
+  height: max(100%, var(--dimensions-control-height-touch));
+}
+.scia-anchor { --scia-ink: var(--link-ink, currentColor); }
+.scia-anchor:is(:focus-visible, [data-sample="focus"], [data-sample="hover"], [data-sample="active"], :active) {
+  --scia-target: 1;
+}
+@media (hover: hover) {
+  .scia-anchor:hover { --scia-target: 1; }
+}
+.scia-anchor:is(:active, [data-sample="active"]) .scia::after {
+  height: var(--dimensions-border-strong);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .scia-anchor .scia::after { transition: height 170ms ease-in-out; }
+}

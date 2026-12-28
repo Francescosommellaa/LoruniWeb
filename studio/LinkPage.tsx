@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from '../src/components/Link'
+import { ControlChoice } from './ControlChoice'
 import { ComponentsLink } from './ComponentsLink'
 import './link-page.css'
 
@@ -23,7 +24,7 @@ export function LinkPage() {
       <p className="lead">Un link porta a un contenuto. Prova i tre esempi con Tab e Invio, poi torna indietro.</p>
       <section className="link-preview" aria-label="Anteprima">
         <div>
-          <span>Direzionale</span>
+          <span>Con icona</span>
           <Link href="#fondamenti/colori" icon={ArrowRight} iconPosition={position}
             underlined={underlined}>Colori del marchio</Link>
         </div>
@@ -63,12 +64,7 @@ export function LinkPage() {
         <div><dt>inline</dt><dd>Nel testo eredita il carattere e mantiene la linea anche su più righe.</dd></div>
         <div><dt>underlined</dt><dd>Mostra la linea a riposo sui link autonomi. Scia interessa solo il testo.</dd></div>
       </dl>
-      <h2>Quando usarlo</h2>
-      <ul>
-        <li>Link genera un’ancora HTML. Lascia al browser la copia dell’indirizzo e l’apertura in un’altra scheda dal menu contestuale.</li>
-        <li>Per tornare all’indice o passare da una sezione all’altra usa NavigationLink. Per aprire un menu, cambiare una foto o confermare una scelta usa Button.</li>
-        <li>Tieni separati i controlli interattivi. Evita pulsanti dentro link, link dentro pulsanti e collegamenti annidati.</li>
-      </ul>
+      <ControlChoice />
     </article>
   )
 }

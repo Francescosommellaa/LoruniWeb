@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict'
+import { globSync, readFileSync } from 'node:fs'
+import test from 'node:test'
+import { createElement as element } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createServer } from 'vite'
+
+const read = file => readFileSync(file, 'utf8')
+
+test('le tre implementazioni dipendono solo da primitive comuni', () => {
+  for (const name of ['Button', 'Link', 'NavigationLink']) {
+    const source = read('src/components/' + name + '.tsx')
+    assert.doesNotMatch(source, /from ['"].*\/(Button|Link|NavigationLink)['"]/)
+    for (const [other, token] of Object.entries({ Button: 'loruni-button', Link: 'loruni-link', NavigationLink: 'navigation-link' })) {
+      if (name !== other) assert.ok(!source.includes(token), name + ' usa ' + token)
+    }
+  }
+})
+
+test('anche passando props a runtime si rifiutano stati estranei e destinazioni non valide', async t => {
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  for (const name of ['Button', 'Link', 'NavigationLink']) {
+    const component = (await vite.ssrLoadModule('/src/components/' + name + '.tsx'))[name]
+    await t.test(name, () => {
+      const button = name === 'Button'
+      const render = props => renderToStaticMarkup(element(component, { ...(!button && { href: '#ok' }), ...props }, 'Prova'))
+      assert.match(render({}), button ? /^<button / : /^<a /)
+      const forbidden = [{ role: 'switch' }, { dangerouslySetInnerHTML: { __html: 'x' } }, { 'data-visited': true }]
+      if (button) forbidden.push({ href: '/' }, { variant: 'link' }, { 'data-current': true }, { 'aria-current': 'page' }, { visited: true })
+      else {
+        for (const href of [undefined, 1, '', '  ', ' # ', 'java\nscript:void(0)', 'data:text/plain,x', 'https://', 'http://[', 'https:', 'mailto:', 'tel: ']) {
+          assert.throws(() => render({ href }), String(href))
+        }
+        forbidden.push({ disabled: true }, { loading: true }, { confirmed: true }, { 'aria-pressed': false },
+          { 'aria-disabled': true }, { 'aria-busy': true }, { onClick() {} }, { onKeyDown() {} }, { onPointerUpCapture() {} })
+        const blank = render({ target: '_blank', rel: 'opener nofollow' })
+        assert.match(blank, /rel="nofollow noopener"/)
+        assert.match(blank, /nuova scheda/)
+        if (name === 'Link') forbidden.push({ 'aria-current': 'page' }, { surface: 'ghost' })
+        else forbidden.push({ 'data-sample': 'visited' }, { visited: true }, { surface: 'outline' }, { 'data-current': true }, { className: 'extra loruni-link' }, { 'aria-current': 'step' })
+      }
+      for (const props of forbidden) assert.throws(() => render(props), Object.keys(props)[0])
+    })
+  }
+})
+
+test('analisi oltre il singolo tag JSX', async () => {
+  const { audit } = await import('./control-audit.mjs')
+  const check = source => audit({ 'view.tsx': source })
+  for (const source of [
+    'import { Button as B } from "./Button"; const A = B; <A href="/" />',
+    'const v = ok ? "ghost" : "link"; <Button variant={v}/>',
+    'const props = { role: "menuitem" }; <Link href="/" {...props}/>',
+    'const key = "aria-current"; <Button {...{[key]: "page"}}/>',
+    'const go = () => window.location.assign("/"); function run(){go()} <Button onClick={run}/>',
+    'const openPage = window.open; <button onClick={() => openPage("/")}/>',
+    'const props = () => ({onClick: save}); <NavigationLink href="/" {...props()}/>',
+    'const url = "#"; <Link href={url}>Go</Link>',
+    '<a href="/x" onClick={e => e.preventDefault()}/>',
+    '<Link href="/" onPointerDown={save}/>', '<NavigationLink href="/" aria-busy/>',
+    '<NavigationLink href="/" data-sample="visited"/>', '<Button aria-current="true"/>',
+    'const N = UI.NavigationLink; <N href="/" visited/>',
+    'function Icon(){return <><input/></>} <Button icon={<Icon/>}/>',
+    'const Icon = () => <span role="switch"/>; <Link href="/" icon={Icon}/>',
+    'const nested = <><a href="/"/></>; const x = {children:nested}; <Button {...x}/>',
+    'const Wrap = () => <Button/>; <Link href="/"><Wrap/></Link>',
+    '<NavigationLink href="/"><span onClick={save}/></NavigationLink>',
+    '<Button><span><textarea/></span></Button>', '<button><span role="menuitem"/></button>',
+    'const Inner = ({children}) => <Button>{children}</Button>; <Inner><a href="/"/></Inner>',
+    'const props = {title:"Note"}; <Link {...props}/>',
+    'const dest = "https:"; <a href={dest}/>',
+    'const go = () => { document.location.href = "/x" }; <Button onMouseDown={go}/>',
+    'const url = "java" + "script:void(0)"; <NavigationLink href={url}/>',
+    'const Jump = ({ children }) => <a href="/">{children}</a>; <Jump><button/></Jump>',
+    'const x = {bad: <button/>}; <Link href="/" icon={x.bad}/>',
+    'const nested = () => <button/>; <Link href="/">{nested()}</Link>',
+    '<NavigationLink href="/" scia="plain">Go</NavigationLink>',
+    '<NavigationLink matchLocation href="/">CTA</NavigationLink>',
+    'const slot = <button/>; const Icon = () => <span>{slot}</span>; <Link href="/" icon={Icon}/>',
+    'const jump = () => location.assign("/"); const api = {jump}; <Button onClick={api.jump}/>',
+    'const obj = {name:"Link"}; const Destination = Link; <Destination href="/" onClick={save}/>',
+    'const go = () => location.replace("/"); <Button onClick={() => setTimeout(go, 0)}/>',
+    'const dest = undefined; <Link href={dest}/>',
+    'const props = {href: ""}; <NavigationLink {...props}/>',
+    'const link = {href:"/"}; <Button {...link}/>',
+    'const b = {as:"a"}; <Button {...b}/>',
+    '<ButtonAnchor/>', '<button role="tab"/>', '<a href="data:text/html,x"/>',
+  ]) assert.ok(check(source).length, source)
+  assert.ok(audit({
+    'icon.tsx': 'export const Glyph = () => <button/>',
+    'view.tsx': 'import {Glyph as Mark} from "./icon"; <NavigationLink href="/" icon={Mark}/>',
+  }).length)
+  assert.deepEqual(audit({
+    'NavigationLink.tsx': 'export function NavigationLink(props) { return <a {...props}/> }',
+    'view.tsx': 'import {NavigationLink as Item} from "./NavigationLink"; <nav><Item matchLocation href="/note">Note</Item></nav>',
+  }), [])
+  assert.deepEqual(check('const Icon = () => <svg/>; <><Link href="/a" icon={Icon}/><Button onClick={() => history.back()}/><label><input/></label></>'), [])
+  const files = globSync(['src/**/*.{ts,tsx}', 'studio/**/*.{ts,tsx}'], { exclude: ['**/node_modules/**'] })
+  assert.ok(files.some(file => file.endsWith('Home.tsx')))
+  assert.deepEqual(audit(Object.fromEntries(files.map(file => [file.replaceAll('\\', '/'), read(file)]))), [])
+})
+
+test('il colore di visita resta confinato ai riferimenti di contenuto', () => {
+  const selector = ':is(.loruni-link, .legal-body a):is(:visited, [data-sample="visited"])'
+  const allowed = (file, css) => {
+    const clean = css.replace(/\/\*[\s\S]*?\*\//g, '')
+    return !/:visited|data-visited/i.test(file === 'src/components/Link.css'
+      ? clean.replace(selector, '') : clean)
+  }
+  assert.ok(read('src/components/Link.css').includes(selector))
+  for (const css of ['.navigation-link:visited {}', 'a:visited {}', '.scia-anchor[data-visited] {}']) {
+    assert.equal(allowed('src/components/Link.css', css), false)
+  }
+  for (const file of globSync(['src/**/*.css', 'studio/**/*.css'], { exclude: ['**/node_modules/**'] })) {
+    assert.ok(allowed(file.replaceAll('\\', '/'), read(file)), file)
+  }
+})

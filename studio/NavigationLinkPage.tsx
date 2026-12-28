@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, House } from 'lucide-react'
 import { NavigationLink } from '../src/components/NavigationLink'
+import { ControlChoice } from './ControlChoice'
 import { ComponentsLink } from './ComponentsLink'
 import './navigation-link-page.css'
 
@@ -22,7 +23,7 @@ export function NavigationLinkPage() {
             <h2>Menu {layout.toLowerCase()}</h2>
             <nav aria-label={'Componenti · ' + layout}>
               {destinations.map(([title, href]) => (
-                <NavigationLink key={href} href={href}>{title}</NavigationLink>
+                <NavigationLink matchLocation key={href} href={href}>{title}</NavigationLink>
               ))}
             </nav>
           </section>
@@ -31,11 +32,11 @@ export function NavigationLinkPage() {
       <h2>Stati</h2>
       <p>Confronta Link con la pagina aperta, NavigationLink. Il tratto sotto il nome resta visibile anche durante la pressione. Usa Tab per spostare il focus e Invio per aprire la destinazione.</p>
       <div className="navigation-states">
-        {['Default', 'Hover', 'Active', 'Focus'].map(state => (
+        {([['Default', 'default'], ['Hover', 'hover'], ['Active', 'active'], ['Focus', 'focus']] as const).map(([state, sample]) => (
           <div key={state}>
             <span>{state}</span>
             {destinations.slice(1).map(([title, href]) => (
-              <NavigationLink key={href} href={href} surface="ghost" data-sample={state.toLowerCase()}>{title}</NavigationLink>
+              <NavigationLink matchLocation key={href} href={href} surface="ghost" data-sample={sample}>{title}</NavigationLink>
             ))}
           </div>
         ))}
@@ -66,7 +67,7 @@ export function NavigationLinkPage() {
       <dl>
         <div><dt>href</dt><dd>Indirizzo obbligatorio. L’ancora conserva il menu contestuale e l’apertura in una nuova scheda.</dd></div>
         <div><dt>children</dt><dd>Testo che identifica la destinazione. Omettilo per mostrare solo l’icona.</dd></div>
-        <div><dt>aria-current</dt><dd>Vale page per l’indirizzo aperto. Se il menu raggruppa più pagine, passa page alla sola voce corrente in base al percorso. Le visite non cambiano l’aspetto.</dd></div>
+        <div><dt>aria-current</dt><dd>Nel menu passa page alla voce risolta dal percorso. Per confrontare direttamente l’indirizzo, frammento incluso, usa matchLocation. Le visite non cambiano l’aspetto.</dd></div>
         <div><dt>icon</dt><dd>Icona facoltativa. Il nome accessibile viene dal testo o dall’etichetta.</dd></div>
         <div><dt>iconPosition</dt><dd>start prima del testo, end dopo il testo. La posizione predefinita è end.</dd></div>
         <div><dt>surface</dt><dd>primary, secondary o ghost. Ometti la superficie per le voci semplici del menu.</dd></div>
@@ -74,13 +75,7 @@ export function NavigationLinkPage() {
         <div><dt>fullWidth</dt><dd>Estende la voce a tutta la larghezza disponibile. Il contenitore decide come disporre le voci.</dd></div>
         <div><dt>aria-label</dt><dd>Obbligatorio per la sola icona se aria-labelledby non rimanda già a un testo che identifica la destinazione.</dd></div>
       </dl>
-      <h2>Quando usarlo</h2>
-      <ul>
-        <li>Usa Link per collegare un contenuto, per esempio un’informativa nel testo.</li>
-        <li>Usa NavigationLink per una destinazione precisa come «Torna a Fondamenti», anche quando ha l’aspetto di un pulsante.</li>
-        <li>Usa Button per un’azione come aprire il menu o «Torna indietro» nella cronologia.</li>
-        <li>Non annidare mai elementi interattivi, neppure nelle icone.</li>
-      </ul>
+      <ControlChoice />
     </article>
   )
 }
