@@ -14,6 +14,7 @@ import { TextInputPage } from './TextInputPage'
 import { SelectPage } from './SelectPage'
 import { MultiSelectPage } from './MultiSelectPage'
 import { DatePickerPage } from './DatePickerPage'
+import { TimePickerPage } from './TimePickerPage'
 import { CheckboxPage } from './CheckboxPage'
 import { RadioButtonPage } from './RadioButtonPage'
 import { SwitchPage } from './SwitchPage'
@@ -164,6 +165,7 @@ const componentPages = [
   { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },
   { href: '#componenti/multiselect', title: 'MultiSelect', page: MultiSelectPage },
   { href: '#componenti/date-picker', title: 'Date Picker', page: DatePickerPage },
+  { href: '#componenti/time-picker', title: 'Time Picker', page: TimePickerPage },
   { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
   { href: '#componenti/radio-button', title: 'Radio Button', page: RadioButtonPage },
   { href: '#componenti/switch', title: 'Switch', page: SwitchPage },

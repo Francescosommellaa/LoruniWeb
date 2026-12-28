@@ -207,6 +207,18 @@ Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le
 
 Vedi [prove in Studio](docs/STUDIO.md#date-picker).
 
+## Time Picker
+
+28 dicembre 2026 · **Navigatore Assistito** per un solo orario di 24 ore. `TimePicker` e [Date Picker](#date-picker) usano lo stesso campo `PickerField`, il posizionamento di Select, la gestione del focus di `usePickerMenu` e le superfici di `Picker.css`. Le tre griglie occupano lo stesso spazio. Tieni il fondo uniforme sulle celle [Disabled](#disabled), anche durante la pressione. Il bordo identifica la scelta confermata. Cursore da tastiera e bozza sono indipendenti.
+
+- `value`, `defaultValue` e `onValueChange` usano `HH:mm` da 00:00 a 23:59 o la stringa vuota. Nessuna data associata. Scrivi quattro cifre o incolla l’orario formattato. Invio e uscita dal campo confermano solo un testo valido. Esc annulla la bozza. `clearable` aggiunge Cancella.
+- `minTime` e `maxTime` includono gli estremi. Quando l’inizio supera la fine, solo `allowOvernight` consente di attraversare mezzanotte. Per esempio dalle 22:15 alle 02:30 sono ammessi gli orari dalle 22:15 in poi e fino alle 02:30 incluse. Due estremi uguali indicano un solo minuto.
+- `minuteStep` è un intero da 1 a 60, di base 1, con incrementi dal minuto 00 di ogni ora. `isTimeDisabled` esclude altri orari. Limiti malformati e incrementi non validi impediscono la scelta. `showNow`, attivo di base, mostra Adesso. Leggi l’orologio locale e disabilita il comando se il minuto corrente non è ammesso. Non arrotondare.
+- `open` e `onOpenChange` controllano il menu. Ore presenta 24 celle. Scegliere 20 scrive la bozza 20: e apre sei gruppi. 30–39 porta a dieci orari da 20:30 a 20:39. Solo il minuto finale conferma e chiude. Disabilita ore e gruppi senza minuti ammessi. I comandi superiori consentono di tornare sui propri passi.
+- `label`, `placeholder`, `description`, `size`, `fullWidth`, `surface` e `id` seguono Date Picker. `required` richiede un valore. `invalid` ed `errorMessage` indicano un errore esterno. `disabled` esclude il controllo dal modulo. Una bozza incompleta, non ammessa o diversa dalla conferma blocca l’invio e non espone il vecchio valore con `name`. Il reset ripristina defaultValue. Il chiamante ripristina i valori controllati.
+
+Vedi [prove in Studio](docs/STUDIO.md#time-picker).
+
 ## Checkbox Elastica
 
 28 dicembre 2026 · Scelta del titolare. L’indicatore quadrato ha un raggio dedicato di 6 px alla base di 16 px. L’export Figma passa da S a M. In `geometry.css` il token condiviso `--radius-indicator` sottrae Border Strong a Radius M. Il bordo interno e Impulso Soft seguono il profilo. Le aree interattive usano Control Height, con minimo Touch su puntatori grossolani.
