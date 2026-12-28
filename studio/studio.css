@@ -494,6 +494,24 @@ a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
   font: var(--font-ui-body-m);
 }
 .impulso-study input::placeholder { color: var(--line); }
+.nebbia-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+  font: var(--font-ui-label-m);
+}
+.nebbia-type select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--dimensions-control-height-touch);
+  padding-inline: var(--dimensions-spacing-12);
+  border: var(--rule);
+  border-radius: var(--dimensions-radius-m);
+  color: var(--ink);
+  background-color: var(--paper);
+  font: var(--font-ui-body-s);
+}
 .nebbia-study {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -504,7 +522,9 @@ a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
 }
 .nebbia-study p {
   padding: clamp(var(--gap), 4vw, var(--dimensions-spacing-48));
-  font: var(--font-ui-body-l);
+  max-width: none;
+  overflow-wrap: anywhere;
+  font: inherit;
   color: var(--ink);
 }
 .nebbia-study p + p { color: var(--paper); background: var(--ink); }

@@ -1,6 +1,6 @@
 @media (forced-colors: none) {
   /* The native tint stays available without JS or measurable text. */
-  ::selection { background-color: color-mix(in srgb, var(--colori-semantici-brand-accent) 32%, transparent); }
+  ::selection { background-color: color-mix(in srgb, var(--colori-semantici-brand-accent) 20%, transparent); }
   html[data-nebbia] #root ::selection { background-color: transparent; }
 }
 
@@ -18,13 +18,15 @@
   left: 0;
   background: var(--colori-semantici-brand-accent);
   border-radius: var(--dimensions-radius-m);
-  filter: blur(calc(var(--dimensions-spacing-2) * .75));
-  opacity: .32;
   mix-blend-mode: multiply;
+}
+.nebbia i {
+  filter: blur(calc(var(--dimensions-border-default) * .75));
+  opacity: .20;
 }
 /* Preserve the light ink on dark surfaces and the dark ink on paper. */
 .nebbia i[data-dark], .nebbia[data-dark]::after { mix-blend-mode: screen; }
-.nebbia i[data-dark] { opacity: .44; }
+.nebbia i[data-dark] { opacity: .28; }
 .nebbia::after {
   content: "";
   left: var(--edge-x);
@@ -33,13 +35,20 @@
   width: var(--dimensions-spacing-16);
   transform: translateX(-50%);
   clip-path: var(--edge-clip, none);
-  filter: blur(calc(var(--dimensions-spacing-4) * .75));
   opacity: 0;
-  transition: none;
+  visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .nebbia::after { transition: opacity 180ms ease-in-out; }
-  .nebbia[data-drag]::after { opacity: .18; transition: none; }
+  /* The moving tint starts outside the selected ink, in either direction. */
+  .nebbia::after {
+    filter: blur(var(--dimensions-spacing-2));
+    mask-image: linear-gradient(to var(--outside, right),
+      transparent calc(50% + var(--dimensions-border-default)),
+      black calc(50% + var(--dimensions-spacing-2)), transparent);
+    transition: opacity 180ms ease-in-out, visibility 0s 180ms;
+  }
+  .nebbia[data-reverse]::after { --outside: left; }
+  .nebbia[data-drag]::after { opacity: .15; visibility: visible; transition: none; }
 }
 @media (forced-colors: active), print {
   .nebbia { display: none; }

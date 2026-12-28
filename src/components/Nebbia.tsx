@@ -24,7 +24,7 @@ function fragments(range: Range) {
   const root = range.commonAncestorContainer
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   const part = document.createRange()
-  const boxes = []
+  const boxes: { rect: DOMRect, dark: boolean, clip?: ReturnType<typeof scrollport> }[] = []
   const ports = new Map<HTMLElement, ReturnType<typeof scrollport>>()
   for (let node: Node | null = root; node; node = walker.nextNode()) {
     if (node.nodeType !== Node.TEXT_NODE || !range.intersectsNode(node)) continue
@@ -35,15 +35,29 @@ function fragments(range: Range) {
     if (node === range.endContainer) part.setEnd(node, range.endOffset)
     const style = getComputedStyle(parent)
     if (style.userSelect === 'none' || style.visibility !== 'visible') continue
+    const lineHeight = parseFloat(style.lineHeight)
     const dark = style.getPropertyValue('--nebbia-surface').trim() === 'dark'
     const area = parent.closest<HTMLElement>('.brace')
     if (area && !ports.has(area)) ports.set(area, scrollport(area))
     const clip = area ? ports.get(area) : undefined
-    for (const rect of part.getClientRects()) {
+    for (const fragment of part.getClientRects()) {
+      // Serif glyph bounds can exceed the line advance. Leave one pixel
+      // per side for the soft edge, without changing the native range.
+      const height = lineHeight > 2 ? Math.min(fragment.height, lineHeight - 2) : fragment.height
+      const rect = new DOMRect(fragment.left, fragment.top + (fragment.height - height) / 2, fragment.width, height)
       if (clip && (rect.bottom <= clip.top || rect.top >= clip.bottom ||
           rect.right <= clip.left || rect.left >= clip.right)) continue
-      if (rect.width && rect.height && rect.bottom > 0 && rect.top < innerHeight &&
-          rect.right > 0 && rect.left < innerWidth) boxes.push({ rect, dark, clip })
+      if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight ||
+          rect.right <= 0 || rect.left >= innerWidth) continue
+      // Adjacent inline nodes (e.g. punctuation) share a single pair of ends.
+      const previous = boxes.at(-1)
+      if (previous && previous.dark === dark && previous.clip === clip &&
+          previous.rect.top === rect.top && previous.rect.height === rect.height &&
+          Math.abs(previous.rect.right - rect.left) < 1) {
+        previous.rect.width = rect.right - previous.rect.left
+      } else {
+        boxes.push({ rect, dark, clip })
+      }
     }
   }
   return boxes
@@ -114,7 +128,7 @@ function install() {
     layer.style.setProperty('--edge-y', edge.top + 'px')
     layer.style.setProperty('--edge-height', edge.height + 'px')
     layer.toggleAttribute('data-dark', darkEdge)
-    layer.toggleAttribute('data-drag', pointer !== undefined)
+    layer.toggleAttribute('data-reverse', reverse)
     document.documentElement.setAttribute('data-nebbia', '')
   }
 
@@ -122,7 +136,10 @@ function install() {
     pointer = undefined
     layer.removeAttribute('data-drag')
   }
-  document.addEventListener('selectionchange', paint, options)
+  document.addEventListener('selectionchange', () => {
+    paint()
+    layer.toggleAttribute('data-drag', pointer !== undefined && layer.childElementCount > 0)
+  }, options)
   document.addEventListener('pointerdown', event => {
     if (event.isPrimary && event.button === 0) pointer = event.pointerId
   }, { ...options, capture: true })
