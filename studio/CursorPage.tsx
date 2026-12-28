@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { Link } from '../src/components/Link'
 import { Button } from '../src/components/Button'
 import { Cursor } from '../src/components/cursor/Cursor'
 import { CursorPreviews } from './CursorPreviews'
@@ -16,7 +17,7 @@ export function CursorPage() {
 
   return (
     <article className="components cursor-page">
-      <a className="button-back" href="#componenti"><ArrowLeft /> Componenti</a>
+      <Link className="button-back" href="#componenti" icon={ArrowLeft} iconPosition="start">Componenti</Link>
       <h1 id="titolo">Cursor <em>&amp; Smoke Effect</em></h1>
       <p className="lead" role="status">{available
         ? 'Tieni premuto e trascina sulla scena per creare il fumo.'

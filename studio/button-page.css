@@ -1,4 +1,4 @@
-.components.button-page { margin-top: var(--dimensions-spacing-16); }
+.components.component-guide { margin-top: var(--dimensions-spacing-16); }
 .button-back {
   display: inline-flex;
   align-items: center;
@@ -8,15 +8,14 @@
   color: var(--action);
   font: var(--font-ui-label-m);
 }
-.button-back:not(:has(> .scia)):hover { text-decoration: underline; }
-.button-page .lead { max-width: none; }
+.component-guide .lead { max-width: none; }
 .button-lab {
   display: grid;
   grid-template-columns: minmax(0, 1fr) calc(var(--dimensions-spacing-80) * 4);
   border: var(--rule);
   border-radius: var(--edge);
 }
-.button-lab h2, .button-states h3, .button-page dt {
+.button-lab h2, .button-states h3, .component-guide dt {
   margin: 0;
   font: var(--font-ui-heading-s);
   color: var(--ink);
@@ -32,7 +31,7 @@
     center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
 }
 .button-preview h2, .button-preview output { justify-self: start; background: var(--paper); }
-.button-page output, .button-sizes > div > span, .button-states div > span {
+.component-guide output, .button-sizes > div > span, .button-states div > span {
   font: var(--font-ui-body-s);
   color: var(--secondary);
   font-variant-numeric: tabular-nums;
@@ -99,19 +98,19 @@
 .button-states section { grid-template-columns: 1fr repeat(6, minmax(0, 1fr)); }
 .button-states section:not(:first-child) > div > span { display: none; }
 .button-states section:first-child h3 { align-self: end; line-height: var(--dimensions-control-height-default); }
-.button-page dl { margin: 0; }
-.button-page dl div {
+.component-guide dl { margin: 0; }
+.component-guide dl div {
   display: grid;
   grid-template-columns: var(--dimensions-spacing-96) 1fr;
   gap: var(--dimensions-spacing-16);
   border-top: var(--rule);
   padding-block: var(--dimensions-spacing-16);
 }
-.button-page dd, .button-page ul { margin: 0; color: var(--secondary); }
-.button-page ul { padding-inline-start: var(--dimensions-spacing-20); }
-.button-page li + li { margin-top: var(--dimensions-spacing-8); }
-.button-page li::marker { color: var(--action); }
-.components.button-page .next { margin-top: var(--dimensions-spacing-40); }
+.component-guide dd, .component-guide ul { margin: 0; color: var(--secondary); }
+.component-guide ul { padding-inline-start: var(--dimensions-spacing-20); }
+.component-guide li + li { margin-top: var(--dimensions-spacing-8); }
+.component-guide li::marker { color: var(--action); }
+.components.component-guide .next { margin-top: var(--dimensions-spacing-40); }
 @media (any-pointer: coarse) {
   .button-settings select { min-height: var(--dimensions-control-height-touch); }
 }
@@ -138,5 +137,5 @@
 }
 @media (max-width: 22rem) {
   .button-states section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .button-page dl div { grid-template-columns: 1fr; gap: var(--dimensions-spacing-4); }
+  .component-guide dl div { grid-template-columns: 1fr; gap: var(--dimensions-spacing-4); }
 }

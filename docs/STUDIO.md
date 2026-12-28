@@ -28,6 +28,8 @@ In `#componenti/brace` prova le barre native nelle gallerie del marchio su fondo
 
 In `#componenti/text-input` prova i sei tipi sui due fondi con dati di fantasia. Dopo la build esegui `node scripts/check-text-input.mjs <percorso-playwright>` in Chrome per verificare misure, stati, selezione, comandi e tastiera a 1440, 390 e 320 px. Esegui anche `node scripts/check-text-input-autofill.mjs <percorso-playwright>` per il riempimento nativo con dati sintetici. Entrambe le prove accettano l’URL dello Studio come ultimo argomento. Verifica separatamente su dispositivo le tastiere, le maniglie e i suggerimenti del browser.
 
+In `#componenti/link` prova i due collegamenti con Tab, Invio, il menu contestuale e il primo tocco. Torna indietro per controllare la visita e confronta i cinque stati. Dopo le due build esegui `node scripts/check-link.mjs <percorso-playwright>` per navigazione, superfici, Scia, Impulso Soft e controlli annidati. `pnpm check` include l’audit JSX con casi negativi in `scripts/link.test.mjs`.
+
 In `#componenti/button` la preview e i confronti importano lo stesso Button. Gli stati visivi fissati per confronto non spostano il focus. Le attivazioni aggiornano solo la pagina corrente. Dopo la build eseguire `node scripts/check-button.mjs <percorso-playwright>` con Chrome installato. Aggiungere `https://studio.loruni.it/` come ultimo argomento per ripetere sul deploy.
 
 Su Primary e Secondary osserva il perimetro mentre passi sul pulsante e tieni premuto. Il colore dell’onda deve arrivare fino al bordo. Verifica gli stessi stati nei campioni e confrontali con Outline. Usa `node scripts/check-button-edge.mjs <percorso-playwright>` per misurare i quattro lati e controlla con Tab che il focus resti visibile.
@@ -46,9 +48,9 @@ In `#componenti/brace` seleziona il nome di una variante del marchio su ciascun 
 
 Dopo entrambe le build esegui `node scripts/check-nebbia.mjs <percorso-playwright>`. Aggiungi l’URL dello Studio per ripetere su Pages mantenendo locale la prova della home. Lo script copia una frase pubblica dell’anteprima e la incolla in una scheda vuota. Se la pressione prolungata non seleziona neppure un paragrafo HTML di controllo, segnala il gesto come non verificato e controlla separatamente resa e scorrimento. Su dispositivo fisico verifica anche le maniglie e il menu di copia.
 
-Per la posizione nelle cinque varianti, la conferma e la sottolineatura di Link eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` e `node scripts/check-button-surface.mjs <percorso-playwright>` con la stessa opzione per il deploy. `node scripts/check-button-wave.mjs <percorso-playwright>` confronta il centro e i bordi nei fotogrammi di passaggio, tenuta e rilascio.
+Per la posizione nelle quattro varianti, la conferma e l’assenza di sottolineatura eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` e `node scripts/check-button-surface.mjs <percorso-playwright>` con la stessa opzione per il deploy. `node scripts/check-button-wave.mjs <percorso-playwright>` confronta il centro e i bordi nei fotogrammi di passaggio, tenuta e rilascio.
 
-`node scripts/check-button-active.mjs <percorso-playwright>` confronta il movimento interno durante la tenuta, gli Active delle cinque varianti e la pressione reale anche con movimento ridotto. Accetta lo stesso URL opzionale.
+`node scripts/check-button-active.mjs <percorso-playwright>` confronta il movimento interno durante la tenuta, gli Active delle quattro varianti e la pressione reale anche con movimento ridotto. Accetta lo stesso URL opzionale.
 
 Durante i 900 ms della spunta lo stesso pulsante ignora ulteriori attivazioni, anche da tastiera. Verificare anche `check-button-smoke.mjs`, `check-button-hover.mjs` e `check-button-return.mjs` con gli stessi argomenti. La conferma è locale. Per un modulo reale bloccare l’azione durante la richiesta con `loading` e gestire limiti di frequenza e invii duplicati sul server.
 

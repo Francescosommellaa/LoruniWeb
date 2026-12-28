@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { Brace } from '../src/components/Brace'
 import { Brand } from '../src/components/Brand'
-import { Scia } from '../src/components/Scia'
+import { Link } from '../src/components/Link'
 import { markVariants, variants } from './marks'
 import './brace-page.css'
 
@@ -13,7 +13,7 @@ const samples = [
 export function BracePage() {
   return (
     <article className="components brace-page">
-      <a className="button-back" href="#componenti"><ArrowLeft /> <Scia>Componenti</Scia></a>
+      <Link className="button-back" href="#componenti" icon={ArrowLeft} iconPosition="start">Componenti</Link>
       <h1 id="titolo">Brace</h1>
       <p className="lead">Scorri le varianti del marchio. Il tratto Vermilion più tenue indica quanto hai già percorso.</p>
       <div className="brace-study">

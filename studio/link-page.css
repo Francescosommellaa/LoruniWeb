@@ -1,0 +1,52 @@
+.link-preview, .link-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
+  gap: var(--dimensions-spacing-16);
+  padding-block: var(--gap);
+}
+.link-preview {
+  --cell: 15rem;
+  border: var(--rule);
+  border-radius: var(--edge);
+  padding-inline: var(--dimensions-spacing-16);
+  background: radial-gradient(var(--line) var(--dimensions-border-default), transparent var(--dimensions-border-default))
+    center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
+}
+.link-states {
+  --cell: 10rem;
+  border-block: var(--rule);
+  margin-bottom: var(--dimensions-spacing-16);
+}
+:is(.link-preview, .link-states) > div {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--dimensions-spacing-8);
+}
+:is(.link-preview, .link-states) div > span {
+  color: var(--secondary);
+  font: var(--font-ui-body-s);
+  background: var(--paper);
+}
+:is(.link-preview, .link-states) a {
+  --link-ink: var(--action);
+  --link-hover: var(--colori-base-earth-600);
+  --link-active: var(--ink);
+  background: var(--paper);
+  font: var(--font-ui-label-m);
+  min-height: var(--dimensions-control-height-touch);
+}
+:is(.link-preview, .link-states) a:not([data-visited], [data-sample="visited"]) { color: var(--link-ink); }
+:is(.link-preview, .link-states) a[data-sample="hover"] { color: var(--link-hover); }
+@media (hover: hover) {
+  :is(.link-preview, .link-states) a:hover { color: var(--link-hover); }
+}
+:is(.link-preview, .link-states) a:is(:active, [data-sample="active"]) { color: var(--link-active); }
+.link-preview a { font: var(--font-ui-heading-s); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.link-preview, .link-states) a > svg { transition: translate 210ms ease-in-out; }
+  :is(.link-preview, .link-states) a[data-sample="hover"] > svg { translate: var(--dimensions-spacing-4); }
+  @media (hover: hover) {
+    :is(.link-preview, .link-states) a:hover:not(:active) > svg { translate: var(--dimensions-spacing-4); }
+  }
+}

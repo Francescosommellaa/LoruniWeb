@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Brand } from '../src/components/Brand'
 import { Button } from '../src/components/Button'
-import { Scia } from '../src/components/Scia'
+import { Link } from '../src/components/Link'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
 import { pixels, value } from './token-values'
@@ -193,8 +193,8 @@ export function Motion() {
       <h2>Scia</h2>
       <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea riprende il colore del link a riposo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
       <div className="scia-study">
-        <a href="#fondamenti/colori"><Scia>Colori del marchio</Scia> <ArrowRight aria-hidden="true" /></a>
-        <a href="#componenti/button"><Scia>Varianti di Button</Scia> <ArrowRight aria-hidden="true" /></a>
+        <Link href="#fondamenti/colori" icon={ArrowRight}>Colori del marchio</Link>
+        <Link href="#componenti/button" icon={ArrowRight}>Varianti di Button</Link>
       </div>
       <p>Apri un link e torna indietro. Il colore cambia e appare la spunta.</p>
       <h2>Impulso Soft</h2>

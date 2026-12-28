@@ -8,7 +8,7 @@ export function VisitedLinks({ view = '' }: { view?: string }) {
     const root = document.getElementById('root')!
     const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href]')).filter(link =>
       link.textContent?.trim() && /^https?:$/.test(link.protocol) &&
-      !link.matches('.loruni-button, .skip, .skip-link, [download]'))
+      !link.matches('.control-surface, .skip, .skip-link, [download]'))
     const visited = opened.current
     const saved = history.state?.loruniVisited
     if (Array.isArray(saved)) {

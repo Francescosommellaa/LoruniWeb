@@ -1,0 +1,21 @@
+:where(.loruni-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+}
+.loruni-link { text-decoration: none; }
+.loruni-link:where(:not([data-visited], [data-sample="visited"])) {
+  --scia-ink: var(--link-ink, currentColor);
+}
+.loruni-link:is(:focus-visible, [data-sample="focus"], [data-sample="hover"], [data-sample="active"], :active) {
+  --scia-target: 1;
+}
+@media (hover: hover) {
+  .loruni-link:hover { --scia-target: 1; }
+}
+.loruni-link:is(:active, [data-sample="active"]) .scia::after {
+  height: var(--dimensions-border-strong);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loruni-link .scia::after { transition: height 170ms ease-in-out; }
+}

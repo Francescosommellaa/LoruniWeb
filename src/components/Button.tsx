@@ -1,58 +1,17 @@
-import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type ReactElement, type Ref } from 'react'
+import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef } from 'react'
 import { Check } from 'lucide-react'
-import { buttonLiquid } from './button-liquid'
-import { Scia } from './Scia'
-import './Button.css'
+import { ControlSurface, type ControlContent } from './ControlSurface'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
 export type ButtonSize = 'small' | 'medium' | 'large'
 
-type Content =
-  | { children: string, icon?: ReactElement, iconPosition?: 'start' | 'end' }
-  | { children?: never, icon: ReactElement, iconPosition: 'only', 'aria-label': string }
-
-export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'aria-busy'> & Content & {
+export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'aria-busy' | 'role'> & ControlContent & {
   variant?: ButtonVariant
   size?: ButtonSize
   fullWidth?: boolean
   loading?: boolean
   /** Set by the caller only when the action has succeeded. */
   confirmed?: boolean
-}
-
-function ButtonFace({ icon, iconPosition, children, wave, surface, link }: {
-  icon?: ReactElement
-  iconPosition?: Content['iconPosition']
-  children?: string
-  wave: boolean
-  link?: boolean
-  surface?: Ref<HTMLSpanElement>
-}) {
-  const glyph = icon && <span className="button-glyph" aria-hidden="true">{icon}</span>
-  return <>
-    {wave && <span className="button-wave" ref={surface} aria-hidden="true">
-      <canvas width="1" height="1" ref={buttonLiquid} />
-    </span>}
-    <span className="button-content">
-      {iconPosition !== 'end' && glyph}
-      {iconPosition !== 'only' && (link && children
-        ? <Scia className="button-label" underlined>{children}</Scia>
-        : <span className="button-label">{children}</span>)}
-      {iconPosition === 'end' && glyph}
-    </span>
-  </>
-}
-
-// Keep native fragment navigation, including keyboard activation and history.
-export function ButtonAnchor({ icon, iconPosition, children, className, variant, ...props }: Content & {
-  href: `#${string}`
-  className: string
-  variant: 'primary' | 'secondary'
-}) {
-  return <a {...props} className={'loruni-button ' + className} data-size="large"
-    data-variant={variant} data-icon-only={iconPosition === 'only' || undefined}>
-    <ButtonFace icon={icon} iconPosition={iconPosition} wave>{children}</ButtonFace>
-  </a>
 }
 
 export function Button({
@@ -64,7 +23,7 @@ export function Button({
   const [phase, setPhase] = useState<'contact' | 'release' | 'return'>()
   const surface = useRef<HTMLSpanElement>(null)
   const suppressedPress = useRef(false)
-  const wave = variant !== 'link' && !blocked && !disabled
+  const wave = !blocked && !disabled
   const showCheck = confirmed && !blocked && !disabled
   const locked = blocked || showCheck
   const only = iconPosition === 'only'
@@ -94,7 +53,7 @@ export function Button({
       title={only ? props['aria-label'] : undefined}
       {...props}
       type={type}
-      className={className ? 'loruni-button ' + className : 'loruni-button'}
+      className={['loruni-button', 'control-surface', className].filter(Boolean).join(' ')}
       data-variant={variant}
       data-size={size}
       data-full={fullWidth || undefined}
@@ -146,7 +105,9 @@ export function Button({
         onClick?.(event)
       }}
     >
-      <ButtonFace icon={icon} iconPosition={iconPosition} wave={wave} link={variant === 'link'} surface={surface}>{children}</ButtonFace>
+      <ControlSurface icon={icon} iconPosition={iconPosition} wave={wave} surface={surface}>
+        {only ? undefined : <span className="button-label">{children}</span>}
+      </ControlSurface>
       {loading && (
         <svg className="button-shaker" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

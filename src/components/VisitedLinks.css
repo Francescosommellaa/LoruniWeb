@@ -1,9 +1,9 @@
 /* Keep the current destination and interaction indicators independent. */
-a[data-visited]:not([aria-current]) {
+a:is([data-visited], [data-sample="visited"]):not([aria-current]) {
   color: var(--visited-ink, var(--colori-base-earth-300));
 }
-:where(a[data-visited]) { position: relative; }
-a[data-visited]::before {
+:where(a:is([data-visited], [data-sample="visited"])) { position: relative; }
+a:is([data-visited], [data-sample="visited"])::before {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -17,5 +17,5 @@ a[data-visited]::before {
   transform: translateY(-70%) rotate(-45deg);
 }
 @media (forced-colors: active) {
-  a[data-visited]:not([aria-current]) { color: VisitedText; }
+  a:is([data-visited], [data-sample="visited"]):not([aria-current]) { color: VisitedText; }
 }
