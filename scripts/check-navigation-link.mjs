@@ -49,6 +49,8 @@ try {
     const content = page.locator('.link-preview a').first()
     await page.locator('.link-preview a').last().focus()
     await page.keyboard.press('Shift+Tab')
+    assert.ok(await page.locator('.link-preview a').nth(1).evaluate(el => el.matches(':focus-visible') && !el.querySelector('svg')))
+    await page.keyboard.press('Shift+Tab')
     assert.deepEqual(await content.evaluate(ring), linkRing)
     for (const item of [sample, content]) {
       assert.ok(await item.evaluate(el => {

@@ -165,6 +165,8 @@ try {
       await page.mouse.move(0, 0)
       await links.last().focus()
       await page.keyboard.press('Shift+Tab')
+      assert.ok(await page.locator('.link-preview a').nth(1).evaluate(el => el.matches(':focus-visible') && !el.querySelector('svg')))
+      await page.keyboard.press('Shift+Tab')
       assert.ok(await link.evaluate(el => el.matches(':focus-visible') && el.getAnimations().some(a => a.id === 'impulso-soft')))
       await page.waitForTimeout(380)
       assert.equal(await link.evaluate(el => getComputedStyle(el).outlineWidth), '2px')

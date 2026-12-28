@@ -51,7 +51,9 @@ test('nessun controllo incompatibile o scambio di ruolo nel sito e nello Studio'
 
 test('intercetta anche annidamenti indiretti e comandi mascherati', () => {
   for (const example of [
-    '<Button><span><Link href="/"/></span></Button>', '<a href="/">{ok && <button/>}</a>',
+    '<Button><span><Link href="/"/></span></Button>',
+    '<Link href="/"><Button/></Link>', '<Link href="/"><Link href="/other"/></Link>',
+    '<Link href="/" role="button">Salva</Link>', '<Link href="/" aria-pressed="true"/>', '<a href="/">{ok && <button/>}</a>',
     '<NavigationLink href="/"><Button/></NavigationLink>', '<a href="/"><NavigationLink href="/"/></a>',
     '<NavigationLink href="/" onClick={save}/>', '<NavigationLink/>',
     '<Link href="/" icon={<input/>}/>', '<button><span tabIndex={0}/></button>',
