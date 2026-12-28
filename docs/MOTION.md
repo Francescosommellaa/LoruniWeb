@@ -31,9 +31,9 @@ Nello Studio la spunta conferma il completamento del passaggio simulato in antep
 
 ### Cursor e SmokeEffect nello Studio
 
-Il 28 dicembre 2026 il titolare ha chiesto tre prove da confrontare. Velo allunga i colori nella direzione del gesto, Vortice piega la superficie e ruota mentre si dissolve, Brace concentra il Vermilion in filamenti. La scelta grafica resta aperta. Nessuna delle tre è attiva sul sito.
+Il 28 dicembre 2026, dopo il confronto fra tre prove, il titolare ha chiesto di concentrarsi su una sola. Nello Studio resta Vortice. Piega la superficie e ruota mentre si dissolve. La scelta per il sito resta aperta.
 
-Il centro di Cursor coincide con il punto del mouse. Solo l’anello si apre sul comando e si stringe alla pressione. Nascondere il puntatore di sistema soltanto con il cursore visibile nella scena. Ripristinarlo all’uscita, allo scorrimento, alla perdita di focus e all’annullamento.
+Il browser muove Cursor dal primo gesto. Il centro dei tre SVG di 32 px resta sul punto del mouse (16, 16). L’anello si apre sul comando e si stringe alla pressione. Lasciare sempre disponibile il puntatore di sistema fin dal caricamento delle immagini. Non nasconderlo e non sostituirlo con un elemento aggiornato da JavaScript.
 
 SmokeEffect funziona anche con il puntatore di sistema. Un filtro SVG sullo sfondo campiona un’area limitata, deforma i colori già presenti e sfuma lungo il gesto. Il campo segue la velocità, si accorcia al cambio di direzione e si disperde verso l’alto quando il mouse si ferma. Motion aggiorna solo il campo attivo e interrompe il lavoro alla fine della dissolvenza. Sul Button la luce si ferma al fondo. Testi, icone, focus e onda mantengono il comportamento di Button.
 

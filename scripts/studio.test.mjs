@@ -18,13 +18,21 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   assert.match(headers, /Cache-Control: private, no-store/)
   assert.match(headers, /X-Robots-Tag: noindex/)
   assert.match(headers, /frame-ancestors 'none'/)
+  const cursors = new Set(['rest', 'hover', 'press'])
   for (const file of files('dist-studio')) {
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
+    const cursor = /^assets\/cursor-(rest|hover|press)-[\w-]+\.svg$/.exec(path)
+    if (cursor) {
+      assert.ok(cursors.delete(cursor[1]), 'Stato Cursor duplicato')
+      assert.ok(readFileSync(file).equals(readFileSync('studio/cursor-' + cursor[1] + '.svg')), path)
+      continue
+    }
     assert.match(path, /^(index\.html|_headers|assets\/[\w.-]+\.(js|css)|fonts\/[\w.-]+\.(css|txt|ttf)|brand\/[\w-]+\.svg|favicon(?:-dark)?\.ico|design-system\.css)$/)
     if (/\.(html|css|js)$/.test(file)) {
       assert.doesNotMatch(readFileSync(file, 'utf8'), /googletagmanager|dataLayer|cookie-preferences|loruni-bar|privacy-policy|cookie-policy|\/home\//i)
     }
   }
+  assert.deepEqual([...cursors], [], 'Mancano i cursori dello Studio')
   for (const asset of ['design-system.css', 'favicon.ico', 'favicon-dark.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
     assert.ok(readFileSync('dist-studio/' + asset).equals(readFileSync('public/' + asset)), asset)
   }
@@ -34,6 +42,7 @@ test('la distribuzione del sito non contiene pagine, link o codice dello Studio'
   assert.ok(existsSync('dist/index.html'))
   for (const file of files('dist')) {
     assert.doesNotMatch(file, /studio/i)
+    assert.doesNotMatch(file, /cursor-(rest|hover|press)-/)
     if (/\.(html|css|js)$/.test(file)) {
       assert.doesNotMatch(readFileSync(file, 'utf8'), /Loruni Studio|studio\.loruni\.it|studio-shell|#fondamenti|#componenti/i)
     }
