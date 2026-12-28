@@ -10,6 +10,15 @@ const server = process.argv[3] ? null : await preview({
 })
 const url = process.argv[3] || 'http://127.0.0.1:4197/'
 
+// Chrome can round static gradient channels differently across paints.
+// Only the two resting Eclissi captures use this bound. Alpha stays exact.
+function matchesEclipse(a, b) {
+  return a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= (i % 4 === 3 ? 0 : 2))
+}
+assert.ok(matchesEclipse([10, 10, 10, 255], [8, 12, 10, 255]))
+assert.ok(!matchesEclipse([10, 10, 10, 255], [10, 10, 13, 255]))
+assert.ok(!matchesEclipse([10, 10, 10, 255], [10, 10, 10, 254]))
+
 // CSS cursors aren't DOM overlays and aren't present in page screenshots.
 // Check the browser's hotspot and inspect the actual decoded artwork at that point.
 async function checkCursor(target, state, fallback) {
@@ -106,6 +115,16 @@ try {
       const y = Math.round(box.y + box.height * .45)
       const snapshot = () => page.screenshot({ clip: { x: x - 80, y: y - 70, width: 160, height: 140 } })
       const rest = await snapshot()
+      const restored = async () => {
+        assert.equal(await stage.getAttribute('data-scene'), 'Eclissi')
+        const [before, after] = await page.evaluate(async list => Promise.all(list.map(async bytes => {
+          const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
+          const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')
+          ctx.drawImage(bitmap, 0, 0)
+          return Array.from(ctx.getImageData(0, 0, bitmap.width, bitmap.height).data)
+        })), [Array.from(rest), Array.from(await snapshot())])
+        return matchesEclipse(before, after)
+      }
       const move = async (pressed = false) => {
         await page.mouse.move(x - 145, y + 34)
         if (pressed) await page.mouse.down()
@@ -125,7 +144,7 @@ try {
       assert.ok(!reverse.equals(rest) && !reverse.equals(frame), 'Vortice segue il cambio di direzione')
       await page.mouse.move(0, 0)
       await page.waitForTimeout(1250)
-      assert.ok(!await hasSmoke() && (await snapshot()).equals(rest), 'Dissolvenza completa')
+      assert.ok(!await hasSmoke() && await restored(), 'Dissolvenza completa')
       await move()
       const ring = await checkCursor(stage, 'rest', 'auto')
       await next.hover()
@@ -144,7 +163,8 @@ try {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await move()
       await page.mouse.up()
-      assert.ok(await native() && !await smoke.count() && !await cursor.count() && (await snapshot()).equals(rest))
+      assert.ok(await native() && !await smoke.count() && !await cursor.count() && await restored())
+      assert.equal(await page.locator('.cursor-lens').count(), 0)
       await next.click()
       assert.ok(await stage.getByText('Chiaro', { exact: true }).isVisible())
       await page.emulateMedia({ reducedMotion: 'no-preference' })

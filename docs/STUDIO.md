@@ -38,6 +38,8 @@ Per ripetere la prova usare `Cursor` come superficie o un contenitore posizionat
 
 Per la galleria eseguire `node scripts/check-cursor-previews.mjs <percorso-playwright>` con lo stesso URL opzionale. Controllare anche i passaggi rapidi fra riquadri e la corrispondenza tra ogni simbolo e il gesto.
 
+Su Eclissi Chrome può produrre leggere differenze cromatiche anche a scena immobile. Il 28 dicembre 2026 il titolare ha approvato una tolleranza massima di 2 livelli su 255 per canale RGB solo nel confronto a riposo e in movimento ridotto di `check-cursor.mjs`. Alpha del fumo nullo a riposo, nodi rimossi in movimento ridotto e confronto identico su Chiaro e Scuro.
+
 Per la diagnosi a freddo eseguire `node scripts/measure-cursor.mjs <percorso-playwright>` con lo stesso URL opzionale. Cinque avvii distinti di Chrome a 1440 × 960, movimento libero dopo 500 ms e 75 posizioni con pause di 15 ms. Registrare tutti i risultati, inclusi i picchi. Gli intervalli fra callback di animazione dipendono anche da GPU e frequenza del display. La prova non misura la latenza fisica del puntatore. Per il primo gesto controllare anche la pagina appena visibile, prima del termine dell’ingresso.
 
 Per usare un componente autorizzato importarlo dalla sorgente comune, come `src/components/Brand.tsx`. Aggiungere solo asset necessari alla lista in `studio/vite.config.ts`. Non importare l’ingresso del sito o moduli interni.
