@@ -56,6 +56,14 @@ In Ingredienti passa da 250 a 300 a zero scelte. Verifica contatore e altezza, s
 
 Dopo `pnpm studio:deploy` (sola build e controlli locali) esegui `node scripts/check-multiselect.mjs <percorso-playwright>` con Chrome. Fondi chiaro e scuro, 1440 × 940, 390 × 844 e 320 × 740, tocco simulato sui due stretti e movimento ridotto a 320. Verifica anche una voce intera e i comandi a 568 × 320, la presa della scrollbar con Chrome a barre visibili e il cambio di preferenza durante una riapertura. Ripeti le verifiche di Combobox, Select, Text Input e Brace indicate sopra. Completa con tastiera virtuale, tocco fisico e lettore di schermo su dispositivo reale.
 
+## Date Picker
+
+In `#componenti/date-picker` confronta Data dell’evento e Data archiviata sui due fondi. Prova le quattro altezze e la larghezza ridotta. Digita 29022024, conferma con Invio e verifica che il modulo mostri 2024-02-29. Sostituisci l’anno con 2023, prova Verifica e ripristina con Esc. Una bozza incoerente deve bloccare anche requestSubmit e non lasciare la vecchia data in FormData.
+
+Apri con ↓ o il pulsante calendario. Verifica le frecce, Home e Fine, Pagina su e giù e il salto annuale con Maiusc nei giorni. Apri mese e anno direttamente, cambia decennio, torna alla data senza spostare la selezione. In Disponibilità prova le due date estreme e il 14 febbraio escluso. In Prima apertura controlla i nomi inglesi e l’assenza dei giorni esterni. Prova Oggi, Cancella, Ripristina e la chiusura esterna.
+
+`pnpm check` include `scripts/date-picker.test.mjs`. Dopo la build locale dello Studio esegui `node scripts/check-date-picker.mjs <percorso-playwright>` con Chrome. Verifica entrambi i fondi a 1440 × 960, 390 × 844, 320 × 640 e 568 × 320, fusi diversi, tocco simulato, movimento ridotto, inversione della chiusura, colori forzati e contrasto Disabled. Controlla separatamente la tastiera virtuale, il tocco fisico e la lettura delle date con un lettore di schermo.
+
 ## Checkbox
 
 In `#componenti/checkbox` confronta le quattro misure e i due fondi. Prova Tab e Spazio, il clic sul testo lungo e l’inversione rapida. In Guarnizioni, Menta è selezionata e Arancia libera. Limone resta selezionato e disabilitato. Verifica senza scelte e senza conferma per distinguere i due messaggi, correggi una scelta alla volta e ripristina. I dati del modulo rimangono nella pagina.
