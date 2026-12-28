@@ -25,6 +25,10 @@ Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del 
 
 28 dicembre 2026 · L’etichetta e l’area di attivazione restano ferme. Durante la pressione il quadrato si comprime al 91%. Al cambio visibile in entrambe le direzioni riparte dalla scala corrente, raggiunge il 76%, supera la misura al 111% e si assesta al 100% in 340 ms. La spunta e il trattino compaiono dentro il quadrato. Una nuova pressione interrompe il rimbalzo. Impulso Soft rimane sull’input nativo. Nessun rimbalzo al montaggio o al ripristino delle preferenze. Con movimento ridotto mostra subito il risultato.
 
+### Radio Button Nucleo Elastico
+
+28 dicembre 2026 · Il cerchio usa la stessa pressione e lo stesso rimbalzo della [Checkbox](#checkbox-elastica). Solo la nuova scelta rimbalza. Mentre il nucleo precedente si contrae, il nuovo si espande elasticamente fino a metà diametro. Un cambio rapido interrompe il rimbalzo uscente e inverte la transizione dei nuclei dal valore visibile. Etichette, righe e descrizioni rimangono ferme. Nessun rimbalzo su montaggio, riconferma, disabilitazione o ripristino del movimento.
+
 ### Brace
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Presa nativa, indicatore e scia, sia neutra sia percorsa, passano insieme da 3 a 6 px (un quarto e metà di Spacing 12). Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.

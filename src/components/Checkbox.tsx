@@ -1,38 +1,19 @@
 import { useEffectEvent, useImperativeHandle, useLayoutEffect, useRef, useState, type ComponentPropsWithRef } from 'react'
 import { Check, Minus } from 'lucide-react'
 import { Field, type FieldProps } from './Field'
+import { rebound, type ChoiceSize } from './elastic-choice'
 import './Checkbox.css'
 
 export type CheckboxProps = Omit<ComponentPropsWithRef<'input'>,
   'type' | 'role' | 'size' | 'children' | 'aria-checked' | 'aria-invalid' | 'defaultValue' | 'dangerouslySetInnerHTML'> &
   Pick<FieldProps, 'label' | 'surface'> & {
-    size?: 'compact' | 'default' | 'touch' | 'large'
+    size?: ChoiceSize
     onCheckedChange?: (checked: boolean) => void
     indeterminate?: boolean
     invalid?: boolean
     description?: string
     errorMessage?: string
   }
-
-// Restart the same CSS animation from its visible scale, including mid-rebound.
-// CSS can cancel it immediately on press or on a live preference change.
-function rebound(square: HTMLElement) {
-  square.style.setProperty('--from-scale', getComputedStyle(square).scale)
-  square.dataset.bounce = ''
-  const bounce = square.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === 'checkbox-bounce')
-  if (!bounce) {
-    delete square.dataset.bounce
-    return
-  }
-  bounce.currentTime = 0
-  bounce.play()
-  const clear = () => {
-    if (!square.getAnimations().some(a => a instanceof CSSAnimation && a.animationName === 'checkbox-bounce')) {
-      delete square.dataset.bounce
-    }
-  }
-  bounce.finished.then(clear, clear)
-}
 
 export function Checkbox({
   label, id, surface, required, disabled, size = 'default', description, invalid, errorMessage,
@@ -77,11 +58,11 @@ export function Checkbox({
     return () => owner?.removeEventListener('reset', reset)
   }, [form])
 
-  return <div className="loruni-checkbox" data-size={size}>
+  return <div className="loruni-checkbox elastic-choice" data-size={size}>
     <Field inline id={id} label={label} surface={surface} required={required} disabled={disabled}
       helperText={description} aria-describedby={describedBy}
       validation={error ? { state: 'error', message: feedback } : undefined}>
-      {control => <span className="checkbox-square">
+      {control => <span className="checkbox-square elastic-indicator">
         <input {...props} {...control} ref={input} form={form} type="checkbox" checked={checked}
           defaultChecked={checked === undefined ? defaultChecked : undefined}
           onInvalid={event => {

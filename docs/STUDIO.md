@@ -62,6 +62,12 @@ In `#componenti/checkbox` confronta le quattro misure e i due fondi. Prova Tab e
 
 Dopo la build esegui `node scripts/check-checkbox.mjs <percorso-playwright>` a 1440, 390 e 320 px. Controlla quadrato, etichetta, focus, stato parziale, cambio della preferenza di movimento, validazione, FormData e reset.
 
+## Radio Button
+
+In `#componenti/radio-button` prova i due fondi. Da Ghiaccio verifica il gruppo vuoto, seleziona con Spazio e salta Tritato con le frecce. Ripeti la scelta e controlla che il modulo contenga un solo valore. In Formato usa le frecce orizzontali. In Bicchiere correggi la scelta controllata, poi ripristina il modulo. Guarnizione è disabilitato.
+
+Dopo la build esegui `node scripts/check-radio.mjs <percorso-playwright>` e la prova invariata `node scripts/check-checkbox.mjs <percorso-playwright>`. A 1440, 390 e 320 px controlla dimensioni, nucleo, sincronizzazione, tastiera, form, colori forzati e preferenza di movimento.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.

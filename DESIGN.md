@@ -212,6 +212,15 @@ Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le
 
 Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUDIO.md#checkbox).
 
+## Radio Button Nucleo Elastico
+
+28 dicembre 2026 · Scelta del titolare. `RadioGroup` raccoglie opzioni `RadioButton` con valori stringa distinti. Un solo valore selezionato. Il browser gestisce Tab, frecce e Spazio attraverso input radio con lo stesso nome. Una seconda pressione sulla scelta corrente la conserva. Le voci disabilitate sono escluse dalla navigazione e dai dati del modulo.
+
+- Il diametro e l’area interattiva seguono la [scala di Checkbox](#checkbox-elastica). Usa Radius Full. Su entrambi i fondi conserva la superficie neutra chiara, il bordo scuro e il nucleo scuro di metà diametro. Per Disabled usa fondo e inchiostro condivisi. Impulso Soft segue il cerchio. Vedi [movimento](docs/MOTION.md#radio-button-nucleo-elastico).
+- Ogni opzione ha `value`, `label`, `description`, `disabled`, `id`, attributi ARIA, eventi e ref dell’input. Il testo può andare a capo. La scelta e l’obbligatorietà appartengono al gruppo.
+- Il gruppo accetta `value` con `onValueChange` oppure `defaultValue`. Al reset il chiamante ripristina il valore controllato. Usa un `name` distinto per ogni gruppo del modulo. Fuori dai moduli puoi ometterlo e usare il nome generato. `form` associa anche un modulo esterno.
+- `label` identifica il gruppo, `description` lo descrive. `size` parte da default, `orientation` da vertical. Horizontal torna a capo quando manca spazio. `surface` sceglie light o dark. `disabled` blocca il gruppo. `required` richiede una scelta disponibile, `invalid` blocca la conferma, `errorMessage` spiega l’errore una sola volta sul gruppo. Per riservare lo spazio del messaggio anche nei gruppi facoltativi passa `errorMessage` fin dal primo render.
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.
