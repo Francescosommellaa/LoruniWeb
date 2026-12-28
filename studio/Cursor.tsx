@@ -2,19 +2,10 @@
 import { useId, useLayoutEffect, useRef, type ComponentProps, type CSSProperties } from 'react'
 import { preload } from 'react-dom'
 import { cancelFrame, frame } from 'motion'
-import rest from './cursor-rest.svg?no-inline'
-import hover from './cursor-hover.svg?no-inline'
-import press from './cursor-press.svg?no-inline'
-import text from './cursor-text.svg?no-inline'
-import image from './cursor-image.svg?no-inline'
-import card from './cursor-card.svg?no-inline'
-import link from './cursor-link.svg?no-inline'
-import drag from './cursor-drag.svg?no-inline'
-import disabled from './cursor-disabled.svg?no-inline'
+import { cursorAssets } from './cursor-assets'
 import { track, usePointerEffects } from './pointer-surface'
 import './cursor.css'
 
-export const cursorAssets = { rest, hover, press, text, image, card, link, drag, disabled }
 const cursors = Object.fromEntries(Object.entries(cursorAssets).map(([name, src]) =>
   [`--cursor-${name}`, `url("${src}") 16 16`])) as CSSProperties
 
