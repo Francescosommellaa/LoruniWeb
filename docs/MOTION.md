@@ -29,7 +29,29 @@ Durante Loading si muove soltanto lo shaker da cocktail. Due scosse diagonali co
 
 Nello Studio la spunta conferma il completamento del passaggio simulato in anteprima o la registrazione di una prova nella matrice. Il semplice confronto delle taglie e il ripristino delle proprietà non mostrano spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 
+### Cursor e SmokeEffect nello Studio
+
+Il 28 dicembre 2026, dopo il confronto fra tre prove, il titolare ha chiesto di concentrarsi su una sola. Nello Studio resta Vortice. La successiva adozione nella landing è descritta sotto.
+
+Il browser muove Cursor dal primo gesto. Il centro degli SVG di 32 px resta sul punto del mouse (16, 16). L’anello si apre sul comando e si stringe alla pressione. Lasciare sempre disponibile il puntatore di sistema fin dal caricamento delle immagini. Non nasconderlo e non sostituirlo con un elemento aggiornato da JavaScript.
+
+Il 28 dicembre 2026 il titolare ha richiesto una lente ottica dentro il cerchio. Deve piegare le linee della superficie e reagire al gesto anche con il fumo a zero. Il puntatore resta nativo. Riconoscere il controllo sotto il mouse anche quando si attraversano i suoi figli. Campo di testo, immagine, card, collegamento, pulsante, trascinamento e comando indisponibile richiedono segnali distinti. Preservare selezione, inserimento, focus, annullamento e azione originale. Fermare la lente all’uscita e quando si passa alla tastiera.
+
+Il 28 dicembre 2026 il titolare ha richiesto fumo semitrasparente che resti sulla traiettoria del mouse. SmokeEffect funziona anche con il puntatore di sistema. Solo il movimento genera fumo. Densità, dispersione e turbolenza variano con la velocità e la direzione. Ogni tratto sale di 26 px, si espande fino al 30% e conserva la dissolvenza cubica di Vortice (850 ms). Lasciare visibile la superficie anche dopo più passaggi. All’uscita interrompere l’emissione e lasciare dissipare la scia. Motion si ferma al termine. Testi, icone, focus e onda mantengono il comportamento di Button.
+
+Il 28 dicembre 2026, dopo la prova del fumo, il titolare ne ha confermato l’aspetto e ha limitato l’emissione al trascinamento con tasto principale premuto o dito sulla scena. Il solo passaggio, una pressione ferma e i comandi non generano fumo. Al rilascio o annullamento si esaurisce la scia esistente. Su touch mantenere il puntatore di sistema, lo zoom a due dita e lo scorrimento fuori dalla scena. Sul desktop alleggerire l’anello e ridurre i simboli mantenendo differenze fra gesti e rifrazione.
+
+Su richiesta del titolare del 28 dicembre 2026, mostrare nella pagina tutti i nove stati con brevi anteprime animate. Usare gli stessi SVG del cursore nativo ingranditi, associati a esempi visivi del gesto. Riprodurre una scena per volta su passaggio, attivazione da tastiera o tocco. Al termine ripristinare il fotogramma illustrativo. In movimento ridotto mostrare solo quel fotogramma.
+
+Il 28 dicembre 2026 il titolare ha chiesto di rendere chiaro il gesto già da fermo. Mostrare insieme il bersaglio, il segno e una frase che ne spiega il significato. Testo, immagine, card e comando indisponibile riprendono le curve dei segni di link e trascinamento. In `CursorPreviews.tsx` ogni esempio dichiara il soggetto e il gesto iniziale. `PreviewScene` condivide traiettoria, cambio di simbolo e ritorno. Confrontare passaggio e pressione sullo stesso pulsante. Nel trascinamento muovere il cursore insieme al pomello. Dopo la build verificare anche con `node scripts/check-cursor-frames.mjs <percorso-playwright>`.
+
+Con movimento ridotto o colori forzati escludere entrambi gli effetti. Verificare anche la variazione della preferenza durante il gesto, le inversioni e il rilascio fuori dal comando. La scena deve restare navigabile.
+
+Il 28 dicembre 2026 il titolare ha rimosso le regolazioni, il confronto e i campioni separati. Alla scena seguono direttamente le nove anteprime. Conservare il fumo bianco sui fondi scuri e usare un grigio neutro leggero su Chiaro per rendere leggibile il gesto. Mantenere intensità 80%, sfocatura 3 px, diffusione 100% e dissolvenza 850 ms.
+
 ### Home e pagine del sito
+
+Il 28 dicembre 2026 il titolare ha richiesto Cursor, SmokeEffect e Button sulla landing. Usare la lente con puntatore fine e fumo al trascinamento nelle sezioni della home, grigio sul fondo chiaro. Escludere l’avvio della scia dai comandi, garantire scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati fermano lente e fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
 
 La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
 

@@ -1,0 +1,54 @@
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-cursor] {
+    position: relative;
+    --gesture: rest;
+    cursor: var(--cursor-rest), auto;
+  }
+  [data-cursor] :is([data-image], img, [role="img"]) {
+    --gesture: image;
+    cursor: var(--cursor-image), auto;
+  }
+  [data-cursor] :is(button:enabled, [role="button"], summary, select, input[type="checkbox"], label[for], :where(label:has(input[type="checkbox"]))) {
+    --gesture: button;
+    cursor: var(--cursor-hover), pointer;
+  }
+  [data-cursor] a[href] { --gesture: link; cursor: var(--cursor-link), pointer; }
+  [data-cursor] :is(button, a)[data-card] { --gesture: card; cursor: var(--cursor-card), pointer; }
+  [data-cursor] :is(input[type="text"], input:not([type]), input[type="search"], textarea, [contenteditable="true"]) {
+    --gesture: text;
+    cursor: var(--cursor-text), text;
+  }
+  [data-cursor] :is(input[type="range"], [role="slider"], [draggable="true"]) {
+    --gesture: drag;
+    cursor: var(--cursor-drag), grab;
+  }
+  [data-cursor] :is(button, a[href], [data-card]) :is(img, svg, [role="img"]) {
+    --gesture: inherit;
+    cursor: inherit;
+  }
+  [data-cursor]:active, [data-cursor] [data-image]:active { --gesture: press; cursor: var(--cursor-press), auto; }
+  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, textarea, select, [draggable="true"]):active {
+    --gesture: press;
+    cursor: var(--cursor-press), pointer;
+  }
+  [data-cursor] :is(:disabled, [aria-disabled="true"]):not(fieldset) {
+    --gesture: disabled;
+    cursor: var(--cursor-disabled), not-allowed;
+  }
+}
+.cursor-optics, .cursor-lens { pointer-events: none; position: absolute; top: 0; left: 0; }
+.cursor-optics { width: 0; height: 0; }
+.cursor-lens {
+  --radius: 11px;
+  width: 32px;
+  height: 32px;
+  z-index: 4;
+  mask-image: radial-gradient(circle var(--radius), black 42%, transparent 100%);
+}
+.cursor-lens:not([data-gesture]) { opacity: .004; }
+.cursor-lens:is([data-gesture="rest"], [data-gesture="disabled"]) { --radius: 8px; }
+.cursor-lens[data-gesture="image"] { --radius: 9px; }
+.cursor-lens[data-gesture="press"] { --radius: 5px; }
+@media (prefers-reduced-motion: reduce), (any-pointer: coarse), (forced-colors: active) {
+  .cursor-lens { display: none; }
+}
