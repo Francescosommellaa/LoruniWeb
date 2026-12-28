@@ -1,5 +1,4 @@
-/* The floating surface is always light, even when its trigger is dark. */
-:root, [data-surface="light"], .select-menu {
+:root, [data-surface="light"] {
   --disabled-fill: color-mix(in srgb, var(--colori-base-neutral-400) 45%, var(--colori-base-neutral-300));
   --disabled-ink: color-mix(in srgb, var(--colori-base-neutral-800) 55%, var(--colori-base-neutral-600));
   --disabled-action-fill: var(--colori-base-neutral-400);
@@ -10,4 +9,8 @@
   --disabled-ink: var(--colori-base-neutral-400);
   --disabled-action-fill: var(--disabled-fill);
   --disabled-action-ink: var(--disabled-ink);
+}
+/* The floating menu is always light. Keep the row background unchanged. */
+.select-menu {
+  --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-500) 60%, var(--colori-base-neutral-600));
 }
