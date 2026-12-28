@@ -25,23 +25,33 @@ async function selectText(sample) {
   return page.locator('.nebbia i').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect()))
 }
 
-// On neutral paper and ink the red-green difference isolates the Vermilion,
-// including any double tint between adjacent lines. Measure the actual raster.
-async function colors(clip) {
-  const shot = await page.screenshot({ clip })
-  return page.evaluate(async bytes => {
-    const image = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
-    const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d')
-    ctx.drawImage(image, 0, 0)
-    const { data } = ctx.getImageData(0, 0, image.width, image.height)
-    let peak = 0, bright = 0, dim = 255
+async function original(clip) {
+  await page.evaluate(() => getSelection().removeAllRanges())
+  await page.locator('.nebbia i').first().waitFor({ state: 'detached' })
+  return page.screenshot({ clip })
+}
+
+// Subpixel antialiasing can already be red at glyph edges. Compare every
+// channel against the same unselected text and measure tint on neutral pixels.
+async function colors(shot, baseline) {
+  return page.evaluate(async ([selected, original]) => {
+    async function pixels(bytes) {
+      const image = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
+      const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d')
+      ctx.drawImage(image, 0, 0)
+      return ctx.getImageData(0, 0, image.width, image.height).data
+    }
+    const data = await pixels(selected)
+    const base = await pixels(original)
+    let peak = 0, delta = 0, bright = 0, dim = 255
     for (let i = 0; i < data.length; i += 4) {
-      peak = Math.max(peak, data[i] - data[i + 1])
+      if (base[i] === base[i + 1]) peak = Math.max(peak, data[i] - data[i + 1])
+      for (let c = i; c < i + 3; c++) delta = Math.max(delta, Math.abs(data[c] - base[c]))
       bright = Math.max(bright, data[i])
       dim = Math.min(dim, data[i])
     }
-    return { peak, contrast: bright - dim }
-  }, Array.from(shot))
+    return { peak, delta, contrast: bright - dim }
+  }, [Array.from(shot), Array.from(baseline)])
 }
 
 async function checkFront(sample, reverse) {
@@ -61,13 +71,15 @@ async function checkFront(sample, reverse) {
   const strip = { x: reverse ? Math.floor(edge) - 8 : Math.ceil(edge) + 2, y: Math.round(y) - 4, width: 6, height: 8 }
   const inside = { ...strip, x: reverse ? Math.ceil(edge) : Math.floor(edge) - 6 }
   const ink = await page.screenshot({ clip: inside })
-  const moving = await colors(strip)
+  const moving = await page.screenshot({ clip: strip })
   await page.mouse.up()
   await page.waitForTimeout(320)
-  const settled = await colors(strip)
-  console.log(reverse ? 'indietro' : 'avanti', moving.peak, settled.peak)
-  assert.ok(moving.peak > 5 && settled.peak < 3, 'Il fronte deve sparire senza alone')
+  const settled = await page.screenshot({ clip: strip })
   assert.ok(ink.equals(await page.screenshot({ clip: inside })), 'Il fronte non deve scurire il velo')
+  const base = await original(strip)
+  const { delta } = await colors(moving, base)
+  console.log(reverse ? 'indietro' : 'avanti', delta, (await colors(settled, base)).delta)
+  assert.ok(delta > 5 && settled.equals(base), 'Il fronte deve sparire senza alone')
 }
 
 try {
@@ -103,12 +115,15 @@ try {
         })
         assert.ok(type[0].includes(size < 20 ? 'Arimo' : 'Instrument Serif'))
         assert.deepEqual(type.slice(1), [size + 'px', size === 32 ? 'italic' : 'normal', 'none', true, true])
-        const { peak, contrast } = await colors({
+        const clip = {
           x: Math.floor(rects[0].left) - 4, y: Math.floor(rects[0].top) - 4,
           width: Math.ceil(Math.max(...rects.map(r => r.width))) + 8,
           height: Math.ceil(rects.at(-1).bottom - rects[0].top) + 8,
-        })
+        }
+        const { peak, contrast, delta } = await colors(await page.screenshot({ clip }), await original(clip))
         assert.ok(contrast > 160, 'Contrasto del testo')
+        // Single pass of multiply (light) or screen (dark), including glyphs.
+        assert.ok(delta <= (dark ? 59 : 46), 'Tinta eccessiva sul testo, variazione ' + delta)
         assert.ok(dark ? peak >= 33 && peak <= 47 : peak >= 25 && peak <= 37, 'Tinta singola, picco ' + peak)
         peaks.push(peak)
       }
