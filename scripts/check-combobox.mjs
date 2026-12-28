@@ -212,6 +212,49 @@ async function check(width, height, surface) {
   await page.close()
 }
 
+// Sample the image on either side of pointerover, before the next paint.
+async function checkCursor(page, demo, field) {
+  await field.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await field.click()
+  await page.waitForTimeout(320)
+  const point = async target => {
+    const box = await target.boundingBox()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  }
+  await point(field)
+  await page.waitForTimeout(200)
+  await page.evaluate(() => {
+    const image = el => getComputedStyle(el).cursor.split('"')[1]
+    window.changes = []
+    function capture(event) {
+      const before = image(event.relatedTarget)
+      window.changes.push([before])
+    }
+    function bubble(event) {
+      window.changes.at(-1).push(image(event.target))
+    }
+    window.addEventListener('pointerover', capture, true)
+    window.addEventListener('pointerover', bubble)
+    window.stopSampling = () => {
+      window.removeEventListener('pointerover', capture, true)
+      window.removeEventListener('pointerover', bubble)
+      return window.changes
+    }
+  })
+  for (const target of [demo.getByRole('option', { name: 'Americano' }),
+    demo.getByRole('option', { name: 'Negroni' }), field]) {
+    await point(target)
+    await page.waitForTimeout(40)
+  }
+  const changes = await page.evaluate(() => window.stopSampling())
+  assert.equal(changes.length, 3)
+  for (const [before, after] of changes) assert.equal(after, before, 'Salto al cambio di gesto')
+  assert.ok(changes.some(([url]) => url.startsWith('blob:')), 'Nessun fotogramma intermedio')
+  await page.waitForTimeout(160)
+  assert.match(await field.evaluate(el => getComputedStyle(el).cursor), /^url\("[^"]+\/cursor-text-[\w-]+\.svg"\) 12 12, text$/)
+  await field.press('Escape')
+}
+
 // Chrome normally suppresses the native gutter in headless mode.
 async function checkSurface() {
   const chrome = await chromium.launch({ channel: 'chrome', ignoreDefaultArgs: ['--hide-scrollbars'] })
@@ -265,6 +308,7 @@ async function checkSurface() {
       await wine.press('Enter')
       assert.equal(await wine.inputValue(), 'Cabernet')
       assert.equal(await wine.getAttribute('aria-invalid'), null)
+      await checkCursor(page, demo, field)
     }
     const long = page.getByRole('combobox', { name: 'Ingredienti' }).first()
     const popup = page.locator('.combobox-menu:popover-open')
