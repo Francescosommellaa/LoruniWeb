@@ -2,6 +2,7 @@
   --elastic-duration: 340ms;
   --elastic-easing: ease-in-out;
   --elastic-peak: 1.11;
+  --elastic-press: .91;
   --side: var(--dimensions-icon-m);
   --area: var(--dimensions-control-height-default);
   --label-gap: var(--dimensions-spacing-12);
@@ -80,7 +81,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .elastic-indicator input { transition: background-color 140ms var(--choice-easing, ease-out); }
+  .elastic-indicator input, .elastic-fill { transition: background-color 140ms var(--choice-easing, ease-out); }
   .elastic-indicator { transition: scale 90ms var(--choice-easing, ease-out); }
   .elastic-indicator[data-bounce] {
     /* Explicitly cancel any release transition still running underneath. */
@@ -89,7 +90,7 @@
   }
   .elastic-choice .field-label:is(:active, :has(input:active)):has(:enabled) .elastic-indicator {
     animation: none;
-    scale: .91;
+    scale: var(--elastic-press);
   }
 }
 @keyframes elastic-bounce {

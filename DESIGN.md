@@ -241,6 +241,21 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 
 Vedi [movimento](docs/MOTION.md#switch-scatto) e [prova in Studio](docs/STUDIO.md#switch).
 
+## Slider Superficie
+
+28 dicembre 2026 · Scelta del titolare. Un solo valore su un input range nativo. Il riempimento scuro termina sotto il cursore chiaro. Traccia, riempimento e cursore condividono il centro alle due estremità e usano Radius Full. Impulso Soft segue l’area interattiva. Su fondo chiaro e scuro mantieni il bordo distinguibile, la scala di Field e i colori Disabled condivisi.
+
+| Misura | Traccia | Area minima |
+| --- | --- | --- |
+| Compact | 16 px | 32 px |
+| Default | 20 px | 40 px |
+| Touch | 24 px | 48 px |
+| Large | 32 px | 56 px |
+
+Con puntatore grossolano riserva almeno Touch. Mantieni indipendenti passo e tacche. Le cifre di ogni tacca e limite restano su una sola riga, compresi 100 e 10 a destra. Riserva lo spazio per il valore e i decimali in modo che la lunghezza della traccia resti costante.
+
+Usa `value` con `onValueChange` oppure `defaultValue`. `onValueCommit` conferma la modifica al termine del gesto o della sequenza di tasti. Il formato visivo e quello annunciato possono includere un’unità. Il valore nel modulo resta numerico. Vedi [movimento](docs/MOTION.md#slider-superficie) e [prova](docs/STUDIO.md#slider).
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

@@ -223,3 +223,25 @@ test('Switch mantiene semantica, etichetta e modulo nativi e non si annida nei c
     assert.match(html, /<label [^>]*for="suoni"/)
   }
 })
+
+test('Slider espone un solo range numerico con unità accessibile e non si annida nei comandi', async t => {
+  const { audit } = await import('./control-audit.mjs')
+  for (const source of ['<Button><Slider/></Button>', '<Link href="/"><Slider/></Link>']) {
+    assert.ok(audit({ 'view.tsx': source }).length, source)
+  }
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { Slider } = await vite.ssrLoadModule('/src/components/Slider.tsx')
+  const html = renderToStaticMarkup(element(Slider, {
+    id: 'volume', label: 'Volume', description: 'Regola', 'aria-describedby': 'extra',
+    name: 'db', min: -10, max: 10, defaultValue: -2.5, step: 0.1, form: 'audio',
+    showValue: false, formatValue: n => n + ' dB', marks: [-12, 0, 0, 20],
+  }))
+  const inputs = html.match(/<input [^>]+>/g)
+  assert.equal(inputs.length, 1)
+  for (const attr of ['type="range"', 'form="audio"', 'name="db"', 'value="-2.5"', 'min="-10"', 'max="10"',
+    'step="0.1"', 'aria-describedby="extra volume-hint"', 'aria-valuetext="-2.5 dB"']) assert.ok(inputs[0].includes(attr), attr)
+  assert.match(html, /<label [^>]*for="volume"/)
+  assert.equal(html.match(/class="slider-mark"/g).length, 1)
+  assert.doesNotMatch(html, /slider-value|aria-busy|indeterminate/)
+})
