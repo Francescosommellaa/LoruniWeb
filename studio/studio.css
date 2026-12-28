@@ -420,10 +420,10 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 .scia-study {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  margin-block: var(--gap);
+  margin-block: var(--gap) var(--dimensions-spacing-12);
   border: var(--rule);
   border-radius: var(--edge);
-  overflow: hidden;
+  container-type: inline-size;
 }
 .scia-study a {
   display: flex;
@@ -437,6 +437,12 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   background: var(--ink);
   color: var(--paper);
   --visited-ink: var(--colori-base-vermilion-200);
+}
+.scia-study a:first-child { border-radius: var(--edge) 0 0 var(--edge); }
+.scia-study a:last-child { border-radius: 0 var(--edge) var(--edge) 0; }
+@container (width < 32rem) {
+  .scia-study a:first-child { border-radius: var(--edge) var(--edge) 0 0; }
+  .scia-study a:last-child { border-radius: 0 0 var(--edge) var(--edge); }
 }
 .scia-study a[data-visited]::before {
   inset-inline: var(--dimensions-spacing-12) auto;
@@ -452,7 +458,41 @@ a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
   top: auto;
   bottom: var(--dimensions-spacing-8);
 }
-.scia-study a:focus-visible { outline-color: currentColor; outline-offset: calc(-1 * var(--dimensions-spacing-8)); }
+.scia-study a:focus-visible { position: relative; z-index: 1; }
+.impulso-study {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin-block: var(--dimensions-spacing-12) var(--gap);
+  border: var(--rule);
+  border-radius: var(--edge);
+  overflow: hidden;
+}
+.impulso-study > * {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: var(--dimensions-spacing-20) var(--dimensions-spacing-24);
+  gap: var(--dimensions-spacing-8);
+}
+.impulso-study label {
+  background: var(--ink);
+  color: var(--paper);
+  font: var(--font-ui-label-m);
+  gap: var(--dimensions-spacing-16);
+  --nebbia-surface: dark;
+}
+.impulso-study input {
+  width: min(100%, 16rem);
+  min-width: 0;
+  min-height: var(--dimensions-control-height-touch);
+  border: var(--dimensions-border-default) solid var(--line);
+  border-radius: var(--round);
+  background: var(--ink);
+  color: inherit;
+  padding-inline: var(--dimensions-spacing-16);
+  font: var(--font-ui-body-m);
+}
+.impulso-study input::placeholder { color: var(--line); }
 .nebbia-study {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));

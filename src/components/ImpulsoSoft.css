@@ -1,0 +1,30 @@
+/* The shared ring takes priority over local focus colours, including the
+   consent dialog. Nothing here replaces component shadows or transitions. */
+:focus-visible:not(:where(html, body, main, .section__toggle, .pm__title, .cm__title)),
+:read-write:focus,
+.section__toggle:focus-visible ~ .toggle__icon,
+[data-sample="focus"] {
+  outline: var(--dimensions-border-strong) solid var(--impulso-ink, var(--colori-semantici-brand-accent)) !important;
+  outline-offset: var(--dimensions-spacing-2) !important;
+}
+
+@media (forced-colors: active) {
+  :root { --impulso-ink: Highlight; }
+}
+
+/* CSS cancels even a paused pulse as soon as either preference changes.
+   The component keeps its own shadows and takes priority during a gesture. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :where([data-impulso-soft]), #cc-main [data-impulso-soft] {
+    animation: impulso-soft 220ms ease-out;
+    animation-composition: add;
+  }
+}
+
+@keyframes impulso-soft {
+  from {
+    box-shadow: 0 0 var(--dimensions-spacing-4) var(--dimensions-spacing-2)
+      color-mix(in srgb, var(--colori-semantici-brand-accent) 22%, transparent);
+  }
+  to { box-shadow: 0 0 var(--dimensions-spacing-12) var(--dimensions-spacing-8) transparent; }
+}

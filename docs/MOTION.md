@@ -11,6 +11,12 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
+### Impulso Soft
+
+Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distanza. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
+
+Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
+
 ### Brace
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Cambia solo lo spessore visibile, da Spacing 4 a Spacing 8 nella stessa fascia Spacing 16. Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.

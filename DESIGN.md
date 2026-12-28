@@ -21,6 +21,12 @@ La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CS
 
 Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `className="type-brand-editorial-m"` (Instrument Serif corsivo). Gli stili `font` riusano i campi `typography`. Le grandezze scalabili sono in rem su base 16. Layout, ritaglio delle fotografie, velature di contrasto e movimento rimangono responsabilità del componente. Per i fondi usa ad esempio `background-image: var(--gradient-gradients-linear-1)`. Il radiale usa il centro CSS predefinito perché l’export non dà centro o assi e CSS non prevede una rotazione radiale.
 
+## Impulso Soft
+
+Il 28 dicembre 2026 il titolare ha scelto Impulso Soft per il focus di sito e Studio. Contorno continuo Brand Accent (Vermilion 500) di Border Strong, distante Spacing 2 dal controllo. Il contorno segue i raggi del componente. Mantieni liberi almeno 4 px attorno al controllo per non tagliare il segno.
+
+Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `src/components/ImpulsoSoft.css` segue `:focus-visible` e mantiene il feedback nei campi modificabili. `ImpulsoSoft` si monta una volta per applicazione. Non richiede una classe sui singoli controlli. Vedi [Movimento](docs/MOTION.md#impulso-soft) per durata, interruzione e alternative accessibili.
+
 ## Brace
 
 Il 28 dicembre 2026 il titolare ha scelto Brace per le barre di scorrimento. Il cursore arrotondato usa Brand Accent (Vermilion 500). La parte di traccia percorsa riprende lo stesso colore attenuato e quella ancora da percorrere resta neutra. L’intensità dipende dal fondo.

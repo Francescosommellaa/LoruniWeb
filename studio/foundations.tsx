@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { Brand } from '../src/components/Brand'
+import { Button } from '../src/components/Button'
 import { Scia } from '../src/components/Scia'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
@@ -156,16 +158,28 @@ export function Shadows() {
 }
 
 export function Motion() {
+  const field = useRef<HTMLInputElement>(null)
   return (
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
       <h2>Scia</h2>
-      <p>Passa sui link o raggiungili con Tab. La linea Vermilion si disegna da sinistra a destra. La sfocatura segue la punta e svanisce. Prova a uscire e rientrare a metà del gesto.</p>
+      <p>Passa sui link o raggiungili con Tab. Il testo resta fermo e la linea Vermilion si disegna da sinistra a destra. La sfocatura segue la punta e svanisce. Prova a uscire e rientrare a metà del gesto. Con il movimento ridotto la linea appare subito.</p>
       <div className="scia-study">
         <a href="#fondamenti/colori"><Scia>Colori del marchio</Scia> <ArrowRight aria-hidden="true" /></a>
         <a href="#componenti/button"><Scia>Varianti di Button</Scia> <ArrowRight aria-hidden="true" /></a>
       </div>
-      <p>Apri un link e torna indietro. Una spunta e un cambio di colore indicano che lo hai già visitato. Il testo resta fermo. Con il movimento ridotto la linea appare subito, senza sfocatura.</p>
+      <p>Apri un link e torna indietro. Il colore cambia e appare la spunta.</p>
+      <h2>Impulso Soft</h2>
+      <div className="impulso-study">
+        <div>
+          <Button variant="primary" icon={<ArrowRight />} iconPosition="end" onClick={() => field.current?.focus()}>Vai al campo</Button>
+        </div>
+        <label>
+          Nota di degustazione
+          <input ref={field} type="text" autoComplete="off" spellCheck={false} placeholder="Es. scorza di cedro" />
+        </label>
+      </div>
+      <p>Passa dal pulsante al campo con Tab e torna con Maiusc + Tab. In 220 ms l’impulso si dissolve. Resta il contorno Vermilion di 2 px, a 2 px dal bordo. Con il movimento ridotto appare solo il contorno.</p>
       <h2>Nebbia</h2>
       <p>Seleziona qualche parola e cambia direzione. La sfumatura segue il gesto e svanisce quando rilasci. Il velo Vermilion resta sul testo selezionato.</p>
       <div className="nebbia-study">
