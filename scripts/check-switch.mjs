@@ -102,19 +102,44 @@ async function check(width, height, surface) {
   await finish(label(normal))
   const color = () => normal.evaluate(el => getComputedStyle(el).backgroundColor)
   const active = await color()
+  const pose = node => node.evaluate(el => {
+    const disk = el.nextElementSibling
+    const mark = disk.firstElementChild
+    const box = el.getBoundingClientRect()
+    const center = part => {
+      const rect = part.getBoundingClientRect()
+      return rect.left + rect.width / 2
+    }
+    return {
+      width: box.width, height: box.height,
+      x: center(disk) - box.left, offset: center(mark) - center(disk),
+      scale: getComputedStyle(disk).scale === 'none' ? '1' : getComputedStyle(disk).scale,
+      angle: getComputedStyle(mark).rotate,
+    }
+  })
   if (!touch) {
+    const rest = await pose(normal)
+    assert.deepEqual(rest, { width: 44, height: 24, x: 32, offset: 0, scale: '1', angle: '90deg' })
     await label(normal).hover()
     await finish(label(normal))
     assert.notEqual(await color(), active)
+    const hover = await pose(normal)
     await page.mouse.down()
     await finish(label(normal))
-    assert.equal(await normal.evaluate(el => getComputedStyle(el.parentElement).scale), '0.91')
+    assert.deepEqual(await pose(normal), { ...rest, scale: '0.91' })
+    assert.deepEqual(hover, { ...rest, offset: -1 })
     await page.mouse.up()
-    const frames = await normal.evaluate(el => {
+    const { frames, scales, duration: bounceDuration } = await normal.evaluate(el => {
       const thumb = el.nextElementSibling
       const mark = thumb.firstElementChild
       const text = el.labels[0].lastElementChild
-      const motion = () => thumb.getAnimations().find(a => a instanceof CSSAnimation)
+      const motion = () => el.parentElement.getAnimations({ subtree: true }).find(a => a.animationName === 'switch-snap')
+      const bounce = thumb.getAnimations().find(a => a.animationName === 'elastic-bounce')
+      bounce.pause()
+      const scales = [68, 197.2, 340].map(t => {
+        bounce.currentTime = t
+        return [getComputedStyle(thumb).scale, el.getBoundingClientRect().width, el.getBoundingClientRect().height]
+      })
       const sample = t => {
         const a = motion()
         a.pause()
@@ -130,8 +155,10 @@ async function check(width, height, surface) {
       el.click()
       const after = sample(0)
       const reverse = sample(197.2)
-      return [initial, mid, peak, before, after, reverse]
+      return { frames: [initial, mid, peak, before, after, reverse], scales, duration: bounce.effect.getTiming().duration }
     })
+    assert.deepEqual(scales, [['0.76', 44, 24], ['1.11', 44, 24], ['1', 44, 24]])
+    assert.equal(bounceDuration, 340)
     for (const [x, angle, left, top, duration] of frames) {
       assert.ok(Math.abs(x / 20 - angle / 90) < .001)
       assert.deepEqual([left, top, duration], [...frames[0].slice(2, 4), 340])
@@ -159,6 +186,23 @@ async function check(width, height, surface) {
   await finish(label(normal))
   assert.ok(!await normal.isChecked())
   assert.notEqual(await color(), active)
+  if (!touch) {
+    await page.mouse.move(1, 1)
+    await finish(label(normal))
+    const rest = await pose(normal)
+    await normal.hover()
+    await finish(label(normal))
+    assert.deepEqual(await pose(normal), { ...rest, x: 12, offset: 1, angle: '0deg' })
+    await page.mouse.move(1, 1)
+    await finish(label(normal))
+    assert.deepEqual(await pose(normal), rest)
+    for (const node of await blocked.all()) {
+      const before = await pose(node)
+      await label(node).hover()
+      await finish(label(node))
+      assert.deepEqual(await pose(node), before)
+    }
+  }
   await page.emulateMedia({ forcedColors: 'active' })
   await finish(label(normal))
   assert.deepEqual(await appearance(normal), [3, 23, 3, 8, 2, true])
