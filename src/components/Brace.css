@@ -58,6 +58,7 @@
     .brace::-webkit-scrollbar-track:vertical { margin-block: var(--brace-corner, 0px); }
     .brace::-webkit-scrollbar-track:horizontal { margin-inline: var(--brace-corner, 0px); }
     :where(html, body, .brace)::-webkit-scrollbar-track-piece {
+      border-radius: var(--dimensions-radius-full);
       background: var(--brace-neutral);
     }
     :where(html, body, .brace)::-webkit-scrollbar-track-piece:decrement { background-color: var(--brace-progress); }
