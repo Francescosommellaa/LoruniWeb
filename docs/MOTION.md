@@ -21,6 +21,8 @@ Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del 
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Cambia solo lo spessore visibile, da Spacing 4 a Spacing 8 nella stessa fascia Spacing 16. Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.
 
+Sulla barra verticale di pagina, traccia e indicatore arrivano fino al bordo destro. L’indicatore si allarga verso sinistra e torna a riposo mantenendo fermo il bordo destro. L’intera fascia di 16 px resta interattiva. Nelle regioni interne e sulle barre orizzontali traccia e indicatore restano centrati.
+
 Non intercettare rotella, tasti o tocco. Non aggiungere inerzia, ritardi o animazioni di posizione. In colori forzati usa la barra di sistema. Se il browser espone solo i colori della barra, mantieni i colori di indicatore e traccia. Le barre a scomparsa seguono le preferenze del dispositivo.
 
 ### Nebbia
