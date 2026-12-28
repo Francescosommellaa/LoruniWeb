@@ -20,7 +20,9 @@ const state = link => link.evaluate(el => ({
   color: getComputedStyle(el).color,
   description: el.getAttribute('aria-description'),
   width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height,
-  tick: getComputedStyle(el, '::before').content !== 'none' && parseFloat(getComputedStyle(el, '::before').width) >= 8,
+  markers: ['::before', '::after'].map(pseudo => getComputedStyle(el, pseudo).content),
+  decoration: [getComputedStyle(el).textDecorationLine, getComputedStyle(el).textDecorationStyle],
+  icons: el.querySelectorAll('svg').length,
 }))
 
 async function visited(link, initial, color) {
@@ -28,7 +30,9 @@ async function visited(link, initial, color) {
   const result = await state(link)
   assert.equal(result.color, color)
   assert.notEqual(result.color, initial.color)
-  assert.ok(result.tick)
+  assert.deepEqual(result.markers, ['none', 'none'])
+  assert.deepEqual(result.decoration, initial.decoration)
+  assert.equal(result.icons, initial.icons)
   assert.equal(result.description, 'Già visitato')
   assert.equal(result.width, initial.width)
   assert.equal(result.height, initial.height)
@@ -88,6 +92,18 @@ try {
   assert.deepEqual(await page.evaluate(() => history.state.other), 42)
   assert.ok(await page.evaluate(() => history.state.loruniVisited.every(Number.isInteger)))
   assert.equal(await page.locator('.loruni-button[data-visited], [href^="mailto:"][data-visited]').count(), 0)
+  await cookies.click()
+  await page.waitForSelector('.legal-body')
+  await settle(page)
+  const inline = page.locator('.legal-body a[href="/privacy-policy#titolare"]').first()
+  const before = await state(inline)
+  assert.deepEqual(before.decoration, ['underline', 'solid'])
+  await inline.click()
+  await page.waitForURL('**/privacy-policy#titolare')
+  await page.goBack()
+  await inline.waitFor()
+  await settle(page)
+  await visited(inline, before, 'rgb(153, 68, 31)')
   assert.deepEqual(errors, [])
   console.log('Indietro fra pagine, altro stato e link intatti OK')
 } finally {

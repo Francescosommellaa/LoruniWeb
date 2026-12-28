@@ -27,8 +27,6 @@ a { color: inherit; text-underline-offset: 0.25em; }
 button:enabled { cursor: pointer; }
 .loruni-bar, .site-footer { --nebbia-surface: dark; }
 .loruni-bar, .site-footer { --visited-ink: var(--colori-base-vermilion-200); }
-.legal-body a[data-visited], .legal-toc a[data-visited] { text-decoration-style: dotted; }
-.legal-body a[data-visited]::before, .legal-toc a[data-visited]::before { content: none; }
 .loruni-bar #cocktail { --nebbia-surface: light; }
 :focus-visible { outline: var(--dimensions-border-strong) solid currentColor; outline-offset: var(--dimensions-spacing-4); }
 .skip-link {

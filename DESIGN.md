@@ -41,9 +41,9 @@ Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo d
 
 ## Link già visitati
 
-Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Usa Earth 300 su chiaro e Vermilion 200 su scuro, con una spunta discreta accanto ai collegamenti isolati e la sottolineatura puntinata nei testi delle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
+Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Su indicazione del titolare cambia solo il colore. Usa Earth 300 su chiaro e Vermilion 200 su scuro. Lascia invariate icone e sottolineature, comprese quelle nelle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
 
-Nei collegamenti di navigazione con freccia o indicatore proprio, la visita conserva il colore e la descrizione accessibile senza aggiungere una seconda icona. In particolare, il ritorno Componenti in tutte le schede è un unico link con freccia. Conserva la spunta negli esempi espliciti di Visited e sui collegamenti isolati del piè di pagina.
+La visita riguarda i contenuti. Per esempio, aprendo Privacy Policy dal footer e tornando indietro cambia solo il colore di quel link. Menu e ritorni non segnano la destinazione come visitata, anche quando lo stesso indirizzo compare nel testo.
 
 ## Scia
 
@@ -53,15 +53,19 @@ Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il t
 
 ## Link
 
-Il 28 dicembre 2026 il titolare ha separato Link da Button. Per raggiungere una destinazione usa Link, un’ancora con href obbligatorio. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
+Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento di contenuto usa Link. Link e NavigationLink sono ancore con href obbligatorio. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
 
-Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il segno di visita dove previsto. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone, senza segno di visita. I link di menu con indicatore comune, le copertine, i marchi, i salti al contenuto e i riferimenti nei paragrafi mantengono le proprie ancore native.
+Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link è M come in Button. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
+
+## NavigationLink
+
+28 dicembre 2026 · Il titolare distingue menu e ritorni dai collegamenti di contenuto. Usa NavigationLink per la struttura di navigazione, compresi gli indici, le schede e le loro frecce. Mostra la posizione corrente con aria-current e l’indicatore del menu, senza Scia, spunta o colore di visita. I ritorni Componenti e Torna al sito usano la superficie Ghost con freccia iniziale. Le righe di avanzamento mantengono una sola freccia finale. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone. Marchi, salti di accessibilità e riferimenti nei paragrafi mantengono le proprie ancore native.
 
 ## Button
 
 Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il 28 dicembre 2026 il titolare ne ha richiesto l’adozione nella landing. Usare Button per menu, galleria e gusti. Conservare le ancore per navigare, il comando delle preferenze e i pulsanti del consenso. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.
 
-- Solo azioni su `<button>`. Le destinazioni appartengono a Link. Nessun controllo interattivo dentro il pulsante.
+- Solo azioni su `<button>`. Per le destinazioni usa Link o NavigationLink. Nessun controllo interattivo dentro il pulsante.
 - Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px, raggio M. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
 - Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro e Ghost un fondo trasparente. Danger è esclusa.
 - Su Primary e Secondary il riempimento arriva fino al perimetro anche al passaggio e alla pressione. Nessun filo di colore diverso. Conserva Impulso Soft per il focus visibile e il bordo della variante Outline.

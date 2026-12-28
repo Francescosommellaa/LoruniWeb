@@ -20,7 +20,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Dal 28 dicembre 2026 in fondo a ogni scheda segui l’ordine dell’indice Componenti. A sinistra trovi la scheda precedente e a destra la successiva. Da Link puoi tornare a Button o proseguire verso Text Input. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
+Dal 28 dicembre 2026 in fondo a ogni scheda segui l’ordine dell’indice Componenti. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso Text Input. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
 
 Il fondo della scheda è riservato ai componenti. Precedente e Successivo indicano la direzione sopra il nome della destinazione. In Button il riferimento a Dimensioni dei controlli nei Fondamenti si trova accanto agli esempi di dimensione.
 
@@ -36,7 +36,9 @@ In `#componenti/brace` prova le barre native nelle gallerie del marchio su fondo
 
 In `#componenti/text-input` prova i sei tipi sui due fondi con dati di fantasia. Dopo la build esegui `node scripts/check-text-input.mjs <percorso-playwright>` in Chrome per verificare misure, stati, selezione, comandi e tastiera a 1440, 390 e 320 px. Esegui anche `node scripts/check-text-input-autofill.mjs <percorso-playwright>` per il riempimento nativo con dati sintetici. Entrambe le prove accettano l’URL dello Studio come ultimo argomento. Verifica separatamente su dispositivo le tastiere, le maniglie e i suggerimenti del browser.
 
-Apri le cinque schede da Componenti e torna all’indice dalla freccia. Il ritorno e le voci dell’indice sono link con una sola icona, anche dopo la visita. Ripristina e Cambia scena sono comandi locali.
+Apri le sei schede da Componenti e torna all’indice dalla freccia. Il ritorno e le voci dell’indice sono link con una sola icona, anche dopo la visita. Ripristina e Cambia scena sono comandi locali.
+
+In `#componenti/navigation-link` prova i ritorni Ghost, le voci di menu e i percorsi tra componenti. Verifica che il menu indichi la pagina corrente senza segnare le visite. Dopo entrambe le build esegui `node scripts/check-navigation-link.mjs <percorso-playwright>` per confrontare raggio, movimento e stato del footer al ritorno dalle informative.
 
 In `#componenti/link` prova i due collegamenti con Tab, Invio, il menu contestuale e il primo tocco. Torna indietro per controllare la visita e confronta i cinque stati. Dopo le due build esegui `node scripts/check-link.mjs <percorso-playwright>` per navigazione, superfici, Scia, Impulso Soft e controlli annidati. `pnpm check` include l’audit JSX con casi negativi in `scripts/link.test.mjs`.
 
@@ -46,7 +48,7 @@ Su Primary e Secondary osserva il perimetro mentre passi sul pulsante e tieni pr
 
 In `#fondamenti/movimento` prova Scia sui due link, su chiaro e su scuro. Confronta il tratto con il colore del testo prima del passaggio. Il bagliore deve restare lieve e svanire all’arrivo. Dopo entrambe le build esegui `node scripts/check-scia.mjs <percorso-playwright>` in locale. Verifica i pixel della linea e della sfocatura, il ritorno, le inversioni, il focus, il primo tocco e la posizione delle copertine e dei controlli della landing.
 
-Apri il primo link, usa Indietro e confrontalo con il secondo. Solo quello aperto deve avere la spunta, il colore di visita e la descrizione “Già visitato”. Apri il secondo con Invio e torna indietro. Ora entrambi devono mostrare lo stato. Dopo le due build esegui `node scripts/check-visited-links.mjs <percorso-playwright>` per verificare anche la navigazione fra home e informativa. Puoi aggiungere l’indirizzo dello Studio come ultimo argomento.
+Apri il primo link, usa Indietro e confrontalo con il secondo. Solo quello aperto deve cambiare colore e avere la descrizione “Già visitato”. Apri il secondo con Invio e torna indietro. Ora entrambi devono mostrare lo stato. Dopo le due build esegui `node scripts/check-visited-links.mjs <percorso-playwright>` per verificare anche la navigazione fra home e informativa. Puoi aggiungere l’indirizzo dello Studio come ultimo argomento.
 
 In Movimento, sotto Scia, prova Impulso Soft con Tab e Maiusc + Tab. Il pulsante porta al campo di prova, modificabile anche con il tocco. Controlla il contorno a riposo, il passaggio rapido tra i due fondi, la scomparsa della sfumatura e il cambio delle preferenze durante l’impulso. Dopo entrambe le build esegui `node scripts/check-impulso-soft.mjs <percorso-playwright>`. Aggiungi l’URL dello Studio per ripetere sull’anteprima pubblicata mantenendo la home e il pannello cookie in locale.
 

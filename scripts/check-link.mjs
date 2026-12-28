@@ -175,7 +175,9 @@ try {
     await page.goBack()
     await link.waitFor()
     assert.equal(await link.getAttribute('aria-description'), 'Già visitato')
-    assert.notEqual(await link.evaluate(el => getComputedStyle(el, '::before').content), 'none')
+    assert.equal(await link.evaluate(el => getComputedStyle(el, '::before').content), 'none')
+    assert.equal(await link.evaluate(el => getComputedStyle(el).color), 'rgb(153, 68, 31)')
+    assert.equal(await link.locator('svg').count(), 1)
     if (!touch) {
       for (const [target, modifiers] of [[links.last(), []], [link, ['Control']]]) {
         // Chrome reports Ctrl+click as a new tab without a popup opener.

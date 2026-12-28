@@ -3,6 +3,7 @@ import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight
 import { Brand } from './components/Brand'
 import { Button } from './components/Button'
 import { Link } from './components/Link'
+import { NavigationLink } from './components/NavigationLink'
 import { Cursor } from './components/cursor/Cursor'
 import { SmokeEffect } from './components/cursor/SmokeEffect'
 import { SiteFooter } from './components/SiteFooter'
@@ -97,10 +98,10 @@ function Navigation() {
         onFocus={event => setTarget(event.target.matches('.bar-contact') ? null : event.target as HTMLAnchorElement)}
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setTarget(null) }}
       >
-        <a href="#bar">Il bar</a>
-        <a href="#cocktail">I cocktail</a>
-        <Link className="bar-contact" href="#contatti" surface="secondary"
-          icon={ArrowUpRight} iconPosition="end">Contattaci</Link>
+        <NavigationLink href="#bar">Il bar</NavigationLink>
+        <NavigationLink href="#cocktail">I cocktail</NavigationLink>
+        <NavigationLink className="bar-contact" href="#contatti" surface="secondary"
+          icon={ArrowUpRight} iconPosition="end">Contattaci</NavigationLink>
         <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
       </nav>
     </header>
@@ -221,8 +222,8 @@ export default function Home() {
                 <em data-enter>Serate leggere<span>.</span></em>
               </h1>
               <div data-enter>
-                <Link className="bar-cta" href="#cocktail" surface="primary"
-                  icon={ArrowDownRight} iconPosition="end">Esplora i cocktail</Link>
+                <NavigationLink className="bar-cta" href="#cocktail" surface="primary"
+                  icon={ArrowDownRight} iconPosition="end">Esplora i cocktail</NavigationLink>
               </div>
             </div>
             <div className="bar-bottom">
@@ -249,7 +250,7 @@ export default function Home() {
             <Brand tone="paper" variant="icon" decorative />
             <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
             <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={ArrowUpRight}>{legalConfig.controller.privacyEmail}</Link>
-            <Link className="bar-top" href="#inizio" aria-label="Torna in alto"
+            <NavigationLink className="bar-top" href="#inizio" aria-label="Torna in alto"
               surface="secondary" icon={ArrowUp} iconPosition="only" />
           </section>
         </main>

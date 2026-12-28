@@ -16,7 +16,8 @@ function audit(source, file = 'sample.tsx') {
       const props = new Map(attributes.filter(a => a.name).map(a => [a.name.name, a.value]))
       const value = key => (props.get(key)?.expression ?? props.get(key))?.value
       const report = message => violations.push(file + ':' + source.slice(0, start).split('\n').length + ' ' + message)
-      const anchor = tag === 'a' || tag === 'Link'
+      const sharedLink = tag === 'Link' || tag === 'NavigationLink'
+      const anchor = tag === 'a' || sharedLink
       const button = tag === 'button' || tag === 'Button'
       const interactive = anchor || button || ['input', 'TextInput', 'select', 'textarea', 'summary', 'details', 'label', 'iframe'].includes(tag)
         || ['button', 'link', 'checkbox', 'switch', 'textbox'].includes(value('role'))
@@ -30,7 +31,7 @@ function audit(source, file = 'sample.tsx') {
         report('navigazione simulata')
       }
       if (anchor && (value('role') === 'button' || props.has('aria-pressed') ||
-        (tag === 'Link' && props.has('onClick')) || /^(?:\s*#?\s*$|\s*javascript:)/i.test(value('href')) ||
+        (sharedLink && (props.has('onClick') || props.has('onClickCapture'))) || /^(?:\s*#?\s*$|\s*javascript:)/i.test(value('href')) ||
         (!props.has('href') && !attributes.some(a => a.type === 'JSXSpreadAttribute')))) {
         report('collegamento senza destinazione o usato per un comando')
       }
@@ -51,6 +52,8 @@ test('nessun controllo incompatibile o scambio di ruolo nel sito e nello Studio'
 test('intercetta anche annidamenti indiretti e comandi mascherati', () => {
   for (const example of [
     '<Button><span><Link href="/"/></span></Button>', '<a href="/">{ok && <button/>}</a>',
+    '<NavigationLink href="/"><Button/></NavigationLink>', '<a href="/"><NavigationLink href="/"/></a>',
+    '<NavigationLink href="/" onClick={save}/>', '<NavigationLink/>',
     '<Link href="/" icon={<input/>}/>', '<button><span tabIndex={0}/></button>',
     '<a href="/"><a href="/"/></a>', '<Button variant="link"/>', '<ButtonAnchor href="/"/>',
     '<button onClick={() => location.assign(url)}/>', '<Link href="/" onClick={save}/>',

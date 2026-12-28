@@ -37,7 +37,7 @@ Non cambiare la selezione, il focus, gli appunti o i gesti del browser. Un trasc
 
 ### Scia
 
-Dopo aver aperto un link e usato Indietro, il segno di visita resta fermo durante il passaggio, il focus e il ritorno di Scia. Il semplice passaggio, il focus e la preparazione delle risorse non segnano il link. Verifica sui due fondi in Movimento con mouse, tastiera e touch.
+Dopo aver aperto un link e usato Indietro, la visita modifica solo il colore a riposo. Non aggiungere segni alla linea di Scia o alle icone. Il semplice passaggio, il focus e la preparazione delle risorse non segnano il link. Verifica sui due fondi in Movimento con mouse, tastiera e touch.
 
 Il 28 dicembre 2026 il titolare ha precisato che la sottolineatura usa il colore del link a riposo e un bagliore più discreto. Al passaggio o al focus visibile il tratto avanza da sinistra a destra. Una breve sfocatura accompagna il fronte, si dissolve prima dell’arrivo e lascia una linea nitida. All’uscita il tratto rientra verso sinistra. Se il gesto si inverte, proseguire dalla posizione visibile. Non sfocare testo e icone.
 
@@ -45,7 +45,11 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### Link nello Studio
 
-28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Nella navigazione strutturale mantieni una sola freccia anche dopo la visita.
+28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Il raggio di Link riprende Radius M di Button anche con il contorno Impulso Soft.
+
+### NavigationLink
+
+28 dicembre 2026. Per tornare all’indice o al sito usa la superficie Ghost con onda e freccia verso sinistra. Nelle righe di navigazione il fondo sfuma e la freccia accompagna la direzione. La barra mantiene il suo indicatore mobile e i menu distinguono la posizione corrente. Nessuna Scia o traccia di visita su queste ancore. Lascia il testo fermo, consenti l’inversione del gesto e arresta le transizioni con movimento ridotto.
 
 ### Button nello Studio
 

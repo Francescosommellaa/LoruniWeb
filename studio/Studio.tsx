@@ -2,11 +2,12 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
-import { Link } from '../src/components/Link'
+import { NavigationLink } from '../src/components/NavigationLink'
 import { VisitedLinks } from '../src/components/VisitedLinks'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
 import { LinkPage } from './LinkPage'
+import { NavigationLinkPage } from './NavigationLinkPage'
 import { ButtonPage } from './ButtonPage'
 import { TextInputPage } from './TextInputPage'
 import { BracePage } from './BracePage'
@@ -105,16 +106,16 @@ function Overview() {
         <div className="hero-copy">
           <h1 id="titolo">Design <em>System</em></h1>
           <p>La guida all’identità visiva di Loruni, dai colori del marchio ai dettagli dell’interfaccia.</p>
-          <Link className="hero-link" href="#fondamenti" icon={ArrowRight}>Esplora i fondamenti</Link>
+          <NavigationLink className="hero-link" href="#fondamenti" icon={ArrowRight}>Esplora i fondamenti</NavigationLink>
         </div>
       </div>
       <h2 className="index-title">Fondamenti</h2>
       <div className="gallery">
         {topics.map(({ id, title }) => (
-          <a href={link(id)} key={id} {...prepare(id)}>
+          <NavigationLink href={link(id)} key={id} {...prepare(id)}>
             <Cover id={id} />
             <span>{title}<ArrowUpRight /></span>
-          </a>
+          </NavigationLink>
         ))}
       </div>
     </>
@@ -127,16 +128,16 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
     <div className="reader">
       <nav aria-label="Fondamenti">
         {topics.map(item => (
-          <a key={item.id} href={link(item.id)} {...prepare(item.id)} aria-current={item === topic ? 'page' : undefined}>
+          <NavigationLink key={item.id} href={link(item.id)} {...prepare(item.id)} aria-current={item === topic ? 'page' : undefined}>
             {item.title}
-          </a>
+          </NavigationLink>
         ))}
       </nav>
       <article key={topic.id}>
         <h1 id="titolo">{topic.title}</h1>
         <p className="lead">{topic.intro}</p>
         <topic.content />
-        <Link className="next" href={link(next.id)} {...prepare(next.id)} icon={ArrowRight}>{next.title}</Link>
+        <NavigationLink className="next" href={link(next.id)} {...prepare(next.id)} icon={ArrowRight}>{next.title}</NavigationLink>
       </article>
     </div>
   )
@@ -148,6 +149,7 @@ const componentPages = [
   { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
+  { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
 ]
 
 function ComponentNavigation({ current }: { current: typeof componentPages[number] }) {
@@ -159,15 +161,15 @@ function ComponentNavigation({ current }: { current: typeof componentPages[numbe
       {previous && (
         <div>
           <small id="previous-component">Precedente</small>
-          <Link rel="prev" aria-describedby="previous-component" href={previous.href} icon={ArrowLeft} iconPosition="start"
-            {...(previous.warm && prepare(previous.warm))}>{previous.title}</Link>
+          <NavigationLink rel="prev" aria-describedby="previous-component" href={previous.href} icon={ArrowLeft} iconPosition="start"
+            {...(previous.warm && prepare(previous.warm))}>{previous.title}</NavigationLink>
         </div>
       )}
       {next && (
         <div>
           <small id="next-component">Successivo</small>
-          <Link rel="next" aria-describedby="next-component" href={next.href} icon={ArrowRight}
-            {...(next.warm && prepare(next.warm))}>{next.title}</Link>
+          <NavigationLink rel="next" aria-describedby="next-component" href={next.href} icon={ArrowRight}
+            {...(next.warm && prepare(next.warm))}>{next.title}</NavigationLink>
         </div>
       )}
     </nav>
@@ -180,11 +182,11 @@ function Components() {
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
       {componentPages.map(({ href, title, warm }) => (
-        <Link key={href} className="next" href={href} icon={ArrowRight} {...(warm && prepare(warm))}>{title}</Link>
+        <NavigationLink key={href} className="next" href={href} icon={ArrowRight} {...(warm && prepare(warm))}>{title}</NavigationLink>
       ))}
       <h2>Fondamenti correlati</h2>
       {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
-        <Link className="next" key={id} href={link(id)} icon={ArrowRight}>{title}</Link>
+        <NavigationLink className="next" key={id} href={link(id)} icon={ArrowRight}>{title}</NavigationLink>
       )}
     </article>
   )
@@ -201,12 +203,13 @@ function SiteSwitcher() {
         }
       }}>
         <button type="button" popoverTarget="destinations">Studio <ChevronDown aria-hidden="true" /></button>
-        <div id="destinations" popover="auto" ref={menu}>
-          <a href="#panoramica" aria-current="true" {...prepare('panoramica')}
-            onClick={() => menu.current?.hidePopover()}>
+        <div id="destinations" popover="auto" ref={menu} onClick={event => {
+          if (event.target instanceof Element && event.target.closest('a')) menu.current?.hidePopover()
+        }}>
+          <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
             Studio <Check aria-hidden="true" />
-          </a>
-          <a href="https://loruni.it/" rel="noreferrer">Sito web <ArrowUpRight aria-hidden="true" /></a>
+          </NavigationLink>
+          <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
         </div>
       </div>
     </div>
@@ -245,9 +248,9 @@ function SectionNav({ section }: { section: string }) {
   return (
     <nav ref={nav} aria-label="Design System">
       {sections.map(item => (
-        <a key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>
+        <NavigationLink key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>
           {item}
-        </a>
+        </NavigationLink>
       ))}
       <span className="indicator" aria-hidden="true" ref={indicator} />
     </nav>
