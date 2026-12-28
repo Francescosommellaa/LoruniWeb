@@ -25,6 +25,8 @@ Non cambiare la selezione, il focus, gli appunti o i gesti del browser. Un trasc
 
 ### Scia
 
+Dopo aver aperto un link e usato Indietro, il segno di visita resta fermo durante il passaggio, il focus e il ritorno di Scia. Il semplice passaggio, il focus e la preparazione delle risorse non segnano il link. Verifica sui due fondi in Movimento con mouse, tastiera e touch.
+
 Il 28 dicembre 2026 il titolare ha richiesto una sottolineatura Vermilion condivisa e la rimozione del rialzo. Al passaggio o al focus visibile il tratto avanza da sinistra a destra. Una breve sfocatura accompagna il fronte, si dissolve prima dell’arrivo e lascia una linea nitida. All’uscita il tratto rientra verso sinistra. Se il gesto si inverte, proseguire dalla posizione visibile. Non sfocare testo e icone.
 
 Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambia in corsa. Conservare il contorno del focus e la navigazione al primo tocco. In Panoramica tenere ferme le copertine mentre si muovono i soggetti interni. Nei menu conservare gli indicatori condivisi.

@@ -31,6 +31,10 @@ Il sito e lo Studio condividono `src/components/Brace.css`. Per una regione inte
 
 Il 28 dicembre 2026 il titolare ha scelto Nebbia per la selezione del testo nel sito e nello Studio. Il velo semitrasparente usa Brand Accent (Vermilion 500) ed è più intenso su fondo scuro. I bordi sono morbidi anche a riposo. I caratteri restano nitidi. La selezione, le maniglie touch e la copia appartengono al browser. Vedi [Movimento](docs/MOTION.md#nebbia).
 
+## Link già visitati
+
+Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Usa Earth 300 su chiaro e Vermilion 200 su scuro, con una spunta discreta accanto ai collegamenti isolati e la sottolineatura puntinata nei testi delle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
+
 ## Scia
 
 Il 28 dicembre 2026 il titolare ha scelto Scia per i link e ha eliminato il rialzo al passaggio da tutti i pulsanti e collegamenti. L’area attiva e il testo restano fermi. Le icone conservano i propri gesti.

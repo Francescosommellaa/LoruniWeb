@@ -433,7 +433,25 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   padding: var(--dimensions-spacing-40) var(--dimensions-spacing-16);
   font: var(--font-ui-heading-s);
 }
-.scia-study a + a { background: var(--ink); color: var(--paper); }
+.scia-study a + a {
+  background: var(--ink);
+  color: var(--paper);
+  --visited-ink: var(--colori-base-vermilion-200);
+}
+.scia-study a[data-visited]::before {
+  inset-inline: var(--dimensions-spacing-12) auto;
+  width: var(--dimensions-spacing-12);
+  height: var(--dimensions-spacing-8);
+}
+:is(.reader nav, .hero, #destinations) a[data-visited]::before {
+  inset-inline: var(--dimensions-spacing-2) auto;
+}
+a.next[data-visited]::before { inset-inline-end: var(--dimensions-spacing-40); }
+.gallery a[data-visited]::before {
+  inset-inline-end: var(--dimensions-spacing-32);
+  top: auto;
+  bottom: var(--dimensions-spacing-8);
+}
 .scia-study a:focus-visible { outline-color: currentColor; outline-offset: calc(-1 * var(--dimensions-spacing-8)); }
 .nebbia-study {
   display: grid;
@@ -622,6 +640,10 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
     margin-bottom: var(--dimensions-spacing-32);
   }
   .reader nav a { justify-content: center; text-align: center; padding-inline: var(--dimensions-spacing-4); background: var(--veil); }
+  .reader nav a[data-visited]::before, header nav a[data-visited]::before {
+    inset-inline: auto var(--dimensions-spacing-4);
+    top: var(--dimensions-spacing-8);
+  }
   header nav { gap: var(--dimensions-spacing-20); }
   .hero h1 { font: var(--font-brand-display-m); }
 }

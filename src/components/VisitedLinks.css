@@ -1,0 +1,21 @@
+/* Keep the current destination and interaction indicators independent. */
+a[data-visited]:not([aria-current]) {
+  color: var(--visited-ink, var(--colori-base-earth-300));
+}
+:where(a[data-visited]) { position: relative; }
+a[data-visited]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline-end: calc(100% + var(--dimensions-spacing-4));
+  top: 50%;
+  width: var(--dimensions-spacing-8);
+  height: calc(var(--dimensions-spacing-4) + var(--dimensions-spacing-2));
+  box-sizing: border-box;
+  border-left: var(--dimensions-border-strong) solid currentColor;
+  border-bottom: var(--dimensions-border-strong) solid currentColor;
+  transform: translateY(-70%) rotate(-45deg);
+}
+@media (forced-colors: active) {
+  a[data-visited]:not([aria-current]) { color: VisitedText; }
+}

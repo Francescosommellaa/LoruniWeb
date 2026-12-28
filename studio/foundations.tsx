@@ -165,7 +165,7 @@ export function Motion() {
         <a href="#fondamenti/colori"><Scia>Colori del marchio</Scia> <ArrowRight aria-hidden="true" /></a>
         <a href="#componenti/button"><Scia>Varianti di Button</Scia> <ArrowRight aria-hidden="true" /></a>
       </div>
-      <p>Il testo e il pulsante restano fermi. Con il movimento ridotto la linea appare subito, senza sfocatura.</p>
+      <p>Apri un link e torna indietro. Una spunta e un cambio di colore indicano che lo hai già visitato. Il testo resta fermo. Con il movimento ridotto la linea appare subito, senza sfocatura.</p>
       <h2>Nebbia</h2>
       <p>Seleziona qualche parola e cambia direzione. La sfumatura segue il gesto e svanisce quando rilasci. Il velo Vermilion resta sul testo selezionato.</p>
       <div className="nebbia-study">
