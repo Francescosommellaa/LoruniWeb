@@ -72,7 +72,25 @@ try {
     return [x + width / 2, y + height / 2]
   }), { delay: 32 })
   assert.match(await count.innerText(), /\b2\b/)
-  await page.waitForTimeout(1050)
+  const check = button.locator('.lucide-check')
+  assert.ok(await check.isVisible())
+  assert.equal(await button.getAttribute('aria-disabled'), 'true')
+  const timing = await button.evaluate(async el => {
+    const start = performance.now()
+    const result = await new Promise(resolve => {
+      const observer = new MutationObserver(() => {
+        if (el.querySelector('.lucide-check')) return
+        observer.disconnect()
+        resolve({ blocked: performance.now() - start, enabled: !el.hasAttribute('aria-disabled') })
+      })
+      observer.observe(el, { childList: true })
+      setTimeout(() => { observer.disconnect(); resolve({ blocked: 0, enabled: false }) }, 1500)
+    })
+    await new Promise(resolve => setTimeout(resolve, 400))
+    return result
+  })
+  // The double click and the two reads above have already used part of the 900 ms.
+  assert.ok(timing.blocked >= 700 && timing.enabled, 'blocco fino alla scomparsa della spunta')
   assert.equal(await button.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
   // The size examples do not confirm an outcome. They remain repeatable.
   const repeat = page.locator('.button-sizes button').first()
