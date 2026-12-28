@@ -43,6 +43,8 @@ Il 28 dicembre 2026, dopo la prova del fumo, il titolare ne ha confermato l’as
 
 Su richiesta del titolare del 28 dicembre 2026, mostrare nella pagina tutti i nove stati con brevi anteprime animate. Usare gli stessi SVG del cursore nativo ingranditi, associati a esempi visivi del gesto. Riprodurre una scena per volta su passaggio, attivazione da tastiera o tocco. Al termine ripristinare il fotogramma illustrativo. In movimento ridotto mostrare solo quel fotogramma.
 
+Il 28 dicembre 2026 il titolare ha chiesto di rendere chiaro il gesto già da fermo. Mostrare insieme il bersaglio, il segno e una frase che ne spiega il significato. Testo, immagine, card e comando indisponibile riprendono le curve dei segni di link e trascinamento. In `CursorPreviews.tsx` ogni esempio dichiara il soggetto e il gesto iniziale. `PreviewScene` condivide traiettoria, cambio di simbolo e ritorno. Confrontare passaggio e pressione sullo stesso pulsante. Nel trascinamento muovere il cursore insieme al pomello. Dopo la build verificare anche con `node scripts/check-cursor-frames.mjs <percorso-playwright>`.
+
 Con movimento ridotto o colori forzati escludere entrambi gli effetti. Verificare anche la variazione della preferenza durante il gesto, le inversioni e il rilascio fuori dal comando. La scena deve restare navigabile.
 
 Il 28 dicembre 2026 il titolare ha rimosso le regolazioni, il confronto e i campioni separati. Alla scena seguono direttamente le nove anteprime. Conservare il fumo bianco sui fondi scuri e usare un grigio neutro leggero su Chiaro per rendere leggibile il gesto. Mantenere intensità 80%, sfocatura 3 px, diffusione 100% e dissolvenza 850 ms.
