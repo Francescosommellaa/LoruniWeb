@@ -17,13 +17,25 @@ page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
 const box = el => el.evaluate(node => {
   const root = node === document.documentElement
   const r = node.getBoundingClientRect()
+  const content = node.querySelector(root ? 'main' : 'ul, table').getBoundingClientRect()
   return {
+    content: [content.x + node.scrollLeft, content.y + node.scrollTop, content.width, content.height],
     x: root ? 0 : r.left + node.clientLeft, y: root ? 0 : r.top + node.clientTop,
     width: node.clientWidth, height: node.clientHeight, top: node.scrollTop, total: node.scrollHeight,
     gutter: root ? innerWidth - node.clientWidth : node.offsetWidth - node.clientWidth - 2 * node.clientLeft,
-    bottomGutter: node.offsetHeight - node.clientHeight - 2 * node.clientTop,
+    bottomGutter: root ? innerHeight - node.clientHeight : node.offsetHeight - node.clientHeight - 2 * node.clientTop,
   }
 })
+
+// Measure the native gutter separately from the space reserved for expansion.
+async function expandedBox(el, rest, size = 8, horizontal = false) {
+  const current = await box(el)
+  const delta = size - 4
+  assert.deepEqual(current, horizontal
+    ? { ...rest, height: rest.height - delta, total: rest.total - delta, bottomGutter: size }
+    : { ...rest, width: rest.width - delta, gutter: size })
+  return current
+}
 
 async function pixels(r, horizontal = false) {
   const clip = horizontal
@@ -44,10 +56,13 @@ async function pixels(r, horizontal = false) {
     const first = rows.findIndex(n => n > 0)
     const last = rows.findLastIndex(n => n > 0)
     const trackX = width - 2
+    const trackWidth = y => Array.from({ length: width }, (_, x) => rgb(x, y).join())
+      .filter(color => color === rgb(trackX, y).join()).length
     const middle = Math.floor((first + last) / 2)
     return {
       first, last, thickness: Math.max(...rows), cap: rows[first],
       before: rgb(trackX, 12), after: rgb(trackX, height - 12),
+      beforeWidth: trackWidth(12), afterWidth: trackWidth(height - 12),
       edge: rgb(width - 1, middle),
       edgeBefore: rgb(width - 1, 12), edgeAfter: rgb(width - 1, height - 12),
     }
@@ -63,12 +78,16 @@ async function exercise(el, name) {
   await page.waitForTimeout(350)
   const r = await box(el)
   assert.ok(r.total > r.height && r.top === 0)
-  assert.equal(r.gutter, 12, name + ' fascia stabile')
+  assert.equal(r.gutter, 4, name + ' presa a riposo')
   const rest = await pixels(r)
-  assert.equal(rest.thickness, 3)
+  assert.equal(rest.thickness, 4)
+  assert.equal(rest.afterWidth, 3)
   assert.ok(rest.first >= 0 && rest.first < 10 && rest.cap < rest.thickness)
   const x = r.x + r.width + r.gutter / 2
   const y = Math.round(r.y + (rest.first + rest.last) / 2)
+  await page.mouse.move(r.x + r.width - 1, y)
+  await page.waitForTimeout(350)
+  assert.deepEqual(await box(el), r, name + ' il quinto pixel non attiva la barra')
   await page.mouse.move(x, y)
   const mid = await el.evaluate(node => {
     const a = node.getAnimations().find(a => a.transitionProperty === '--brace-inset')
@@ -78,10 +97,12 @@ async function exercise(el, name) {
     return parseFloat(getComputedStyle(node).getPropertyValue('--brace-inset'))
   })
   assert.ok(mid > 0 && mid < 2, name + ' spessore intermedio')
-  assert.equal((await pixels(r)).thickness, 6)
+  assert.equal((await pixels(await expandedBox(el, r, 6))).thickness, 6)
   await el.evaluate(node => node.getAnimations().filter(a => a.transitionProperty === '--brace-inset').forEach(a => a.finish()))
-  assert.equal((await pixels(r)).thickness, 8)
-  assert.deepEqual(await box(el), r)
+  const active = await expandedBox(el, r)
+  const hover = await pixels(active)
+  assert.equal(hover.thickness, 8)
+  assert.equal(hover.afterWidth, 6)
   await page.mouse.down()
   const distance = Math.round((r.height - r.height ** 2 / r.total) / 2)
   await page.mouse.move(x - 28, y + distance, { steps: 8 })
@@ -89,9 +110,13 @@ async function exercise(el, name) {
   const halfway = await box(el)
   const fraction = halfway.top / (r.total - r.height)
   assert.ok(Math.abs(fraction - 0.5) < 0.025, name + ' precisione a metà')
-  assert.equal(halfway.width, r.width)
-  const drag = await pixels(r)
+  assert.equal(halfway.width, active.width)
+  assert.equal(halfway.gutter, 8)
+  assert.deepEqual(halfway.content, r.content)
+  const drag = await pixels(halfway)
   assert.equal(drag.thickness, 8)
+  assert.equal(drag.beforeWidth, 6)
+  assert.equal(drag.afterWidth, 6)
   assert.ok(drag.before[0] - drag.before[1] > 15 && drag.before[0] - drag.before[1] < 145)
   assert.ok(Math.abs(drag.after[0] - drag.after[1]) < 8)
   assert.deepEqual(drag.after, rest.after)
@@ -101,8 +126,10 @@ async function exercise(el, name) {
   await page.waitForTimeout(350)
   const end = await box(el)
   assert.equal(end.top, r.total - r.height)
-  const final = await pixels(r)
-  assert.ok(final.last > r.height - 11 && final.thickness === 3)
+  assert.deepEqual(end, { ...r, top: end.top })
+  const final = await pixels(end)
+  assert.ok(final.last > r.height - 11 && final.thickness === 4)
+  assert.equal(final.beforeWidth, 3)
   assert.deepEqual(final.before, drag.before)
   console.log(name, { fraction, progress: drag.before, track: drag.after, width: r.width })
   return drag
@@ -116,14 +143,19 @@ try {
   // Both extremes of the native gutter must grab the thumb.
   const root = page.locator('html')
   const initial = await box(root)
-  assert.equal(initial.gutter, 12)
+  assert.equal(initial.gutter, 4)
   const rest = await pixels(initial)
-  assert.equal(rest.thickness, 3)
+  assert.equal(rest.thickness, 4)
+  assert.equal(rest.afterWidth, 3)
   const y = Math.round((rest.first + rest.last) / 2)
-  for (const x of [initial.width, initial.width + initial.gutter - 1]) {
-    await page.mouse.move(x, y)
+  for (const x of [initial.width, initial.width + initial.gutter - 1, initial.width - 4]) {
+    await page.mouse.move(Math.max(initial.width, x), y)
     await page.waitForTimeout(350)
-    assert.equal((await pixels(initial)).thickness, 8)
+    await page.mouse.move(x, y)
+    await page.waitForTimeout(300)
+    const hover = await pixels(await expandedBox(root, initial))
+    assert.equal(hover.thickness, 8)
+    assert.equal(hover.afterWidth, 6)
     await page.mouse.down()
     await page.mouse.move(x, y + 60, { steps: 6 })
     await page.mouse.up()
@@ -161,8 +193,8 @@ try {
   assert.equal((await box(dark)).top, d.top + 80)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const l = await box(light)
-  await page.mouse.move(l.x + l.width + 8, l.y + 20)
-  assert.equal((await pixels(l)).thickness, 8)
+  await page.mouse.move(l.x + l.width + l.gutter - 1, l.y + 20)
+  assert.equal((await pixels(await expandedBox(light, l))).thickness, 8)
   assert.equal(await light.evaluate(el => el.getAnimations().length), 0)
   await page.emulateMedia({ forcedColors: 'active' })
   assert.equal(await dark.evaluate(el => getComputedStyle(el).scrollbarColor), 'auto')
@@ -178,24 +210,35 @@ try {
   const table = page.locator('.legal-table-scroll')
   await table.evaluate(el => scrollBy({ top: el.getBoundingClientRect().bottom - 540, behavior: 'instant' }))
   const t = await box(table)
-  assert.equal(t.bottomGutter, 12)
+  assert.equal(t.bottomGutter, 4)
   const rail = await pixels(t, true)
-  assert.equal(rail.thickness, 3)
+  assert.equal(rail.thickness, 4)
+  assert.equal(rail.afterWidth, 3)
   assert.deepEqual(rail.after, a.after)
   const grab = t.x + Math.round((rail.first + rail.last) / 2)
-  for (const y of [t.y + t.height, t.y + t.height + t.bottomGutter - 1]) {
-    await page.mouse.move(grab, y)
+  await page.mouse.move(grab, t.y + t.height - 1)
+  await page.waitForTimeout(350)
+  assert.deepEqual(await box(table), t, 'La quinta riga non attiva la barra')
+  for (const y of [t.y + t.height, t.y + t.height + t.bottomGutter - 1, t.y + t.height - 4]) {
+    await page.mouse.move(grab, Math.max(t.y + t.height, y))
     await page.waitForTimeout(350)
-    assert.equal((await pixels(t, true)).thickness, 8)
-    assert.deepEqual(await box(table), t)
+    await page.mouse.move(grab, y)
+    await page.waitForTimeout(300)
+    const active = await expandedBox(table, t, 8, true)
+    const hover = await pixels(active, true)
+    assert.equal(hover.thickness, 8)
+    assert.equal(hover.afterWidth, 6)
     await page.mouse.down()
     await page.mouse.move(grab + 60, y, { steps: 6 })
     await page.mouse.up()
     assert.ok(await table.evaluate(el => el.scrollLeft > 0))
-    assert.deepEqual((await pixels(t, true)).before, a.before)
+    const progress = await pixels(active, true)
+    assert.deepEqual(progress.before, a.before)
+    assert.equal(progress.beforeWidth, 6)
     await page.mouse.move(20, 20)
     await table.evaluate(el => { el.scrollLeft = 0 })
     await page.waitForTimeout(350)
+    assert.deepEqual(await box(table), t)
     assert.deepEqual(await pixels(t, true), rail)
   }
   console.log('Barra orizzontale a filo e presa su entrambi i bordi OK')
