@@ -76,7 +76,18 @@ async function pixels(r, horizontal = false) {
       return true
     }
     const middle = Math.floor((first + last) / 2)
+    // At a round end both corners recede while the centre reaches the tip.
+    // Compare with the solid rail to allow for antialiasing on either surface.
+    const rounded = (tip, sample, direction) => {
+      const ink = rgb(trackX, sample)
+      const distance = (x, y) => rgb(x, y).reduce((sum, channel, i) => sum + Math.abs(channel - ink[i]), 0)
+      const centre = distance(Math.floor(width / 2), tip)
+      const inside = tip + direction * Math.ceil(width / 2)
+      return [0, width - 1].every(x => distance(x, tip) > centre && distance(x, inside) === 0)
+    }
     return {
+      roundStart: rounded(corner, start, 1),
+      roundEnd: rounded(height - corner - 1, end, -1),
       first, last, thickness: Math.max(...rows), cap: rows[first],
       cornersClear: Array.from({ length: corner }, (_, y) => clear(y) && clear(height - y - 1)).every(Boolean),
       before: rgb(trackX, start), after: rgb(trackX, end),
@@ -101,6 +112,7 @@ async function exercise(el, name) {
   const rest = await pixels(r)
   assert.equal(rest.thickness, 3)
   assert.equal(rest.afterWidth, 3)
+  assert.ok(rest.roundEnd, name + ' estremità neutra arrotondata a riposo')
   assert.ok(rest.first >= r.corner && rest.first < r.corner + 10 && rest.cap < rest.thickness)
   const x = r.x + r.width + Math.floor(r.gutter / 2)
   const y = Math.round(r.y + (rest.first + rest.last) / 2)
@@ -137,6 +149,7 @@ async function exercise(el, name) {
   assert.equal(drag.thickness, 6)
   assert.equal(drag.beforeWidth, 6)
   assert.equal(drag.afterWidth, 6)
+  assert.ok(drag.roundStart && drag.roundEnd, name + ' entrambe le estremità arrotondate durante la presa')
   assert.ok(drag.before[0] - drag.before[1] > 15 && drag.before[0] - drag.before[1] < 145)
   assert.ok(Math.abs(drag.after[0] - drag.after[1]) < 8)
   assert.deepEqual(drag.after, rest.after)
@@ -150,6 +163,7 @@ async function exercise(el, name) {
   const final = await pixels(end)
   assert.ok(final.last < r.height - r.corner && final.last > r.height - r.corner - 11 && final.thickness === 3)
   assert.equal(final.beforeWidth, 3)
+  assert.ok(final.roundStart, name + ' estremità percorsa arrotondata a riposo')
   assert.deepEqual(final.before, drag.before)
   console.log(name, { fraction, progress: drag.before, track: drag.after, width: r.width })
   return drag
@@ -236,6 +250,7 @@ try {
   const rail = await pixels(t, true)
   assert.equal(rail.thickness, 3)
   assert.equal(rail.afterWidth, 3)
+  assert.ok(rail.roundEnd, 'Estremità destra arrotondata a riposo')
   assert.deepEqual(rail.after, a.after)
   const grab = t.x + Math.round((rail.first + rail.last) / 2)
   await page.mouse.move(grab, t.y + t.height - 1)
@@ -257,6 +272,7 @@ try {
     const progress = await pixels(active, true)
     assert.deepEqual(progress.before, a.before)
     assert.equal(progress.beforeWidth, 6)
+    assert.ok(progress.roundStart && progress.roundEnd, 'Estremità orizzontali arrotondate in hover')
     await page.mouse.move(20, 20)
     await table.evaluate(el => { el.scrollLeft = 0 })
     await page.waitForTimeout(350)
