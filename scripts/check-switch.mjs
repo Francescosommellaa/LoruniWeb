@@ -142,6 +142,30 @@ async function check(width, height, surface) {
       angle: getComputedStyle(mark).rotate,
     }
   })
+  if (touch) {
+    const cdp = await page.context().newCDPSession(page)
+    await normal.scrollIntoViewIfNeeded()
+    const { x, y } = await normal.boundingBox()
+    const rest = await pose(normal)
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x + 22, y: y + 12 }] })
+    await finish(label(normal))
+    assert.deepEqual(await pose(normal), { ...rest, scale: width === 320 ? '1' : '0.91' })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+    await finish(label(normal))
+    assert.deepEqual(await pose(normal), rest)
+    assert.ok(await normal.isChecked())
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x + 22, y: y + 12 }] })
+    await finish(label(normal))
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    assert.ok(!await normal.isChecked())
+    assert.equal(await normal.evaluate(el => el.nextElementSibling.getAnimations()
+      .some(a => a.animationName === 'elastic-bounce')), width !== 320)
+    await finish(label(normal))
+    await click(normal)
+    await finish(label(normal))
+    assert.ok(await normal.isChecked())
+    await cdp.detach()
+  }
   if (!touch) {
     const rest = await pose(normal)
     assert.deepEqual(rest, { width: 44, height: 24, x: 32, offset: 0, scale: '1', angle: '90deg' })
