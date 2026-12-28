@@ -15,16 +15,25 @@ const ring = el => {
 }
 
 async function navigation(page, selector) {
-  const links = page.locator(selector)
-  assert.ok(await links.count(), selector)
-  assert.deepEqual(await links.evaluateAll(nodes => nodes.filter(el =>
-    !el.matches('a.navigation-link[href]') || el.matches('[data-visited], [aria-description], [role=button]') ||
-    el.querySelector('button, a, .scia, input, [tabindex]') || getComputedStyle(el, '::before').content !== 'none'
-  ).map(el => el.getAttribute('href'))), [], selector)
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  const { count, invalid, fits } = await page.evaluate(selector => {
+    const nodes = [...document.querySelectorAll(selector)]
+    const invalid = nodes.filter(el =>
+      !el.matches('a.navigation-link[href]') || el.matches('[data-visited], [aria-description], [role=button]') ||
+      el.querySelector('button, a, .scia, input, [tabindex]') || getComputedStyle(el, '::before').content !== 'none'
+    ).map(el => el.getAttribute('href'))
+    return { count: nodes.length, invalid, fits: document.documentElement.scrollWidth <= innerWidth }
+  }, selector)
+  assert.ok(count, selector)
+  assert.deepEqual(invalid, [], selector)
+  assert.ok(fits)
 }
 
 try {
+  const probe = await browser.newPage()
+  await probe.setContent('<a class="navigation-link" href="/prova" data-visited>Prova</a>')
+  await assert.rejects(navigation(probe, 'a'), e => e instanceof assert.AssertionError && e.actual?.[0] === '/prova')
+  await probe.close()
+
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
     const touch = width < 700
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
@@ -49,6 +58,7 @@ try {
     await follow(topics.locator('[href="#fondamenti/colori"]'))
     await follow(topics.locator('[href="#fondamenti/ombre"]'))
     await page.waitForURL(url + '#fondamenti/ombre')
+    await page.waitForSelector('h1:text-is("Ombre")')
     await navigation(page, '.reader nav a, header nav a, .next')
     assert.equal(await topics.locator('[aria-current=page]').innerText(), 'Ombre')
     await follow(menu.locator('[href="#componenti"]'))
@@ -59,6 +69,7 @@ try {
     await page.waitForURL(url + '#fondamenti/colori')
     await follow(topics.locator('[href="#fondamenti/ombre"]'))
     await page.waitForURL(url + '#fondamenti/ombre')
+    await page.waitForSelector('h1:text-is("Ombre")')
     await navigation(page, '.reader nav a')
     await page.goBack()
     await page.goBack()
@@ -87,12 +98,14 @@ try {
     }
     await follow(back)
     await page.waitForURL(url + '#componenti')
+    await page.waitForSelector('h1:text-is("Componenti")')
     await navigation(page, 'main .next')
     await follow(page.locator('main a[href="#componenti/navigation-link"]'))
     await page.waitForSelector('h1:text-is("NavigationLink")')
     await navigation(page, '.navigation-preview a')
     await follow(page.locator('.navigation-preview a[href="#componenti/button"]').first())
     await page.waitForURL(url + '#componenti/button')
+    await page.waitForSelector('h1:text-is("Button")')
     await navigation(page, '.components-link, .next')
     await page.goto('http://127.0.0.1:4256/')
     await page.getByRole('button', { name: 'Rifiuta tutti' }).click()
