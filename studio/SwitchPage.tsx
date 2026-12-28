@@ -72,7 +72,7 @@ export function SwitchPage() {
       <dt>Hover, Active e Focus</dt>
       <dd>Passa sulla riga, poi tieni premuto per comprimere la capsula al 91%. Al rilascio lo scatto si assesta in 340 ms. Tab attiva Impulso Soft. Con movimento ridotto il cambio è immediato.</dd>
       <dt>Disabled</dt>
-      <dd>disabled blocca l’interazione. In Vibrazione e Segnale luminoso il cursore prende il colore della spunta di una Checkbox disabilitata. La posizione e il tratto distinguono ancora Off e On.</dd>
+      <dd>disabled blocca l’interazione. Confronta Vibrazione e Segnale luminoso con Avvisi e Suoni. Negli interruttori bloccati il bordo si fonde con il fondo e il testo si attenua. Posizione e tratto distinguono ancora Off e On.</dd>
       <dt>Modulo</dt>
       <dd>Solo gli interruttori attivi e disponibili trasmettono name e value. form collega un modulo esterno. id, ref, required, eventi e attributi ARIA raggiungono l’input nativo.</dd>
     </dl>
