@@ -15,7 +15,7 @@ page.on('pageerror', e => errors.push(e.message))
 page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
 
 async function pointer(panel) {
-  const field = panel.getByRole('combobox', { name: 'Cocktail' })
+  const field = panel.getByRole('combobox', { name: 'Ruolo' })
   const opened = () => panel.getByRole('listbox').evaluate(el =>
     Promise.all(el.getAnimations().filter(a => a.transitionProperty === 'transform').map(a => a.finished)))
   const hovered = () => page.evaluate(() => getComputedStyle([...document.querySelectorAll(':hover')].at(-1)).cursor)
@@ -23,7 +23,7 @@ async function pointer(panel) {
   assert.match(await hovered(), /cursor-hover-.*12 12/)
   await field.click()
   await opened()
-  const item = panel.getByRole('option', { name: 'Americano' })
+  const item = panel.getByRole('option', { name: 'Barista' })
   await item.hover()
   assert.match(await hovered(), /cursor-hover-.*12 12/)
   await item.locator('svg').hover()
@@ -31,10 +31,10 @@ async function pointer(panel) {
   await page.mouse.down()
   assert.match(await hovered(), /cursor-press-.*12 12/)
   await page.mouse.up()
-  assert.equal(await field.innerText(), 'Americano')
+  assert.equal(await field.innerText(), 'Barista')
   await field.click()
   await opened()
-  const disabled = panel.getByRole('option', { name: 'Negroni' })
+  const disabled = panel.getByRole('option', { name: 'Responsabile' })
   await disabled.hover()
   assert.match(await hovered(), /cursor-disabled-.*12 12/)
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -46,7 +46,7 @@ async function pointer(panel) {
 }
 
 async function brace(panel) {
-  const field = panel.getByRole('combobox', { name: 'Ingredienti' })
+  const field = panel.getByRole('combobox', { name: 'Fascia oraria' })
   await field.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
   await field.click()
   await page.waitForTimeout(320)
@@ -96,7 +96,7 @@ async function brace(panel) {
   await page.mouse.move(x - 5, end.top + 20, { steps: 10 })
   await page.mouse.up()
   await page.waitForTimeout(300)
-  assert.equal((await measure()).scroll, 0, 'Trascinamento fino al primo ingrediente')
+  assert.equal((await measure()).scroll, 0, 'Trascinamento fino alla prima fascia')
   assert.equal(await field.getAttribute('aria-expanded'), 'true')
   await page.mouse.move(x - 24, y)
   await page.waitForTimeout(300)
