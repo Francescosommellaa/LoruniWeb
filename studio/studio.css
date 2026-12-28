@@ -1,4 +1,5 @@
 @import '../src/styles/geometry.css';
+@import '../src/styles/disabled.css';
 
 :root {
   --ink: var(--colori-semantici-ui-text-primary);

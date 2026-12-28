@@ -1,5 +1,6 @@
 @import 'tailwindcss' source('./');
 @import './styles/geometry.css';
+@import './styles/disabled.css';
 
 :root {
   font: var(--font-ui-body-m);

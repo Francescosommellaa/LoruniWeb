@@ -21,6 +21,12 @@ La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CS
 
 Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `className="type-brand-editorial-m"` (Instrument Serif corsivo). Gli stili `font` riusano i campi `typography`. Le grandezze scalabili sono in rem su base 16. Layout, ritaglio delle fotografie, velature di contrasto e movimento rimangono responsabilità del componente. Per i fondi usa ad esempio `background-image: var(--gradient-gradients-linear-1)`. Il radiale usa il centro CSS predefinito perché l’export non dà centro o assi e CSS non prevede una rotazione radiale.
 
+### Disabled
+
+28 dicembre 2026 · Il titolare ha scelto di distinguere lo stato disabilitato solo con i colori. Mantieni le icone e le spunte esistenti, l’altezza, il movimento e il comportamento. Per campi, pulsanti e caselle usa un fondo neutro pieno distinto dal riposo, dal passaggio e dalla pressione. Coordina testo, icone, contatore ed etichetta. Evita di rendere trasparente l’intero controllo. Checkbox conserva lo stesso fondo disabilitato nei tre stati, con spunta o tratto leggibili quando presenti. Nei menu flottanti di Select, Combobox e MultiSelect, anche sopra un campo scuro, schiarisci solo il testo e le icone delle opzioni disabilitate. Mantieni il fondo delle righe disponibili a riposo anche al passaggio e alla pressione. Una fascia grigia può suggerire una selezione. Sola lettura, caricamento e conferma restano stati distinti. In colori forzati conserva i colori di sistema.
+
+`src/styles/disabled.css` usa i neutri Figma. Verifica `node scripts/check-disabled-colors.mjs <percorso-playwright>` dopo la build su entrambi i fondi. Per le sole opzioni disabilitate le soglie interne sono 3,5 a 1 sul fondo e 4 a 1 rispetto al testo di una voce disponibile a riposo. Per gli altri controlli le prove richiedono almeno 4,5 a 1 tra testo e fondo e almeno 1,25 a 1 tra il fondo bloccato e il corrispondente disponibile. Completa con ispezione visiva e collaudo con le persone.
+
 ## Geometria
 
 28 dicembre 2026 · La taglia geometrica segue il token di altezza del controllo. La tabella usa la base di 16 px. Per nuovi controlli rettangolari usa `data-control-height` con il nome del livello in minuscolo. La regola condivisa in `src/styles/geometry.css` applica il raggio senza imporre dimensioni.
