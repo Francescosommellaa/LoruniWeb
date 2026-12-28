@@ -185,6 +185,11 @@
     border-radius: calc(var(--dimensions-radius-m) - var(--dimensions-border-default));
     overflow: hidden;
   }
+  /* Filled variants paint through the transparent border, including during a hold. */
+  .loruni-button:is([data-variant="primary"], [data-variant="secondary"]) .button-wave {
+    inset: calc(-1 * var(--dimensions-border-default));
+    border-radius: inherit;
+  }
   .button-wave canvas {
     display: block;
     width: 100%;

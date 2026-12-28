@@ -318,7 +318,8 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .loruni-bar #bar { gap: var(--dimensions-spacing-40); }
   .bar-friends { aspect-ratio: 1.1; }
   .bar-detail { width: 100%; aspect-ratio: 1.2; }
-  .loruni-bar .bar-top { position: static; margin-top: var(--dimensions-spacing-16); }
+  /* Keep the wave anchored to the button when it joins the mobile flow. */
+  .loruni-bar .bar-top { position: relative; inset: auto; margin-top: var(--dimensions-spacing-16); }
   .loruni-bar .site-footer { flex-direction: column; gap: var(--dimensions-spacing-16); }
   .loruni-bar .footer-links { justify-content: center; }
 }
