@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { Slider } from '../src/components/Slider'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -66,6 +67,9 @@ export function SliderPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <Slider {...props} label="Livello" defaultValue={60} formatValue={percent} />}
+    </DisabledComparison>
     <h2>Prova la regolazione</h2>
     <p>In Intensità confronta il valore accanto alla traccia con l’ultima conferma. Tieni premuta una freccia e rilasciala. Con Home ed End raggiungi i due estremi.</p>
     <p>Porta Temperatura sotto zero. Verifica mostra i valori del modulo e Ripristina riporta le regolazioni al punto di partenza. La prova rimane sul dispositivo.</p>

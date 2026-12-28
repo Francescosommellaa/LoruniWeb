@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { NumberInput } from '../src/components/NumberInput'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -77,6 +78,12 @@ export function NumberInputPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <>
+        <NumberInput {...props} label="Dose" defaultValue={25} suffix="ml" />
+        <NumberInput {...props} label="Porzioni" mode="contatore" defaultValue={2} />
+      </>}
+    </DisabledComparison>
     <h2>Prova la conferma</h2>
     <p>Scrivi 1,25 in Prezzo e confrontalo con l’ultima conferma. Premi Invio o esci dal campo. Ora scrivi una terza cifra decimale e premi Invio. Escape ripristina il prezzo confermato.</p>
     <p>Verifica mostra i valori del modulo sul dispositivo. Ripristina riporta Prezzo e Bicchieri ai valori iniziali.</p>

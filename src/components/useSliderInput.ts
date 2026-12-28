@@ -4,7 +4,7 @@ import type { SliderProps } from './Slider'
 const adjust = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'])
 
 export function useSliderInput(
-  { form, onKeyDown, onKeyUp, onBlur }: Pick<SliderProps, 'form' | 'onKeyDown' | 'onKeyUp' | 'onBlur'>,
+  { form, disabled, onKeyDown, onKeyUp, onBlur }: Pick<SliderProps, 'form' | 'disabled' | 'onKeyDown' | 'onKeyUp' | 'onBlur'>,
   onValueCommit?: (n: number) => void, onReset?: (input: HTMLInputElement) => void,
   position?: number,
 ) {
@@ -12,6 +12,14 @@ export function useSliderInput(
   const thumb = useRef<HTMLSpanElement>(null)
   const keyboard = useRef(false)
   const pending = useRef<number | null>(null)
+
+  useLayoutEffect(() => {
+    if (!disabled) return
+    keyboard.current = false
+    pending.current = null
+    delete input.current!.dataset.press
+    delete thumb.current!.dataset.bounce
+  }, [disabled])
 
   // Pointer changes to a free pair must leave the native reset value intact.
   useLayoutEffect(() => {

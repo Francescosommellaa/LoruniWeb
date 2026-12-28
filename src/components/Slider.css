@@ -22,10 +22,10 @@
 }
 [data-surface="dark"] .slider-row { --edge-color: var(--colori-semantici-ui-border-subtle); }
 .slider-row:has(:disabled) {
-  --rail: var(--disabled-fill);
-  --edge-color: var(--disabled-fill);
-  --progress-ink: var(--disabled-ink);
-  --disk: var(--disabled-fill);
+  --rail: var(--disabled-track);
+  --edge-color: var(--disabled-track);
+  --progress-ink: var(--disabled-mark);
+  --disk: var(--disabled-track);
   color: var(--field-muted);
   --field-secondary: var(--field-muted);
 }
@@ -145,7 +145,7 @@
     scale: var(--elastic-peak) var(--elastic-press);
   }
 }
-.slider-axis:has(input:disabled) .slider-thumb {
+.slider-axis:has(input:disabled) :is(.slider-track, .slider-thumb) {
   animation: none;
   transition: none;
   box-shadow: none;

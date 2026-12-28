@@ -32,7 +32,8 @@
     --gesture: press;
     cursor: var(--cursor-press), pointer;
   }
-  [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) .field-label label,
+  [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label,
+  [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label label,
   [data-cursor] .loruni-field :is(button, input, textarea):disabled,
   [data-cursor] .control-surface:disabled:not([aria-busy], [data-confirmed]),
   [data-cursor] :is(:disabled, [aria-disabled="true"]):not(fieldset) {

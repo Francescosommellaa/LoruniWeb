@@ -35,7 +35,8 @@
   scale: 0;
 }
 .radio-circle input:checked + .radio-core { scale: 1; }
-.radio-circle input:disabled + .radio-core { background: var(--disabled-ink); }
+.loruni-radio .radio-circle { --field-inactive: var(--disabled-pale); }
+.radio-circle input:disabled + .radio-core { background: var(--disabled-on-pale); }
 .radio-group[aria-invalid="true"] legend { color: var(--field-error); }
 
 @media (prefers-reduced-motion: no-preference) {

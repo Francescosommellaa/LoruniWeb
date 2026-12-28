@@ -59,16 +59,13 @@
 }
 .loruni-select svg { display: block; width: var(--icon); height: var(--icon); flex: none; }
 @media (hover: hover) {
-  .loruni-select:hover .select-trigger:enabled { border-color: var(--field-status, var(--field-hover)); }
+  .loruni-select:hover .select-trigger:enabled:where(:not([aria-disabled="true"])) { border-color: var(--field-status, var(--field-hover)); }
   .loruni-select .select-clear:hover { color: var(--field-ink); }
 }
-.loruni-select .select-trigger:enabled:is(:active, [aria-expanded="true"]) {
+.loruni-select .select-trigger:enabled:where(:not([aria-disabled="true"])):is(:active, [aria-expanded="true"]) {
   border-color: var(--field-status, var(--colori-semantici-ui-border-control));
 }
 .loruni-select button:disabled { cursor: not-allowed; }
-.loruni-select .select-trigger:disabled {
-  background: var(--disabled-fill);
-}
 .select-trigger:disabled, .select-trigger:disabled .select-value { color: var(--field-muted); }
 .select-info {
   position: absolute;

@@ -4,6 +4,7 @@ import { choices, cocktails, ingredientChoices } from './drink-options'
 import { Button } from '../src/components/Button'
 import { Combobox } from '../src/components/Combobox'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -91,6 +92,9 @@ export function ComboboxPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <Combobox {...props} label="Aroma" defaultValue="Menta" options={ingredients} />}
+    </DisabledComparison>
     <h2>Prova la ricerca</h2>
     <p>In Prodotto scrivi «am». Con il cursore in fondo, premi → per completare Americano. Il contorno indica la voce attiva. Premi Invio per confermarla. Puoi anche spostarti con ↑ e ↓ oppure toccare una voce.</p>
     <p>Cerca «bollicine» per trovare Spritz. Con Esc, Tab o un clic fuori dal campo ritrovi la scelta precedente. Tab prosegue al controllo successivo. La croce cancella anche la selezione.</p>

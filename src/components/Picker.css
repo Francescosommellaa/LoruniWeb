@@ -60,7 +60,6 @@
     color: var(--colori-semantici-ui-text-inverse);
     outline: var(--dimensions-border-default) solid var(--colori-base-neutral-800);
     outline-offset: calc(-1 * var(--dimensions-border-default));
-    --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-600) 75%, var(--colori-base-neutral-500));
   }
   .date-calendar[data-surface="dark"] .date-week { color: var(--colori-semantici-brand-surface); }
   .date-calendar[data-surface="dark"] [data-outside]:enabled { color: var(--colori-base-neutral-400); }

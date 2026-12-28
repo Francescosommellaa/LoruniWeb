@@ -253,7 +253,7 @@ export function MultiSelect({
           }
         }}>
         <div className="multiselect-panel">
-          {showSelectedFilter && <div className="multiselect-tools" role="group" aria-label="Mostra">
+          {!disabled && showSelectedFilter && <div className="multiselect-tools" role="group" aria-label="Mostra">
             <Button size="small" variant={onlySelected ? 'ghost' : 'secondary'} aria-pressed={!onlySelected}
               onClick={() => view(false)}>Tutte</Button>
             <Button size="small" variant={onlySelected ? 'secondary' : 'ghost'} aria-pressed={onlySelected}
@@ -266,7 +266,7 @@ export function MultiSelect({
             </div>
           </div>
           {note && <div className="floating-caption">{note}</div>}
-          {(canAdd || canClear) && <div className="multiselect-tools">
+          {!disabled && (canAdd || canClear) && <div className="multiselect-tools">
             {canAdd && <Button size="small" variant="secondary"
               onClick={() => commit([...keys, ...additions.map(item => item.value)])}>
               {'Seleziona risultati (' + available.length + ')'}

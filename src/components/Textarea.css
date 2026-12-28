@@ -27,7 +27,8 @@
   color: var(--field-muted);
   opacity: 1;
   -webkit-text-fill-color: currentColor;
-  background: var(--disabled-fill);
+  cursor: not-allowed;
+  transition: none;
 }
 .loruni-textarea:autofill { color: FieldText; background: Field; }
 @media (hover: hover) {

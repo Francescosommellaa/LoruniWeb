@@ -27,12 +27,22 @@
 }
 .loruni-field[data-validation="error"] { --field-status: var(--field-error); }
 .loruni-field[data-validation="success"] { --field-status: var(--field-success); }
-.loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label {
-  color: var(--field-muted);
+/* A disabled step or a single radio must not mute the rest of the group. */
+.loruni-field:is(:disabled, :not(.radio-group):has(:is(input, textarea, .select-trigger):disabled)) {
+  --field-muted: var(--disabled-label);
+  --field-secondary: var(--disabled-label);
 }
-.loruni-field :is(.text-input:has(input:disabled), .select-trigger:disabled, .loruni-textarea:disabled) {
+.loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label {
+  color: var(--disabled-label);
+  cursor: not-allowed;
+}
+.loruni-field :is(.text-input:has(input:disabled), .select-trigger:disabled, .loruni-textarea:disabled,
+    .loruni-select:not([aria-busy]) > .select-trigger[aria-disabled="true"]) {
+  --field-fill: var(--field-inactive);
+  --field-ink: var(--disabled-ink);
   --field-muted: var(--disabled-ink);
   --field-secondary: var(--disabled-ink);
+  --field-hover: var(--disabled-edge);
 }
 .field-label { font: var(--font-ui-label-m); }
 .field-hint { color: var(--field-secondary); }

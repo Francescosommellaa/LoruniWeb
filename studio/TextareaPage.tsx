@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { FieldValidation } from '../src/components/Field'
 import { Textarea } from '../src/components/Textarea'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 
@@ -46,6 +47,9 @@ export function TextareaPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <Textarea {...props} label="Preparazione" minRows={2} defaultValue="Mescola con ghiaccio." showCount maxLength={120} />}
+    </DisabledComparison>
 
     <h2>Prova la validazione</h2>
     <p>Passa con Tab senza scrivere per lasciare il campo neutro. Scrivi “Lime” in Messaggio e premi Tab. Torna indietro con Maiusc + Tab, aggiungi “ e zenzero” e premi di nuovo Tab. La conferma riguarda la lunghezza. Appena modifichi il testo, il campo torna neutro.</p>

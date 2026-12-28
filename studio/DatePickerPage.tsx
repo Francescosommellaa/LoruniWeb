@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { DatePicker } from '../src/components/DatePicker'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -59,6 +60,12 @@ export function DatePickerPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <>
+        <DatePicker {...props} label="Data di apertura" defaultValue="2024-02-29" />
+        <DatePicker {...props} label="Dal calendario" selectionOnly defaultValue="2024-02-29" />
+      </>}
+    </DisabledComparison>
     <h2>Prova le tre griglie</h2>
     <p>Apri il calendario con il pulsante o con ↓. Cambia mese con le frecce in alto. Premi l’anno e scegline uno, poi fai lo stesso con il mese. Solo la scelta del giorno cambia il valore.</p>
     <p>Con le frecce sposti il focus. Home e Fine raggiungono i bordi della riga. Pagina su e Pagina giù cambiano pagina. Nella vista dei giorni aggiungi Maiusc per saltare di un anno. Invio o Spazio confermano e Tab passa al comando successivo.</p>

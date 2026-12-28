@@ -1,6 +1,7 @@
 [data-upload] { min-width: 0; }
 [data-upload]:not([data-full]) { width: min(100%, 20rem); }
 .upload-caption { font: var(--font-ui-label-m); }
+.upload-trigger[aria-disabled] .elastic-indicator { transition: none; animation: none; }
 .upload-trigger > * { pointer-events: none; }
 .upload-trigger .elastic-indicator {
   margin: 0;
@@ -12,7 +13,8 @@
   justify-content: flex-start;
   color: var(--field-ink);
 }
-.upload-trigger:disabled { color: var(--disabled-ink); }
+.upload-control:not([aria-busy]) .upload-trigger[aria-disabled] { color: var(--disabled-ink); }
+[data-upload]:has(.upload-trigger:disabled) .upload-results li { box-shadow: none; }
 .upload-trigger[aria-disabled]:enabled { cursor: not-allowed; }
 .upload-count {
   margin-inline-start: auto;
@@ -30,7 +32,7 @@
   border-color: var(--field-status, var(--field-hover));
   text-align: center;
 }
-[data-upload="deposito"] .upload-trigger:enabled:hover {
+[data-upload="deposito"] .upload-trigger:enabled:not([aria-disabled]):hover {
   border-color: var(--field-status, var(--field-ink));
 }
 .upload-alternative, [data-upload="deposito"] .upload-count {

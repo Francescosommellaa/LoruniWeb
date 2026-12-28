@@ -46,10 +46,108 @@ async function distinguish(off, on, name) {
   const inactive = await paint(off)
   const available = await paint(on)
   // Local visual regression targets, independent of formal conformance.
-  assert.ok(ratio(inactive.fill, available.fill) >= 1.25, name + ' · fondi troppo simili')
+  if (name === 'outline' || name === 'ghost') {
+    const frame = el => {
+      const css = getComputedStyle(el)
+      return [css.backgroundColor, css.borderTopColor]
+    }
+    const [fill, border] = await off.evaluate(frame)
+    assert.equal(fill, 'rgba(0, 0, 0, 0)', name)
+    assert.deepEqual(inactive.fill, available.fill)
+    assert.equal(border === fill, name === 'ghost')
+    if (name === 'outline') assert.notEqual(border, (await on.evaluate(frame))[1])
+    assert.ok(ratio(inactive.ink, available.ink) >= 3, name)
+  } else {
+    assert.ok(ratio(inactive.fill, available.fill) >= 1.25, name + ' · fondi troppo simili')
+  }
   assert.ok(ratio(inactive.fill, inactive.ink) >= 4.5, name + ' · testo poco leggibile')
   assert.notDeepEqual(inactive.ink, available.ink, name)
   return inactive
+}
+
+const comparisons = {
+  button: 4, 'text-input': 1, textarea: 1, 'number-input': 2, select: 1, combobox: 1,
+  multiselect: 1, 'date-picker': 2, 'time-picker': 2, checkbox: 3, 'radio-button': 2,
+  switch: 2, slider: 1, 'range-slider': 2, 'file-upload': 3,
+}
+
+async function compare(page, route, touch, palette) {
+  const selector = 'input:not([type=hidden], [type=file]), textarea, .select-trigger, .loruni-button'
+  for (const theme of ['light', 'dark']) {
+    const pair = page.locator('.disabled-pair[data-surface=' + theme + ']')
+    const on = pair.locator('[data-example=available]')
+    const off = pair.locator('[data-example=disabled]')
+    const controls = off.locator(selector)
+    const name = route + ' ' + theme
+    assert.equal(await controls.count(), comparisons[route], name)
+    const content = el => [el.innerText, ...Array.from(el.querySelectorAll('input, textarea'),
+      n => [n.value, n.checked, n.indeterminate, n.placeholder])]
+    assert.deepEqual(await off.evaluate(content), await on.evaluate(content), name)
+    assert.equal(await off.locator('svg').count(), await on.locator('svg').count(), name)
+    const snapshot = el => Array.from(el.querySelectorAll('*'), n => {
+      const css = getComputedStyle(n)
+      return [css.color, css.backgroundColor, css.borderColor, css.boxShadow, css.scale, css.rotate,
+        css.translate, css.outline, css.opacity, n.value, n.checked, n.matches(':focus'), n.getAttribute('aria-expanded')]
+    })
+    for (const [i, field] of (await controls.all()).entries()) {
+      const normal = on.locator(selector).nth(i)
+      assert.ok(await normal.isEnabled() && await field.isDisabled(), name)
+      const size = el => [el.offsetWidth, el.offsetHeight]
+      assert.deepEqual(await field.evaluate(size), await normal.evaluate(size), name)
+      assert.equal(await field.evaluate(el => getComputedStyle(el).opacity), '1')
+      assert.ok(await field.evaluate(el => {
+        for (let part = el; part && !part.hasAttribute('data-example'); part = part.parentElement) {
+          const css = getComputedStyle(part)
+          if (css.opacity !== '1' || css.filter !== 'none') return false
+        }
+        return true
+      }), name + ' · opacità o filtro di gruppo')
+      const variant = await field.getAttribute('data-variant')
+      if (variant || await field.evaluate(el => el.matches('textarea, .select-trigger, .text-input input'))) {
+        const colors = await distinguish(field, normal, variant || name)
+        const { ink } = colors
+        if (!variant) {
+          palette[theme] ??= colors
+          assert.deepEqual(colors, palette[theme], name + ' · palette Field')
+        }
+        for (const icon of await field.locator('svg').all()) assert.deepEqual((await paint(icon)).ink, ink, name)
+      }
+      if (route === 'radio-button' && await field.isChecked()) {
+        const core = field.locator('..').locator('.radio-core')
+        assert.ok(ratio((await paint(core)).fill, (await paint(field)).fill) >= 4.5)
+      }
+      await field.evaluate(el => { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'instant' }) })
+      assert.ok(!await field.evaluate(el => el.matches(':focus')), name)
+      const box = await field.boundingBox()
+      const x = box.x + box.width / 2, y = box.y + box.height / 2
+      const before = await off.evaluate(snapshot)
+      if (touch) await page.touchscreen.tap(x, y)
+      else {
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        await page.waitForTimeout(170)
+        assert.deepEqual(await off.evaluate(snapshot), before, name)
+        await page.mouse.up()
+        await page.mouse.move(1, 1)
+      }
+      assert.deepEqual(await off.evaluate(snapshot), before, name)
+      assert.equal(await off.evaluate(el => el.getAnimations({ subtree: true }).length), 0, name)
+    }
+    for (const part of await off.locator('.field-label, legend, .textarea-count, .slider-value').all()) {
+      const { ink, fill } = await paint(part)
+      assert.ok(ratio(ink, fill) >= 4.5, name + ' · testo esterno')
+    }
+    const parts = '.text-input-start svg, .text-input-end svg, .multiselect-count, .number-step svg, .upload-count, .upload-alternative'
+    for (const icon of await off.locator(parts).all()) {
+      assert.deepEqual((await paint(icon)).ink, palette[theme].ink, name + ' · icona o contatore')
+    }
+    for (const step of await off.locator('.number-editor .number-step .elastic-indicator').all()) {
+      assert.equal(await step.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)')
+    }
+    assert.deepEqual(await off.evaluate(content), await on.evaluate(content), name)
+    assert.equal(await page.locator(':popover-open').count(), 0, name)
+  }
+  console.log(route, '· confronto su chiaro e scuro', page.viewportSize().width)
 }
 
 async function check(width, height) {
@@ -67,16 +165,24 @@ async function check(width, height) {
     await page.mouse.move(1, 1)
   }
 
+  await visit('button')
+  for (const variant of ['ghost', 'outline']) {
+    const sample = page.locator('.button-states [data-variant="' + variant + '"]')
+    await distinguish(sample.and(page.locator(':disabled')), sample.and(page.locator('[data-sample="default"]')), variant)
+  }
+  const palette = {}
+  for (const route of Object.keys(comparisons)) {
+    await visit(route)
+    await compare(page, route, touch, palette)
+  }
   await visit('checkbox')
-  const disabledChoice = new Map()
+  const tracks = {
+    chiaro: { fill: [189, 189, 190], disk: [69, 69, 72], label: [109, 109, 111], minimum: 1.60 },
+    scuro: { fill: [87, 87, 90], disk: [211, 211, 211], label: [149, 149, 151], minimum: 2.30 },
+  }
   for (const surface of ['chiaro', 'scuro']) {
     const area = page.getByRole('region', { name: 'Fondo ' + surface })
     const box = name => area.getByRole('checkbox', { name, exact: true })
-    disabledChoice.set(surface, {
-      fill: (await paint(box('Non disponibile'))).fill,
-      ink: (await paint(box('Limone').locator('..').locator('svg').first())).ink,
-      label: (await paint(box('Non disponibile').locator('xpath=ancestor::label'))).ink,
-    })
     for (const [name, available, mark] of [
       ['Non disponibile', 'Arancia'],
       ['Limone', 'Menta', 0],
@@ -101,14 +207,7 @@ async function check(width, height) {
   for (const surface of ['chiaro', 'scuro']) {
     const area = page.getByRole('region', { name: 'Fondo ' + surface })
     const toggle = name => area.getByRole('switch', { name, exact: true })
-    const light = disabledChoice.get('chiaro')
-    const dark = disabledChoice.get('scuro')
-    const reference = surface === 'chiaro'
-      ? { fill: dark.ink, disk: dark.fill, label: light.label, minimum: 1.60 }
-      : { fill: light.ink, disk: light.fill, label: [149, 149, 151], minimum: 2.30 }
-    assert.deepEqual([reference.fill, reference.disk, reference.label], surface === 'chiaro'
-      ? [[189, 189, 190], [69, 69, 72], [109, 109, 111]]
-      : [[87, 87, 90], [211, 211, 211], [149, 149, 151]])
+    const reference = tracks[surface]
     for (const [name, available] of [['Vibrazione', 'Avvisi'], ['Segnale luminoso', 'Suoni']]) {
       const field = toggle(name)
       const track = field.locator('..')
@@ -149,11 +248,7 @@ async function check(width, height) {
       const area = page.getByRole('region', { name: 'Fondo ' + surface })
       const off = area.locator('.loruni-slider:has(input:disabled)').first()
       const on = area.locator('.loruni-slider:has(input:enabled)').first()
-      const light = disabledChoice.get('chiaro')
-      const dark = disabledChoice.get('scuro')
-      const [rail, fill, text, limit] = surface === 'chiaro'
-        ? [dark.ink, dark.fill, light.label, 1.60]
-        : [light.ink, light.fill, [149, 149, 151], 2.30]
+      const { fill: rail, disk: fill, label: text, minimum: limit } = tracks[surface]
       const sample = async () => ({
         rail: (await paint(off.locator('.slider-track'))).fill,
         fill: (await paint(off.locator('.slider-fill'))).fill,

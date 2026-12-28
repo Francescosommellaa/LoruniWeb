@@ -136,6 +136,18 @@ async function check(width, height, surface) {
   assert.equal(await field.getByText(/Selezionato/).count(), 2)
   assert.equal(await field.locator('[role=img], img, progress').count(), 0)
   assert.equal(await trigger.getAttribute('aria-disabled'), 'true')
+  const paint = el => {
+    const css = getComputedStyle(el)
+    return [css.color, css.backgroundColor, css.borderColor, css.boxShadow, el.innerText]
+  }
+  await page.mouse.move(1, 1)
+  const limited = await trigger.evaluate(paint)
+  await trigger.hover()
+  await page.mouse.down()
+  assert.deepEqual(await trigger.evaluate(paint), limited)
+  await page.mouse.up()
+  assert.deepEqual(await trigger.evaluate(paint), limited)
+  assert.ok(await button('Rimuovi Foto.png').isEnabled())
   await click(button('Rimuovi Foto.png'))
   assert.ok(await trigger.isEnabled())
   assert.deepEqual(await demo.locator('form').first().evaluate(f => [...new FormData(f)]), [])
@@ -148,6 +160,15 @@ async function check(width, height, surface) {
     data.items.add(new File([new Uint8Array([255,216,255,224])], 'Sera.jpg', { type: 'image/jpeg' }))
     return data
   })
+  const disabledZone = page.locator('.disabled-pair[data-surface=' + (surface === 'chiaro' ? 'light' : 'dark')
+    + '] [data-example=disabled] [data-upload=deposito]')
+  const blocked = disabledZone.locator('.upload-trigger')
+  const idle = await blocked.evaluate(paint)
+  for (const event of ['dragover', 'drop']) {
+    await blocked.dispatchEvent(event, { dataTransfer })
+    assert.deepEqual(await blocked.evaluate(paint), idle)
+    assert.equal(await disabledZone.locator('li').count(), 0)
+  }
   await zone.dispatchEvent('dragover', { dataTransfer })
   assert.ok(await zone.getByText(/Rilascia/).isVisible())
   await zone.dispatchEvent('dragleave', { dataTransfer })

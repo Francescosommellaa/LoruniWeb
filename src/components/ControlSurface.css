@@ -98,7 +98,7 @@
   --pressed: var(--colori-semantici-ui-surface-subtle);
 }
 /* Studio can hold the same visual state for side-by-side comparison. */
-.control-surface[data-sample="hover"]:not([data-confirmed]) {
+.control-surface[data-sample="hover"]:not(:disabled, [aria-disabled], [data-confirmed]) {
   --feedback: var(--hover);
   --icon-shift: var(--dimensions-spacing-4);
   border-color: var(--hover-stroke, var(--stroke));
@@ -130,9 +130,15 @@
 }
 .control-surface:is(:disabled, [aria-disabled]):not([aria-busy], [data-confirmed]) {
   --text: var(--disabled-action-ink);
-  --stroke: transparent;
-  --fill: var(--disabled-action-fill);
   cursor: not-allowed;
+  box-shadow: none;
+
+  &[data-variant="outline"] { --stroke: var(--disabled-edge); }
+  &[data-variant="primary"], &[data-variant="secondary"] {
+    --text: var(--disabled-on-pale);
+    --fill: var(--disabled-pale);
+  }
+  &[data-variant="primary"] { --fill: var(--disabled-primary); }
 }
 .control-surface[aria-busy] { cursor: progress; }
 .button-shaker {

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Button } from '../src/components/Button'
 import { Checkbox } from '../src/components/Checkbox'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -100,6 +101,13 @@ export function CheckboxPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <>
+        <Checkbox {...props} label="Scorza" />
+        <Checkbox {...props} label="Foglie" defaultChecked />
+        <Checkbox {...props} label="Decorazioni" indeterminate />
+      </>}
+    </DisabledComparison>
     <h2>Selezione collettiva</h2>
     <p>Il trattino indica che è selezionata solo una parte delle guarnizioni disponibili. Premi Tutte le guarnizioni per selezionarle o deselezionarle insieme. Limone resta bloccato ed è escluso dal risultato.</p>
     <p>Togli tutte le scelte e premi Verifica. Il gruppo richiede almeno una guarnizione e la conferma ha un errore separato. Ripristina riporta il modulo allo stato iniziale. La prova rimane sul dispositivo.</p>

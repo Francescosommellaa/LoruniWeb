@@ -19,7 +19,7 @@ Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src
 
 Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distanza. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
 
-Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
+Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabled durante il gesto, interrompi anche impulso, pressione e rimbalzo. Un comando aria-disabled ancora raggiungibile da tastiera mantiene il contorno visibile senza impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
 
 ### Number Input
 

@@ -43,7 +43,7 @@
 }
 .elastic-choice .field-label:has(:disabled) {
   --gesture: disabled;
-  cursor: var(--cursor-disabled, not-allowed);
+  cursor: not-allowed;
   color: var(--field-muted);
 }
 .elastic-indicator, .elastic-frame {
@@ -76,13 +76,13 @@
 }
 @media (forced-colors: none) {
   .elastic-choice :is(.elastic-indicator, .elastic-frame) input:disabled {
-    background: var(--disabled-fill);
-    border-color: var(--disabled-ink);
+    background: var(--field-inactive);
+    border-color: var(--disabled-edge);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.elastic-indicator, .elastic-frame) input, .elastic-fill {
+  :is(.elastic-indicator, .elastic-frame) input:enabled, .slider-axis:has(input:enabled) .elastic-fill {
     transition: background-color var(--elastic-hover-duration) var(--choice-easing, ease-out);
   }
   .elastic-indicator { transition: scale 90ms var(--choice-easing, ease-out); }
@@ -96,6 +96,10 @@
     animation: none;
     scale: var(--elastic-press);
   }
+}
+.elastic-choice :is(.elastic-indicator, .elastic-frame):has(input:disabled) {
+  transition: none;
+  animation: none;
 }
 @keyframes elastic-bounce {
   from { scale: var(--from-scale); }

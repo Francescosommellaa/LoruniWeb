@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Globe, LockKeyhole, Mail, Moon, Phone, Search, Sun } from 'lucide-react'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { FieldValidation } from '../src/components/Field'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import { TextInput } from '../src/components/TextInput'
 import './text-input-page.css'
@@ -49,6 +50,9 @@ export function TextInputPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <TextInput {...props} label="Ricerca" startIcon={<Search />} defaultValue="Vermilion" />}
+    </DisabledComparison>
 
     <h2>Quando mostrare un messaggio</h2>
     <p>Scrivi “aurora” in Email e premi Tab. Il campo segnala l’errore. Correggi con “aurora@example.org” e premi di nuovo Tab. La conferma riguarda solo il formato. L’indirizzo potrebbe anche non esistere.</p>

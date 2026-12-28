@@ -15,7 +15,9 @@
 /* CSS cancels even a paused pulse as soon as either preference changes.
    The component keeps its own shadows and takes priority during a gesture. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :where([data-impulso-soft]), #cc-main [data-impulso-soft] {
+  /* An unavailable command may keep keyboard focus. Keep the ring, stop the pulse. */
+  :where([data-impulso-soft]:not(:disabled, [aria-disabled="true"]:not([aria-busy], [data-confirmed]))),
+  #cc-main [data-impulso-soft] {
     animation: impulso-soft 220ms ease-out;
     animation-composition: add;
   }

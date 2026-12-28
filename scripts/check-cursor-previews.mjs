@@ -55,6 +55,7 @@ try {
     }
   }
   assert.ok(await target('disabled').isDisabled())
+  assert.equal(await target('disabled').locator('svg').count(), 0, 'Il cursore basta a indicare Disabled')
   await target('hover').focus()
   await page.keyboard.press('Enter')
   assert.equal(await target('hover').getAttribute('aria-pressed'), 'true')

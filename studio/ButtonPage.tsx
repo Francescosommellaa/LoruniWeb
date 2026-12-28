@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
 import { Link } from '../src/components/Link'
 import { ControlChoice } from './ControlChoice'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import { pixels } from './token-values'
 import './button-page.css'
@@ -192,6 +193,12 @@ export function ButtonPage() {
       <p className="lead">Passa sul pulsante, tieni premuto e rilascia. Con la tastiera usa la barra spaziatrice.</p>
       <Playground />
       <Comparison />
+      <DisabledComparison>
+        {({ disabled }) => keys(variants).map(variant =>
+          <Button key={variant} variant={variant} disabled={disabled} icon={<ArrowRight />} iconPosition="end">
+            {variants[variant]}
+          </Button>)}
+      </DisabledComparison>
       <h2>Quando usarli</h2>
       <dl>
         {keys(variants).map(key => <div key={key}><dt>{variants[key]}</dt><dd>{usage[key]}</dd></div>)}

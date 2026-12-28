@@ -59,6 +59,25 @@ try {
       console.log(route, surface, 'OK')
     }
   }
+  for (const route of ['checkbox', 'radio-button', 'switch', 'number-input', 'date-picker', 'time-picker',
+    'file-upload', 'button', 'slider', 'range-slider']) {
+    await page.goto('http://127.0.0.1:4287/#componenti/' + route)
+    await page.locator('.disabled-comparison').waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+    for (const theme of ['light', 'dark']) {
+      const area = page.locator('.disabled-pair[data-surface=' + theme + '] [data-example=disabled]')
+      const targets = area.locator('label:visible, button:visible, .range-hit, .slider-axis > input')
+      assert.ok(await targets.count() > 0, route)
+      for (const target of await targets.all()) {
+        const control = await target.evaluateHandle(el => el.control || el.querySelector('input') || el)
+        assert.ok(await control.evaluate(el => el.matches(':disabled')), route)
+        await press(target, control)
+        await control.dispose()
+      }
+      console.log(route, theme, 'OK')
+    }
+  }
   await page.goto('http://127.0.0.1:4287/#componenti/cursor')
   const disabled = page.locator('[data-preview="disabled"] button:disabled')
   await disabled.waitFor()

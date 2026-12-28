@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { Switch } from '../src/components/Switch'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -58,6 +59,12 @@ export function SwitchPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <>
+        <Switch {...props} label="Promemoria" />
+        <Switch {...props} label="Notifiche" defaultChecked />
+      </>}
+    </DisabledComparison>
     <h2>Prova i due stati</h2>
     <p>La prima colonna parte in Off, la seconda in On. Ogni interruttore è indipendente. Premi sul testo o sulla capsula. Con Tab percorri le taglie di una colonna, con Spazio cambi lo stato.</p>
     <p>In Preferenze cambia Avvisi e Suoni. Verifica mostra le scelte che entrano nel modulo. Ripristina riporta i valori iniziali. La prova rimane sul dispositivo.</p>

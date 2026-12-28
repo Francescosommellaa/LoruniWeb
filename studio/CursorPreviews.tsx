@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowUpRight, LockKeyhole, Moon } from 'lucide-react'
+import { ArrowUpRight, Moon } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { Link } from '../src/components/Link'
 import { TextInput } from '../src/components/TextInput'
@@ -59,7 +59,7 @@ export function CursorPreviews() {
         </div>
       </Example>
       <Example kind="disabled" dark label="Non disponibile" description="La barra indica che il comando è bloccato.">
-        <Button type="button" size="large" icon={<LockKeyhole />} disabled>Esaurito</Button>
+        <Button type="button" size="large" disabled>Esaurito</Button>
       </Example>
     </Cursor>
   </section>

@@ -23,14 +23,17 @@
   }
 }
 @media (forced-colors: none) {
-  .checkbox-square input:disabled ~ svg { color: var(--disabled-ink); }
+  .loruni-checkbox .checkbox-square input:disabled:is(:checked, :indeterminate) {
+    background: var(--disabled-deep);
+  }
+  .checkbox-square input:disabled ~ svg { color: var(--disabled-on-deep); }
 }
 .loruni-checkbox .checkbox-square input[aria-invalid="true"] {
   border: var(--dimensions-border-strong) solid var(--field-error);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .checkbox-square svg { transition: opacity 120ms ease-out, scale 180ms ease-out; }
+  .checkbox-square input:enabled ~ svg { transition: opacity 120ms ease-out, scale 180ms ease-out; }
 }
 @media (forced-colors: active) {
   .checkbox-square svg { color: CanvasText; }

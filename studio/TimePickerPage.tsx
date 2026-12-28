@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { TimePicker } from '../src/components/TimePicker'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -54,6 +55,12 @@ export function TimePickerPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <>
+        <TimePicker {...props} label="Apertura" defaultValue="20:37" />
+        <TimePicker {...props} label="Chiusura" placeholder="Scegli l’orario" />
+      </>}
+    </DisabledComparison>
     <h2>Prova le tre griglie</h2>
     <p>Apri l’orologio con il pulsante o con ↓. Scegli 20, poi 30–39 e infine 37. Le prime due scelte restano provvisorie. Puoi tornare a Ore o Gruppi prima di confermare il minuto.</p>
     <p>Le frecce spostano il focus, Home e Fine raggiungono i bordi della riga. Pagina su e Pagina giù portano al primo e all’ultimo valore disponibili. Invio o Spazio scelgono la cella. Con Tab passi ai comandi e con Esc recuperi l’ultimo orario confermato.</p>

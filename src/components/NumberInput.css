@@ -68,13 +68,17 @@
   height: calc(100% - 2 * var(--step-gap));
   border-radius: calc(var(--control-radius) - var(--step-gap));
 }
+.number-row .number-step:disabled { cursor: not-allowed; }
 .number-editor .text-input-end .number-step:disabled,
 .number-row > .number-step:disabled {
   visibility: visible;
-  cursor: var(--cursor-disabled, not-allowed);
   color: var(--disabled-ink);
 }
-.number-step:disabled .elastic-indicator { background: var(--disabled-fill); }
+.number-row > .number-step:disabled .elastic-indicator { background: var(--field-inactive); }
+.number-step:disabled .elastic-indicator, .number-row[data-step]:has(input:disabled) {
+  transition: none;
+  animation: none;
+}
 @media (hover: hover) {
   .number-row .number-step:enabled:hover .elastic-indicator {
     background: color-mix(in srgb, var(--field-fill) 90%, var(--field-ink));

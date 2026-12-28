@@ -53,7 +53,7 @@ export function RangeSlider({
   const initial = [snap(Math.min(...defaultValue)), snap(Math.max(...defaultValue))]
   const ratio = (n: number) => max > min ? (n - min) / (max - min) : 0
   const format = formatValue ?? String
-  const events = { form, onKeyDown, onKeyUp, onBlur }
+  const events = { form, disabled, onKeyDown, onKeyUp, onBlur }
   const lower = useSliderInput(events, n => onValueCommit?.([n, high]), () => {
     if (value === undefined) setLocal(defaultValue)
   }, value === undefined ? low : undefined)
@@ -61,14 +61,8 @@ export function RangeSlider({
   const handles = [lower, upper]
 
   useLayoutEffect(() => {
-    if (disabled) {
-      drag.current = null
-      for (const handle of [lower, upper]) {
-        delete handle.input.current!.dataset.press
-        delete handle.thumb.current!.dataset.bounce
-      }
-    }
-  }, [disabled, lower, upper])
+    if (disabled) drag.current = null
+  }, [disabled])
 
   function update(index: number, n: number) {
     const pair: RangeValue = index === 0 ? [Math.min(n, high), high] : [low, Math.max(n, low)]

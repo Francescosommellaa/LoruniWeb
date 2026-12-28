@@ -169,7 +169,8 @@ export function FileUpload(props: FileUploadProps) {
     <Field label={label} id={id} surface={surface} required={required} disabled={disabled}
       helperText={description} validation={error ? { state: 'error', message: error } : { state: 'neutral' }}>
       {control => <>
-        <div className="loruni-select upload-control" data-full data-control-height={size}>
+        <div className="loruni-select upload-control" data-full data-control-height={size}
+          aria-busy={(!unavailable && reading !== undefined) || undefined}>
           <input type="file" ref={input} hidden disabled={unavailable} multiple={multiple} accept={accept}
             aria-label={label} required={missing} onInvalid={event => {
               event.preventDefault()
@@ -200,7 +201,7 @@ export function FileUpload(props: FileUploadProps) {
               <span className="elastic-indicator" ref={glyph}><Icon /></span>
             </span>
             <span>{action}</span>
-            {!compact && !blocked && !drag && <span className="upload-alternative">oppure scegli dal dispositivo</span>}
+            {!compact && (!blocked || unavailable) && !drag && <span className="upload-alternative">oppure scegli dal dispositivo</span>}
             {multiple && accept && <span className="upload-count">{items.length} / {rules.count}</span>}
           </button>
         </div>

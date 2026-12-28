@@ -48,7 +48,7 @@
   color: var(--field-muted);
   opacity: 1;
   -webkit-text-fill-color: currentColor;
-  background: var(--disabled-fill);
+  cursor: not-allowed;
 }
 .text-input input:autofill { color: FieldText; background: Field; }
 .text-input input::-ms-reveal { display: none; }
@@ -79,13 +79,14 @@
   background: transparent;
   cursor: pointer;
 }
-.text-input button:disabled,
+.text-input .text-input-clear:disabled,
 .text-input input:is(:placeholder-shown, :read-only) ~ .text-input-end .text-input-clear {
   visibility: hidden;
 }
+.text-input button:disabled { cursor: not-allowed; }
 @media (hover: hover) {
   .text-input:hover input:read-write { border-color: var(--field-status, var(--field-hover)); }
-  .text-input button:hover { color: var(--field-ink); }
+  .text-input button:enabled:hover { color: var(--field-ink); }
 }
 /* Cursor already targets text and search. Extend its Text state to the other native types. */
 [data-cursor] .text-input input:where(:enabled:not(:active, [type="text"], [type="search"])) {

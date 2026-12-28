@@ -28,7 +28,8 @@ export function Button(input: ButtonProps) {
   const suppressedPress = useRef(false)
   const wave = !blocked && !disabled
   const showCheck = confirmed && !blocked && !disabled
-  const locked = blocked || showCheck
+  const locked = disabled || blocked || showCheck
+  if (!wave && phase) setPhase(undefined)
   const only = iconPosition === 'only'
 
   // Arm the return for asynchronous success too. The caller decides when
@@ -64,7 +65,7 @@ export function Button(input: ButtonProps) {
       data-confirmed={showCheck || undefined}
       data-wave={wave ? gesture : undefined}
       disabled={disabled}
-      aria-disabled={locked || undefined}
+      aria-disabled={(!disabled && locked) || undefined}
       aria-busy={loading || undefined}
       aria-description={loading ? 'Caricamento in corso' : showCheck ? 'Azione completata' : props['aria-description']}
       onPointerDown={event => {
@@ -89,13 +90,12 @@ export function Button(input: ButtonProps) {
         onPointerCancel?.(event)
       }}
       onKeyDown={event => {
-        if (event.key === ' ' || event.key === 'Enter') {
-          if (locked || event.repeat) {
-            event.preventDefault()
-            return
-          }
-          setPhase(undefined)
+        const activates = event.key === ' ' || event.key === 'Enter'
+        if (locked || (activates && event.repeat)) {
+          if (activates) event.preventDefault()
+          return
         }
+        if (activates) setPhase(undefined)
         onKeyDown?.(event)
       }}
       onClick={event => {

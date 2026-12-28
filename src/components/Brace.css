@@ -70,7 +70,7 @@
     }
     /* Over the native gutter the scroller is hovered but its content is not. */
     @media (hover: hover) {
-      :where(html, .brace):hover:not(:has(> :hover)) { --brace-inset: 0px; }
+      :where(html, .brace):hover:not(:disabled, :has(> :hover)) { --brace-inset: 0px; }
       @media (prefers-reduced-motion: no-preference) {
         :where(html, .brace) {
           --brace-transition: --brace-inset 210ms ease-in-out;

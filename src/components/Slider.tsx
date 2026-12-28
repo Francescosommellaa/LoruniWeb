@@ -66,7 +66,7 @@ export function Slider({
   onChange, onKeyDown, onKeyUp, onBlur, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, ...props
 }: SliderProps) {
   const [current, setCurrent] = useState(value ?? defaultValue ?? (min + max) / 2)
-  const { input, thumb, keys, finishKeys } = useSliderInput({ form, onKeyDown, onKeyUp, onBlur }, onValueCommit, field => {
+  const { input, thumb, keys, finishKeys } = useSliderInput({ form, disabled, onKeyDown, onKeyUp, onBlur }, onValueCommit, field => {
     if (value !== undefined) field.valueAsNumber = value
     setCurrent(field.valueAsNumber)
   })
@@ -95,17 +95,20 @@ export function Slider({
           }}
           {...keys}
           onPointerDown={event => {
+            if (event.currentTarget.matches(':disabled')) return
             onPointerDown?.(event)
-            if (!event.isPrimary || event.button !== 0 || event.defaultPrevented || event.currentTarget.matches(':disabled')) return
+            if (!event.isPrimary || event.button !== 0 || event.defaultPrevented) return
             finishKeys()
             delete thumb.current!.dataset.bounce
             event.currentTarget.dataset.press = 'active'
           }}
           onPointerMove={event => {
+            if (event.currentTarget.matches(':disabled')) return
             if (event.isPrimary && event.currentTarget.dataset.press) event.currentTarget.dataset.press = 'dragging'
             onPointerMove?.(event)
           }}
           onPointerUp={event => {
+            if (event.currentTarget.matches(':disabled')) return
             if (event.isPrimary && event.currentTarget.dataset.press) {
               delete event.currentTarget.dataset.press
               rebound(thumb.current!)
@@ -113,6 +116,7 @@ export function Slider({
             onPointerUp?.(event)
           }}
           onPointerCancel={event => {
+            if (event.currentTarget.matches(':disabled')) return
             if (event.isPrimary) delete event.currentTarget.dataset.press
             onPointerCancel?.(event)
           }} />

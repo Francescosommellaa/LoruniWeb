@@ -77,7 +77,7 @@ function StepButton({ label, direction, disabled, repeat, advance }: {
     onPointerDown={event => { if (event.isPrimary && event.button === 0 && !disabled) press() }}
     onPointerUp={release} onPointerCancel={stop} onPointerLeave={stop} onLostPointerCapture={stop}
     onBlur={stop}
-    onContextMenu={event => { if (repeat) event.preventDefault() }}
+    onContextMenu={event => { if (!disabled && repeat) event.preventDefault() }}
     onKeyDown={event => {
       if (event.key !== ' ' && event.key !== 'Enter') return
       if (event.repeat) event.preventDefault()

@@ -85,14 +85,17 @@
 }
 .switch-track input:checked + .switch-thumb > span { background: var(--choice-ink); }
 @media (forced-colors: none) {
-  .loruni-switch .switch-track input:disabled { border-color: var(--disabled-fill); }
+  .loruni-switch .switch-track input:disabled {
+    background: var(--disabled-track);
+    border-color: var(--disabled-track);
+  }
 }
 .switch-track input:disabled + .switch-thumb {
   box-shadow: none;
-  background: var(--disabled-ink);
+  background: var(--disabled-mark);
 }
 .switch-track input:disabled + .switch-thumb > span {
-  background: var(--disabled-fill);
+  background: var(--disabled-track);
 }
 
 @media (prefers-reduced-motion: no-preference) {

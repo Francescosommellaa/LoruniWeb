@@ -3,6 +3,7 @@ import { Martini } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { MultiSelect } from '../src/components/MultiSelect'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import { choices, cocktails, glasses, ice, ingredientChoices } from './drink-options'
 import './text-input-page.css'
@@ -84,6 +85,9 @@ export function MultiSelectPage() {
       <Examples surface="light" />
       <Examples surface="dark" />
     </Cursor>
+    <DisabledComparison>
+      {props => <MultiSelect {...props} label="Aromi" defaultValue={['Menta', 'Lime']} options={fruit} />}
+    </DisabledComparison>
     <h2>Prova le due viste</h2>
     <p>In Cocktail cerca «bollicine» e scegli Spritz. In Selezionate cerca «spr» e premi la voce per rimuoverla. Con Tab raggiungi i comandi. Esc chiude il menu e conserva le scelte.</p>
     <p>In Distillati, Seleziona risultati aggiunge le voci disponibili della pagina filtrata. Rum compare su entrambe le pagine e conta una volta sola. Deseleziona tutte cancella anche le scelte fuori pagina e fuori filtro. La prova rimane sul dispositivo.</p>

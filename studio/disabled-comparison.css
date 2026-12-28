@@ -1,0 +1,32 @@
+.disabled-comparison, .disabled-pair, .disabled-pair [data-example] {
+  display: grid;
+  gap: var(--dimensions-spacing-16);
+  min-width: 0;
+}
+.disabled-comparison {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 36rem), 1fr));
+}
+.disabled-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  border: var(--rule);
+  border-radius: var(--edge);
+  padding: var(--dimensions-spacing-16);
+}
+.disabled-pair > div { min-width: 0; }
+.disabled-pair h3 {
+  margin: 0 0 var(--dimensions-spacing-16);
+  font: var(--font-ui-heading-s);
+}
+.disabled-pair[data-surface="dark"] {
+  --nebbia-surface: dark;
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.disabled-pair [data-example] > .loruni-button { justify-self: start; }
+/* Transparent commands inherit the sample's ink at rest. */
+.disabled-pair[data-surface="dark"] [data-example="available"] > :is([data-variant="ghost"], [data-variant="outline"]) {
+  --text: var(--paper);
+  --hover-text: var(--ink);
+}
