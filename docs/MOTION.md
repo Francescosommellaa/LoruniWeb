@@ -37,7 +37,7 @@ Non cambiare la selezione, il focus, gli appunti o i gesti del browser. Un trasc
 
 ### Scia
 
-Dopo aver aperto un link e usato Indietro, la visita modifica solo il colore a riposo. Non aggiungere segni alla linea di Scia o alle icone. Il semplice passaggio, il focus e la preparazione delle risorse non segnano il link. Verifica sui due fondi in Movimento con mouse, tastiera e touch.
+Quando il browser riconosce una visita, cambia solo il colore a riposo. Il contorno di Impulso Soft segue il contenuto e conserva raggio M e tempi condivisi. Non aggiungere segni alla linea di Scia o alle icone. Il semplice passaggio, il focus e la preparazione delle risorse non segnano il link. Verifica sui due fondi in Movimento con mouse, tastiera e touch.
 
 Il 28 dicembre 2026 il titolare ha precisato che la sottolineatura usa il colore del link a riposo e un bagliore più discreto. Al passaggio o al focus visibile il tratto avanza da sinistra a destra. Una breve sfocatura accompagna il fronte, si dissolve prima dell’arrivo e lascia una linea nitida. All’uscita il tratto rientra verso sinistra. Se il gesto si inverte, proseguire dalla posizione visibile. Non sfocare testo e icone.
 

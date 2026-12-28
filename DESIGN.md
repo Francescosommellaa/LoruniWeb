@@ -58,9 +58,7 @@ Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo d
 
 ## Link già visitati
 
-Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Su indicazione del titolare cambia solo il colore. Usa Earth 300 su chiaro e Vermilion 200 su scuro. Lascia invariate icone e sottolineature, comprese quelle nelle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
-
-La visita riguarda i contenuti. Per esempio, aprendo Privacy Policy dal footer e tornando indietro cambia solo il colore di quel link. Menu e ritorni non segnano la destinazione come visitata, anche quando lo stesso indirizzo compare nel testo.
+Il 28 dicembre 2026 il titolare ha scelto :visited nativo. Per i contenuti usa solo il colore Earth 700 su chiaro o Vermilion 300 su scuro. Mantieni icone, sottolineature, ingombro ed effetti. Il browser decide in base alla cronologia. Un indirizzo aperto dal menu può risultare visitato anche nel testo. Menu, ritorni, pagina corrente, marchi, salti di accessibilità, telefono ed email mantengono il proprio aspetto. Nessuna spunta o descrizione aggiunta dall’app.
 
 ## Scia
 
@@ -72,7 +70,7 @@ Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il t
 
 Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento di contenuto usa Link. Link e NavigationLink sono ancore con href obbligatorio. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
 
-Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
+Il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Il focus visibile segue il contenuto, mentre l’area touch del link autonomo rimane ampia. Nel testo eredita la tipografia e sottolinea sempre il testo. Nei link autonomi la linea a riposo è facoltativa. Le icone iniziali o finali restano fuori dal tratto. Per una nuova scheda usa noopener e comunica l’apertura alle tecnologie assistive. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
 
 ## NavigationLink
 

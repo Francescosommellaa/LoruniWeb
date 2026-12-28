@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
+import { closeProfile, earth, freshPage, nativeVisit } from './link-browser.mjs'
 import { preview } from 'vite'
 
-const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
-const browser = await chromium.launch({ channel: 'chrome' })
 const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port, strictPort: true }, logLevel: 'error' })
 const studio = await serve('studio', 4247)
 const site = await serve('.', 4248)
@@ -130,7 +128,7 @@ async function motion(page, link) {
 try {
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
     const touch = width < 700
-    const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
+    const page = await freshPage({ viewport: { width, height }, hasTouch: touch })
     page.on('pageerror', e => errors.push(e.message))
     page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
     await page.goto(url + '#componenti')
@@ -154,6 +152,8 @@ try {
     const link = links.first()
     assert.equal(await link.getAttribute('href'), '#fondamenti/colori')
     assert.equal(await links.last().getAttribute('target'), '_blank')
+    assert.ok((await links.last().getAttribute('rel')).split(/\s+/).includes('noopener'))
+    assert.ok(await page.getByRole('link', { name: /Movimento.*nuova scheda/i }).isVisible())
     if (!touch) {
       await motion(page, link)
       await link.evaluate(el => el.addEventListener('contextmenu', event => {
@@ -165,6 +165,8 @@ try {
       await page.mouse.move(0, 0)
       await links.last().focus()
       await page.keyboard.press('Shift+Tab')
+      assert.ok(await page.locator('.link-preview a').nth(1).evaluate(el => el.matches(':focus-visible') && !el.querySelector('svg')))
+      await page.keyboard.press('Shift+Tab')
       assert.ok(await link.evaluate(el => el.matches(':focus-visible') && el.getAnimations().some(a => a.id === 'impulso-soft')))
       await page.waitForTimeout(380)
       assert.equal(await link.evaluate(el => getComputedStyle(el).outlineWidth), '2px')
@@ -174,9 +176,9 @@ try {
     await page.waitForURL(url + '#fondamenti/colori')
     await page.goBack()
     await link.waitFor()
-    assert.equal(await link.getAttribute('aria-description'), 'Già visitato')
+    await nativeVisit(link, earth)
     assert.equal(await link.evaluate(el => getComputedStyle(el, '::before').content), 'none')
-    assert.equal(await link.evaluate(el => getComputedStyle(el).color), 'rgb(153, 68, 31)')
+    assert.equal(await link.getAttribute('data-visited'), null)
     assert.equal(await link.locator('svg').count(), 1)
     if (!touch) {
       for (const [target, modifiers] of [[links.last(), []], [link, ['Control']]]) {
@@ -186,6 +188,7 @@ try {
         assert.notEqual(opened, page)
         assert.equal(page.context().pages().length, 2)
         await opened.waitForURL(url + await target.getAttribute('href'))
+        assert.equal(await opened.evaluate(() => window.opener === null), true)
         await opened.close()
         assert.equal(page.url(), url + '#componenti/link')
       }
@@ -225,7 +228,7 @@ try {
     await page.close()
   }
 } finally {
-  await browser.close()
+  await closeProfile()
   await studio.close()
   await site.close()
 }

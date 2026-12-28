@@ -1,7 +1,0 @@
-/* Keep the current destination and interaction indicators independent. */
-a:is([data-visited], [data-sample="visited"]):not([aria-current]) {
-  color: var(--visited-ink, var(--colori-base-earth-300));
-}
-@media (forced-colors: active) {
-  a:is([data-visited], [data-sample="visited"]):not([aria-current]) { color: VisitedText; }
-}

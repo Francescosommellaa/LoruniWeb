@@ -34,15 +34,35 @@
   --link-active: var(--ink);
   background: var(--paper);
   font: var(--font-ui-label-m);
-  min-height: var(--dimensions-control-height-touch);
 }
-:is(.link-preview, .link-states) a:not([data-visited], [data-sample="visited"]) { color: var(--link-ink); }
+:is(.link-preview, .link-states) a:where(:not([data-sample="visited"])) { color: var(--link-ink); }
 :is(.link-preview, .link-states) a[data-sample="hover"] { color: var(--link-hover); }
 @media (hover: hover) {
-  :is(.link-preview, .link-states) a:hover { color: var(--link-hover); }
+  :is(.link-preview, .link-states) a.loruni-link:hover { color: var(--link-hover); }
 }
-:is(.link-preview, .link-states) a:is(:active, [data-sample="active"]) { color: var(--link-active); }
+:is(.link-preview, .link-states) a.loruni-link:is(:active, [data-sample="active"]) { color: var(--link-active); }
 .link-preview a { font: var(--font-ui-heading-s); }
+.link-options, .link-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+}
+.link-options {
+  flex-wrap: wrap;
+  gap: 0 var(--gap);
+  margin-top: var(--dimensions-spacing-8);
+  font: var(--font-ui-body-s);
+}
+.link-options label {
+  min-height: var(--dimensions-control-height-touch);
+  cursor: pointer;
+}
+.link-options input {
+  width: var(--dimensions-icon-s);
+  height: var(--dimensions-icon-s);
+  accent-color: var(--action);
+}
+.link-copy a { color: var(--action); }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :is(.link-preview, .link-states) a > svg { transition: translate 210ms ease-in-out; }
   :is(.link-preview, .link-states) a[data-sample="hover"] > svg { translate: var(--dimensions-spacing-4); }
