@@ -36,6 +36,14 @@ Apri `#componenti/select` dopo Textarea. Confronta Sospesa su entrambi i fondi. 
 
 Dopo `pnpm studio:deploy` esegui `node scripts/check-select.mjs <percorso-playwright>` con Chrome. Per la versione pubblicata aggiungi l’URL dello Studio con barra finale. A 1440, 390 e 320 px il controllo confronta superficie, ombra e selezione con Studio/Sito web, verifica gruppi, tastiera, modulo, scroll e riduzione del movimento. A 390 px verifica anche i fotogrammi iniziale e finale di un menu più largo del campo. Il tocco è emulato. Prova separatamente lettore di schermo e dispositivo fisico.
 
+## Combobox
+
+Apri `#componenti/combobox` dopo Select. In Cocktail prova «am», seleziona il testo e sposta il cursore. Solo in fondo → completa Americano. Verifica deve ancora richiedere la scelta. Usa ↓ e Invio e riapri per controllare colore e spunta. «ne» trova Negroni disabilitato e Spritz tramite «bollicine». «neg» lascia la sola voce disabilitata. Esc, Tab e clic esterno ripristinano l’ultima scelta. Prova anche cancellazione e reset.
+
+Su entrambi i fondi controlla Ghiaccio senza completamento, Bicchiere con filtro iniziale e Ingredienti con «cafe». La voce Café precede Sciroppo al café. Scorri Ingredienti con Brace e prova il cambio di direzione del menu. In Distillato sostituisci «g» con «ru» prima della risposta. Deve restare solo Rum. La simulazione è locale, senza connessioni.
+
+Dopo `pnpm studio:deploy` (build e controlli locali) esegui `node scripts/check-combobox.mjs <percorso-playwright>` con Chrome. Verifica i due fondi a 1440 × 940, 390 × 844 e 320 × 740, anche con tocco emulato e movimento ridotto. Una seconda finestra Chrome con scrollbar visibili controlla spessore, stabilità e trascinamento. Ripeti `check-select.mjs`, `check-text-input.mjs` e `check-brace.mjs` con lo stesso argomento per le primitive comuni. Il test di composizione usa eventi sintetici. Prova separatamente IME di sistema, lettore di schermo e tocco fisico.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.

@@ -1,3 +1,13 @@
+export function revealOption(list: HTMLElement, target?: string) {
+  const row = target && document.getElementById(target)
+  const padding = parseFloat(getComputedStyle(list).paddingTop)
+  if (!row) list.scrollTop = 0
+  else if (row.offsetTop - padding < list.scrollTop) list.scrollTop = row.offsetTop - padding
+  else if (row.offsetTop + row.offsetHeight + padding > list.scrollTop + list.clientHeight) {
+    list.scrollTop = row.offsetTop + row.offsetHeight + padding - list.clientHeight
+  }
+}
+
 // Measure layout boxes, never the animated transform. Keep the popover in
 // the top layer even inside a scrolling or clipped ancestor.
 function placeSelect(trigger: HTMLElement, menu: HTMLElement) {

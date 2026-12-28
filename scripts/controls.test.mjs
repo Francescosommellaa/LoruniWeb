@@ -45,6 +45,13 @@ test('anche passando props a runtime si rifiutano stati estranei e destinazioni 
   }
 })
 
+test('Combobox non può essere annidato in un comando o collegamento', async () => {
+  const { audit } = await import('./control-audit.mjs')
+  for (const source of ['<Button><Combobox/></Button>', '<Link href="/"><Combobox/></Link>']) {
+    assert.ok(audit({ 'view.tsx': source }).length, source)
+  }
+})
+
 test('analisi oltre il singolo tag JSX', async () => {
   const { audit } = await import('./control-audit.mjs')
   const check = source => audit({ 'view.tsx': source })

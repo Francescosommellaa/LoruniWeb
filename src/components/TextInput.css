@@ -23,7 +23,7 @@
 .text-input:has(.text-input-clear) { --clear: var(--height); }
 .text-input:has(button:not(.text-input-clear)) { --reveal: var(--height); }
 
-.text-input input {
+.text-input input, .text-input .text-input-line {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -31,10 +31,12 @@
   height: var(--height);
   padding-block: 0;
   padding-inline: calc(var(--inset) + var(--start)) calc(var(--inset) + var(--end) + var(--clear) + var(--reveal));
+  font: var(--font-ui-body-m);
+}
+.text-input input {
   appearance: none;
   border: var(--dimensions-border-default) solid var(--field-status, transparent);
   background: var(--field-fill);
-  font: var(--font-ui-body-m);
   color: var(--field-ink);
 }
 .text-input input::placeholder {

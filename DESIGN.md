@@ -145,6 +145,23 @@ Default mostra la superficie neutra. Hover e Active cambiano il bordo, Focus con
 
 Invio e Spazio aprono o confermano. Frecce, Home, Fine e iniziale spostano il riferimento attivo senza cambiare valore. Tab prosegue, Esc e il clic esterno chiudono. La scelta confermata chiude il menu. Per le prove vedi [Studio](docs/STUDIO.md#select).
 
+## Combobox
+
+28 dicembre 2026 · Il titolare ha scelto **Assistita**. Una scelta singola con ricerca. Field e l’input nativo di Superficie conservano il focus. La lista usa opzioni, spunta, geometria e movimento di Select Sospesa. Solo la lista scorre con Brace. Il completamento è testo secondario in linea, senza animazione. Il tratto corrispondente nella voce ha maggior peso tipografico.
+
+| Proprietà | Uso |
+| --- | --- |
+| `label`, `id`, `description`, `aria-describedby`, `placeholder`, `icon`, `size`, `surface`, `fullWidth` | Come Select. Touch predefinita. Il nome accessibile viene dall’etichetta visibile. |
+| `value`, `defaultValue`, `onValueChange`, `clearable` | Valore confermato come Select. Solo una voce abilitata può essere scelta. Cancella azzera anche la ricerca. |
+| `inputValue`, `onInputValueChange`, `autoComplete` | Testo modificabile controllato oppure interno. Il suggerimento facoltativo (attivo di base) deriva da un prefisso di etichetta abilitata, con cursore in fondo, senza selezione o composizione. Destra lo accetta solo come testo. |
+| `options`, `filter` | Voci e gruppi come Select, con `keywords` opzionali. Ignora accenti e maiuscole, privilegia i prefissi, mantiene i gruppi. Un predicato (voce, ricerca) sostituisce il filtro. Con false si usa l’ordine ricevuto. |
+| `loadOptions`, `loading`, `emptyMessage`, `noResultsMessage` | Ricerca asincrona facoltativa (testo, AbortSignal) con risultati già filtrati. Solo l’ultima risposta può apparire. Passa in options le scelte iniziali. Distingui elenco vuoto, ricerca senza esito e caricamento. |
+| `open`, `onOpenChange` | Apertura controllata o interna. Le frecce verticali attivano una voce. Invio la conferma. Nessuna prima scelta automatica. Escape, Tab, uscita e clic esterno scartano la ricerca e ripristinano l’etichetta confermata. Tab prosegue nell’ordine naturale. |
+| `name`, `form`, `required`, `invalid`, `errorMessage`, `disabled` | Solo la scelta confermata partecipa al modulo. Il testo da solo non soddisfa required. Il reset ripristina i dati iniziali, il chiamante ripristina le proprietà controllate. Disabled esclude il campo. |
+| `ref`, `autoFocus`, `onFocus`, `onBlur` | Riguardano l’input. aria-activedescendant indica la voce attiva. aria-selected indica la scelta. Lo stato accessibile comunica completamento, selezione ed esito della ricerca. |
+
+Prova [Assistita nello Studio](docs/STUDIO.md#combobox). Testo libero, selezione multipla, azioni e destinazioni restano fuori dal componente.
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

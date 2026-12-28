@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Citrus, Grape, Leaf, Martini, Wine } from 'lucide-react'
+import { Martini } from 'lucide-react'
+import { choices, cocktails, glasses, ice, ingredientChoices } from './drink-options'
 import { Button } from '../src/components/Button'
 import { Cursor } from '../src/components/cursor/Cursor'
 import { Select } from '../src/components/Select'
@@ -7,27 +8,7 @@ import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
 
-const cocktails = [
-  { label: 'Aperitivi', options: [
-    { value: 'americano', label: 'Americano', icon: <Citrus /> },
-    { value: 'negroni', label: 'Negroni', disabled: true, icon: <Martini /> },
-    { value: 'spritz', label: 'Spritz', icon: <Wine /> },
-  ] },
-  { label: 'Analcolici', options: [
-    { value: 'menta', label: 'Menta e lime', icon: <Leaf /> },
-    { value: 'uva', label: 'Uva e sambuco', icon: <Grape /> },
-  ] },
-]
-function choices(...labels: string[]) {
-  return labels.map(label => ({ label, value: label }))
-}
-const glasses = choices('Coppa', 'Calice', 'Tumbler')
-const ice = choices('Senza', 'Cubetti', 'Tritato')
-const ingredients = choices(
-  'Ananas', 'Arancia rossa con infuso di rosmarino e scorza di limone',
-  'Basilico', 'Bergamotto', 'Cannella', 'Cetriolo', 'Chinotto', 'Fragola', 'Ginepro',
-  'Lampone', 'Lime', 'Mandarino', 'Menta', 'Pompelmo rosa', 'Ribes', 'Salvia', 'Sambuco', 'Zenzero',
-)
+const ingredients = ingredientChoices()
 const spirits = choices('Gin', 'Rum', 'Tequila')
 
 function Examples({ surface }: { surface: 'light' | 'dark' }) {

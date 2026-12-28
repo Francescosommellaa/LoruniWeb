@@ -2,20 +2,15 @@ import {
   useId, useImperativeHandle, useLayoutEffect, useRef, useState,
   type ComponentPropsWithRef, type KeyboardEvent, type ReactElement,
 } from 'react'
-import { Check, ChevronDown, X } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
+import { SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
 import { Field, type FieldProps } from './Field'
-import { positionSelect, prepareSelect } from './select-position'
+import { positionSelect, prepareSelect, revealOption } from './select-position'
 import '../styles/floating-menu.css'
 import './Brace.css'
 import './Select.css'
 
-export type SelectOption = {
-  value: string
-  label: string
-  icon?: ReactElement
-  disabled?: boolean
-}
-export type SelectGroup = { label: string, options: readonly SelectOption[] }
+export type { SelectOption, SelectGroup } from './SelectOptions'
 export type SelectProps = Omit<FieldProps, 'children' | 'validation' | 'helperText'> &
   Pick<ComponentPropsWithRef<'button'>, 'ref' | 'form' | 'name' | 'autoFocus' | 'onFocus' | 'onBlur'> & {
     value?: string
@@ -86,15 +81,7 @@ export function Select({
 
   useLayoutEffect(() => {
     if (!open) return
-    const list = menu.current!
-    const target = activeId ?? selectedId
-    const row = target && document.getElementById(target)
-    const padding = parseFloat(getComputedStyle(list).paddingTop)
-    if (!row) list.scrollTop = 0
-    else if (row.offsetTop - padding < list.scrollTop) list.scrollTop = row.offsetTop - padding
-    else if (row.offsetTop + row.offsetHeight + padding > list.scrollTop + list.clientHeight) {
-      list.scrollTop = row.offsetTop + row.offsetHeight + padding - list.clientHeight
-    }
+    revealOption(menu.current!, activeId ?? selectedId)
   }, [open, activeId, selectedId])
 
   function choose(next: string) {
@@ -144,17 +131,6 @@ export function Select({
     if (!loading) setCursor(next?.value)
   }
 
-  function option(item: SelectOption) {
-    const checked = selected === item
-    return <div key={item.value} id={ids.get(item)} role="option" aria-selected={checked}
-      aria-disabled={item.disabled || undefined} data-current={active === item || undefined}
-      onClick={() => { if (!item.disabled) choose(item.value) }}>
-      {item.icon && <span aria-hidden="true">{item.icon}</span>}
-      <span className="select-label">{item.label}</span>
-      {checked && <Check aria-hidden="true" />}
-    </div>
-  }
-
   return <Field {...{ id, label, surface, disabled, required }} helperText={description}
     aria-describedby={describedBy} validation={error ? { state: 'error', message: feedback }
       : required || invalid !== undefined || errorMessage ? { state: 'neutral' } : undefined}>
@@ -190,12 +166,7 @@ export function Select({
           setCursor(undefined)
         }}>
         <div className="select-items">
-          {message ? <div className="floating-caption" aria-hidden="true">{message}</div> :
-            options.map(item => 'options' in item ?
-              <div key={item.label} role="group" aria-label={item.label}>
-                <div className="floating-caption" aria-hidden="true">{item.label}</div>
-                {item.options.map(option)}
-              </div> : option(item))}
+          <SelectOptions {...{ options, selected, active, ids, choose, message }} />
         </div>
       </div>
       <span className="select-info" role="status" id={listId + '-info'}>{message}</span>
