@@ -162,6 +162,22 @@ Invio e Spazio aprono o confermano. Frecce, Home, Fine e iniziale spostano il ri
 
 Prova [Assistita nello Studio](docs/STUDIO.md#combobox). Testo libero, selezione multipla, azioni e destinazioni restano fuori dal componente.
 
+## MultiSelect
+
+28 dicembre 2026 · Il titolare ha approvato **Assistita** per più scelte. Campo Superficie, Field, completamento e opzioni di Combobox, geometria e movimento di Select Sospesa. Un contatore resta a destra della ricerca senza aumentare l’altezza. Niente chip. Solo la lista scorre con Brace. Filtri e azioni sono pulsanti esterni alla listbox multiselezione.
+
+| Proprietà | Uso |
+| --- | --- |
+| `value`, `defaultValue`, `onValueChange` | Array di identificativi stringa. Ordine di selezione, un solo valore per chiave. Il chiamante aggiorna il valore controllato. |
+| `options`, `filter`, `inputValue`, `onInputValueChange`, `autoComplete` | Voci, gruppi, ricerca e suggerimento come Combobox. La pagina corrente arriva in options. Con filter falso il chiamante filtra Tutte e scarta risposte superate. Selezionate cerca localmente anche tra le scelte delle pagine precedenti. Fornire le etichette iniziali, altrimenti fino al primo caricamento appare la chiave. |
+| `showSelectedFilter`, `selectAll`, `clearable` | Di base mostra Tutte e Selezionate. Abilita separatamente aggiunta e cancellazione collettiva. Seleziona risultati comprende tutte le voci abilitate della pagina filtrata, incluse quelle fuori schermo. Deseleziona tutte azzera la selezione globale, anche fuori pagina e filtro. Mai risultati parziali. |
+| `minSelected`, `maxSelected` | Limiti interi inclusivi (di base zero e nessun massimo). Al minimo non rimuovere altre voci. Con minimo positivo non azzerare. Al massimo lascia rimovibili le voci scelte. Una voce disabilitata è bloccata. Non troncare valori forniti dal chiamante. |
+| `label`, `placeholder`, `icon`, `size`, `fullWidth`, `surface`, `description`, `errorMessage`, `emptyMessage`, `noResultsMessage` | Come Combobox. Distingui elenco vuoto, nessuna scelta e ricerca senza risultati. |
+| `open`, `onOpenChange`, `loading`, `disabled` | Il menu resta aperto dopo ogni modifica e la ricerca torna vuota. In caricamento conserva i valori ed escludi azioni sui risultati in arrivo. Disabled esclude interazioni e invio. |
+| `name`, `form`, `required`, `invalid` | Solo le chiavi confermate entrano nel modulo con nome ripetuto. Required richiede almeno una scelta alla verifica. Il reset ripristina i dati iniziali, a carico del chiamante se controllati. |
+
+Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le scelte abilitate. Tab raggiunge i comandi e prosegue fuori dal campo. Esc e uscita chiudono senza perdere scelte. Vedi [prove nello Studio](docs/STUDIO.md#multiselect).
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

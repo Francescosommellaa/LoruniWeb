@@ -1,14 +1,15 @@
 import {
   useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState,
-  type ComponentPropsWithRef, type KeyboardEvent,
+  type ComponentPropsWithRef,
 } from 'react'
 import { ChevronDown, X } from 'lucide-react'
+import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
 import type { SelectProps } from './Select'
 import { SelectOptions } from './SelectOptions'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import {
-  flatten, fold, matchRange, search,
+  flatten, search,
   type ComboboxFilter, type ComboboxOption, type ComboboxOptions,
 } from './combobox-search'
 import '../styles/floating-menu.css'
@@ -55,10 +56,6 @@ function useResults(options: ComboboxOptions, query: string, filter: ComboboxFil
   }
 }
 
-function atEnd(input: HTMLInputElement) {
-  return input.selectionStart === input.value.length && input.selectionEnd === input.value.length
-}
-
 export function Combobox({
   id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = '', onValueChange, inputValue, onInputValueChange, filter, options, loadOptions,
@@ -75,10 +72,6 @@ export function Combobox({
   const [saved, setSaved] = useState<ComboboxOption>()
   const [draft, setDraft] = useState<string>()
   const [expanded, setExpanded] = useState(false)
-  const [cursor, setCursor] = useState<string>()
-  const [composing, setComposing] = useState(false)
-  const [end, setEnd] = useState(true)
-  const [scrolled, setScrolled] = useState(false)
   const [missing, setMissing] = useState(false)
   const open = !disabled && (controlledOpen ?? expanded)
   const key = value ?? local
@@ -91,18 +84,11 @@ export function Combobox({
   const query = draft !== undefined || text !== confirmed ? text : ''
   const { results, pending, failed } = useResults(options, query, filter, loadOptions, open)
   const busy = loading || pending
-  const items = useMemo(() => flatten(results), [results])
-  const enabled = useMemo(() => busy ? [] : items.filter(item => item.value && !item.disabled), [busy, items])
-  const ids = useMemo(() => new Map(items.map((item, index) => [item, listId + '-' + index])), [items, listId])
-  const active = open ? enabled.find(item => item.value === cursor) : undefined
-  const activeId = active && ids.get(active)
+  const { items, enabled, ids, active, activeId, highlight, inputEvents, completion, suggestion, setComposing, setCursor } =
+    useAssistedSearch({ results, busy, listId, open, query, autoComplete, editing: draft !== undefined,
+      text, choose, toggle, edit, restore })
   const selectedRow = items.find(item => item.value === selected?.value)
   const targetId = activeId ?? (selectedRow && ids.get(selectedRow))
-  const needle = fold(query)
-  const candidate = autoComplete && open && end && !scrolled && !composing && needle
-    ? active ?? enabled.find(item => fold(item.label).startsWith(needle)) : undefined
-  const match = candidate && matchRange(candidate.label, needle)
-  const suffix = candidate && match?.start === 0 ? candidate.label.slice(match.end) : ''
   const message = busy ? 'Caricamento in corso…' : failed ? 'Caricamento non riuscito.' :
     items.length ? '' : query.trim() && (source.length || loadOptions || filter === false) ? noResultsMessage : emptyMessage
   const error = invalid || (required && missing && !selected)
@@ -141,40 +127,6 @@ export function Combobox({
     if (next !== key) onValueChange?.(next)
     onInputValueChange?.(item?.label ?? '')
     toggle(false)
-  }
-
-  function navigate(event: KeyboardEvent<HTMLInputElement>) {
-    if (composing || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229 ||
-      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    switch (event.key) {
-      case 'Escape':
-        if (open || draft !== undefined) {
-          event.preventDefault()
-          restore()
-        }
-        break
-      case 'ArrowRight':
-        if (candidate && suffix && atEnd(event.currentTarget)) {
-          event.preventDefault()
-          edit(candidate.label)
-        }
-        break
-      case 'Enter':
-        if (open || draft !== undefined) {
-          event.preventDefault()
-          if (active && !event.repeat) choose(active.value)
-        }
-        break
-      case 'ArrowDown':
-      case 'ArrowUp': {
-        event.preventDefault()
-        toggle(true)
-        const index = active ? enabled.indexOf(active) : -1
-        const next = event.key === 'ArrowDown' ? Math.min(index + 1, enabled.length - 1) :
-          index < 0 ? enabled.length - 1 : Math.max(0, index - 1)
-        setCursor(enabled[next]?.value)
-      }
-    }
   }
 
   useLayoutEffect(() => {
@@ -222,13 +174,7 @@ export function Combobox({
     }
     owner?.addEventListener('reset', reset)
     return () => owner?.removeEventListener('reset', reset)
-  }, [defaultValue, value, form, invalid, feedback])
-
-  function highlight(label: string) {
-    const range = matchRange(label, fold(query.trim()))
-    if (!range) return label
-    return <>{label.slice(0, range.start)}<strong>{label.slice(range.start, range.end)}</strong>{label.slice(range.end)}</>
-  }
+  }, [defaultValue, value, form, invalid, feedback, setCursor])
 
   return <Field {...{ id, label, surface, disabled, required }} helperText={description}
     aria-describedby={describedBy} validation={error ? { state: 'error', message: feedback }
@@ -241,21 +187,12 @@ export function Combobox({
         aria-expanded={open} aria-haspopup="listbox" aria-activedescendant={activeId}
         aria-required={required} aria-invalid={control['aria-invalid']} aria-busy={busy || undefined}
         aria-describedby={[control['aria-describedby'], listId + '-info'].filter(Boolean).join(' ')}
-        onKeyDown={navigate} onClick={() => toggle(true)}
-        onCompositionStart={() => setComposing(true)} onCompositionEnd={() => setComposing(false)}
-        onSelect={event => setEnd(atEnd(event.currentTarget))}
-        onScroll={event => setScrolled(event.currentTarget.scrollLeft !== 0)}
-        onChange={event => {
-          setEnd(atEnd(event.currentTarget))
-          edit(event.currentTarget.value)
-        }}
+        {...inputEvents}
         onBlur={event => {
           if (!menu.current?.contains(event.relatedTarget) && (open || draft !== undefined)) restore()
           onBlur?.(event)
         }} />
-      {suffix && <span className="text-input-line combobox-completion" aria-hidden="true">
-        <span><span>{text}</span><span className="combobox-suggestion">{suffix}</span></span>
-      </span>}
+      {completion}
       {icon && <span className="text-input-start" aria-hidden="true">{icon}</span>}
       <div className="text-input-end">
         {clearable && (selected || text) && !disabled &&
@@ -282,8 +219,7 @@ export function Combobox({
         </div>
       </div>
       <span className="select-info" role="status" aria-atomic="true" id={listId + '-info'}>
-        {message || (suffix && candidate ? 'Suggerimento ' + candidate.label + '. Freccia destra per completare.' :
-          selected ? 'Selezione ' + confirmed : '')}
+        {message || suggestion || (selected ? 'Selezione ' + confirmed : '')}
       </span>
       <select hidden ref={select} {...{ name, form, disabled, required }}
         value={selected?.value ?? ''} onChange={event => choose(event.target.value)}

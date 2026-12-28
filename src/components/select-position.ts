@@ -29,7 +29,9 @@ function placeSelect(trigger: HTMLElement, menu: HTMLElement) {
   menu.style.minWidth = Math.min(field.width, limit) + 'px'
   const above = field.top - y - gap * 2
   const below = bottom - field.bottom - gap * 2
-  const up = below < menu.scrollHeight && above > below
+  const list = menu.querySelector<HTMLElement>('.brace-window')
+  const contentHeight = menu.scrollHeight + (list ? list.scrollHeight - list.clientHeight : 0)
+  const up = below < contentHeight && above > below
   menu.style.setProperty('--available', Math.max(0, up ? above : below) + 'px')
   const box = menu.offsetWidth
   if (menu.classList.contains('brace')) menu.toggleAttribute('data-scrollable', box > menu.clientWidth)
@@ -60,22 +62,32 @@ export function prepareSelect(trigger: HTMLElement, menu: HTMLElement) {
 export function positionSelect(trigger: HTMLElement, menu: HTMLElement) {
   const view = window.visualViewport
   const place = () => placeSelect(trigger, menu)
-  place()
+  // Fixed tools can consume both sides of a short viewport. Make room once
+  // on open or resize without fighting subsequent manual page scrolling.
+  function fit() {
+    place()
+    const list = menu.querySelector<HTMLElement>('.brace-window')
+    const row = list?.querySelector<HTMLElement>('[role="option"]') ?? list?.querySelector<HTMLElement>('.floating-caption')
+    if (!list || !row || list.clientHeight >= row.offsetHeight || !menu.matches(':popover-open')) return
+    trigger.scrollIntoView({ block: menu.hasAttribute('data-above') ? 'end' : 'start', behavior: 'instant' })
+    place()
+  }
+  fit()
   const resize = new ResizeObserver(place)
   resize.observe(trigger)
   resize.observe(menu)
   function scroll(event: Event) {
-    if (event.target !== menu) place()
+    if (!(event.target instanceof Node && menu.contains(event.target))) place()
   }
   window.addEventListener('scroll', scroll, true)
-  window.addEventListener('resize', place)
-  view?.addEventListener('resize', place)
+  window.addEventListener('resize', fit)
+  view?.addEventListener('resize', fit)
   view?.addEventListener('scroll', place)
   return () => {
     resize.disconnect()
     window.removeEventListener('scroll', scroll, true)
-    window.removeEventListener('resize', place)
-    view?.removeEventListener('resize', place)
+    window.removeEventListener('resize', fit)
+    view?.removeEventListener('resize', fit)
     view?.removeEventListener('scroll', place)
   }
 }

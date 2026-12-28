@@ -44,6 +44,14 @@ Su entrambi i fondi controlla Ghiaccio senza completamento, Bicchiere con filtro
 
 Dopo `pnpm studio:deploy` (build e controlli locali) esegui `node scripts/check-combobox.mjs <percorso-playwright>` con Chrome. Verifica i due fondi a 1440 × 940, 390 × 844 e 320 × 740, anche con tocco emulato e movimento ridotto. Una seconda finestra Chrome con scrollbar visibili controlla spessore, stabilità e trascinamento. Ripeti `check-select.mjs`, `check-text-input.mjs` e `check-brace.mjs` con lo stesso argomento per le primitive comuni. Il test di composizione usa eventi sintetici. Prova separatamente IME di sistema, lettore di schermo e tocco fisico.
 
+## MultiSelect
+
+Apri `#componenti/multiselect` dopo Combobox. In Cocktail verifica il campo vuoto, cerca «am», completa con Destra e scegli con ↓ e Invio. Cerca «bollicine» e aggiungi i risultati. Al massimo di due controlla che si possano rimuovere le scelte. Cerca anche in Selezionate e prova la cancellazione globale con un filtro senza risultati. In Bicchieri il minimo è uno. Prova il reset e verifica che FormData.getAll('cocktail') contenga solo le chiavi confermate.
+
+In Ingredienti passa da 250 a 300 a zero scelte. Verifica contatore e altezza, scorri fino all’ultima voce e controlla che solo la lista usi Brace. In Distillati cambia pagina tra due scelte e ritrovale entrambe in Selezionate. Nessun servizio esterno.
+
+Dopo `pnpm studio:deploy` (sola build e controlli locali) esegui `node scripts/check-multiselect.mjs <percorso-playwright>` con Chrome. Fondi chiaro e scuro, 1440 × 940, 390 × 844 e 320 × 740, tocco simulato sui due stretti e movimento ridotto a 320. Verifica anche una voce intera e i comandi a 568 × 320, la presa della scrollbar con Chrome a barre visibili e il cambio di preferenza durante una riapertura. Ripeti le verifiche di Combobox, Select, Text Input e Brace indicate sopra. Completa con tastiera virtuale, tocco fisico e lettore di schermo su dispositivo reale.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.
