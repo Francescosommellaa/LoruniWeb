@@ -81,6 +81,8 @@ try {
   await page.locator('input[type=range]').first().hover()
   assert.equal(await gesture(), 'drag')
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  assert.ok(!await lens.isVisible(), 'Stop immediato del filtro appena la preferenza cambia')
+  await lens.waitFor({ state: 'detached', timeout: 250 })
   assert.equal(await lens.count(), 0)
   assert.ok(await page.evaluate(() => !localStorage.length && !sessionStorage.length))
   console.log('Cursor PASS, rifrazione su Eclissi e gesti', changes)
