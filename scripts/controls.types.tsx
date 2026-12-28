@@ -2,6 +2,7 @@ import { Button } from '../src/components/Button'
 import { Link } from '../src/components/Link'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { RadioButton, RadioGroup } from '../src/components/RadioButton'
+import { Switch } from '../src/components/Switch'
 
 const wrong = { href: '/note', children: 'Note', role: 'button' }
 const state = { href: '/note', children: 'Note', loading: true }
@@ -36,4 +37,11 @@ const state = { href: '/note', children: 'Note', loading: true }
   </RadioGroup>
   {/* @ts-expect-error no loading state */}
   <RadioGroup label="Bicchiere" loading />
+  <Switch label="Avvisi" labelPosition="start" defaultChecked form="preferenze" />
+  {/* @ts-expect-error a switch has two values */}
+  <Switch label="Avvisi" indeterminate />
+  {/* @ts-expect-error no separate validation state */}
+  <Switch label="Avvisi" invalid />
+  {/* @ts-expect-error no loading state */}
+  <Switch label="Avvisi" loading />
 </>

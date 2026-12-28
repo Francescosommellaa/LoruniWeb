@@ -23,6 +23,8 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 ### Disabled
 
+Per ogni nuovo controllo applica fin dal primo esempio i colori Disabled condivisi su chiaro e scuro. Il titolare ha ribadito il 28 dicembre 2026 che la differenza deve essere ben evidente come nella Checkbox. Verifica sia lo stato vuoto sia quello selezionato. Mantieni riconoscibile la scelta anche quando il controllo è bloccato. Per le voci nei menu flottanti resta valida la regola del fondo uniforme.
+
 28 dicembre 2026 · Il titolare ha scelto di distinguere lo stato disabilitato solo con i colori. Mantieni le icone e le spunte esistenti, l’altezza, il movimento e il comportamento. Per campi, pulsanti e caselle usa un fondo neutro pieno distinto dal riposo, dal passaggio e dalla pressione. Coordina testo, icone, contatore ed etichetta. Evita di rendere trasparente l’intero controllo. Checkbox conserva lo stesso fondo disabilitato nei tre stati, con spunta o tratto leggibili quando presenti. Nei menu flottanti di Select, Combobox e MultiSelect, anche sopra un campo scuro, schiarisci solo il testo e le icone delle opzioni disabilitate. Mantieni il fondo delle righe disponibili a riposo anche al passaggio e alla pressione. Una fascia grigia può suggerire una selezione. Sola lettura, caricamento e conferma restano stati distinti. In colori forzati conserva i colori di sistema.
 
 `src/styles/disabled.css` usa i neutri Figma. Verifica `node scripts/check-disabled-colors.mjs <percorso-playwright>` dopo la build su entrambi i fondi. Per le sole opzioni disabilitate le soglie interne sono 3,5 a 1 sul fondo e 4 a 1 rispetto al testo di una voce disponibile a riposo. Per gli altri controlli le prove richiedono almeno 4,5 a 1 tra testo e fondo e almeno 1,25 a 1 tra il fondo bloccato e il corrispondente disponibile. Completa con ispezione visiva e collaudo con le persone.
@@ -220,6 +222,24 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 - Ogni opzione ha `value`, `label`, `description`, `disabled`, `id`, attributi ARIA, eventi e ref dell’input. Il testo può andare a capo. La scelta e l’obbligatorietà appartengono al gruppo.
 - Il gruppo accetta `value` con `onValueChange` oppure `defaultValue`. Al reset il chiamante ripristina il valore controllato. Usa un `name` distinto per ogni gruppo del modulo. Fuori dai moduli puoi ometterlo e usare il nome generato. `form` associa anche un modulo esterno.
 - `label` identifica il gruppo, `description` lo descrive. `size` parte da default, `orientation` da vertical. Horizontal torna a capo quando manca spazio. `surface` sceglie light o dark. `disabled` blocca il gruppo. `required` richiede una scelta disponibile, `invalid` blocca la conferma, `errorMessage` spiega l’errore una sola volta sul gruppo. Per riservare lo spazio del messaggio anche nei gruppi facoltativi passa `errorMessage` fin dal primo render.
+
+## Switch Scatto
+
+28 dicembre 2026 · Scelta del titolare. `Switch` usa un input checkbox con `role="switch"` e un’etichetta Field. In Off il cursore chiaro sta a sinistra e il tratto è orizzontale. In On il cursore sta a destra, il tratto è verticale e il fondo è scuro. Conserva entrambe le indicazioni anche con i colori Disabled e di sistema. Impulso Soft segue il profilo Full della capsula.
+
+| size | Capsula | Cursore | Area minima con mouse |
+| --- | ---: | ---: | ---: |
+| compact | 36 × 20 px | 14 px | 32 px |
+| default | 44 × 24 px | 18 px | 40 px |
+| touch | 48 × 28 px | 22 px | 48 px |
+| large | 56 × 32 px | 24 px | 56 px |
+
+- Dimensioni alla base di 16 px. Centra il cursore sulla semicirconferenza di arrivo. La riga cliccabile ha un minimo Touch sui puntatori grossolani. `labelPosition` posiziona il testo prima (`start`) o dopo (`end`, predefinito) la capsula. `surface` sceglie light o dark.
+- In Disabled usa lo stesso fondo e lo stesso bordo della Checkbox disabilitata. Il cursore pieno prende il colore della spunta, il tratto quello del fondo. L’etichetta usa il tono attenuato di Field. Niente ombra o risposta alla pressione.
+- Usa `checked` con `onCheckedChange(boolean)` oppure `defaultChecked`. Il chiamante ripristina il valore controllato al reset. Tab porta il focus e Spazio cambia la scelta. `label` è il nome stabile, `description` si aggiunge ad aria-describedby.
+- `id`, `name`, `value`, `form`, `disabled`, `required`, ref ed eventi raggiungono il controllo nativo. Solo On abilitato entra nel modulo. Due soli valori, senza stato parziale, di errore o di caricamento dedicato.
+
+Vedi [movimento](docs/MOTION.md#switch-scatto) e [prova in Studio](docs/STUDIO.md#switch).
 
 ## Logo
 

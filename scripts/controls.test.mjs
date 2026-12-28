@@ -202,3 +202,24 @@ test('RadioGroup associa nome, descrizioni e valore nativo senza controlli annid
     assert.match(inputs[1], /disabled=""/)
   }
 })
+
+test('Switch mantiene semantica, etichetta e modulo nativi e non si annida nei comandi', async t => {
+  const { audit } = await import('./control-audit.mjs')
+  for (const source of ['<Button><Switch/></Button>', '<Link href="/"><Switch/></Link>']) {
+    assert.ok(audit({ 'view.tsx': source }).length, source)
+  }
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  t.after(() => vite.close())
+  const { Switch } = await vite.ssrLoadModule('/src/components/Switch.tsx')
+  for (const prop of ['checked', 'defaultChecked']) {
+    const html = renderToStaticMarkup(element(Switch, {
+      id: 'suoni', label: 'Suoni', description: 'Avvisi sonori', 'aria-describedby': 'extra',
+      name: 'suoni', value: 'si', form: 'preferenze', [prop]: true, disabled: true, required: true,
+    }))
+    const input = html.match(/<input [^>]+>/)[0]
+    for (const attr of ['type="checkbox"', 'role="switch"', 'form="preferenze"', 'name="suoni"', 'value="si"',
+      'checked=""', 'disabled=""', 'required=""', 'aria-describedby="extra suoni-hint"']) assert.ok(input.includes(attr), attr)
+    assert.doesNotMatch(input, /aria-checked|aria-busy|indeterminate|aria-invalid/)
+    assert.match(html, /<label [^>]*for="suoni"/)
+  }
+})

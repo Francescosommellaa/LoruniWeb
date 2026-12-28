@@ -1,0 +1,104 @@
+/* One progress value keeps the mark and disk in phase, including reversals. */
+@property --switch-position {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.loruni-switch {
+  --choice-fill: var(--colori-semantici-ui-surface-subtle);
+  --choice-ink: var(--colori-semantici-brand-dominant);
+  --choice-easing: var(--elastic-easing);
+  --choice-width: calc(var(--area) + var(--dimensions-spacing-4));
+  --switch-inset: calc(var(--dimensions-spacing-2) + var(--dimensions-border-default));
+}
+.loruni-switch[data-size="compact"] { --side: var(--dimensions-icon-m); }
+.loruni-switch[data-size="default"] { --side: var(--dimensions-icon-l); }
+.loruni-switch[data-size="touch"] {
+  --side: calc(var(--dimensions-icon-l) + var(--dimensions-spacing-4));
+  --choice-width: var(--area);
+}
+.loruni-switch[data-size="large"] {
+  --side: var(--dimensions-icon-xl);
+  --choice-width: var(--area);
+  --switch-inset: var(--dimensions-spacing-4);
+}
+.loruni-switch[data-label-position="start"] .field-label {
+  grid-template-columns: minmax(0, 1fr) var(--choice-width);
+}
+.loruni-switch[data-label-position="start"] .switch-track { order: 1; }
+.loruni-switch[data-label-position="start"] .field-hint {
+  margin-inline: 0 calc(var(--choice-width) + var(--label-gap));
+}
+
+.switch-track input, .switch-thumb, .switch-thumb > span {
+  border-radius: var(--dimensions-radius-full);
+}
+.switch-track input:enabled:checked {
+  background: var(--choice-ink);
+  border-color: var(--choice-ink);
+}
+.loruni-switch [data-surface="dark"] input:enabled:checked {
+  border-color: var(--colori-semantici-ui-border-control);
+}
+@media (hover: hover) {
+  .loruni-switch .field-label:hover input:enabled:checked {
+    background: color-mix(in srgb, var(--choice-ink) 90%, var(--colori-semantici-ui-text-inverse));
+  }
+}
+.switch-thumb {
+  grid-area: 1 / 1;
+  place-self: center start;
+  margin-inline-start: var(--switch-inset);
+  width: calc(var(--side) - 2 * var(--switch-inset));
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--colori-semantici-ui-surface-default);
+  box-shadow: var(--effect-shadow-low);
+  translate: calc((var(--choice-width) - var(--side)) * var(--switch-position));
+}
+.switch-track input:checked + .switch-thumb { --switch-position: 1; }
+.switch-thumb > span {
+  width: var(--dimensions-spacing-8);
+  height: var(--dimensions-border-strong);
+  background: var(--colori-semantici-ui-border-control);
+  rotate: calc(90deg * var(--switch-position));
+}
+.switch-track input:checked + .switch-thumb > span { background: var(--choice-ink); }
+.switch-track input:disabled + .switch-thumb {
+  box-shadow: none;
+  background: var(--disabled-ink);
+}
+.switch-track input:disabled + .switch-thumb > span {
+  background: var(--disabled-fill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .switch-thumb[data-bounce] {
+    animation: switch-snap var(--elastic-duration) var(--elastic-easing);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Cancel a running release even when the preference changes mid-press. */
+  .switch-track, .switch-track input { transition: none; }
+}
+@keyframes switch-snap {
+  from { --switch-position: var(--switch-from); }
+  58% {
+    --switch-position: calc(var(--switch-from) + (var(--switch-end) - var(--switch-from)) * var(--elastic-peak));
+  }
+  to { --switch-position: var(--switch-end); }
+}
+
+@media (forced-colors: active) {
+  .switch-thumb, .switch-track input:disabled + .switch-thumb {
+    forced-color-adjust: none;
+    background: CanvasText;
+    box-shadow: none;
+  }
+  .switch-track input:disabled + .switch-thumb { background: GrayText; }
+  .switch-track .switch-thumb > span,
+  .switch-track input:checked + .switch-thumb > span,
+  .switch-track input:disabled + .switch-thumb > span { background: Canvas; }
+}

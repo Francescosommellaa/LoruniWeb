@@ -6,8 +6,13 @@ export type ChoiceSize = 'compact' | 'default' | 'touch' | 'large'
 // CSS can cancel it immediately on press or on a live preference change.
 export function rebound(indicator: HTMLElement) {
   indicator.style.setProperty('--from-scale', getComputedStyle(indicator).scale)
+  restartElastic(indicator, 'elastic-bounce')
+}
+
+export function restartElastic(indicator: HTMLElement, name: 'elastic-bounce' | 'switch-snap') {
   indicator.dataset.bounce = ''
-  const bounce = indicator.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === 'elastic-bounce')
+  const matches = (a: Animation) => a instanceof CSSAnimation && a.animationName === name
+  const bounce = indicator.getAnimations().find(matches)
   if (!bounce) {
     delete indicator.dataset.bounce
     return
@@ -15,9 +20,7 @@ export function rebound(indicator: HTMLElement) {
   bounce.currentTime = 0
   bounce.play()
   const clear = () => {
-    if (!indicator.getAnimations().some(a => a instanceof CSSAnimation && a.animationName === 'elastic-bounce')) {
-      delete indicator.dataset.bounce
-    }
+    if (!indicator.getAnimations().some(matches)) delete indicator.dataset.bounce
   }
   bounce.finished.then(clear, clear)
 }

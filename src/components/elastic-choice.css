@@ -1,5 +1,7 @@
 .elastic-choice {
   --elastic-duration: 340ms;
+  --elastic-easing: ease-in-out;
+  --elastic-peak: 1.11;
   --side: var(--dimensions-icon-m);
   --area: var(--dimensions-control-height-default);
   --label-gap: var(--dimensions-spacing-12);
@@ -20,7 +22,7 @@
 .elastic-choice .loruni-field { gap: 0; }
 .elastic-choice .field-label {
   display: grid;
-  grid-template-columns: var(--side) minmax(0, 1fr);
+  grid-template-columns: var(--choice-width, var(--side)) minmax(0, 1fr);
   align-items: start;
   gap: var(--label-gap);
   line-height: max(var(--typography-ui-label-m-line-height), var(--side));
@@ -35,7 +37,7 @@
   }
 }
 .elastic-choice :is(.field-hint, .field-status) {
-  margin-inline-start: calc(var(--side) + var(--label-gap));
+  margin-inline-start: calc(var(--choice-width, var(--side)) + var(--label-gap));
 }
 .elastic-choice .field-label:has(:disabled) {
   --gesture: disabled;
@@ -44,7 +46,7 @@
 }
 .elastic-indicator {
   display: grid;
-  width: var(--side);
+  width: var(--choice-width, var(--side));
   height: var(--side);
   margin-block-start: calc((1lh - var(--side)) / 2);
   scale: 1;
@@ -78,12 +80,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .elastic-indicator input { transition: background-color 140ms ease-out; }
-  .elastic-indicator { transition: scale 90ms ease-out; }
+  .elastic-indicator input { transition: background-color 140ms var(--choice-easing, ease-out); }
+  .elastic-indicator { transition: scale 90ms var(--choice-easing, ease-out); }
   .elastic-indicator[data-bounce] {
     /* Explicitly cancel any release transition still running underneath. */
     transition: none;
-    animation: elastic-bounce var(--elastic-duration) ease-in-out;
+    animation: elastic-bounce var(--elastic-duration) var(--elastic-easing);
   }
   .elastic-choice .field-label:is(:active, :has(input:active)):has(:enabled) .elastic-indicator {
     animation: none;
@@ -93,7 +95,7 @@
 @keyframes elastic-bounce {
   from { scale: var(--from-scale); }
   20% { scale: .76; }
-  58% { scale: 1.11; }
+  58% { scale: var(--elastic-peak); }
   to { scale: 1; }
 }
 @media (forced-colors: active) {

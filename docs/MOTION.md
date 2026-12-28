@@ -29,6 +29,10 @@ Al cambio di focus interrompi il vecchio impulso. Se si attiva la riduzione del 
 
 28 dicembre 2026 · Il cerchio usa la stessa pressione e lo stesso rimbalzo della [Checkbox](#checkbox-elastica). Solo la nuova scelta rimbalza. Mentre il nucleo precedente si contrae, il nuovo si espande elasticamente fino a metà diametro. Un cambio rapido interrompe il rimbalzo uscente e inverte la transizione dei nuclei dal valore visibile. Etichette, righe e descrizioni rimangono ferme. Nessun rimbalzo su montaggio, riconferma, disabilitazione o ripristino del movimento.
 
+### Switch Scatto
+
+28 dicembre 2026 · Stessa pressione al 91% e stesso assestamento elastico di Checkbox e Radio Button. Nello Switch la corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms raggiungono il picco al 58% del tempo e rientrano insieme con ease-in-out. Alla rapida inversione riparti dalla posizione visibile e proporziona il superamento alla corsa rimasta. Etichetta e descrizione restano ferme. Con movimento ridotto mostra subito posizione e orientamento finali anche cambiando preferenza durante lo scatto. Nessun replay al ripristino.
+
 ### Brace
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Presa nativa, indicatore e scia, sia neutra sia percorsa, passano insieme da 3 a 6 px (un quarto e metà di Spacing 12). Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.
