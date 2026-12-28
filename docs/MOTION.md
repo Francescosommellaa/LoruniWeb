@@ -11,6 +11,24 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
+### Button nello Studio
+
+Il passaggio solleva il comando e accompagna l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Un passaggio di luce attraversa la sottolineatura stessa, senza aggiungere un secondo tratto.
+
+Nel collaudo del 27 dicembre 2026 il titolare ha chiesto le stesse correnti della tenuta anche al passaggio. Il fronte accelera e rallenta con `ease-in-out` in entrambi i versi. L’uscita ripercorre le pieghe verso il centro, anche quando si inverte il gesto a metà. A espansione completa il colore resta uniforme e fermo.
+
+Lo stesso giorno il titolare ha precisato che il passaggio deve evocare il fumo già percepibile al clic. Le scie si arrotolano e si dissolvono anche all’interno del fronte mentre raggiunge i bordi. Un clic breve durante il passaggio o un’altra pressione durante il rilascio riparte dalla forma visibile. Ogni attivazione resta immediata, senza accodare animazioni o lasciare un secondo cambio di fondo dopo il gesto.
+
+Il 27 dicembre 2026 il titolare ha precisato che la pressione fa riemergere il fondo a riposo, anche se trasparente. Se il gesto continua, l’espansione si ferma al 60% della larghezza e il profilo oscilla solo per la durata della pressione. Al rilascio prosegue fino ai bordi. Il clic breve completa lo stesso gesto e non ritarda l’azione. L’uscita anticipata annulla la conferma. L’area attiva deve includere il punto di partenza del gesto.
+
+In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e direzioni differenti, senza ripartire insieme. Il movimento si ferma al rilascio o all’annullamento. I campioni Active sono fermi finché non vengono premuti. Per tutte le varianti verificare che la pressione riporti il controllo sulla superficie mantenendo centrati testo e icona. Link conserva una sola sottolineatura.
+
+Il 28 dicembre 2026 il titolare ha precisato la sequenza dopo un esito confermato. L’onda del clic raggiunge i bordi e il fondo resta nel colore di riposo finché la spunta è visibile. Ignorare le attivazioni successive senza riavviare la conferma. Solo quando riappare il contenuto, se il puntatore è ancora sul pulsante, far riaffiorare l’hover dal centro senza uno stacco uniforme. Se il puntatore è uscito o il gesto era un tocco senza hover, lasciare il fondo a riposo.
+
+Durante Loading si muove soltanto lo shaker da cocktail. Due scosse diagonali con una lieve rotazione del polso, poi una pausa. Al termine del caricamento rimuovere lo shaker. Con movimento ridotto conservare la sagoma ferma anche al cambio di preferenza durante il gesto.
+
+Nello Studio la spunta conferma il completamento del passaggio simulato in anteprima o la registrazione di una prova nella matrice. Il semplice confronto delle taglie e il ripristino delle proprietà non mostrano spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
+
 ### Home e pagine del sito
 
 La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
