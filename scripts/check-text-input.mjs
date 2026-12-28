@@ -44,7 +44,7 @@ try {
         [tel, 'tel', 40], [url, 'url', 40], [search, 'search', 32]]) {
         assert.equal(await field.getAttribute('type'), type)
         assert.equal((await field.boundingBox()).height, size)
-        assert.equal(await style(field, 'border-radius'), '8px')
+        assert.equal(await style(field, 'border-radius'), size === 32 ? '8px' : '12px')
         assert.match(await style(field, 'font-family'), /Arimo/)
         if (!touch) {
           await field.hover()
