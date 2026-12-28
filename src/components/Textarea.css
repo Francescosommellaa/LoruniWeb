@@ -1,6 +1,6 @@
 .loruni-textarea {
   --textarea-frame: calc(var(--dimensions-spacing-20) + 2 * var(--dimensions-border-default));
-  --brace-corner: calc(var(--dimensions-radius-m) - var(--dimensions-border-default));
+  --brace-corner: var(--control-inner-radius);
   display: block;
   width: 100%;
   min-width: 0;
@@ -14,7 +14,6 @@
   appearance: none;
   padding: calc(var(--dimensions-spacing-20) / 2) var(--dimensions-spacing-12);
   border: var(--dimensions-border-default) solid var(--field-status, transparent);
-  border-radius: var(--dimensions-radius-m);
   background: var(--field-fill);
   font: var(--font-ui-body-m);
   color: var(--field-ink);

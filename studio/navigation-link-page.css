@@ -23,7 +23,7 @@
   font: var(--font-ui-label-m);
 }
 .navigation-preview section:last-child {
-  border-radius: inherit;
+  border-radius: 0 var(--radius-card-inner) var(--radius-card-inner) 0;
   background: radial-gradient(var(--line) var(--dimensions-border-default), transparent var(--dimensions-border-default))
     center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
 }
@@ -77,6 +77,7 @@
 }
 @media (max-width: 48rem) {
   .navigation-preview { grid-template-columns: minmax(0, 1fr); }
+  .navigation-preview section:last-child { border-radius: 0 0 var(--radius-card-inner) var(--radius-card-inner); }
 }
 @media (width > 24rem) {
   .component-guide.navigation-guide dl div { grid-template-columns: calc(var(--dimensions-spacing-64) * 2) minmax(0, 1fr); }

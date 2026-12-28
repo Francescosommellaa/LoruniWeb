@@ -274,19 +274,21 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
     inset: calc(100% - var(--dimensions-spacing-8)) var(--page-gutter) auto;
     background: var(--colori-semantici-brand-dominant);
     border: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-light) 18%, transparent);
-    padding: var(--dimensions-spacing-16);
+    --menu-inset: var(--dimensions-spacing-16);
+    --menu-radius: calc(var(--radius-touch) + var(--menu-inset) + var(--dimensions-border-default));
+    padding: var(--menu-inset);
     gap: var(--dimensions-spacing-8);
     flex-direction: column;
-    border-radius: var(--dimensions-radius-xl);
+    border-radius: var(--menu-radius);
     box-shadow: var(--effect-shadow-high);
-    clip-path: inset(0 round var(--dimensions-radius-xl));
+    clip-path: inset(0 round var(--menu-radius));
   }
   .bar-indicator { display: none; }
   .bar-header nav[data-open=false] {
     visibility: hidden;
     pointer-events: none;
     interactivity: inert;
-    clip-path: inset(0 0 calc(100% - var(--dimensions-control-height-touch)) calc(100% - var(--dimensions-control-height-touch)) round var(--dimensions-spacing-24));
+    clip-path: inset(0 0 calc(100% - var(--dimensions-control-height-touch)) calc(100% - var(--dimensions-control-height-touch)) round var(--dimensions-radius-2xl));
     transform: translateY(calc(var(--dimensions-spacing-8) - var(--header-inset) - var(--dimensions-control-height-touch)));
   }
   @media (prefers-reduced-motion: no-preference) {

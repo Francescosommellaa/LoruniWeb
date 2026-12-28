@@ -45,7 +45,7 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### Link nello Studio
 
-28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Il raggio di Link riprende Radius M di Button anche con il contorno Impulso Soft.
+28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Il raggio di Link resta Radius M anche con il contorno Impulso Soft.
 
 ### NavigationLink
 

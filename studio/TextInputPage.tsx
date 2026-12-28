@@ -61,7 +61,7 @@ export function TextInputPage() {
       <dt>Size</dt>
       <dd>Small (32 px) per Cerca, Medium (40 px) per Telefono e Sito web, Large (48 px) per gli altri esempi. Large è la misura predefinita per i moduli pubblici.</dd>
       <dt>Superficie</dt>
-      <dd>Con surface scegli light o dark. Il fondo neutro segue il tema. Testo in Arimo, angoli di 8 px e spazio laterale di 12 px.</dd>
+      <dd>Con surface scegli light o dark. Il fondo neutro segue il tema. Testo in Arimo e spazio laterale di 12 px. Il raggio è di 8 px per Small e 12 px per Medium e Large.</dd>
       <dt>Field</dt>
       <dd>La label resta visibile anche quando il placeholder scompare. Premi l’etichetta per entrare nel campo. Field collega helperText e messaggio al controllo tramite id e comunica required al browser.</dd>
       <dt>Icone</dt>
