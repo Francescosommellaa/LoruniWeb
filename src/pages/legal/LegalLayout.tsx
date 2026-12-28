@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Brand } from '../../components/Brand'
+import { Scia } from '../../components/Scia'
 import { SiteFooter } from '../../components/SiteFooter'
 import { preparePage } from '../../lib/prepare-page'
 import { legalConfig, legalPagesAreComplete, type LegalDocument } from '../../lib/legal-config'
@@ -23,7 +24,7 @@ export function LegalLayout({ document, sections }: { document: LegalDocument; s
         <a className="brand-home" href="/" aria-label="Loruni — pagina iniziale">
           <Brand variant="wordmark" decorative className="header-brand" />
         </a>
-        <a className="legal-home" href="/">Torna al sito</a>
+        <a className="legal-home" href="/"><Scia underlined>Torna al sito</Scia></a>
       </header>
       <main id="main" className="legal-main" tabIndex={-1}>
         <div className="legal-heading">

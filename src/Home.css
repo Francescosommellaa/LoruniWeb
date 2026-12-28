@@ -156,7 +156,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   width: fit-content;
   min-height: var(--dimensions-control-height-touch);
   gap: var(--dimensions-spacing-20);
-  border-bottom: var(--dimensions-border-default) solid;
 }
 
 .loruni-bar #bar,

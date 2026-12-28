@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
+import { Scia } from '../src/components/Scia'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
 import { ButtonPage } from './ButtonPage'
@@ -131,7 +132,7 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
         <h1 id="titolo">{topic.title}</h1>
         <p className="lead">{topic.intro}</p>
         <topic.content />
-        <a className="next" href={link(next.id)} {...prepare(next.id)}>{next.title} <ArrowRight /></a>
+        <a className="next" href={link(next.id)} {...prepare(next.id)}><Scia>{next.title}</Scia> <ArrowRight /></a>
       </article>
     </div>
   )
@@ -142,11 +143,11 @@ function Components() {
     <article className="components">
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
-      <a className="next" href="#componenti/button">Button <ArrowRight /></a>
-      <a className="next" href="#componenti/cursor" {...prepare('cursor')}>Cursor &amp; Smoke Effect <ArrowRight /></a>
+      <a className="next" href="#componenti/button"><Scia>Button</Scia> <ArrowRight /></a>
+      <a className="next" href="#componenti/cursor" {...prepare('cursor')}><Scia>Cursor &amp; Smoke Effect</Scia> <ArrowRight /></a>
       <h2>Fondamenti correlati</h2>
       {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
-        <a className="next" key={id} href={link(id)}>{title} <ArrowRight /></a>
+        <a className="next" key={id} href={link(id)}><Scia>{title}</Scia> <ArrowRight /></a>
       )}
     </article>
   )

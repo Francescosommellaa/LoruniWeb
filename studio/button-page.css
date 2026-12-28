@@ -8,7 +8,7 @@
   color: var(--action);
   font: var(--font-ui-label-m);
 }
-.button-back:hover { text-decoration: underline; }
+.button-back:not(:has(> .scia)):hover { text-decoration: underline; }
 .button-page .lead { max-width: none; }
 .button-lab {
   display: grid;

@@ -26,7 +26,9 @@ Nella barra di navigazione il selettore Studio offre due collegamenti. Studio to
 
 In `#componenti/button` la preview e i confronti importano lo stesso Button. Gli stati visivi fissati per confronto non spostano il focus. Le attivazioni aggiornano solo la pagina corrente. Dopo la build eseguire `node scripts/check-button.mjs <percorso-playwright>` con Chrome installato. Aggiungere `https://studio.loruni.it/` come ultimo argomento per ripetere sul deploy.
 
-Per il movimento, la conferma e la sottolineatura di Link eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` e `node scripts/check-button-surface.mjs <percorso-playwright>` con la stessa opzione per il deploy. `node scripts/check-button-wave.mjs <percorso-playwright>` confronta il centro e i bordi nei fotogrammi di passaggio, tenuta e rilascio.
+In `#fondamenti/movimento` prova Scia sui due link, su chiaro e su scuro. Dopo entrambe le build esegui `node scripts/check-scia.mjs <percorso-playwright>` in locale. Verifica i pixel della linea e della sfocatura, il ritorno, le inversioni, il focus, il primo tocco e la posizione delle copertine e dei controlli della landing.
+
+Per la posizione nelle cinque varianti, la conferma e la sottolineatura di Link eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` e `node scripts/check-button-surface.mjs <percorso-playwright>` con la stessa opzione per il deploy. `node scripts/check-button-wave.mjs <percorso-playwright>` confronta il centro e i bordi nei fotogrammi di passaggio, tenuta e rilascio.
 
 `node scripts/check-button-active.mjs <percorso-playwright>` confronta il movimento interno durante la tenuta, gli Active delle cinque varianti e la pressione reale anche con movimento ridotto. Accetta lo stesso URL opzionale.
 

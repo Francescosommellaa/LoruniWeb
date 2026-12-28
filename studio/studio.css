@@ -417,6 +417,24 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 .marks:is(.vertical, .badge, .icon, .outline) img { width: min(50%, 7rem); }
 .motion-study { aspect-ratio: 3 / 1; }
 .motion-study .trail { width: 16%; }
+.scia-study {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin-block: var(--gap);
+  border: var(--rule);
+  border-radius: var(--edge);
+  overflow: hidden;
+}
+.scia-study a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dimensions-spacing-12);
+  padding: var(--dimensions-spacing-40) var(--dimensions-spacing-16);
+  font: var(--font-ui-heading-s);
+}
+.scia-study a + a { background: var(--ink); color: var(--paper); }
+.scia-study a:focus-visible { outline-color: currentColor; outline-offset: calc(-1 * var(--dimensions-spacing-8)); }
 
 @media (hover: hover) {
   .switcher button:hover, #destinations a:hover { background: var(--veil); }
@@ -455,11 +473,10 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
     animation: sweep 320ms ease-in-out;
   }
   .motion-study .trail { animation: dash 470ms ease-in-out; }
-  .gallery a .cover, a svg, .action { transition: transform 220ms ease-in-out; }
+  a svg, .action { transition: transform 220ms ease-in-out; }
   .action:active { transform: scale(.98); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .gallery a:hover .cover { transform: translateY(-4px); }
   .gallery a:hover > span svg { transform: translate(2px, -2px); }
   :is(.next, .action):hover svg { transform: translateX(4px); }
   .gallery a:hover .trail { animation: dash 400ms ease-in-out; }
@@ -511,7 +528,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .indicator.moving, .gallery a .cover, a svg, .action, #destinations, #destinations a, .switcher button svg { transition: none; }
+  .indicator.moving, a svg, .action, #destinations, #destinations a, .switcher button svg { transition: none; }
 }
 @keyframes sweep {
   from { transform: scaleX(1.32); }

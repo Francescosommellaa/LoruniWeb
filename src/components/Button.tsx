@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type ReactElement, type Ref } from 'react'
 import { Check } from 'lucide-react'
 import { buttonLiquid } from './button-liquid'
+import { Scia } from './Scia'
 import './Button.css'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
@@ -19,11 +20,12 @@ export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'ar
   confirmed?: boolean
 }
 
-function ButtonFace({ icon, iconPosition, children, wave, surface }: {
+function ButtonFace({ icon, iconPosition, children, wave, surface, link }: {
   icon?: ReactElement
   iconPosition?: Content['iconPosition']
   children?: string
   wave: boolean
+  link?: boolean
   surface?: Ref<HTMLSpanElement>
 }) {
   const glyph = icon && <span className="button-glyph" aria-hidden="true">{icon}</span>
@@ -33,7 +35,9 @@ function ButtonFace({ icon, iconPosition, children, wave, surface }: {
     </span>}
     <span className="button-content">
       {iconPosition !== 'end' && glyph}
-      {iconPosition !== 'only' && <span className="button-label">{children}</span>}
+      {iconPosition !== 'only' && (link && children
+        ? <Scia className="button-label" underlined>{children}</Scia>
+        : <span className="button-label">{children}</span>)}
       {iconPosition === 'end' && glyph}
     </span>
   </>
@@ -142,7 +146,7 @@ export function Button({
         onClick?.(event)
       }}
     >
-      <ButtonFace icon={icon} iconPosition={iconPosition} wave={wave} surface={surface}>{children}</ButtonFace>
+      <ButtonFace icon={icon} iconPosition={iconPosition} wave={wave} link={variant === 'link'} surface={surface}>{children}</ButtonFace>
       {loading && (
         <svg className="button-shaker" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

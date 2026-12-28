@@ -1,4 +1,6 @@
 import { Brand } from '../src/components/Brand'
+import { Scia } from '../src/components/Scia'
+import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
 import { pixels, value } from './token-values'
 
@@ -157,6 +159,13 @@ export function Motion() {
   return (
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
+      <h2>Scia</h2>
+      <p>Passa sui link o raggiungili con Tab. La linea Vermilion si disegna da sinistra a destra. La sfocatura segue la punta e svanisce. Prova a uscire e rientrare a metà del gesto.</p>
+      <div className="scia-study">
+        <a href="#fondamenti/colori"><Scia>Colori del marchio</Scia> <ArrowRight aria-hidden="true" /></a>
+        <a href="#componenti/button"><Scia>Varianti di Button</Scia> <ArrowRight aria-hidden="true" /></a>
+      </div>
+      <p>Il testo e il pulsante restano fermi. Con il movimento ridotto la linea appare subito, senza sfocatura.</p>
       <h2>Un gesto per ogni anteprima</h2>
       <p>Ogni gesto accelera e rallenta gradualmente. Il bianco guida i colori e rimane in primo piano anche quando gli altri cerchi si fermano. Le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>
       <p>Un blocco si divide per mostrare gli spazi. Dal quadrato più grande si aprono a ventaglio quelli più piccoli. La luce segue i bordi dal basso lungo la curva. Le ombre separano due superfici.</p>

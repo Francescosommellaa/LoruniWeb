@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
+import { Scia } from '../src/components/Scia'
 import { pixels } from './token-values'
 import './button-page.css'
 
@@ -184,7 +185,7 @@ export function ButtonPage() {
 
   return (
     <article className="components button-page" ref={article}>
-      <a className="button-back" href="#componenti"><ArrowLeft /> Componenti</a>
+      <a className="button-back" href="#componenti"><ArrowLeft /> <Scia>Componenti</Scia></a>
       <h1 id="titolo">Button</h1>
       <p className="lead">Passa sul pulsante, tieni premuto e rilascia. Con la tastiera usa la barra spaziatrice.</p>
       <Playground />
@@ -195,13 +196,14 @@ export function ButtonPage() {
       </dl>
       <h2>Testo e interazione</h2>
       <ul>
+        <li>Il pulsante resta fermo al passaggio. Scegli Link per provare Scia sulla linea sotto il testo. Anche con il focus da tastiera la linea diventa Vermilion.</li>
         <li>Inizia con un verbo che descrive il risultato. Per la sola icona assegna un nome accessibile, come «Foto successiva».</li>
         <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
         <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu o cambiare pagina basta il risultato visibile.</li>
         <li>Finché la spunta è visibile, il pulsante ignora altri clic, tocchi e invii da tastiera. In questa anteprima torna disponibile dopo 900 ms.</li>
         <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra uno shaker e blocca un secondo invio.</li>
       </ul>
-      <a className="next" href="#fondamenti/dimensioni">Dimensioni dei controlli <ArrowRight /></a>
+      <a className="next" href="#fondamenti/dimensioni"><Scia>Dimensioni dei controlli</Scia> <ArrowRight /></a>
     </article>
   )
 }

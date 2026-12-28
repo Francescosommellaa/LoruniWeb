@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { Button, ButtonAnchor } from './components/Button'
+import { Scia } from './components/Scia'
 import { Cursor } from './components/cursor/Cursor'
 import { SmokeEffect } from './components/cursor/SmokeEffect'
 import { SiteFooter } from './components/SiteFooter'
@@ -225,7 +226,7 @@ export default function Home() {
               </div>
             </div>
             <div className="bar-bottom">
-              <a className="bar-scroll" href="#bar"><ArrowDown /> Scorri</a>
+              <a className="bar-scroll" href="#bar"><ArrowDown /> <Scia>Scorri</Scia></a>
               <Gallery />
             </div>
           </div>
@@ -239,7 +240,7 @@ export default function Home() {
                 Ci piace misurare un cocktail al millilitro e perdere il conto delle ore a chiacchierare.
                 Che tu sappia già cosa bere o abbia solo voglia di sederti, da Loruni c’è posto per te.
               </p>
-              <a className="bar-link" href="#cocktail">Scegli il tuo gusto <ArrowDown /></a>
+              <a className="bar-link" href="#cocktail"><Scia underlined>Scegli il tuo gusto</Scia> <ArrowDown /></a>
             </div>
           </section>
           <Cocktails />
@@ -248,7 +249,7 @@ export default function Home() {
             <Brand tone="paper" variant="icon" decorative />
             <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
             <a className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`}>
-              {legalConfig.controller.privacyEmail} <ArrowUpRight />
+              <Scia underlined>{legalConfig.controller.privacyEmail}</Scia> <ArrowUpRight />
             </a>
             <ButtonAnchor className="bar-top" href="#inizio" aria-label="Torna in alto"
               variant="secondary" icon={<ArrowUp />} iconPosition="only" />

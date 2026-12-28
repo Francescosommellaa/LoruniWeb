@@ -1,0 +1,51 @@
+@property --scia-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.scia {
+  position: relative;
+  display: inline-block;
+  --scia-progress: var(--scia-target, 0);
+  /* Explicitly cancel an in-flight transition on a live preference change. */
+  transition: none;
+}
+.scia[data-underlined] { --scia-rest: currentColor; }
+.scia::after, .scia::before {
+  position: absolute;
+  pointer-events: none;
+  bottom: 0;
+}
+/* A single track, including on links with a permanent underline. */
+.scia::after {
+  content: "";
+  inset-inline: 0;
+  height: var(--dimensions-border-default);
+  background: linear-gradient(to right, var(--colori-semantici-brand-accent) 50%, var(--scia-rest, transparent) 50%);
+  /* Let the seam clear both edges even when the text spans fractional pixels. */
+  background-size: calc(200% + var(--dimensions-spacing-4)) 100%;
+  background-repeat: no-repeat;
+  background-position-x: calc((1 - var(--scia-progress)) * 100%);
+}
+a:focus-visible > .scia { --scia-progress: 1; }
+@media (hover: hover) {
+  a:hover > .scia { --scia-progress: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .scia { transition: --scia-progress 320ms ease-in-out; }
+  /* The same reversible progress drives the leading edge and its fading trail. */
+  .scia::before {
+    content: "";
+    right: calc((1 - var(--scia-progress)) * 100%);
+    width: min(var(--dimensions-spacing-40), calc(var(--scia-progress) * 100%));
+    height: var(--dimensions-spacing-4);
+    transform: translateY(35%);
+    background: linear-gradient(to right, transparent, var(--colori-semantici-brand-accent));
+    filter: blur(var(--dimensions-spacing-2));
+    opacity: clamp(0, min(var(--scia-progress) * 4, (1 - var(--scia-progress)) * 4), 1);
+  }
+}
+@media (forced-colors: active) {
+  .scia::after { background: currentColor; }
+}
