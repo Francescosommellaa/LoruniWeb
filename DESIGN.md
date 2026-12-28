@@ -32,6 +32,7 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 - Nella stessa sessione il titolare ha chiesto un movimento meno regolare, con il liquido che si ripiega su se stesso. In Active il contenuto resta centrato nelle cinque varianti. La matrice e il configuratore mostrano un fotogramma della pressione a riposo.
 - Focus visibile da tastiera. Disabled è nativo. Loading mantiene nome, ingombro e focus e blocca nuove attivazioni. Il tipo predefinito è button. Usa `confirmed` solo dopo un esito positivo noto all’interfaccia. Il clic da solo non dimostra l’esito di un’operazione.
 - Il 28 dicembre 2026 il titolare ha confermato il blocco del singolo comando mentre mostra la spunta. Conserva nome e focus. Riattiva il comando quando termina la conferma, che nello Studio dura 900 ms. I comandi senza conferma restano ripetibili.
+- In Loading il titolare ha scelto uno shaker da cocktail. Occupa lo stesso spazio dell’icona della taglia corrente e usa il colore del testo. Resta decorativo e il pulsante conserva il proprio nome.
 
 ## Logo
 

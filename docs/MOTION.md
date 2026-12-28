@@ -25,6 +25,8 @@ In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e 
 
 Il 28 dicembre 2026 il titolare ha precisato la sequenza dopo un esito confermato. L’onda del clic raggiunge i bordi e il fondo resta nel colore di riposo finché la spunta è visibile. Ignorare le attivazioni successive senza riavviare la conferma. Solo quando riappare il contenuto, se il puntatore è ancora sul pulsante, far riaffiorare l’hover dal centro senza uno stacco uniforme. Se il puntatore è uscito o il gesto era un tocco senza hover, lasciare il fondo a riposo.
 
+Durante Loading si muove soltanto lo shaker da cocktail. Due scosse diagonali con una lieve rotazione del polso, poi una pausa. Al termine del caricamento rimuovere lo shaker. Con movimento ridotto conservare la sagoma ferma anche al cambio di preferenza durante il gesto.
+
 Nello Studio la spunta conferma il completamento del passaggio simulato in anteprima o la registrazione di una prova nella matrice. Il semplice confronto delle taglie e il ripristino delle proprietà non mostrano spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 
 ### Home e pagine del sito
