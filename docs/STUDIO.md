@@ -30,6 +30,8 @@ Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwrigh
 
 ## Select
 
+Con il mouse passa sulle voci, sulle icone e sulla spunta. Verifica Hover e Press di Cursor e il cursore Disabled su Negroni. In Ingredienti trascina la presa di Brace fino in fondo e risali. La presa si allarga verso l’interno senza spostare le opzioni. Esegui `node scripts/check-select-pointer.mjs <percorso-playwright>` con le barre native visibili. Il comando controlla anche i pixel di indicatore e traccia sui due fondi. Aggiungi l’URL con barra finale per verificare lo Studio pubblicato.
+
 Apri `#componenti/select` dopo Textarea. Confronta Sospesa su entrambi i fondi. Prova Verifica senza Cocktail, scegli una voce, riapri e passa dalla voce selezionata a una diversa. Controlla la spunta durante la pressione, annulla con Esc, cancella e ripristina. Cambia il bicchiere per risolvere l’errore. Alterna caricamento e opzioni di Distillato. In Ingredienti prova una voce lunga, poi apri vicino al margine inferiore e cambia la dimensione della finestra.
 
 Dopo `pnpm studio:deploy` esegui `node scripts/check-select.mjs <percorso-playwright>` con Chrome. Per la versione pubblicata aggiungi l’URL dello Studio con barra finale. A 1440, 390 e 320 px il controllo confronta superficie, ombra e selezione con Studio/Sito web, verifica gruppi, tastiera, modulo, scroll e riduzione del movimento. A 390 px verifica anche i fotogrammi iniziale e finale di un menu più largo del campo. Il tocco è emulato. Prova separatamente lettore di schermo e dispositivo fisico.

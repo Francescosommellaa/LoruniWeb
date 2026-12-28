@@ -8,7 +8,7 @@
     --gesture: image;
     cursor: var(--cursor-image), auto;
   }
-  [data-cursor] :is(button:enabled, [role="button"], summary, select, input[type="checkbox"], label[for], :where(label:has(input[type="checkbox"]))) {
+  [data-cursor] :is(button:enabled, [role="button"], [role="option"], summary, select, input[type="checkbox"], label[for], :where(label:has(input[type="checkbox"]))) {
     --gesture: button;
     cursor: var(--cursor-hover), pointer;
   }
@@ -22,11 +22,12 @@
     --gesture: drag;
     cursor: var(--cursor-drag), grab;
   }
-  [data-cursor] :is(button, a[href], [data-card]) :is(img, svg, [role="img"]) {
+  [data-cursor] :is(button, a[href], [data-card], [role="option"]) :is(img, svg, [role="img"]) {
     --gesture: inherit;
     cursor: inherit;
   }
   [data-cursor]:active, [data-cursor] [data-image]:active { --gesture: press; cursor: var(--cursor-press), auto; }
+  [data-cursor] [role="option"]:not([aria-disabled="true"]):active,
   [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, textarea, select, [draggable="true"]):active {
     --gesture: press;
     cursor: var(--cursor-press), pointer;

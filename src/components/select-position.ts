@@ -22,6 +22,7 @@ function placeSelect(trigger: HTMLElement, menu: HTMLElement) {
   const up = below < menu.scrollHeight && above > below
   menu.style.setProperty('--available', Math.max(0, up ? above : below) + 'px')
   const box = menu.offsetWidth
+  if (menu.classList.contains('brace')) menu.toggleAttribute('data-scrollable', box > menu.clientWidth)
   const left = Math.max(x + gap, Math.min(field.left, x + width - gap - box))
   menu.style.left = left + 'px'
   menu.style.top = (up ? field.top - gap - menu.offsetHeight : field.bottom + gap) + 'px'
