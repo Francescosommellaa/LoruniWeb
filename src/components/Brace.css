@@ -29,10 +29,10 @@
   }
   @supports selector(::-webkit-scrollbar) {
     :where(html, .brace) {
-      --brace-inset: var(--dimensions-spacing-2);
-      --brace-gutter: round(nearest, var(--dimensions-spacing-8) - 2 * var(--brace-inset), var(--dimensions-border-default));
-      --brace-rail: calc(var(--brace-gutter) * 3 / 4);
-      --brace-space: calc(var(--dimensions-spacing-8) - var(--brace-gutter));
+      --brace-expanded: calc(var(--dimensions-spacing-12) / 2);
+      --brace-inset: calc(var(--brace-expanded) / 4);
+      --brace-gutter: round(nearest, var(--brace-expanded) - 2 * var(--brace-inset), var(--dimensions-border-default));
+      --brace-space: calc(var(--brace-expanded) - var(--brace-gutter));
       transition: none;
     }
     /* Chromium can paint the viewport scrollbar from body. Keep the
@@ -53,15 +53,12 @@
       height: var(--brace-gutter);
       background: var(--brace-paper);
     }
+    /* Shorten the native track, including its drag range, at rounded ends. */
+    .brace::-webkit-scrollbar { background: transparent; }
+    .brace::-webkit-scrollbar-track:vertical { margin-block: var(--brace-corner, 0px); }
+    .brace::-webkit-scrollbar-track:horizontal { margin-inline: var(--brace-corner, 0px); }
     :where(html, body, .brace)::-webkit-scrollbar-track-piece {
-      border: 0 solid transparent;
-      background: var(--brace-neutral) padding-box;
-    }
-    :where(html, body, .brace)::-webkit-scrollbar-track-piece:vertical {
-      border-left-width: calc(var(--brace-gutter) - var(--brace-rail));
-    }
-    :where(html, body, .brace)::-webkit-scrollbar-track-piece:horizontal {
-      border-top-width: calc(var(--brace-gutter) - var(--brace-rail));
+      background: var(--brace-neutral);
     }
     :where(html, body, .brace)::-webkit-scrollbar-track-piece:decrement { background-color: var(--brace-progress); }
     :where(html, body, .brace)::-webkit-scrollbar-thumb {

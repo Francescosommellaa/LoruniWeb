@@ -34,7 +34,14 @@
 .legal-definitions dt { font-weight: var(--typography-ui-label-m-font-weight); margin-top: var(--dimensions-spacing-24); }
 .legal-definitions dd { margin: var(--dimensions-spacing-8) 0 var(--dimensions-spacing-16); }
 .legal-preferences { min-height: var(--dimensions-control-height-touch); padding: var(--dimensions-spacing-12) var(--dimensions-spacing-16); border: var(--dimensions-border-default) solid var(--colori-semantici-ui-action-primary); border-radius: var(--dimensions-radius-m); background: var(--colori-semantici-ui-action-primary); color: var(--colori-semantici-ui-text-inverse); font: var(--font-ui-label-m); }
-.legal-table-scroll { max-width: 100%; overflow-x: auto; margin-block: var(--dimensions-spacing-24); border: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle); border-radius: var(--dimensions-radius-m); }
+.legal-table-scroll {
+  --brace-corner: var(--dimensions-radius-m);
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: var(--dimensions-spacing-24);
+  border: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle);
+  border-radius: var(--brace-corner);
+}
 .legal-table { border-collapse: collapse; width: 100%; min-width: 44rem; font: var(--font-ui-body-s); text-align: left; }
 .legal-table caption { text-align: left; padding: var(--dimensions-spacing-16); font-weight: var(--typography-ui-label-m-font-weight); }
 .legal-table th, .legal-table td { vertical-align: top; padding: var(--dimensions-spacing-16); border-top: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle); }

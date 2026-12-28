@@ -18,8 +18,9 @@
   border-color: var(--ink);
 }
 .brace-study .brace {
+  --brace-corner: calc(var(--edge) - var(--dimensions-spacing-8));
   max-height: 18rem;
-  border-radius: calc(var(--edge) - var(--dimensions-spacing-8));
+  border-radius: var(--brace-corner);
 }
 .brace-study .brace:focus-visible {
   outline: var(--dimensions-border-strong) solid currentColor;
