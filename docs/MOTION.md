@@ -41,6 +41,8 @@ Il 28 dicembre 2026 il titolare ha richiesto fumo bianco e semitrasparente che r
 
 Il 28 dicembre 2026, dopo la prova del fumo, il titolare ne ha confermato l’aspetto e ha limitato l’emissione al trascinamento con tasto principale premuto o dito sulla scena. Il solo passaggio, una pressione ferma e i comandi non generano fumo. Al rilascio o annullamento si esaurisce la scia esistente. Su touch mantenere il puntatore di sistema, lo zoom a due dita e lo scorrimento fuori dalla scena. Originale restituisce anche la scena allo scorrimento. Sul desktop alleggerire l’anello e ridurre i simboli mantenendo differenze fra gesti e rifrazione.
 
+Su richiesta del titolare del 28 dicembre 2026, mostrare nella pagina tutti i nove stati con brevi anteprime animate. Usare gli stessi SVG del cursore nativo ingranditi, associati a esempi visivi del gesto. Riprodurre una scena per volta su passaggio, attivazione da tastiera o tocco. Al termine ripristinare il fotogramma illustrativo. In movimento ridotto mostrare solo quel fotogramma.
+
 Con movimento ridotto o colori forzati escludere entrambi gli effetti. Verificare anche la variazione della preferenza durante il gesto, le inversioni e il rilascio fuori dal comando. La scena deve restare navigabile e il confronto Originale deve conservare le regolazioni.
 
 ### Home e pagine del sito

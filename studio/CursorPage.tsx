@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { Cursor } from './Cursor'
+import { CursorPreviews } from './CursorPreviews'
 import { SmokeEffect } from './SmokeEffect'
 import { usePointerEffects, useSmokeEffects } from './pointer-surface'
 import { SmokeArtwork } from './SmokeArtwork'
@@ -82,6 +83,7 @@ export function CursorPage() {
           <a href="#componenti/button">Button <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </Cursor>
+      <CursorPreviews />
     </article>
   )
 }

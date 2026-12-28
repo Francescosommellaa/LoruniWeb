@@ -14,8 +14,8 @@ import disabled from './cursor-disabled.svg?no-inline'
 import { track, usePointerEffects } from './pointer-surface'
 import './cursor.css'
 
-const assets = { rest, hover, press, text, image, card, link, drag, disabled }
-const cursors = Object.fromEntries(Object.entries(assets).map(([name, src]) =>
+export const cursorAssets = { rest, hover, press, text, image, card, link, drag, disabled }
+const cursors = Object.fromEntries(Object.entries(cursorAssets).map(([name, src]) =>
   [`--cursor-${name}`, `url("${src}") 16 16`])) as CSSProperties
 
 // Only refraction settles. The native hotspot never depends on a frame callback.
@@ -97,7 +97,7 @@ export function Cursor({ enabled, style, children, ...props }: ComponentProps<'d
   const available = usePointerEffects()
   const active = enabled && available
   if (active) {
-    for (const href of Object.values(assets)) preload(href, { as: 'image' })
+    for (const href of Object.values(cursorAssets)) preload(href, { as: 'image' })
   }
   return <div {...props} data-cursor={active || undefined} style={{ ...style, ...cursors }}>
     {children}
