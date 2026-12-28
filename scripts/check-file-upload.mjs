@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 
@@ -8,18 +9,104 @@ const server = await preview({
   root: 'studio', preview: { host: '127.0.0.1', port: 4296, strictPort: true }, logLevel: 'error',
 })
 
+const origin = 'http://127.0.0.1:4296'
+const assets = new Set()
+const marks = new Set()
+const number = String.raw`(?:\d+(?:\.\d+)?(?:e-\d+)?)`
+const pattern = text => text.split(/(?<= r=")[\d.]+(?=")/).map(RegExp.escape).join(number)
+let outline, restFrame
+for (const file of readdirSync('dist-studio/assets')) {
+  const match = /^cursor-(rest|hover|press|text|image|card|link|drag|disabled)-[\w-]+\.svg$/.exec(file)
+  if (!match) continue
+  const name = match[1]
+  const svg = readFileSync('src/components/cursor/cursor-' + name + '.svg', 'utf8')
+  assert.equal(readFileSync('dist-studio/assets/' + file, 'utf8'), svg)
+  assets.add(origin + '/assets/' + file)
+  const [, head, ring, mark] = svg.match(/^(<svg[^>]*>)\s*((?:<circle[^>]*\/>\s*){2})([\s\S]*)<\/svg>/)
+  if (name === 'rest') {
+    outline = RegExp.escape(head) + pattern(ring)
+    restFrame = head + ring + '<g opacity="1" transform="translate(16 16) scale(1) translate(-16 -16)">' + mark + '</g></svg>'
+  }
+  marks.add(mark.startsWith('<circle') ? pattern(mark) : RegExp.escape(mark.replaceAll('mark', name)))
+}
+assert.equal(assets.size, 9)
+// cursor-transition.ts varies only radii, opacity and scale. Never trust a blob URL or MIME alone.
+const group = '<g opacity="' + number + '" transform="translate\\(16 16\\) scale\\(' + number +
+  '\\) translate\\(-16 -16\\)">(?:' + [...marks].join('|') + ')</g>'
+const frame = new RegExp('^' + outline + '(?:' + group + '){1,9}</svg>$')
+
+function observeObjectURLs() {
+  const create = URL.createObjectURL
+  const records = []
+  URL.createObjectURL = function (blob) {
+    const url = create.call(URL, blob)
+    const candidate = blob instanceof Blob && !(blob instanceof File) &&
+      blob.type === 'image/svg+xml' && blob.size <= 16384
+    records.push({ url, content: candidate ? blob.text() : null })
+    return url
+  }
+  window.readObjectURLs = () => Promise.all(records.map(async ({ url, content }) => [url, await content]))
+}
+
+function checkNetwork(requests, records) {
+  const allowed = new Set(assets)
+  for (const [url, content] of records) {
+    assert.ok(url.startsWith('blob:' + origin + '/') && typeof content === 'string' && frame.test(content),
+      'URL di oggetto estraneo al Cursor')
+    allowed.add(url)
+  }
+  for (const { method, type, url } of requests) {
+    assert.ok(method === 'GET' && type === 'image' && allowed.has(url), 'Richiesta estranea al Cursor')
+  }
+}
+
+async function negativeCases() {
+  const [url] = assets
+  const image = { method: 'GET', type: 'image', url }
+  checkNetwork([image], [])
+  for (const change of [{ method: 'POST' }, { type: 'fetch' }, { url: url + '?file=1' },
+    { url: url.replace(origin, 'https://example.invalid') }, { url: origin + '/upload' },
+    { url: origin + '/assets/cursor-rest-falso.svg' }, { url: 'blob:' + origin + '/unknown' }]) {
+    assert.throws(() => checkNetwork([{ ...image, ...change }], []), /Richiesta estranea/)
+  }
+  const page = await browser.newPage()
+  await page.goto(origin)
+  await page.evaluate(observeObjectURLs)
+  const records = await page.evaluate(async drawing => {
+    const options = { type: 'image/svg+xml' }
+    URL.createObjectURL(new File(['<svg/>'], 'foto.svg', options))
+    URL.createObjectURL(new Blob(['<svg/>'], options))
+    // Even an exact copy of a Cursor frame must fail when it comes from a File.
+    URL.createObjectURL(new File([drawing], 'cursor.svg', options))
+    URL.createObjectURL(new Blob([drawing], options))
+    const result = await window.readObjectURLs()
+    for (const [url] of result) URL.revokeObjectURL(url)
+    return result
+  }, restFrame)
+  const valid = records.pop()
+  checkNetwork([{ ...image, url: valid[0] }], [valid])
+  assert.equal(records.length, 3)
+  for (const entry of records) {
+    assert.throws(() => checkNetwork([{ ...image, url: entry[0] }], [entry]), /URL di oggetto estraneo/)
+  }
+  await page.close()
+  console.log('PASS · richieste estranee, invii, File e blob non riconosciuti rifiutati')
+}
+
 async function check(width, height, surface) {
   const touch = width < 700
   const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch,
     reducedMotion: width === 320 ? 'reduce' : 'no-preference' })
   const errors = []
+  const requests = []
+  await page.addInitScript(observeObjectURLs)
   page.setDefaultTimeout(4000)
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   await page.goto('http://127.0.0.1:4296/#componenti/file-upload')
   await page.getByRole('heading', { name: 'File Upload', exact: true }).waitFor()
   await page.evaluate(() => document.fonts.ready)
-  page.on('request', r => errors.push(r.method() + ' ' + r.resourceType()))
+  page.on('request', r => requests.push({ method: r.method(), type: r.resourceType(), url: r.url() }))
   const demo = page.getByRole('region', { name: 'Fondo ' + surface })
   const control = mode => demo.locator('[data-upload="' + mode + '"]').first()
   const button = name => demo.getByRole('button', { name, exact: true })
@@ -93,12 +180,14 @@ async function check(width, height, surface) {
   assert.equal(await local.getByRole('button').count(), 1)
   assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth &&
     document.documentElement.scrollWidth <= innerWidth))
+  checkNetwork(requests, await page.evaluate(() => window.readObjectURLs()))
   assert.deepEqual(errors, [])
   await page.close()
   console.log('PASS', width, height, surface)
 }
 
 try {
+  await negativeCases()
   for (const [width, height] of [[1440,940], [390,844], [320,740]]) {
     for (const surface of ['chiaro', 'scuro']) await check(width, height, surface)
   }
