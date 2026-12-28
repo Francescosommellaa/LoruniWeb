@@ -19,7 +19,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
 a { color: inherit; text-underline-offset: 0.25em; }
 button:enabled { cursor: pointer; }
-::selection { background: var(--colori-semantici-ui-action-primary); color: var(--colori-semantici-ui-text-inverse); }
+.loruni-bar, .site-footer { --nebbia-surface: dark; }
+.loruni-bar #cocktail { --nebbia-surface: light; }
 :focus-visible { outline: var(--dimensions-border-strong) solid currentColor; outline-offset: var(--dimensions-spacing-4); }
 .skip-link {
   position: fixed;

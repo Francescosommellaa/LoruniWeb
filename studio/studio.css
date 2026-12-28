@@ -435,6 +435,23 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
 }
 .scia-study a + a { background: var(--ink); color: var(--paper); }
 .scia-study a:focus-visible { outline-color: currentColor; outline-offset: calc(-1 * var(--dimensions-spacing-8)); }
+.nebbia-study {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  margin-block: var(--gap);
+  border: var(--rule);
+  border-radius: var(--edge);
+  overflow: hidden;
+}
+.nebbia-study p {
+  padding: clamp(var(--gap), 4vw, var(--dimensions-spacing-48));
+  font: var(--font-ui-body-l);
+  color: var(--ink);
+}
+.nebbia-study p + p { color: var(--paper); background: var(--ink); }
+.nebbia-study p + p, .scia-study a + a, .reader nav [aria-current], .hero, .tipografia {
+  --nebbia-surface: dark;
+}
 
 @media (hover: hover) {
   .switcher button:hover, #destinations a:hover { background: var(--veil); }

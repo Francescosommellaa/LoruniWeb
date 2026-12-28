@@ -166,6 +166,13 @@ export function Motion() {
         <a href="#componenti/button"><Scia>Varianti di Button</Scia> <ArrowRight aria-hidden="true" /></a>
       </div>
       <p>Il testo e il pulsante restano fermi. Con il movimento ridotto la linea appare subito, senza sfocatura.</p>
+      <h2>Nebbia</h2>
+      <p>Seleziona qualche parola e cambia direzione. La sfumatura segue il gesto e svanisce quando rilasci. Il velo Vermilion resta sul testo selezionato.</p>
+      <div className="nebbia-study">
+        <p>Entra la luce del pomeriggio. Sul bancone, la scorza di un’arancia si arriccia accanto al bicchiere.</p>
+        <p>Scende la sera. Un cubetto di ghiaccio si incrina e il suono si perde tra le voci del locale.</p>
+      </div>
+      <p>Su touch tieni premuta una parola, poi sposta le maniglie. Puoi copiare il testo come di consueto.</p>
       <h2>Un gesto per ogni anteprima</h2>
       <p>Ogni gesto accelera e rallenta gradualmente. Il bianco guida i colori e rimane in primo piano anche quando gli altri cerchi si fermano. Le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>
       <p>Un blocco si divide per mostrare gli spazi. Dal quadrato più grande si aprono a ventaglio quelli più piccoli. La luce segue i bordi dal basso lungo la curva. Le ombre separano due superfici.</p>

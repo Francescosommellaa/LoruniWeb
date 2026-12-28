@@ -28,6 +28,10 @@ In `#componenti/button` la preview e i confronti importano lo stesso Button. Gli
 
 In `#fondamenti/movimento` prova Scia sui due link, su chiaro e su scuro. Dopo entrambe le build esegui `node scripts/check-scia.mjs <percorso-playwright>` in locale. Verifica i pixel della linea e della sfocatura, il ritorno, le inversioni, il focus, il primo tocco e la posizione delle copertine e dei controlli della landing.
 
+Nella stessa pagina prova **Nebbia** sui due paragrafi. Trascina su più righe, torna oltre la prima parola e rilascia. Estendi la selezione con Maiusc e le frecce. Scorri fino a nasconderla e torna indietro. Verifica che il velo segua il testo e sparisca al cambio di pagina. In home prova separatamente il trascinamento su testo e sfondo.
+
+Dopo entrambe le build esegui `node scripts/check-nebbia.mjs <percorso-playwright>`. Aggiungi l’URL dello Studio per ripetere su Pages mantenendo locale la prova della home. Lo script copia una frase pubblica dell’anteprima e la incolla in una scheda vuota. Se la pressione prolungata non seleziona neppure un paragrafo HTML di controllo, segnala il gesto come non verificato e controlla separatamente resa e scorrimento. Su dispositivo fisico verifica anche le maniglie e il menu di copia.
+
 Per la posizione nelle cinque varianti, la conferma e la sottolineatura di Link eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` e `node scripts/check-button-surface.mjs <percorso-playwright>` con la stessa opzione per il deploy. `node scripts/check-button-wave.mjs <percorso-playwright>` confronta il centro e i bordi nei fotogrammi di passaggio, tenuta e rilascio.
 
 `node scripts/check-button-active.mjs <percorso-playwright>` confronta il movimento interno durante la tenuta, gli Active delle cinque varianti e la pressione reale anche con movimento ridotto. Accetta lo stesso URL opzionale.
