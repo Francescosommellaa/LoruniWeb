@@ -176,6 +176,7 @@ header nav a[aria-current] { color: var(--ink); }
   font: var(--font-ui-label-m);
 }
 .hero .hero-link[aria-disabled="true"] {
+  transform: none;
   background: var(--disabled-pale);
   color: var(--disabled-on-pale);
 }
@@ -558,7 +559,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   }
   .motion-study .trail { animation: dash 470ms ease-in-out; }
   a svg, .hero-link { transition: transform 220ms ease-in-out; }
-  .hero-link:where([href]):active { transform: scale(.98); }
+  .hero-link:active { transform: scale(.98); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .gallery a:where([href]):hover > span svg { transform: translate(2px, -2px); }
