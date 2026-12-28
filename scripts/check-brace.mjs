@@ -76,6 +76,19 @@ async function pixels(r, horizontal = false) {
       return true
     }
     const middle = Math.floor((first + last) / 2)
+    // Apart from the two outer caps, the thumb and rail must cover the
+    // entire strip. A border in the surface colour leaves wedges at the joins.
+    const inset = corner + Math.ceil(width / 2)
+    let gap = null
+    for (let y = inset; y < height - inset && !gap; y++) {
+      for (let x = 0; x < width; x++) {
+        const color = rgb(x, y).join()
+        if (color === '250,250,250' || color === '29,29,33') {
+          gap = { x, y, color }
+          break
+        }
+      }
+    }
     // At a round end both corners recede while the centre reaches the tip.
     // Compare with the solid rail to allow for antialiasing on either surface.
     const rounded = (tip, sample, direction) => {
@@ -86,6 +99,7 @@ async function pixels(r, horizontal = false) {
       return [0, width - 1].every(x => distance(x, tip) > centre && distance(x, inside) === 0)
     }
     return {
+      gap,
       roundStart: rounded(corner, start, 1),
       roundEnd: rounded(height - corner - 1, end, -1),
       first, last, thickness: Math.max(...rows), cap: rows[first],
@@ -97,6 +111,7 @@ async function pixels(r, horizontal = false) {
     }
   }, { bytes: Array.from(shot), horizontal, corner: r.corner })
   assert.ok(result.cornersClear, 'Traccia e indicatore fuori dagli angoli della cornice')
+  assert.equal(result.gap, null, 'Nessun pixel di fondo tra traccia e indicatore')
   assert.deepEqual(result.edge, [231, 69, 29], 'Indicatore a filo del bordo esterno')
   assert.deepEqual(result.edgeBefore, result.before, 'Traccia iniziale a filo')
   assert.deepEqual(result.edgeAfter, result.after, 'Traccia finale a filo')
