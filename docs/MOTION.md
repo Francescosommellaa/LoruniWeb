@@ -33,7 +33,9 @@ Nello Studio la spunta conferma il completamento del passaggio simulato in antep
 
 Il 28 dicembre 2026, dopo il confronto fra tre prove, il titolare ha chiesto di concentrarsi su una sola. Nello Studio resta Vortice. Piega la superficie e ruota mentre si dissolve. La scelta per il sito resta aperta.
 
-Il browser muove Cursor dal primo gesto. Il centro dei tre SVG di 32 px resta sul punto del mouse (16, 16). L’anello si apre sul comando e si stringe alla pressione. Lasciare sempre disponibile il puntatore di sistema fin dal caricamento delle immagini. Non nasconderlo e non sostituirlo con un elemento aggiornato da JavaScript.
+Il browser muove Cursor dal primo gesto. Il centro degli SVG di 32 px resta sul punto del mouse (16, 16). L’anello si apre sul comando e si stringe alla pressione. Lasciare sempre disponibile il puntatore di sistema fin dal caricamento delle immagini. Non nasconderlo e non sostituirlo con un elemento aggiornato da JavaScript.
+
+Il 28 dicembre 2026 il titolare ha richiesto una lente ottica dentro il cerchio. Deve piegare le linee della superficie e reagire al gesto anche con il fumo a zero. Il puntatore resta nativo. Riconoscere il controllo sotto il mouse anche quando si attraversano i suoi figli. Campo di testo, immagine, card, collegamento, pulsante, trascinamento e comando indisponibile richiedono segnali distinti. Preservare selezione, inserimento, focus, annullamento e azione originale. Fermare la lente all’uscita e quando si passa alla tastiera.
 
 SmokeEffect funziona anche con il puntatore di sistema. Un filtro SVG sullo sfondo campiona un’area limitata, deforma i colori già presenti e sfuma lungo il gesto. Il campo segue la velocità, si accorcia al cambio di direzione e si disperde verso l’alto quando il mouse si ferma. Motion aggiorna solo il campo attivo e interrompe il lavoro alla fine della dissolvenza. Sul Button la luce si ferma al fondo. Testi, icone, focus e onda mantengono il comportamento di Button.
 
