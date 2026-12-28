@@ -21,6 +21,12 @@ La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CS
 
 Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `className="type-brand-editorial-m"` (Instrument Serif corsivo). Gli stili `font` riusano i campi `typography`. Le grandezze scalabili sono in rem su base 16. Layout, ritaglio delle fotografie, velature di contrasto e movimento rimangono responsabilità del componente. Per i fondi usa ad esempio `background-image: var(--gradient-gradients-linear-1)`. Il radiale usa il centro CSS predefinito perché l’export non dà centro o assi e CSS non prevede una rotazione radiale.
 
+## Brace
+
+Il 28 dicembre 2026 il titolare ha scelto Brace per le barre di scorrimento. Il cursore arrotondato usa Brand Accent (Vermilion 500). La parte di traccia percorsa riprende lo stesso colore attenuato e quella ancora da percorrere resta neutra. L’intensità dipende dal fondo.
+
+Il sito e lo Studio condividono `src/components/Brace.css`. Per una regione interna usa `<Brace label="…" surface="dark">…</Brace>` da `src/components/Brace.tsx` e assegna alla regione un’altezza massima adatta al contenuto. Usa un nome che descriva il contenuto. Il fondo predefinito è chiaro. La classe `brace` permette di mantenere il markup delle aree già accessibili, come le tabelle scorrevoli. [Movimento](docs/MOTION.md#brace) descrive il gesto e le alternative native.
+
 ## Nebbia
 
 Il 28 dicembre 2026 il titolare ha scelto Nebbia per la selezione del testo nel sito e nello Studio. Il velo semitrasparente usa Brand Accent (Vermilion 500) ed è più intenso su fondo scuro. I bordi sono morbidi anche a riposo. I caratteri restano nitidi. La selezione, le maniglie touch e la copia appartengono al browser. Vedi [Movimento](docs/MOTION.md#nebbia).

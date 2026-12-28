@@ -1,0 +1,159 @@
+// Playwright hides native scrollbars by default. Exercise the browser's real track.
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const browser = await chromium.launch({ channel: 'chrome', ignoreDefaultArgs: ['--hide-scrollbars'] })
+const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port, strictPort: true }, logLevel: 'error' })
+const site = await serve('.', 4216)
+const studio = process.argv[3] ? null : await serve('studio', 4217)
+const url = (process.argv[3] || 'http://127.0.0.1:4217/') + '#componenti/brace'
+const errors = []
+const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
+page.on('pageerror', e => errors.push(e.message))
+page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
+
+const box = el => el.evaluate(node => {
+  const root = node === document.documentElement
+  const r = node.getBoundingClientRect()
+  return {
+    x: root ? 0 : r.left + node.clientLeft, y: root ? 0 : r.top + node.clientTop,
+    width: node.clientWidth, height: node.clientHeight, top: node.scrollTop, total: node.scrollHeight,
+    gutter: root ? innerWidth - node.clientWidth : node.offsetWidth - node.clientWidth - 2 * node.clientLeft,
+  }
+})
+
+async function pixels(r) {
+  const clip = { x: Math.round(r.x + r.width), y: Math.round(r.y), width: r.gutter, height: r.height }
+  const shot = await page.screenshot({ clip })
+  return page.evaluate(async bytes => {
+    const img = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
+    const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d')
+    ctx.drawImage(img, 0, 0)
+    const { data } = ctx.getImageData(0, 0, img.width, img.height)
+    const rgb = (x, y) => Array.from(data.slice((y * img.width + x) * 4, (y * img.width + x) * 4 + 3))
+    const rows = Array.from({ length: img.height }, (_, y) => Array.from({ length: img.width }, (_, x) =>
+      rgb(x, y).join() === '231,69,29').filter(Boolean).length)
+    const first = rows.findIndex(n => n > 0)
+    const last = rows.findLastIndex(n => n > 0)
+    return {
+      first, last, thickness: Math.max(...rows), cap: rows[first],
+      before: rgb(Math.floor(img.width / 2), 12), after: rgb(Math.floor(img.width / 2), img.height - 12),
+    }
+  }, Array.from(shot))
+}
+
+async function exercise(el, name) {
+  await page.mouse.move(20, 20)
+  await page.waitForTimeout(350)
+  const r = await box(el)
+  assert.ok(r.total > r.height && r.top === 0)
+  assert.equal(r.gutter, 16, name + ' fascia stabile')
+  const rest = await pixels(r)
+  assert.equal(rest.thickness, 4)
+  assert.ok(rest.first >= 0 && rest.first < 10 && rest.cap < rest.thickness)
+  const x = r.x + r.width + r.gutter / 2
+  const y = Math.round(r.y + (rest.first + rest.last) / 2)
+  await page.mouse.move(x, y)
+  const mid = await el.evaluate(node => {
+    const a = node.getAnimations().find(a => a.transitionProperty === '--brace-inset')
+    if (!a) return null
+    a.pause()
+    a.currentTime = Number(a.effect.getTiming().duration) / 2
+    return parseFloat(getComputedStyle(node).getPropertyValue('--brace-inset'))
+  })
+  assert.ok(mid > 0 && mid < 2, name + ' spessore intermedio')
+  assert.equal((await pixels(r)).thickness, 6)
+  await el.evaluate(node => node.getAnimations().filter(a => a.transitionProperty === '--brace-inset').forEach(a => a.finish()))
+  assert.equal((await pixels(r)).thickness, 8)
+  assert.deepEqual(await box(el), r)
+  await page.mouse.down()
+  const distance = Math.round((r.height - r.height ** 2 / r.total) / 2)
+  await page.mouse.move(x - 28, y + distance, { steps: 8 })
+  await page.waitForTimeout(250)
+  const halfway = await box(el)
+  const fraction = halfway.top / (r.total - r.height)
+  assert.ok(Math.abs(fraction - 0.5) < 0.025, name + ' precisione a metà')
+  assert.equal(halfway.width, r.width)
+  const drag = await pixels(r)
+  assert.equal(drag.thickness, 8)
+  assert.ok(drag.before[0] - drag.before[1] > 15 && drag.before[0] - drag.before[1] < 145)
+  assert.ok(Math.abs(drag.after[0] - drag.after[1]) < 8)
+  assert.deepEqual(drag.after, rest.after)
+  await page.mouse.move(x, r.y + r.height - 1, { steps: 6 })
+  await page.mouse.up()
+  await page.mouse.move(20, 20)
+  await page.waitForTimeout(350)
+  const end = await box(el)
+  assert.equal(end.top, r.total - r.height)
+  const final = await pixels(r)
+  assert.ok(final.last > r.height - 11 && final.thickness === 4)
+  assert.deepEqual(final.before, drag.before)
+  console.log(name, { fraction, progress: drag.before, track: drag.after, width: r.width })
+  return drag
+}
+
+try {
+  await page.goto(url)
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(450)
+  const samples = page.locator('.brace-study .brace')
+  console.log('Anteprime', await samples.count(), 'Barra pagina', await box(page.locator('html')))
+  assert.equal(await samples.count(), 2)
+  const [light, dark] = await samples.all()
+  const a = await exercise(light, 'Chiaro')
+  const b = await exercise(dark, 'Scuro')
+  assert.ok(a.after[0] > b.after[0] + 90)
+  await light.focus()
+  await page.keyboard.press('Home')
+  await page.waitForTimeout(400)
+  assert.equal((await box(light)).top, 0)
+  await page.keyboard.press('Tab')
+  assert.ok(await dark.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
+  await page.keyboard.press('PageUp')
+  await page.waitForTimeout(400)
+  const d = await box(dark)
+  assert.ok(d.top < d.total - d.height)
+  await page.mouse.move(d.x + 30, d.y + 40)
+  await page.mouse.wheel(0, 80)
+  await page.waitForTimeout(350)
+  assert.equal((await box(dark)).top, d.top + 80)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const l = await box(light)
+  await page.mouse.move(l.x + l.width + 8, l.y + 20)
+  assert.equal((await pixels(l)).thickness, 8)
+  assert.equal(await light.evaluate(el => el.getAnimations().length), 0)
+  await page.emulateMedia({ forcedColors: 'active' })
+  assert.equal(await dark.evaluate(el => getComputedStyle(el).scrollbarColor), 'auto')
+  await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' })
+  await page.goto('http://127.0.0.1:4216/')
+  await page.getByRole('button', { name: 'Rifiuta tutti' }).click()
+  await page.waitForTimeout(1400)
+  await exercise(page.locator('html'), 'Home')
+  for (const [width, height] of [[390, 844], [320, 740]]) {
+    const mobile = await browser.newPage({ viewport: { width, height }, hasTouch: true, isMobile: true })
+    await mobile.goto(url)
+    await mobile.waitForTimeout(550)
+    const sample = mobile.locator('.brace-study .brace').first()
+    await sample.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const r = await box(sample)
+    const session = await mobile.context().newCDPSession(mobile)
+    const finger = (type, y) => session.send('Input.dispatchTouchEvent', {
+      type, touchPoints: y == null ? [] : [{ x: r.x + 48, y }],
+    })
+    await finger('touchStart', r.y + 170)
+    for (let dy = 10; dy <= 120; dy += 10) await finger('touchMove', r.y + 170 - dy)
+    await finger('touchEnd')
+    await mobile.waitForTimeout(250)
+    assert.ok((await box(sample)).top > 0)
+    assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await mobile.close()
+    console.log(width, 'Scorrimento touch emulato OK')
+  }
+  assert.deepEqual(errors, [])
+} finally {
+  await browser.close()
+  await studio?.close()
+  await site.close()
+}

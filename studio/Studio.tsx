@@ -6,6 +6,7 @@ import { Scia } from '../src/components/Scia'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
 import { ButtonPage } from './ButtonPage'
+import { BracePage } from './BracePage'
 import { CursorPage } from './CursorPage'
 
 const topics = [
@@ -144,6 +145,7 @@ function Components() {
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
       <a className="next" href="#componenti/button"><Scia>Button</Scia> <ArrowRight /></a>
+      <a className="next" href="#componenti/brace" {...prepare('marchio')}><Scia>Brace</Scia> <ArrowRight /></a>
       <a className="next" href="#componenti/cursor" {...prepare('cursor')}><Scia>Cursor &amp; Smoke Effect</Scia> <ArrowRight /></a>
       <h2>Fondamenti correlati</h2>
       {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
@@ -229,8 +231,9 @@ export function Studio() {
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topic = topics.find(item => item.id === slug) ?? topics[0]
   const buttonPage = hash === '#componenti/button'
+  const bracePage = hash === '#componenti/brace'
   const cursorPage = hash === '#componenti/cursor'
-  const title = cursorPage ? 'Cursor & Smoke Effect · Componenti' : buttonPage ? 'Button · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
+  const title = cursorPage ? 'Cursor & Smoke Effect · Componenti' : buttonPage ? 'Button · Componenti' : bracePage ? 'Brace · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
 
   useLayoutEffect(() => {
     document.title = title + ' · Loruni Studio'
@@ -253,7 +256,7 @@ export function Studio() {
       </header>
       <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
         {section === 'Fondamenti' ? <Foundations topic={topic} /> :
-          buttonPage ? <ButtonPage /> : cursorPage ? <CursorPage /> : section === 'Componenti' ? <Components /> : <Overview />}
+          buttonPage ? <ButtonPage /> : bracePage ? <BracePage /> : cursorPage ? <CursorPage /> : section === 'Componenti' ? <Components /> : <Overview />}
       </main>
     </div>
   )

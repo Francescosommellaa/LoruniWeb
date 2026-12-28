@@ -14,7 +14,13 @@
 }
 
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 20rem; }
+html:has(.loruni-bar) {
+  --brace-paper: var(--colori-semantici-brand-dominant);
+  --brace-neutral: var(--colori-base-neutral-800);
+  --brace-strength: 44%;
+}
+/* A narrow viewport can reserve part of its 20rem for the native gutter. */
+body { margin: 0; min-width: min(20rem, 100%); }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
 a { color: inherit; text-underline-offset: 0.25em; }

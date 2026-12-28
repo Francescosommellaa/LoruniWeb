@@ -30,7 +30,7 @@ const sections: LegalSection[] = [
     id: 'inventario', title: 'Inventario e stato di verifica', content: <>
       <p>Il primo audit ha osservato solo il cookie tecnico. Dopo la pubblicazione GTM versione2 sono stati verificati anche i due cookie GA4 elencati, esclusivamente dopo consenso Statistiche. Il codice non integra strumenti statistici del fornitore di hosting.</p>
       <p>Su schermi stretti puoi scorrere la tabella orizzontalmente per leggere tutte le colonne.</p>
-      <div className="legal-table-scroll" role="region" aria-label="Inventario cookie, scorrimento orizzontale" tabIndex={0}>
+      <div className="legal-table-scroll brace" role="region" aria-label="Inventario cookie, scorrimento orizzontale" tabIndex={0}>
         <table className="legal-table">
           <caption>Cookie verificati e potenziali · audit dell’8 novembre 2026</caption>
           <thead><tr>{['Nome e fornitore', 'Finalità e categoria', 'Durata', 'Provenienza e consenso', 'Verifica'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>

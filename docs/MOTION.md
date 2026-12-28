@@ -11,6 +11,12 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
+### Brace
+
+Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Cambia solo lo spessore visibile, da Spacing 4 a Spacing 8 nella stessa fascia Spacing 16. Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.
+
+Non intercettare rotella, tasti o tocco. Non aggiungere inerzia, ritardi o animazioni di posizione. In colori forzati usa la barra di sistema. Se il browser espone solo i colori della barra, mantieni i colori di indicatore e traccia. Le barre a scomparsa seguono le preferenze del dispositivo.
+
 ### Nebbia
 
 Il 28 dicembre 2026 il titolare ha richiesto la selezione nativa con un velo Vermilion. Seguire i frammenti di testo selezionati su ogni riga. Durante il trascinamento il bordo più sfumato accompagna l’estremo mobile della selezione anche quando supera il punto di partenza. Al rilascio o annullamento svanisce solo la sfumatura in movimento. Quando la selezione si chiude, togliere il velo.

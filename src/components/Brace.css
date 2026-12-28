@@ -1,0 +1,67 @@
+/* Only the inset is animated. The engine owns both track pieces and the thumb. */
+@property --brace-inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.brace-window { overflow: auto; }
+.brace-window > div { display: flow-root; }
+
+:where(html, .brace) {
+  --brace-paper: var(--colori-semantici-ui-surface-default);
+  --brace-neutral: var(--colori-base-neutral-300);
+  --brace-strength: 32%;
+  --brace-progress: color-mix(in srgb, var(--colori-semantici-brand-accent) var(--brace-strength), var(--brace-paper));
+}
+.brace[data-surface="dark"] {
+  --brace-paper: var(--colori-semantici-brand-dominant);
+  --brace-neutral: var(--colori-base-neutral-800);
+  --brace-strength: 44%;
+}
+
+@media (forced-colors: none) {
+  @supports not selector(::-webkit-scrollbar) {
+    :where(html, .brace) {
+      scrollbar-color: var(--colori-semantici-brand-accent) var(--brace-neutral);
+      scrollbar-width: thin;
+    }
+  }
+  @supports selector(::-webkit-scrollbar) {
+    :where(html, .brace) {
+      --brace-inset: var(--dimensions-spacing-2);
+      --brace-rail: calc((var(--dimensions-spacing-16) - var(--dimensions-spacing-4)) / 2);
+      transition: none;
+    }
+    /* Chromium can paint the viewport scrollbar from body. Keep the
+       inherited inset through body and stop it at the content boundary. */
+    body > *, .brace > * { --brace-inset: initial; }
+    :where(html, body, .brace)::-webkit-scrollbar {
+      width: var(--dimensions-spacing-16);
+      height: var(--dimensions-spacing-16);
+      background: var(--brace-paper);
+    }
+    :where(html, body, .brace)::-webkit-scrollbar-track-piece {
+      border: 0 solid transparent;
+      background: var(--brace-neutral) padding-box;
+    }
+    :where(html, body, .brace)::-webkit-scrollbar-track-piece:vertical { border-inline-width: var(--brace-rail); }
+    :where(html, body, .brace)::-webkit-scrollbar-track-piece:horizontal { border-block-width: var(--brace-rail); }
+    :where(html, body, .brace)::-webkit-scrollbar-track-piece:decrement { background-color: var(--brace-progress); }
+    :where(html, body, .brace)::-webkit-scrollbar-thumb {
+      min-height: var(--dimensions-control-height-compact);
+      min-width: var(--dimensions-control-height-compact);
+      border: var(--dimensions-spacing-4) solid var(--brace-paper);
+      border-radius: var(--dimensions-radius-full);
+      background: var(--colori-semantici-brand-accent) padding-box;
+      box-shadow: inset 0 0 0 var(--brace-inset) var(--brace-paper);
+    }
+    /* Over the native gutter the scroller is hovered but its content is not. */
+    @media (hover: hover) {
+      :where(html, .brace):hover:not(:has(> :hover)) { --brace-inset: 0px; }
+      @media (prefers-reduced-motion: no-preference) {
+        :where(html, .brace) { transition: --brace-inset 210ms ease-in-out; }
+      }
+    }
+  }
+}
