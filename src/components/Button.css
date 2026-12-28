@@ -116,7 +116,7 @@
 }
 
 /* Studio can hold the same visual state for side-by-side comparison. */
-.loruni-button[data-sample="hover"] {
+.loruni-button[data-sample="hover"]:not([data-confirmed]) {
   --feedback: var(--hover);
   --raised: 1;
   --underline: var(--dimensions-border-strong);
@@ -153,13 +153,14 @@
   outline: var(--dimensions-border-strong) solid var(--colori-semantici-ui-action-primary);
   outline-offset: var(--dimensions-spacing-2);
 }
-.loruni-button:is(:disabled, [aria-disabled]):not([aria-busy]) {
+.loruni-button:is(:disabled, [aria-disabled]):not([aria-busy], [data-confirmed]) {
   --text: var(--colori-semantici-ui-text-muted);
   --stroke: var(--colori-semantici-brand-surface);
   --fill: var(--colori-semantici-ui-background-canvas);
   cursor: not-allowed;
 }
 .loruni-button[aria-busy] { cursor: progress; }
+.loruni-button[data-confirmed] { cursor: default; }
 .loruni-button:is([aria-busy], [data-confirmed]) .button-content { opacity: 0; }
 
 /* Cancel in-flight transitions when motion is reduced or the action becomes unavailable. */
@@ -167,7 +168,7 @@
 .loruni-button .button-label::after, .loruni-button > svg { transition: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .loruni-button:not(:disabled, [aria-disabled]) {
+  .loruni-button:not(:disabled, [aria-disabled]), .loruni-button[data-confirmed] {
     translate: 0 calc(-1 * var(--lift) * var(--raised, 0));
     transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out;
   }
@@ -218,7 +219,7 @@
   }
   .loruni-button[data-sample="hover"] .button-wave canvas { --button-front: 1; }
   .loruni-button[data-variant="outline"] .button-wave canvas {
-    --outline-ink: max(0, 1 - var(--button-cut) / 0.36, (var(--button-cut) - 0.82) / 0.18);
+    --outline-ink: max(0, 1 - var(--button-cut) / 0.36, (var(--button-cut) - 0.36) / 0.64);
     color: color-mix(in srgb, var(--pressed), var(--hover) calc(100% * var(--button-front) * var(--outline-ink)));
   }
   .loruni-button:is(:active, [data-wave="contact"], [data-sample="active"]):has(> .button-wave) {
@@ -234,12 +235,22 @@
     animation: button-flow 3700ms ease-in-out infinite;
     transition: --button-front 560ms ease-in-out, --button-cut 320ms ease-in-out;
   }
-  .loruni-button[data-wave="release"]:has(> .button-wave) {
+  .loruni-button[data-wave="confirmed"] .button-wave canvas {
+    animation: button-flow 3700ms ease-in-out infinite paused;
+    --button-cut: 0.68;
+    transition: --button-front 560ms ease-in-out, --button-cut 380ms ease-in-out;
+  }
+  .loruni-button:is([data-wave="release"], [data-wave="return"]):has(> .button-wave) {
     --release-time: 620ms;
     transition: translate 210ms ease-in-out, box-shadow 210ms ease-in-out;
-    animation: button-release var(--release-time) linear;
+    animation: button-release var(--release-time) linear forwards;
   }
-  .loruni-button[data-wave="release"] .button-wave canvas {
+  .loruni-button[data-wave="return"]:has(> .button-wave) { --release-time: 320ms; }
+  .loruni-button[data-wave="return"]:not(:hover, [data-sample="hover"]) { animation: none; }
+  @media (hover: none) {
+    .loruni-button[data-wave="return"]:has(> .button-wave) { animation: none; }
+  }
+  .loruni-button:is([data-wave="release"], [data-wave="return"]) .button-wave canvas {
     animation: button-flow 3700ms ease-in-out infinite paused;
     --button-cut: 1;
     transition: --button-front 560ms ease-in-out, --button-cut var(--release-time) ease-in-out;
@@ -251,7 +262,7 @@
     background-position-x: calc(100% - var(--raised, 0) * 100%);
     transition: background-position-x 320ms ease-in-out, height 170ms ease-in-out;
   }
-  .loruni-button:not(:disabled, [aria-disabled]) .button-glyph:last-child:not(:only-child) {
+  .loruni-button:is(:not(:disabled, [aria-disabled]), [data-confirmed]) .button-glyph:last-child:not(:only-child) {
     translate: calc(var(--raised, 0) * var(--dimensions-spacing-4)) 0;
     transition: translate 210ms ease-in-out;
   }

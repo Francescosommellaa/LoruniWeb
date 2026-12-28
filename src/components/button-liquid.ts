@@ -5,7 +5,6 @@ const { sin, cos, exp } = Math
 const width = 192, height = 56
 const held = 0.36
 const expanded = 0.68
-const restore = 0.82
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 const smooth = (n: number) => n * n * (3 - 2 * n)
 
@@ -71,7 +70,7 @@ export function buttonLiquid(canvas: HTMLCanvasElement | null) {
     const animations = canvas.getAnimations()
     const flow = animations.find(a => a instanceof CSSAnimation && a.animationName === 'button-flow')
     const time = Number(flow?.currentTime ?? 0) / 1000
-    if (!animations.length) cancelFrame(update)
+    if (!animations.some(a => a.playState === 'running' || a instanceof CSSTransition)) cancelFrame(update)
     const front = Number(style.getPropertyValue('--button-front'))
     const cut = Number(style.getPropertyValue('--button-cut'))
     const ctx = canvas.getContext('2d')
@@ -87,17 +86,15 @@ export function buttonLiquid(canvas: HTMLCanvasElement | null) {
     }
     // A quick click lets the outer plume arrive ahead of the returning
     // colour. Reversing the CSS transition keeps both fronts continuous.
-    // Let the resting surface reach both edges before restoring hover.
-    // Without a pointer over the control there is no second plume to draw.
-    const returning = smooth(clamp((cut - restore) / (1 - restore)))
-    const arrival = cut >= expanded ? front : front + (1 - front) * smooth(clamp(cut / held))
+    // Confirmation holds the cut at "expanded". On unlock only the
+    // remaining hover grows back, using the original smoke profile.
+    const arrival = cut >= expanded
+      ? front * (cut - expanded) / (1 - expanded)
+      : front + (1 - front) * smooth(clamp(cut / held))
     if (arrival >= 1) mask.data.fill(255)
     else if (arrival > 0) paintFront(mask.data, 0.13 + arrival * 1.85, arrival, false)
     else mask.data.fill(0)
     if (cut > 0 && cut < expanded) paintFront(mask.data, time, cut / held, true)
-    if (cut >= expanded) {
-      for (let k = 3; k < mask.data.length; k += 4) mask.data[k] *= returning
-    }
     ctx.putImageData(mask, 0, 0)
     ctx.globalCompositeOperation = 'source-in'
     ctx.fillStyle = style.color

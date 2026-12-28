@@ -25,15 +25,22 @@ export function Button({
   onClick, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, 'aria-disabled': unavailable, ...props
 }: ButtonProps) {
   const blocked = loading || unavailable === true || unavailable === 'true'
-  const [phase, setPhase] = useState<'contact' | 'release'>()
+  const [phase, setPhase] = useState<'contact' | 'release' | 'return'>()
   const surface = useRef<HTMLSpanElement>(null)
+  const suppressedPress = useRef(false)
   const wave = variant !== 'link' && !blocked && !disabled
   const showCheck = confirmed && !blocked && !disabled
+  const locked = blocked || showCheck
   const only = iconPosition === 'only'
   const glyph = icon && <span className="button-glyph" aria-hidden="true">{icon}</span>
 
+  // Arm the return for asynchronous success too. The caller decides when
+  // the check disappears, independently of the preceding press.
+  if (wave && showCheck && phase !== 'return') setPhase('return')
+  const gesture = showCheck ? 'confirmed' : phase
+
   useLayoutEffect(() => {
-    if (phase !== 'release') return
+    if (gesture !== 'release' && gesture !== 'return') return
     // Both completion and cancellation (e.g. live reduced motion) clear the same gesture.
     const release = surface.current?.parentElement?.getAnimations().find(a =>
       a instanceof CSSAnimation && a.animationName === 'button-release')
@@ -45,7 +52,7 @@ export function Button({
       release.removeEventListener('finish', finish)
       release.removeEventListener('cancel', finish)
     }
-  }, [phase, wave])
+  }, [gesture, wave])
 
   return (
     <button
@@ -58,12 +65,14 @@ export function Button({
       data-full={fullWidth || undefined}
       data-icon-only={only || undefined}
       data-confirmed={showCheck || undefined}
-      data-wave={wave ? phase : undefined}
+      data-wave={wave ? gesture : undefined}
       disabled={disabled}
-      aria-disabled={blocked || undefined}
+      aria-disabled={locked || undefined}
       aria-busy={loading || undefined}
       aria-description={loading ? 'Caricamento in corso' : showCheck ? 'Azione completata' : props['aria-description']}
       onPointerDown={event => {
+        if (event.isPrimary && event.button === 0) suppressedPress.current = Boolean(locked)
+        if (locked) return
         // Touch browsers can defer :active until the end of the contact.
         if (event.isPrimary && event.button === 0) {
           setPhase(wave && event.pointerType !== 'mouse' ? 'contact' : undefined)
@@ -71,20 +80,29 @@ export function Button({
         onPointerDown?.(event)
       }}
       onPointerUp={event => {
+        if (locked || suppressedPress.current) return
         // Mobile click can arrive a frame after pointerup. Preserve the current front.
         if (event.isPrimary && phase === 'contact') setPhase('release')
         onPointerUp?.(event)
       }}
       onPointerCancel={event => {
+        suppressedPress.current = false
+        if (locked) return
         if (event.isPrimary) setPhase(undefined)
         onPointerCancel?.(event)
       }}
       onKeyDown={event => {
-        if (event.key === ' ' || event.key === 'Enter') setPhase(undefined)
+        if (event.key === ' ' || event.key === 'Enter') {
+          if (locked || event.repeat) {
+            event.preventDefault()
+            return
+          }
+          setPhase(undefined)
+        }
         onKeyDown?.(event)
       }}
       onClick={event => {
-        if (blocked) {
+        if (locked || (event.detail > 0 && suppressedPress.current)) {
           event.preventDefault()
           event.stopPropagation()
           return

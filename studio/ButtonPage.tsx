@@ -48,26 +48,38 @@ function stateProps(state: State) {
 function useActivations() {
   const [count, setCount] = useState(0)
   const [last, setLast] = useState('')
-  const [confirmed, setConfirmed] = useState('')
+  const [confirmed, setConfirmed] = useState<string[]>([])
+  const timers = useRef(new Map<string, number>())
 
   useEffect(() => {
-    if (!confirmed) return
-    const timer = window.setTimeout(() => setConfirmed(''), 900)
-    return () => window.clearTimeout(timer)
-  }, [confirmed, count])
+    const pending = timers.current
+    return () => pending.forEach(timer => window.clearTimeout(timer))
+  }, [])
+
+  function dismiss() {
+    timers.current.forEach(timer => window.clearTimeout(timer))
+    timers.current.clear()
+    setConfirmed([])
+  }
 
   function example(name: string, feedback: 'count' | 'confirm') {
     return {
-      confirmed: confirmed === name,
+      confirmed: confirmed.includes(name),
       onClick() {
+        if (timers.current.has(name)) return
         setCount(n => n + 1)
         setLast(name)
-        setConfirmed(feedback === 'confirm' ? name : '')
+        if (feedback === 'count') return
+        setConfirmed(names => [...names, name])
+        timers.current.set(name, window.setTimeout(() => {
+          timers.current.delete(name)
+          setConfirmed(names => names.filter(item => item !== name))
+        }, 900))
       },
     }
   }
 
-  return { count, last, example, dismiss: () => setConfirmed(''), resetCount: () => setCount(0) }
+  return { count, last, example, dismiss, resetCount: () => setCount(0) }
 }
 
 function Playground() {
@@ -182,6 +194,7 @@ export function ButtonPage() {
         <li>Inizia con un verbo che descrive il risultato. Per la sola icona assegna un nome accessibile, come «Foto successiva».</li>
         <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
         <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu o cambiare pagina basta il risultato visibile.</li>
+        <li>Finché la spunta è visibile, il pulsante ignora altri clic, tocchi e invii da tastiera. In questa anteprima torna disponibile dopo 900 ms.</li>
         <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra una clessidra e blocca un secondo invio.</li>
       </ul>
       <a className="next" href="#fondamenti/dimensioni">Dimensioni dei controlli <ArrowRight /></a>
