@@ -1,5 +1,5 @@
 /* Restore scroll immediately on reload, including after closing cookie preferences. */
-html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
+html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 
 .loruni-bar {
   background: var(--colori-semantici-brand-dominant);
@@ -37,13 +37,16 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 
 .bar-header {
   --header-inset: clamp(var(--dimensions-spacing-20), 4vh, var(--dimensions-spacing-48));
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   z-index: 2;
   justify-content: space-between;
   padding: var(--header-inset) var(--page-gutter);
 }
 
+.loruni-bar[data-scrolled] .bar-header {
+  background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 96%, transparent);
+}
 .bar-header img { width: clamp(6.7rem, 9.5vw, 10.5rem); }
 .bar-header nav { position: relative; gap: clamp(var(--dimensions-spacing-32), 3.2vw, var(--dimensions-spacing-64)); }
 .bar-header a { min-height: var(--dimensions-control-height-touch); font: var(--font-ui-label-l); }
@@ -223,7 +226,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .loruni-bar #contatti img { width: var(--dimensions-spacing-48); }
 .loruni-bar #contatti h2 { font: var(--font-brand-display-xl); }
 .loruni-bar #contatti .bar-link { font: var(--font-ui-heading-m); }
-.loruni-bar .bar-top { position: absolute; bottom: var(--dimensions-spacing-32); right: var(--page-gutter); }
 .loruni-bar .site-footer { background: var(--colori-semantici-brand-dominant); }
 .loruni-bar .footer-brand { width: 9rem; }
 
@@ -323,8 +325,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .loruni-bar #bar { gap: var(--dimensions-spacing-40); }
   .bar-friends { aspect-ratio: 1.1; }
   .bar-detail { width: 100%; aspect-ratio: 1.2; }
-  /* Keep the wave anchored to the button when it joins the mobile flow. */
-  .loruni-bar .bar-top { position: relative; inset: auto; margin-top: var(--dimensions-spacing-16); }
   .loruni-bar .site-footer { flex-direction: column; gap: var(--dimensions-spacing-16); }
   .loruni-bar .footer-links { justify-content: center; }
 }

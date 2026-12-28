@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { Button } from './components/Button'
 import { Link } from './components/Link'
@@ -7,6 +7,7 @@ import { NavigationLink } from './components/NavigationLink'
 import { Cursor } from './components/cursor/Cursor'
 import { SmokeEffect } from './components/cursor/SmokeEffect'
 import { SiteFooter } from './components/SiteFooter'
+import { PageScroll } from './components/PageScroll'
 import { useReducedMotionPreference } from './components/MotionProvider'
 import { gsap, useGSAP } from './lib/gsap'
 import { motionTokens } from './lib/motion-tokens'
@@ -61,7 +62,7 @@ function Navigation() {
   }, [target])
   return (
     <header
-      className="bar-header"
+      className="bar-header scroll-header"
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
       }}
@@ -250,12 +251,11 @@ export default function Home() {
             <Brand tone="paper" variant="icon" decorative />
             <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
             <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={ArrowUpRight}>{legalConfig.controller.privacyEmail}</Link>
-            <NavigationLink className="bar-top" href="#inizio" aria-label="Torna in alto"
-              surface="secondary" icon={ArrowUp} iconPosition="only" />
           </section>
         </main>
       </div>
       <SiteFooter note="Cocktail bar · For unique drinks" />
+      <PageScroll home />
     </Cursor>
   )
 }

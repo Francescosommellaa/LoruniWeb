@@ -95,11 +95,19 @@ Con movimento ridotto o colori forzati escludere entrambi gli effetti. Verificar
 
 Il 28 dicembre 2026 il titolare ha rimosso le regolazioni, il confronto e i campioni separati. Alla scena seguono direttamente le nove anteprime. Conservare il fumo bianco sui fondi scuri e usare un grigio neutro leggero su Chiaro per rendere leggibile il gesto. Mantenere intensità 80%, sfocatura 3 px, diffusione 100% e dissolvenza 850 ms.
 
+### Scorrimento della home e dello Studio
+
+28 dicembre 2026 · Regola richiesta dal titolare e descritta in Fondamenti → Movimento. La testata esce verso l’alto in discesa e ricompare appena si risale. In cima, con menu aperto o focus da tastiera nella barra, tienila visibile. Ignora i piccoli rimbalzi del bordo. Lascia libero lo scorrimento manuale e mantieni la barra di scorrimento del sistema.
+
+Al fondo una linea centrata si apre sul bordo inferiore. Al passaggio o al focus si raccoglie in un cerchio con la freccia verso l’alto. Mantieni ferma l’area attiva e inverti il gesto all’uscita. Senza hover mostra il cerchio per il primo tocco. Il ritorno accelera e rallenta gradualmente, si può interrompere e arriva subito con movimento ridotto, anche al cambio di preferenza. La home conserva l’ancora nativa e lo Studio conserva la scheda. Il cambio di scheda resta immediato.
+
+Dopo entrambe le build esegui `node scripts/check-page-scroll.mjs <percorso-playwright>`. Verifica anche le inversioni rapide, la leggibilità della barra sui fondi diversi e le altre schede dello Studio.
+
 ### Home e pagine del sito
 
 Il 28 dicembre 2026 il titolare ha richiesto Cursor, SmokeEffect e Button sulla landing. Usare Cursor senza lente con puntatore fine e fumo al trascinamento nelle sezioni della home, grigio sul fondo chiaro. Escludere l’avvio della scia dai comandi, garantire scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati ripristinano il puntatore di sistema e fermano il fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
 
-La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
+Nella testata della home la linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
 
 La galleria mantiene fissi i livelli delle fotografie e muove insieme foto e avanzamento. Nei gusti, il segno più si apre in un meno mentre la descrizione si distende e la foto ritrova il fuoco. Verificare anche più cambi rapidi e la chiusura dell'ultima scelta. In modalità ridotta si passa subito allo stato finale.
 
