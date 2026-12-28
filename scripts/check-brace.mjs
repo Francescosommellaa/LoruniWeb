@@ -61,9 +61,20 @@ async function pixels(r, horizontal = false) {
       .filter(color => color === rgb(trackX, y).join()).length
     const start = corner + 12
     const end = height - corner - 12
-    const colors = ['231,69,29', '244,192,179', '118,47,31', '229,229,229', '69,69,72']
-    const clear = y => Array.from({ length: width }, (_, x) => rgb(x, y).join())
-      .every(color => !colors.includes(color))
+    const accent = ['231,69,29', '244,192,179', '118,47,31']
+    const neutral = ['229,229,229', '69,69,72']
+    // The antialiased frame can match the neutral rail at an isolated pixel.
+    const clear = y => {
+      for (let x = 0; x < width; x++) {
+        const color = rgb(x, y).join()
+        if (accent.includes(color)) return false
+        if (!neutral.includes(color)) continue
+        if (x > 0 && rgb(x - 1, y).join() === color) return false
+        const next = y < corner ? y + 1 : y - 1
+        if ((next < corner || next >= height - corner) && rgb(x, next).join() === color) return false
+      }
+      return true
+    }
     const middle = Math.floor((first + last) / 2)
     return {
       first, last, thickness: Math.max(...rows), cap: rows[first],
