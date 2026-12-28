@@ -38,7 +38,8 @@
     transform: none;
     opacity: 1;
     pointer-events: auto;
-    transition: transform 270ms ease-in-out;
+    --menu-opening: transform 270ms ease-in-out;
+    transition: var(--menu-opening);
   }
   .floating-menu :is(a, [role="option"], .floating-caption) { opacity: 0; transition: opacity 85ms ease-in-out; }
   .floating-menu:popover-open :is(a, [role="option"], .floating-caption) { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }

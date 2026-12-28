@@ -6,6 +6,7 @@ import { Check, ChevronDown, X } from 'lucide-react'
 import { Field, type FieldProps } from './Field'
 import { positionSelect, prepareSelect } from './select-position'
 import '../styles/floating-menu.css'
+import './Brace.css'
 import './Select.css'
 
 export type SelectOption = {
@@ -180,7 +181,7 @@ export function Select({
           onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
           <X aria-hidden="true" />
         </button>}
-      <div ref={menu} id={listId} className="select-menu floating-menu" popover="auto"
+      <div ref={menu} id={listId} className="select-menu floating-menu brace" popover="auto"
         role="listbox" aria-label={label} aria-busy={loading || undefined} inert={!open} aria-hidden={!open}
         onMouseDown={event => event.preventDefault()}
         onBeforeToggle={event => {
@@ -188,12 +189,14 @@ export function Select({
           setOpen(event.newState === 'open')
           setCursor(undefined)
         }}>
-        {message ? <div className="floating-caption" aria-hidden="true">{message}</div> :
-          options.map(item => 'options' in item ?
-            <div key={item.label} role="group" aria-label={item.label}>
-              <div className="floating-caption" aria-hidden="true">{item.label}</div>
-              {item.options.map(option)}
-            </div> : option(item))}
+        <div className="select-items">
+          {message ? <div className="floating-caption" aria-hidden="true">{message}</div> :
+            options.map(item => 'options' in item ?
+              <div key={item.label} role="group" aria-label={item.label}>
+                <div className="floating-caption" aria-hidden="true">{item.label}</div>
+                {item.options.map(option)}
+              </div> : option(item))}
+        </div>
       </div>
       <span className="select-info" role="status" id={listId + '-info'}>{message}</span>
       <select hidden ref={native} {...{ name, form, disabled, required, autoComplete }}

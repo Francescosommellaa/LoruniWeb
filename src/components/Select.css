@@ -92,6 +92,21 @@
   overflow-wrap: anywhere;
 }
 .select-menu[data-above] { --fold-offset: var(--gap); }
+.select-menu.brace { --brace-corner: var(--dimensions-radius-xl); }
+/* Cover the padding with the content so only the native rail expands Brace.
+   The rail takes space from the inset, keeping both edges of each row fixed. */
+.select-menu.brace[data-scrollable] { padding-right: 0; }
+.select-menu.brace[data-scrollable] > .select-items {
+  margin: calc(-1 * var(--gap)) 0 calc(-1 * var(--gap)) calc(-1 * var(--gap));
+  padding: var(--gap) max(0px, var(--gap) - var(--brace-gutter, 0px)) var(--gap) var(--gap);
+}
+@supports selector(::-webkit-scrollbar) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .select-menu.brace[data-scrollable]:popover-open {
+      transition: var(--menu-opening), var(--brace-transition);
+    }
+  }
+}
 .select-menu .floating-caption {
   padding: var(--gap) var(--inset);
   font: var(--font-ui-body-s);
@@ -104,7 +119,7 @@
 }
 .select-menu .select-label { flex: 1; min-width: 0; }
 .select-menu [aria-selected="false"]::after { content: ""; flex: 0 0 var(--icon); }
-.select-menu [role="option"][aria-disabled] {
+:where(.select-menu) [role="option"][aria-disabled] {
   color: var(--colori-semantici-ui-text-muted);
   cursor: not-allowed;
 }
