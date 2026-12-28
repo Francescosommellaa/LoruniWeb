@@ -51,7 +51,9 @@ test('nessun controllo incompatibile o scambio di ruolo nel sito e nello Studio'
 
 test('intercetta anche annidamenti indiretti e comandi mascherati', () => {
   for (const example of [
-    '<Button><span><Link href="/"/></span></Button>', '<a href="/">{ok && <button/>}</a>',
+    '<Button><span><Link href="/"/></span></Button>',
+    '<Link href="/"><Button/></Link>', '<Link href="/"><Link href="/other"/></Link>',
+    '<Link href="/" role="button">Salva</Link>', '<Link href="/" aria-pressed="true"/>', '<a href="/">{ok && <button/>}</a>',
     '<NavigationLink href="/"><Button/></NavigationLink>', '<a href="/"><NavigationLink href="/"/></a>',
     '<NavigationLink href="/" onClick={save}/>', '<NavigationLink/>',
     '<Link href="/" icon={<input/>}/>', '<button><span tabIndex={0}/></button>',
@@ -60,4 +62,26 @@ test('intercetta anche annidamenti indiretti e comandi mascherati', () => {
     '<a href="#" role="button"/>', '<a href="javascript:void(0)"/>', '<Link/>',
   ]) assert.ok(audit(example).length, example)
   assert.deepEqual(audit('<><label><input/></label><Button onClick={save}/><Link href="/"/></>'), [])
+})
+
+test('Link conserva le destinazioni native e protegge le nuove schede', async () => {
+  const { createElement } = await import('react')
+  const { renderToStaticMarkup } = await import('react-dom/server')
+  const { createServer } = await import('vite')
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  try {
+    const { Link } = await vite.ssrLoadModule('/src/components/Link.tsx')
+    const render = props => renderToStaticMarkup(createElement(Link, props, 'Contatti'))
+    for (const href of ['https://example.org/', '/note', '#contatti', 'tel:+12025550123', 'mailto:test@example.org']) {
+      const html = render({ href })
+      assert.ok(html.startsWith('<a ') && html.includes('href="' + href + '"'))
+      assert.doesNotMatch(html, /aria-busy|aria-disabled|<button|role="button"/)
+    }
+    for (const href of ['', '  ', '#', 'javascript:void(0)']) assert.throws(() => render({ href }))
+    const blank = render({ href: '/note', target: '_blank', rel: 'opener nofollow' })
+    assert.match(blank, /rel="nofollow noopener"/)
+    assert.match(blank, /aria-label="Contatti \(nuova scheda\)"/)
+  } finally {
+    await vite.close()
+  }
 })

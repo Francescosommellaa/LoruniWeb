@@ -4,9 +4,52 @@
   gap: var(--dimensions-spacing-8);
 }
 .loruni-link { border-radius: var(--dimensions-radius-m); text-decoration: none; }
-.loruni-link:where(:not([data-visited], [data-sample="visited"])) {
-  --scia-ink: var(--link-ink, currentColor);
+:where(.loruni-link:not(.navigation-link)) {
+  position: relative;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
+/* Leave room for the hit area outside the focus ring. The paired Scia
+   study has its own full-height surfaces and outer corners. */
+.loruni-link:not(.navigation-link, [data-inline], .scia-study a, p a) {
+  min-height: auto;
+  margin-block: max(0px, calc((var(--dimensions-control-height-touch) - 1lh) / 2));
+}
+.loruni-link .link-hit {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  translate: 0 -50%;
+  height: max(100%, var(--dimensions-control-height-touch));
+}
+:is(.loruni-link[data-inline], p .loruni-link:not(.navigation-link)) { display: inline; }
+p .loruni-link .link-hit { display: none; }
+.link-inline { position: relative; }
+:is(.link-inline, p .loruni-link) > .scia {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: var(--dimensions-spacing-2);
+}
+.link-inline > .scia::before, .link-inline > .scia::after { content: none; }
+.link-line { position: absolute; pointer-events: none; }
+.link-line .scia { display: block; }
+.loruni-link[data-inline] svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+.loruni-link[data-inline] svg:first-child { margin-inline-end: var(--dimensions-spacing-8); }
+.loruni-link[data-inline] svg:last-child { margin-inline-start: var(--dimensions-spacing-8); }
+
+/* Limit history styling to content. Structural anchors can share the same URL. */
+:is(.loruni-link:where(:not(.navigation-link)), .legal-body a):is(:visited, [data-sample="visited"]):not(:where(
+  [aria-current], [download], [href^="mailto:" i], [href^="tel:" i], [data-sample]:not([data-sample="visited"])
+)) {
+  color: var(--visited-ink, var(--colori-base-earth-700));
+}
+@media (forced-colors: active) {
+  :is(.loruni-link:not(.navigation-link), .legal-body a):not([aria-current]) { --visited-ink: VisitedText; }
+}
+.loruni-link { --scia-ink: var(--link-ink, currentColor); }
 .loruni-link:is(:focus-visible, [data-sample="focus"], [data-sample="hover"], [data-sample="active"], :active) {
   --scia-target: 1;
 }
