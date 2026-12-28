@@ -25,6 +25,8 @@ try {
   await next.click()
   await page.mouse.move(0, 0)
   await page.waitForTimeout(1100)
+  // Playwright may have aligned the scene button with the top of the viewport.
+  await stage.scrollIntoViewIfNeeded()
   const box = await stage.boundingBox()
   const x = Math.round(box.x + box.width * 400 / 784), y = Math.round(box.y + box.height * 180 / 448)
   const lens = page.locator('.cursor-lens')

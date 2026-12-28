@@ -110,6 +110,8 @@ try {
     } else {
       await page.mouse.move(0, 0)
       await page.waitForTimeout(1250)
+      // Playwright may have aligned the scene button with the top of the viewport.
+      await stage.scrollIntoViewIfNeeded()
       const box = await stage.boundingBox()
       const x = Math.round(box.x + box.width * .61)
       const y = Math.round(box.y + box.height * .45)
