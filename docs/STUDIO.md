@@ -62,6 +62,8 @@ In `#componenti/date-picker` confronta Data dell’evento e Data archiviata sui 
 
 Apri con ↓ o il pulsante calendario. Verifica le frecce, Home e Fine, Pagina su e giù e il salto annuale con Maiusc nei giorni. Apri mese e anno direttamente, cambia decennio, torna alla data senza spostare la selezione. In Disponibilità prova le due date estreme e il 14 febbraio escluso. In Prima apertura controlla i nomi inglesi e l’assenza dei giorni esterni. Prova Oggi, Cancella, Ripristina e la chiusura esterna.
 
+In Disponibilità prova anche l’apertura dal testo e dall’icona con clic e tocco, Invio e Spazio. La superficie non accetta digitazione o incolla. Ripeti la scrittura in Data con limiti. Verifica che il calendario segua il fondo in tutte le griglie senza modificare Time Picker. Usa `node scripts/check-date-selection.mjs <percorso-playwright>` dopo la build, aggiungendo eventualmente l’URL dello Studio con barra finale.
+
 `pnpm check` include `scripts/date-picker.test.mjs`. Dopo la build locale dello Studio esegui `node scripts/check-date-picker.mjs <percorso-playwright>` con Chrome. Verifica entrambi i fondi a 1440 × 960, 390 × 844, 320 × 640 e 568 × 320, fusi diversi, tocco simulato, movimento ridotto, inversione della chiusura, colori forzati e contrasto Disabled. Controlla separatamente la tastiera virtuale, il tocco fisico e la lettura delle date con un lettore di schermo.
 
 ## Time Picker

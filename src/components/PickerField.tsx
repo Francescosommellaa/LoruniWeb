@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { X, type LucideIcon } from 'lucide-react'
 import { Field } from './Field'
-import type { SelectProps } from './Select'
+import { SelectTrigger, type SelectProps } from './Select'
 import '../styles/floating-menu.css'
 import './TextInput.css'
 import './Select.css'
@@ -19,7 +19,7 @@ export type PickerProps = Pick<SelectProps,
 export type PickerPanelProps = {
   id: string
   label: string
-  input: RefObject<HTMLInputElement | null>
+  input: RefObject<HTMLElement | null>
   open: boolean
   selected: string
   text: string
@@ -31,6 +31,7 @@ export type PickerPanelProps = {
 }
 
 type FieldProps = PickerProps & {
+  selectionOnly?: boolean
   icon: LucideIcon
   popupName: string
   separator: string
@@ -46,10 +47,14 @@ export function PickerField(props: FieldProps) {
   const {
     id, name, label, surface, description, required, disabled, invalid, errorMessage, clearable,
     value, defaultValue = '', onValueChange, open: controlled, onOpenChange,
-    size = 'touch', fullWidth = true, placeholder,
+    size = 'touch', fullWidth = true, placeholder, selectionOnly,
     icon: Icon, popupName, separator, display, parse, edit, allowed, messages, children,
   } = props
-  const input = useRef<HTMLInputElement>(null)
+  const editor = useRef<HTMLInputElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const native = useRef<HTMLSelectElement>(null)
+  const input = selectionOnly ? trigger : editor
+  const formControl = selectionOnly ? native : editor
   const root = useRef<HTMLDivElement>(null)
   const popupId = useId()
   const [local, setLocal] = useState(defaultValue)
@@ -65,7 +70,7 @@ export function PickerField(props: FieldProps) {
     setChecked(false)
   }
   const confirmed = display(selected)
-  const text = draft ?? confirmed
+  const text = selectionOnly ? confirmed : draft ?? confirmed
   const parsed = text ? parse(text) : ''
   const problem = parsed === null ? messages.malformed
     : parsed && !allowed(parsed) ? messages.unavailable
@@ -104,11 +109,11 @@ export function PickerField(props: FieldProps) {
   }
 
   useLayoutEffect(() => {
-    input.current!.setCustomValidity(feedback)
-  }, [feedback])
+    formControl.current!.setCustomValidity(feedback)
+  }, [feedback, formControl])
 
   useLayoutEffect(() => {
-    const field = input.current!
+    const field = formControl.current!
     const form = field.form
     function reset(event: Event) {
       queueMicrotask(() => {
@@ -118,12 +123,12 @@ export function PickerField(props: FieldProps) {
         setLocal(defaultValue)
         setExpanded(false)
         const restored = value ?? defaultValue
-        field.value = display(restored)
+        field.value = selectionOnly ? restored : display(restored)
       })
     }
     form?.addEventListener('reset', reset)
     return () => form?.removeEventListener('reset', reset)
-  }, [defaultValue, value, display])
+  }, [defaultValue, value, display, selectionOnly, formControl])
 
   useEffect(() => {
     if (!open) return
@@ -146,8 +151,34 @@ export function PickerField(props: FieldProps) {
       input.current?.focus({ preventScroll: true })
       toggle(false)
     }}>
-      <div className="text-input loruni-select floating-toggle" data-full={fullWidth || undefined} data-control-height={size}>
-        <input {...control} ref={input} type="text" inputMode="numeric" autoComplete="off"
+      {selectionOnly ? <div className="loruni-select floating-toggle" data-full={fullWidth || undefined} data-control-height={size}>
+        <SelectTrigger ref={trigger} id={control.id} disabled={disabled} selectedLabel={text || undefined}
+          placeholder={placeholder} indicator={<Icon aria-hidden="true" />}
+          aria-haspopup="dialog" aria-controls={open ? popupId : undefined} aria-expanded={open}
+          aria-required={required} aria-invalid={control['aria-invalid']} aria-describedby={control['aria-describedby']}
+          onClick={() => toggle(!open)}
+          onKeyDown={event => {
+            if (event.key === 'ArrowDown') {
+              event.preventDefault()
+              toggle(true)
+            }
+          }} />
+        {clearable && text && !disabled && <button type="button" className="select-clear"
+          aria-label={'Cancella ' + label} onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
+          <X aria-hidden="true" />
+        </button>}
+        <select hidden ref={native} required={required} disabled={disabled} value={selected}
+          name={!feedback ? name : undefined} onChange={event => choose(event.target.value)}
+          onInvalid={event => {
+            event.preventDefault()
+            setChecked(true)
+            trigger.current?.focus()
+          }}>
+          <option value="" />
+          {selected && <option value={selected}>{confirmed}</option>}
+        </select>
+      </div> : <div className="text-input loruni-select floating-toggle" data-full={fullWidth || undefined} data-control-height={size}>
+        <input {...control} ref={editor} type="text" inputMode="numeric" autoComplete="off"
           role="combobox" aria-haspopup="dialog" aria-controls={open ? popupId : undefined} aria-expanded={open}
           value={text} placeholder={placeholder} onInvalid={() => setChecked(true)}
           onBlur={event => {
@@ -191,8 +222,8 @@ export function PickerField(props: FieldProps) {
             <Icon aria-hidden="true" />
           </button>
         </div>
-      </div>
-      {name && !disabled && !feedback && <input type="hidden" name={name} value={selected} />}
+      </div>}
+      {!selectionOnly && name && !disabled && !feedback && <input type="hidden" name={name} value={selected} />}
       {children({
         id: popupId, input, open, selected, text, label, clearable, choose, empty: !text && !selected,
         preview(next) { setDraft(next); setChecked(false) },

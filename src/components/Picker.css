@@ -53,6 +53,25 @@
 }
 .picker-menu button:enabled:active { background: var(--colori-semantici-ui-surface-subtle); }
 .picker-menu button:disabled { color: var(--disabled-option-ink); cursor: not-allowed; }
+@media (forced-colors: none) {
+  .date-calendar[data-surface="dark"] {
+    color-scheme: dark;
+    background: var(--colori-semantici-brand-dominant);
+    color: var(--colori-semantici-ui-text-inverse);
+    outline: var(--dimensions-border-default) solid var(--colori-base-neutral-800);
+    outline-offset: calc(-1 * var(--dimensions-border-default));
+    --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-600) 75%, var(--colori-base-neutral-500));
+  }
+  .date-calendar[data-surface="dark"] .date-week { color: var(--colori-semantici-brand-surface); }
+  .date-calendar[data-surface="dark"] [data-outside]:enabled { color: var(--colori-base-neutral-400); }
+  .date-calendar[data-surface="dark"] :is([aria-selected="true"] button, button[aria-pressed="true"]):enabled {
+    color: var(--colori-base-vermilion-200);
+  }
+  @media (hover: hover) {
+    .date-calendar[data-surface="dark"] button:enabled:hover { background: var(--field-fill); }
+  }
+  .date-calendar[data-surface="dark"] button:enabled:active { background: var(--colori-base-neutral-800); }
+}
 @media (forced-colors: active) {
   .picker-menu button:disabled { color: GrayText; }
   .picker-menu [aria-selected="true"] button { border-color: Highlight; }

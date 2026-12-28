@@ -8,6 +8,7 @@ import type { PickerPanelProps } from './PickerField'
 
 type View = 'days' | 'months' | 'years'
 type CalendarProps = DateLimits & PickerPanelProps & {
+  surface?: 'light' | 'dark'
   initial: string
   today: string
   locale: string
@@ -131,7 +132,7 @@ export function DateCalendar(props: CalendarProps) {
   }
 
   const unit = years ? 'Decennio' : days ? 'Mese' : 'Anno'
-  return <div {...dialog} aria-label={'Calendario ' + props.label}
+  return <div {...dialog} aria-label={'Calendario ' + props.label} data-surface={props.surface}
     className="select-menu floating-menu brace picker-menu date-calendar">
     <div className="select-items floating-caption">
       <div className="date-nav">

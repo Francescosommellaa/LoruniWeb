@@ -30,6 +30,27 @@ export type SelectProps = Omit<FieldProps, 'children' | 'validation' | 'helperTe
     autoComplete?: string
   }
 
+type TriggerProps = Pick<ComponentPropsWithRef<'button'>,
+  'id' | 'ref' | 'form' | 'disabled' | 'autoFocus' | 'popoverTarget' | 'onFocus' | 'onBlur' |
+  'onKeyDown' | 'onClick' | 'aria-controls' | 'aria-expanded' | 'aria-haspopup' |
+  'aria-activedescendant' | 'aria-required' | 'aria-invalid' | 'aria-describedby'> & {
+  icon?: ReactElement
+  indicator: ReactElement
+  selectedLabel?: string
+  placeholder?: string
+  busy?: boolean
+}
+
+export function SelectTrigger({ icon, indicator, selectedLabel, placeholder, busy, ...control }: TriggerProps) {
+  return <button {...control} type="button" className="select-trigger" role="combobox" aria-busy={busy || undefined}>
+    {icon && <span aria-hidden="true">{icon}</span>}
+    <span className="select-value" data-placeholder={selectedLabel === undefined || undefined}>
+      {selectedLabel ?? placeholder}
+    </span>
+    {indicator}
+  </button>
+}
+
 export function Select({
   id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = '', onValueChange, options, placeholder = 'Seleziona', size = 'touch',
@@ -136,22 +157,18 @@ export function Select({
       : required || invalid !== undefined || errorMessage ? { state: 'neutral' } : undefined}>
     {control => <div className="loruni-select floating-toggle" data-full={fullWidth || undefined}
       data-control-height={size}>
-      <button {...button} id={control.id} ref={trigger} form={form} type="button" disabled={disabled}
-        className="select-trigger" role="combobox" popoverTarget={listId} aria-controls={listId}
+      <SelectTrigger {...button} id={control.id} ref={trigger} form={form} disabled={disabled}
+        icon={icon} indicator={<ChevronDown className="floating-chevron" aria-hidden="true" />}
+        selectedLabel={selected?.label} placeholder={loading ? message : placeholder}
+        popoverTarget={listId} aria-controls={listId}
         aria-expanded={open} aria-haspopup="listbox" aria-activedescendant={activeId}
-        aria-required={required} aria-invalid={control['aria-invalid']} aria-busy={loading || undefined}
+        aria-required={required} aria-invalid={control['aria-invalid']} busy={loading}
         aria-describedby={[control['aria-describedby'], message && listId + '-info'].filter(Boolean).join(' ') || undefined}
         onKeyDown={navigate} onClick={event => event.currentTarget.focus({ preventScroll: true })}
         onBlur={event => {
           if (!menu.current?.contains(event.relatedTarget)) menu.current?.hidePopover()
           onBlur?.(event)
-        }}>
-        {icon && <span aria-hidden="true">{icon}</span>}
-        <span className="select-value" data-placeholder={!selected || undefined}>
-          {selected?.label ?? (loading ? message : placeholder)}
-        </span>
-        <ChevronDown className="floating-chevron" aria-hidden="true" />
-      </button>
+        }} />
       {clearable && selected && !disabled && !loading &&
         <button type="button" className="select-clear" aria-label={'Cancella ' + label}
           onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
