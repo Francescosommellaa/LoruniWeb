@@ -32,6 +32,7 @@
     --gesture: press;
     cursor: var(--cursor-press), pointer;
   }
+  [data-cursor] .control-surface:disabled:not([aria-busy], [data-confirmed]),
   [data-cursor] :is(:disabled, [aria-disabled="true"]):not(fieldset) {
     --gesture: disabled;
     cursor: var(--cursor-disabled), not-allowed;
