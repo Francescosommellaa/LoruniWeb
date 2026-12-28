@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { CircleAlert } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { Checkbox } from '../src/components/Checkbox'
 import { Cursor } from '../src/components/cursor/Cursor'
@@ -45,7 +46,8 @@ function GroupExample({ surface }: Surface) {
       setAttempted(false)
       setResult('')
     }}>
-    <fieldset aria-invalid={error || undefined} aria-describedby={error ? message : undefined}>
+    <fieldset className="loruni-field" data-surface={surface} data-validation={error ? 'error' : undefined}
+      aria-invalid={error || undefined} aria-describedby={error ? message : undefined}>
       <legend>Guarnizioni</legend>
       <Checkbox surface={surface} label="Tutte le guarnizioni" ref={master}
         checked={all} indeterminate={count > 0 && !all} disabled={!available.length}
@@ -57,7 +59,9 @@ function GroupExample({ surface }: Surface) {
           onCheckedChange={next => setValues(current => next
             ? [...current, item.value] : current.filter(value => value !== item.value))} />)}
       </div>
-      {error && <div role="alert" id={message}>Scegli almeno una guarnizione.</div>}
+      <div className="field-status" role={error ? 'alert' : undefined} aria-hidden={!error} id={message}>
+        <CircleAlert aria-hidden="true" />Scegli almeno una guarnizione.
+      </div>
     </fieldset>
     <Checkbox surface={surface} label="Confermo di aver controllato le guarnizioni disponibili"
       description="La conferma è obbligatoria anche quando scegli tutto."

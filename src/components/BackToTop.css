@@ -9,6 +9,7 @@
 }
 .back-to-top.control-surface[data-bottom][data-icon-only] { pointer-events: auto; }
 .back-to-top.control-surface::after {
+  transition: none;
   content: "";
   position: absolute;
   inset: auto 0 calc(-1 * var(--dimensions-border-default));

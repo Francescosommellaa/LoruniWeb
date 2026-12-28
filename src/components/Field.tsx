@@ -3,7 +3,7 @@ import { CircleAlert, CircleCheck } from 'lucide-react'
 import './Field.css'
 
 export type FieldValidation =
-  | { state: 'neutral' }
+  | { state: 'neutral', reserve?: string }
   | { state: 'error' | 'success', message: string }
 
 type ControlProps = {
@@ -31,6 +31,7 @@ export function Field({
   const control = id ?? generated
   const hint = helperText && control + '-hint'
   const message = validation && validation.state !== 'neutral' && validation.message
+  const reserve = validation?.state === 'neutral' && validation.reserve
   const status = control + '-status'
   const invalid = validation?.state === 'error'
   const Icon = invalid ? CircleAlert : CircleCheck
@@ -52,8 +53,9 @@ export function Field({
       {input}
     </>}
     {hint && <div className="field-hint" id={hint}>{helperText}</div>}
-    {validation && <div className="field-status" id={status} role="status" aria-atomic="true">
-      {message && <><Icon aria-hidden="true" />{message}</>}
+    {validation && <div className="field-status" id={status} role="status" aria-atomic="true"
+      aria-hidden={reserve ? true : undefined}>
+      {(message || reserve) && <><Icon aria-hidden="true" />{message || reserve}</>}
     </div>}
   </div>
 }

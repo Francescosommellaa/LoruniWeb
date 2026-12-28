@@ -29,6 +29,7 @@
 .nebbia i[data-dark] { opacity: .28; }
 .nebbia::after {
   content: "";
+  transition: none;
   left: var(--edge-x);
   top: var(--edge-y);
   height: var(--edge-height);

@@ -10,6 +10,9 @@
   initial-value: 0;
 }
 
+:where(.control-surface, .navigation-link, .loruni-link) {
+  --icon-motion: 210ms ease-in-out;
+}
 .control-surface {
   --height: var(--dimensions-control-height-default);
   --inset: var(--dimensions-spacing-16);
@@ -234,7 +237,7 @@
   }
   .control-surface:is(:not(:disabled, [aria-disabled]), [data-confirmed]) .button-glyph:last-child:not(:only-child) {
     translate: var(--icon-shift, 0px) 0;
-    transition: translate 210ms ease-in-out;
+    transition: translate var(--icon-motion);
   }
   .control-surface[data-confirmed] > svg {
     animation: button-settle 320ms ease-in-out;

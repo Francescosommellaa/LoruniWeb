@@ -1,24 +1,6 @@
-.loruni-select {
-  --height: var(--dimensions-control-height-touch);
-  --icon: var(--dimensions-icon-l);
-  --inset: var(--dimensions-spacing-12);
-  --gap: var(--dimensions-spacing-8);
-  position: relative;
-  min-width: 0;
-  color: var(--field-secondary);
-}
 .loruni-select:not([data-full]) {
   width: min(100%, var(--menu-width));
 }
-.loruni-select[data-control-height="compact"] {
-  --height: var(--dimensions-control-height-compact);
-  --icon: var(--dimensions-icon-s);
-}
-.loruni-select[data-control-height="default"] {
-  --height: var(--dimensions-control-height-default);
-  --icon: var(--dimensions-icon-m);
-}
-.loruni-select[data-control-height="large"] { --height: var(--dimensions-control-height-large); }
 .loruni-select button {
   display: flex;
   box-sizing: border-box;
@@ -34,10 +16,14 @@
   width: 100%;
   gap: var(--gap);
   padding: 0 var(--inset);
-  border: var(--dimensions-border-default) solid var(--field-status, transparent);
+  border: var(--field-border) solid var(--field-status, transparent);
   background: var(--field-fill);
   font: var(--font-ui-body-m);
   text-align: start;
+}
+/* Centre the indicator on the same axis as a separate square opening button. */
+.select-trigger[role="combobox"] {
+  padding-inline-end: calc((var(--height) - var(--icon)) / 2 - var(--field-border));
 }
 .select-value {
   flex: 1;
@@ -51,7 +37,7 @@
 .select-clear {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-end: calc(var(--inset) + var(--icon) + var(--gap));
+  inset-inline-end: calc((var(--height) + var(--icon)) / 2 + var(--gap));
   width: var(--height);
   padding: 0;
   background: transparent;

@@ -20,6 +20,7 @@
 /* A single track, including on links with a permanent underline. */
 .scia::after {
   content: "";
+  transition: none;
   inset-inline: 0;
   height: var(--dimensions-border-default);
   background: linear-gradient(to right, var(--scia-ink, currentColor) 50%, var(--scia-rest, transparent) 50%);

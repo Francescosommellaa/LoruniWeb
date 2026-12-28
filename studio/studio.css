@@ -558,7 +558,8 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
     animation: sweep 320ms ease-in-out;
   }
   .motion-study .trail { animation: dash 470ms ease-in-out; }
-  a svg, .hero-link { transition: transform 220ms ease-in-out; }
+  .gallery a > span svg, .hero-link { transition: transform 220ms ease-in-out; }
+  :is(.next, .hero-link) svg { transition: transform var(--icon-motion); }
   .hero-link:active { transform: scale(.98); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {

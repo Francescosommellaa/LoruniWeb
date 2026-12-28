@@ -35,8 +35,11 @@
   border-color: var(--ink);
 }
 .disabled-pair [data-example] > .loruni-button { justify-self: start; }
-/* Transparent commands inherit the sample's ink at rest. */
+/* The wave exposes both backgrounds at once, including during a hold. */
 .disabled-pair[data-surface="dark"] [data-example="available"] > :is([data-variant="ghost"], [data-variant="outline"]) {
   --text: var(--paper);
-  --hover-text: var(--ink);
+  --hover-text: var(--paper);
+  --hover: var(--colori-base-neutral-800);
+  --pressed: var(--colori-base-earth-800);
+  &[data-variant="outline"] { --hover-stroke: var(--paper); }
 }

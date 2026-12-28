@@ -21,6 +21,15 @@ La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CS
 
 Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `className="type-brand-editorial-m"` (Instrument Serif corsivo). Gli stili `font` riusano i campi `typography`. Le grandezze scalabili sono in rem su base 16. Layout, ritaglio delle fotografie, velature di contrasto e movimento rimangono responsabilità del componente. Per i fondi usa ad esempio `background-image: var(--gradient-gradients-linear-1)`. Il radiale usa il centro CSS predefinito perché l’export non dà centro o assi e CSS non prevede una rotazione radiale.
 
+### Confronto tra famiglie
+
+29 dicembre 2026 · A parità di funzione, taglia e fondo, confronta anche gli stati intermedi. Le [20 schede verificate](docs/DESIGN-SYSTEM-AUDIT.md) comprendono controlli nativi, superfici composte e scene. La [grammatica del movimento](docs/MOTION.md#famiglie-di-movimento) distingue ciò che può muoversi dall’area che riceve il gesto.
+
+- Azioni e percorsi con superficie condividono la geometria di `ControlSurface`. Mantieni separati [Button, Link e NavigationLink](#comandi-riferimenti-e-percorsi). Nel confronto su scuro Ghost e Outline disponibili conservano l’inchiostro chiaro anche quando l’Onda lascia intravedere il fondo. Il fronte riusa Neutral 800 e la pressione di Outline Earth 800. Solo Outline mostra il bordo. Non applicare questi colori al Disabled, alle voci di menu o alle superfici piene.
+- Nei campi a riga singola `Field.css` associa altezza e icona. A 32, 40, 48 e 56 px corrispondono icone da 16, 20, 24 e 24 px. Misura Spacing 12 dal **bordo interno** all’icona iniziale o al testo senza icona. Lascia Spacing 8 fra icona iniziale e testo. Il valore usa Body M, l’etichetta Label M e le indicazioni Body S. Il simbolo di apertura ha il centro a mezza altezza dal bordo finale anche quando l’intera superficie apre il menu. Conserva indipendente il comando Cancella.
+- Quando il messaggio è già noto, riserva anche le righe che occuperà a capo. Checkbox usa `validation={{ state: 'neutral', reserve: feedback }}` in Field. Nel gruppo la stessa regola di RadioGroup conserva l’ingombro dell’avviso. Mostra e associa ciascun messaggio solo in presenza del relativo errore. Per testo variabile resta il minimo di una riga, con crescita libera. Non aggiungere spazio alle scelte semplici.
+- Confronta il profilo e l’ombra sul livello che li disegna. La superficie Sospesa usa High, il cursore mobile di Switch e degli slider Low. Per il focus conserva il contorno indipendente dall’ombra. Su fondo scuro il menu può restare chiaro. Il calendario di Date Picker segue il campo per decisione specifica.
+
 ### Disabled
 
 28 dicembre 2026 · Il titolare ha scelto l’attenuazione selettiva. La regola sostituisce il fondo pieno obbligatorio. In Studio mostra per ogni controllo la stessa configurazione iniziale disponibile e Disabled su chiaro e scuro, con lo stesso testo, valore, scelta, icone e dimensioni. Includi combinazioni parziali, estremi e comandi interni. Dal 29 dicembre 2026 la regola include ogni variante di Link e NavigationLink.

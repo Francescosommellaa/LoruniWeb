@@ -44,6 +44,26 @@
   --field-secondary: var(--disabled-ink);
   --field-hover: var(--disabled-edge);
 }
+/* The absolute adornments and the in-flow content share the same inner edge. */
+.text-input, .loruni-select {
+  --height: var(--dimensions-control-height-touch);
+  --icon: var(--dimensions-icon-l);
+  --inset: var(--dimensions-spacing-12);
+  --gap: var(--dimensions-spacing-8);
+  --field-border: var(--dimensions-border-default);
+  position: relative;
+  min-width: 0;
+  color: var(--field-secondary);
+}
+.text-input[data-size="small"], .loruni-select[data-control-height="compact"] {
+  --height: var(--dimensions-control-height-compact);
+  --icon: var(--dimensions-icon-s);
+}
+.text-input[data-size="medium"], .loruni-select[data-control-height="default"] {
+  --height: var(--dimensions-control-height-default);
+  --icon: var(--dimensions-icon-m);
+}
+.loruni-select[data-control-height="large"] { --height: var(--dimensions-control-height-large); }
 .field-label { font: var(--font-ui-label-m); }
 .field-hint { color: var(--field-secondary); }
 .field-status {
@@ -52,6 +72,7 @@
   gap: var(--dimensions-spacing-4);
   color: var(--field-status);
 }
+.field-status[aria-hidden="true"] { visibility: hidden; }
 .field-status svg {
   flex: none;
   width: var(--dimensions-icon-s);

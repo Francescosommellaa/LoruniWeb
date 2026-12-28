@@ -38,7 +38,8 @@ export function Checkbox({
   return <div className="loruni-checkbox elastic-choice" data-size={size}>
     <Field inline id={id} label={label} surface={surface} required={required} disabled={disabled}
       helperText={description} aria-describedby={describedBy}
-      validation={error ? { state: 'error', message: feedback } : undefined}>
+      validation={error ? { state: 'error', message: feedback }
+        : required || invalid !== undefined || errorMessage ? { state: 'neutral', reserve: feedback } : undefined}>
       {control => <span className="checkbox-square elastic-indicator">
         <input {...props} {...control} {...native} type="checkbox"
           onInvalid={event => {

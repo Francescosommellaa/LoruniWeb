@@ -64,7 +64,7 @@
 }
 .link-copy a { color: var(--action); }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :is(.link-preview, .link-states) a > svg { transition: translate 210ms ease-in-out; }
+  :is(.link-preview, .link-states) a > svg { transition: translate var(--icon-motion); }
   :is(.link-preview, .link-states) a[data-sample="hover"] > svg { translate: var(--dimensions-spacing-4); }
   @media (hover: hover) {
     :is(.link-preview, .link-states) a:where([href]):hover:not(:active) > svg { translate: var(--dimensions-spacing-4); }

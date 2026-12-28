@@ -1,5 +1,18 @@
 # Ownership del movimento
 
+## Famiglie di movimento
+
+29 dicembre 2026 · I riferimenti descrivono i gesti già presenti nel Design System. Si applicano alla proprietà animata. Nello stesso Button convivono l’Onda organica, la direzione dell’icona e il focus funzionale. L’attivazione resta immediata. Non attendere l’ultimo fotogramma per aggiornare il valore, seguire un indirizzo o escludere un comando.
+
+| Famiglia | Gesto e riferimento | Ritorno e interruzione |
+| --- | --- | --- |
+| Organica | Onda dal centro, fronte in 560 ms e rientro in 320 ms con `ease-in-out`. In tenuta il taglio si ferma al 60% della larghezza. SmokeEffect lascia una traccia di 850 ms solo durante il trascinamento. Nebbia segue l’estremo mobile della selezione. | Riparti dal fronte visibile. Al rilascio il fumo già emesso si dissipa e il margine di Nebbia sfuma in 180 ms. La selezione rimane nitida. |
+| Elastica | `elastic-choice.css` fissa la pressione al 91% in 90 ms e l’assestamento in 340 ms, con minimo 76% al 20% e picco 111% al 58%. | Comprimi solo l’indicatore attivo. Lascia fermi etichetta e bersaglio. Radio contrae il nucleo uscente. Switch limita il superamento entro il bordo. I valori degli slider seguono la presa senza interpolazione. |
+| Spaziale | Le frecce orizzontali equivalenti di comandi, link dimostrativi, ritorni e indici usano Spacing 4 e `--icon-motion` (210 ms, `ease-in-out`). Sospesa si apre in 270 ms, si richiude in 180 ms. BackToTop raccoglie la linea in 360 ms. | La direzione dipende dal percorso. L’icona torna una sola volta e il testo resta fermo. Inverti dal punto visibile. Conserva il movimento diagonale delle copertine e i gesti specifici della home. |
+| Funzionale | Impulso Soft mostra subito il contorno e dissolve l’impulso in 220 ms. Scia accompagna il testo in 320 ms, il suo spessore cambia in 170 ms. Brace espande la presa in 210 ms. Cursor mantiene immediati il centro e il gesto. | Lascia al browser focus, selezione, posizione del puntatore e scorrimento. Al cambio di stato conserva il segno necessario alla lettura. Un’interruzione non deve accodare un secondo gesto. |
+
+Con movimento ridotto applica lo stato finale anche alle transizioni già avviate. Dichiarare `transition: none` alla base evita che la proprietà predefinita `all` conservi una transizione in corso. Controlla separatamente pseudo-elementi, riempimenti, segni e icone. Al ripristino nessun replay. Per la prova su entrambi i fondi vedi [audit trasversale](DESIGN-SYSTEM-AUDIT.md).
+
 ## Continuità delle interazioni
 
 Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progettazione identifica l’origine del gesto, l’elemento che si muove e il punto di arrivo. Verifica anche il percorso inverso e le interruzioni. Le durate citate sono quelle dello Studio e si possono calibrare sul contesto.
@@ -12,6 +25,8 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
 ### Select Sospesa
+
+Le opzioni, le didascalie, i contenuti dei picker e le barre dei comandi di MultiSelect seguono lo stesso ingresso di 145 ms dopo 65 ms, con uscita in 85 ms. La superficie e la freccia restano indipendenti. Il chevron ruota in 170 ms. Mantieni i comandi fuori dalla listbox e verifica anche la chiusura prima che il testo sia del tutto opaco.
 
 Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src/styles/floating-menu.css`. Conservare i tempi di apertura, rientro, comparsa delle voci e rotazione del chevron. Misurare il menu ancora inattivo prima del primo fotogramma. Quando si apre verso l’alto invertire l’origine verticale. Quando è più largo del controllo allineare entrambi i bordi al campo all’inizio e alla fine del gesto. Una riapertura durante il rientro riparte dallo stato visibile. La chiusura esclude subito le voci dall’interazione. Verificare anche la riduzione del movimento a menu aperto.
 

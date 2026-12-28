@@ -81,6 +81,9 @@
   }
 }
 
+/* Removing a duration alone leaves an existing transition on the default "all". */
+:where(.elastic-indicator, .elastic-frame input, .elastic-indicator input,
+    .elastic-fill, .radio-core, .checkbox-square svg) { transition: none; }
 @media (prefers-reduced-motion: no-preference) {
   :is(.elastic-indicator, .elastic-frame) input:enabled, .slider-axis:has(input:enabled) .elastic-fill {
     transition: background-color var(--elastic-hover-duration) var(--choice-easing, ease-out);

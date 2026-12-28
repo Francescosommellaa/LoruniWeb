@@ -1,4 +1,5 @@
 .checkbox-examples fieldset {
+  display: block;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -19,11 +20,4 @@
 .checkbox-examples output {
   min-height: 1lh;
   font: var(--font-ui-label-m);
-}
-.checkbox-examples [role="alert"] {
-  font: var(--font-ui-body-s);
-  color: var(--colori-semantici-ui-status-error-foreground);
-}
-.checkbox-examples[data-surface="dark"] [role="alert"] {
-  color: var(--colori-semantici-ui-status-error-background);
 }

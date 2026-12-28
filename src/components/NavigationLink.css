@@ -9,6 +9,7 @@
   min-height: var(--dimensions-control-height-touch);
   max-inline-size: 100%;
   overflow-wrap: anywhere;
+  transition: none;
 }
 .navigation-link:not(.control-surface)[data-full] { inline-size: 100%; }
 .navigation-link.control-surface[data-full] {
@@ -46,6 +47,6 @@
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (hover: hover) {
   .navigation-link:where([href])[data-variant="ghost"] .button-glyph:first-child:not(:only-child) {
     translate: calc(-1 * var(--icon-shift, 0px)) 0;
-    transition: translate 210ms ease-in-out;
+    transition: translate var(--icon-motion);
   }
 }

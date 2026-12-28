@@ -1,6 +1,7 @@
 .scroll-header {
   top: 0;
   z-index: 3;
+  transition: none;
 }
 /* Leave room for the returning header when tabbing backwards. */
 .scroll-header ~ main :focus-visible { scroll-margin-top: 10rem; }
