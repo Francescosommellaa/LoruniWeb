@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
+import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
@@ -297,7 +298,7 @@ export function Studio() {
         event.preventDefault()
         document.querySelector('main')?.focus()
       }}>Vai al contenuto</a>
-      <header>
+      <header className="scroll-header">
         <SiteSwitcher />
         <SectionNav section={section} />
       </header>
@@ -305,6 +306,7 @@ export function Studio() {
         {section === 'Fondamenti' ? <Foundations topic={topic} /> : <Page />}
         {component && <ComponentNavigation current={component} />}
       </main>
+      <PageScroll />
     </div>
   )
 }

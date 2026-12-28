@@ -30,7 +30,7 @@ a { color: inherit; text-decoration: none; }
 svg { width: var(--dimensions-icon-m); height: var(--dimensions-icon-m); stroke-width: 1.75; flex: none; }
 a, summary, button { touch-action: manipulation; }
 :is(a, summary, button):focus-visible { outline: var(--dimensions-border-strong) solid var(--action); outline-offset: var(--dimensions-spacing-4); }
-main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-spacing-80); }
+main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-spacing-24); }
 .studio-shell { width: min(90%, 80rem); margin-inline: auto; }
 .skip { position: absolute; z-index: 3; top: var(--dimensions-spacing-8); background: var(--paper); padding: var(--dimensions-spacing-12); }
 .skip:not(:focus) { transform: translateY(-150%); }
@@ -40,6 +40,8 @@ header, .identity, header nav, header nav a, .gallery a > span, .hero-link, .nex
   align-items: center;
 }
 header {
+  position: sticky;
+  background: var(--paper);
   justify-content: space-between;
   padding-block: var(--dimensions-spacing-24);
 }
@@ -74,7 +76,7 @@ header {
 .switcher svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
 .switcher:has(:popover-open) button { background: var(--veil); }
 #destinations {
-  position: absolute;
+  position: fixed;
   inset: var(--dimensions-spacing-80) auto auto;
   margin: 0;
   width: var(--menu-width);
@@ -275,7 +277,7 @@ header nav a[aria-current] { color: var(--ink); }
 }
 .reader nav {
   position: sticky;
-  top: var(--dimensions-spacing-20);
+  top: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-20));
   align-self: start;
   display: grid;
   font: var(--font-ui-label-m);
@@ -655,7 +657,7 @@ summary { color: var(--action); font: var(--font-ui-label-m); cursor: pointer; p
   to { transform: translateX(65%); filter: blur(0); }
 }
 
-@media (max-height: 31rem) {
+@media (max-height: 36rem) {
   .reader nav { position: static; }
 }
 @media (min-width: 40.01rem) and (max-width: 78rem) {

@@ -217,6 +217,10 @@ export function Motion() {
       <p>Una scia accompagna il movimento. Una fascia di luce rivela il marchio senza deformarlo. Le etichette restano ferme.</p>
       <h2>Una linea che segue la scelta</h2>
       <p>La linea sotto la sezione attiva scorre verso la nuova voce e si adatta alla sua larghezza. Se cambi direzione, riparte dal punto che ha raggiunto.</p>
+      <h2>Scorrimento e ritorno in alto</h2>
+      <p>Sul sito e nello Studio la barra di navigazione si nasconde quando scendi e ricompare appena risali. Se apri il menu o raggiungi una voce con Tab, la barra resta visibile.</p>
+      <p>Scorri fino in fondo a questa pagina. Sul bordo inferiore si apre una linea. Passaci sopra o raggiungila con Tab per trasformarla in un cerchio con una freccia. Su touch trovi già il cerchio.</p>
+      <p>Attiva la freccia per tornare in alto. La risalita parte piano, accelera e rallenta prima di fermarsi. Puoi interromperla in qualsiasi momento. Con il movimento ridotto arrivi subito in cima.</p>
       <h2>Il menu nasce dal pulsante</h2>
       <p>Apri Studio nella barra in alto. Il menu parte dal bordo del pulsante, si allarga per accogliere le voci e si richiude nello stesso punto.</p>
       <h2>Cambio di pagina</h2>
