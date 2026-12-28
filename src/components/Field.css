@@ -27,6 +27,13 @@
 }
 .loruni-field[data-validation="error"] { --field-status: var(--field-error); }
 .loruni-field[data-validation="success"] { --field-status: var(--field-success); }
+.loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label {
+  color: var(--field-muted);
+}
+.loruni-field :is(.text-input:has(input:disabled), .select-trigger:disabled, .loruni-textarea:disabled) {
+  --field-muted: var(--disabled-ink);
+  --field-secondary: var(--disabled-ink);
+}
 .field-label { font: var(--font-ui-label-m); }
 .field-hint { color: var(--field-secondary); }
 .field-status {

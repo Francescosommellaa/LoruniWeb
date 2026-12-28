@@ -1,0 +1,13 @@
+/* The floating surface is always light, even when its trigger is dark. */
+:root, [data-surface="light"], .select-menu {
+  --disabled-fill: color-mix(in srgb, var(--colori-base-neutral-400) 45%, var(--colori-base-neutral-300));
+  --disabled-ink: color-mix(in srgb, var(--colori-base-neutral-800) 55%, var(--colori-base-neutral-600));
+  --disabled-action-fill: var(--colori-base-neutral-400);
+  --disabled-action-ink: var(--colori-base-neutral-800);
+}
+[data-surface="dark"], [data-dark="true"] {
+  --disabled-fill: var(--colori-base-neutral-800);
+  --disabled-ink: var(--colori-base-neutral-400);
+  --disabled-action-fill: var(--disabled-fill);
+  --disabled-action-ink: var(--disabled-ink);
+}

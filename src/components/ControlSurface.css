@@ -129,9 +129,9 @@
   outline-offset: var(--dimensions-spacing-2);
 }
 .control-surface:is(:disabled, [aria-disabled]):not([aria-busy], [data-confirmed]) {
-  --text: var(--colori-semantici-ui-text-muted);
-  --stroke: var(--colori-semantici-brand-surface);
-  --fill: var(--colori-semantici-ui-background-canvas);
+  --text: var(--disabled-action-ink);
+  --stroke: transparent;
+  --fill: var(--disabled-action-fill);
   cursor: not-allowed;
 }
 .control-surface[aria-busy] { cursor: progress; }

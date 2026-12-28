@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const browser = await chromium.launch({ channel: 'chrome' })
+const server = await preview({
+  root: 'studio', preview: { host: '127.0.0.1', port: 4326, strictPort: true }, logLevel: 'error',
+})
+
+// Composite the actual solid backgrounds, including transparent rows and color-mix.
+async function paint(node) {
+  assert.ok(await node.isVisible())
+  return node.evaluate(el => {
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+    const layers = []
+    for (let box = el; box; box = box.parentElement) {
+      layers.unshift(getComputedStyle(box).backgroundColor)
+      if (box.matches(':popover-open')) break
+    }
+    function rgb(...colors) {
+      for (const color of colors) {
+        ctx.fillStyle = color
+        ctx.fillRect(0, 0, 1, 1)
+      }
+      return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
+    }
+    const style = getComputedStyle(el, el.matches(':placeholder-shown') ? '::placeholder' : null)
+    return { fill: rgb('white', ...layers), ink: rgb(style.color) }
+  })
+}
+
+function ratio(a, b) {
+  const luminance = rgb => rgb.reduce((sum, n, i) => {
+    const c = n / 255
+    return sum + [0.2126, 0.7152, 0.0722][i] * (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)
+  }, .05)
+  const pair = [luminance(a), luminance(b)]
+  return Math.max(...pair) / Math.min(...pair)
+}
+
+async function distinguish(off, on, name) {
+  assert.ok(await off.isDisabled(), name)
+  const inactive = await paint(off)
+  const available = await paint(on)
+  // Local visual regression targets, independent of formal conformance.
+  assert.ok(ratio(inactive.fill, available.fill) >= 1.25, name + ' · fondi troppo simili')
+  assert.ok(ratio(inactive.fill, inactive.ink) >= 4.5, name + ' · testo poco leggibile')
+  assert.notDeepEqual(inactive.ink, available.ink, name)
+  return inactive
+}
+
+async function check(width, height) {
+  const touch = width < 700
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
+  page.setDefaultTimeout(4500)
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
+  const visit = async route => {
+    await page.goto('http://127.0.0.1:4326/#componenti/' + route)
+    await page.locator('article').waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(330)
+    await page.mouse.move(1, 1)
+  }
+
+  for (const [route, field, disabled, option, neighbor] of [
+    ['select', 'Ruolo', 'Lingua', 'Responsabile', 'Barista'],
+    ['combobox', 'Prodotto', 'Guarnizione', 'Negroni', 'Americano'],
+    ['multiselect', 'Cocktail', 'Guarnizioni', 'Negroni', 'Americano'],
+    ['text-input', 'In sola lettura', 'Disabilitato'],
+    ['textarea', 'In sola lettura', 'Disabilitato'],
+  ]) {
+    await visit(route)
+    for (const surface of ['chiaro', 'scuro']) {
+      const area = page.getByRole('region', { name: 'Fondo ' + surface })
+      const control = name => area.getByRole(option ? 'combobox' : 'textbox', { name, exact: true })
+      const off = control(disabled)
+      const normal = control(field)
+      if (option) {
+        await normal.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        if (touch) await normal.tap()
+        else await normal.click()
+        await page.mouse.move(1, 1)
+        await page.waitForTimeout(340)
+        const row = name => area.getByRole('option', { name, exact: true })
+        const blocked = row(option)
+        const before = await distinguish(blocked, row(neighbor), option)
+        assert.equal(await blocked.innerText(), option)
+        assert.equal(await blocked.locator('svg').count(), 1)
+        assert.deepEqual((await paint(blocked.locator('svg'))).ink, before.ink)
+        assert.equal((await blocked.boundingBox()).height, 48)
+        if (!touch) {
+          await blocked.hover()
+          await page.mouse.down()
+          assert.deepEqual(await paint(blocked), before)
+          await page.mouse.up()
+        }
+        await normal.press('Escape')
+      }
+      const colors = await distinguish(off, normal, route + ' ' + surface)
+      const label = await paint(area.locator('label').filter({ hasText: disabled }))
+      assert.ok(ratio(label.ink, label.fill) >= 4.5, 'Etichetta ' + disabled)
+      const fieldBox = off.locator('xpath=ancestor::div[contains(@class,"loruni-field")]')
+      for (const part of await fieldBox.locator('.multiselect-count, .floating-chevron, .select-value').all()) {
+        assert.deepEqual((await paint(part)).ink, colors.ink, route + ' · contenuto disabilitato')
+      }
+      console.log(width, route, surface, colors.ink.join('/'), colors.fill.join('/'), ratio(colors.ink, colors.fill).toFixed(2))
+    }
+  }
+  await visit('button')
+  for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
+    const state = name => page.locator('.button-states [data-variant="' + variant + '"][data-sample="' + name + '"]')
+    const disabled = await distinguish(state('disabled'), state('default'), variant)
+    assert.notDeepEqual(await paint(state('loading')), disabled)
+  }
+  await visit('cursor')
+  const dark = await paint(page.locator('[data-preview="disabled"] button:disabled'))
+  assert.ok(ratio(dark.ink, dark.fill) >= 4.5)
+  assert.deepEqual(errors, [])
+  await page.close()
+}
+
+try {
+  for (const [width, height] of [[1440,940], [390,844], [320,740]]) await check(width, height)
+} finally {
+  await browser.close()
+  await server.close()
+}
