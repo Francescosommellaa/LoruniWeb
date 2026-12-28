@@ -25,6 +25,8 @@ Non intercettare rotella, tasti o tocco. Non aggiungere inerzia, ritardi o anima
 
 ### Nebbia
 
+In una regione Brace ritaglia per ogni riga sia il velo sia il fronte sfumato. Segui lo scorrimento verticale e orizzontale anche durante il trascinamento. Conserva la selezione nativa quando il testo esce dal riquadro e ridisegna il velo al rientro. Il testo selezionato fuori dal riquadro mantiene il proprio velo indipendente.
+
 Il 28 dicembre 2026 il titolare ha richiesto la selezione nativa con un velo Vermilion. Seguire i frammenti di testo selezionati su ogni riga. Durante il trascinamento il bordo più sfumato accompagna l’estremo mobile della selezione anche quando supera il punto di partenza. Al rilascio o annullamento svanisce solo la sfumatura in movimento. Quando la selezione si chiude, togliere il velo.
 
 Non cambiare la selezione, il focus, gli appunti o i gesti del browser. Un trascinamento iniziato sul testo non avvia il fumo. Lo sfondo conserva il gesto esistente. Con la tastiera o il movimento ridotto mostrare il velo stabile. Lasciare la selezione di sistema in colori forzati e quella nativa nei campi di modifica. Provare anche scorrimento, ridimensionamento e cambio della preferenza durante il gesto.
@@ -33,13 +35,13 @@ Non cambiare la selezione, il focus, gli appunti o i gesti del browser. Un trasc
 
 Dopo aver aperto un link e usato Indietro, il segno di visita resta fermo durante il passaggio, il focus e il ritorno di Scia. Il semplice passaggio, il focus e la preparazione delle risorse non segnano il link. Verifica sui due fondi in Movimento con mouse, tastiera e touch.
 
-Il 28 dicembre 2026 il titolare ha richiesto una sottolineatura Vermilion condivisa e la rimozione del rialzo. Al passaggio o al focus visibile il tratto avanza da sinistra a destra. Una breve sfocatura accompagna il fronte, si dissolve prima dell’arrivo e lascia una linea nitida. All’uscita il tratto rientra verso sinistra. Se il gesto si inverte, proseguire dalla posizione visibile. Non sfocare testo e icone.
+Il 28 dicembre 2026 il titolare ha precisato che la sottolineatura usa il colore del link a riposo e un bagliore più discreto. Al passaggio o al focus visibile il tratto avanza da sinistra a destra. Una breve sfocatura accompagna il fronte, si dissolve prima dell’arrivo e lascia una linea nitida. All’uscita il tratto rientra verso sinistra. Se il gesto si inverte, proseguire dalla posizione visibile. Non sfocare testo e icone.
 
 Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambia in corsa. Conservare il contorno del focus e la navigazione al primo tocco. In Panoramica tenere ferme le copertine mentre si muovono i soggetti interni. Nei menu conservare gli indicatori condivisi.
 
 ### Button nello Studio
 
-Al passaggio il comando resta fermo e si muove l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Scia attraversa la sottolineatura stessa, senza aggiungere un secondo tratto.
+Al passaggio il comando resta fermo e si muove l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Su Primary e Secondary l’onda copre anche il bordo trasparente durante il passaggio e la pressione. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Scia attraversa la sottolineatura stessa, senza aggiungere un secondo tratto.
 
 Nel collaudo del 27 dicembre 2026 il titolare ha chiesto le stesse correnti della tenuta anche al passaggio. Il fronte accelera e rallenta con `ease-in-out` in entrambi i versi. L’uscita ripercorre le pieghe verso il centro, anche quando si inverte il gesto a metà. A espansione completa il colore resta uniforme e fermo.
 

@@ -19,6 +19,7 @@ async function settle() {
 }
 
 // Inspect the ink and the halo separately in the last row of the label and below it.
+let baseInk
 async function frame(label, fraction) {
   if (fraction !== undefined) await label.evaluate((el, t) => {
     const motion = el.getAnimations()
@@ -32,7 +33,7 @@ async function frame(label, fraction) {
   const png = await page.screenshot({ clip: {
     x: Math.ceil(x), y: Math.round(y + height) - 2, width: Math.floor(width) - 1, height: 7,
   } })
-  return page.evaluate(async bytes => {
+  return page.evaluate(async ({ bytes, baseInk }) => {
     const img = await createImageBitmap(new Blob([new Uint8Array(bytes)]))
     const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d')
     ctx.drawImage(img, 0, 0)
@@ -41,14 +42,15 @@ async function frame(label, fraction) {
       const i = 4 * (y * img.width + x)
       return data.slice(i, i + 3)
     })
-    const ink = row(1).map(([r,g,b]) => r === 231 && g === 69 && b === 29)
-    const halo = row(3).map(([r,g]) => r - g)
+    const ink = row(1).map(rgb => rgb.every((channel, i) => channel === baseInk[i]))
+    const background = row(6)[0]
+    const halo = row(3).map(rgb => Math.max(...rgb.map((v, i) => Math.abs(v - background[i]))))
     return {
       coverage: ink.filter(Boolean).length / ink.length,
       left: ink[1], right: ink.at(-2),
       glow: Math.max(...halo), peak: halo.indexOf(Math.max(...halo)) / halo.length,
     }
-  }, Array.from(png))
+  }, { bytes: Array.from(png), baseInk })
 }
 
 try {
@@ -71,6 +73,7 @@ try {
   const label = link.locator('.scia')
   await link.scrollIntoViewIfNeeded()
   const rest = await label.boundingBox()
+  baseInk = await label.evaluate(el => getComputedStyle(el).color.match(/\d+/g).map(Number))
   const off = await frame(label)
   assert.equal(off.coverage, 0)
   await link.hover()
@@ -78,6 +81,7 @@ try {
   console.log({ off, mid })
   assert.ok(mid.left && !mid.right && mid.coverage > 0.45 && mid.coverage < 0.55)
   assert.ok(mid.glow > off.glow + 8 && mid.peak > 0.25 && mid.peak < 0.55)
+  assert.ok(mid.glow <= 36, 'Bagliore discreto sul fondo chiaro')
   const late = await frame(label, 0.7)
   assert.ok(late.peak > mid.peak + 0.2 && late.coverage > mid.coverage)
   await label.evaluate(el => el.getAnimations().forEach(a => a.finish()))

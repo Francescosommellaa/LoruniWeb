@@ -37,6 +37,8 @@ Il sito e lo Studio condividono `src/components/Brace.css`. Per una regione inte
 
 Il 28 dicembre 2026 il titolare ha scelto Nebbia per la selezione del testo nel sito e nello Studio. Il velo semitrasparente usa Brand Accent (Vermilion 500) ed è più intenso su fondo scuro. I bordi sono morbidi anche a riposo. I caratteri restano nitidi. La selezione, le maniglie touch e la copia appartengono al browser. Vedi [Movimento](docs/MOTION.md#nebbia).
 
+Per la rifinitura del 28 dicembre usa Radius M e una sfocatura di 1,5 px sul velo, con intensità del 32% su chiaro e del 44% su scuro. In Brace limita il colore all’area interna visibile, compresi gli angoli. Mantieni liberi bordo e barra di scorrimento.
+
 ## Link già visitati
 
 Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti quando si torna indietro. Usa Earth 300 su chiaro e Vermilion 200 su scuro, con una spunta discreta accanto ai collegamenti isolati e la sottolineatura puntinata nei testi delle informative. La descrizione accessibile è “Già visitato”. Mantieni la priorità della pagina corrente, le dimensioni, la posizione e gli effetti di interazione. Escludi marchi, salti di accessibilità, comandi Button, telefono ed email.
@@ -45,7 +47,7 @@ Il 28 dicembre 2026 il titolare ha chiesto di riconoscere i link già aperti qua
 
 Il 28 dicembre 2026 il titolare ha scelto Scia per i link e ha eliminato il rialzo al passaggio da tutti i pulsanti e collegamenti. L’area attiva e il testo restano fermi. Le icone conservano i propri gesti.
 
-Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il tratto usa Brand Accent (Vermilion 500) e Border Default. Per i link già sottolineati usa `underlined` per conservare il segno a riposo sullo stesso tratto. Mantieni gli indicatori di navigazione e le sottolineature native nei paragrafi delle informative.
+Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il tratto usa il colore del testo a riposo e Border Default. Se il colore cambia al passaggio, indica quello di partenza con `--scia-ink`. Per i link già sottolineati usa `underlined` per conservare il segno a riposo sullo stesso tratto. Mantieni gli indicatori di navigazione e le sottolineature native nei paragrafi delle informative.
 
 ## Button
 
@@ -54,6 +56,7 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 - Nella landing `ButtonAnchor` condivide aspetto e onda con `Button`. Contattaci, Esplora i cocktail e Torna in alto restano ancore native, con focus e cronologia del browser.
 - Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px, raggio M. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
 - Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro, Ghost un fondo trasparente e Link testo Earth sottolineato. Link attiva un comando. Per navigare usare un collegamento. Danger è esclusa.
+- Su Primary e Secondary il riempimento arriva fino al perimetro anche al passaggio e alla pressione. Nessun filo di colore diverso. Conserva Impulso Soft per il focus visibile e il bordo della variante Outline.
 - Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. Gli altri pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
 - Il 27 dicembre 2026 il titolare ha chiesto un’onda organica sfumata dal centro ai bordi. In pressione riemerge il colore della variante prima del passaggio, compresa la trasparenza. Durante la tenuta l’onda si muove sul posto al 60% della larghezza e al rilascio completa l’espansione. Normale e disabilitato restano invariati.
 - Nella stessa sessione il titolare ha chiesto un movimento meno regolare, con il liquido che si ripiega su se stesso. In Active il contenuto resta centrato nelle cinque varianti. La matrice e il configuratore mostrano un fotogramma della pressione a riposo.
