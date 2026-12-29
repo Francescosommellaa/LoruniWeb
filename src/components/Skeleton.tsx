@@ -12,18 +12,15 @@ export type SkeletonProps = {
   animated?: boolean
 }
 
-// A preference change ends this run. Only a new loading state can start another.
+// Repeat only the CSS animation created at mount. A media query can cancel it
+// and switch back before the browser delivers a single change event.
 function startSmoke(node: HTMLSpanElement | null) {
   if (!node) return
-  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)')
-  if (!motion.matches) return
-  node.dataset.animated = 'true'
-  const stop = () => { delete node.dataset.animated }
-  motion.addEventListener('change', stop, { once: true })
-  return () => {
-    motion.removeEventListener('change', stop)
-    stop()
-  }
+  const layer = node.querySelector<SVGSVGElement>(':scope > .skeleton-smoke')!
+  const [flow] = layer.getAnimations()
+  flow?.effect?.updateTiming({ iterations: Infinity })
+  // The explicit timing above takes precedence for this instance only.
+  layer.style.animationIterationCount = '0'
 }
 
 export function Skeleton({
