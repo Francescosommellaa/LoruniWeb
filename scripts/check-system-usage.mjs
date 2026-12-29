@@ -1,3 +1,4 @@
+import { linkReference } from './link-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 // Run after both builds, passing the installed Playwright module as the first argument.
 import assert from 'node:assert/strict'
@@ -67,6 +68,9 @@ try {
     }
     const open = hash => page.goto('http://127.0.0.1:4402/#' + hash)
     await open('componenti/link')
+    await page.locator('.link-guide').waitFor()
+    for (const link of await page.locator('.link-guide a').all()) await visible(link, '.loruni-link')
+    await linkReference(page)
     const choices = page.getByRole('group', { name: 'Opzioni dell’anteprima' }).getByRole('checkbox')
     await choices.first().waitFor()
     assert.equal(await choices.count(), 3)

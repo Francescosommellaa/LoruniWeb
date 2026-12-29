@@ -1,3 +1,4 @@
+import { linkReference } from './link-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
@@ -7,7 +8,7 @@ import { closeProfile, earth, earthOnDark, freshPage, inkPixels, localReferences
 const server = await preview({
   root: 'studio', preview: { host: '127.0.0.1', port: 4417, strictPort: true }, logLevel: 'error',
 })
-const url = 'http://127.0.0.1:4417/#componenti/link'
+const guide = 'http://127.0.0.1:4417/#componenti/link'
 const themes = [
   { dark: false, rest: [29, 29, 33], action: [179, 68, 31], visited: earth, disabled: [189, 189, 190] },
   { dark: true, rest: [250, 250, 250], action: [235, 105, 73], visited: earthOnDark, disabled: [69, 69, 72] },
@@ -42,7 +43,18 @@ async function check(width, height) {
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   await localReferences(page)
-  await page.goto(url)
+  await page.goto(guide)
+  await page.locator('.link-variants a').first().waitFor()
+  for (const { dark, rest, disabled } of themes) {
+    await setTheme(page, dark ? 'dark' : 'light')
+    for (const item of await page.locator('.link-guide a').all()) {
+      const expected = await item.isDisabled() ? disabled : rest
+      assert.deepEqual((await paint(item)).ink, expected)
+      for (const icon of await item.locator('svg').all()) assert.deepEqual((await paint(icon)).ink, expected)
+    }
+  }
+  await setTheme(page, 'light')
+  const url = await linkReference(page)
   const examples = page.locator('.link-preview a')
   const states = page.locator('.link-states a')
   await examples.first().waitFor()

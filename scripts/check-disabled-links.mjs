@@ -1,3 +1,4 @@
+import { linkReference } from './link-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -74,8 +75,24 @@ try {
     page.on('popup', () => errors.push('Nuova scheda'))
     page.on('download', () => errors.push('Download'))
     for (const [slug, n] of [['link', 5], ['navigation-link', 10]]) {
-      const url = 'http://127.0.0.1:4329/#componenti/' + slug
+      let url = 'http://127.0.0.1:4329/#componenti/' + slug
       await page.goto(url)
+      if (slug === 'link') {
+        const links = page.locator('.link-disabled a')
+        await links.first().waitFor()
+        assert.equal(await links.count(), n)
+        for (const theme of ['light', 'dark']) {
+          await setTheme(page, theme)
+          for (const off of await links.all()) {
+            assert.ok(await off.isDisabled())
+            assert.deepEqual((await paint(off)).ink, theme === 'light' ? [189, 189, 190] : [69, 69, 72])
+            await exercise(page, off, touch)
+            assert.equal(page.url(), url)
+          }
+        }
+        await setTheme(page, 'light')
+        url = await linkReference(page)
+      }
       await page.locator(slug === 'link' ? '.link-states' : '.navigation-states').waitFor()
       await page.evaluate(() => document.fonts.ready)
       await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))

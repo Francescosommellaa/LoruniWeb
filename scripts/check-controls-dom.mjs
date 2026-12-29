@@ -117,9 +117,11 @@ async function inspect() {
         const article = document.querySelector('article').innerText
         const keyboard = location.hash === '#componenti/button'
           ? article.includes('Tab salta il pulsante') && article.includes('Verifica il focus con Tab')
-          : article.includes('Focus visible e Disabled')
+          : location.hash === '#componenti/link'
+            ? article.includes('Tab salta') && article.includes('Invio')
+            : article.includes('Focus visible e Disabled')
         require(keyboard && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
-        if (location.hash === '#componenti/button') {
+        if (location.hash !== '#componenti/navigation-link') {
           const visible = h => h.offsetHeight > 0 && h.checkVisibility({ opacityProperty: true, visibilityProperty: true })
           const heading = [...document.querySelectorAll('article section > h2')].find(h =>
             h.innerText === 'Buone pratiche' && visible(h))
@@ -132,7 +134,10 @@ async function inspect() {
         }
       }
       if (location.hash === '#componenti/navigation-link') count('.navigation-preview nav [aria-current=page]', 2)
-      if (location.hash === '#componenti/link') count('.link-states a[data-sample=visited]', 1)
+      if (location.hash === '#componenti/link') {
+        count('.link-guide .component-example details:not([open])', 5)
+        count('.link-guide :is([data-sample], .components-link, [href^="#fondamenti"], input)', 0)
+      }
       for (const [slug, n] of [['link', 5], ['navigation-link', 10], ['banner', 2]]) {
         if (location.hash !== '#componenti/' + slug) continue
         const toggle = document.querySelector('header input[role=switch]')
@@ -144,6 +149,11 @@ async function inspect() {
           }
           if (slug === 'banner') {
             count('.disabled-pair[data-surface=' + surface + '] .banner-actions a.navigation-link .scia[data-underlined]', n)
+            continue
+          }
+          if (slug === 'link') {
+            count('.link-disabled ' + disabled, n)
+            count('.link-guide .component-example a.loruni-link[href]', 6)
             continue
           }
           const pair = '.disabled-pair[data-surface=' + surface + '] '
