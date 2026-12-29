@@ -38,6 +38,12 @@ Dopo la build esegui `node scripts/check-studio-header.mjs <percorso-playwright>
 
 ## Cerca
 
+29 dicembre 2026 · Usa Brace nelle ricerche, nel menu Studio e nel codice. Se manca altezza, campo e risultati di Cerca scorrono insieme. All’apertura conserva lo spazio della barra già presente nella pagina. Il menu Studio conserva il proprio fondo chiaro. I risultati e il codice seguono il tema corrente.
+
+Dopo la build esegui `node scripts/check-studio-brace.mjs <percorso-playwright>` con Chrome. Aggiungi l’URL dello Studio per ripetere la verifica online. La prova visita Panoramica, gli indici e ogni pagina elencata, apre i riquadri del codice e verifica le barre visibili a 1440, 390 e 320 px in entrambi i temi. Prova anche le ricerche e il menu con altezza ridotta e la ricerca con testo al 200%.
+
+Con puntatore, a 390 × 150 trascina a fondo la barra del menu Studio, di Cerca e di Cerca un cocktail in Action Button. Ripeti per Cerca a 390 × 420. A 390 × 844 trascina a destra il codice del primo esempio di Button. La presa si allarga da 3 a 6 px mantenendo fermi i contenuti. Dopo il rilascio attendi `scrollend` e verifica che resti al massimo 1 px da percorrere. In colori forzati lascia la barra al sistema.
+
 Verifica la lente anche quando la larghezza nasconde l’etichetta. Dopo la build esegui `node scripts/check-action-integrations.mjs <percorso-playwright>` per provare apertura, cancellazione e ritorno del focus, i due comandi di Split Button in Solo icona e i pulsanti dei campi modificabili di data e ora. Controlla entrambe le superfici.
 
 29 dicembre 2026 · Se il campo contiene testo, la X di Action Button sostituisce il comando nativo. «Cancella ricerca» svuota il campo, gli restituisce il focus e mostra di nuovo tutti i risultati dall’inizio. Il pannello resta aperto. Verifica anche il caso senza risultati, Tab e Invio con `node scripts/check-action-search.mjs <percorso-playwright>`.

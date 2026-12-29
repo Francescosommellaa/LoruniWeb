@@ -88,6 +88,19 @@ header {
   margin: 0;
   width: var(--menu-width);
   transform-origin: top left;
+  overflow: hidden;
+}
+#destinations .brace {
+  --brace-corner: var(--dimensions-radius-xl);
+  margin: calc(-1 * var(--dimensions-spacing-8));
+  max-height: calc(100dvh - var(--menu-top) - var(--dimensions-spacing-8));
+  overscroll-behavior: contain;
+}
+#destinations .brace > div {
+  padding: var(--dimensions-spacing-8);
+}
+@media (hover: hover) {
+  #destinations .brace > div { padding-right: calc(var(--dimensions-spacing-8) - var(--brace-gutter, 0px)); }
 }
 #destinations a:focus-visible { outline-offset: 0; }
 @supports (position-area: bottom) {
