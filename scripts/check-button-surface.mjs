@@ -1,4 +1,5 @@
 // Exercise a real hover and inspect the same surface at rest, in motion and after reversal.
+import { buttonReference } from './button-reference.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -10,10 +11,60 @@ const server = process.argv[3] ? null : await preview({
 })
 const url = (process.argv[3] || 'http://127.0.0.1:4194/') + '#componenti/button'
 
+async function surfaces(page, selector, withIcon) {
+  const example = name => page.locator(selector + ' [data-size=medium][data-variant=' + name.toLowerCase() + ']')
+  let button = example('Primary')
+  const frame = () => button.evaluate(el => {
+    const content = el.querySelector('.button-content')
+    const label = content.querySelector('span:not(.button-glyph)')
+    const line = getComputedStyle(label, '::after')
+    const icon = el.querySelector('svg')
+    return {
+      edge: getComputedStyle(el, '::after').content,
+      decoration: [el, content, label].map(n => getComputedStyle(n).textDecorationLine),
+      filters: [el, content, label, ...el.querySelectorAll('svg')].map(n => getComputedStyle(n).filter),
+      line: line.content, fill: getComputedStyle(el).backgroundColor,
+      gap: icon ? icon.getBoundingClientRect().left - label.getBoundingClientRect().right : null,
+    }
+  })
+  await button.waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(380)
+  for (const name of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
+    button = example(name)
+    await button.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(360)
+    const rest = await frame()
+    await button.hover()
+    await page.waitForTimeout(80)
+    const mid = await frame()
+    await page.waitForTimeout(320)
+    const end = await frame()
+    for (const item of [rest, mid, end]) {
+      assert.equal(item.edge, 'none', name + ' senza linea sul bordo')
+      assert.deepEqual(item.filters, Array(withIcon ? 4 : 3).fill('none'))
+      if (!withIcon) assert.equal(item.gap, null)
+      assert.deepEqual(item.decoration, ['none', 'none', 'none'])
+      assert.equal(item.line, 'none')
+    }
+    const key = 'fill'
+    assert.notEqual(mid[key], rest[key], name + ' avvio')
+    assert.notEqual(mid[key], end[key], name + ' passaggio progressivo')
+    if (withIcon) assert.ok(end.gap - rest.gap >= 3.9, name + ' icona finale')
+    await page.mouse.move(0, 0)
+    await page.waitForTimeout(380)
+    assert.equal((await frame())[key], rest[key], name + ' ritorno')
+  }
+  await button.hover()
+  await page.waitForTimeout(60)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  assert.equal(await button.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
+  assert.equal((await frame()).line, 'none')
+}
+
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   await page.goto(url)
-  const example = name => page.locator('.button-types [data-size=medium][data-variant=' + name.toLowerCase() + ']')
   const arrows = page.locator('.button-prefix-suffix button')
   await arrows.first().waitFor()
   await page.evaluate(() => document.fonts.ready)
@@ -53,51 +104,11 @@ try {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
   }
   assert.equal(await arrows.count(), 6)
-  let button = example('Primary')
-  const frame = () => button.evaluate(el => {
-    const content = el.querySelector('.button-content')
-    const label = content.querySelector('span:not(.button-glyph)')
-    const line = getComputedStyle(label, '::after')
-    return {
-      edge: getComputedStyle(el, '::after').content,
-      decoration: [el, content, label].map(n => getComputedStyle(n).textDecorationLine),
-      filters: [el, content, label, el.querySelector('svg')].map(n => getComputedStyle(n).filter),
-      line: line.content, fill: getComputedStyle(el).backgroundColor,
-      gap: el.querySelector('svg').getBoundingClientRect().left - label.getBoundingClientRect().right,
-    }
-  })
-  await button.waitFor()
-  await page.evaluate(() => document.fonts.ready)
-  await page.waitForTimeout(380)
-  for (const name of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
-    button = example(name)
-    await button.scrollIntoViewIfNeeded()
-    await page.waitForTimeout(360)
-    const rest = await frame()
-    await button.hover()
-    await page.waitForTimeout(80)
-    const mid = await frame()
-    await page.waitForTimeout(320)
-    const end = await frame()
-    for (const item of [rest, mid, end]) {
-      assert.equal(item.edge, 'none', name + ' senza linea sul bordo')
-      assert.deepEqual(item.filters, ['none', 'none', 'none', 'none'])
-      assert.deepEqual(item.decoration, ['none', 'none', 'none'])
-      assert.equal(item.line, 'none')
-    }
-    const key = 'fill'
-    assert.notEqual(mid[key], rest[key], name + ' avvio')
-    assert.notEqual(mid[key], end[key], name + ' passaggio progressivo')
-    assert.ok(end.gap - rest.gap >= 3.9, name + ' icona finale')
-    await page.mouse.move(0, 0)
-    await page.waitForTimeout(380)
-    assert.equal((await frame())[key], rest[key], name + ' ritorno')
-  }
-  await button.hover()
-  await page.waitForTimeout(60)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  assert.equal(await button.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
-  assert.equal((await frame()).line, 'none')
+  await surfaces(page, '.button-types', false)
+  const reference = await buttonReference(page)
+  await reference.emulateMedia({ reducedMotion: 'no-preference' })
+  await surfaces(reference, '[data-example=available]', true)
+  await reference.close()
   const icons = page.locator('.button-icons [data-icon-only]')
   assert.equal(await icons.count(), 6)
   for (const icon of await icons.all()) {

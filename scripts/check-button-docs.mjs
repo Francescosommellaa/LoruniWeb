@@ -78,6 +78,7 @@ async function check(width) {
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       const button = guide.locator('.button-types [data-variant=' + variant + '][data-size=medium]')
       await button.scrollIntoViewIfNeeded()
+      assert.equal(await button.locator('.button-glyph, svg').count(), 0)
       const box = await button.boundingBox()
       if (touch) await button.tap()
       else await button.press('Enter')
@@ -89,6 +90,7 @@ async function check(width) {
       assert.deepEqual(await button.boundingBox(), box)
       await button.locator('.lucide-check').waitFor({ state: 'detached', timeout: 1600 })
       assert.ok(await button.isEnabled())
+      assert.equal(await button.locator('.button-glyph, svg').count(), 0)
       if (!touch) assert.ok(await button.evaluate(el => el === document.activeElement))
     }
   }
@@ -111,6 +113,7 @@ async function check(width) {
   }
   assert.equal(modules.length, 8)
   assert.match(modules[1], /confirmed=/)
+  assert.doesNotMatch(modules[1], /[Ii]con|ArrowRight|lucide/)
   assert.doesNotMatch(modules[1], /size|small|medium|large/i)
   for (const variant of ['primary', 'secondary', 'outline', 'ghost']) assert.ok(modules[1].includes(variant))
   assert.doesNotMatch(modules[0] + modules[1], /disabled/)

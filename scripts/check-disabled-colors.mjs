@@ -23,12 +23,11 @@ async function compare(page, route, touch, palette, withIcon = false) {
     await setTheme(page, theme)
     const root = route === 'button' ? '.button-variants' : '.disabled-pair'
     const pair = page.locator(root + '[data-surface=' + theme + ']')
-    // Match each live group to the same Button composition in the other state.
-    const reference = route === 'button' ? await buttonReference(page, theme) : null
-    const available = reference && !withIcon ? reference : pair
-    const disabled = !reference ? pair : withIcon ? reference : page.locator('.button-disabled[data-surface=' + theme + ']')
-    const on = available.locator('[data-example=available]')
-    const off = disabled.locator('[data-example=disabled]')
+    // Compare the two live groups without icons and the two isolated groups with arrows.
+    const reference = withIcon ? await buttonReference(page, theme) : null
+    const disabled = route === 'button' ? page.locator('.button-disabled[data-surface=' + theme + ']') : pair
+    const on = (reference ?? pair).locator('[data-example=available]')
+    const off = (reference ?? disabled).locator('[data-example=disabled]')
     const controls = off.locator(selector)
     const name = route + ' ' + theme
     assert.equal(await controls.count(), comparisons[route], name)

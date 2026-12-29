@@ -57,7 +57,9 @@ export function ButtonReference() {
     <Button prefixIcon={<ArrowLeft />} suffixIcon={<ArrowRight />}>Scambia</Button>
     <div className="example-row">
       {variants.map(variant => (
-        <div key={variant} data-example="available"><Button variant={variant}>Continua</Button></div>
+        <div key={variant} data-example="available">
+          <Button variant={variant} suffixIcon={<ArrowRight />}>Continua</Button>
+        </div>
       ))}
     </div>
     <div className="example-row">
