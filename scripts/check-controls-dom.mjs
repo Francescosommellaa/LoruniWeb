@@ -23,8 +23,8 @@ async function inspect() {
     '.loruni-button:not(button)', '.loruni-button[aria-current]', '.loruni-link:not(a)',
     '.loruni-link[aria-current]', '.navigation-link:not(a)', '.navigation-link.loruni-link',
     'a:is([disabled],[aria-busy],[aria-pressed],[data-confirmed],[data-visited])',
-    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor,.footer-links a,.banner-actions a,.preview-scene a) .scia',
-    '.navigation-link[aria-current]:not(#bar-nav a,.legal-toc a,header nav a,.reader nav a,#destinations a,.navigation-preview a,.navigation-states a)',
+    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.footer-links a,.banner-actions a,.preview-scene a) .scia',
+    '.navigation-link[aria-current]:not(#bar-nav a,.legal-toc a,header nav a,.reader nav a,#destinations a,.navigation-preview nav a,.navigation-horizontal nav a)',
   ].join(',')
   const sample = document.createElement('button')
   sample.innerHTML = '<span><input></span>'
@@ -117,28 +117,27 @@ async function inspect() {
         const article = document.querySelector('article').innerText
         const keyboard = location.hash === '#componenti/button'
           ? article.includes('Tab salta il pulsante') && article.includes('Verifica il focus con Tab')
-          : location.hash === '#componenti/link'
-            ? article.includes('Tab salta') && article.includes('Invio')
-            : article.includes('Focus visible e Disabled')
+          : article.includes('Tab salta') && article.includes('Invio')
         require(keyboard && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
-        if (location.hash !== '#componenti/navigation-link') {
-          const visible = h => h.offsetHeight > 0 && h.checkVisibility({ opacityProperty: true, visibilityProperty: true })
-          const heading = [...document.querySelectorAll('article section > h2')].find(h =>
-            h.innerText === 'Buone pratiche' && visible(h))
-          require(heading, 'Buone pratiche assente')
-          require(!/Quale controllo usare|Varianti e stati|Scambia/.test(article), 'esempi ridondanti')
-          require(heading.parentElement.querySelector('dl').offsetHeight > 0, 'regole assenti')
-        } else {
-          require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
-            h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
-        }
+        const visible = h => h.offsetHeight > 0 && h.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+        const heading = [...document.querySelectorAll('article section > h2')].find(h =>
+          h.innerText === 'Buone pratiche' && visible(h))
+        require(heading, 'Buone pratiche assente')
+        require(!/Quale controllo usare|Varianti e stati|Scambia/.test(article), 'esempi ridondanti')
+        require(heading.parentElement.querySelector('dl').offsetHeight > 0, 'regole assenti')
       }
-      if (location.hash === '#componenti/navigation-link') count('.navigation-preview nav [aria-current=page]', 2)
+      if (location.hash === '#componenti/navigation-link') {
+        count('.navigation-preview nav [aria-current=page]', 1)
+        count('.navigation-horizontal nav a[aria-current=page][href="#componenti"]', 1)
+        count('.navigation-link-guide .component-example details:not([open])', 9)
+        count('.navigation-link-guide :is([data-sample], .components-link, .scia, .disabled-pair)', 0)
+        count('.navigation-directions a.navigation-link[data-variant=ghost]', 2)
+      }
       if (location.hash === '#componenti/link') {
         count('.link-guide .component-example details:not([open])', 5)
         count('.link-guide :is([data-sample], .components-link, [href^="#fondamenti"], input)', 0)
       }
-      for (const [slug, n] of [['link', 2], ['navigation-link', 10], ['banner', 2]]) {
+      for (const [slug, n] of [['link', 2], ['navigation-link', 3], ['banner', 2]]) {
         if (location.hash !== '#componenti/' + slug) continue
         const toggle = document.querySelector('header input[role=switch]')
         const surfaces = toggle.checked ? ['dark', 'light'] : ['light', 'dark']
@@ -158,13 +157,11 @@ async function inspect() {
             count('.link-guide .component-example a.loruni-link[href]', 6)
             continue
           }
-          const pair = '.disabled-pair[data-surface=' + surface + '] '
-          count(pair + '[data-example=disabled] ' + disabled, n)
-          count(pair + '[data-example=available] a[href]', n)
-          if (slug === 'navigation-link') {
-            const strokes = [...document.querySelectorAll(pair + '.scia')]
-            require(strokes.length === 4 && strokes.every(s => s.textContent ===
-              (s.hasAttribute('data-underlined') ? 'Scegli il tuo gusto' : 'Scorri')), 'Scia fuori deroga')
+          count('.navigation-disabled ' + disabled, n)
+          count('.navigation-disabled svg, .navigation-surfaces svg', 0)
+          for (const variant of ['primary', 'secondary', 'ghost']) {
+            count('.navigation-disabled ' + disabled + '[data-variant=' + variant + ']', 1)
+            count('.navigation-surfaces a[href][data-variant=' + variant + ']', 1)
           }
         }
       }

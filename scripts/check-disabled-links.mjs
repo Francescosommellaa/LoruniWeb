@@ -1,3 +1,4 @@
+import { navigationReference } from './navigation-reference.mjs'
 import { linkReference } from './link-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
@@ -95,6 +96,29 @@ try {
         }
         await setTheme(page, 'light')
         url = await linkReference(page)
+      } else {
+        const links = page.locator('.navigation-disabled a')
+        await links.first().waitFor()
+        const variants = page.locator('.navigation-surfaces a')
+        assert.equal(await links.count(), 3)
+        assert.equal(await variants.count(), 3)
+        for (const theme of ['light', 'dark']) {
+          await setTheme(page, theme)
+          for (const [i, off] of (await links.all()).entries()) {
+            const on = variants.nth(i)
+            assert.deepEqual(await off.evaluate(shape), await on.evaluate(shape))
+            assert.ok(await off.isDisabled())
+            await distinguish(off, on, await on.getAttribute('data-variant'))
+            await exercise(page, off, touch)
+            assert.equal(page.url(), url)
+          }
+        }
+        await setTheme(page, 'light')
+        url = await navigationReference(page)
+        const strokes = page.locator('.disabled-pair .scia')
+        assert.equal(await strokes.count(), 4)
+        assert.ok(await strokes.evaluateAll(nodes => nodes.every(s => s.textContent ===
+          (s.hasAttribute('data-underlined') ? 'Scegli il tuo gusto' : 'Scorri'))))
       }
       await page.locator(slug === 'link' ? '.link-states' : '.navigation-states').waitFor()
       await page.evaluate(() => document.fonts.ready)

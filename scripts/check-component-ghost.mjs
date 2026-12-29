@@ -19,7 +19,7 @@ function appearance(el) {
 try {
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 700 })
-    await page.goto('http://127.0.0.1:4283/#componenti/navigation-link')
+    await page.goto('http://127.0.0.1:4283/#componenti/breadcrumbs')
     const back = page.locator('.components-link')
     await back.waitFor()
     await page.evaluate(() => document.fonts.ready)
