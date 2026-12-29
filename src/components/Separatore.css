@@ -1,0 +1,12 @@
+.loruni-separatore {
+  display: block;
+  flex: none;
+  align-self: stretch;
+  border: 0 solid var(--material-stroke);
+  border-block-start-width: var(--dimensions-border-default);
+}
+
+.loruni-separatore[data-orientation="vertical"] {
+  border-block-start-width: 0;
+  border-inline-start-width: var(--dimensions-border-default);
+}

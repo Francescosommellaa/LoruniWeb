@@ -82,6 +82,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · Usa il ritmo condiviso di 210 ms con `ease-in-out` per ingresso, uscita e intensità della luce. Il centro segue il puntatore sulla superficie. In uscita conserva l’ultima posizione e sfuma la luce. Testo, icona e comandi restano fermi. La chiusura esclude subito i controlli, dissolve il contenuto e libera lo spazio senza deformarlo. Una riapertura inverte il gesto in corso. In movimento ridotto rimuovi la luce e applica subito la visibilità finale, anche durante il gesto.
 
+### Separatore
+
+29 dicembre 2026 · La linea resta ferma. Nella guida, NavigationLink gestisce il feedback Ghost e il template di Button gestisce ingresso e apertura del codice. Il cambio di tema e la riduzione del movimento seguono lo Studio senza transizioni aggiuntive.
+
 ### Griglia
 
 29 dicembre 2026 · Al passaggio di un puntatore preciso e al focus interno, sfuma un velo Vermilion in 210 ms con `ease-in-out`. Riparti dall’opacità corrente anche al rientro. Guide, croci, testo e geometria restano fermi. Con movimento ridotto applica subito lo stato e con colori forzati lascia visibile il focus nativo.
