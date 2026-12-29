@@ -110,6 +110,12 @@ Nello Studio i comandi con sola icona mostrano il proprio nome con Tooltip. Lo s
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
+## Badge
+
+29 dicembre 2026 · [Badge](src/components/Badge.tsx) è un’etichetta di testo o un numero, senza azione o focus propri. Per una destinazione interna includila in NavigationLink insieme al testo del percorso. Per annunciare un cambio di stato usa un `output` nel contesto che lo richiede. Per il solo punto usa Status Dot. La variante del marchio omonima resta in Brand.
+
+Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le coppie semantiche Info, Success, Warning ed Error per gli stati. Con `solid` il fondo acquista peso. Su scuro la versione tenue riprende la miscela di Toast per il testo. Conserva almeno 4,5 a 1 tra testo e fondo. Small, Medium e Large usano Label S, M e L in capsule Full da 20, 24 e 32 px alla base di 16 px. Una sola icona decorativa precede il testo di Spacing 4. Con `circularIcon` riduci di Spacing 4 il rientro iniziale del simbolo.
+
 ## Status Dot
 
 29 dicembre 2026 · [StatusDot](src/components/StatusDot.tsx) indica la fase o l’esito di un’operazione. Il punto misura Spacing 8 e usa il raggio Full. In coda, In corso, Pronto ed Errore usano rispettivamente Warning, Info, Success ed Error. Annullato è neutro ed Eliminato è un anello. Sul fondo scuro usa la miscela di Toast. Mostra il nome in Body S con `label` quando lo stato è indispensabile. Il punto isolato ha un nome accessibile, con `decorative` lo fornisce il testo adiacente.

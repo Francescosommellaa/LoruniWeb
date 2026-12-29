@@ -26,7 +26,7 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 213)
+      assert.equal(await links.count(), 221)
       assert.deepEqual(await panel.locator('a[href^="#componenti/choicebox"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/choicebox', ...['singola', 'multipla', 'opzione', 'gruppo',
           'guida'].map(id => '#componenti/choicebox/' + id)])
@@ -42,6 +42,9 @@ try {
       assert.deepEqual(await panel.locator('a[href^="#componenti/mostra-altro"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/mostra-altro', ...['base', 'aperto', 'senza-bordo',
           'guida'].map(id => '#componenti/mostra-altro/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/badge"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/badge', ...['varianti', 'evidenza', 'dimensioni',
+          'icone', 'percorso', 'stato', 'guida'].map(id => '#componenti/badge/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/status-dot"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/status-dot', ...['base', 'etichetta', 'passaggi',
           'guida'].map(id => '#componenti/status-dot/' + id)])
