@@ -98,6 +98,10 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
+## Foglio
+
+29 dicembre 2026 · Per mantenere un riferimento visibile accanto alla pagina, usa Foglio con un titolo e un pulsante di apertura. Materiale Modal con Spacing 12 dal bordo, a destra per impostazione iniziale. La variante `edge` aderisce al bordo con angoli retti. Il clic esterno mantiene aperto il foglio. Chiudi con Action Button o Esc e torna al comando iniziale. Sotto 48 rem il dialogo diventa modale per evitare il focus dietro la superficie. Per i contenuti nel flusso preferisci Collapse. Escludi conferme distruttive.
+
 ## Separatore
 
 29 dicembre 2026 · Usa una linea solo quando lo spazio lascia dubbi sul raggruppamento. Separatore usa lo spessore Default e il colore del bordo dei Materiali. Di base è orizzontale e decorativo. In una riga flex usa `orientation="vertical"`. Per un cambio di argomento usa `decorative={false}`, che espone il ruolo e l’orientamento senza aggiungere una tappa al focus. La cornice di Base occupa già spazio. Applica il padding ai contenuti, senza un secondo rientro sulla linea.

@@ -1,0 +1,84 @@
+.loruni-foglio {
+  --inset: var(--dimensions-spacing-12);
+  --pad: var(--dimensions-spacing-24);
+  --offscreen: translateX(calc(100% + var(--inset)));
+  position: fixed;
+  z-index: 20;
+  inset: var(--inset);
+  margin: 0 0 0 auto;
+  box-sizing: border-box;
+  width: min(25rem, 100% - 2 * var(--inset));
+  height: calc(100dvh - 2 * var(--inset));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font: var(--font-ui-body-m);
+  transform: var(--offscreen);
+  transition: transform 180ms ease-in-out, display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.loruni-foglio[data-side="left"] {
+  --offscreen: translateX(calc(-100% - var(--inset)));
+  margin: 0 auto 0 0;
+}
+
+.loruni-foglio[data-side="bottom"] {
+  --offscreen: translateY(calc(100% + var(--inset)));
+  margin: auto auto 0;
+  width: calc(100% - 2 * var(--inset));
+  height: fit-content;
+  max-height: calc(100dvh - 2 * var(--inset));
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.loruni-foglio[data-variant="edge"] {
+  --inset: 0px;
+  border-radius: 0;
+}
+
+.loruni-foglio[open] {
+  display: flex;
+  flex-direction: column;
+  transform: none;
+  transition-duration: 270ms;
+}
+.loruni-foglio:not([open]) { pointer-events: none; }
+@starting-style {
+  .loruni-foglio[open] { transform: var(--offscreen); }
+}
+
+.loruni-foglio::backdrop {
+  background: color-mix(in srgb, var(--colori-base-neutral-950) 40%, transparent);
+}
+html:has(.loruni-foglio:modal) { overflow: hidden; }
+
+.foglio-heading, .foglio-body {
+  box-sizing: border-box;
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  padding: var(--pad);
+}
+.foglio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dimensions-spacing-16);
+  border-bottom: var(--dimensions-border-default) solid var(--material-stroke);
+}
+.foglio-heading h2 { margin: 0; font: var(--font-brand-heading-s); }
+.foglio-body {
+  display: grid;
+  gap: var(--dimensions-spacing-16);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.foglio-body p { margin: 0; color: inherit; }
+
+@media (width < 48rem) {
+  .loruni-foglio { --pad: var(--dimensions-spacing-16); }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .loruni-foglio, .loruni-foglio[open] { transition: none; }
+}
