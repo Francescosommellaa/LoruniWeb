@@ -19,6 +19,8 @@
   border: var(--rule);
   border-radius: var(--edge);
 }
+/* The demo counter is announced but visually clipped. */
+.button-guide .example-frame output { user-select: none; }
 .example-frame > details {
   margin: 0;
   background: var(--veil);
@@ -31,34 +33,3 @@
   padding-inline: var(--gap);
 }
 .example-frame summary:hover, .example-frame details[open] summary { color: var(--action); }
-.example-code-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--dimensions-spacing-8);
-}
-.example-frame .copy-feedback {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  overflow: hidden;
-}
-.example-code-actions, .example-frame [role="status"]:not(:empty, .copy-feedback) {
-  padding: 0 var(--gap) var(--dimensions-spacing-8);
-  font: var(--font-ui-label-m);
-  color: var(--secondary);
-}
-.example-frame pre {
-  margin: 0;
-  padding: 0 var(--gap) var(--dimensions-spacing-20);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.example-frame pre code {
-  margin: 0;
-  color: var(--ink);
-  font: var(--font-ui-body-s);
-  font-family: ui-monospace, monospace;
-}

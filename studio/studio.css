@@ -332,6 +332,8 @@ strong, code, small { display: block; font: var(--font-ui-label-m); }
 code, small { color: var(--secondary); font: var(--font-ui-body-s); font-variant-numeric: tabular-nums; }
 code { user-select: all; }
 details { margin-top: var(--dimensions-spacing-8); }
+/* Closed details can still yield Range rectangles for invisible text. */
+details:not([open]) > :not(summary) { display: none; }
 details code { margin-block: var(--dimensions-spacing-8); }
 .variable {
   display: flex;
