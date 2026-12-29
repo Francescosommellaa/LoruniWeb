@@ -9,9 +9,9 @@ const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port
 const studio = await serve('studio', 4390)
 const site = await serve('.', 4391)
 const groups = {
-  'Azioni e navigazione': ['Button', 'Link', 'NavigationLink', 'Breadcrumbs', 'Action Button', 'Split Button'],
+  'Azioni e navigazione': ['Button', 'Link', 'NavigationLink', 'Breadcrumbs', 'Action Button', 'Split Button', 'Switch'],
   'Campi di input': ['Text Input', 'Number Input', 'Textarea', 'Select', 'Combobox', 'MultiSelect',
-    'Date Picker', 'Time Picker', 'Checkbox', 'Radio Button', 'Switch', 'Slider', 'RangeSlider', 'File Upload', 'Feedback'],
+    'Date Picker', 'Time Picker', 'Checkbox', 'Radio Button', 'Slider', 'RangeSlider', 'File Upload', 'Feedback'],
   'Elementi visivi ed effetti': ['Toast', 'Banner', 'Collapse', 'Misura', 'Griglia', 'Separatore', 'Foglio', 'Skeleton', 'Shaker', 'Brace', 'Cursor & Smoke Effect'],
 }
 
