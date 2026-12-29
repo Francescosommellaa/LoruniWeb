@@ -17,7 +17,6 @@
 .collapse-demo th { text-align: inherit; font: var(--font-ui-label-m); }
 .collapse-demo :is(th, td):last-child { text-align: end; }
 .collapse-guide .example-frame > .loruni-collapse {
-  border-top: var(--rule);
   padding: var(--dimensions-spacing-8);
   background: var(--veil);
   border-radius: 0 0 var(--radius-card-inner) var(--radius-card-inner);
