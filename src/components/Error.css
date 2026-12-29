@@ -1,0 +1,50 @@
+.loruni-error {
+  --error-icon: var(--dimensions-icon-m);
+  display: grid;
+  grid-template-columns: var(--error-icon) minmax(0, 1fr);
+  gap: var(--dimensions-spacing-8);
+  min-inline-size: 0;
+  color: var(--colori-semantici-ui-status-error-foreground);
+  font: var(--font-ui-body-m);
+  overflow-wrap: anywhere;
+}
+[data-surface="dark"] .loruni-error {
+  color: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 75%, var(--colori-semantici-ui-status-error-foreground));
+}
+.loruni-error[data-size="small"] {
+  --error-icon: var(--dimensions-icon-s);
+  font: var(--font-ui-body-s);
+}
+.loruni-error[data-size="large"] {
+  --error-icon: var(--dimensions-icon-l);
+  font: var(--font-ui-body-l);
+}
+.loruni-error > svg {
+  width: var(--error-icon);
+  height: var(--error-icon);
+  margin-block-start: calc((1lh - var(--error-icon)) / 2);
+  transition: none;
+}
+.loruni-error strong {
+  display: inline;
+  font: inherit;
+  font-weight: var(--typography-ui-label-m-font-weight);
+}
+.loruni-error .loruni-collapse {
+  margin-block-start: var(--dimensions-spacing-8);
+  margin-inline-start: calc(-1 * var(--dimensions-spacing-8));
+  color: var(--colori-semantici-ui-text-primary);
+}
+[data-surface="dark"] .loruni-error .loruni-collapse { color: var(--colori-semantici-ui-text-inverse); }
+.loruni-error code {
+  color: inherit;
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: var(--typography-ui-body-s-font-size);
+  user-select: all;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loruni-error > svg { transition: scale 210ms ease-in-out; }
+  @starting-style {
+    .loruni-error > svg { scale: .91; }
+  }
+}
