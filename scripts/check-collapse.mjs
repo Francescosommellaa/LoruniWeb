@@ -1,0 +1,218 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+import { writeFileSync, unlinkSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+import { setTheme } from './studio-theme.mjs'
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const browser = await chromium.launch({ channel: 'chrome' })
+const server = process.argv[3] ? null : await preview({
+  root: 'studio', preview: { host: '127.0.0.1', port: 4427, strictPort: true }, logLevel: 'error',
+})
+const url = (process.argv[3] || 'http://127.0.0.1:4427/') + '#componenti/collapse'
+// Hosted controls own their own motion, including interrupted and infinite waves.
+const settle = el => el.evaluate(node => Promise.all(node.getAnimations({ subtree: true })
+  .filter(a => a.effect.target.matches('.collapse-panel, .collapse-track, .collapse-trigger > .floating-chevron'))
+  .map(a => a.finished)))
+
+function compile(modules) {
+  const files = []
+  try {
+    for (const source of modules) {
+      const file = 'src/collapse-' + randomUUID() + '.tsx'
+      writeFileSync(file, source, { flag: 'wx' })
+      files.push(file)
+    }
+    execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '--ignoreConfig', '--noEmit',
+      '--strict', '--skipLibCheck', '--target', 'es2023', '--module', 'esnext', '--moduleResolution',
+      'bundler', '--jsx', 'react-jsx', '--resolveJsonModule', '--types', 'vite/client', ...files], { stdio: 'inherit' })
+  } finally {
+    for (const file of files) unlinkSync(file)
+  }
+}
+
+async function motion(page, area, width) {
+  const trigger = area.locator('.collapse-trigger')
+  const panel = area.locator('.collapse-panel')
+  if (width === 1440) {
+    const fill = () => trigger.evaluate(el => getComputedStyle(el).backgroundColor)
+    await page.mouse.move(0, 0)
+    const rest = await fill()
+    await trigger.hover()
+    const hover = await fill()
+    await page.mouse.down()
+    assert.equal(new Set([rest, hover, await fill()]).size, 3)
+    await page.mouse.up()
+  } else await trigger.tap()
+  await settle(area)
+  const height = (await panel.boundingBox()).height
+  assert.ok(height > 0)
+  await area.getByRole('button', { name: 'Chiudi' }).press('Enter')
+  assert.ok(await trigger.evaluate(n => n === document.activeElement))
+  await settle(area)
+  assert.equal((await panel.boundingBox()).height, 0)
+
+  // Sample the same paint on both sides of each reversal.
+  const frames = await area.evaluate(async el => {
+    const button = el.querySelector('button')
+    const panel = el.querySelector('.collapse-panel')
+    const arrow = button.querySelector('.floating-chevron')
+    const frame = () => [panel.getBoundingClientRect().height,
+      new DOMMatrix(getComputedStyle(arrow).transform).a, Number(getComputedStyle(panel.firstChild).opacity)]
+    const timeline = () => el.getAnimations({ subtree: true }).filter(a => a instanceof CSSTransition)
+    const step = async ms => {
+      button.click()
+      await Promise.resolve()
+      const start = frame()
+      const durations = {}
+      for (const a of timeline()) {
+        durations[a.transitionProperty] = a.effect.getTiming().duration
+        a.pause()
+        a.currentTime = ms
+      }
+      return { start, mid: frame(), durations }
+    }
+    return [await step(130), await step(25), await step(100)]
+  })
+  const [opening, closing, reopening] = frames
+  if (width === 320) {
+    assert.deepEqual(frames.map(f => f.mid), [[height, -1, 1], [0, 1, 1], [height, -1, 1]])
+    assert.ok(frames.every(f => !Object.keys(f.durations).length))
+  } else {
+    assert.equal(opening.durations['grid-template-rows'], 270)
+    assert.equal(opening.durations.transform, 170)
+    assert.equal(opening.durations.opacity, 145)
+    assert.ok(opening.mid[0] > 0 && opening.mid[0] < height)
+    assert.ok(Math.abs(opening.mid[1]) < 1 && opening.mid[2] > 0 && opening.mid[2] < 1)
+    assert.deepEqual(closing.start, opening.mid)
+    assert.ok(closing.mid[0] < opening.mid[0] && closing.mid[0] > 0)
+    assert.deepEqual(reopening.start, closing.mid)
+    assert.ok(reopening.mid[0] > closing.mid[0])
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.equal((await panel.boundingBox()).height, height)
+    assert.equal(await panel.evaluate(n => getComputedStyle(n).overflow), 'visible')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    assert.equal(await area.evaluate(n => n.getAnimations({ subtree: true })
+      .filter(a => a instanceof CSSTransition).length), 0)
+  }
+}
+
+async function check(width, height, theme) {
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 700,
+    reducedMotion: width === 320 ? 'reduce' : 'no-preference' })
+  page.setDefaultTimeout(5000)
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText(text) {
+      if (window.deny) return Promise.reject(new Error('denied'))
+      window.written = text
+      return Promise.resolve()
+    } } })
+  })
+  await page.goto(url)
+  const guide = page.locator('article.collapse-guide')
+  await page.locator('main article').first().waitFor()
+  assert.equal(await guide.locator('h1').allTextContents().then(t => t[0]), 'Collapse')
+  await page.evaluate(() => document.fonts.ready)
+  await setTheme(page, theme)
+  await settle(guide)
+  const demo = id => guide.locator('[aria-labelledby="componenti/collapse/' + id + '"] .collapse-demo')
+  const triggers = el => el.locator('.collapse-trigger')
+  await motion(page, demo('stati'), width)
+  const sizes = demo('dimensioni')
+  assert.deepEqual(await triggers(sizes).evaluateAll(nodes => nodes.map(n => n.offsetHeight)),
+    width === 1440 ? [32, 40] : [48, 48])
+  assert.deepEqual(await sizes.locator('.loruni-button').evaluateAll(nodes => nodes.map(n => n.offsetHeight)),
+    width === 1440 ? [40, 40] : [48, 48])
+  const expanded = el => triggers(el).evaluateAll(nodes => nodes.map(n => n.ariaExpanded === 'true'))
+  const hit = el => width < 700 ? el.tap() : el.click()
+  const group = demo('default')
+  const first = triggers(group).first()
+  const second = triggers(group).nth(1)
+  assert.deepEqual(await expanded(group), [true, false, false])
+  await hit(second)
+  assert.deepEqual(await expanded(group), [false, true, false])
+  await second.press('Space')
+  assert.deepEqual(await expanded(group), [false, false, false])
+  await second.press('Shift+Tab')
+  assert.ok(await first.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
+  await first.press('Enter')
+  await settle(group)
+  assert.deepEqual(await expanded(group), [true, false, false])
+  assert.ok(await triggers(guide).evaluateAll(nodes => nodes.every(el => {
+    const panel = document.getElementById(el.getAttribute('aria-controls'))
+    return !el.querySelector('button,a,input,[tabindex]') && panel?.getAttribute('aria-labelledby') === el.id &&
+      panel.inert === (el.ariaExpanded === 'false')
+  })))
+
+  const multi = demo('multiple')
+  await hit(triggers(multi).nth(1))
+  assert.deepEqual(await expanded(multi), [true, true])
+  await hit(triggers(multi).first())
+  assert.deepEqual(await expanded(multi), [false, true])
+  const disabled = demo('disabled')
+  assert.ok(await disabled.locator('button:disabled').count() >= 3)
+  const before = await expanded(disabled)
+  await disabled.locator('button:disabled').evaluateAll(nodes => nodes.forEach(el => el.click()))
+  assert.deepEqual(await expanded(disabled), before)
+
+  const nested = demo('contenuti')
+  const field = nested.getByRole('textbox')
+  await field.fill('Rosmarino')
+  const fieldHeight = (await field.boundingBox()).height
+  await hit(triggers(nested).nth(1))
+  await settle(nested)
+  assert.ok(await nested.getByRole('table').isVisible())
+  const outer = triggers(nested).first()
+  await outer.press('Space')
+  assert.equal(await field.count(), 0)
+  await settle(nested)
+  await outer.press('Enter')
+  await settle(nested)
+  assert.equal(await field.inputValue(), 'Rosmarino')
+  assert.equal((await field.boundingBox()).height, fieldHeight)
+  assert.ok(await nested.getByRole('table').isVisible())
+  assert.ok(await nested.locator('img').evaluate(img => img.naturalWidth > 0 && img.clientWidth > 0))
+  assert.ok(await nested.locator('.collapse-panel').evaluateAll(nodes => nodes.every(n => n.scrollHeight <= n.clientHeight + 1)))
+
+  const examples = guide.locator('.component-example')
+  assert.ok(await examples.count() >= 6)
+  if (width === 1440 && theme === 'light') compile(await examples.locator('.studio-code pre').allTextContents())
+  for (const example of await examples.all()) {
+    const show = example.getByRole('button', { name: 'Mostra codice', exact: true })
+    const code = example.locator('.studio-code pre')
+    assert.ok(await show.isVisible() && await code.isHidden())
+    await show.press('Enter')
+    await settle(example)
+    assert.ok(await code.isVisible())
+    const copy = example.getByRole('button', { name: /^Copia codice/ })
+    await hit(copy)
+    assert.equal(await page.evaluate(() => window.written), await code.textContent())
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await show.press('Space')
+    await settle(example)
+    assert.ok(await code.isHidden())
+  }
+  await page.evaluate(() => { window.deny = true })
+  const last = examples.last()
+  await last.getByRole('button', { name: 'Mostra codice' }).press('Enter')
+  await settle(last)
+  await hit(last.getByRole('button', { name: /^Copia codice/ }))
+  await last.getByText('Copia manualmente il codice qui sotto.').waitFor()
+  assert.deepEqual(errors, [])
+  console.log(width, theme, 'Collapse OK')
+  await page.close()
+}
+
+try {
+  for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
+    for (const theme of ['light', 'dark']) await check(width, height, theme)
+  }
+} finally {
+  await browser.close()
+  await server?.close()
+}

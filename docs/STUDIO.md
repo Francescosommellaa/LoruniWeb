@@ -48,7 +48,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato un indice riservato alle 22 schede dei componenti, divise in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Banner, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner. L’indice raccoglie 23 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Banner, Collapse, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 Da Panoramica apri Materiali e confronta i quattro livelli di Superficie con i quattro di Fluttuante. Base ha solo il bordo. Schermo intero proietta l’ombra più ampia. Dopo la build esegui `node scripts/check-materials.mjs <percorso-playwright>` a 1440, 390 e 320 px. Anche il vecchio collegamento `#fondamenti/ombre` deve mostrare Materiali.
 
@@ -61,6 +61,12 @@ Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano 
 Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwright>` per confrontare i due collegamenti con Componenti. Verifica l’onda, lo spostamento delle frecce e il ritorno allo stato iniziale.
 
 Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
+
+## Collapse
+
+Apri `#componenti/collapse` tra Banner e Brace. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La guida sceglie `codeDisclosure: 'collapse'` per «Mostra codice» in ComponentExample. Le altre schede conservano la propria apertura. La ricerca comprende la pagina, i sei esempi e Buone pratiche.
+
+Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-playwright>` sui due fondi a 1440, 390 e 320 px. Controlla modalità singola e multipla, dimensioni, disabilitazione, focus, inversioni e movimento ridotto. Modifica la guarnizione, apri la tabella e richiudi la scheda. Alla riapertura verifica il campo e la tabella. Prova la copia da tastiera e il messaggio in caso di rifiuto. Per il catalogo esegui anche `check-entry-states.mjs`, `check-system-consistency.mjs`, `check-studio-search.mjs` e `check-component-pages.mjs` con lo stesso percorso.
 
 ## Banner Immersiva
 

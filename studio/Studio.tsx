@@ -17,6 +17,7 @@ import { ComponentDocumentation } from './ComponentDocumentation'
 import { guideSections, type ComponentPage } from './component-guide'
 import { buttonGuide } from './ButtonPage'
 import { BannerPage } from './BannerPage'
+import { collapseGuide } from './CollapsePage'
 import { TextInputPage } from './TextInputPage'
 import { NumberInputPage } from './NumberInputPage'
 import { SelectPage } from './SelectPage'
@@ -199,6 +200,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
     title: 'Elementi visivi ed effetti',
     pages: [
       { href: '#componenti/banner', title: 'Banner', page: BannerPage },
+      { href: '#componenti/collapse', title: 'Collapse', guide: collapseGuide },
       { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
       { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
     ],

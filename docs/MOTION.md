@@ -34,6 +34,12 @@ Le opzioni, le didascalie, i contenuti dei picker e le barre dei comandi di Mult
 
 Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src/styles/floating-menu.css`. Conservare i tempi di apertura, rientro, comparsa delle voci e rotazione del chevron. Misurare il menu ancora inattivo prima del primo fotogramma. Quando si apre verso l’alto invertire l’origine verticale. Quando è più largo del controllo allineare entrambi i bordi al campo all’inizio e alla fine del gesto. Una riapertura durante il rientro riparte dallo stato visibile. La chiusura esclude subito le voci dall’interazione. Verificare anche la riduzione del movimento a menu aperto.
 
+### Collapse
+
+29 dicembre 2026 · [Collapse](../src/components/Collapse.css) segue Select Sospesa nel flusso della pagina. La riga della griglia passa da 0fr a 1fr in 270 ms e rientra in 180 ms. Il contenuto compare in 145 ms dopo 65 ms e scompare in 85 ms. La classe condivisa `floating-chevron` ruota la freccia in 170 ms a partire dallo stesso cambio di stato. Tutti i passaggi usano `ease-in-out`.
+
+La griglia segue l’altezza intrinseca anche se cambia una sezione interna. Durante il gesto limita il disegno al pannello, poi libera il contorno dei controlli. Inverti dal fotogramma corrente. La chiusura rende subito inerte il contenuto. Con movimento ridotto applica lo stato finale anche a metà transizione, senza replay al ripristino.
+
 ### Impulso Soft
 
 Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distanza. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
