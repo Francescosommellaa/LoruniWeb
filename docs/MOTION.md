@@ -114,6 +114,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · Usa il ritmo condiviso di 210 ms con `ease-in-out` per ingresso, uscita e intensità della luce. Il centro segue il puntatore sulla superficie. In uscita conserva l’ultima posizione e sfuma la luce. Testo, icona e comandi restano fermi. La chiusura esclude subito i controlli, dissolve il contenuto e libera lo spazio senza deformarlo. Una riapertura inverte il gesto in corso. In movimento ridotto rimuovi la luce e applica subito la visibilità finale, anche durante il gesto.
 
+### Badge
+
+29 dicembre 2026 · Al cambio di variante aggiorna subito il testo. Interpola le due tinte per 180 ms con `ease-in-out` come in NavigationLink, anche in direzione inversa. Un cambio rapido riparte dal colore visibile. Tema e intensità scambiano insieme testo e fondo per conservare il contrasto. Nessun movimento al passaggio sull’etichetta. Movimento ridotto e colori forzati chiudono subito la transizione senza ripeterla al ripristino.
+
 ### Status Dot
 
 29 dicembre 2026 · Su richiesta del titolare, tutti e sei gli stati di Status Dot pulsano per tutta la loro durata. Ogni 1120 ms (due tempi di Onda) un alone si espande e si dissolve con `ease-in-out`. Il nucleo e il testo restano fermi. Eliminato conserva il centro vuoto e lo stesso diametro esterno dell’impulso. Al cambio di stato l’alone precedente scompare e parte un solo impulso del nuovo colore. Movimento ridotto e colori forzati fermano l’effetto senza riavviarlo al ripristino.
