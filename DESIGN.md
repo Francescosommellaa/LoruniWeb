@@ -92,6 +92,12 @@ Il 28 dicembre 2026 il titolare ha scelto Impulso Soft per il focus di sito e St
 
 Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `src/components/ImpulsoSoft.css` segue `:focus-visible` e mantiene il feedback nei campi modificabili. `ImpulsoSoft` si monta una volta per applicazione. Non richiede una classe sui singoli controlli. Vedi [Movimento](docs/MOTION.md#impulso-soft) per durata, interruzione e alternative accessibili.
 
+## Tooltip
+
+29 dicembre 2026 · [Tooltip](src/components/Tooltip.tsx) aggiunge una descrizione breve a un controllo che accetta `aria-describedby`. Conserva il nome del pulsante e i riferimenti precedenti. Per un’icona usa Button con `aria-label`. Usa il materiale Fluttuante Tooltip e Body S. Conferma, avviso ed errore abbinano il testo a un segno nei colori semantici. Lascia azioni e informazioni indispensabili nella pagina.
+
+Su indicazione del titolare, lato e allineamento sono automatici. Prova prima sopra, poi sotto e ai lati. Mantieni liberi gli altri pulsanti e orienta la punta verso il comando. Se tutti i lati sono occupati, cerca spazio sopra il gruppo. Al limite superiore dello schermo, se manca anche quello spazio, cerca sotto il gruppo. Ricalcola la posizione durante lo scorrimento e al ridimensionamento.
+
 ## Toast
 
 29 dicembre 2026 · [Toast](src/components/Toast.tsx) conferma un esito senza interrompere la pagina. Segui gli [usi di Geist](https://vercel.com/geist/toast) con il materiale Fluttuante Menu di Loruni, testo Body M e un solo messaggio in basso a destra. Su schermi stretti lascia andare a capo testo e azione. Conferma, avviso ed errore abbinano il testo a un segno distinto nei colori semantici di stato. Usa Link per un riferimento, Button per un’azione facoltativa e Action Button per chiudere. Mantieni nella pagina le istruzioni indispensabili.

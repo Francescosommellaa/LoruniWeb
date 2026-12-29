@@ -1,0 +1,16 @@
+.tooltip-guide .example-row {
+  justify-content: center;
+  padding-block: var(--dimensions-spacing-64);
+}
+
+.tooltip-guide .component-example:nth-of-type(3) .example-row {
+  justify-content: space-between;
+}
+
+@media (width < 30rem) {
+  .tooltip-guide .component-example:first-of-type .example-row {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-items: center;
+  }
+}
