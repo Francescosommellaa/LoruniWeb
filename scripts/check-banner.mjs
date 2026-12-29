@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
-import { ratio } from './disabled-contrast.mjs'
+import { assertDisabledAction, paint, ratio } from './disabled-contrast.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -152,8 +152,9 @@ async function check(width, height) {
   assert.equal(await face.locator('button, a, svg, .banner-description').count(), 0)
   assert.equal(await face.innerText(), 'X'.repeat(80))
   await choose('Azione', 'NavigationLink')
-  await activate(page.getByText('Disabled', { exact: true }).first())
   const link = face.getByRole('link')
+  const available = await paint(link)
+  await activate(page.getByText('Disabled', { exact: true }).first())
   assert.ok(await link.evaluate(a => a.matches('.navigation-link') && a.querySelector('.scia[data-underlined]')))
   assert.ok(await link.isDisabled())
   assert.equal(await link.getAttribute('href'), null)
@@ -174,9 +175,12 @@ async function check(width, height) {
     ctx.drawImage(img, r.x - f.x - 2, r.y - f.y + r.height / 2, 1, 1, 0, 0, 1, 1)
     return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
   }, png.toString('base64'))
-  assert.ok(ratio(ink, backdrop) >= 4.5, JSON.stringify({ ink, backdrop }))
+  assertDisabledAction({ ink, fill: backdrop }, 'ghost', 'dark')
+  assert.ok(ratio(available.ink, backdrop) >= 4.5, JSON.stringify({ available, backdrop }))
+  assert.ok(ratio(ink, available.ink) >= 3)
   await choose('Azione', 'Button')
   assert.ok(await action.isDisabled())
+  assertDisabledAction(await paint(action), 'secondary', 'dark')
   await choose('Azione', 'NavigationLink')
   await activate(page.getByText('Disabled', { exact: true }).first())
   await activate(link)

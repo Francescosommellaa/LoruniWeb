@@ -3,7 +3,7 @@ import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
-import { distinguish, paint, ratio } from './disabled-contrast.mjs'
+import { assertDisabledAction, distinguish, paint, ratio } from './disabled-contrast.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -312,7 +312,7 @@ async function check(width, height) {
   await visit('cursor')
   await setTheme(page, 'dark')
   const dark = await paint(page.locator('[data-preview="disabled"] button:disabled'))
-  assert.ok(ratio(dark.ink, dark.fill) >= 4.5)
+  assertDisabledAction(dark, 'primary', 'dark')
   assert.deepEqual(errors, [])
   await page.close()
 }

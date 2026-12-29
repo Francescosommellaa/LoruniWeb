@@ -33,6 +33,18 @@ export function ratio(a, b) {
   return Math.max(...pair) / Math.min(...pair)
 }
 
+// Fixed references from DESIGN.md, independent of the CSS under test.
+export function assertDisabledAction(colors, variant, theme) {
+  if (variant === 'primary') {
+    assert.deepEqual(colors, { ink: [185, 141, 126], fill: [246, 214, 206] }, variant)
+  } else if (variant === 'secondary') {
+    assert.deepEqual(colors, { ink: [139, 139, 141], fill: [189, 189, 190] }, variant)
+  } else {
+    assert.ok(variant === 'outline' || variant === 'ghost')
+    assert.deepEqual(colors.ink, theme === 'dark' ? [69, 69, 72] : [189, 189, 190], variant)
+  }
+}
+
 export async function distinguish(off, on, name) {
   assert.ok(await off.isDisabled(), name)
   const inactive = await paint(off)
@@ -47,12 +59,21 @@ export async function distinguish(off, on, name) {
     assert.equal(fill, 'rgba(0, 0, 0, 0)', name)
     assert.deepEqual(inactive.fill, available.fill)
     assert.equal(border === fill, name === 'ghost')
-    if (name === 'outline') assert.notEqual(border, (await on.evaluate(frame))[1])
+    if (name === 'outline') {
+      assert.notEqual(border, (await on.evaluate(frame))[1])
+      assert.equal(border, await off.evaluate(el => getComputedStyle(el).color))
+    }
     assert.ok(ratio(inactive.ink, available.ink) >= 3, name)
   } else {
     assert.ok(ratio(inactive.fill, available.fill) >= 1.25, name + ' · fondi troppo simili')
   }
-  assert.ok(ratio(inactive.fill, inactive.ink) >= 4.5, name + ' · testo poco leggibile')
+  if (['primary', 'secondary', 'outline', 'ghost'].includes(name)) {
+    const theme = await off.evaluate(el => el.closest('[data-surface]')?.dataset.surface)
+    assertDisabledAction(inactive, name, theme)
+    assert.ok(ratio(available.fill, available.ink) >= 4.5, name + ' · testo disponibile')
+  } else {
+    assert.ok(ratio(inactive.fill, inactive.ink) >= 4.5, name + ' · testo poco leggibile')
+  }
   assert.notDeepEqual(inactive.ink, available.ink, name)
   return inactive
 }
