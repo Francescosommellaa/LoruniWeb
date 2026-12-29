@@ -66,7 +66,7 @@ async function check(width, height) {
     for (const theme of ['light', 'dark']) {
       await setTheme(page, theme)
       const box = embedded
-        ? page.getByRole('region', { name: theme === 'light' ? 'Fondo chiaro' : 'Fondo scuro' })
+        ? page.locator('section[aria-labelledby="componenti/input/password"] .example-row[data-surface=' + theme + ']')
         : page.locator('section[aria-labelledby="componenti/action-button/password"] .action-demo')
       const field = box.getByLabel(embedded ? 'Password' : 'Password di esempio', { exact: true })
       await field.waitFor()
@@ -104,7 +104,7 @@ async function check(width, height) {
   }
   assert.deepEqual(errors, [])
   await page.close()
-  console.log(width, 'Occhio in Text Input e Action Button, temi, selezione, focus, inversione e movimento ridotto OK')
+  console.log(width, 'Occhio in Input e Action Button, temi, selezione, focus, inversione e movimento ridotto OK')
 }
 
 try {

@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { ActionButton } from '../../src/components/ActionButton'
 import { Button } from '../../src/components/Button'
-import { TextInput } from '../../src/components/TextInput'
+import { Input } from '../../src/components/Input'
 
 const drinks = ['Luna', 'Alba', 'Tramonto']
 
@@ -35,7 +35,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
         }
       }}>
       <div className="action-bar">
-        <TextInput type="search" label="Cerca un cocktail" surface={surface} clearable autoComplete="off"
+        <Input type="search" label="Cerca un cocktail" surface={surface} clearable autoComplete="off"
           value={query ?? ''} onChange={event => setQuery(event.target.value)}
           onKeyDown={event => {
             if (event.key === 'Enter' && !event.nativeEvent.isComposing && results.length) choose(results[0])

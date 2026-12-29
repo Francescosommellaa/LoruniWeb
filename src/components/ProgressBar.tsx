@@ -7,7 +7,7 @@ export type ProgressBarProps = {
   value: number
   max?: number
   surface?: 'light' | 'dark'
-  tone?: 'accent' | 'neutral' | 'info' | 'warning' | 'success' | 'error'
+  tone?: 'neutral' | 'support' | 'accent' | 'info' | 'warning' | 'success' | 'error'
   size?: 'small' | 'medium' | 'large'
   width?: CSSProperties['width']
   stops?: readonly string[]
@@ -16,7 +16,7 @@ export type ProgressBarProps = {
 const format = new Intl.NumberFormat('it-IT', { maximumSignificantDigits: 15 }).format
 
 export function ProgressBar({
-  id, label, value, max, surface = 'light', tone = 'accent', size = 'medium', width, stops = [],
+  id, label, value, max, surface = 'light', tone = 'neutral', size = 'medium', width, stops = [],
 }: ProgressBarProps) {
   const name = useId()
   const custom = max !== undefined && Number.isFinite(max) && max > 0

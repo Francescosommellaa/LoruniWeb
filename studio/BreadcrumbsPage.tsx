@@ -5,7 +5,7 @@ import { Breadcrumbs, type BreadcrumbItem } from '../src/components/Breadcrumbs'
 import { Checkbox } from '../src/components/Checkbox'
 import { NumberInput } from '../src/components/NumberInput'
 import { Select } from '../src/components/Select'
-import { TextInput } from '../src/components/TextInput'
+import { Input } from '../src/components/Input'
 import { ComponentsLink } from './ComponentsLink'
 import './breadcrumbs-page.css'
 
@@ -51,7 +51,7 @@ export function BreadcrumbsPage() {
             setPath(value)
             setTitle(value === 'alcoholFree' ? 'Rugiada' : 'Aurora')
           }} />
-          <TextInput surface={surface} label="Pagina corrente" size="medium" value={title} onChange={event => setTitle(event.target.value)} />
+          <Input surface={surface} label="Pagina corrente" size="medium" value={title} onChange={event => setTitle(event.target.value)} />
           <Select surface={surface} label="Dimensione" size="default" value={size} options={sizes.map(value => ({ value, label: value }))} onValueChange={setSize} />
           <NumberInput surface={surface} label="Livelli visibili" size="medium" min={2} max={drinks.length} value={limit}
             disabled={!collapse} onValueChange={setLimit} />
