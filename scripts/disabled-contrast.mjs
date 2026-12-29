@@ -50,6 +50,17 @@ export async function distinguish(off, on, name) {
   const inactive = await paint(off)
   const available = await paint(on)
   // Local visual regression targets, independent of formal conformance.
+  if (name === 'text-input' || name.startsWith('text-input ')) {
+    const dark = await off.evaluate(el => el.closest('[data-surface]').dataset.surface === 'dark')
+    assert.deepEqual(inactive, dark
+      ? { ink: [69, 69, 72], fill: [37, 37, 41] }
+      : { ink: [189, 189, 190], fill: [246, 246, 246] }, name)
+    assert.ok(ratio(available.fill, available.ink) >= 4.5, name + ' · valore disponibile')
+    assert.ok(ratio(available.ink, inactive.ink) >= 3, name + ' · distinzione dal valore disponibile')
+    const canvas = dark ? [29, 29, 33] : [250, 250, 250]
+    assert.ok(ratio(inactive.fill, canvas) < ratio(available.fill, canvas), name + ' · fondo attenuato')
+    return inactive
+  }
   if (name === 'outline' || name === 'ghost') {
     const frame = el => {
       const css = getComputedStyle(el)

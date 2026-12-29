@@ -1,3 +1,4 @@
+import { assertKeyboardField, assertPointerField } from './field-focus.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -92,6 +93,10 @@ async function check(width, height) {
     }
     await activate(baseExample.locator('label'))
     assert.ok(await focused(field))
+    await assertPointerField(field)
+    await field.press('Tab')
+    await page.keyboard.press('Shift+Tab')
+    await assertKeyboardField(field)
     assert.ok(await field.evaluate(el => parseFloat(getComputedStyle(el).outlineWidth) >= 2))
     assert.ok(await action.isDisabled())
     for (const mismatch of ['Luna', 'luna-07', ' Luna-07', 'Luna-07 ', 'Luna–07']) {

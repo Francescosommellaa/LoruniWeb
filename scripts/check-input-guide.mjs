@@ -46,12 +46,13 @@ async function check(width, height) {
   await page.goto(base + '#componenti/text-input')
   assert.equal(await page.locator('article h1').innerText(), 'Input')
   const article = page.locator('article.component-documentation.input-guide')
-  const sections = ['dimensioni', 'icone', 'affissi', 'ricerca', 'validazione', 'password', 'sola-lettura', 'disabled', 'guida']
+  const sections = ['dimensioni', 'affissi', 'segmenti', 'disabled', 'ricerca', 'scorciatoia',
+    'validazione', 'etichetta', 'arrotondati', 'icone', 'password', 'sola-lettura', 'guida']
   assert.deepEqual(await article.locator('h2').evaluateAll(nodes => nodes.map(n => n.id)),
     sections.map(id => 'componenti/input/' + id))
   assert.equal(await article.locator('a[href="#componenti"]').count(), 0)
   const blocks = article.locator('.component-example')
-  assert.equal(await blocks.count(), 8)
+  assert.equal(await blocks.count(), 12)
   for (const id of sections) {
     await page.goto(base + '#componenti/input/' + id)
     await page.waitForFunction(hash => document.activeElement?.id === hash, 'componenti/input/' + id)
@@ -69,8 +70,11 @@ async function check(width, height) {
     assert.ok(await inputs.evaluateAll(nodes => nodes.every(field =>
       !field.form && !!field.labels.length && field.checkVisibility({ opacityProperty: true }) &&
       field.getBoundingClientRect().right <= innerWidth && field.getBoundingClientRect().x >= 0)))
-    const disabled = blocks.last()
-    assert.equal(await disabled.locator('input:disabled').count(), 1)
+    const disabled = article.locator('section[aria-labelledby="componenti/input/disabled"]')
+    assert.equal(await disabled.locator('input:disabled').count(), 8)
+    assert.equal(await disabled.locator('input[role=combobox]:disabled').count(), 2)
+    assert.equal(await disabled.locator('input:not([role=combobox]):disabled').count(), 6)
+    assert.equal(await disabled.locator('select:disabled').count(), 2)
     assert.equal(await disabled.locator('.example-row :enabled').count(), 0)
     const sizes = blocks.first().locator('input')
     assert.deepEqual(await sizes.evaluateAll(nodes => nodes.map(el => el.offsetHeight)), [32, 40, 48])
@@ -81,7 +85,7 @@ async function check(width, height) {
       await expectCode(toggle, true)
       const code = await block.locator('pre code').innerText()
       assert.ok(code.includes("import { Input } from './components/Input'"))
-      assert.equal(code.match(/<Input\b/g)?.length, await block.locator('.example-row input').count())
+      assert.equal(code.match(/<Input\b/g)?.length, await block.locator('.example-row input:not([role=combobox])').count())
       await page.evaluate(() => { window.copied = null })
       await block.getByRole('button', { name: /^Copia codice/ }).press('Enter')
       await page.waitForFunction(() => window.copied !== null)
@@ -100,7 +104,7 @@ async function check(width, height) {
   assert.deepEqual(requests, [])
   assert.deepEqual(errors, [])
   await page.close()
-  console.log(width, 'px · Input, 8 esempi, ancore, temi e codice OK')
+  console.log(width, 'px · Input, 12 esempi, ancore, temi e codice OK')
 }
 
 try {

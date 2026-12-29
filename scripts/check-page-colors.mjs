@@ -111,7 +111,7 @@ async function check(width, height) {
     await page.locator('.action-popup button:focus').waitFor()
     await page.keyboard.press('Escape')
     await page.locator('.split-button button:focus-visible').waitFor()
-    assert.equal(await menu.evaluate(n => getComputedStyle(n).outlineColor), 'rgb(231, 69, 29)')
+    assert.equal(await menu.evaluate(n => getComputedStyle(n).outlineColor), theme === 'dark' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)')
     await page.close()
   }
   await overview.close()

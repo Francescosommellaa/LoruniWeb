@@ -118,7 +118,7 @@ async function check(width, height, surface) {
     const style = getComputedStyle(el)
     const pulse = el.getAnimations().find(a => a.id === 'impulso-soft')
     return [style.outlineColor, style.outlineOffset, pulse?.effect.getTiming().duration ?? 0]
-  }), ['rgb(231, 69, 29)', '2px', width === 320 ? 0 : 220])
+  }), [surface === 'scuro' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)', '2px', width === 320 ? 0 : 220])
   await page.keyboard.press('Space')
   assert.ok(await normal.isChecked())
   await finish(square(normal))

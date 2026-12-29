@@ -1,3 +1,4 @@
+import { assertKeyboardField, assertPointerField } from './field-focus.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -131,7 +132,8 @@ async function check(width, height) {
           assert.deepEqual(await appearance(), before)
         }
       } else await activate(label)
-      assert.equal(await focused(control), control !== disabled)
+      assert.equal(await control.evaluate(n => n === document.activeElement), control !== disabled)
+      if (control !== disabled) await assertPointerField(control)
       assert.equal(await label.evaluate(n => n.matches(':focus') || n.getAnimations().length > 0), false)
     }
     assert.ok(await disabled.evaluate(n => !n.matches(':focus') && n.getAnimations().length === 0))
@@ -146,6 +148,7 @@ async function check(width, height) {
     }, { once: true }))
     await page.keyboard.press('Tab')
     assert.ok(await focused(field))
+    await assertKeyboardField(field)
     assert.deepEqual(await field.evaluate(n => n.getAnimations().map(a => [a.animationName, a.effect.getTiming().duration])),
       [['impulso-soft', 220]])
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -153,7 +156,7 @@ async function check(width, height) {
     assert.ok(await focused(field))
     await field.fill('Luna')
     await activate(labels.nth(1))
-    assert.ok(await focused(mixed))
+    await assertPointerField(mixed)
     assert.equal(await mixed.evaluate(n => n.getAnimations().length), 0)
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     assert.equal(await mixed.evaluate(n => n.getAnimations().length), 0)

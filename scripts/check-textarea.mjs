@@ -1,3 +1,4 @@
+import { assertKeyboardField, assertPointerField } from './field-focus.mjs'
 import { freshExample, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -75,6 +76,10 @@ try {
       }
       await activate(area.locator('label').filter({ hasText: 'Messaggio' }))
       assert.ok(await focused(text))
+      await assertPointerField(text)
+      await text.press('Tab')
+      await page.keyboard.press('Shift+Tab')
+      await assertKeyboardField(text)
       assert.equal(await css(text, 'outlineWidth'), '2px')
       assert.equal(await css(text, 'outlineOffset'), '2px')
       if (width === 320) assert.equal(await css(text, 'animationName'), 'none')
