@@ -320,6 +320,10 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
   text-wrap: balance;
 }
 .next { justify-content: space-between; font: var(--font-ui-heading-s); }
+/* Use NavigationLink's compact label when a single column or a pair is narrow. */
+@container studio (width < 22rem) or (40rem < width < 47rem) {
+  .index-group .index-entry { font: var(--font-ui-label-m); }
+}
 .reader .next { margin-top: var(--dimensions-spacing-48); }
 .page-directions {
   display: flex;
