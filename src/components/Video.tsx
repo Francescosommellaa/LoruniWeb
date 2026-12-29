@@ -93,7 +93,9 @@ function Player({ src, poster, label, loop = true, children: Controls }: VideoPr
   }
 
   return <div className="loruni-video" role="group" aria-label={label} ref={panel}>
+    {/* Keep the poster's intrinsic width inside the player even if the stylesheet fails. */}
     <video ref={media} src={local(src) ? src : undefined} poster={local(poster) ? poster : undefined}
+      style={{ maxWidth: '100%' }}
       preload="none" muted playsInline loop={loop && animated} aria-label={label}
       onClick={failed || Controls ? undefined : toggle}
       onPlay={() => { setPlaying(true); setEnded(false) }}
