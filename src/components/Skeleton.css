@@ -21,9 +21,15 @@
   .loruni-skeleton > .skeleton-smoke {
     display: block;
     position: absolute;
-    inset: -50% -30%;
-    width: 160%;
-    height: 200%;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    /* Keep curls round and let the soft edges extend past the clip. */
+    width: auto;
+    min-width: calc(100% + var(--dimensions-spacing-4));
+    aspect-ratio: 1.8;
+    height: 100%;
+    filter: blur(.75px);
     color: var(--material-stroke);
     opacity: 0;
     animation: skeleton-smoke 3700ms ease-in-out;
@@ -35,12 +41,10 @@
     animation-delay: -925ms;
   }
 }
-/* Offset the rise from the horizontal turn so the smoke keeps drifting. */
+/* The clock also gates the smoke when the user stops motion. */
 @keyframes skeleton-smoke {
-  0%, 100% { opacity: .93; translate: -15% 0; transform: translateY(0) scale(1); }
-  24% { transform: translateY(-18%) scale(1.13); }
-  48% { translate: 15% 0; }
-  74% { transform: translateY(18%) scale(1.04); }
+  0%, 100% { opacity: .93; }
+  50% { opacity: .91; }
 }
 @media (forced-colors: active) {
   .loruni-skeleton[inert] {

@@ -90,9 +90,9 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 ### Skeleton
 
-29 dicembre 2026 · Su richiesta del titolare, il fumo del cambio tema continua a muoversi dentro la sagoma per tutta l’attesa. La trama resta fissa nel suo livello. CSS la sposta e dilata con il ritmo delle correnti di Button, 3700 ms con `ease-in-out`. Inizio e fine coincidono. Il contenuto sostituisce subito il fumo anche a metà ciclo. Con `animated={false}`, movimento ridotto o colori forzati resta la sagoma ferma. Dopo un’interruzione attendi un nuovo caricamento prima di ripartire. Verifica più cicli e l’arresto con `scripts/check-skeleton-smoke.mjs`.
+29 dicembre 2026 · Il titolare ha scelto vortici morbidi come nella scia del cursore. Due filamenti si piegano attorno a correnti di verso opposto, si separano e si ricongiungono. Usa il tempo trascorso dall’inizio dell’attesa per far evolvere le curve senza ripetere il disegno ogni 3700 ms. Il contenuto sostituisce subito il fumo anche a metà gesto. Con `animated={false}`, movimento ridotto o colori forzati resta la sagoma ferma. Dopo un’interruzione attendi un nuovo caricamento prima di ripartire. Verifica i fotogrammi a parità di fase fino a un minuto con `scripts/check-skeleton-vortices.mjs` e l’arresto con `scripts/check-skeleton-smoke.mjs`.
 
-Mantieni il fumo leggero come il riflesso precedente. Usa il colore semitrasparente del bordo dei Materiali per le sole creste della trama, senza scurire o schiarire tutta la sagoma. Conserva la densità originale del cambio tema.
+Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitrasparente del bordo dei Materiali solo lungo le scie, senza scurire o schiarire tutta la sagoma. Conserva la densità originale del cambio tema.
 
 ### Foglio
 
