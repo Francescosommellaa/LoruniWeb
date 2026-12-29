@@ -52,7 +52,7 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
         selectAll maxSelected={2} />
       <div className="select-actions">
         <Button type="submit" size="small" confirmed={confirmed}>Verifica</Button>
-        <Button type="reset" variant="secondary" size="small">Ripristina</Button>
+        <Button type="reset" variant="outline" size="small">Ripristina</Button>
       </div>
     </form>
     <MultiSelect surface={surface} size="compact" label="Ghiaccio" fullWidth={false}

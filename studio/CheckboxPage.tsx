@@ -68,7 +68,7 @@ function GroupExample({ surface }: Surface) {
       required name="conferma" value="si" errorMessage="Conferma le guarnizioni prima di proseguire." />
     <div className="select-actions">
       <Button type="submit" size="small" confirmed={confirmed}>Verifica</Button>
-      <Button type="reset" variant="secondary" size="small">Ripristina</Button>
+      <Button type="reset" variant="outline" size="small">Ripristina</Button>
     </div>
   </form>
 }

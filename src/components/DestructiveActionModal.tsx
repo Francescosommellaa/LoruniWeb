@@ -77,7 +77,7 @@ export function DestructiveActionModal({
               onChange={event => setEntry({ title, phrase: verificationPhrase, value: event.currentTarget.value })} />
             <div className="destructive-actions">
               <Button variant="secondary" disabled={loading} onClick={dismiss}>{cancelLabel}</Button>
-              <Button type="submit" disabled={!matches && !loading} loading={loading}>{title}</Button>
+              <Button type="submit" variant="primary" disabled={!matches && !loading} loading={loading}>{title}</Button>
             </div>
           </div>
           {irreversibleDescription && <p className="destructive-warning" id={id + '-warning'}>

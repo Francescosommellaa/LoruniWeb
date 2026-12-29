@@ -139,7 +139,7 @@ export const actionButtonGuide: ComponentGuide = {
   ],
   practices: [
     { label: 'Nome', text: <>Assegna un <code>aria-label</code> che descriva l’azione e il suo oggetto. Se il simbolo è ambiguo, usa Button con testo.</> },
-    { label: 'Forma', text: <>Scegli <code>size</code> e <code>variant</code> come per Button. Usa <code>rounded</code> per il profilo circolare. Su touch lascia almeno 48 px per lato.</> },
+    { label: 'Forma', text: <>Come in Button, la variante predefinita è <code>secondary</code>. Scegli la taglia con <code>size</code>. Usa <code>rounded</code> per il profilo circolare. Su touch lascia almeno 48 px per lato.</> },
     { label: 'Copia', text: <>Mostra il testo anche fuori dal comando. Se la copia viene rifiutata, lascia che la persona possa selezionarlo. Usa <code>onCopyResult</code> per personalizzare il messaggio.</> },
     { label: 'Menu', text: <>Collega <code>aria-controls</code> al pannello e usa lo stesso valore per <code>expanded</code> e per la sua visibilità. Per le azioni secondarie passa a <code>dots</code> un elenco di comandi con nomi distinti.</> },
     { label: 'Chevron', text: <>Scegli <code>direction="right"</code> per ruotare verso il basso o <code>direction="down"</code> per ruotare verso l’alto. Entrambe le direzioni funzionano in ogni taglia. Se usi Collapse, il titolo include già il chevron.</> },

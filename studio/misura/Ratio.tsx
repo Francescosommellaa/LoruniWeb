@@ -7,8 +7,10 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [value, setValue] = useState(50)
   return <>
     <Misura value={value} showValue arc="equal" surface={surface} aria-labelledby={id}
-      color="var(--colori-semantici-brand-accent)"
-      secondaryColor={surface === 'dark' ? 'var(--colori-base-neutral-50)' : 'var(--colori-base-earth-600)'} />
+      color="currentColor"
+      secondaryColor={surface === 'dark'
+        ? 'color-mix(in srgb, var(--colori-semantici-brand-support) 60%, var(--colori-semantici-brand-light))'
+        : 'var(--colori-semantici-brand-support)'} />
     <div id={id}>
       <Slider label="Succo nella miscela" value={value} onValueChange={setValue}
         surface={surface} formatValue={n => n + '%'} description={'Acqua · ' + (100 - value) + '%'} />

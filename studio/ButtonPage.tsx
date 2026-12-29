@@ -62,7 +62,7 @@ export const buttonGuide: ComponentGuide = {
     },
   ],
   practices: [
-    { label: 'Gerarchia', text: <>Usa un verbo. Riserva <code>primary</code> (valore predefinito di <code>variant</code>) a un’azione per gruppo. Scegli <code>secondary</code> per l’alternativa, <code>outline</code> per azioni equivalenti e <code>ghost</code> per comandi secondari.</> },
+    { label: 'Gerarchia', text: <>Usa un verbo. La variante predefinita è <code>secondary</code>. Riserva <code>primary</code> all’azione principale della pagina o del dialogo aperto. Per comandi di minor rilievo scegli <code>outline</code> o <code>ghost</code>.</> },
     { label: 'Forma e misura', text: <>Usa <code>rounded</code> per la forma arrotondata o circolare. Con <code>size</code> scegli <code>small</code> ({pixels('--dimensions-control-height-compact')}), <code>medium</code> ({pixels('--dimensions-control-height-default')}, predefinita) o <code>large</code> ({pixels('--dimensions-control-height-touch')}). Su touch il minimo è {pixels('--dimensions-control-height-touch')}. Con <code>fullWidth</code> occupi tutta la larghezza.</> },
     { label: 'Icone', text: <>Affianca il testo (<code>children</code>) con <code>prefixIcon</code> e <code>suffixIcon</code>, anche insieme. In alternativa usa <code>icon</code> con <code>iconPosition</code> su <code>start</code> (predefinita), <code>end</code> o <code>only</code>. Con <code>only</code> sostituisci il testo con un nome in <code>aria-label</code>.</> },
     { label: 'Attivazione', text: <>Gestisci l’azione con <code>onClick</code>. Il valore predefinito di <code>type</code> è <code>button</code>. Nei moduli puoi usare <code>submit</code> o <code>reset</code>.</> },

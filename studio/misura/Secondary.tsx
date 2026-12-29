@@ -7,8 +7,8 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [value, setValue] = useState(50)
   return <>
     <Misura value={value} surface={surface} aria-labelledby={id}
-      color="var(--colori-semantici-brand-accent)"
-      secondaryColor="var(--colori-base-vermilion-100)" />
+      color="currentColor"
+      secondaryColor={surface === 'dark' ? 'var(--colori-base-neutral-800)' : 'var(--colori-base-neutral-400)'} />
     <div id={id}>
       <Slider label="Caraffa piena" value={value} onValueChange={setValue}
         surface={surface} formatValue={n => n + '%'} />

@@ -59,7 +59,7 @@ export function Misura(props: MisuraProps) {
   const stroke = size === 20 ? 15 : 10
   const circle = { cx: 50, cy: 50, r: (100 - stroke) / 2, strokeWidth: stroke, pathLength: 100 }
   const ink = typeof color === 'string' ? color :
-    percent === undefined ? 'var(--colori-semantici-brand-accent)' : color(percent)
+    percent === undefined ? 'currentColor' : color(percent)
 
   return (
     <span className="loruni-misura" role="progressbar" aria-labelledby={label}

@@ -45,7 +45,7 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
       <NumberInput label="Non disponibile" surface={surface} mode="contatore" name="escluso" disabled defaultValue={2} />
       <div className="select-actions">
         <Button type="submit" size="small" confirmed={!!result}>Verifica</Button>
-        <Button type="reset" variant="secondary" size="small">Ripristina</Button>
+        <Button type="reset" variant="outline" size="small">Ripristina</Button>
       </div>
       <output className="sr-only">{result}</output>
     </form>

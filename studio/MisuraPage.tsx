@@ -52,7 +52,7 @@ export const misuraGuide: ComponentGuide = {
     },
     {
       id: 'intervalli', title: 'Intervalli personalizzati',
-      description: 'Il colore cambia ogni dieci punti, dai toni Vermilion ai toni Earth.',
+      description: 'Ogni dieci punti aumenta la quota di Earth nella miscela con Neutral.',
       ...sample(Range, intervalliCode),
     },
     {
