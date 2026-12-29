@@ -198,9 +198,11 @@ Dopo `pnpm studio:deploy` (sola build e controlli locali) esegui `node scripts/c
 
 ## Filtri
 
-29 dicembre 2026 · Apri `#componenti/filtri` tra MultiSelect e Date Picker. I sei esempi nel template di Button condividono il sorgente TSX con «Mostra codice». In «Filtrare la carta» combina Agrumato e Senza alcol per ottenere Alba. Cambia gusto in Erbaceo e verifica il messaggio senza risultati. Azzera per riottenere tutti e tre i cocktail. Le selezioni restano nella singola demo.
+29 dicembre 2026 · Apri `#componenti/filtri` tra MultiSelect e Date Picker. I sette esempi nel template di Button condividono il sorgente TSX con «Mostra codice». In «Filtrare la carta» combina Agrumato e Senza alcol per ottenere Alba. Cambia gusto in Erbaceo e verifica il messaggio senza risultati. Azzera per riottenere tutti e tre i cocktail. Le selezioni restano nella singola demo.
 
-Esegui `node scripts/check-filters.mjs <percorso-playwright>` dopo la build. Controlla ricerca, ritorno tra i livelli, modifica, rimozione, suggerimenti, contesto fisso, criteri permanenti, sì o no, interruzione del movimento, copia e compilazione degli esempi. Verifica anche le otto destinazioni con `check-studio-search.mjs`.
+In `#componenti/filtri/multipli` scegli Gusto e seleziona Agrumato ed Erbaceo. Controlla le due spunte in Selezionate e i tre cocktail su quattro. Torna ai criteri e aggiungi Senza alcol per ottenere Alba. Con `node scripts/check-filter-values.mjs <percorso-playwright>` verifica anche altezza, icona e passaggio tra tocco, mouse e tastiera sui due temi.
+
+Esegui `node scripts/check-filters.mjs <percorso-playwright>` dopo la build. Controlla ricerca, ritorno tra i livelli, modifica, rimozione, suggerimenti, contesto fisso, criteri permanenti, sì o no, interruzione del movimento, copia e compilazione degli esempi. Verifica anche le nove destinazioni con `check-studio-search.mjs`.
 
 Nella prima demo a 390 × 844 porta «Aggiungi filtro» al centro dello schermo, scegli Base e digita «rum». Riduci l’altezza a 350 px. Il menu deve restare aperto con testo e focus nel campo e Rum visibile e selezionabile.
 

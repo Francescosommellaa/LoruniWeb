@@ -390,7 +390,11 @@ Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le
 
 ## Filtri
 
-29 dicembre 2026 · [Filters](src/components/Filters.tsx) combina più criteri su un elenco. Per scegliere più valori dello stesso campo usa MultiSelect. «Aggiungi filtro» apre la ricerca dei criteri, poi quella dei valori. Per le opzioni usa nomi e chiavi univoci e valori non vuoti. La ricerca di Combobox ignora accenti e maiuscole. Il testo cercato rimane locale e non conferma una scelta.
+29 dicembre 2026 · [Filters](src/components/Filters.tsx) combina più criteri su un elenco. «Aggiungi filtro» apre la ricerca dei criteri, poi quella dei valori. Per le opzioni usa nomi e chiavi univoci e valori non vuoti. La ricerca di Combobox ignora accenti e maiuscole. Il testo cercato rimane locale e non conferma una scelta.
+
+Su richiesta del titolare, con `multiple: true` integra MultiSelect nella stessa superficie. Ogni scelta aggiorna subito l’elenco e lascia aperta la lista. Il valore del criterio è un array di chiavi. Senza selezioni il criterio non limita i risultati. Nella carta basta uno dei gusti scelti e devono valere anche gli altri criteri attivi. Con la scelta singola il valore resta una stringa e la lista si chiude alla conferma.
+
+Indietro e ricerca condividono Control Height Touch e lo stesso allineamento. Al clic o al tocco la ricerca accetta subito il testo. In Filtri riserva il contorno e l’impulso alla navigazione da tastiera, anche quando si passa da un dispositivo all’altro a menu aperto.
 
 Un criterio attivo mostra nome e valore. Button riapre la scelta, Action Button rimuove il criterio. Le due superfici Secondary condividono la geometria di Split Button. La proposta `suggestion` ha bordo tratteggiato e segno più fino alla conferma. Un filtro `boolean` si alterna direttamente e vale `true` solo quando è attivo. «Azzera filtri» compare da due criteri rimovibili in poi.
 

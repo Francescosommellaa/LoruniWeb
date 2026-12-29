@@ -2,6 +2,8 @@ import { Cursor } from '../src/components/cursor/Cursor'
 import type { ComponentGuide } from './component-guide'
 import { Esempio as Base } from './filtri/Base'
 import base from './filtri/Base.tsx?raw'
+import { Esempio as Multipli } from './filtri/Multipli'
+import multipli from './filtri/Multipli.tsx?raw'
 import { Esempio as Lista } from './filtri/Lista'
 import lista from './filtri/Lista.tsx?raw'
 import { Esempio as Suggerimenti } from './filtri/Suggerimenti'
@@ -28,6 +30,11 @@ export const filtersGuide: ComponentGuide = {
       id: 'base', title: 'Aggiungere un filtro',
       description: 'Scegli un criterio e poi un valore. Premi il filtro per modificarlo o la croce per rimuoverlo.',
       ...sample(Base, base),
+    },
+    {
+      id: 'multipli', title: 'Più valori per criterio',
+      description: 'Scegli Gusto e seleziona sia Agrumato sia Erbaceo. Torna ai filtri e aggiungi «Senza alcol» per trovare Alba.',
+      ...sample(Multipli, multipli),
     },
     {
       id: 'lista', title: 'Filtrare la carta',
@@ -57,6 +64,7 @@ export const filtersGuide: ComponentGuide = {
   ],
   practices: [
     { label: 'Criteri', text: <>Usa nomi brevi e una <code>key</code> stabile e univoca per filtro. Per le opzioni scegli valori distinti e non vuoti. Usa <code>boolean</code> quando basta un sì o un no.</> },
+    { label: 'Più valori', text: <>Con <code>multiple: true</code> il criterio usa MultiSelect e restituisce un elenco di valori. Mostra gli elementi che corrispondono ad almeno uno dei valori e soddisfano anche gli altri criteri.</> },
     { label: 'Risultati', text: <>La pagina filtra l’elenco. Collega <code>value</code> e <code>onValueChange</code> alla stessa selezione e annuncia il conteggio. Se l’elenco è vuoto, indica come allargare la ricerca.</> },
     { label: 'Scelte iniziali', text: <>Usa <code>defaultValue</code> sulla barra per applicare criteri all’avvio. Con <code>suggestion</code> sul filtro lasci la decisione a chi consulta l’elenco.</> },
     { label: 'Vincoli', text: <>Usa <code>readOnly</code> per descrivere l’elenco di partenza e <code>persistent</code> per un criterio sempre modificabile. Con un valore iniziale sul criterio permanente, includilo anche nello stato della pagina.</> },

@@ -46,6 +46,8 @@ Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src
 
 ### Filtri
 
+29 dicembre 2026 · L’icona di «Aggiungi filtro» identifica il comando e resta ferma durante l’Onda. La navigazione da tastiera mostra Impulso Soft. Un clic o un tocco toglie il segno e conserva la possibilità di scrivere. Per più valori, MultiSelect condivide la superficie e il ritorno di Filtri. Aggiorna spunte e contatore a ogni scelta senza riaprire il pannello.
+
 29 dicembre 2026 · [Filters](../src/components/Filters.tsx) usa Sospesa per aprire e ritirare il pannello, anche verso l’alto. I due livelli condividono superficie e campo. Per accogliere il ritorno, il campo lascia spazio alla freccia in 170 ms e ripercorre lo stesso tratto al rientro. Le voci entrano da Spacing 4 nella direzione del percorso. La conferma è immediata. Il nuovo filtro sale di Spacing 4 in 210 ms con dissolvenza di 145 ms. Alla rimozione il focus passa subito ad Aggiungi filtro. Con movimento ridotto interrompi le transizioni in corso senza ripeterle al ripristino.
 
 ### Fieldset
