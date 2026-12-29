@@ -27,7 +27,7 @@ try {
     const entries = page.locator('main a[href^="#componenti/"]')
     await entries.first().waitFor()
     const routes = await entries.evaluateAll(nodes => nodes.map(a => a.hash))
-    assert.equal(routes.length, 41)
+    assert.equal(routes.length, 42)
     assert.ok(routes.includes('#componenti/badge'))
     assert.ok(routes.includes('#componenti/choicebox'))
     assert.ok(routes.includes('#componenti/avatar'))
@@ -40,6 +40,7 @@ try {
     assert.ok(routes.includes('#componenti/shaker'))
     assert.ok(routes.includes('#componenti/skeleton'))
     assert.ok(routes.includes('#componenti/foglio'))
+    assert.ok(routes.includes('#componenti/destructive-action-modal'))
     assert.ok(routes.includes('#componenti/separatore'))
     assert.ok(routes.includes('#componenti/griglia'))
     assert.ok(routes.includes('#componenti/scroller'))
@@ -74,7 +75,7 @@ try {
     }
     assert.deepEqual(covered, ['link', 'navigation-link', 'breadcrumbs', 'banner', 'separatore', 'badge', 'cursor'].map(s => '#componenti/' + s))
     await page.close()
-    console.log(width, '41 schede, attivazioni locali senza navigazione o richieste esterne OK')
+    console.log(width, '42 schede, attivazioni locali senza navigazione o richieste esterne OK')
   }
 } finally {
   await browser.close()
