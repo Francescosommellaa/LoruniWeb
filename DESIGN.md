@@ -10,6 +10,10 @@
 
 Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per il sito. Il contratto riguarda la base grafica della home corrente, delle informative, del consenso e di `/logo/`. Contenuti e pubblicazione restano separati.
 
+## Icone ufficiali
+
+29 dicembre 2026 · Il titolare ha fornito [140 SVG per azioni, contatti e social](src/icons/README.md). Usa il file originale della variante scelta e `createLoruniIcon` per integrarla nei controlli o nelle pagine. Mantieni i colori dell’illustrazione anche in `mono`. Scegli una variante leggibile sul fondo e in tutti gli stati previsti. Per un’icona decorativa lascia il nome al controllo. Per un’immagine autonoma significativa usa `aria-label`. Il marchio resta affidato a `Brand`.
+
 ## Stili condivisi
 
 Il nome della famiglia cromatica è **Vermilion**. Mantieni questo nome anche nei testi in italiano.
