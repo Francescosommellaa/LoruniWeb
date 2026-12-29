@@ -14,7 +14,6 @@
   color: var(--ink);
   padding: var(--dimensions-spacing-16) var(--dimensions-spacing-12);
   padding-inline-end: var(--dimensions-spacing-8);
-  border-radius: inherit;
   font: var(--font-ui-body-s);
   font-family: Consolas, ui-monospace, monospace;
   font-size: calc((var(--typography-ui-body-s-font-size) + var(--typography-ui-caption-font-size)) / 2);
