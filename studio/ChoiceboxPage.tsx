@@ -29,10 +29,10 @@ export const choiceboxGuide: ComponentGuide = {
       description: 'Combina le note che preferisci. Premi di nuovo una scheda per toglierla.',
       ...sample(Multipla, multipla) },
     { id: 'opzione', title: 'Opzione disabilitata',
-      description: 'Nella carta di esempio mancano i cocktail speziati. Puoi ancora scegliere agrumi ed erbe.',
+      description: 'I cocktail speziati sono esauriti. La nota resta visibile nella carta.',
       ...sample(Opzione, opzione) },
     { id: 'gruppo', title: 'Gruppo disabilitato',
-      description: 'Attiva «Modifica il profilo», cambia la scelta e disattivalo. Il profilo scelto resta visibile.',
+      description: 'Il profilo è già confermato. La selezione resta visibile e non si può modificare.',
       ...sample(Gruppo, gruppo) },
   ],
   practices: [
