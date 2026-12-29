@@ -20,7 +20,7 @@
   --action: var(--colori-semantici-ui-action-primary);
 }
 :root[data-surface="dark"] .reader nav [aria-current] { --nebbia-surface: light; }
-@media (max-width: 23rem), (40rem < width <= 44rem) {
+@container studio (width <= 23rem) or (40rem < width <= 44rem) {
   header .identity img { width: 3.75rem; }
   .identity .switcher button {
     min-width: 0;
