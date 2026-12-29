@@ -62,6 +62,7 @@ import { RangeSliderPage } from './RangeSliderPage'
 import { ComboboxPage } from './ComboboxPage'
 import '../src/styles/floating-menu.css'
 import { TextareaPage } from './TextareaPage'
+import { confirmationInputGuide } from './DestructiveConfirmationInputPage'
 import { BracePage } from './BracePage'
 import { CursorPage } from './CursorPage'
 
@@ -241,6 +242,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/label', title: 'Label', guide: labelGuide },
       { href: '#componenti/number-input', title: 'Number Input', page: NumberInputPage },
       { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
+      { href: '#componenti/destructive-confirmation-input', title: 'Destructive Confirmation Input', guide: confirmationInputGuide },
       { href: '#componenti/select', title: 'Select', page: SelectPage },
       { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },
       { href: '#componenti/multiselect', title: 'MultiSelect', page: MultiSelectPage },

@@ -399,6 +399,12 @@ Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nat
 - `showCount` mostra sotto il campo a destra la lunghezza nativa e, se presente, `maxLength`. `minLength` e `maxLength` sono facoltativi. Il conteggio non assegna un esito. Riusa la validazione di Field anche con focus, sola lettura e testo precompilato.
 - Mantieni Impulso Soft, Cursor Text, selezione nativa con tinta Nebbia e classe Brace sulla zona scorrevole dove supportata. Lascia al browser compilazione automatica, gesti e colori forzati.
 
+## Destructive Confirmation Input
+
+29 dicembre 2026 · [DestructiveConfirmationInput](src/components/DestructiveConfirmationInput.tsx) è il campo di conferma usato anche da Destructive Action Modal. Usalo da solo quando serve mostrare un riepilogo o un elenco insieme alla richiesta. Mantieni Input Superficie, Field e Impulso Soft. L’etichetta associata al controllo contiene la frase esatta ed eventualmente il nome del tipo di elemento. Conserva grafia, punteggiatura e spazi. Escludi traduzione, suggerimenti di completamento, maiuscole e correzioni automatiche.
+
+La pagina controlla valore, errore ed esecuzione. Scegli un nome univoco non vuoto su una riga e confrontalo con `===` sia per abilitare il comando sia prima di eseguirlo. Usa `reserveError` per riservare lo spazio del messaggio previsto. In sola lettura conserva selezione e copia. Con Disabled escludi il campo dal focus e dall’invio. Il riferimento punta all’input nativo. La corrispondenza del nome non verifica i permessi.
+
 ## Select
 
 28 dicembre 2026 · Il titolare ha scelto **Sospesa**. Usa Select per scelte singole e circoscritte, come ruolo e aliquota IVA. Il controllo non è editabile. Una lettera sposta il focus per iniziale senza filtrare l’elenco. Usa Field e Superficie con le quattro altezze geometriche. Condividi con Studio/Sito web la superficie flottante, l’ombra High, il passaggio, la spunta, i raggi concentrici e il movimento reversibile. Riserva i link alla navigazione. Nessun campo di ricerca, testo libero o selezione multipla.

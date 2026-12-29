@@ -1,0 +1,7 @@
+.destructive-confirmation-input-guide .example-row {
+  display: grid;
+  grid-template-columns: minmax(0, 30rem);
+}
+.destructive-confirmation-input-guide form > div:last-child {
+  margin-block-start: var(--dimensions-spacing-16);
+}

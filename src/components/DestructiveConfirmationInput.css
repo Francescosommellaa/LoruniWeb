@@ -1,0 +1,6 @@
+.destructive-confirmation-input { min-inline-size: 0; }
+.destructive-confirmation-input .field-label {
+  white-space: pre-wrap;
+  text-wrap: balance;
+  text-transform: none;
+}

@@ -26,7 +26,10 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 288)
+      assert.equal(await links.count(), 293)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-confirmation-input"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/destructive-confirmation-input', ...['base', 'errore',
+          'disabled', 'guida'].map(id => '#componenti/destructive-confirmation-input/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/input"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/input', ...['dimensioni', 'icone', 'affissi', 'ricerca',
           'validazione', 'password', 'sola-lettura', 'disabled', 'guida'].map(id => '#componenti/input/' + id)])
