@@ -42,6 +42,40 @@
   font-size: var(--typography-ui-body-s-font-size);
   user-select: all;
 }
+.loruni-error[data-variant="card"] {
+  --error-icon: var(--dimensions-icon-xl);
+  box-sizing: border-box;
+  inline-size: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: var(--dimensions-spacing-24) min(8%, var(--dimensions-spacing-24));
+  text-align: center;
+  text-wrap: balance;
+  background-color: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 48%, var(--material-fill));
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+[data-surface="dark"] .loruni-error[data-variant="card"] {
+  background-color: color-mix(in srgb, var(--colori-semantici-ui-status-error-foreground) 22%, var(--material-fill));
+}
+.loruni-error[data-variant="card"] > svg { margin-block: 0 var(--dimensions-spacing-4); }
+.loruni-error .error-title {
+  margin: 0;
+  color: inherit;
+  font: var(--font-ui-heading-m);
+}
+.loruni-error > p {
+  max-inline-size: 44ch;
+  margin: 0;
+  color: var(--material-ink);
+  text-wrap: balance;
+}
+.loruni-error .error-action {
+  max-inline-size: 100%;
+  margin-block-start: var(--dimensions-spacing-8);
+}
+@media (forced-colors: active) {
+  .loruni-error[data-variant="card"] { border-color: CanvasText; }
+}
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .loruni-error > svg { transition: scale 210ms ease-in-out; }
   @starting-style {
