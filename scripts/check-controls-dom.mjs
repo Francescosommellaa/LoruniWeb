@@ -66,9 +66,16 @@ async function inspect() {
       count('article .component-example details pre code[data-language=tsx]', 8)
       count('article .component-example details pre code[data-language=css]', 0)
       count('.button-disabled-sizes button:disabled', 3)
-      count('.button-states button[data-sample=disabled]:disabled', 4)
-      count('.button-states button[data-sample=confirmed]', 4)
-      count('.button-states button', 28)
+      count('.button-states', 0)
+      count('.button-disabled [data-example=disabled] button:disabled', 4)
+      count('.button-types button:enabled', 12)
+      count('.button-prefix-suffix button', 2)
+      count('.button-load, .button-load-icon, .button-sizes button:disabled, .button-types button:disabled', 0)
+      count('.button-loading button', 7)
+      for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
+        count('.button-types [data-variant=' + variant + '][data-size=medium]', 1)
+        count('.button-loading-icon [data-variant=' + variant + '][data-icon-only] .button-shaker', 1)
+      }
       count('.button-loading-text button[aria-busy=true][aria-disabled=true]', 3)
     }
     if (location.hash === '#componenti/cursor') {
@@ -100,15 +107,17 @@ async function inspect() {
       count('main article h1', 1)
       if (['#componenti/link', '#componenti/navigation-link', '#componenti/button'].includes(location.hash)) {
         const article = document.querySelector('article').innerText
-        require(article.includes('Focus visible e Disabled') && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
+        const keyboard = location.hash === '#componenti/button'
+          ? article.includes('Tab salta il pulsante') && article.includes('Verifica il focus con Tab')
+          : article.includes('Focus visible e Disabled')
+        require(keyboard && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
         if (location.hash === '#componenti/button') {
           const visible = h => h.offsetHeight > 0 && h.checkVisibility({ opacityProperty: true, visibilityProperty: true })
           const heading = [...document.querySelectorAll('article section > h2')].find(h =>
             h.innerText === 'Best practices' && visible(h))
           require(heading, 'Best practices assente')
-          require([...heading.parentElement.querySelectorAll(':scope > h3')].some(h =>
-            h.innerText === 'Quale controllo usare' && visible(h) &&
-            (heading.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)), 'confronto assente')
+          require(!/Quale controllo usare|Varianti e stati|Scambia/.test(article), 'esempi ridondanti')
+          require(heading.parentElement.querySelector('dl').offsetHeight > 0, 'regole assenti')
         } else {
           require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
             h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
@@ -139,7 +148,7 @@ async function inspect() {
           }
         }
       }
-      if (location.hash === '#componenti/button') count('.button-states button[aria-busy=true]', 4)
+      if (location.hash === '#componenti/button') count('.button-loading-icon button[aria-busy=true][aria-disabled=true]', 4)
     }
     document.body.dataset.controls = 'ok'
   } catch (error) {

@@ -104,7 +104,7 @@ async function check(width, height) {
   await open('#fondamenti/colori', 'summary')
   await page.locator('summary').first().click()
   await open('#fondamenti/colori', 'details[open] .variable')
-  await open('#componenti/button', '.button-sizes, .button-states section, .component-guide dl div, .component-pages')
+  await open('#componenti/button', '.button-sizes, .button-variants [role=group], .documentation-practices dl div, .button-loading-icon, .button-disabled [data-example=disabled], .component-pages')
   await open('#componenti/text-input', '.input-reference dt, .input-reference dd')
   await open('#componenti/brace', '.brace-study li')
   await open('', '.bar-profile')

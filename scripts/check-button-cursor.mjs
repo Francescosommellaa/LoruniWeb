@@ -1,3 +1,4 @@
+import { buttonReference } from './button-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -71,7 +72,7 @@ try {
   for (const surface of ['Chiaro', 'Scuro']) {
     await setTheme(page, surface)
     for (const name of ['loading', 'disabled']) {
-      const group = page.locator('.button-states [data-sample=' + name + ']')
+      const group = page.locator(name === 'loading' ? '.button-loading-icon button' : '.button-disabled [data-example=disabled] button:disabled')
       assert.equal(await group.count(), 4)
       for (const button of await group.all()) {
         await button.hover()
@@ -79,17 +80,19 @@ try {
       }
     }
   }
-  const action = page.locator('.button-load button').first()
+  const reference = await buttonReference(page, 'dark')
+  const action = reference.locator('.button-load button').first()
   await action.hover()
   await settled(action, 'hover')
-  await page.mouse.down()
+  await reference.mouse.down()
   await settled(action, 'press')
-  await page.mouse.up()
-  await page.locator('.button-load button[aria-busy=true]').waitFor()
+  await reference.mouse.up()
+  await reference.locator('.button-load button[aria-busy=true]').waitFor()
   await settled(action, 'loading')
-  await page.locator('.button-load button[aria-busy=true]').waitFor({ state: 'detached' })
+  await reference.locator('.button-load button[aria-busy=true]').waitFor({ state: 'detached' })
   await settled(action, 'hover')
-  assert.match(await page.locator('.button-load output').innerText(), /· 1$/)
+  assert.match(await reference.locator('.button-load output').innerText(), /· 1$/)
+  await reference.close()
   await sample.hover()
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.locator('.button-guide [data-cursor]').first().waitFor({ state: 'detached' })
@@ -102,8 +105,12 @@ try {
   for (const width of [390, 320]) {
     const mobile = await open(width)
     await native(mobile)
-    await mobile.locator('.button-load button').first().tap()
-    await mobile.locator('.button-load button[aria-busy=true]').waitFor()
+    const reference = await buttonReference(mobile)
+    await reference.locator('.button-load button').first().tap()
+    await reference.locator('.button-load button[aria-busy=true]').waitFor()
+    assert.equal(await reference.locator('[data-cursor]').count(), 0)
+    assert.equal(await reference.locator('.button-load button').first().evaluate(b => getComputedStyle(b).cursor), 'progress')
+    await reference.close()
     await native(mobile)
     await mobile.close()
   }

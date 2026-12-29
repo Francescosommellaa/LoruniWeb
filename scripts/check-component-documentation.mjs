@@ -27,7 +27,14 @@ async function check(width, height) {
     assert.equal(await blocks.count(), 9)
     const last = blocks.last()
     assert.equal(await last.locator('h2').first().innerText(), 'Best practices')
-    assert.ok(await last.getByText('Quale controllo usare', { exact: true }).isVisible())
+    assert.doesNotMatch(await article.textContent(), /Quale controllo usare|Varianti e stati|Scambia/)
+    assert.equal(await article.locator('.button-states').count(), 0)
+    assert.equal(await article.locator('.button-loading-icon button[data-icon-only][aria-busy=true]:visible').count(), 4)
+    assert.equal(await article.locator('.button-loading button').count(), 7)
+    assert.equal(await article.locator('.button-loading [aria-busy=true][aria-disabled=true] .button-shaker:visible').count(), 7)
+    assert.equal(await article.locator('.button-load, .button-load-icon').count(), 0)
+    assert.equal(await article.locator('.button-disabled button:disabled:visible').count(), 7)
+    assert.equal(await article.locator('.component-example button:disabled:not(.button-disabled button)').count(), 0)
     const spacing = await blocks.evaluateAll(sections => sections.map(section => {
       const css = getComputedStyle(section)
       return [css.borderTopWidth, css.borderTopStyle, css.borderTopColor, css.paddingTop, css.paddingBottom]

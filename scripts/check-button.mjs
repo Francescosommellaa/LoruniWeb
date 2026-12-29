@@ -1,3 +1,4 @@
+import { buttonReference } from './button-reference.mjs'
 // After pnpm studio:deploy, pass an existing Playwright installation and optionally the Studio URL.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -32,11 +33,13 @@ try {
     await page.evaluate(() => document.fonts.ready)
     const type = (variant, size = 'medium') => page.locator('.button-types [data-size=' + size + '][data-variant=' + variant + ']')
     const button = type('primary')
-    const count = page.locator('.button-types output')
+    const count = page.locator('.button-variants output')
     const layout = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
     assert.ok(await layout())
-    assert.equal(await page.locator('.button-states button').count(), 28)
-    assert.deepEqual(await page.locator('.button-states h3').allTextContents(), ['Primary', 'Secondary', 'Outline', 'Ghost'])
+    assert.equal(await page.locator('.button-variants button').count(), 12)
+    assert.equal(await page.locator('.button-disabled button:disabled').count(), 7)
+    assert.equal(await page.locator('.button-states').count(), 0)
+    assert.deepEqual(await page.locator('.button-types h3').allTextContents(), ['Primary', 'Secondary', 'Outline', 'Ghost'])
     assert.doesNotMatch(await page.locator('article').innerText(), /danger/i)
     assert.equal(await button.evaluate(el => el.type), 'button')
     if (touch) await button.tap()
@@ -86,11 +89,17 @@ try {
         await page.mouse.up()
       }
     }
-    const samples = await page.locator('.button-states button').evaluateAll(nodes => nodes.map(el => {
+    const reference = await buttonReference(page)
+    const cells = reference.locator('section button')
+    assert.equal(await cells.count(), 28)
+    const samples = []
+    for (const controls of [cells, page.locator('.button-variants button, .button-disabled button, .button-loading-icon button')]) {
+      samples.push(...await controls.evaluateAll(nodes => nodes.map(el => {
       let bg = el
       while (getComputedStyle(bg).backgroundColor === 'rgba(0, 0, 0, 0)') bg = bg.parentElement
       return [getComputedStyle(el).color, getComputedStyle(bg).backgroundColor, el.getBoundingClientRect().width, el.parentElement.clientWidth]
-    }))
+      })))
+    }
     for (const [fg, bg, w, available] of samples) {
       const a = luminance(fg), b = luminance(bg)
       assert.ok((Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05) >= 4.5, fg + ' on ' + bg)
@@ -110,9 +119,12 @@ try {
       assert.equal(await icon.evaluate(el => parseFloat(getComputedStyle(el).borderRadius) >= el.offsetHeight / 2), i >= 3)
     }
     const arrows = page.locator('.button-prefix-suffix button')
-    assert.equal(await arrows.count(), 3)
+    assert.equal(await arrows.count(), 2)
+    assert.equal(await page.getByRole('button', { name: 'Scambia' }).count(), 0)
+    const both = reference.getByRole('button', { name: 'Scambia' })
+    assert.ok(await both.isVisible())
     assert.equal(await arrows.and(page.locator('[data-icon-only]')).count(), 0)
-    for (const [i, control] of (await arrows.all()).entries()) {
+    for (const [i, control] of [...await arrows.all(), both].entries()) {
       const label = await control.locator('.button-label').boundingBox()
       assert.ok(label.width > 0)
       const glyphs = control.locator('svg')
@@ -129,12 +141,12 @@ try {
         parseFloat(getComputedStyle(n).borderRadius) >= n.offsetHeight / 2))
     }
     const unavailable = page.locator('.button-disabled-sizes button')
-    const disabledVariants = page.locator('.button-states [data-sample=disabled]')
+    const disabledVariants = page.locator('.button-disabled [data-example=disabled] button')
     assert.deepEqual(await unavailable.evaluateAll(sampleSizes), sizes)
     assert.deepEqual(await disabledVariants.evaluateAll(nodes => nodes.map(n => n.dataset.variant)),
       ['primary', 'secondary', 'outline', 'ghost'])
     assert.deepEqual(await disabledVariants.evaluateAll(items => items.map(b => {
-      const heading = b.closest('section').querySelector('h3')
+      const heading = b.parentElement.querySelector('span')
       return heading.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && heading.innerText
     })), ['Primary', 'Secondary', 'Outline', 'Ghost'])
     for (const control of [...await unavailable.all(), ...await disabledVariants.all()]) {
@@ -161,21 +173,22 @@ try {
           glyph.width > 0 && glyph.left >= box.left && glyph.right <= text.left && text.right <= box.right
       }), 'Shaker e testo visibili e separati')
     }
-    const loading = page.locator('.button-load [data-size=large]')
+    const loading = reference.locator('.button-load [data-size=large]')
     await loading.scrollIntoViewIfNeeded()
-    const before = await page.locator('.button-load output').innerText()
+    const before = await reference.locator('.button-load output').innerText()
     const normal = await loading.boundingBox()
     if (touch) await loading.tap()
     else await loading.click()
     assert.equal(await loading.getAttribute('aria-busy'), 'true')
     assert.equal((await loading.boundingBox()).width, normal.width)
     await loading.focus()
-    await page.keyboard.press('Enter')
+    await reference.keyboard.press('Enter')
     await loading.evaluate(el => el.click())
-    assert.equal(await page.locator('.button-load output').innerText(), before)
-    const disabled = page.locator('.button-states [data-variant=primary]:disabled')
+    assert.equal(await reference.locator('.button-load output').innerText(), before)
+    await reference.close()
+    const disabled = page.locator('.button-disabled [data-example=disabled] [data-variant=primary]:disabled')
     assert.ok(await disabled.evaluate(el => el.disabled))
-    const result = page.locator('.button-states output')
+    const result = page.locator('.button-variants output')
     const disabledBefore = await result.innerText()
     await disabled.evaluate(el => el.click())
     assert.equal(await result.innerText(), disabledBefore)

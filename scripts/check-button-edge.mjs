@@ -1,3 +1,4 @@
+import { buttonReference } from './button-reference.mjs'
 // The wave must paint the transparent border too, even mid-gesture.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -25,6 +26,7 @@ try {
   await page.goto((process.argv[3] || 'http://127.0.0.1:4227/') + '#componenti/button')
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(500)
+  const reference = await buttonReference(page)
   for (const variant of ['primary', 'secondary']) {
     const button = example(variant)
     await button.scrollIntoViewIfNeeded()
@@ -35,7 +37,7 @@ try {
       if (phase === 'active') await page.mouse.down()
       await page.waitForTimeout(180)
       assert.deepEqual(await button.boundingBox(), rest)
-      const sample = page.locator('.button-states [data-variant="' + variant + '"][data-sample="' + phase + '"]')
+      const sample = reference.locator('section [data-variant="' + variant + '"][data-sample="' + phase + '"]')
       for (const control of [button, sample]) {
         const visual = await control.evaluate(inspect)
         assert.deepEqual(visual.edges, [0, 0, 0, 0], variant + ' ' + phase)
