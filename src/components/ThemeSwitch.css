@@ -64,10 +64,10 @@
   .theme-switch svg { transition: rotate var(--elastic-hover-duration) var(--elastic-easing); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .theme-switch label[data-anticipate]:hover svg {
+  .theme-switch [data-anticipate] label:hover svg {
     rotate: var(--switch-hover-angle);
   }
-  .theme-switch label[data-anticipate]:hover:has(~ label :checked) svg {
+  .theme-switch [data-anticipate] label:hover:has(~ label :checked) svg {
     rotate: calc(-1 * var(--switch-hover-angle));
   }
 }
