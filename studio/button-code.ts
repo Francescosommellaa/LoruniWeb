@@ -59,7 +59,6 @@ export function Esempio() {
 }`
 
 export const variantsCode = `import { useEffect, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
 ${buttonImport}
 import type { ButtonVariant } from './components/Button'
 
@@ -79,7 +78,7 @@ function Azione({ variant, nome }: { variant: ButtonVariant, nome: string }) {
 
   return (
     <div>
-      <Button variant={variant} suffixIcon={<ArrowRight />} aria-label={'Continua · ' + nome}
+      <Button variant={variant} aria-label={'Continua · ' + nome}
         onClick={registra} confirmed={confirmed}>Continua</Button>
       <output>Azioni registrate · {total}</output>
     </div>

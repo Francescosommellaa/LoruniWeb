@@ -56,7 +56,7 @@ export function Types() {
       <div className="button-types" role="group" aria-label="Varianti">
         {keys(variants).map(variant => (
           <div key={variant} data-example="available">
-            <Button variant={variant} suffixIcon={<ArrowRight />} aria-label={'Continua · ' + variants[variant]}
+            <Button variant={variant} aria-label={'Continua · ' + variants[variant]}
               {...example(variants[variant])}>Continua</Button>
           </div>
         ))}
