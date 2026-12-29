@@ -99,8 +99,18 @@ async function inspect() {
       if (['#componenti/link', '#componenti/navigation-link', '#componenti/button'].includes(location.hash)) {
         const article = document.querySelector('article').innerText
         require(article.includes('Focus visible e Disabled') && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
-        require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
-          h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
+        if (location.hash === '#componenti/button') {
+          const visible = h => h.offsetHeight > 0 && h.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+          const heading = [...document.querySelectorAll('article section > h2')].find(h =>
+            h.innerText === 'Best practices' && visible(h))
+          require(heading, 'Best practices assente')
+          require([...heading.parentElement.querySelectorAll(':scope > h3')].some(h =>
+            h.innerText === 'Quale controllo usare' && visible(h) &&
+            (heading.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)), 'confronto assente')
+        } else {
+          require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
+            h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
+        }
       }
       if (location.hash === '#componenti/navigation-link') count('.navigation-preview nav [aria-current=page]', 2)
       if (location.hash === '#componenti/link') count('.link-states a[data-sample=visited]', 1)
