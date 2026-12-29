@@ -63,8 +63,16 @@ async function check(width, height) {
     await setTheme(page, theme)
     const search = page.locator('header').getByRole('button', { name: 'Cerca', exact: true })
     await inspect(search)
-    assert.equal(await search.locator('span').isVisible(), !touch)
-    assert.equal(await search.locator('kbd').isVisible(), !touch)
+    assert.equal((await search.innerText()).trim(), '', 'Cerca mostra solo la lente anche su desktop')
+    assert.equal(await search.locator('kbd').count(), 0)
+    assert.ok(await search.locator('svg.lucide-search').isVisible())
+    assert.ok(await search.evaluate(el => {
+      const style = getComputedStyle(el)
+      const box = el.getBoundingClientRect()
+      return el.matches('.action-dialog[data-variant="ghost"][data-icon-only]') && box.width === box.height &&
+        style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.backgroundImage === 'none' &&
+        style.borderColor === 'rgba(0, 0, 0, 0)' && style.boxShadow === 'none'
+    }), 'Cerca a riposo deve essere un Action Button Ghost quadrato e trasparente')
     assert.equal(await search.getAttribute('aria-keyshortcuts'), 'Control+k Meta+k')
     await hit(search)
     const field = page.getByRole('searchbox')
