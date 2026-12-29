@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react'
 import { anchorAttributes, type NavigationAnchorProps } from './control-contract'
 import { ControlSurface, type ControlSize, type ControlVariant } from './ControlSurface'
 import { Scia, SciaContent } from './Scia'
+import { ControlHint } from './ControlHint'
 import './NavigationLink.css'
 
 type Surface = Exclude<ControlVariant, 'outline'>
@@ -61,7 +62,7 @@ export function NavigationLink(props: NavigationLinkProps) {
   const control = surface || size || iconPosition === 'only'
   const controlSize = control ? size ?? (surface === 'ghost' ? 'medium' : 'large') : undefined
   const classes = ['navigation-link', scia && 'scia-anchor', controlSize && 'control-surface', className]
-  return (
+  const link = (
     <a key={props.disabled ? 'disabled' : 'available'} {...attributes} className={classes.filter(Boolean).join(' ')}
       aria-current={props.disabled ? undefined : matches ? 'page' : current}
       data-variant={surface} data-size={controlSize}
@@ -78,4 +79,5 @@ export function NavigationLink(props: NavigationLinkProps) {
         : <>{iconPosition === 'start' && icon}{children}{iconPosition === 'end' && icon}</>}
     </a>
   )
+  return iconPosition === 'only' || attributes.title ? <ControlHint>{link}</ControlHint> : link
 }

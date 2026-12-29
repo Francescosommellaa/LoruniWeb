@@ -1,3 +1,4 @@
+import { ControlHint } from './ControlHint'
 import './StatusDot.css'
 
 const labels = {
@@ -25,7 +26,7 @@ function pulseOnEntry(node: HTMLSpanElement | null) {
 export function StatusDot({ state, label = false, decorative = false }: StatusDotProps) {
   const name = labels[state]
   const standalone = !label && !decorative
-  return (
+  const dot = (
     <span className="loruni-status-dot" data-state={state}
       role={standalone ? 'img' : undefined} aria-label={standalone ? name : undefined}
       title={standalone ? name : undefined} aria-hidden={decorative || undefined}>
@@ -35,4 +36,5 @@ export function StatusDot({ state, label = false, decorative = false }: StatusDo
       {label && name}
     </span>
   )
+  return standalone ? <ControlHint>{dot}</ControlHint> : dot
 }

@@ -94,6 +94,10 @@ Dopo la build esegui `node scripts/check-toast.mjs <percorso-playwright>`. Contr
 
 Dopo la build esegui `node scripts/check-tooltip.mjs <percorso-playwright>` e `node scripts/check-tooltip-space.mjs <percorso-playwright>` sui due temi a 1440, 768, 390 e 320 px. Passa dal controllo al testo, premi Esc e verifica il focus. Su touch il primo tocco attiva anche il comando. Tocca di nuovo o all’esterno per chiudere. La seconda prova verifica anche il ripiego sopra un gruppo di pulsanti.
 
+Lo Studio attiva [ControlHint](../src/components/ControlHint.tsx) nei componenti condivisi. Il suggerimento usa il nome del comando o il testo del precedente `title`. Anche Cerca lo mostra quando resta visibile la sola icona. I comandi Disabled restano inattivi. La landing conserva i propri attributi nativi.
+
+Esegui `node scripts/check-studio-tooltips.mjs <percorso-playwright>` alle stesse larghezze e nei due temi. Controlla il passaggio da Mostra password a Nascondi password, i quattro comandi Disabled di Action Button e il ritorno del focus alla chiusura di Cerca. Verifica anche i sei punti isolati in Status Dot, ciascuno con il nome del proprio stato e senza `title`.
+
 ## Collapse
 
 Apri `#componenti/collapse` tra Tooltip e Misura. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La ricerca comprende la pagina, i sei esempi e Buone pratiche.

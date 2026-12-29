@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type FormEvent, type ReactEle
 import { flushSync } from 'react-dom'
 import { Angry, Frown, Laugh, Smile } from 'lucide-react'
 import { Button } from './Button'
+import { ControlHint } from './ControlHint'
 import { Select, type SelectOption } from './Select'
 import { Textarea } from './Textarea'
 import { rebound } from './elastic-choice'
@@ -85,14 +86,14 @@ export function Feedback({
       <span id={id + '-prompt'}>{prompt}</span>
       <div role="radiogroup" aria-labelledby={id + '-prompt'} className="feedback-ratings elastic-choice">
         {ratings.map(([value, name, Face]) =>
-          <label key={value} title={name}>
+          <ControlHint key={value}><label title={name}>
             <input type="radio" name={id} value={value} aria-label={name} checked={rating === value}
               disabled={sending} onChange={event => {
                 setRating(value)
                 rebound(event.currentTarget.nextElementSibling as HTMLElement)
               }} />
             <span className="elastic-indicator"><Face aria-hidden="true" /></span>
-          </label>)}
+          </label></ControlHint>)}
       </div>
     </div>
     {hasTopics && <Select label="Argomento" options={topics} required surface={surface} disabled={sending}
