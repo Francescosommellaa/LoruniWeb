@@ -223,6 +223,12 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 - Il 28 dicembre 2026 il titolare ha confermato il blocco del singolo comando mentre mostra la spunta. Conserva nome e focus. Riattiva il comando quando termina la conferma, che nello Studio dura 900 ms. I comandi senza conferma restano ripetibili.
 - In Loading il titolare ha scelto uno shaker da cocktail. Occupa lo stesso spazio dell’icona della taglia corrente e usa il colore del testo. Resta decorativo e il pulsante conserva il proprio nome.
 
+## Split Button
+
+29 dicembre 2026 · Usa [SplitButton](src/components/SplitButton.tsx) per un comando frequente con una o più alternative correlate, fino a quattro. I due Button sono fratelli. Il primo esegue il comando, il secondo apre Sospesa su tutto il gruppo. La prima voce ripete automaticamente etichetta e azione. Le alternative non cambiano il comando principale. Per azioni indipendenti usa Dots Menu.
+
+Mantieni Primary e Secondary nelle tre taglie di Button, il minimo touch e i raggi esterni. Il divisore interno resta fermo. Con `iconOnly` usa `label` come nome accessibile e `menuButtonLabel` per descrivere separatamente le opzioni. Con `disabled` disabilita entrambi. Il menu condivide i pulsanti Ghost, i tasti e il ritorno del focus con Dots Menu.
+
 ## Action Button
 
 29 dicembre 2026 · Per aumentare o diminuire una quantità usa `action="increment"` e `action="decrement"`. Indica la quantità nel nome accessibile e collega il valore con `aria-controls`. Il pulsante passa +1 o −1 a `onStep`. La quantità, il passo effettivo e i limiti restano nel controllo che gestisce il valore. Blocca solo la direzione non disponibile. La ripetizione su pressione prolungata è facoltativa.

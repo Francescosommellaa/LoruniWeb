@@ -172,6 +172,10 @@ Durante Loading si muove soltanto lo shaker da cocktail. Due scosse diagonali co
 
 Nello Studio la spunta conferma la registrazione di una prova locale o la copia riuscita del codice. Il semplice confronto delle taglie non mostra spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 
+### Split Button
+
+29 dicembre 2026 · Ogni metà conserva l’Onda di Button e il proprio focus. Il prefisso segue Button, la freccia verso il basso usa anticipo e inversione di Chevron. Sospesa condivide con Dots Menu il movimento delle voci. L’apertura parte dalla larghezza dei due comandi insieme, sul bordo scelto, anche verso l’alto quando manca spazio. Con movimento ridotto applica subito rotazione e stato finale, anche durante il gesto.
+
 ### Action Button
 
 29 dicembre 2026 · Per i passi numerici riusa la pressione e l’assestamento elastico di Number Input, anche nei comandi autonomi. Al passaggio si estende il tratto verticale del più o quello orizzontale del meno. Al rilascio il più sale, il meno scende e il segno torna al centro. Un solo gesto per pressione prolungata, senza muovere il pulsante. In movimento ridotto il valore cambia senza spostamenti né rimbalzi.
