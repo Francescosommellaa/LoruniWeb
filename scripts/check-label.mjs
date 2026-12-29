@@ -98,7 +98,18 @@ async function check(width, height) {
       const label = labels.nth(i)
       assert.ok(await control.evaluate(n => n.labels.length === 1 && n.labels[0].control === n &&
         n.id && n.labels[0].htmlFor === n.id && n.getBoundingClientRect().height === 48))
-      await activate(label)
+      if (i === 3) {
+        // Playwright's locator activation waits for the associated input to become enabled.
+        await label.evaluate(n => n.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        const [x, y] = await label.evaluate(n => {
+          const box = n.getBoundingClientRect()
+          const point = [box.left + box.width / 2, box.top + box.height / 2]
+          if (document.elementFromPoint(...point) !== n) throw Error('Etichetta coperta')
+          return point
+        })
+        if (touch) await page.touchscreen.tap(x, y)
+        else await page.mouse.click(x, y)
+      } else await activate(label)
       assert.equal(await focused(control), i !== 3)
       assert.equal(await label.evaluate(n => n.matches(':focus') || n.getAnimations().length > 0), false)
     }
