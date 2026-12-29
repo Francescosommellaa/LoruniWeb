@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -45,6 +46,7 @@ try {
     ['select', 'Lingua'], ['text-input', 'Disabilitato'], ['textarea', 'Disabilitato']]) {
     await page.goto('http://127.0.0.1:4287/#componenti/' + route)
     for (const surface of ['chiaro', 'scuro']) {
+      await setTheme(page, surface)
       const area = page.getByRole('region', { name: 'Fondo ' + surface })
       const field = area.getByRole(['text-input', 'textarea'].includes(route) ? 'textbox' : 'combobox', { name: label, exact: true })
       await field.waitFor()
@@ -66,8 +68,7 @@ try {
     await page.evaluate(() => document.fonts.ready)
     await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
     for (const theme of ['light', 'dark']) {
-      if (route === 'button') await page.getByRole('radiogroup', { name: 'Fondo di varianti e stati' })
-        .getByRole('radio', { name: theme === 'light' ? 'Chiaro' : 'Scuro' }).check()
+      await setTheme(page, theme)
       const root = route === 'button' ? '.button-states' : '.disabled-pair'
       const area = page.locator(root + '[data-surface=' + theme + '] [data-example=disabled]')
       const targets = area.locator('label:visible, button:visible, .range-hit, .slider-axis > input')

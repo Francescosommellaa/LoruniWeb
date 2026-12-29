@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+import { setTheme } from './studio-theme.mjs'
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4399, strictPort: true }, logLevel: 'error' })
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  for (const [width, height] of [[1440, 960], [390, 844], [320, 640]]) {
+    const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 700 })
+    page.setDefaultTimeout(4000)
+    await page.goto('http://127.0.0.1:4399/#componenti/button')
+    const open = page.locator('header').getByRole('button', { name: 'Cerca', exact: true })
+    assert.equal(await open.count(), 1)
+    assert.equal(await page.locator('.button-index').count(), 0)
+    const panel = page.getByRole('dialog', { name: 'Cerca nello Studio' })
+    const links = panel.getByRole('link')
+    const field = panel.getByRole('searchbox')
+    const focus = el => el.evaluate(node => node === document.activeElement)
+    const requests = []
+    const assets = await page.evaluate(() => Array.from(document.querySelectorAll('link[rel=icon]'), el => el.href))
+    page.on('request', r => requests.push({ url: r.url(), method: r.method(), type: r.resourceType() }))
+    for (const mode of ['light', 'dark']) {
+      await setTheme(page, mode)
+      if (width < 700) await open.tap()
+      else await open.click()
+      assert.ok(await focus(field))
+      assert.equal(await links.count(), 42)
+      assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().bottom <= innerHeight))
+      await field.fill('<img src=x onerror=alert(1)>')
+      assert.equal(await links.count(), 0)
+      assert.ok(await panel.getByText('Nessun risultato').isVisible())
+      assert.equal(await panel.locator('img').count(), 0)
+      await field.fill('Button load')
+      assert.equal(await links.count(), 1)
+      await page.keyboard.press('Escape')
+      assert.ok(await panel.isHidden())
+      assert.ok(await focus(open))
+      await page.keyboard.press('Control+k')
+      assert.ok(await focus(field))
+      assert.equal(await field.inputValue(), '')
+      await field.fill('button')
+      await page.keyboard.press('ArrowDown')
+      assert.ok(await focus(links.first()))
+      await page.keyboard.press('ArrowDown')
+      assert.ok(await focus(links.nth(1)))
+      await page.keyboard.press('ArrowUp')
+      assert.ok(await focus(links.first()))
+      await page.keyboard.press('Escape')
+      await open.click()
+      await field.fill('button load')
+      if (width < 700) await links.first().tap()
+      else await page.keyboard.press('Enter')
+      await page.waitForURL('**/#componenti/button/loading')
+      assert.ok(await panel.isHidden())
+      assert.ok(await focus(page.locator('h2[id="componenti/button/loading"]')))
+    }
+    for (const { url, method, type } of requests) {
+      const asset = new URL(url)
+      assert.equal(asset.origin, 'http://127.0.0.1:4399')
+      assert.equal(method, 'GET')
+      if (assets.includes(url)) assert.ok(type === 'other' || type === 'image')
+      else {
+        assert.ok(type === 'image' || type === 'font')
+        assert.equal(asset.search, '')
+        assert.match(asset.pathname, /^\/(?:assets\/cursor-[\w-]+\.svg|brand\/wordmark-(?:ink|paper)\.svg|fonts\/[\w-]+\.ttf)$/)
+      }
+    }
+    console.log(width, 'ricerca, focus, tastiera, navigazione e filtraggio locale OK')
+    await page.close()
+  }
+} finally {
+  await browser.close()
+  await server.close()
+}

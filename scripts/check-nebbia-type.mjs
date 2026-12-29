@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Build the site and Studio first. Pass Playwright and optionally the published Studio URL.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -95,6 +96,7 @@ try {
   const samples = page.locator('.nebbia-study p')
   assert.equal(await samples.count(), 2)
   for (const sample of await samples.all()) {
+    await setTheme(page, await sample.evaluate(el => el.previousElementSibling ? 'dark' : 'light'))
     await checkFront(sample, false)
     await checkFront(sample, true)
   }
@@ -107,6 +109,7 @@ try {
       const peaks = []
       for (const sample of await samples.all()) {
         const dark = peaks.length === 1
+        await setTheme(page, dark ? 'dark' : 'light')
         const rects = await selectText(sample)
         assert.ok(rects.length >= 2 && rects.every((r, i) => !i || rects[i - 1].bottom <= r.top))
         const type = await sample.evaluate(el => {

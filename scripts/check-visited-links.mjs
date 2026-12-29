@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Run after building both sites. The optional final argument is the Studio origin.
 import assert from 'node:assert/strict'
 import { animationURL, closeProfile, colorsURL, earth, earthOnDark, freshPage, inkPixels, localReferences, nativeVisit, vermilion } from './link-browser.mjs'
@@ -46,11 +47,14 @@ try {
     await settle(page)
     const links = page.locator('.scia-study a')
     const first = links.first(), second = links.last()
-    const light = await state(first), dark = await state(second)
+    const light = await state(first)
+    await setTheme(page, 'dark')
+    const dark = await state(second)
     assert.equal(light.description, null)
     assert.equal(dark.description, null)
-    assert.equal(await inkPixels(first, earth), 0)
     assert.equal(await inkPixels(second, earthOnDark), 0)
+    await setTheme(page, 'light')
+    assert.equal(await inkPixels(first, earth), 0)
     if (!mobile) {
       await first.hover()
       await first.focus()
@@ -62,7 +66,9 @@ try {
     await page.waitForURL(colorsURL)
     await page.goBack()
     await settle(page)
+    await setTheme(page, 'light')
     await visited(first, light, earth)
+    await setTheme(page, 'dark')
     assert.deepEqual(await state(second), dark)
     assert.equal(await inkPixels(second, earthOnDark), 0)
     await second.focus()
@@ -70,7 +76,9 @@ try {
     await page.waitForURL(animationURL)
     await page.goBack()
     await settle(page)
+    await setTheme(page, 'light')
     await visited(first, light, earth)
+    await setTheme(page, 'dark')
     await visited(second, dark, earthOnDark)
     assert.equal(await page.locator('[aria-current][data-visited]').count(), 0)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))

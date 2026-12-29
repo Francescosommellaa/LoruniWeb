@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -95,6 +96,8 @@ async function check(width, height) {
   await press('Escape')
   await settle()
   for (const name of ['Fondo chiaro', 'Fondo scuro']) {
+    if (/scuro|dark/.test(name)) await freshExample(page)
+    await setTheme(page, name)
     const panel = page.getByRole('region', { name })
     const field = label => panel.getByRole('combobox', { name: label, exact: true })
     const menu = panel.getByRole('listbox')

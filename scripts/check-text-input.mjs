@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Run after studio:build. The optional third argument selects the deployed Studio.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -35,6 +36,7 @@ try {
     const requests = []
     page.on('request', r => { if (['fetch', 'xhr', 'document', 'ping'].includes(r.resourceType())) requests.push(r.resourceType()) })
     for (const name of ['Fondo chiaro', 'Fondo scuro']) {
+      await setTheme(page, name)
       const area = page.getByRole('region', { name })
       const input = label => area.getByLabel(label, { exact: true })
       const text = input('Nome'), email = input('Email'), password = input('Password')

@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -106,6 +107,8 @@ async function check(width, height, surface) {
   await page.goto('http://127.0.0.1:4296/#componenti/file-upload')
   await page.getByRole('heading', { name: 'File Upload', exact: true }).waitFor()
   await page.evaluate(() => document.fonts.ready)
+  await setTheme(page, surface)
+  await page.locator('header img').evaluate(el => el.decode())
   page.on('request', r => requests.push({ method: r.method(), type: r.resourceType(), url: r.url() }))
   const demo = page.getByRole('region', { name: 'Fondo ' + surface })
   const control = mode => demo.locator('[data-upload="' + mode + '"]').first()

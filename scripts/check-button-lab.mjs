@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // After the Studio build, pass Playwright's path and optionally the published Studio URL.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -31,28 +32,33 @@ async function check(width, height) {
     'Loading', 'Larghezza completa', 'Varianti e stati',
   ])
   assert.equal(await examples.first().locator('h2').innerText(), 'Dimensioni')
-  assert.equal(await guide.locator('.radio-group .loruni-radio input:visible').count(), 2)
+  assert.equal(await guide.locator('.radio-group .loruni-radio input:visible').count(), 0)
   const color = el => getComputedStyle(el).backgroundColor
   const paper = await page.locator('body').evaluate(color)
   const ink = await page.locator('body').evaluate(el => getComputedStyle(el).color)
   assert.equal(await page.locator('.button-states button').count(), 28)
   assert.equal(await page.getByRole('heading', { name: 'Disponibile e Disabled' }).count(), 0)
   const matrix = page.locator('.button-states')
-  const switcher = page.getByRole('radiogroup', { name: 'Fondo di varianti e stati' })
+  const switcher = page.locator('header').getByRole('switch', { name: 'Fondo scuro' })
   const result = matrix.locator('output')
   const button = matrix.locator('[data-variant=primary][data-sample=default]')
   assert.ok(await switcher.isVisible())
-  await switcher.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  await page.waitForFunction(() => document.querySelector('header').getBoundingClientRect().top < -1)
+  await page.evaluate(() => scrollBy(0, -8))
+  await page.waitForFunction(() => document.querySelector('header').getBoundingClientRect().top === 0)
   const position = await page.evaluate(() => scrollY)
   const box = await button.boundingBox()
   if (touch) await button.tap()
   else await button.press('Enter')
-  for (const [label, surface] of [['Chiaro', 'light'], ['Scuro', 'dark']]) {
-    const option = switcher.getByRole('radio', { name: label })
-    if (touch) await option.tap()
-    else if (surface === 'dark') await switcher.getByRole('radio', { name: 'Chiaro' }).press('ArrowRight')
-    assert.ok(await option.isChecked())
-    if (surface === 'dark') assert.ok(await option.evaluate(el => document.activeElement === el))
+  for (const surface of ['light', 'dark']) {
+    if (surface === 'dark') {
+      if (touch) await switcher.tap()
+      else await switcher.press('Space')
+      await page.waitForFunction(() => document.documentElement.dataset.surface === 'dark')
+      assert.ok(await switcher.evaluate(el => document.activeElement === el))
+    }
+    assert.equal(await switcher.isChecked(), surface === 'dark')
     assert.equal(await page.evaluate(() => scrollY), position)
     assert.equal(await matrix.getAttribute('data-surface'), surface)
     assert.equal(await matrix.evaluate(color), surface === 'light' ? paper : ink)
@@ -83,7 +89,7 @@ async function check(width, height) {
   await button.click()
   const recorded = await result.innerText()
   assert.match(recorded, /Primary · Default/)
-  await switcher.getByRole('radio', { name: 'Chiaro' }).check()
+  await setTheme(page, 'light')
   assert.equal(await matrix.evaluate(color), paper)
   assert.equal(await result.innerText(), recorded)
   const docs = page.locator('article details')
@@ -111,7 +117,7 @@ async function check(width, height) {
     assert.ok(await code.isHidden())
   }
   assert.equal(await result.innerText(), recorded)
-  assert.ok(await switcher.getByRole('radio', { name: 'Chiaro' }).isChecked())
+  assert.ok(!await switcher.isChecked())
   assert.deepEqual(errors, [])
   await page.close()
   console.log(width, 'px · esempi senza configuratore, fondi, stati e codice OK')

@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
 import { paint, ratio } from './disabled-contrast.mjs'
@@ -46,9 +47,8 @@ async function check(width, height) {
   const states = page.locator('.link-states a')
   await examples.first().waitFor()
   assert.deepEqual((await paint(examples.first())).ink, themes[0].rest)
-  const surface = page.getByRole('switch', { name: 'Fondo scuro' })
   for (const { dark, rest, action, disabled } of themes) {
-    await surface.setChecked(dark)
+    await setTheme(page, dark ? 'dark' : 'light')
     for (const start of [false, true]) {
       await page.getByLabel('Icona a sinistra').setChecked(start)
       for (const line of [false, true]) {
@@ -91,7 +91,7 @@ async function check(width, height) {
   await states.first().waitFor()
   await page.evaluate(() => document.fonts.ready)
   for (const { dark, rest, action, visited } of themes) {
-    await surface.setChecked(dark)
+    await setTheme(page, dark ? 'dark' : 'light')
     await page.mouse.move(0, 0)
     for (const [i, ink] of [rest, action, action, rest, visited].entries()) {
       const link = states.nth(i)

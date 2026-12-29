@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,8 +19,7 @@ const comparisons = {
 async function compare(page, route, touch, palette) {
   const selector = 'input:not([type=hidden], [type=file]), textarea, .select-trigger, .loruni-button'
   for (const theme of ['light', 'dark']) {
-    if (route === 'button') await page.getByRole('radiogroup', { name: 'Fondo di varianti e stati' })
-      .getByRole('radio', { name: theme === 'light' ? 'Chiaro' : 'Scuro' }).check()
+    await setTheme(page, theme)
     const root = route === 'button' ? '.button-states' : '.disabled-pair'
     const pair = page.locator(root + '[data-surface=' + theme + ']')
     const on = pair.locator('[data-example=available]')
@@ -138,6 +138,7 @@ async function check(width, height) {
     scuro: { fill: [87, 87, 90], disk: [211, 211, 211], label: [149, 149, 151], minimum: 2.30 },
   }
   for (const surface of ['chiaro', 'scuro']) {
+    await setTheme(page, surface)
     const area = page.getByRole('region', { name: 'Fondo ' + surface })
     const box = name => area.getByRole('checkbox', { name, exact: true })
     for (const [name, available, mark] of [
@@ -162,6 +163,7 @@ async function check(width, height) {
   }
   await visit('switch')
   for (const surface of ['chiaro', 'scuro']) {
+    await setTheme(page, surface)
     const area = page.getByRole('region', { name: 'Fondo ' + surface })
     const toggle = name => area.getByRole('switch', { name, exact: true })
     const reference = tracks[surface]
@@ -202,6 +204,7 @@ async function check(width, height) {
   for (const route of ['slider', 'range-slider']) {
     await visit(route)
     for (const surface of ['chiaro', 'scuro']) {
+      await setTheme(page, surface)
       const area = page.getByRole('region', { name: 'Fondo ' + surface })
       const off = area.locator('.loruni-slider:has(input:disabled)').first()
       const on = area.locator('.loruni-slider:has(input:enabled)').first()
@@ -236,6 +239,7 @@ async function check(width, height) {
   ]) {
     await visit(route)
     for (const surface of ['chiaro', 'scuro']) {
+      await setTheme(page, surface)
       const area = page.getByRole('region', { name: 'Fondo ' + surface })
       const control = name => area.getByRole(option ? 'combobox' : 'textbox', { name, exact: true })
       const off = control(disabled)
@@ -288,6 +292,7 @@ async function check(width, height) {
     assert.notDeepEqual(await paint(state('loading')), disabled)
   }
   await visit('cursor')
+  await setTheme(page, 'dark')
   const dark = await paint(page.locator('[data-preview="disabled"] button:disabled'))
   assert.ok(ratio(dark.ink, dark.fill) >= 4.5)
   assert.deepEqual(errors, [])

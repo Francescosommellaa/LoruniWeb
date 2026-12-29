@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Build both targets first. Optionally point the Studio checks at the deployed version.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -85,6 +86,7 @@ try {
     assert.deepEqual(end, base.map((rgb, i) => i === 10 || i === 11 ? [231, 69, 29] : rgb))
     assert.deepEqual(await button.boundingBox(), before)
     assert.deepEqual(await documentBox(button), position)
+    await setTheme(page, 'dark')
     await page.keyboard.press('Tab')
     await freeze(field)
     assert.deepEqual(await ring(field), expected)

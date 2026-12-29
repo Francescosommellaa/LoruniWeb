@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,6 +19,7 @@ async function check(width, height, surface) {
   page.on('request', r => { if (r.method() !== 'GET' || r.isNavigationRequest() && !r.url().endsWith('/')) errors.push(r.method()) })
   page.setDefaultTimeout(5000)
   await page.goto('http://127.0.0.1:4293/#componenti/checkbox')
+  await setTheme(page, surface)
   const demo = page.getByRole('region', { name: 'Fondo ' + surface })
   const box = name => demo.getByRole('checkbox', { name, exact: true })
   const click = node => touch ? node.tap() : node.click()

@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -68,7 +69,7 @@ try {
     await settled(button, name)
   }
   for (const surface of ['Chiaro', 'Scuro']) {
-    await page.getByRole('radio', { name: surface }).check()
+    await setTheme(page, surface)
     for (const name of ['loading', 'disabled']) {
       const group = page.locator('.button-states [data-sample=' + name + ']')
       assert.equal(await group.count(), 4)

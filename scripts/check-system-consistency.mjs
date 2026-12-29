@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 // After pnpm studio:deploy. Keep the same frames and viewports for both revisions.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -60,6 +61,8 @@ async function check(width, height) {
     expect(!mismatches.length, route + ' icone misurate/attese ' + [...new Set(mismatches)].join(', '))
 
     for (const surface of surfaces) {
+      if (route === 'checkbox' && surface === 'dark') await freshExample(page)
+      await setTheme(page, surface)
       const area = demo(surface)
       if (route === 'checkbox') {
         const form = area.locator('form')
@@ -97,8 +100,6 @@ async function check(width, height) {
       }
       if (touch) continue
       if (route === 'button' && surface === 'dark') {
-        await page.getByRole('radiogroup', { name: 'Fondo di varianti e stati' })
-          .getByRole('radio', { name: 'Scuro' }).check()
         for (const variant of ['ghost', 'outline']) {
           const key = page.locator('.button-states[data-surface=dark] [data-example=available] [data-variant=' + variant + ']')
           const ink = () => key.evaluate(el => getComputedStyle(el).color)

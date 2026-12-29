@@ -10,7 +10,7 @@ const chrome = process.env.CHROME_BIN || ({
   darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
 })[process.platform] || 'google-chrome'
 
-function inspect() {
+async function inspect() {
   const parent = 'a,button,summary,[role=button],[role=link]'
   const child = parent + ',input,select,textarea,details,label,iframe,[controls],[tabindex],[contenteditable],[role=switch],[role=checkbox],[role=menuitem]'
   const disabled = 'a:is(.loruni-link,.navigation-link)[role=link][aria-disabled=true]' +
@@ -56,11 +56,11 @@ function inspect() {
       if (a.target === '_blank') require(a.relList.contains('noopener') && !a.relList.contains('opener'), 'rel')
     }
     if (document.querySelector('.site-footer')) count('.footer-links a.navigation-link .scia[data-underlined]', 2)
-    if (location.hash === '#componenti/banner') count('.banner-actions a.navigation-link .scia[data-underlined]', 4)
+
     if (location.hash === '#componenti/button') {
       count('.button-size-reference.navigation-link .scia[data-underlined]', 1)
       count('article :is(.button-lab, .button-settings, select, [role=combobox])', 0)
-      count('article .radio-group .loruni-radio input[type=radio]', 2)
+      count('article .radio-group .loruni-radio input[type=radio]', 0)
       count('article .component-example details pre code[data-language=tsx]', 8)
       count('article .component-example details pre code[data-language=css]', 0)
       count('.button-disabled-sizes button:disabled', 3)
@@ -94,6 +94,7 @@ function inspect() {
       count('.legal-body button.legal-preferences', 1)
     } else {
       count('header nav a[aria-current=page]', 1)
+      count('header input[role=switch]', 1)
       count('main article h1', 1)
       if (['#componenti/link', '#componenti/navigation-link', '#componenti/button'].includes(location.hash)) {
         const article = document.querySelector('article').innerText
@@ -103,9 +104,17 @@ function inspect() {
       }
       if (location.hash === '#componenti/navigation-link') count('.navigation-preview nav [aria-current=page]', 2)
       if (location.hash === '#componenti/link') count('.link-states a[data-sample=visited]', 1)
-      for (const [slug, n] of [['link', 5], ['navigation-link', 10]]) {
+      for (const [slug, n] of [['link', 5], ['navigation-link', 10], ['banner', 2]]) {
         if (location.hash !== '#componenti/' + slug) continue
         for (const surface of ['light', 'dark']) {
+          if (surface === 'dark') {
+            document.querySelector('header input[role=switch]').click()
+            await new Promise(resolve => setTimeout(resolve, 750))
+          }
+          if (slug === 'banner') {
+            count('.disabled-pair[data-surface=' + surface + '] .banner-actions a.navigation-link .scia[data-underlined]', n)
+            continue
+          }
           const pair = '.disabled-pair[data-surface=' + surface + '] '
           count(pair + '[data-example=disabled] ' + disabled, n)
           count(pair + '[data-example=available] a[href]', n)

@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4389, strictPort: true }, logLevel: 'error' })
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  for (const [width, height] of [[1440, 960], [390, 844], [320, 640]]) {
+    const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 700 })
+    const errors = []
+    page.on('pageerror', e => errors.push(e.message))
+    await page.goto('http://127.0.0.1:4389/#componenti/text-input')
+    const toggle = page.locator('header').getByRole('switch', { name: 'Fondo scuro' })
+    assert.equal(await toggle.count(), 1, 'Un solo Switch nella testata')
+    assert.ok(await toggle.isVisible())
+    const name = page.getByRole('textbox', { name: 'Nome', exact: true })
+    await name.fill('Aurora')
+    await toggle.focus()
+    const position = await page.evaluate(() => scrollY)
+    await toggle.press('Space')
+    await page.waitForFunction(() => document.getAnimations().some(a => a.animationName === 'theme-smoke'))
+    assert.ok(await toggle.evaluate(el => el.checked && el === document.activeElement))
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const moving = () => page.evaluate(() => document.getAnimations().some(a => a.animationName?.startsWith('theme-')))
+    assert.equal(await moving(), false)
+    assert.equal(await name.inputValue(), 'Aurora')
+    assert.equal(await page.evaluate(() => scrollY), position)
+    const background = () => page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor)
+    const dark = 'rgb(29, 29, 33)'
+    assert.equal(await background(), dark)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    assert.equal(await moving(), false)
+    const change = () => width < 700 ? toggle.tap() : toggle.click()
+    await change()
+    await change()
+    await page.waitForTimeout(800)
+    assert.ok(await toggle.isChecked())
+    assert.equal(await background(), dark)
+    assert.equal(await name.inputValue(), 'Aurora')
+    await page.locator('header nav a[href="#componenti"]').click()
+    const routes = await page.locator('.index-group a').evaluateAll(nodes => nodes.map(n => n.hash))
+    assert.ok(routes.length >= 22)
+    await page.locator('header nav a[href="#panoramica"]').click()
+    routes.push(...await page.locator('.gallery a').evaluateAll(nodes => nodes.map(n => n.hash)), '#panoramica', '#componenti')
+    assert.ok(routes.length >= 33)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    for (const surface of ['dark', 'light']) {
+      if (surface === 'light') await change()
+      for (const route of routes) {
+        await page.evaluate(hash => { location.hash = hash }, route)
+        await page.waitForTimeout(70)
+        assert.equal(await background(), surface === 'dark' ? dark : 'rgb(250, 250, 250)', route)
+        assert.ok(await page.locator('header img').getAttribute('src').then(src => src.includes(surface === 'dark' ? 'wordmark-paper' : 'wordmark-ink')))
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' ' + width)
+        for (const selector of ['.input-examples', '.disabled-pair', '.brace-frame', '.button-states']) {
+          const samples = page.locator(selector)
+          if (await samples.count()) {
+            assert.equal(await samples.count(), 1, route)
+            assert.equal(await samples.getAttribute('data-surface'), surface, route)
+          }
+        }
+        assert.equal(await page.locator('.loruni-field:not([data-surface=' + surface + '])').count(), 0, route)
+      }
+    }
+    assert.deepEqual(errors, [])
+    console.log(width, routes.length, 'viste, due temi, inversione, focus e movimento ridotto OK')
+    await page.close()
+  }
+} finally {
+  await browser.close()
+  await server.close()
+}

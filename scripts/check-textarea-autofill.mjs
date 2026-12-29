@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Chrome can keep the original row count on :autofill even with field-sizing: content.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -13,6 +14,7 @@ try {
   for (const surface of ['light', 'dark']) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
     await page.goto(base + '#componenti/textarea')
+    await setTheme(page, surface)
     const area = '.input-examples[data-surface="' + surface + '"]'
     const selector = area + ' textarea[autocomplete="street-address"]'
     const field = page.locator(selector)

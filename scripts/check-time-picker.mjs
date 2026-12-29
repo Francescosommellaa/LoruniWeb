@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,6 +19,7 @@ async function check(width, height, surface) {
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
   await page.goto(url)
+  await setTheme(page, surface)
   const area = page.locator('.input-examples[data-surface=' + surface + ']')
   const form = area.locator('form').first()
   const field = form.getByRole('combobox')
@@ -137,6 +139,7 @@ async function interactions(surface) {
   const popup = area.getByRole('dialog')
   const cell = key => popup.locator('[data-time="' + key + '"]')
   await page.goto(url)
+  await setTheme(page, surface)
   await field.waitFor()
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(330)

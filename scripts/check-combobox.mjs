@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,6 +19,7 @@ async function check(width, height, surface) {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.setDefaultTimeout(5000)
   await page.goto(url + '#componenti/combobox')
+  await setTheme(page, surface)
   const demo = page.getByRole('region', { name: 'Fondo ' + surface })
   const field = name => demo.getByRole('combobox', { name, exact: true })
   const prodotto = field('Prodotto')
@@ -264,7 +266,9 @@ async function checkSurface() {
     await page.locator('.input-examples').first().waitFor()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(320)
-    for (const demo of await page.locator('.input-examples').all()) {
+    for (const surface of ['light', 'dark']) {
+      await setTheme(page, surface)
+      const demo = page.locator('.input-examples')
       const field = demo.getByRole('combobox', { name: 'Prodotto' })
       await field.fill('am')
       const ghost = demo.locator('.combobox-suggestion')

@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -17,6 +18,7 @@ async function check(width, height, surface) {
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', event => { if (event.type() === 'error') errors.push(event.text()) })
   await page.goto('http://127.0.0.1:4295/#componenti/date-picker')
+  await setTheme(page, surface)
   const demo = page.locator('.input-examples[data-surface=' + surface + ']')
   const form = demo.locator('form')
   const input = form.getByRole('combobox')
@@ -109,6 +111,7 @@ async function appearance(surface) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
   page.setDefaultTimeout(4000)
   await page.goto('http://127.0.0.1:4295/#componenti/date-picker')
+  await setTheme(page, surface)
   const demo = page.locator('.input-examples[data-surface=' + surface + ']')
   const field = demo.getByLabel('Data archiviata', { exact: true })
   await field.waitFor()

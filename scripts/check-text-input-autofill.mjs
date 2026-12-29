@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Exercise Chrome's native autofill with a synthetic address in a fresh context.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -13,6 +14,7 @@ try {
   for (const surface of ['light', 'dark']) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
     await page.goto(base + '#componenti/text-input')
+    await setTheme(page, surface)
     const selector = '.input-examples[data-surface="' + surface + '"]'
     const area = page.locator(selector)
     const name = area.locator('input[autocomplete="given-name"]')

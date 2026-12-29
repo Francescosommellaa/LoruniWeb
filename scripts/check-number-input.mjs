@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -21,6 +22,8 @@ try {
     await page.getByRole('heading', { name: 'Number Input', exact: true }).waitFor()
     await page.evaluate(() => document.fonts.ready)
     for (const surface of ['chiaro', 'scuro']) {
+      if (/scuro|dark/.test(surface)) await freshExample(page)
+      await setTheme(page, surface)
       const area = page.getByRole('region', { name: 'Fondo ' + surface })
       const field = name => area.getByRole('spinbutton', { name, exact: true })
       const button = name => area.getByRole('button', { name, exact: true })

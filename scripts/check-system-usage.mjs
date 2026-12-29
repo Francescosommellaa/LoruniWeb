@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Run after both builds, passing the installed Playwright module as the first argument.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -76,6 +77,7 @@ try {
     }
     assert.equal(await page.locator('.link-preview [aria-disabled=true]:not([href])').count(), 3)
     await open('fondamenti/movimento')
+    await setTheme(page, 'dark')
     await page.getByRole('button', { name: 'Vai al campo' }).click()
     const field = page.getByLabel('Nota di degustazione')
     await visible(field, '.loruni-field[data-surface=dark] .text-input')

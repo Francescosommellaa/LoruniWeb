@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -24,6 +25,7 @@ async function verify(width, height, surface, theme) {
   const action = target => touch ? target.tap() : target.click()
   const day = date => popup.locator('[data-date="' + date + '"]')
   await page.goto(base + '#componenti/date-picker')
+  await setTheme(page, surface)
   await field.waitFor()
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(330)

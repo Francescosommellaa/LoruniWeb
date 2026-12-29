@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -36,6 +37,8 @@ try {
     const surfaces = new Set()
     page.on('request', r => { if (['document', 'xhr', 'fetch', 'ping'].includes(r.resourceType())) errors.push(r.resourceType()) })
     for (const name of ['Fondo chiaro', 'Fondo scuro']) {
+      if (/scuro|dark/.test(name)) await freshExample(page)
+      await setTheme(page, name)
       const area = page.getByRole('region', { name })
       const field = label => area.getByRole('textbox', { name: label, exact: true })
       const text = field('Messaggio'), list = field('Ingredienti'), address = field('Indirizzo')

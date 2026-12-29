@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,6 +19,7 @@ async function check(width, height, surface) {
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   await page.goto('http://127.0.0.1:4396/#componenti/range-slider')
+  await setTheme(page, surface)
   const demo = page.getByRole('region', { name: 'Fondo ' + surface })
   const field = name => demo.getByRole('slider', { name, exact: true })
   const group = name => field(name + ', minimo').locator('xpath=ancestor::div[contains(@class,"loruni-slider")]')

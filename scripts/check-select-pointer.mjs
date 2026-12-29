@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 // Chrome normally runs headless with scrollbars hidden. Check the painted popup.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -108,6 +109,8 @@ try {
   for (const test of [pointer, brace]) {
     for (const name of ['Fondo chiaro', 'Fondo scuro']) {
       await page.goto(url)
+      if (/scuro|dark/.test(name)) await freshExample(page)
+      await setTheme(page, name)
       const panel = page.getByRole('region', { name })
       await panel.waitFor()
       await page.evaluate(() => document.fonts.ready)

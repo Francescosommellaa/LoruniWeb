@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -47,11 +48,15 @@ async function check(width) {
   const guide = page.locator('.button-guide')
   await guide.waitFor()
   await page.evaluate(() => document.fonts.ready)
-  const links = guide.locator('nav a[href^="#componenti/button/"]')
-  assert.equal(await links.count(), 9)
+  assert.equal(await guide.locator('nav a[href^="#componenti/button/"]').count(), 0)
+  const links = page.locator('dialog[open] a[href^="#componenti/button/"]')
   const examples = guide.locator('.component-example')
   const modules = []
-  for (const item of await links.all()) {
+  for (let i = 0; i < 9; i++) {
+    await page.keyboard.press('Control+k')
+    await links.first().waitFor()
+    assert.equal(await links.count(), 9)
+    const item = links.nth(i)
     const href = await item.getAttribute('href')
     const heading = page.locator('h2[id="' + href.slice(1) + '"]')
     await item.press('Enter')
@@ -65,7 +70,7 @@ async function check(width) {
   await guide.locator('h2:focus').waitFor()
   assert.equal(await guide.locator('h2:focus').innerText(), 'Varianti e stati')
   for (const label of ['Chiaro', 'Scuro']) {
-    await page.getByRole('radio', { name: label }).check()
+    await setTheme(page, label)
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       const button = guide.locator('.button-states [data-variant=' + variant + '][data-sample=confirmed]')
       await button.scrollIntoViewIfNeeded()

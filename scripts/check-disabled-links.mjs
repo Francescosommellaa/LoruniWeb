@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -80,6 +81,7 @@ try {
       await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       for (const theme of ['light', 'dark']) {
+        await setTheme(page, theme)
         const pair = page.locator('.disabled-pair[data-surface=' + theme + ']')
         const available = pair.locator('[data-example=available] a[href]')
         const disabled = pair.locator('[data-example=disabled] a')
@@ -121,6 +123,7 @@ try {
         console.log(width, slug, theme, 'minimi testo, inchiostri, fondi',
           ...[legibility, inks, fills].map(list => list.length ? Math.min(...list).toFixed(2) : '—'))
       }
+      await setTheme(page, 'light')
       if (slug === 'link') {
         const toggle = page.getByLabel('Disabilita i tre link')
         const samples = page.locator('.link-preview a')

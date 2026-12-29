@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 // After both builds, pass the path to the existing Playwright installation.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -24,15 +25,19 @@ try {
     await page.getByRole('heading', { level: 1, name: 'BackToTop' }).waitFor()
     await page.waitForTimeout(500)
     const regions = page.locator('article [role=region]')
-    assert.equal(await regions.count(), 2)
+    assert.equal(await regions.count(), 1)
     const positions = () => regions.evaluateAll(nodes => [scrollY, ...nodes.map(node => node.scrollTop)])
-    for (const i of [0, 1]) {
-      const region = regions.nth(i)
+    for (const surface of ['light', 'dark']) {
+      if (/scuro|dark/.test(surface)) await freshExample(page)
+      await setTheme(page, surface)
+      const region = regions
+      assert.equal(await region.getAttribute('data-surface'), surface)
+      await region.evaluate(el => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }))
       const button = region.getByRole('button', { name: 'Torna in alto' })
       await region.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
       await page.waitForTimeout(450)
       const before = await positions()
-      assert.ok(before[i + 1] > 0)
+      assert.ok(before[1] > 0)
       const shape = () => button.evaluate(el => {
         const style = getComputedStyle(el, '::after')
         return [parseFloat(style.width), parseFloat(style.height), Number(getComputedStyle(el.querySelector('.button-content')).opacity)]
@@ -47,11 +52,11 @@ try {
       if (touch) await button.tap()
       else await button.click()
       await page.waitForTimeout(110)
-      const middle = (await positions())[i + 1]
-      assert.ok(middle > 0 && middle < before[i + 1], 'risalita graduale')
+      const middle = (await positions())[1]
+      assert.ok(middle > 0 && middle < before[1], 'risalita graduale')
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.waitForTimeout(90)
-      before[i + 1] = 0
+      before[1] = 0
       assert.deepEqual(await positions(), before, 'solo la regione attivata torna in cima')
       assert.ok(await region.evaluate(el => el === document.activeElement))
       await page.keyboard.press('End')
