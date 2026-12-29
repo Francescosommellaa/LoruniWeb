@@ -50,10 +50,10 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
         defaultValue={[-2.5, 5]} step={0.1} formatValue={degrees} showLimits onValueChange={() => setResult('')} />
       <RangeSlider label="Volume" surface={surface} name="volume" defaultValue={[20, 60]} formatValue={percent} disabled />
       <div className="select-actions">
-        <Button type="submit" size="small">Verifica</Button>
+        <Button type="submit" size="small" confirmed={!!result}>Verifica</Button>
         <Button type="reset" variant="secondary" size="small">Ripristina</Button>
       </div>
-      <output>{result}</output>
+      <output className="sr-only">{result}</output>
     </form>
     <div className="slider-extra">
       <h3>Estremi coincidenti</h3>
@@ -82,7 +82,7 @@ export function RangeSliderPage() {
     <DisabledExample sample={RangeSliderSample} />
     <h2>Prova i due cursori</h2>
     <p>Con Tab raggiungi prima il minimo e poi il massimo. Le frecce spostano il cursore attivo di un passo. Home ed End lo portano agli estremi della corsa disponibile. I due cursori possono incontrarsi e mantengono lo stesso ordine.</p>
-    <p>In Intensità confronta la coppia a lato con l’ultima conferma. In Temperatura scegli un intervallo a cavallo dello zero. Verifica mostra i valori del modulo e Ripristina riporta le regolazioni ai valori iniziali. La prova rimane sul dispositivo.</p>
+    <p>In Intensità confronta la coppia a lato con l’ultima conferma. In Temperatura scegli un intervallo a cavallo dello zero. Verifica conferma i valori con una spunta. Ripristina riporta le regolazioni ai valori iniziali. La prova rimane sul dispositivo.</p>
     <h2>Proprietà e stati</h2>
     <dl className="input-reference">
       <dt>Valori</dt>

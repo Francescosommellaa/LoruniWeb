@@ -17,7 +17,7 @@ export function Esempio() {
       <Button loading={attesa} showLabelWhileLoading onClick={() => impostaStato('attesa')}>
         Aggiorna carta
       </Button>
-      <output style={{ flexBasis: '12em', minHeight: '1lh' }}>{attesa ? 'Aggiornamento in corso…' : stato === 'fine' && 'Carta aggiornata'}</output>
+      <output className="sr-only">{attesa ? 'Aggiornamento in corso…' : stato === 'fine' && 'Carta aggiornata'}</output>
     </>
   )
 }

@@ -164,6 +164,8 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 ### Modal
 
+29 dicembre 2026 · Il blocco dello scorrimento conserva la posizione della pagina. Il corpo usa il movimento di Brace. Dopo la chiusura nativa mantieni il pannello nel livello superiore fino all’ultimo fotogramma effettivo di opacità e posizione, anche se una delle due transizioni termina più tardi. Una riapertura immediata annulla la rimozione in corso.
+
 29 dicembre 2026 · Come Sospesa, Modal entra in 270 ms e rientra in 180 ms con `ease-in-out`. Al centro accompagna la dissolvenza con una salita di Spacing 12. Sotto 48 rem parti dal bordo inferiore. Il velo segue l’opacità del dialogo. Il CSS governa entrambi i versi e riparte dal fotogramma visibile. Chiudi subito il dialogo nativo, senza attendere la transizione. Interrompi anche il velo con movimento ridotto o colori forzati. Lascia a Button, Checkbox, Combobox e Toast le rispettive animazioni.
 
 ### Foglio

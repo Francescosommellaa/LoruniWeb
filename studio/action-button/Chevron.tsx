@@ -8,7 +8,6 @@ export function Esempio() {
 
   return <div className="loruni-collapse">
     <div className="action-bar">
-      <span>Luna</span>
       <ActionButton action="chevron" variant="outline" aria-label="Ingredienti di Luna"
         aria-controls={id} expanded={open} onExpandedChange={setOpen} />
     </div>

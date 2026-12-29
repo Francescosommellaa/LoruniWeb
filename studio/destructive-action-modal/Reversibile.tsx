@@ -9,7 +9,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
     <Button variant="outline" aria-haspopup="dialog" onClick={() => impostaStato('aperta')}>
       Nascondi cocktail
     </Button>
-    <output>{stato === 'completata' ? 'Cocktail nascosto.' : ''}</output>
+    <output className="sr-only">{stato === 'completata' ? 'Cocktail nascosto.' : ''}</output>
     <DestructiveActionModal surface={surface} open={stato === 'aperta'}
       title="Nascondi cocktail" verificationPhrase="Alba"
       description="Alba scomparirà dalla carta. Potrai mostrarlo di nuovo in qualsiasi momento."

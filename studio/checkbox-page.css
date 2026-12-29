@@ -16,7 +16,3 @@
 .checkbox-options {
   padding-inline-start: var(--dimensions-spacing-32);
 }
-.checkbox-examples output {
-  min-height: 1lh;
-  font: var(--font-ui-label-m);
-}

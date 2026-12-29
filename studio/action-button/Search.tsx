@@ -19,7 +19,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   }
 
   return <div className="action-bar">
-    <output>{selected}</output>
+    <output className="sr-only">{selected}</output>
     <ActionButton action="dialog" variant="outline" aria-label="Cerca un cocktail" icon={<Search />}
       aria-controls={id} expanded={query !== null} onExpandedChange={open => {
         if (!open) return dialog.current?.close()

@@ -12,7 +12,7 @@ import './radio-button-page.css'
 function Examples({ surface }: { surface: 'light' | 'dark' }) {
   const title = 'radio-' + surface
   const [glass, setGlass] = useState('coppa')
-  const [result, setResult] = useState('')
+  const [confirmed, setConfirmed] = useState(false)
 
   return <section className="input-examples radio-examples" data-surface={surface} aria-labelledby={title}>
     <h2 id={title}>{surface === 'dark' ? 'Fondo scuro' : 'Fondo chiaro'}</h2>
@@ -27,10 +27,10 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
       <RadioButton value="coppa" label="Coppa" />
       <RadioButton value="tumbler" label="Tumbler" />
     </RadioGroup>
-    <form className="select-example" onChange={() => setResult('')} onReset={() => setResult('')}
+    <form className="select-example" onChange={() => setConfirmed(false)} onReset={() => setConfirmed(false)}
       onSubmit={event => {
         event.preventDefault()
-        setResult(String(new FormData(event.currentTarget).get('ghiaccio')))
+        setConfirmed(true)
       }}
       onInvalid={event => {
         event.preventDefault()
@@ -43,10 +43,9 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
         <RadioButton value="senza" label="Senza ghiaccio" description="Servito in un bicchiere freddo." />
       </RadioGroup>
       <div className="select-actions">
-        <Button type="submit" size="small">Verifica</Button>
+        <Button type="submit" size="small" confirmed={confirmed}>Verifica</Button>
         <Button type="reset" variant="secondary" size="small">Ripristina</Button>
       </div>
-      <output>{result && 'Valore nel modulo · ' + result}</output>
     </form>
     <RadioGroup surface={surface} label="Guarnizione" size="large" disabled defaultValue="lime">
       <RadioButton value="lime" label="Lime" />
@@ -74,7 +73,7 @@ export function RadioButtonPage() {
     <DisabledExample sample={RadioButtonSample} />
     <h2>Prova la selezione</h2>
     <p>Usa Tab per entrare nel gruppo e le frecce per cambiare scelta. Spazio seleziona la voce con il focus. Premi di nuovo sulla stessa voce e la selezione rimane.</p>
-    <p>In Ghiaccio premi Verifica a gruppo vuoto. Seleziona Cubetti e premi ↓ per saltare Tritato. Verifica mostra il valore del modulo, Ripristina lo svuota. La prova rimane sul dispositivo.</p>
+    <p>In Ghiaccio premi Verifica a gruppo vuoto. Seleziona Cubetti e premi ↓ per saltare Tritato. Verifica conferma la scelta con una spunta. Ripristina svuota il modulo.</p>
     <h2>Proprietà e stati</h2>
     <dl className="input-reference">
       <dt>RadioButton</dt>

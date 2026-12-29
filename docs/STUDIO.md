@@ -2,6 +2,8 @@
 
 ## Standard obbligatorio per le schede dei componenti
 
+29 dicembre 2026 · Su richiesta del titolare togli i risultati dimostrativi accanto ai comandi in tutte le schede, salvo i filtri. In Modal ritrova la scelta riaprendo il dialogo. Nei moduli usa la spunta di Button dopo la verifica e toglila alla modifica o al ripristino. Conserva gli annunci per i lettori di schermo come in Button. Mantieni visibili etichette, errori, valori necessari ai controlli e contenuti che sono oggetto della demo. Verifica le schede coinvolte con `node scripts/check-demo-results.mjs <percorso-playwright>`.
+
 Dal 29 dicembre 2026 ogni nuova scheda usa [ComponentDocumentation](../studio/ComponentDocumentation.tsx). [Button](../studio/ButtonPage.tsx) è la prima applicazione di riferimento. Le schede esistenti passano allo stesso formato alla migrazione.
 
 1. Registra la scheda una volta in `componentGroups` di [Studio](../studio/Studio.tsx). Il catalogo fornisce nome, percorso e ordine. Scrivi una frase che spieghi quando usare il componente. Usa «Componenti» nella barra per tornare all’indice. Evita frecce di ritorno duplicate e rimandi ai Fondamenti nel corpo della scheda.
@@ -171,6 +173,8 @@ Dopo la build esegui `node scripts/check-destructive-action-modal.mjs <percorso-
 
 ## Modal
 
+29 dicembre 2026 · Con `node scripts/check-modal-stability.mjs <percorso-playwright>` controlla la geometria dello sfondo con le barre visibili a 1440, 768 e 390 px. A 768 px trascina Brace in entrambi i temi e ritarda di due fotogrammi prima l’opacità, poi lo spostamento. L’uscita deve finire senza cancellazioni.
+
 29 dicembre 2026 · Apri [Modal](../studio/ModalPage.tsx) in `#componenti/modal` tra Separatore e Foglio. Il template di Button mostra i dieci casi di [Geist Modal](https://vercel.com/geist/modal) con esempi locali e codice dagli stessi moduli TSX. La ricerca aggiunge dodici destinazioni, comprese scheda e Buone pratiche.
 
 Dopo le due build esegui `node scripts/check-modal.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px sui due temi. Cambia cocktail e torna alla prima scelta. Scorri le note con titolo e azioni fisse. Prova la singola azione, lo sblocco con Checkbox, il riquadro e il clic esterno. Verifica il focus su Annulla, campo e Combobox, la modifica della ricetta sul telefono, la notifica nel dialogo e il ritorno al comando. Controlla le interruzioni, il movimento ridotto, la copia riuscita e negata e la compilazione dei dieci esempi.
@@ -209,7 +213,7 @@ Dopo la build esegui `node scripts/check-misura.mjs <percorso-playwright>` a 144
 
 ## Banner Immersiva
 
-Apri `#componenti/banner`. Modifica titolo, descrizione, icona, taglia e azione. Prova il comando e il collegamento di esempio al programma anche in Disabled. Confronta la chiusura con il cambio esterno di visibilità osservando il conteggio di `onDismiss`. Dopo la build esegui `node scripts/check-banner.mjs <percorso-playwright>`.
+Apri `#componenti/banner`. Modifica titolo, descrizione, icona, taglia e azione. Prova il comando e il collegamento di esempio al programma anche in Disabled. Il conteggio annunciato di `onDismiss` cambia solo con la chiusura dal banner. Dopo la build esegui `node scripts/check-banner.mjs <percorso-playwright>`.
 
 ## Input
 

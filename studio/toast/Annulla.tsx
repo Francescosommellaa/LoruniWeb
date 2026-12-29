@@ -4,7 +4,7 @@ import { Toast } from '../../src/components/Toast'
 
 export function Esempio() {
   const [saved, setSaved] = useState(true)
-  return <>
+  return (
     <Toast duration={8000} trigger={(show, dismiss) => <Button onClick={() => {
       setSaved(!saved)
       if (saved) show()
@@ -13,6 +13,5 @@ export function Esempio() {
       action={{ label: 'Annulla', onClick: () => setSaved(true) }}>
       Luna rimosso dai preferiti
     </Toast>
-    <span>{saved ? 'Luna nei preferiti' : 'Nessun preferito'}</span>
-  </>
+  )
 }

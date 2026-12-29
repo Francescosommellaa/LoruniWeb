@@ -60,7 +60,7 @@ export function BannerPage() {
       <div className="banner-tools">
         <Button className="banner-visibility" ref={toggle} variant="outline"
           onClick={() => setVisible(!visible)}>{visible ? 'Nascondi banner' : 'Mostra banner'}</Button>
-        <output>onDismiss · {count}</output>
+        <output className="sr-only">onDismiss · {count}</output>
       </div>
       <div className="banner-fields">
         <Input surface={surface} label="Titolo" placeholder={initialTitle} size="medium" value={title}

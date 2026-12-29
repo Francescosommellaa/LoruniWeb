@@ -16,7 +16,7 @@ export function Esempio() {
               <div><dt>Foglie di menta</dt><dd>{3 * dosi}</dd></div>
             </dl>
             <div className="dose-actions">
-              <span>{dosi === 1 ? '1 bicchiere' : dosi + ' bicchieri'}</span>
+              <span className="sr-only" role="status">{dosi === 1 ? '1 bicchiere' : dosi + ' bicchieri'}</span>
               <Button size="medium" variant="outline" onClick={() => cambia(dosi % 4 + 1)}>
                 Cambia dosi
               </Button>

@@ -21,7 +21,7 @@
   align-items: center;
   gap: var(--dimensions-spacing-8);
 }
-.dose-comparison dt, .dose-actions > span, .checklist-actions output {
+.dose-comparison dt {
   color: var(--secondary);
 }
 .dose-comparison dd {
@@ -30,7 +30,6 @@
   font-variant-numeric: tabular-nums;
 }
 .dose-actions, .checklist-actions { flex-wrap: wrap; }
-.dose-actions > span, .checklist-actions output { font: var(--font-ui-body-s); }
 .collapse-demo .recipe-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

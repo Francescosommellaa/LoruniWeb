@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { ActionButton } from './ActionButton'
+import { Brace } from './Brace'
 import { Button } from './Button'
 import { Separatore } from './Separatore'
 import '../styles/materials.css'
@@ -14,6 +15,7 @@ export type ModalProps = {
   initialFocus?: RefObject<HTMLElement | null>
   onOpen?: () => void
   inset?: boolean
+  surface?: 'light' | 'dark'
 }
 
 // The native dialog makes the page inert. Wrap Tab at the two ends of the dialog
@@ -33,7 +35,31 @@ function wrapFocus(event: KeyboardEvent<HTMLDialogElement>) {
   }
 }
 
-export function Modal({ trigger, title, children, actions, initialFocus, onOpen, inset }: ModalProps) {
+// A late compositor frame must not be discarded by display:none or top-layer removal.
+// Keep native close/focus synchronous and release only the two discrete transitions.
+function completeExit(dialog: HTMLDialogElement) {
+  const transitions = dialog.getAnimations().filter(a => a instanceof CSSTransition)
+  const visual = transitions.filter(a => a.transitionProperty === 'opacity' || a.transitionProperty === 'transform')
+  // Finishing display first would also cancel a pending overlay transition.
+  const removal = transitions.filter(a => a.transitionProperty === 'overlay')
+  const display = transitions.find(a => a.transitionProperty === 'display')
+  if (display) removal.push(display)
+  if (!visual.length || !removal.length) return
+
+  for (const animation of removal) animation.pause()
+  function release() {
+    if (dialog.open || visual.some(a => a.playState === 'running' || a.playState === 'paused')) return
+    for (const animation of removal) {
+      if (animation.playState === 'paused') animation.finish()
+    }
+  }
+  for (const animation of visual) {
+    animation.addEventListener('finish', release, { once: true })
+    animation.addEventListener('cancel', release, { once: true })
+  }
+}
+
+export function Modal({ trigger, title, children, actions, initialFocus, onOpen, inset, surface = 'light' }: ModalProps) {
   const id = useId()
   const panel = useRef<HTMLDialogElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -71,6 +97,7 @@ export function Modal({ trigger, title, children, actions, initialFocus, onOpen,
     onOpen?.()
     dialog.style.removeProperty('--modal-top')
     dialog.style.removeProperty('--modal-height')
+    dialog.toggleAttribute('data-page-scrollbar', document.documentElement.clientWidth < window.innerWidth)
     opener.current!.focus({ preventScroll: true })
     const target = initialFocus?.current ?? heading.current!
     // Let showModal focus the requested element directly, without a stop on Chiudi.
@@ -86,13 +113,14 @@ export function Modal({ trigger, title, children, actions, initialFocus, onOpen,
     if (!dialog.open) return
     for (const popup of dialog.querySelectorAll<HTMLElement>(':popover-open')) popup.hidePopover()
     dialog.close()
+    completeExit(dialog)
     opener.current!.focus({ preventScroll: true })
   }
 
   return <>
     <Button ref={opener} aria-haspopup="dialog" aria-controls={id} onClick={open}>{trigger}</Button>
     {createPortal(
-      <dialog ref={panel} id={id} aria-labelledby={id + '-title'} className="loruni-modal material-modal"
+      <dialog ref={panel} id={id} aria-labelledby={id + '-title'} className="loruni-modal material-modal brace" data-surface={surface}
         onToggle={event => setVisible(event.currentTarget.open)}
         onKeyDown={wrapFocus}
         onCancel={event => { event.preventDefault(); close() }}
@@ -105,9 +133,9 @@ export function Modal({ trigger, title, children, actions, initialFocus, onOpen,
           <h2 id={id + '-title'} ref={heading} tabIndex={-1}>{title}</h2>
           <ActionButton action="close" variant="ghost" aria-label="Chiudi" onClose={close} />
         </div>
-        <div ref={body} className="modal-body">
+        <Brace ref={body} className="modal-body" label={title} surface={surface}>
           {inset ? <div className="modal-inset material-base">{children}</div> : children}
-        </div>
+        </Brace>
         <Separatore />
         <ModalActions actions={actions} close={close} />
       </dialog>, document.body,

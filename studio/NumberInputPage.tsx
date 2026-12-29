@@ -44,10 +44,10 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
         description="Da 0 a 5. Tieni premuto per scorrere i valori." />
       <NumberInput label="Non disponibile" surface={surface} mode="contatore" name="escluso" disabled defaultValue={2} />
       <div className="select-actions">
-        <Button type="submit" size="small">Verifica</Button>
+        <Button type="submit" size="small" confirmed={!!result}>Verifica</Button>
         <Button type="reset" variant="secondary" size="small">Ripristina</Button>
       </div>
-      <output>{result}</output>
+      <output className="sr-only">{result}</output>
     </form>
     <div className="slider-extra">
       <h3>Numeri e unità</h3>
@@ -89,7 +89,7 @@ export function NumberInputPage() {
     <DisabledExample sample={NumberInputSample} />
     <h2>Prova la conferma</h2>
     <p>Scrivi 1,25 in Prezzo e confrontalo con l’ultima conferma. Premi Invio o esci dal campo. Ora scrivi una terza cifra decimale e premi Invio. Escape ripristina il prezzo confermato.</p>
-    <p>Verifica mostra i valori del modulo sul dispositivo. Ripristina riporta Prezzo e Bicchieri ai valori iniziali.</p>
+    <p>La spunta conferma i valori del modulo. Ripristina riporta Prezzo e Bicchieri ai valori iniziali.</p>
     <h2>Proprietà e stati</h2>
     <dl className="input-reference">
       <dt>Valore</dt>

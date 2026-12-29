@@ -11,7 +11,6 @@ export function Esempio() {
   }, [removed])
 
   return <div className="action-bar">
-    <output>{removed ? 'Luna rimossa' : 'Luna'}</output>
     {removed
       ? <Button ref={control} variant="secondary" onClick={() => setRemoved(false)}>Ripristina</Button>
       : <ActionButton action="remove" ref={control} variant="outline" aria-label="Rimuovi Luna"

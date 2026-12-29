@@ -165,7 +165,7 @@ Il chiamante controlla apertura, attesa ed esito. Scegli una frase univoca, visi
 
 ## Modal
 
-29 dicembre 2026 · Apri [Modal](src/components/Modal.tsx) per una decisione breve o un messaggio da leggere prima di proseguire. Per confrontare un dettaglio con la pagina usa Foglio. Tieni separate le conferme distruttive. Usa il dialogo nativo con titolo visibile, materiale Modal, sfondo oscurato e azioni Button. Il corpo scorre fra il titolo e le azioni. Con `inset` isola il dettaglio in Materiale Base. Sotto 48 rem il dialogo si appoggia in basso.
+29 dicembre 2026 · Apri [Modal](src/components/Modal.tsx) per una decisione breve o un messaggio da leggere prima di proseguire. Per confrontare un dettaglio con la pagina usa Foglio. Tieni separate le conferme distruttive. Usa il dialogo nativo con titolo visibile, materiale Modal, sfondo oscurato e azioni Button. Il corpo usa Brace sul fondo indicato da `surface` e scorre fra il titolo e le azioni. Conserva lo spazio della barra della pagina durante il blocco dello sfondo. Con `inset` isola il dettaglio in Materiale Base. Sotto 48 rem il dialogo si appoggia in basso.
 
 Il focus parte dal titolo. Con `initialFocus` puoi indicare un comando o un campo. Tab resta nel dialogo. Esc chiude prima l’elenco attivo di Combobox. All’uscita con Esc, clic esterno, Chiudi o azione conclusa ripristina subito focus e scorrimento. Le modifiche dipendono solo dalla conferma esplicita.
 
@@ -310,7 +310,7 @@ Mantieni Primary e Secondary nelle tre taglie di Button, il minimo touch e i rag
 
 ## Action Button
 
-29 dicembre 2026 · Nella scheda di Action Button presenta Cerca, Calendario, Orologio e Comando personalizzato in quattro esempi autonomi con codice. Cerca filtra i cocktail di esempio. Calendario e Orologio riusano i pannelli di Date Picker e Time Picker. La scelta aggiorna il valore accanto al pulsante, Esc conserva quello precedente. Il comando Duplica mostra il nome della copia e lascia intatti gli appunti.
+29 dicembre 2026 · Nella scheda di Action Button presenta Cerca, Calendario, Orologio e Comando personalizzato in quattro esempi autonomi con codice. Cerca filtra i cocktail di esempio. Calendario e Orologio riusano i pannelli di Date Picker e Time Picker. La scelta aggiorna il valore annunciato, Esc conserva quello precedente. Duplica annuncia il nome della copia e lascia intatti gli appunti. Come in Button, evita risultati di prova accanto al comando. Mantieni visibile il valore tra i due comandi di quantità.
 
 29 dicembre 2026 · Usa `action="dialog"` per aprire un pannello con un’icona. In Date Picker e Time Picker il campo conserva il focus alla pressione, nei controlli di sola selezione l’icona resta parte dell’unico comando con testo. In Cerca la lente, l’etichetta e la scorciatoia appartengono allo stesso pulsante anche quando resta visibile solo la lente. In Split Button il chevron usa il menu condiviso. Con `iconOnly` l’azione principale passa a `action="command"` l’icona e la funzione da eseguire. Una simulazione di copia non scrive negli appunti.
 
