@@ -196,9 +196,6 @@ async function check(width, height) {
       } else if (i === 5) {
         assert.ok(await focused(button('Annulla')))
         await page.keyboard.press('Escape')
-        await activate(trigger)
-        assert.equal(await panel.locator('.modal-body strong').innerText(), 'Calice')
-        await activate(button('Usa Tumbler'))
       } else if (i === 6 || i === 7) {
         const input = panel.getByRole('textbox').first()
         if (i === 6) assert.ok(await focused(input))
@@ -239,6 +236,14 @@ async function check(width, height) {
       await settle(page.locator('dialog.loruni-modal').nth(i))
       assert.ok(await onlyTrigger(), title)
       if ([0, 3, 5, 6, 7, 8].includes(i)) {
+        if (i === 5) {
+          await activate(trigger)
+          assert.equal(await panel.locator('.modal-body strong').innerText(), 'Calice')
+          await activate(button('Usa Tumbler'))
+          assert.equal(await panel.count(), 0)
+          assert.ok(await focused(trigger) && await onlyTrigger())
+          assert.equal(await page.evaluate(() => scrollY), y)
+        }
         await activate(trigger)
         await settle(panel)
         const value = i === 8 ? panel.getByRole('combobox') : i === 6 || i === 7
