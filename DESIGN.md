@@ -18,11 +18,17 @@ Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per
 
 Il nome della famiglia cromatica è **Vermilion**. Mantieni questo nome anche nei testi in italiano.
 
-29 dicembre 2026 · Gerarchia confermata dal titolare. Neutral governa testo, superfici e componenti ordinari. Earth 500 è il colore di supporto. Riserva Vermilion 500 e le sue tonalità agli accenti necessari. Valuta il peso complessivo sulla pagina, con circa il 10% come limite indicativo. Anche una pagina senza Vermilion è coerente. Scegli i colori semantici per comunicare gli stati e preserva i segnali di focus e interazione approvati.
+### Gerarchia dei colori per i nuovi componenti
 
-29 dicembre 2026 · Componi la pagina prima di decidere gli accenti. Una fila di azioni equivalenti, più selezioni o indicatori in attesa devono poter convivere senza contendersi l’attenzione. Valuta insieme anche Earth 200 (Action Primary), le tinte e i gradienti che visivamente richiamano Vermilion. Una piccola area colorata può bastare a confondere la gerarchia se si ripete in molti punti. Usa Neutral per le iniziali, i segni delle griglie e i bordi delle scelte selezionate a riposo.
+29 dicembre 2026 · Regola confermata dal titolare per ogni nuovo componente, variante ed esempio dello Studio. **Gli accenti Vermilion, sommati tra tutti i componenti, devono restare entro circa il 10% del peso visivo dell’intera pagina.** Anche una pagina senza Vermilion è coerente.
 
-Verifica la Panoramica e la [pagina composta](scripts/page-colors.tsx) con `node scripts/check-page-colors.mjs <percorso-playwright>` dopo la build dello Studio. Su queste due pagine prive di fotografie confronta lo spazio occupato dai toni caldi e i ruoli dei singoli elementi, in chiaro e scuro. Il conteggio dei pixel è un riscontro per queste scene.
+1. **Parti da Neutral** per testo, superfici e componenti ordinari. Usa Earth 500 come supporto. Usa Neutral anche per le iniziali, i segni delle griglie e i bordi delle scelte selezionate a riposo. Preserva i colori semantici, il focus, gli stati Disabled e le interazioni approvate.
+2. **Scegli cosa deve risaltare.** Riserva Vermilion 500 e le sue tonalità a un accento necessario. Se manca un motivo preciso, omettilo. Button, ActionButton e SplitButton ordinari partono da Secondary. Scegli Primary esplicitamente per l’azione principale della pagina o del dialogo aperto.
+3. **Verifica la pagina composta prima di consegnare.** Affianca il componente agli altri e ripetilo come nell’uso reale. Controlla in chiaro e scuro, su desktop e mobile, anche più selezioni o indicatori in attesa. Considera insieme Earth 200 (Action Primary), tinte e gradienti che richiamano Vermilion. Se gli accenti ripetuti competono con l’azione principale, correggi lo stile predefinito anche sotto il 10%.
+
+Dopo la build dello Studio esegui [il controllo dei colori](scripts/check-page-colors.mjs) con `node scripts/check-page-colors.mjs <percorso-playwright>`. Verifica Panoramica e la [pagina composta](scripts/page-colors.tsx) a 1440, 390 e 320 px nei due temi. La stima dei pixel caldi vale per queste due scene senza fotografie. Per un componente assente dalla prova, verifica direttamente la pagina che lo contiene.
+
+### Token e stili
 
 La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CSS generato è caricato anche senza JavaScript. I percorsi diventano nomi CSS in minuscolo con trattini. Le variabili semantiche puntano alle primitive con `var()`. L’azione Danger è esclusa, i colori di stato rimangono disponibili.
 
