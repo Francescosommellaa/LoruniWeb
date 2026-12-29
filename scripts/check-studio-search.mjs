@@ -26,7 +26,11 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 66)
+      assert.equal(await links.count(), 76)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/action-button"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/action-button', ...['dimensioni', 'varianti', 'copia', 'menu',
+          'dots-menu', 'scorrimento', 'back-to-top', 'attesa', 'disabled', 'guida'].map(id => '#componenti/action-button/' + id)])
+      assert.equal(await panel.locator('a[href="#componenti/back-to-top"]').count(), 0)
       assert.deepEqual(await panel.locator('a[href^="#componenti/navigation-link/"]').evaluateAll(nodes =>
         nodes.map(a => a.hash.split('/').pop())), ['dimensioni', 'varianti', 'icona', 'icone', 'larghezza',
         'menu-verticale', 'menu-orizzontale', 'direzioni', 'disabled', 'guida'])

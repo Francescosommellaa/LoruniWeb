@@ -61,6 +61,7 @@ async function check(width, height) {
       }))
     expect(!mismatches.length, route + ' icone misurate/attese ' + [...new Set(mismatches)].join(', '))
 
+    if (route === 'action-button') assert.equal(await page.locator('.brace-frame .back-to-top').count(), 1)
     if (route === 'navigation-link' && !touch) await navigationReference(page)
     for (const surface of surfaces) {
       if (route === 'checkbox' && surface === 'dark') await freshExample(page)
@@ -145,7 +146,7 @@ async function check(width, height) {
         checkbox: '.checkbox-square input', 'radio-button': '.radio-circle input',
         slider: '.slider-axis input', 'range-slider': '.range-hit',
       }[route]
-      if (!target && route !== 'back-to-top') continue
+      if (!target && route !== 'action-button') continue
       const control = target ? area.locator(target).first()
         : page.locator('.brace-frame[data-surface=' + surface + '] .back-to-top')
       await control.hover()
