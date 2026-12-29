@@ -98,6 +98,12 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un Button indipendente. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
+## Misura
+
+29 dicembre 2026 · [Misura](src/components/Misura.tsx) rappresenta una percentuale su un cerchio di 20, 32, 64 o 128 px. Da 32 px `showValue` mostra il numero intero senza unità. Associa il nome visibile con `aria-labelledby`. Il valore accessibile conserva i decimali. Con `indeterminate` ometti il valore e affianca un messaggio di attesa.
+
+Con `arc="primary"` lo spazio fra i tratti si ricava dalla parte residua. Con `arc="equal"` si divide fra le due parti. A 0 e 100 resta un solo anello chiuso. La scala di esempio usa Error sotto 33, Warning da 33 e Success da 66. Scegli `color` e `secondaryColor` in funzione del dato e della superficie. Spiega gli stati anche a parole. Vedi [demo e verifica](docs/STUDIO.md#misura).
+
 ## Brace
 
 Il 28 dicembre 2026 il titolare ha scelto Brace per le barre di scorrimento. Il cursore arrotondato usa Brand Accent (Vermilion 500). La parte di traccia percorsa riprende lo stesso colore attenuato e quella ancora da percorrere resta neutra. L’intensità dipende dal fondo. Nella pagina e nelle regioni interne la barra verticale arriva al bordo destro, quella orizzontale al bordo inferiore. Presa, indicatore e traccia hanno lo stesso spessore, 3 px a riposo e 6 px al passaggio del puntatore. Nelle cornici arrotondate la barra occupa solo la parte rettilinea.

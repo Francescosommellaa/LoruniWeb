@@ -1,0 +1,95 @@
+@property --misura-value {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --misura-length {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.loruni-misura {
+  --misura-low: var(--colori-semantici-ui-status-error-foreground);
+  --misura-mid: var(--colori-semantici-ui-status-warning-foreground);
+  --misura-high: var(--colori-semantici-ui-status-success-foreground);
+  --diameter: var(--dimensions-spacing-64);
+  --gap-size: 5;
+  --gap-portion: 0;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--diameter);
+  block-size: var(--diameter);
+  flex: none;
+  vertical-align: middle;
+  color: var(--colori-semantici-ui-text-primary);
+  font: var(--font-ui-heading-m);
+  transition: none;
+}
+.loruni-misura[data-surface="dark"] {
+  --misura-low: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 75%, var(--colori-semantici-ui-status-error-foreground));
+  --misura-mid: color-mix(in srgb, var(--colori-semantici-ui-status-warning-background) 75%, var(--colori-semantici-ui-status-warning-foreground));
+  --misura-high: color-mix(in srgb, var(--colori-semantici-ui-status-success-background) 75%, var(--colori-semantici-ui-status-success-foreground));
+  color: var(--colori-semantici-ui-text-inverse);
+}
+.loruni-misura[data-size="20"] {
+  --diameter: var(--dimensions-icon-m);
+  --gap-size: 9;
+}
+.loruni-misura[data-size="32"] {
+  --diameter: var(--dimensions-icon-xl);
+  --gap-size: 6;
+  font: var(--font-ui-caption);
+}
+.loruni-misura[data-size="128"] {
+  --diameter: calc(2 * var(--dimensions-spacing-64));
+  font: var(--font-ui-display-m);
+}
+.loruni-misura[data-arc="equal"] { --gap-portion: 0.5; }
+.loruni-misura > span {
+  grid-area: 1 / 1;
+  font-variant-numeric: tabular-nums;
+}
+.loruni-misura svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  transition: none;
+  /* Distribute the two gaps around noon and the value. Close them at the endpoints. */
+  --space: min(var(--gap-size), var(--misura-value), 100 - var(--misura-value));
+  --start: calc(var(--gap-portion) * var(--space));
+  --end: calc(var(--space) - var(--start));
+}
+.loruni-misura circle {
+  /* Resolve both lengths as unitless numbers in the 100-unit SVG path. */
+  stroke-dasharray: var(--misura-length) 100;
+}
+.misura-fill {
+  stroke: var(--misura-ink);
+  --misura-length: calc(var(--misura-value) - 2 * var(--start));
+  stroke-dashoffset: calc(-1 * var(--start));
+  opacity: clamp(0, var(--misura-value), 1);
+  transition: none;
+}
+.misura-rest {
+  stroke: var(--misura-track, color-mix(in srgb, currentColor 18%, transparent));
+  --misura-length: max(0, 100 - var(--misura-value) - 2 * var(--end));
+  stroke-dashoffset: calc(-1 * var(--end));
+  opacity: clamp(0, var(--misura-length), 1);
+}
+.loruni-misura[data-arc="equal"] .misura-rest {
+  opacity: clamp(0, 100 - var(--misura-value), 1);
+}
+.loruni-misura[data-pending] svg { rotate: 2turn; }
+@starting-style {
+  .loruni-misura[data-pending] svg { rotate: 0turn; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loruni-misura:not([data-pending]) { transition: --misura-value 320ms ease-in-out; }
+  .loruni-misura:not([data-pending]) .misura-fill { transition: stroke 170ms ease-in-out; }
+  .loruni-misura[data-pending] svg { transition: rotate 1600ms ease-in-out; }
+}
+@media (forced-colors: active) {
+  .misura-fill { stroke: Highlight; }
+  .misura-rest { stroke: GrayText; }
+}

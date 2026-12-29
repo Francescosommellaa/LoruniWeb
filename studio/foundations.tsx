@@ -250,6 +250,8 @@ export function Motion() {
         <Link data-surface={surface} href="https://example.invalid/ricette" rel="noreferrer" icon={ArrowRight}>Ricette estive</Link>
       </div>
       <p>Attiva un link per vedere il colore di visita. La prova si azzera quando lasci questa pagina.</p>
+      <h2>Misura</h2>
+      <p>Quando cambia la percentuale, il numero si aggiorna subito. Gli archi si allungano o si accorciano in 320 ms. Se inverti la direzione, ripartono dalla posizione raggiunta. Durante il calcolo il cerchio compie due giri e si ferma. Con il movimento ridotto resta visibile il messaggio di attesa.</p>
       <h2>Impulso Soft</h2>
       <div className="impulso-study">
         <div>

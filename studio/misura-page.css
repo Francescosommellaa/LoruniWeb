@@ -1,0 +1,29 @@
+.misura-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--dimensions-spacing-24);
+  padding: var(--gap);
+  font: var(--font-ui-label-m);
+}
+.misura-row, .misura-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  align-items: center;
+  gap: var(--dimensions-spacing-24);
+  max-width: 100%;
+}
+.misura-pair { gap: var(--dimensions-spacing-12); }
+@media (max-width: 22rem) {
+  .misura-pair { gap: var(--dimensions-spacing-4); }
+  .misura-row:has(.misura-sample) { column-gap: var(--dimensions-spacing-12); }
+}
+.misura-sample {
+  display: grid;
+  justify-items: center;
+  gap: var(--dimensions-spacing-8);
+  font: var(--font-ui-body-s);
+  color: var(--secondary);
+}
+.misura-demo > div:has(> .loruni-slider) { width: min(100%, 22rem); }

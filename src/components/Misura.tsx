@@ -1,0 +1,45 @@
+import type { CSSProperties } from 'react'
+import './Misura.css'
+
+export type MisuraProps = {
+  'aria-labelledby': string
+  size?: 20 | 32 | 64 | 128
+  surface?: 'light' | 'dark'
+  arc?: 'primary' | 'equal'
+  color?: string | ((value: number) => string)
+  secondaryColor?: string
+} & (
+  | { value: number, showValue?: boolean, indeterminate?: false }
+  | { indeterminate: true, value?: never, showValue?: never }
+)
+
+function scale(value: number) {
+  if (value < 33) return 'var(--misura-low)'
+  if (value < 66) return 'var(--misura-mid)'
+  return 'var(--misura-high)'
+}
+
+export function Misura({
+  value, indeterminate, showValue, size = 64, surface = 'light', arc = 'primary',
+  color = scale, secondaryColor, 'aria-labelledby': label,
+}: MisuraProps) {
+  const pending = indeterminate || !Number.isFinite(value)
+  const percent = pending ? undefined : Math.max(0, Math.min(100, value))
+  const stroke = size === 20 ? 15 : 10
+  const circle = { cx: 50, cy: 50, r: (100 - stroke) / 2, strokeWidth: stroke, pathLength: 100 }
+  const ink = typeof color === 'string' ? color :
+    percent === undefined ? 'var(--colori-semantici-brand-accent)' : color(percent)
+
+  return (
+    <span className="loruni-misura" role="progressbar" aria-labelledby={label}
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}
+      data-size={size} data-surface={surface} data-arc={arc} data-pending={pending || undefined}
+      style={{ '--misura-value': percent ?? 25, '--misura-ink': ink, '--misura-track': secondaryColor } as CSSProperties}>
+      <svg viewBox="0 0 100 100" fill="none" strokeLinecap="round" aria-hidden="true">
+        <circle {...circle} className="misura-rest" transform="rotate(-90 50 50) translate(0 100) scale(1 -1)" />
+        <circle {...circle} className="misura-fill" transform="rotate(-90 50 50)" />
+      </svg>
+      {showValue && percent !== undefined && size !== 20 && <span aria-hidden="true">{Math.round(percent)}</span>}
+    </span>
+  )
+}

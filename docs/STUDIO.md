@@ -54,7 +54,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 24 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e Action Button. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Banner, Collapse, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 25 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e Action Button. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Banner, Collapse, Misura, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` dopo la build. Controlla anche l’inversione delle icone a metà corsa e la copia negata.
 
@@ -72,7 +72,7 @@ Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwrigh
 
 ## Collapse
 
-Apri `#componenti/collapse` tra Banner e Brace. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La ricerca comprende la pagina, i sei esempi e Buone pratiche.
+Apri `#componenti/collapse` tra Banner e Misura. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La ricerca comprende la pagina, i sei esempi e Buone pratiche.
 
 In Più sezioni aperte confronta le righe Medium con le sezioni singole in Dimensioni. Le linee delimitano solo il gruppo. «Mostra codice» mantiene la taglia Small nella cornice dell’esempio, senza linea aggiuntiva. Passa sul titolo da chiuso e da aperto per vedere l’anticipo della freccia nei due versi.
 
@@ -81,6 +81,12 @@ In Dimensioni varia il numero di bicchieri da entrambi gli esempi. Le dosi cambi
 In Disabilitato mostra solo sezioni bloccate, senza confronto affiancato. Per la prova del contrasto confronta i titoli con quelli della stessa taglia in Dimensioni. Controlla i due grigi di Link su titolo, icona e freccia. Passaggio, pressione e tocco non devono muovere né aprire una sezione bloccata.
 
 Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-playwright>` sui due fondi a 1440, 390 e 320 px. Controlla modalità singola e multipla, dimensioni, disabilitazione, focus, inversioni e movimento ridotto. Modifica la guarnizione, apri la tabella e richiudi la scheda. Alla riapertura verifica il campo e la tabella. Prova la copia da tastiera e il messaggio in caso di rifiuto. Per il catalogo esegui anche `check-entry-states.mjs`, `check-system-consistency.mjs`, `check-studio-search.mjs` e `check-component-pages.mjs` con lo stesso percorso.
+
+## Misura
+
+Apri `#componenti/misura` tra Collapse e Brace. [MisuraPage](../studio/MisuraPage.tsx) usa il template di Button per le sette varianti di [Gauge](https://vercel.com/geist/gauge). Le demo e il codice copiabile provengono dagli stessi moduli in `studio/misura/`. Cerca include anche Buone pratiche.
+
+Dopo la build esegui `node scripts/check-misura.mjs <percorso-playwright>` a 1440, 390 e 320 px sui due temi. Varia la percentuale fino agli estremi, confronta i due archi al 50% e alterna attesa e risultato. Verifica le interruzioni, il movimento ridotto, la copia e la compilazione dei moduli.
 
 ## Banner Immersiva
 
