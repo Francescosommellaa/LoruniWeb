@@ -58,7 +58,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 33 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Misura, Griglia, Separatore, Foglio, Skeleton, Shaker, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 34 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Misura, Griglia, Separatore, Foglio, Skeleton, Shaker, Status Dot, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Cerca, Calendario, Orologio, Comando personalizzato, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -105,6 +105,10 @@ In Dimensioni varia il numero di bicchieri da entrambi gli esempi. Le dosi cambi
 In Disabilitato mostra solo sezioni bloccate, senza confronto affiancato. Per la prova del contrasto confronta i titoli con quelli della stessa taglia in Dimensioni. Controlla i due grigi di Link su titolo, icona e freccia. Passaggio, pressione e tocco non devono muovere né aprire una sezione bloccata.
 
 Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-playwright>` sui due fondi a 1440, 390 e 320 px. Controlla modalità singola e multipla, dimensioni, disabilitazione, focus, inversioni e movimento ridotto. Modifica la guarnizione, apri la tabella e richiudi la scheda. Alla riapertura verifica il campo e la tabella. Prova la copia da tastiera e il messaggio in caso di rifiuto. Per il catalogo esegui anche `check-entry-states.mjs`, `check-system-consistency.mjs`, `check-studio-search.mjs` e `check-component-pages.mjs` con lo stesso percorso.
+
+## Status Dot
+
+29 dicembre 2026 · [Status Dot](../studio/StatusDotPage.tsx) segue Shaker in Elementi visivi ed effetti. In `#componenti/status-dot` confronta i sei stati di [Geist](https://vercel.com/geist/status-dot) con e senza etichetta. Cambia stato simula localmente l’aggiornamento della carta. Dopo la build esegui `node scripts/check-status-dot.mjs <percorso-playwright>` per verificare temi, stati, interruzione degli impulsi, copia e compilazione degli esempi a 1440, 768, 390 e 320 px.
 
 ## Shaker
 
