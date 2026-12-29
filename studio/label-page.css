@@ -1,0 +1,5 @@
+.label-guide .example-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}

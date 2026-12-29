@@ -84,6 +84,10 @@ Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distan
 
 Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabled durante il gesto, interrompi anche impulso, pressione e rimbalzo. Un comando aria-disabled ancora raggiungibile da tastiera mantiene il contorno visibile senza impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
 
+### Label
+
+29 dicembre 2026 · L’etichetta resta ferma. Il browser porta il focus sul controllo associato e Impulso Soft ne evidenzia il contorno. Il testo isolato e i campi disabilitati non avviano l’impulso. In movimento ridotto o colori forzati conserva il contorno e interrompi l’effetto senza ripeterlo al ripristino.
+
 ### Number Input
 
 28 dicembre 2026 · Usa Impulso Soft sull’elemento nativo. Al passaggio evidenzia il singolo comando. In pressione comprimi il suo contenuto al 91% e riusa l’assestamento elastico al rilascio. Una pressione prolungata produce un solo gesto. Accompagna il nuovo numero con un breve spostamento verticale nella direzione del passo, senza dissolvenze o ritardi. Durante la digitazione mantieni ferma la riga. Con movimento ridotto interrompi subito gli effetti e non riprenderli al ritorno.
