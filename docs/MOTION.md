@@ -27,6 +27,10 @@ Nello Studio il suggerimento segue il nome dell’icona anche quando cambia dura
 
 29 dicembre 2026 · La superficie sale dal margine inferiore con una dissolvenza in 270 ms e torna verso lo stesso bordo in 180 ms. Il CSS governa opacità e trasformazione, anche quando si inverte il gesto. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay. Il tempo di lettura si ferma con puntatore, focus o scheda nascosta. Mantieni i gesti propri di Link, Button e Action Button.
 
+## Error
+
+29 dicembre 2026 · Il testo è leggibile da subito. All’ingresso solo il simbolo di Error si assesta dal 91% in 210 ms con `ease-in-out`. Movimento ridotto e colori forzati lo fermano alla misura finale, senza replay. Riprova usa l’Onda e lo shaker di Button. Il collegamento usa Scia. Il riferimento segue apertura, inversione e chiusura di Collapse Small.
+
 ## Continuità delle interazioni
 
 Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progettazione identifica l’origine del gesto, l’elemento che si muove e il punto di arrivo. Verifica anche il percorso inverso e le interruzioni. Le durate citate sono quelle dello Studio e si possono calibrare sul contesto.
