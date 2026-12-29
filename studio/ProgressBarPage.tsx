@@ -42,7 +42,7 @@ export const progressBarGuide: ComponentGuide = {
     },
     {
       id: 'colori', title: 'Colori',
-      description: 'Confronta tre toni allo stesso punto di avanzamento.',
+      description: 'Il tono di base è neutro. Usa Earth per dare risalto alla barra e il blu per segnalare uno stato informativo.',
       ...sample(Colors, colorsCode),
     },
     {

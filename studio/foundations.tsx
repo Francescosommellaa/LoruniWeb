@@ -57,7 +57,8 @@ export function Colors() {
   return (
     <>
       <Swatches title="Marchio" prefix="colori-semantici-brand" />
-      <p>Vermilion 500 è il colore d’accento del marchio. Per le azioni su fondo chiaro usa la tonalità più scura di Action Primary.</p>
+      <p>Usa Neutral per la base della pagina ed Earth 500 come supporto. Riserva Vermilion 500 agli accenti che servono davvero. Mantienili entro circa il 10% della pagina.</p>
+      <p>Per le azioni su fondo chiaro usa la tonalità più scura di Action Primary.</p>
       <Swatches title="Interfaccia" prefix="colori-semantici-ui" />
       <h2>Stati</h2>
       <p>Abbina testo e fondo dello stesso stato. Rendi il significato esplicito anche a chi non distingue i colori.</p>
