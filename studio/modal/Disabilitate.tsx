@@ -8,7 +8,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [aggiunto, aggiungi] = useState(false)
 
   return <>
-    <Modal trigger="Aggiungi alla lista" title="Aggiungi alla lista"
+    <Modal surface={surface} trigger="Aggiungi alla lista" title="Aggiungi alla lista"
       onOpen={() => scegli(false)}
       actions={chiudi => <>
         <Button variant="outline" onClick={chiudi}>Annulla</Button>

@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { Button } from '../../src/components/Button'
 import { Modal } from '../../src/components/Modal'
 
-export function Esempio() {
+export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [cocktail, scegli] = useState('Alba')
   const [prossimo, proponi] = useState('Luna')
 
   return <>
-    <Modal trigger="Cambia cocktail" title="Cambia cocktail"
+    <Modal surface={surface} trigger="Cambia cocktail" title="Cambia cocktail"
       onOpen={() => proponi(cocktail === 'Alba' ? 'Luna' : 'Alba')}
       actions={chiudi => <>
         <Button variant="outline" onClick={chiudi}>Annulla</Button>

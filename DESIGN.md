@@ -156,7 +156,7 @@ Il chiamante controlla apertura, attesa ed esito. Scegli una frase univoca, visi
 
 ## Modal
 
-29 dicembre 2026 · Apri [Modal](src/components/Modal.tsx) per una decisione breve o un messaggio da leggere prima di proseguire. Per confrontare un dettaglio con la pagina usa Foglio. Tieni separate le conferme distruttive. Usa il dialogo nativo con titolo visibile, materiale Modal, sfondo oscurato e azioni Button. Il corpo scorre fra il titolo e le azioni. Con `inset` isola il dettaglio in Materiale Base. Sotto 48 rem il dialogo si appoggia in basso.
+29 dicembre 2026 · Apri [Modal](src/components/Modal.tsx) per una decisione breve o un messaggio da leggere prima di proseguire. Per confrontare un dettaglio con la pagina usa Foglio. Tieni separate le conferme distruttive. Usa il dialogo nativo con titolo visibile, materiale Modal, sfondo oscurato e azioni Button. Il corpo usa Brace sul fondo indicato da `surface` e scorre fra il titolo e le azioni. Conserva lo spazio della barra della pagina durante il blocco dello sfondo. Con `inset` isola il dettaglio in Materiale Base. Sotto 48 rem il dialogo si appoggia in basso.
 
 Il focus parte dal titolo. Con `initialFocus` puoi indicare un comando o un campo. Tab resta nel dialogo. Esc chiude prima l’elenco attivo di Combobox. All’uscita con Esc, clic esterno, Chiudi o azione conclusa ripristina subito focus e scorrimento. Le modifiche dipendono solo dalla conferma esplicita.
 

@@ -12,9 +12,9 @@ const note = [
   ['Tramonto', 'La pesca matura incontra il tè nero. Il bergamotto lascia un ricordo di agrumi.'],
 ]
 
-export function Esempio() {
+export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   return (
-    <Modal trigger="Leggi le note" title="Note di degustazione"
+    <Modal surface={surface} trigger="Leggi le note" title="Note di degustazione"
       actions={chiudi => <Button onClick={chiudi}>Fine</Button>}>
       {note.map(([nome, testo]) => (
         <p key={nome}><span className="type-ui-label-l">{nome}</span><br />{testo}</p>

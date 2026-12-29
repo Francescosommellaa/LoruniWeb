@@ -1,4 +1,5 @@
 .loruni-modal {
+  --brace-corner: var(--dimensions-radius-xl);
   --modal-height: 100dvh;
   --modal-top: 0px;
   --modal-pad: var(--dimensions-spacing-24);
@@ -31,6 +32,7 @@
 .loruni-modal[open] {
   display: flex;
   transform: none;
+  transition-property: opacity, transform;
 }
 .loruni-modal[open], .loruni-modal[open]::backdrop {
   opacity: 1;
@@ -42,6 +44,7 @@
   .loruni-modal[open]::backdrop { opacity: 0; }
 }
 html:has(.loruni-modal:modal) { overflow: hidden; }
+html:has(.loruni-modal[data-page-scrollbar]:modal) { scrollbar-gutter: stable; }
 
 .modal-heading, .modal-actions {
   display: flex;
@@ -55,16 +58,21 @@ html:has(.loruni-modal:modal) { overflow: hidden; }
   margin: 0;
   font: var(--font-brand-heading-s);
 }
-.modal-body, .modal-inset {
+.modal-body > div, .modal-inset {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--dimensions-spacing-16);
 }
-.modal-body {
+.modal-body > div {
   padding: var(--dimensions-spacing-4) var(--modal-pad) var(--modal-pad);
+}
+@media (hover: hover) {
+  .modal-body > div { padding-right: calc(var(--modal-pad) - var(--brace-gutter, 0px)); }
+}
+.modal-body {
+  --brace-corner: 0px;
   min-height: var(--dimensions-control-height-touch);
-  overflow: auto;
   overscroll-behavior: contain;
   scroll-padding-block: var(--dimensions-spacing-4);
 }

@@ -9,7 +9,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [bozza, modifica] = useState(nome)
 
   return <>
-    <Modal trigger="Rinomina la lista" title="Rinomina la lista" initialFocus={campo}
+    <Modal surface={surface} trigger="Rinomina la lista" title="Rinomina la lista" initialFocus={campo}
       onOpen={() => modifica(nome)}
       actions={chiudi => <>
         <Button variant="outline" onClick={chiudi}>Annulla</Button>

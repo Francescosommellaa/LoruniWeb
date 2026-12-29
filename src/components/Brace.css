@@ -37,7 +37,7 @@
     }
     /* Chromium can paint the viewport scrollbar from body. Keep the
        inherited inset through body and stop it at the content boundary. */
-    body > *, .brace > * { --brace-inset: initial; }
+    body > :not(.brace), .brace > :not(.brace) { --brace-inset: initial; }
     /* The spare space belongs to the content, so only the actual scrollbar
        starts hover. Keep the sum constant as the native gutter grows. */
     @media (hover: hover) {

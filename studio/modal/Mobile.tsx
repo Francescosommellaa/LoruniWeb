@@ -8,7 +8,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [bozza, modifica] = useState(ricetta)
 
   return <>
-    <Modal trigger="Modifica la ricetta" title="Modifica la ricetta" onOpen={() => modifica(ricetta)}
+    <Modal surface={surface} trigger="Modifica la ricetta" title="Modifica la ricetta" onOpen={() => modifica(ricetta)}
       actions={chiudi => <>
         <Button variant="outline" onClick={chiudi}>Annulla</Button>
         <Button disabled={!bozza.nome.trim() || !bozza.guarnizione.trim()}

@@ -164,6 +164,8 @@ Dopo la build esegui `node scripts/check-destructive-action-modal.mjs <percorso-
 
 ## Modal
 
+29 dicembre 2026 · Con `node scripts/check-modal-stability.mjs <percorso-playwright>` controlla la geometria dello sfondo con le barre visibili a 1440, 768 e 390 px. A 768 px trascina Brace in entrambi i temi e ritarda di due fotogrammi prima l’opacità, poi lo spostamento. L’uscita deve finire senza cancellazioni.
+
 29 dicembre 2026 · Apri [Modal](../studio/ModalPage.tsx) in `#componenti/modal` tra Separatore e Foglio. Il template di Button mostra i dieci casi di [Geist Modal](https://vercel.com/geist/modal) con esempi locali e codice dagli stessi moduli TSX. La ricerca aggiunge dodici destinazioni, comprese scheda e Buone pratiche.
 
 Dopo le due build esegui `node scripts/check-modal.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px sui due temi. Cambia cocktail e torna alla prima scelta. Scorri le note con titolo e azioni fisse. Prova la singola azione, lo sblocco con Checkbox, il riquadro e il clic esterno. Verifica il focus su Annulla, campo e Combobox, la modifica della ricetta sul telefono, la notifica nel dialogo e il ritorno al comando. Controlla le interruzioni, il movimento ridotto, la copia riuscita e negata e la compilazione dei dieci esempi.
