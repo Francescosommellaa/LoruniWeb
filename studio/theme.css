@@ -20,14 +20,13 @@
   --action: var(--colori-semantici-ui-action-primary);
 }
 :root[data-surface="dark"] .reader nav [aria-current] { --nebbia-surface: light; }
-@container studio (width <= 23rem) or (40rem < width <= 44rem) {
+@container studio (width <= 23rem) or (40rem < width <= 45rem) {
   header .identity img { width: 3.75rem; }
-  .identity .switcher button {
-    min-width: 0;
+  .topbar-identity .switcher button {
     padding-inline: var(--dimensions-spacing-4);
     gap: var(--dimensions-spacing-4);
   }
-  .identity .choice-switch {
+  .topbar-actions .choice-switch {
     --side: calc(var(--dimensions-icon-l) + var(--dimensions-spacing-4));
     --switch-inset: calc(var(--dimensions-spacing-2) + var(--dimensions-border-default));
   }
@@ -50,7 +49,7 @@
   }
   ::view-transition { pointer-events: none; }
   /* Keep the moving disk live instead of crossfading a frozen copy of it. */
-  .identity .choice-switch { view-transition-name: theme-control; }
+  .topbar-actions .choice-switch { view-transition-name: theme-control; }
   ::view-transition-group(theme-control) { z-index: 5; }
   ::view-transition-old(theme-control) { display: none; }
   ::view-transition-group(theme-control), ::view-transition-new(theme-control) { animation: none; }

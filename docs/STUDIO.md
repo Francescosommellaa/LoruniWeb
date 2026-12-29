@@ -34,6 +34,8 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 
 ## Testata e ingrandimento del testo
 
+30 dicembre 2026 · Su desktop la Topbar centra Panoramica, Fondamenti e Componenti tra il gruppo Loruni e Studio a sinistra e i comandi del tema e di ricerca a destra. Fino a 40 rem le sezioni occupano la seconda riga. Verifica le quattro icone da 16 px a riposo e l’area touch di Cerca con `node scripts/check-topbar.mjs <percorso-playwright>` nei due temi.
+
 29 dicembre 2026 · La testata usa la larghezza disponibile in rapporto al carattere radice. Quando manca spazio, la navigazione passa sotto i comandi e, alle misure più strette, dispone le tre voci in verticale. La linea segue la sezione corrente anche al cambio di direzione. La ricerca deve portare il focus al titolo senza coprirlo.
 
 Dopo la build esegui `node scripts/check-studio-header.mjs <percorso-playwright>`. Su Button e Choicebox verifica l’ingrandimento del solo testo dal 100% al 200% e il ritorno, entrambi i temi, l’apertura del menu, la ricerca, la navigazione e il selettore del tema. Aggiungi l’URL dello Studio con la barra finale per la verifica pubblica. Usa anche `check-section-nav.mjs` per il ridimensionamento durante il movimento e `check-studio-reload.mjs` per scorrimento e ricarica.
