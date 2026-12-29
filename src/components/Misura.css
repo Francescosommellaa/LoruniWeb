@@ -80,16 +80,29 @@
 .loruni-misura[data-arc="equal"] .misura-rest {
   opacity: clamp(0, 100 - var(--misura-value), 1);
 }
+.misura-pie {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  width: var(--dimensions-icon-s);
+  height: var(--dimensions-icon-s);
+  transition: none;
+}
+.misura-sector {
+  /* The stroke spans the radius of the disk, from its centre to its edge. */
+  stroke-dasharray: var(--misura-value) 100;
+}
 .loruni-misura[data-pending] svg { rotate: 2turn; }
 @starting-style {
   .loruni-misura[data-pending] svg { rotate: 0turn; }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-misura:not([data-pending]) { transition: --misura-value 320ms ease-in-out; }
+  .loruni-misura:not([data-pending]), .misura-pie { transition: --misura-value 320ms ease-in-out; }
   .loruni-misura:not([data-pending]) .misura-fill { transition: stroke 170ms ease-in-out; }
   .loruni-misura[data-pending] svg { transition: rotate 1600ms ease-in-out; }
 }
 @media (forced-colors: active) {
+  .misura-pie { stroke: CanvasText; }
   .misura-fill { stroke: Highlight; }
   .misura-rest { stroke: GrayText; }
 }

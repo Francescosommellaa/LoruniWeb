@@ -84,7 +84,9 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 
 ## Misura
 
-Apri `#componenti/misura` tra Collapse e Brace. [MisuraPage](../studio/MisuraPage.tsx) usa il template di Button per le sette varianti di [Gauge](https://vercel.com/geist/gauge). Le demo e il codice copiabile provengono dagli stessi moduli in `studio/misura/`. Cerca include anche Buone pratiche.
+Apri `#componenti/misura` dopo Collapse. [MisuraPage](../studio/MisuraPage.tsx) usa il template di Button per le sette varianti di [Gauge](https://vercel.com/geist/gauge) e i tre esempi di [Pie Gauge](https://vercel.com/geist/pie-gauge). Le demo e il codice copiabile provengono dagli stessi moduli in `studio/misura/`. Cerca include anche Buone pratiche.
+
+Da `#componenti/misura/spicchio` confronta il riempimento a quarti, regola la percentuale alle quattro dimensioni e verifica il colore ereditato accanto ai tre colori di stato. Controlla la direzione anche durante un’inversione e verifica il testo su entrambi i fondi.
 
 Dopo la build esegui `node scripts/check-misura.mjs <percorso-playwright>` a 1440, 390 e 320 px sui due temi. Varia la percentuale fino agli estremi, confronta i due archi al 50% e alterna attesa e risultato. Verifica le interruzioni, il movimento ridotto, la copia e la compilazione dei moduli.
 

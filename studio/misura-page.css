@@ -15,7 +15,36 @@
   max-width: 100%;
 }
 .misura-pair { gap: var(--dimensions-spacing-12); }
+.misura-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.misura-pie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 8rem));
+  align-items: center;
+  gap: var(--dimensions-spacing-24);
+  width: 100%;
+}
+@media (max-width: 44rem) {
+  .misura-pie-grid {
+    grid-template-columns: repeat(2, minmax(0, 8rem));
+    gap: var(--dimensions-spacing-16) var(--dimensions-spacing-12);
+  }
+}
+@media (max-width: 30rem) {
+  .misura-pie-steps {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--dimensions-spacing-4);
+  }
+  .misura-inline { gap: var(--dimensions-spacing-4); }
+}
 @media (max-width: 22rem) {
+  .misura-pie-steps { font: var(--font-ui-caption); }
   .misura-pair { gap: var(--dimensions-spacing-4); }
   .misura-row:has(.misura-sample) { column-gap: var(--dimensions-spacing-12); }
 }

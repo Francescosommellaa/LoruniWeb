@@ -86,6 +86,8 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · [Misura](../src/components/Misura.css) usa i tempi di Scia. Il valore accessibile e il numero cambiano subito. Gli archi seguono una sola percentuale in 320 ms e il colore cambia in 170 ms con `ease-in-out`. Inverti dal punto visibile. Nell’attesa il cerchio compie due giri in 1600 ms e si ferma. Al risultato interrompi la rotazione. Con movimento ridotto o colori forzati applica subito lo stato finale senza ripartenza al ripristino.
 
+Spicchio condivide la percentuale animata di Misura. Il settore avanza dalle ore dodici e torna dal punto visibile in 320 ms. Il bordo rimane fermo. Testo e valore accessibile cambiano subito, senza interpolazione. Con movimento ridotto o colori forzati il settore raggiunge subito la posizione finale.
+
 ### Brace
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Presa nativa, indicatore e scia, sia neutra sia percorsa, passano insieme da 3 a 6 px (un quarto e metà di Spacing 12). Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.

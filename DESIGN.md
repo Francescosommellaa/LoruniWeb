@@ -104,6 +104,10 @@ Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per
 
 Con `arc="primary"` lo spazio fra i tratti si ricava dalla parte residua. Con `arc="equal"` si divide fra le due parti. A 0 e 100 resta un solo anello chiuso. La scala di esempio usa Error sotto 33, Warning da 33 e Success da 66. Scegli `color` e `secondaryColor` in funzione del dato e della superficie. Spiega gli stati anche a parole. Vedi [demo e verifica](docs/STUDIO.md#misura).
 
+29 dicembre 2026 · La variante `pie` di Misura affianca la percentuale al testo. Un settore interno si riempie in senso orario dalle ore dodici. Il bordo rimane intero e separato dal settore. Riduci i valori finiti all’intervallo 0–100 e mostra zero per quelli non finiti. L’anello mantiene il comportamento di attesa già previsto.
+
+Spicchio eredita il colore del testo. Usa `color` per un tono esplicito, `size` per la misura quadrata (16 px di base) e `width` o `height` per il singolo asse. Mantieni la forma circolare anche in uno spazio rettangolare. Con un valore visibile accanto, escludi il simbolo dalla lettura assistita. Se è da solo, passa ad `aria-label` il nome della quantità e lascia che Misura aggiunga la percentuale.
+
 ## Brace
 
 Il 28 dicembre 2026 il titolare ha scelto Brace per le barre di scorrimento. Il cursore arrotondato usa Brand Accent (Vermilion 500). La parte di traccia percorsa riprende lo stesso colore attenuato e quella ancora da percorrere resta neutra. L’intensità dipende dal fondo. Nella pagina e nelle regioni interne la barra verticale arriva al bordo destro, quella orizzontale al bordo inferiore. Presa, indicatore e traccia hanno lo stesso spessore, 3 px a riposo e 6 px al passaggio del puntatore. Nelle cornici arrotondate la barra occupa solo la parte rettilinea.
