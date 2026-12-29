@@ -291,6 +291,10 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
 }
 .marchio { background: var(--colori-semantici-brand-dominant); }
 .marchio img { width: 44%; }
+:root[data-surface="dark"] .cover:is(.tipografia, .marchio) {
+  outline: var(--rule);
+  outline-offset: calc(-1 * var(--dimensions-border-default));
+}
 
 .reader {
   display: grid;
