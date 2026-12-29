@@ -9,7 +9,10 @@ export function Esempio() {
     <ActionButton action="left" variant="outline" aria-label="Scorri a sinistra"
       aria-controls={id} page={index} onPageChange={setIndex} aria-disabled={index === 0} />
     <div id={id} tabIndex={0} role="region" aria-label="Selezione di cocktail"
-      style={{ display: 'flex', overflowX: 'auto', scrollSnapType: 'x mandatory', flex: 1 }}
+      style={{
+        display: 'flex', flex: 1, alignItems: 'center', minHeight: 'var(--dimensions-control-height-touch)',
+        overflowX: 'auto', overflowY: 'hidden', scrollbarWidth: 'none', scrollSnapType: 'x mandatory',
+      }}
       onScrollEnd={({ currentTarget: area }) => setIndex(Math.round(area.scrollLeft / area.clientWidth))}>
       {names.map(name =>
         <span key={name} className="type-brand-editorial-m"

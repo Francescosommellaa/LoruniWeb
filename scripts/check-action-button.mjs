@@ -158,6 +158,10 @@ async function check(width, height) {
     assert.ok(await dots.evaluate(el => el === document.activeElement))
     assert.equal(await demo('dots-menu').locator('output').innerText(), theme === 'light' ? 'Luna · Preferito' : 'Luna')
     const rail = demo('scorrimento').getByRole('region')
+    assert.deepEqual(await rail.evaluate(el => [
+      getComputedStyle(el).scrollbarWidth, el.offsetWidth - el.clientWidth, el.offsetHeight - el.clientHeight,
+      el.scrollWidth > el.clientWidth, el.scrollHeight === el.clientHeight,
+    ]), ['none', 0, 0, true, true], 'Luna scorre solo in orizzontale, senza barre né ingombri')
     const [left, right] = await buttons('scorrimento').all()
     assert.ok(await left.isDisabled())
     await hit(right)
