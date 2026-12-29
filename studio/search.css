@@ -72,12 +72,15 @@
 .search-bar input::-webkit-search-cancel-button { display: none; }
 .search-bar input:not(:placeholder-shown) { padding-inline-end: var(--dimensions-control-height-touch); }
 .search-bar input::placeholder { color: var(--secondary); opacity: 1; }
-.search-bar input:focus-visible {
-  outline: var(--dimensions-border-strong) solid var(--impulso-ink);
-  outline-offset: var(--dimensions-spacing-2);
-}
-@media (forced-colors: active) {
-  .search-bar input:focus-visible { outline-color: Highlight; }
+/* The dialog frames the search. Reuse its rule when returning by keyboard. */
+@media (forced-colors: none) {
+  .search-bar input:focus {
+    outline: none !important;
+    animation: none;
+  }
+  .search-bar:has(input:focus-visible:not([data-field-pointer], [data-focus-entry])) + .loruni-separatore {
+    border-color: var(--impulso-ink);
+  }
 }
 .search-results {
   --brace-corner: 0px var(--dimensions-radius-xl);

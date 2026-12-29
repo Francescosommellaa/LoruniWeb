@@ -100,8 +100,10 @@
   background-color: var(--paper);
 }
 :root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a):is(:hover, :focus-visible) {
-  color: var(--action);
   background-color: var(--veil);
+}
+:root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a):hover:where(:not(:focus-visible)) {
+  color: var(--action);
 }
 :root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a):active {
   color: var(--ink);

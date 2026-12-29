@@ -51,7 +51,7 @@
 @media (hover: hover) {
   .index-entry:where([href]):hover {
     background-color: var(--colori-semantici-ui-background-canvas);
-    color: var(--colori-semantici-ui-action-primary);
+    &:where(:not(:focus-visible)) { color: var(--colori-semantici-ui-action-primary); }
   }
 }
 .index-entry:where([href]):active {
