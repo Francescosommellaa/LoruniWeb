@@ -287,6 +287,12 @@ Per Dots Menu usa `action="dots"` e un elenco di comandi. Il pannello Sospesa ri
 
 Vedi [movimento](docs/MOTION.md#collapse) e [prove nello Studio](docs/STUDIO.md#collapse).
 
+## Mostra altro
+
+29 dicembre 2026 · [ShowMore](src/components/ShowMore.tsx) svela la continuazione di un contenuto già presente. Lascia la prima parte fuori dal componente e inserisci la continuazione in `children`. Usa `defaultExpanded` per partire aperto e `moreLabel` per precisare quanti elementi restano. Per sezioni distinte usa Collapse.
+
+Il titolare ha chiesto un comando minimale. Centra Label S e Chevron S tra due Separatori decorativi. Con `borderless` ometti le linee. Niente cornice o fondo. Conserva pulsante nativo, altezza Compact o Touch, Impulso Soft, `aria-expanded` e `aria-controls`. Invio e Spazio alternano lo stato. All’apertura porta il focus all’inizio della continuazione, alla chiusura sul comando. Il pannello chiuso resta montato e inerte.
+
 ## Field e Text Input
 
 Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
