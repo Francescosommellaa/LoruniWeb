@@ -42,7 +42,7 @@ import { skeletonGuide } from './SkeletonPage'
 import { emptyStateGuide } from './EmptyStatePage'
 import { scrollerGuide } from './ScrollerPage'
 import { separatoreGuide } from './SeparatorePage'
-import { TextInputPage } from './TextInputPage'
+import { inputGuide } from './InputPage'
 import { labelGuide } from './LabelPage'
 import { NumberInputPage } from './NumberInputPage'
 import { SelectPage } from './SelectPage'
@@ -237,7 +237,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
   {
     title: 'Campi di input',
     pages: [
-      { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
+      { href: '#componenti/input', title: 'Input', guide: inputGuide },
       { href: '#componenti/label', title: 'Label', guide: labelGuide },
       { href: '#componenti/number-input', title: 'Number Input', page: NumberInputPage },
       { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
@@ -326,7 +326,8 @@ function subscribe(update: () => void) {
 export function Studio() {
   const theme = useStudioTheme()
   const route = useSyncExternalStore(subscribe, () => location.hash)
-  const hash = route === '#componenti/back-to-top' ? '#componenti/action-button/back-to-top' : route
+  const hash = route === '#componenti/back-to-top' ? '#componenti/action-button/back-to-top'
+    : route === '#componenti/text-input' ? '#componenti/input' : route
   const previous = useRef(hash)
   const [page, slug] = hash.slice(1).split('/')
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]

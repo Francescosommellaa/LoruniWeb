@@ -3,7 +3,7 @@ import { parseSync } from 'vite'
 import { incompatible, validDestination } from '../src/components/control-contract.ts'
 
 const controls = new Set(['Button', 'Link', 'NavigationLink', 'ButtonAnchor', 'a', 'button', 'summary', 'DatePicker', 'TimePicker',
-  'input', 'textarea', 'select', 'TextInput', 'Textarea', 'Select', 'Combobox', 'MultiSelect', 'Checkbox',
+  'input', 'textarea', 'select', 'TextInput', 'Input', 'Textarea', 'Select', 'Combobox', 'MultiSelect', 'Checkbox',
   'RadioButton', 'RadioGroup', 'Switch', 'Slider', 'RangeSlider', 'FileUpload', 'details', 'label', 'iframe'])
 const roles = /^(button|link|checkbox|radio|switch|textbox|searchbox|combobox|listbox|option|menuitem\w*|tab|slider|spinbutton|treeitem)$/
 const children = node => Object.values(node).flat().filter(item => item?.type && typeof item.type === 'string')

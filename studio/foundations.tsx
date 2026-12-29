@@ -3,7 +3,7 @@ import { useSurface } from './theme'
 import { useRef, useState } from 'react'
 import { Brand } from '../src/components/Brand'
 import { Button } from '../src/components/Button'
-import { TextInput } from '../src/components/TextInput'
+import { Input } from '../src/components/Input'
 import { Link } from '../src/components/Link'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
@@ -258,7 +258,7 @@ export function Motion() {
           <Button variant="primary" icon={<ArrowRight />} iconPosition="end" onClick={() => field.current?.focus()}>Vai al campo</Button>
         </div>
         <div data-surface={surface}>
-          <TextInput ref={field} label="Nota di degustazione" surface={surface}
+          <Input ref={field} label="Nota di degustazione" surface={surface}
             autoComplete="off" spellCheck={false} placeholder="Es. scorza di cedro" />
         </div>
       </div>

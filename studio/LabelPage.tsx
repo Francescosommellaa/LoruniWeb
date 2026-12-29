@@ -37,7 +37,7 @@ export const labelGuide: ComponentGuide = {
   practices: [
     { label: 'Testo', text: 'Scegli un nome breve e preciso. Lascia nel campo un esempio del valore da inserire.' },
     { label: 'Associazione', text: <>Usa lo stesso valore per <code>htmlFor</code> e per l’<code>id</code> del controllo. Genera un identificatore con <code>useId</code> se il campo si ripete. Senza <code>htmlFor</code> ottieni solo testo.</> },
-    { label: 'Campi Loruni', text: <>Passa il nome a <code>label</code> su Text Input. Field collega già l’etichetta al campo. Per le istruzioni usa <code>helperText</code>.</> },
+    { label: 'Campi Loruni', text: <>Passa il nome a <code>label</code> su Input. Field collega già l’etichetta al campo. Per le istruzioni usa <code>helperText</code>.</> },
     { label: 'Focus', text: <>Lascia link e pulsanti fuori dall’etichetta. Con Tab raggiungi direttamente il campo. Se imposti <code>disabled</code> sul controllo, Tab lo salta.</> },
   ],
 }

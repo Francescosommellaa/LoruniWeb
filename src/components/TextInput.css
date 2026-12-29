@@ -17,7 +17,8 @@
   min-width: 0;
   height: var(--height);
   padding-block: 0;
-  padding-inline: calc(var(--inset) + var(--start)) calc(var(--inset) + var(--end) + var(--clear) + var(--reveal));
+  padding-inline: calc(var(--inset) + var(--start) + var(--input-prefix, var(--dimensions-spacing-0)))
+    calc(var(--inset) + var(--end) + var(--clear) + var(--reveal) + var(--input-suffix, var(--dimensions-spacing-0)));
   font: var(--font-ui-body-m);
 }
 .text-input input {
@@ -40,6 +41,28 @@
 .text-input input:autofill { color: FieldText; background: Field; }
 .text-input input::-ms-reveal { display: none; }
 .text-input:has(.text-input-clear) input::-webkit-search-cancel-button { display: none; }
+
+/* Fixed text is part of the description, never part of the editable value. */
+.input-affix {
+  position: absolute;
+  inset-block: 0;
+  align-content: center;
+  box-sizing: border-box;
+  max-inline-size: max(0px, (100% - var(--start) - var(--end) - var(--clear) - var(--reveal)
+    - 2 * (var(--inset) + var(--gap)) - var(--dimensions-control-height-touch)) / 2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--font-ui-body-m);
+  pointer-events: none;
+  user-select: none;
+}
+.input-affix[data-side="prefix"] {
+  inset-inline-start: calc(var(--field-border) + var(--inset) + var(--start));
+}
+.input-affix[data-side="suffix"] {
+  inset-inline-end: calc(var(--field-border) + var(--inset) + var(--end) + var(--clear) + var(--reveal));
+}
 
 /* The native element owns the entire surface, including its focus outline. */
 .text-input-start, .text-input-end {

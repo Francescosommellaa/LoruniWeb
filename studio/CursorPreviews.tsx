@@ -4,7 +4,7 @@ import { ArrowUpRight, Star } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Slider } from '../src/components/Slider'
-import { TextInput } from '../src/components/TextInput'
+import { Input } from '../src/components/Input'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { cursorAssets } from '../src/components/cursor/cursor-assets'
 import './cursor-previews.css'
@@ -42,7 +42,7 @@ export function CursorPreviews() {
         <Button type="button" size="large" onClick={() => setCount(n => n + 1)}>{`Premi · ${count}`}</Button>
       </Example>
       <Example kind="text" label="Testo" description="Scegli il punto di inserimento e modifica il nome.">
-        <TextInput surface={surface} label="Nome del cocktail" defaultValue="Vortice" autoComplete="off" />
+        <Input surface={surface} label="Nome del cocktail" defaultValue="Vortice" autoComplete="off" />
       </Example>
       <Example kind="image" label="Immagine" description="Due angoli incorniciano il dettaglio.">
         <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />
