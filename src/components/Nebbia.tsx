@@ -63,7 +63,7 @@ function fragments(range: Range) {
   return boxes
 }
 
-function install() {
+function install(inertPanels?: string) {
   const root = document.getElementById('root')!
   const layer = document.createElement('div')
   layer.className = 'nebbia'
@@ -83,6 +83,12 @@ function install() {
     if (active) {
       // Toggling native details can hide a range without firing selectionchange.
       changes.observe(root, { childList: true, subtree: true, attributeFilter: ['open'] })
+      // Like details, a panel can hide a selection without changing the range.
+      if (inertPanels) {
+        for (const panel of root.querySelectorAll(inertPanels)) {
+          changes.observe(panel, { attributeFilter: ['inert'] })
+        }
+      }
       window.addEventListener('scroll', paint, { ...options, capture: true })
       window.addEventListener('resize', paint, options)
       document.fonts.addEventListener('loadingdone', paint, options)
@@ -162,7 +168,7 @@ function install() {
   }
 }
 
-export function Nebbia() {
-  useLayoutEffect(install, [])
+export function Nebbia({ inertPanels }: { inertPanels?: string }) {
+  useLayoutEffect(() => install(inertPanels), [inertPanels])
   return null
 }

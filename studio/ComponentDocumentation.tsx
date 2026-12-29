@@ -27,8 +27,7 @@ function Guide({ current }: { current: ComponentPage }) {
       <h1 id="titolo">{current.title}</h1>
       <p className="lead">{description}</p>
       {examples.map(({ id, title, description, code, demo }) => (
-        <ComponentExample key={id} id={sectionId(id)} title={title} description={description} code={code}
-          codeDisclosure={current.guide.codeDisclosure}>
+        <ComponentExample key={id} id={sectionId(id)} title={title} description={description} code={code}>
           {demo}
         </ComponentExample>
       ))}

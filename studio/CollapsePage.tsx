@@ -25,7 +25,6 @@ function sample(demo: ReactNode, source: string) {
 
 export const collapseGuide: ComponentGuide = {
   description: 'Usa Collapse per mostrare i dettagli di una sezione senza lasciare la pagina.',
-  codeDisclosure: 'collapse',
   examples: [
     {
       id: 'default', title: 'Una sezione alla volta',

@@ -7,4 +7,8 @@ import './studio.css'
 
 // Apply the saved surface before the entry module releases the first paint.
 const root = createRoot(document.getElementById('root')!)
-flushSync(() => root.render(<><Studio /><Nebbia /><ImpulsoSoft /></>))
+flushSync(() => root.render(<>
+  <Studio />
+  <Nebbia inertPanels=".example-frame > .loruni-collapse:last-child > .collapse-item > .collapse-panel" />
+  <ImpulsoSoft />
+</>))

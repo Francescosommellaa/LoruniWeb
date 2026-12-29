@@ -21,22 +21,10 @@
 }
 /* The demo counter is announced but visually clipped. */
 .button-guide .example-frame output { user-select: none; }
-.example-frame > details {
-  margin: 0;
+.example-frame > .loruni-collapse:last-child {
+  padding: var(--dimensions-spacing-8);
   background: var(--veil);
-}
-/* Native details slots can give their children a zero inherited radius. */
-.example-frame > details,
-.example-frame > details:not([open]) > summary,
-.example-frame > details > .studio-code {
   border-radius: 0 0 var(--radius-card-inner) var(--radius-card-inner);
 }
-.example-frame summary {
-  width: 100%;
-  color: var(--secondary);
-  border-radius: 0;
-  /* The existing :active background follows the curve, unlike the native tap overlay. */
-  -webkit-tap-highlight-color: transparent;
-  padding-inline: var(--gap);
-}
-.example-frame summary:hover, .example-frame details[open] summary { color: var(--action); }
+.example-frame > .loruni-collapse:last-child .collapse-trigger > span { user-select: text; }
+.example-frame > .loruni-collapse:last-child .studio-code { border-radius: var(--dimensions-radius-m); }
