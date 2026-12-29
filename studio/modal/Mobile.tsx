@@ -7,8 +7,8 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [ricetta, salva] = useState({ nome: 'Luna', guarnizione: 'Rosmarino' })
   const [bozza, modifica] = useState(ricetta)
 
-  return <>
-    <Modal trigger="Modifica la ricetta" title="Modifica la ricetta" onOpen={() => modifica(ricetta)}
+  return (
+    <Modal surface={surface} trigger="Modifica la ricetta" title="Modifica la ricetta" onOpen={() => modifica(ricetta)}
       actions={chiudi => <>
         <Button variant="outline" onClick={chiudi}>Annulla</Button>
         <Button disabled={!bozza.nome.trim() || !bozza.guarnizione.trim()}
@@ -19,6 +19,5 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
       <Input label="Guarnizione" surface={surface} autoComplete="off" value={bozza.guarnizione}
         onChange={event => modifica({ ...bozza, guarnizione: event.target.value })} />
     </Modal>
-    <output>{ricetta.nome} · {ricetta.guarnizione}</output>
-  </>
+  )
 }

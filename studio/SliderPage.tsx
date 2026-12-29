@@ -46,10 +46,10 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
         min={-10} max={10} step={0.1} defaultValue={-2.5} formatValue={degrees} showLimits />
       <Slider label="Volume" surface={surface} name="volume" defaultValue={60} formatValue={percent} disabled />
       <div className="select-actions">
-        <Button type="submit" size="small">Verifica</Button>
+        <Button type="submit" size="small" confirmed={!!result}>Verifica</Button>
         <Button type="reset" variant="secondary" size="small">Ripristina</Button>
       </div>
-      <output>{result}</output>
+      <output className="sr-only">{result}</output>
     </form>
     <div className="slider-extra">
       <h3>Continuo</h3>
@@ -75,7 +75,7 @@ export function SliderPage() {
     <DisabledExample sample={SliderSample} />
     <h2>Prova la regolazione</h2>
     <p>In Intensità confronta il valore accanto alla traccia con l’ultima conferma. Tieni premuta una freccia e rilasciala. Con Home ed End raggiungi i due estremi.</p>
-    <p>Porta Temperatura sotto zero. Verifica mostra i valori del modulo e Ripristina riporta le regolazioni al punto di partenza. La prova rimane sul dispositivo.</p>
+    <p>Porta Temperatura sotto zero. Verifica conferma i valori con una spunta. Ripristina riporta le regolazioni al punto di partenza. La prova rimane sul dispositivo.</p>
     <h2>Proprietà e stati</h2>
     <dl className="input-reference">
       <dt>Valore</dt>

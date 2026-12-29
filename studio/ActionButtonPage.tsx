@@ -148,7 +148,7 @@ export const actionButtonGuide: ComponentGuide = {
     { label: 'Password', text: <>Usa <code>visible</code> per il tipo del campo e per l’occhio. Il nome del comando segue la visibilità. Con <code>Input</code> di tipo <code>password</code> il pulsante è già incluso.</> },
     { label: 'Quantità', text: <>Usa <code>increment</code> e <code>decrement</code> per passare +1 o −1 a <code>onStep</code>. Ai limiti disattiva solo il verso che li supererebbe. Con <code>repeatOnHold</code> puoi tenere premuto il pulsante o la barra spaziatrice. In Number Input i comandi sono già inclusi.</> },
     { label: 'Pannelli', text: <>Usa <code>dialog</code> con <code>icon</code> e <code>aria-controls</code>. All’apertura porta il focus nel pannello. Dopo una scelta o con Esc riportalo al pulsante.</> },
-    { label: 'Comando', text: <>Con <code>command</code> scegli l’icona e passa la funzione a <code>onAction</code>. Mostra il risultato accanto al pulsante.</> },
+    { label: 'Comando', text: <>Con <code>command</code> scegli l’icona e passa la funzione a <code>onAction</code>. Annuncia l’esito quando l’azione si conclude.</> },
     { label: 'Tastiera', text: 'Tab raggiunge i comandi disponibili. Invio e Spazio li attivano. Nel menu a tre puntini usa le frecce per spostarti ed Esc per tornare al pulsante.' },
   ],
 }

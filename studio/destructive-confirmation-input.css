@@ -5,11 +5,3 @@
 .destructive-confirmation-input-guide form > div:last-child {
   margin-block-start: var(--dimensions-spacing-16);
 }
-.destructive-confirmation-input-guide output {
-  position: absolute;
-  clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-}

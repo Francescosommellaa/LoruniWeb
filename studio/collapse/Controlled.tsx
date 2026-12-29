@@ -15,7 +15,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   return (
     <>
       <div className="checklist-actions">
-        <output>{aperte.length} di {sezioni.length} aperte</output>
+        <output className="sr-only">{aperte.length} di {sezioni.length} aperte</output>
         <Button variant="outline" onClick={() => aggiorna(tutte ? [] : sezioni.map(s => s.titolo))}>
           {tutte ? 'Chiudi tutto' : 'Apri tutto'}
         </Button>

@@ -136,6 +136,9 @@ async function check(width, height) {
     for (const [i, title] of titles.entries()) {
       const block = blocks.nth(i)
       const trigger = block.locator('button[aria-haspopup="dialog"]')
+      const onlyTrigger = () => trigger.evaluate(el => el.parentElement.children.length === 1 &&
+        el.parentElement.innerText === el.innerText && el.checkVisibility({ opacityProperty: true }))
+      assert.ok(await onlyTrigger(), title)
       await trigger.scrollIntoViewIfNeeded()
       const y = await page.evaluate(() => scrollY)
       await activate(trigger)
@@ -159,13 +162,12 @@ async function check(width, height) {
           assert.ok(await inside(), key)
         }
         await activate(button('Annulla'))
-        assert.equal(await block.locator('output').innerText(), 'Alba')
         await activate(trigger)
+        assert.equal(await panel.locator('.modal-body strong').innerText(), 'Alba')
         await activate(button('Scegli Luna'))
-        assert.equal(await block.locator('output').innerText(), 'Luna')
         await activate(trigger)
+        assert.equal(await panel.locator('.modal-body strong').innerText(), 'Luna')
         await activate(button('Scegli Alba'))
-        assert.equal(await block.locator('output').innerText(), 'Alba')
       } else if (i === 1) {
         const heading = panel.getByRole('heading')
         const done = button('Fine')
@@ -187,7 +189,6 @@ async function check(width, height) {
         else await option.press('Space')
         assert.ok(await save.isEnabled())
         await activate(save)
-        assert.equal(await block.locator('output').innerText(), 'Luna aggiunta')
       } else if (i === 4) {
         assert.ok(await panel.locator('.material-base').isVisible())
         if (touch) await page.touchscreen.tap(8, 8)
@@ -201,7 +202,6 @@ async function check(width, height) {
         else assert.equal(await panel.getByRole('textbox').count(), 2)
         await input.fill('Giardino')
         await activate(button('Salva'))
-        assert.match(await block.locator('output').innerText(), /Giardino/)
       } else if (i === 8) {
         const field = panel.getByRole('combobox')
         assert.ok(await focused(field))
@@ -216,7 +216,6 @@ async function check(width, height) {
         if (touch) await luna.tap()
         else await luna.click()
         await activate(button('Scegli'))
-        assert.equal(await block.locator('output').innerText(), 'Luna')
       } else {
         const show = button('Mostra notifica')
         await activate(show)
@@ -235,6 +234,37 @@ async function check(width, height) {
       assert.ok(!await locked())
       assert.equal(await page.evaluate(() => scrollY), y)
       await settle(page.locator('dialog.loruni-modal').nth(i))
+      assert.ok(await onlyTrigger(), title)
+      if ([0, 3, 5, 6, 7, 8].includes(i)) {
+        if (i === 5) {
+          await activate(trigger)
+          assert.equal(await panel.locator('.modal-body strong').innerText(), 'Calice')
+          await activate(button('Usa Tumbler'))
+          assert.equal(await panel.count(), 0)
+          assert.ok(await focused(trigger) && await onlyTrigger())
+          assert.equal(await page.evaluate(() => scrollY), y)
+        }
+        await activate(trigger)
+        await settle(panel)
+        const value = i === 8 ? panel.getByRole('combobox') : i === 6 || i === 7
+          ? panel.getByRole('textbox').first() : panel.locator('.modal-body strong')
+        assert.ok(await value.evaluate(el => el.checkVisibility({ opacityProperty: true }) && el.offsetWidth > 0))
+        if (i === 0) assert.equal(await value.innerText(), 'Alba')
+        if (i === 3) assert.equal(await value.innerText(), 'Luna aggiunta')
+        if (i === 5) {
+          assert.equal(await value.innerText(), 'Tumbler')
+          await activate(button('Usa Calice'))
+        } else {
+          if (i === 6 || i === 7) assert.equal(await value.inputValue(), 'Giardino')
+          if (i === 7) assert.equal(await panel.getByRole('textbox').last().inputValue(), 'Rosmarino')
+          if (i === 8) assert.equal(await value.inputValue(), 'Luna')
+          await activate(button('Annulla'))
+        }
+        assert.equal(await panel.count(), 0)
+        assert.ok(await focused(trigger) && await onlyTrigger())
+        assert.equal(await page.evaluate(() => scrollY), y)
+        await settle(page.locator('dialog.loruni-modal').nth(i))
+      }
     }
     const first = blocks.first().locator('button[aria-haspopup="dialog"]')
     await first.press('Enter')

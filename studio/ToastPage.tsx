@@ -55,7 +55,7 @@ export const toastGuide: ComponentGuide = {
     },
     {
       id: 'azione', title: 'Con azione',
-      description: 'Scegli Mostra per leggere gli ingredienti accanto al pulsante.',
+      description: 'Scegli Mostra per leggere gli ingredienti nella notifica.',
       ...sample(Azione, azione),
     },
     {

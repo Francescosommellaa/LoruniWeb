@@ -15,7 +15,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
     <Button variant="outline" aria-haspopup="dialog" onClick={() => impostaStato('aperta')}>
       Elimina categoria
     </Button>
-    <output>{stato === 'completata' ? 'Categoria eliminata.' : ''}</output>
+    <output className="sr-only">{stato === 'completata' ? 'Categoria eliminata.' : ''}</output>
     <DestructiveActionModal surface={surface} open={stato === 'aperta' || stato === 'attesa'}
       title="Elimina categoria" verificationPhrase="Classici"
       description="I cocktail della categoria Classici resteranno nella carta, senza categoria."

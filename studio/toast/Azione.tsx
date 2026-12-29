@@ -3,14 +3,14 @@ import { Button } from '../../src/components/Button'
 import { Toast } from '../../src/components/Toast'
 
 export function Esempio() {
-  const [visible, setVisible] = useState(false)
-  return <>
-    <Toast trigger={show => <Button onClick={() => {
-      setVisible(false)
-      show()
-    }}>Cerca Luna</Button>} action={{ label: 'Mostra', onClick: () => setVisible(true) }}>
-      Ricetta trovata
-    </Toast>
-    {visible && <span>Bergamotto e salvia</span>}
-  </>
+  const [mostra, prepara] = useState<() => void>()
+  return <Toast trigger={apri => <Button onClick={() => {
+    prepara(() => apri)
+    apri()
+  }}>Cerca Luna</Button>} action={mostra && { label: 'Mostra', onClick: () => {
+    prepara(undefined)
+    mostra()
+  } }}>
+    {mostra ? 'Ricetta trovata' : 'Bergamotto e salvia'}
+  </Toast>
 }
