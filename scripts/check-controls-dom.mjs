@@ -106,9 +106,11 @@ async function inspect() {
       if (location.hash === '#componenti/link') count('.link-states a[data-sample=visited]', 1)
       for (const [slug, n] of [['link', 5], ['navigation-link', 10], ['banner', 2]]) {
         if (location.hash !== '#componenti/' + slug) continue
-        for (const surface of ['light', 'dark']) {
-          if (surface === 'dark') {
-            document.querySelector('header input[role=switch]').click()
+        const toggle = document.querySelector('header input[role=switch]')
+        const surfaces = toggle.checked ? ['dark', 'light'] : ['light', 'dark']
+        for (const surface of surfaces) {
+          if (toggle.checked !== (surface === 'dark')) {
+            toggle.click()
             await new Promise(resolve => setTimeout(resolve, 750))
           }
           if (slug === 'banner') {
