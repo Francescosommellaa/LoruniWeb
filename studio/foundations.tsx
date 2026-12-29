@@ -251,8 +251,6 @@ export function Motion() {
         <Link data-surface={surface} href="https://example.invalid/ricette" rel="noreferrer" icon={ArrowRight}>Ricette estive</Link>
       </div>
       <p>Attiva un link per vedere il colore di visita. La prova si azzera quando lasci questa pagina.</p>
-      <h2>Misura</h2>
-      <p>Quando cambia la percentuale, il numero si aggiorna subito. Gli archi e lo spicchio si muovono in 320 ms. Se inverti la direzione, ripartono dalla posizione raggiunta. Il bordo dello spicchio resta fermo. Durante il calcolo l’anello compie due giri e si ferma. Con il movimento ridotto resta visibile il messaggio di attesa.</p>
       <h2>Impulso Soft</h2>
       <div className="impulso-study">
         <div>
@@ -263,7 +261,9 @@ export function Motion() {
             autoComplete="off" spellCheck={false} placeholder="Es. scorza di cedro" />
         </div>
       </div>
-      <p>Passa dal pulsante al campo con Tab e torna con Maiusc + Tab. In 220 ms l’impulso si dissolve. Resta il contorno Vermilion di 2 px, a 2 px dal bordo. Con il movimento ridotto appare solo il contorno.</p>
+      <p>Con un clic o un tocco sul campo resta il bordo neutro. Per vedere il focus da tastiera passa dal pulsante al campo con Tab e torna con Maiusc + Tab. In 220 ms l’impulso si dissolve. Resta un contorno di 2 px, grigio scuro su chiaro e bianco su scuro, a 2 px dal bordo. Con il movimento ridotto appare solo il contorno.</p>
+      <h2>Misura</h2>
+      <p>Quando cambia la percentuale, il numero si aggiorna subito. Gli archi e lo spicchio si muovono in 320 ms. Se inverti la direzione, ripartono dalla posizione raggiunta. Il bordo dello spicchio resta fermo. Durante il calcolo l’anello compie due giri e si ferma. Con il movimento ridotto resta visibile il messaggio di attesa.</p>
       <h2>Action Button</h2>
       <p>Apri il menu e richiudilo a metà gesto. Le linee tornano dalla posizione raggiunta. Nel menu delle azioni e in Breadcrumbs il punto centrale si solleva al passaggio del mouse. Quando apri il menu, i punti esterni formano una X. La X di chiusura ruota al passaggio del mouse e si restringe alla pressione. Quando mostri la password, le palpebre si chiudono e la pupilla si ritira. Nascondila a metà gesto per invertire il movimento. Al rilascio il più sale e il meno scende. Se tieni premuto, il valore si aggiorna più volte e il segno rimbalza una volta sola. Il chevron anticipa la rotazione al passaggio del mouse, come in Collapse. Le frecce si allungano nella direzione del passo. Quando la copia riesce, i due fogli lasciano spazio alla spunta per 900 ms.</p>
       <NebbiaStudy />

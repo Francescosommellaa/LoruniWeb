@@ -45,7 +45,7 @@
   font: var(--font-ui-label-m);
 }
 .index-entry:focus-visible {
-  outline-color: var(--colori-semantici-ui-action-primary);
+  outline-color: var(--impulso-ink);
   outline-offset: var(--dimensions-spacing-2);
 }
 @media (hover: hover) {

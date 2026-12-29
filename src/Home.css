@@ -20,8 +20,6 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 .bar-intro { position: relative; align-self: flex-start; max-width: 100%; }
 .bar-photos, .loruni-bar .control-surface { user-select: none; }
 .loruni-bar #cocktail .bar-tastes { position: relative; z-index: 1; }
-.loruni-bar .control-surface:focus-visible { outline-color: var(--colori-semantici-brand-light); }
-.loruni-bar #cocktail .control-surface:focus-visible { outline-color: var(--colori-semantici-ui-action-primary); }
 .bar-opening { position: relative; }
 .bar-header,
 .bar-header nav,
@@ -341,6 +339,7 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 
 /* Home only. Keep the consent text, order, actions and equal button treatment. */
 html:has(.loruni-bar) #cc-main .cm {
+  --impulso-ink: var(--colori-base-neutral-50);
   --cc-bg: color-mix(in srgb, var(--colori-semantici-brand-dominant) 96%, transparent);
   --cc-primary-color: var(--colori-semantici-brand-light);
   --cc-secondary-color: var(--colori-semantici-brand-surface);
@@ -364,7 +363,6 @@ html:has(.loruni-bar) #cc-main .cm__btn-group .cm__btn {
 }
 
 html:has(.loruni-bar) #cc-main .cm__btn-group .cm__btn:hover { background: var(--colori-base-vermilion-100); }
-html:has(.loruni-bar) #cc-main .cm :focus-visible { outline-color: var(--colori-semantici-brand-light); }
 @media (min-width: 700px) {
   html:has(.loruni-bar) #cc-main .cm.cm--left { left: auto; right: var(--dimensions-spacing-24); }
 }

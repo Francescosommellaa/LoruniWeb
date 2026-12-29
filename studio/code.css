@@ -48,7 +48,7 @@
   font: inherit;
 }
 .studio-code pre:focus-visible {
-  outline: var(--dimensions-border-strong) solid var(--action);
+  outline: var(--dimensions-border-strong) solid var(--impulso-ink);
   outline-offset: var(--dimensions-spacing-4);
 }
 .studio-code code {

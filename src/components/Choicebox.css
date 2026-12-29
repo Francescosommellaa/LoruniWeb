@@ -56,7 +56,7 @@
   background-color: color-mix(in srgb, var(--tile-accent) 6%, transparent);
 }
 .loruni-choicebox .elastic-choice .loruni-field:has(input:focus-visible) {
-  border-color: var(--colori-semantici-brand-accent);
+  border-color: var(--impulso-ink);
 }
 .loruni-choicebox .elastic-choice .loruni-field:has(input:disabled) {
   --tile-accent: var(--disabled-edge);

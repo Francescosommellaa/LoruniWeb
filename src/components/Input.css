@@ -1,0 +1,109 @@
+.input-control[data-rounded][data-size],
+.input-split[data-rounded] .loruni-select { --control-radius: var(--dimensions-radius-full); }
+
+.input-control {
+  --divider: color-mix(in srgb, var(--field-hover) 65%, transparent);
+}
+.input-control .input-affix:only-of-type {
+  max-inline-size: max(0px, 100% - var(--start) - var(--end) - var(--clear) - var(--reveal)
+    - 2 * var(--inset) - var(--gap) - var(--dimensions-control-height-touch));
+}
+.input-control[data-dividers] .input-affix { inset-block: var(--gap); }
+.input-control[data-dividers] .input-affix[data-side="prefix"] {
+  padding-inline-end: var(--gap);
+  border-inline-end: var(--field-border) solid var(--divider);
+}
+.input-control[data-dividers] .input-affix[data-side="suffix"] {
+  padding-inline-start: var(--gap);
+  border-inline-start: var(--field-border) solid var(--divider);
+}
+
+/* Reserve room for the choice. Typing in either part never moves the other. */
+.input-split {
+  display: flex;
+  min-inline-size: 0;
+  --picker: clamp(6.5rem, 26%, 9rem);
+}
+.input-split[data-side="end"] { --picker: clamp(6.5rem, 24%, 8rem); }
+.input-split > .input-control { flex: 1; }
+.input-split > .loruni-field { flex: 0 0 var(--picker); }
+.input-split > .loruni-field > .field-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.input-split .loruni-select input {
+  padding-inline: var(--gap) calc(var(--height) - var(--dimensions-spacing-4));
+}
+.input-split .loruni-select { --field-status: initial; }
+.input-split .text-input:focus-within { z-index: 1; }
+
+/* The pointer follows one continuous outer edge. Keyboard focus stays on its segment. */
+.input-split[data-side="start"] .loruni-select input,
+.input-split[data-side="end"] .input-control input:focus {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.input-split[data-side="end"] .loruni-select input,
+.input-split[data-side="start"] .input-control input:focus {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+@media (forced-colors: none) {
+  .input-split { position: relative; }
+  .input-split:has(input[data-field-pointer]:focus)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: var(--dimensions-border-default) solid var(--field-status, var(--pointer-edge));
+    box-shadow: var(--pointer-halo);
+    border-radius: var(--radius-default);
+    pointer-events: none;
+  }
+  .input-split:has([data-size="small"])::before { border-radius: var(--radius-compact); }
+  .input-split[data-rounded]::before { border-radius: var(--dimensions-radius-full); }
+  .input-split .text-input input:enabled:is(:hover, [aria-expanded="true"]) {
+    border-color: var(--field-status, transparent);
+  }
+  /* A second native border here would extend the short divider to full height. */
+  .input-split[data-side="start"] .text-input.loruni-select input:enabled,
+  .input-split[data-side="end"] .text-input.input-control input:enabled {
+    border-inline-end-color: transparent;
+  }
+  .input-split[data-side="end"] .text-input.loruni-select input:enabled,
+  .input-split[data-side="start"] .text-input.input-control input:enabled {
+    border-inline-start-color: transparent;
+  }
+  .input-split:has(input:focus-visible:not([data-field-pointer])) .input-control::after {
+    visibility: hidden;
+  }
+}
+
+/* Join the inside corners without clipping either native focus outline. */
+.input-split {
+  background: linear-gradient(var(--field-fill), var(--field-fill)) center /
+    calc(100% - var(--dimensions-control-height-touch)) 100% no-repeat;
+}
+.input-split:has(input:disabled) { --field-fill: var(--field-inactive); }
+.input-split .input-control::after {
+  content: "";
+  position: absolute;
+  inset-block: max(var(--gap), (var(--height) - var(--icon)) / 2);
+  border-inline-start: var(--field-border) solid var(--divider);
+  pointer-events: none;
+}
+.input-split[data-side="start"] .input-control::after { inset-inline-start: 0; }
+.input-split[data-side="end"] .input-control::after { inset-inline-end: 0; }
+
+:is(.input-control, .input-split, .input-split .loruni-select):has(input:disabled) {
+  --disabled-ink: var(--disabled-label);
+  --field-inactive: var(--colori-base-neutral-100);
+  --divider: var(--disabled-label);
+  --field-status: transparent;
+}
+.loruni-field[data-surface="dark"] :is(.input-control, .input-split, .input-split .loruni-select):has(input:disabled) {
+  --field-inactive: color-mix(in srgb, var(--colori-semantici-brand-dominant) 80%, var(--colori-semantici-ui-text-secondary));
+}

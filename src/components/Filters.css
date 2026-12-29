@@ -57,11 +57,13 @@
 }
 .filter-back[inert] { opacity: 0; pointer-events: none; }
 /* Editable inputs match :focus-visible even after a pointer opens the dialog. */
-.filter-menu[data-pointer] input:focus {
-  outline: none !important;
-  animation: none;
+@media (forced-colors: none) {
+  .filter-menu[data-pointer] input:focus {
+    outline: none !important;
+    animation: none;
+  }
+  .filter-menu[data-pointer] [data-current] { outline: none; }
 }
-.filter-menu[data-pointer] [data-current] { outline: none; }
 .filter-menu .multiselect-panel { min-height: 0; }
 .filter-panel[data-nested] .loruni-field {
   margin-inline-start: calc(var(--dimensions-control-height-touch) + var(--gap));
