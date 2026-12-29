@@ -19,7 +19,7 @@ async function settle(page) {
 
 async function checkRestoredTheme(page, theme) {
   assert.equal(await page.locator('html').getAttribute('data-surface'), theme)
-  const toggle = page.locator('header').getByRole('switch', { name: 'Fondo scuro' })
+  const toggle = page.locator('header').getByRole('radio', { name: 'Scuro', exact: true })
   assert.equal(await toggle.isChecked(), theme === 'dark', 'Switch dopo Indietro · ' + theme)
 }
 

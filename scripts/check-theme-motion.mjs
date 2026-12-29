@@ -14,11 +14,11 @@ try {
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(700)
     for (const target of ['dark', 'light']) {
-      const result = await page.evaluate(async () => {
+      const result = await page.evaluate(async value => {
         const frames = []
         const properties = new Set()
         const start = performance.now()
-        document.querySelector('header input[role=switch]').click()
+        document.querySelector('header input[type=radio][value=' + value + ']').click()
         const transition = document.activeViewTransition
         await transition.ready
         const ready = performance.now() - start
@@ -36,7 +36,7 @@ try {
         const gaps = frames.slice(1).map((t, i) => t - frames[i]).sort((a, b) => a - b)
         return { ready: Math.round(ready), frames: frames.length, p95: Math.round(gaps[Math.floor(gaps.length * .95)]),
           properties: [...properties], surface: document.documentElement.dataset.surface }
-      })
+      }, target)
       console.log(width, target, result)
       assert.equal(result.surface, target)
       assert.ok(result.frames > 2)

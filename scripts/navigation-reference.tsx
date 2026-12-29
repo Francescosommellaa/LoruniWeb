@@ -3,7 +3,7 @@ import { Breadcrumbs } from '../src/components/Breadcrumbs'
 import { PageDirections } from '../studio/navigation-link/PageDirections'
 import { SectionNav } from '../studio/navigation-link/SectionNav'
 import { createRoot } from 'react-dom/client'
-import { Switch } from '../src/components/Switch'
+import { ThemeSwitch } from '../src/components/ThemeSwitch'
 import { StudioSurface, useStudioTheme } from '../studio/theme'
 import { ArrowDown, ArrowLeft, ArrowRight, House } from 'lucide-react'
 import { NavigationLink } from '../src/components/NavigationLink'
@@ -16,11 +16,11 @@ const destinations = [
 ]
 
 export function Reference() {
-  const { surface, dark, change } = useStudioTheme()
+  const { surface, preference, change } = useStudioTheme()
   return (
     <StudioSurface.Provider value={surface}>
       <div className="studio-shell">
-        <header><Switch label="Fondo scuro" size="touch" surface={surface} checked={dark} onCheckedChange={change} /></header>
+        <header><ThemeSwitch surface={surface} value={preference} onChange={change} /></header>
         <main>
           <article className="components component-guide navigation-guide">
             <div className="navigation-preview">

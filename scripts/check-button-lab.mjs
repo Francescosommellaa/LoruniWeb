@@ -41,7 +41,7 @@ async function check(width, height) {
   assert.equal(await page.locator('.button-states').count(), 0)
   assert.equal(await page.getByRole('heading', { name: 'Disponibile e Disabled' }).count(), 0)
   const matrix = page.locator('.button-variants')
-  const switcher = page.locator('header').getByRole('switch', { name: 'Fondo scuro' })
+  const switcher = page.locator('header').getByRole('radio', { name: 'Scuro', exact: true })
   const result = matrix.locator('output')
   const button = matrix.locator('[data-example=available] [data-variant=primary]')
   assert.ok(await switcher.isVisible())

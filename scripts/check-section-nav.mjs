@@ -156,17 +156,19 @@ async function shrinkDuringSlide() {
 async function themeDuringResize() {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto(url + '#componenti/cursor')
-  const toggle = page.locator('header').getByRole('switch', { name: 'Fondo scuro' })
+  const toggle = page.locator('header').getByRole('radio', { name: 'Sistema', exact: true })
   await toggle.waitFor()
   await page.evaluate(() => document.fonts.ready)
-  assert.equal(await toggle.isChecked(), false)
+  assert.equal(await toggle.isChecked(), true)
+  assert.equal(await page.locator('header .switch-track').getAttribute('data-surface'), 'light')
   for (const [width, colorScheme, route] of [[320, 'dark', '#panoramica'], [390, 'light', '#componenti']]) {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ colorScheme })
     await page.goto(url + route)
     await page.locator('header nav a[aria-current][href="' + route + '"]').waitFor()
     await page.waitForFunction(mode => document.documentElement.dataset.surface === mode, colorScheme, { timeout: 5000 })
-    assert.equal(await toggle.isChecked(), colorScheme === 'dark')
+    assert.equal(await toggle.isChecked(), true)
+    assert.equal(await page.locator('header .switch-track').getAttribute('data-surface'), colorScheme)
     assert.deepEqual(await page.evaluate(inspect), [])
   }
   await page.close()

@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { Switch } from '../src/components/Switch'
+import { ThemeSwitch } from '../src/components/ThemeSwitch'
 import { StudioSurface, useStudioTheme, useSurface } from '../studio/theme'
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -68,12 +68,12 @@ function Samples() {
 }
 
 export function Reference() {
-  const { surface, dark, change } = useStudioTheme()
+  const { surface, preference, change } = useStudioTheme()
   return (
     <StudioSurface.Provider value={surface}>
       <div className="studio-shell">
-        {/* History must not restore a stale checkbox over the saved theme. */}
-        <header><Switch autoComplete="off" label="Fondo scuro" size="touch" surface={surface} checked={dark} onCheckedChange={change} /></header>
+        {/* History must not restore a stale choice over the saved theme. */}
+        <header><ThemeSwitch surface={surface} value={preference} onChange={change} /></header>
         <main>
           <Samples />
           <div className="scia-study">
