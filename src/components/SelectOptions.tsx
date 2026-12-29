@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
 import { Check } from 'lucide-react'
+import { Shaker } from './Shaker'
 
 export type SelectOption = {
   value: string
@@ -8,6 +9,17 @@ export type SelectOption = {
   disabled?: boolean
 }
 export type SelectGroup = { label: string, options: readonly SelectOption[] }
+
+export function SelectIcon({ icon, busy, editable }: {
+  icon?: ReactElement
+  busy?: boolean
+  editable?: boolean
+}) {
+  if (!busy && !icon) return null
+  return <span className={editable ? 'text-input-start' : undefined} aria-hidden="true">
+    {busy ? <Shaker decorative /> : icon}
+  </span>
+}
 
 export function SelectOptions({ options, selected, active, ids, choose, message, renderLabel }: {
   options: readonly (SelectOption | SelectGroup)[]

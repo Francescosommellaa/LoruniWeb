@@ -4,7 +4,7 @@ import {
 } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { ActionButton } from './ActionButton'
-import { SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
+import { SelectIcon, SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
 import { Field, type FieldProps } from './Field'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import '../styles/floating-menu.css'
@@ -44,7 +44,7 @@ type TriggerProps = Pick<ComponentPropsWithRef<'button'>,
 
 export function SelectTrigger({ icon, indicator, selectedLabel, placeholder, busy, ...control }: TriggerProps) {
   return <button {...control} type="button" className="select-trigger" role="combobox" aria-busy={busy || undefined}>
-    {icon && <span aria-hidden="true">{icon}</span>}
+    <SelectIcon icon={icon} busy={busy} />
     <span className="select-value" data-placeholder={selectedLabel === undefined || undefined}>
       {selectedLabel ?? placeholder}
     </span>
@@ -160,7 +160,7 @@ export function Select({
       data-control-height={size}>
       <SelectTrigger {...button} id={control.id} ref={trigger} form={form} disabled={disabled}
         icon={icon} indicator={<ChevronDown className="floating-chevron" aria-hidden="true" />}
-        selectedLabel={selected?.label} placeholder={loading ? message : placeholder}
+        selectedLabel={selected?.label} placeholder={loading ? 'Caricamento…' : placeholder}
         popoverTarget={listId} aria-controls={listId}
         aria-expanded={open} aria-haspopup="listbox" aria-activedescendant={activeId}
         aria-required={required} aria-invalid={control['aria-invalid']} busy={loading}

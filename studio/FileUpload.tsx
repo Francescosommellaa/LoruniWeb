@@ -4,6 +4,7 @@ import { Check, CloudUpload, FileImage, FileText, Paperclip, Plus } from 'lucide
 import { ActionButton } from '../src/components/ActionButton'
 import { Button } from '../src/components/Button'
 import { Field } from '../src/components/Field'
+import { Shaker } from '../src/components/Shaker'
 import { rebound } from '../src/components/elastic-choice'
 import type { SelectProps } from '../src/components/Select'
 import { inspectHeader, localPolicy, selectionError, simulatedApproval, type Metadata, type Restrictions } from './upload-policy'
@@ -75,6 +76,7 @@ export function FileUpload(props: FileUploadProps) {
   const total = items.reduce((sum, item) => sum + metadata(item).size, 0)
   const limit = items.length >= rules.count || total >= rules.total
   const unavailable = !!disabled || !accept || !rules.count || !rules.bytes || !rules.total
+  const checking = !unavailable && reading !== undefined
   const blocked = unavailable || limit || reading !== undefined
   const restricted = !!selectionError(rules, items.map(metadata))
   const error = invalid ? errorMessage || 'Selezione non valida.' : message
@@ -171,7 +173,7 @@ export function FileUpload(props: FileUploadProps) {
       helperText={description} validation={error ? { state: 'error', message: error } : { state: 'neutral' }}>
       {control => <>
         <div className="loruni-select upload-control" data-full data-control-height={size}
-          aria-busy={(!unavailable && reading !== undefined) || undefined}>
+          aria-busy={checking || undefined}>
           <input type="file" ref={input} hidden disabled={unavailable} multiple={multiple} accept={accept}
             aria-label={label} required={missing} onInvalid={event => {
               event.preventDefault()
@@ -199,7 +201,9 @@ export function FileUpload(props: FileUploadProps) {
               void select(event.dataTransfer.files)
             }}>
             <span className="elastic-choice" data-size={size} aria-hidden="true">
-              <span className="elastic-indicator" ref={glyph}><Icon /></span>
+              <span className="elastic-indicator" ref={glyph}>
+                {checking ? <Shaker decorative /> : <Icon />}
+              </span>
             </span>
             <span>{action}</span>
             {!compact && (!blocked || unavailable) && !drag && <span className="upload-alternative">oppure scegli dal dispositivo</span>}
@@ -224,8 +228,14 @@ export function FileUpload(props: FileUploadProps) {
                 <div className="upload-info">
                   <strong>{file.name}</strong>
                   <span>{sample ? 'Campione' : 'Solo locale'}{showFileSize && ' · ' + fileSize(file.size)}</span>
-                  <span className="upload-stage">{stage === 'Approvato' && <Check aria-hidden="true" />}{stage}</span>
-                  {showProgress && stage === 'Caricamento' && <progress aria-label={'Trasferimento simulato ' + file.name} />}
+                  <span className="upload-stage">
+                    {showProgress && stage === 'Caricamento' && <>
+                      <Shaker decorative size="small" />
+                      <progress aria-label={'Trasferimento simulato ' + file.name} />
+                    </>}
+                    {stage === 'Approvato' && <Check aria-hidden="true" />}
+                    {stage}
+                  </span>
                 </div>
                 <div className="upload-actions">
                   {command && <Button size="small" disabled={disabled} aria-label={command + ' ' + file.name}
