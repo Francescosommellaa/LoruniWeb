@@ -61,6 +61,14 @@ try {
         await document.fonts.ready
         await Promise.all(document.querySelector('main article').getAnimations().map(a => a.finished))
       })
+      if (route === '#componenti/banner') {
+        const choose = el => touch ? el.tap() : el.click()
+        await choose(page.getByRole('combobox', { name: 'Azione' }))
+        await choose(page.getByRole('option', { name: 'NavigationLink', exact: true }))
+        const program = page.locator('.banner-preview').getByRole('link', { name: 'Vedi programma', exact: true })
+        assert.ok(await program.isVisible())
+        assert.equal(await program.getAttribute('href'), '#programma')
+      }
       const links = page.locator('main article a[href]:not(.components-link):visible')
       if (route === '#componenti/separatore') {
         assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.hash)), ['#cocktail', '#analcolici'])
