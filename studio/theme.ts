@@ -1,4 +1,4 @@
-import { createContext, useContext, useLayoutEffect, useRef, useState } from 'react'
+import { createContext, useContext, useInsertionEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
 type Surface = 'light' | 'dark'
@@ -31,7 +31,9 @@ export function useStudioTheme() {
   const [dark, setDark] = useState(surface === 'dark')
   const active = useRef<ViewTransition | null>(null)
 
-  useLayoutEffect(() => {
+  // Install the palette before child layout effects measure the header.
+  // Otherwise its background transitions from the default light surface on reload.
+  useInsertionEffect(() => {
     const root = document.documentElement
     root.dataset.surface = surface
     return () => { delete root.dataset.surface }
