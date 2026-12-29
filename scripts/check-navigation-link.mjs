@@ -1,3 +1,4 @@
+import { linkReference } from './link-reference.mjs'
 // After pnpm studio:deploy. Supply the path of the existing Playwright installation.
 import assert from 'node:assert/strict'
 import { closeProfile, colorsURL, earth, earthOnDark, freshPage, inkPixels, localReferences, nativeVisit } from './link-browser.mjs'
@@ -50,15 +51,20 @@ try {
     assert.equal(expected[0], '12px')
     const linkRing = ['8px', ...expected.slice(1)]
     await page.goto(url + '#componenti/link')
+    await linkReference(page)
     const sample = page.locator('.link-states [data-sample=focus]')
     assert.deepEqual(await sample.evaluate(ring), linkRing, 'Radius M e stesso Impulso Soft di Button')
-    const content = page.locator('.link-preview a').first()
-    await page.locator('.link-preview a').last().focus()
+    const fixed = await sample.evaluate(ring)
+    await page.goto(url + '#componenti/link')
+    const content = page.locator('.link-preview a').last()
+    await page.locator('.link-variants a').last().focus()
     await page.keyboard.press('Shift+Tab')
-    assert.ok(await page.locator('.link-preview a').nth(1).evaluate(el => el.matches(':focus-visible') && !el.querySelector('svg')))
-    await page.keyboard.press('Shift+Tab')
+    assert.ok(await page.locator('.link-variants a').first().evaluate(el => el.matches(':focus-visible') && !el.querySelector('svg')))
+    await page.locator('.link-preview a').first().focus()
+    await page.keyboard.press('Tab')
     assert.deepEqual(await content.evaluate(ring), linkRing)
-    for (const item of [sample, content]) {
+    assert.deepEqual(await content.evaluate(ring), fixed)
+    for (const item of [page.locator('.link-preview a').first(), content]) {
       assert.ok(await item.evaluate(el => {
         const label = el.querySelector('.scia').getBoundingClientRect()
         const icon = el.querySelector('svg').getBoundingClientRect()
@@ -93,6 +99,10 @@ try {
     await page.goBack()
     await content.waitFor()
     await nativeVisit(content, earth)
+    assert.equal(await page.locator('.components-link').count(), 0)
+    await navigation(page, '.component-pages a')
+    await follow(page.locator('.component-pages a[rel=next]'))
+    await page.waitForURL(url + '#componenti/navigation-link')
     await navigation(page, '.components-link')
     await navigation(page, '.component-pages a')
     const back = page.locator('.components-link')

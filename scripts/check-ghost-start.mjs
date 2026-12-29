@@ -22,7 +22,7 @@ const server = await preview({
 })
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
-  await page.goto('http://127.0.0.1:4407/#componenti/link')
+  await page.goto('http://127.0.0.1:4407/#componenti/navigation-link')
   const back = page.locator('.components-link')
   await back.waitFor()
   await page.evaluate(() => document.fonts.ready)

@@ -1,3 +1,4 @@
+import { linkReference } from './link-reference.mjs'
 // Run after the Studio build. Use only internal demo targets.
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
@@ -12,7 +13,8 @@ try {
     const page = await freshPage({ viewport: { width, height }, hasTouch: width < 700 })
     await page.goto('http://127.0.0.1:4281/#componenti/link')
     await page.waitForSelector('.link-preview')
-    await page.evaluate(() => document.fonts.ready)
+    const url = page.url()
+    await linkReference(page)
     const examples = page.locator('.link-preview a')
     const contrasts = await page.locator('.link-states a').evaluateAll(nodes => {
       const luminance = color => color.match(/\d+/g).slice(0, 3).reduce((sum, component, i) => {
@@ -51,6 +53,9 @@ try {
     await page.getByLabel('Sottolineatura a riposo').check()
     assert.equal(await first.locator('.scia[data-underlined]').count(), 1)
     unchanged(await first.boundingBox())
+    await page.goto(url)
+    await page.waitForSelector('.link-copy a')
+    await page.evaluate(() => document.fonts.ready)
     const inline = page.locator('.link-copy a')
     assert.ok(await inline.evaluate((el, narrow) => {
       const label = el.querySelector('.scia')
@@ -69,9 +74,10 @@ try {
         .filter(style => style.content !== 'none').map(style => parseFloat(style.width))
       return widths.length === fragments.length && fragments.every((r, i) => Math.abs(r.width - widths[i]) < 1)
     }), 'una Scia della larghezza del testo per ogni riga')
-    await first.scrollIntoViewIfNeeded()
+    const suffix = page.locator('.link-preview a').last()
+    await suffix.scrollIntoViewIfNeeded()
     await page.waitForTimeout(380)
-    assert.ok(await first.evaluate(el => {
+    assert.ok(await suffix.evaluate(el => {
       const rect = el.getBoundingClientRect()
       const cx = rect.x + rect.width / 2, cy = rect.y + rect.height / 2
       return [-23, 23].every(dy => document.elementFromPoint(cx, cy + dy)?.closest('a') === el)
