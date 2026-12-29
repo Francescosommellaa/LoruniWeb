@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { ComponentGuide } from './component-guide'
 import { pixels } from './token-values'
-import { keys, loadingCode, shapes, sizes, snippet, statesCode, variants } from './button-code'
-import { Icons, Loading, PrefixSuffix, Rounded, Sizes, States, Types, Wide } from './ButtonDemos'
+import { disabledCode, keys, loadingCode, shapes, sizes, snippet, variantsCode } from './button-code'
+import { Disabled, Icons, Loading, PrefixSuffix, Rounded, Sizes, Types, Wide } from './ButtonDemos'
 
 const preview = (demo: ReactNode) => <Cursor enabled buttonStates>{demo}</Cursor>
 
@@ -12,17 +12,15 @@ export const buttonGuide: ComponentGuide = {
   examples: [
     {
       id: 'dimensioni', title: 'Dimensioni',
-      description: 'Medium è la misura predefinita. Confronta ogni taglia con Disabled.',
+      description: 'Medium è la misura predefinita.',
       demo: preview(<Sizes />),
-      code: snippet(keys(sizes).flatMap(size => [
-        `<Button size="${size}">Continua</Button>`, `<Button size="${size}" disabled>Continua</Button>`,
-      ])),
+      code: snippet(keys(sizes).map(size => `<Button size="${size}">Continua</Button>`)),
     },
     {
       id: 'varianti', title: 'Varianti e dimensioni',
       demo: preview(<Types />),
-      code: snippet(keys(variants).flatMap(variant => keys(sizes).map(size =>
-        `<Button variant="${variant}" size="${size}" suffixIcon={<ArrowRight />}>Continua</Button>`))),
+      description: 'Premi un pulsante per provare la conferma. Usa Tab per vedere il focus.',
+      code: variantsCode,
     },
     {
       id: 'icona', title: 'Solo icona',
@@ -37,7 +35,6 @@ export const buttonGuide: ComponentGuide = {
       code: snippet([
         '<Button prefixIcon={<ArrowLeft />}>Indietro</Button>',
         '<Button suffixIcon={<ArrowRight />}>Continua</Button>',
-        '<Button prefixIcon={<ArrowLeft />} suffixIcon={<ArrowRight />}>Scambia</Button>',
       ]),
     },
     {
@@ -47,8 +44,12 @@ export const buttonGuide: ComponentGuide = {
         `<Button rounded variant="outline" size="${size}">Continua</Button>`)),
     },
     {
+      id: 'disabled', title: 'Disabled',
+      demo: preview(<Disabled />),
+      code: disabledCode,
+    },
+    {
       id: 'loading', title: 'Loading',
-      description: 'Premi un pulsante con la freccia per provare il caricamento.',
       demo: preview(<Loading />),
       code: loadingCode,
     },
@@ -59,12 +60,6 @@ export const buttonGuide: ComponentGuide = {
         '<Button fullWidth icon={<ArrowRight />} iconPosition="end">Continua</Button>',
         '<Button fullWidth icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />',
       ]),
-    },
-    {
-      id: 'stati', title: 'Varianti e stati',
-      description: 'Confronta Focus visible e Disabled. Premi Salva per provare Confirmed.',
-      demo: preview(<States />),
-      code: statesCode,
     },
   ],
   practices: [
@@ -77,12 +72,4 @@ export const buttonGuide: ComponentGuide = {
     { label: 'Caricamento', text: <><code>loading</code> mostra lo shaker e blocca altri invii. Per mantenere il testo imposta <code>showLabelWhileLoading</code> anche a riposo.</> },
     { label: 'Conferma', text: <>Attiva <code>confirmed</code> solo dopo un esito positivo. La spunta blocca altre attivazioni finché è visibile (qui 900 ms) e resta statica con movimento ridotto.</> },
   ],
-  comparison: {
-    title: 'Quale controllo usare',
-    items: [
-      { label: 'Button', text: 'Esegue un comando, anche per tornare indietro nella cronologia.' },
-      { label: 'NavigationLink', text: <>Porta a una pagina o sezione interna con un <code>href</code> reale.</> },
-      { label: 'Link', text: 'Rimanda a un sito esterno, a un recapito o a un riferimento nel testo.' },
-    ],
-  },
 }

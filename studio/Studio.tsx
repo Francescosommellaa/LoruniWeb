@@ -335,7 +335,8 @@ export function Studio() {
       else finish()
     }
     document.title = title + ' · Loruni Studio'
-    const heading = subsection && document.getElementById(hash.slice(1))
+    const target = hash === '#componenti/button/stati' ? '#componenti/button/varianti' : hash
+    const heading = subsection && document.getElementById(target.slice(1))
     if (heading) {
       previous.current = hash
       heading.focus({ preventScroll: true })

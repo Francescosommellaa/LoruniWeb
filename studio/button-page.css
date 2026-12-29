@@ -1,4 +1,4 @@
-.button-types h3, .button-states h3 {
+.button-types h3, .button-loading h3 {
   margin: 0;
   font: var(--font-ui-heading-s);
   color: var(--ink);
@@ -11,7 +11,7 @@
   overflow: hidden;
   white-space: nowrap;
 }
-.button-sizes, .button-types, .button-wide {
+.button-sizes, .button-disabled, .button-variants, .button-loading, .button-wide {
   padding: var(--gap);
   display: grid;
   gap: var(--dimensions-spacing-16);
@@ -23,95 +23,77 @@
   align-items: center;
   gap: var(--dimensions-spacing-12);
 }
-.button-loading-text { padding-bottom: 0; }
-.button-sizes {
+.button-loading {
+  grid-template-columns: 3fr 2fr;
+  gap: var(--gap);
+}
+.button-loading > div {
+  display: grid;
+  align-content: start;
+  gap: var(--dimensions-spacing-16);
+}
+.button-loading > div > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-12);
+  min-height: var(--dimensions-control-height-touch);
+}
+.button-sizes, .button-disabled-sizes {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
 }
-.button-sizes > div:not(.button-disabled-sizes), .button-types > div > div, .button-states section > div {
+.button-disabled > div {
+  display: grid;
+  gap: var(--dimensions-spacing-12);
+}
+.button-disabled-variants { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.button-sizes > div, .button-types > div, .button-disabled > div > div {
   display: grid;
   place-items: center;
   gap: var(--dimensions-spacing-12);
 }
-.button-sizes > div:not(.button-disabled-sizes), .button-types > div:first-child > div {
+.button-sizes > div, .button-disabled > div > div, .button-variants > div:first-child .button-types > div {
   grid-template-rows: auto var(--dimensions-control-height-touch);
 }
-.button-disabled-sizes {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  place-items: center;
-}
 .button-touch-height { display: none; }
-.button-types > div {
+.button-variants {
+  background: var(--paper);
+  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
+}
+.button-types { display: contents; }
+.button-variants > div {
   display: grid;
   grid-template-columns: minmax(6rem, 1fr) repeat(3, minmax(0, 2fr));
   align-items: center;
   gap: var(--dimensions-spacing-12);
 }
-.button-types > div:first-child h3 { align-self: end; line-height: var(--dimensions-control-height-touch); }
-.button-types > div:not(:first-child) > div > span { display: none; }
-.button-sizes > div > span, .button-types > div > div > span, .button-states div > span {
+.button-variants > div:first-child h3 { align-self: end; line-height: var(--dimensions-control-height-touch); }
+.button-variants > div:not(:first-child) div > span { display: none; }
+.button-sizes > div > span, .button-disabled div > span, .button-variants div > span {
   font: var(--font-ui-body-s);
   color: var(--secondary);
   font-variant-numeric: tabular-nums;
 }
-.button-states {
-  background: var(--paper);
-  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
-  padding-inline: var(--dimensions-spacing-12);
+:root[data-surface="dark"] .button-guide :is([data-variant="ghost"], [data-variant="outline"]):is([aria-busy], [data-confirmed]) {
+  color: inherit;
 }
-:root[data-surface="dark"] .button-guide :is([data-variant="ghost"], [data-variant="outline"]):is([aria-busy], [data-confirmed]),
-.button-states[data-surface="dark"] h3,
-.button-states[data-surface="dark"] section > div > span { color: inherit; }
-.button-states section {
-  display: grid;
-  grid-template-columns: 6rem repeat(6, minmax(0, 1fr)) 5rem;
-  align-items: center;
-  gap: var(--dimensions-spacing-8);
-  padding-block: var(--dimensions-spacing-20);
-}
-.button-states section:not(:first-child) > div > span { display: none; }
-.button-states section:first-child h3 { align-self: end; line-height: var(--dimensions-control-height-default); }
 @media (any-pointer: coarse) {
   .button-base-height { display: none; }
   .button-touch-height { display: inline; }
 }
-@media (max-width: 62.5rem) {
-  .button-states section {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: var(--dimensions-spacing-20);
-  }
-  .button-states section h3 { grid-column: 1 / -1; }
-  .button-states section:not(:first-child) > div > span { display: block; }
+@media (max-width: 55rem) {
+  .button-loading { grid-template-columns: 1fr; }
+  .button-variants > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .button-types h3 { grid-column: 1 / -1; }
+  .button-variants > div:not(:first-child) div > span { display: inline; }
 }
-@media (max-width: 48rem) {
-  .button-types > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .button-types > div h3 { grid-column: 1 / -1; }
-  .button-types > div:not(:first-child) > div > span { display: inline; }
-}
-@media (max-width: 40rem) {
-  .button-states section { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .button-sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .button-sizes > div:not(.button-disabled-sizes) { display: contents; }
-  .button-sizes > div > span { grid-column: 1 / -1; }
-  .button-sizes > div > button { justify-self: center; }
-  .button-disabled-sizes { display: contents; }
-  .button-disabled-sizes button { grid-column: 2; }
-  .button-disabled-sizes button:nth-child(1) { grid-row: 2; }
-  .button-disabled-sizes button:nth-child(2) { grid-row: 4; }
-  .button-disabled-sizes button:nth-child(3) { grid-row: 6; }
-  .button-types > div { grid-template-columns: 1fr; }
-  .button-types > div > div, .button-types > div:first-child > div {
+@media (max-width: 45rem) {
+  .button-variants > div, .button-sizes, .button-disabled > div { grid-template-columns: 1fr; }
+  .button-sizes > div, .button-disabled > div > div,
+  .button-variants > div .button-types > div, .button-variants > div:first-child .button-types > div {
     grid-template-columns: 1fr auto;
     grid-template-rows: auto;
     justify-items: start;
   }
-}
-@media (max-width: 25rem) {
-  .button-states section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .button-states section > div:last-child { grid-column: 1 / -1; }
-}
-@media (max-width: 22rem) {
-  .button-sizes { column-gap: var(--dimensions-spacing-4); }
 }
