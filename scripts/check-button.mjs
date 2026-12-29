@@ -59,6 +59,12 @@ try {
     assert.ok(await button.isEnabled())
     await page.keyboard.press('Space')
     assert.match(await count.innerText(), /\b2\b/)
+    // Hover uses the same Primary example that just confirmed the second action.
+    assert.ok(await check.isVisible())
+    assert.equal(await button.getAttribute('aria-disabled'), 'true')
+    await check.waitFor({ state: 'detached', timeout: 1600 })
+    assert.ok(await button.isEnabled())
+    assert.equal(await button.getAttribute('aria-disabled'), null)
     for (const [size, pixels] of [['Small', 32], ['Medium', 40], ['Large', 48]]) {
       assert.equal((await type('primary', size.toLowerCase()).boundingBox()).height, touch ? 48 : pixels)
     }
