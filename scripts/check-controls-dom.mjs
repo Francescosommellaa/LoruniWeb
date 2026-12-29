@@ -61,7 +61,11 @@ function inspect() {
       count('.button-size-reference.navigation-link .scia[data-underlined]', 1)
       count('article :is(.button-lab, .button-settings, select, [role=combobox])', 0)
       count('article .radio-group .loruni-radio input[type=radio]', 2)
-      count('article .component-example details pre code', 6)
+      count('article .component-example details pre code[data-language=tsx]', 10)
+      count('article .component-example details pre code[data-language=css]', 4)
+      count('.button-disabled-sizes button:disabled', 3)
+      count('.button-disabled-variants button:disabled', 4)
+      count('.button-loading-text button[aria-busy=true][aria-disabled=true]', 3)
     }
     if (location.hash === '#componenti/cursor') {
       count('.preview-scene a.navigation-link .scia[data-underlined]', 1)

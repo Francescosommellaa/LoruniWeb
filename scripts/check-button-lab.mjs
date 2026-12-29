@@ -25,7 +25,11 @@ async function check(width, height) {
   assert.equal(await guide.locator('.button-preview, .button-settings, select, [role=combobox]').count(), 0)
   assert.equal(await guide.getByText(/Configurazione|Ripristina|Anteprima/).count(), 0)
   const examples = guide.locator('.component-example')
-  assert.equal(await examples.count(), 6)
+  assert.equal(await examples.count(), 10)
+  assert.deepEqual(await examples.locator('h2').allInnerTexts(), [
+    'Dimensioni', 'Varianti e dimensioni', 'Solo icona', 'Prefix and suffix', 'Rounded',
+    'Loading', 'Disabled', 'Disabled variants', 'Larghezza completa', 'Varianti e stati',
+  ])
   assert.equal(await examples.first().locator('h2').innerText(), 'Dimensioni')
   assert.equal(await guide.locator('.radio-group .loruni-radio input:visible').count(), 2)
   const color = el => getComputedStyle(el).backgroundColor
@@ -96,9 +100,14 @@ async function check(width, height) {
   assert.ok(await layout())
   assert.equal(page.url(), url)
   for (const example of await examples.all()) {
-    const code = example.locator('pre code')
+    const code = example.locator('pre code[data-language=tsx]')
     assert.ok(await code.isVisible())
     assert.match(await code.innerText(), /<Button\b/)
+    if (['Solo icona', 'Prefix and suffix', 'Rounded', 'Loading'].includes(await example.locator('h2').innerText())) {
+      const css = example.locator('pre code[data-language=css]')
+      assert.ok(await css.isVisible())
+      assert.match(await css.innerText(), /\.[\w-]+[^{}]*\{[^}]+\}/)
+    }
     assert.equal(await example.locator('summary').innerText(), 'Mostra codice')
     await example.locator('summary').press('Enter')
     assert.ok(await code.isHidden())

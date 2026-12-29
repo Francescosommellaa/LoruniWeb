@@ -96,13 +96,67 @@ try {
       assert.ok((Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05) >= 4.5, fg + ' on ' + bg)
       assert.ok(w > 0 && w <= available, 'campione visibile senza overflow')
     }
+    assert.equal(await page.locator('.button-sizes button').first().locator('svg').count(), 0)
+    const sizes = ['small', 'medium', 'large']
+    const sampleSizes = nodes => nodes.map(n => n.dataset.size)
     const icons = page.locator('.button-icons button')
-    assert.equal(await icons.first().locator('svg').count(), 0)
-    for (const pos of ['Iniziale', 'Finale']) {
-      const iconButton = icons.nth(pos === 'Iniziale' ? 1 : 2)
-      const icon = await iconButton.locator('svg').boundingBox()
-      const label = await iconButton.getByText('Continua', { exact: true }).boundingBox()
-      assert.ok(pos === 'Iniziale' ? icon.x < label.x : icon.x > label.x)
+    assert.deepEqual(await icons.evaluateAll(sampleSizes), [...sizes, ...sizes])
+    for (const [i, icon] of (await icons.all()).entries()) {
+      assert.ok(await icon.and(page.getByRole('button', { name: 'Continua', exact: true })).isVisible())
+      assert.ok(await icon.locator('svg').isVisible())
+      assert.equal(await icon.innerText(), '')
+      const box = await icon.boundingBox()
+      assert.equal(box.width, box.height)
+      assert.equal(await icon.evaluate(el => parseFloat(getComputedStyle(el).borderRadius) >= el.offsetHeight / 2), i >= 3)
+    }
+    const arrows = page.locator('.button-prefix-suffix button')
+    assert.equal(await arrows.count(), 3)
+    assert.equal(await arrows.and(page.locator('[data-icon-only]')).count(), 0)
+    for (const [i, control] of (await arrows.all()).entries()) {
+      const label = await control.locator('.button-label').boundingBox()
+      assert.ok(label.width > 0)
+      const glyphs = control.locator('svg')
+      assert.equal(await glyphs.count(), i === 2 ? 2 : 1)
+      const first = await glyphs.first().boundingBox()
+      const last = await glyphs.last().boundingBox()
+      if (i !== 1) assert.ok(first.width > 0 && first.x + first.width <= label.x)
+      if (i !== 0) assert.ok(last.width > 0 && last.x >= label.x + label.width)
+    }
+    const rounded = page.locator('.button-rounded button')
+    assert.deepEqual(await rounded.evaluateAll(sampleSizes), sizes)
+    for (const item of await rounded.all()) {
+      assert.ok(await item.evaluate(n => n.offsetWidth > n.offsetHeight && n.offsetHeight > 0 &&
+        parseFloat(getComputedStyle(n).borderRadius) >= n.offsetHeight / 2))
+    }
+    const unavailable = page.locator('.button-disabled-sizes button')
+    const disabledVariants = page.locator('.button-disabled-variants button')
+    assert.deepEqual(await unavailable.evaluateAll(sampleSizes), sizes)
+    assert.deepEqual(await disabledVariants.evaluateAll(nodes => nodes.map(n => n.dataset.variant)),
+      ['primary', 'secondary', 'outline', 'ghost'])
+    assert.deepEqual(await disabledVariants.allInnerTexts(), ['Primary', 'Secondary', 'Outline', 'Ghost'])
+    for (const control of [...await unavailable.all(), ...await disabledVariants.all()]) {
+      assert.ok(await control.isVisible())
+      assert.ok(await control.evaluate(n => {
+        n.focus()
+        n.click()
+        return n.disabled && !n.matches(':focus, [data-wave], [data-confirmed]')
+      }))
+    }
+    const withText = page.locator('.button-loading-text button')
+    assert.deepEqual(await withText.evaluateAll(sampleSizes), sizes)
+    for (const control of await withText.all()) {
+      assert.equal(await control.getAttribute('aria-busy'), 'true')
+      assert.equal(await control.getAttribute('aria-disabled'), 'true')
+      assert.ok(await control.evaluate(el => {
+        const label = el.querySelector('.button-label')
+        const shaker = el.querySelector('.button-shaker')
+        const visible = node => node.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+        const text = label.getBoundingClientRect()
+        const glyph = shaker.getBoundingClientRect()
+        const box = el.getBoundingClientRect()
+        return visible(label) && visible(shaker) && label.innerText === 'Continua' && text.width > 0 &&
+          glyph.width > 0 && glyph.left >= box.left && glyph.right <= text.left && text.right <= box.right
+      }), 'Shaker e testo visibili e separati')
     }
     const loading = page.locator('.button-load [data-size=large]')
     await loading.scrollIntoViewIfNeeded()

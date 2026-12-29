@@ -59,8 +59,11 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await button.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
   assert.equal((await frame()).line, 'none')
-  button = page.locator('.button-icons [data-icon-only]')
-  assert.equal(await button.evaluate(el => getComputedStyle(el.querySelector('.button-glyph'), '::after').content), 'none')
+  const icons = page.locator('.button-icons [data-icon-only]')
+  assert.equal(await icons.count(), 6)
+  for (const icon of await icons.all()) {
+    assert.equal(await icon.evaluate(el => getComputedStyle(el.querySelector('.button-glyph'), '::after').content), 'none')
+  }
   const sample = page.locator('.button-sizes button').first()
   await sample.click()
   assert.equal(await sample.locator('.lucide-check').count(), 0)
