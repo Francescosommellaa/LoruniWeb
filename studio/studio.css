@@ -171,8 +171,8 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
 }
 .hero .hero-link[aria-disabled="true"] {
   transform: none;
-  background: var(--disabled-pale);
-  color: var(--disabled-on-pale);
+  background: var(--disabled-secondary);
+  color: var(--disabled-on-secondary);
 }
 .hero .hero-link:focus-visible { outline-color: var(--paper); }
 .index-title { margin-block: var(--dimensions-spacing-40) var(--gap); font: var(--font-brand-heading-l); }
@@ -546,7 +546,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   .motion-study .trail { animation: dash 470ms ease-in-out; }
   .gallery a > span svg, .hero-link { transition: transform 220ms ease-in-out; }
   :is(.next, .hero-link) svg { transition: transform var(--icon-motion); }
-  .hero-link:active { transform: scale(.98); }
+  .hero-link:where([href]):active { transform: scale(.98); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .gallery a:where([href]):hover > span svg { transform: translate(2px, -2px); }

@@ -144,16 +144,19 @@
   outline-offset: var(--dimensions-spacing-2);
 }
 .control-surface:is(:disabled, [aria-disabled]):not([aria-busy], [data-confirmed]) {
-  --text: var(--disabled-action-ink);
+  --text: var(--link-disabled);
   cursor: not-allowed;
   box-shadow: none;
 
-  &[data-variant="outline"] { --stroke: var(--disabled-edge); }
-  &[data-variant="primary"], &[data-variant="secondary"] {
-    --text: var(--disabled-on-pale);
-    --fill: var(--disabled-pale);
+  &[data-variant="outline"] { --stroke: currentColor; }
+  &[data-variant="primary"] {
+    --text: var(--disabled-on-primary);
+    --fill: var(--disabled-primary);
   }
-  &[data-variant="primary"] { --fill: var(--disabled-primary); }
+  &[data-variant="secondary"] {
+    --text: var(--disabled-on-secondary);
+    --fill: var(--disabled-secondary);
+  }
 }
 .control-surface[aria-busy] { cursor: progress; }
 .button-shaker {

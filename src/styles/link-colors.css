@@ -11,3 +11,6 @@
   --link-visited: color-mix(in srgb, var(--colori-semantici-brand-support) 60%, var(--link-rest));
   --link-disabled: var(--colori-semantici-ui-text-secondary);
 }
+@media (forced-colors: active) {
+  :root, [data-surface], [data-dark="true"] { --link-disabled: GrayText; }
+}

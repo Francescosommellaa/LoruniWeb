@@ -1,4 +1,5 @@
 import { buttonReference } from './button-reference.mjs'
+import { assertDisabledAction, paint } from './disabled-contrast.mjs'
 // After pnpm studio:deploy, pass an existing Playwright installation and optionally the Studio URL.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -107,16 +108,21 @@ try {
     assert.equal(await cells.count(), 28)
     const samples = []
     for (const controls of [cells, reference.locator('.variant-sizes button, .loading-variants button, .button-disabled-sizes button'), page.locator('.button-variants button, .button-disabled button, .button-loading button')]) {
-      samples.push(...await controls.evaluateAll(nodes => nodes.map(el => {
-      let bg = el
-      while (getComputedStyle(bg).backgroundColor === 'rgba(0, 0, 0, 0)') bg = bg.parentElement
-      return [getComputedStyle(el).color, getComputedStyle(bg).backgroundColor, el.getBoundingClientRect().width, el.parentElement.clientWidth]
-      })))
+      for (const control of await controls.all()) {
+        const [fg, bg, w, available, disabled] = await control.evaluate(el => {
+          let bg = el
+          while (getComputedStyle(bg).backgroundColor === 'rgba(0, 0, 0, 0)') bg = bg.parentElement
+          return [getComputedStyle(el).color, getComputedStyle(bg).backgroundColor,
+            el.getBoundingClientRect().width, el.parentElement.clientWidth, el.disabled && el.dataset.variant]
+        })
+        assert.ok(w > 0 && w <= available, 'campione visibile senza overflow')
+        if (disabled) assertDisabledAction(await paint(control), disabled, 'light')
+        else samples.push([fg, bg])
+      }
     }
-    for (const [fg, bg, w, available] of samples) {
+    for (const [fg, bg] of samples) {
       const a = luminance(fg), b = luminance(bg)
       assert.ok((Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05) >= 4.5, fg + ' on ' + bg)
-      assert.ok(w > 0 && w <= available, 'campione visibile senza overflow')
     }
     assert.equal(await page.locator('.button-sizes button').first().locator('svg').count(), 0)
     const sizes = ['small', 'medium', 'large']
