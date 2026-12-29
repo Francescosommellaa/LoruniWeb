@@ -20,7 +20,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato un indice riservato alle 20 schede dei componenti, divise in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Ombre e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato un indice riservato alle 21 schede dei componenti, divise in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Ombre e Dimensioni apri Fondamenti dal menu principale.
 
 In fondo a ogni scheda segui l’ordine dell’indice Componenti anche al cambio di gruppo. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso NavigationLink. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
 
@@ -143,6 +143,8 @@ Apri le schede da Componenti e torna all’indice dalla freccia. Il ritorno e le
 Le tre schede condividono «Quale controllo usare» in `ControlChoice.tsx`. Vedi [criteri di scelta](../DESIGN.md#comandi-riferimenti-e-percorsi) e [audit e limiti](CONTROLS-AUDIT.md). `pnpm check` verifica anche contratti TypeScript, alias, composizione e rendering. Dopo le due build, `pnpm controls:dom` usa Chrome di sistema (o `CHROME_BIN`) su loopback, senza installazioni. Quality esegue anche questo controllo. Pages mantiene il comando di build senza dipendere da Chrome.
 
 In `#componenti/navigation-link` confronta la pagina corrente con le altre destinazioni nei due menu e nei quattro stati. Le [prove di NavigationLink](NAVIGATION-LINK.md#prova) coprono anche taglie, superfici, cronologia, ritorni Ghost e separazione dalle visite nel footer.
+
+In `#componenti/breadcrumbs` prova Essenziale. Cambia percorso, pagina corrente, icona, taglia e limite. Confronta il testo troncato con il nome completo. Apri i livelli intermedi con Invio o Spazio, muoviti con Tab o le frecce e torna al comando con Esc. Dopo la build esegui `node scripts/check-breadcrumbs.mjs <percorso-playwright>` a 1440, 390 e 320 px.
 
 In `#componenti/link` prova le tre anteprime con Tab, Invio, il menu contestuale e il primo tocco. Sposta le icone e attiva la linea a riposo, poi confronta il paragrafo su più righe. Esegui `node scripts/check-link-content.mjs <percorso-playwright>` per verificare geometria, area touch e testo. Torna indietro per controllare la visita e confronta i cinque stati. Dopo le due build esegui `node scripts/check-link.mjs <percorso-playwright>` per navigazione, superfici, Scia, Impulso Soft e controlli annidati. `pnpm check` include l’audit JSX con casi negativi in `scripts/link.test.mjs`.
 

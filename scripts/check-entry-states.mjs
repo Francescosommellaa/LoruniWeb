@@ -9,7 +9,7 @@ const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port
 const studio = await serve('studio', 4390)
 const site = await serve('.', 4391)
 const groups = {
-  'Azioni e navigazione': ['Button', 'Link', 'NavigationLink', 'BackToTop'],
+  'Azioni e navigazione': ['Button', 'Link', 'NavigationLink', 'Breadcrumbs', 'BackToTop'],
   'Campi di input': ['Text Input', 'Number Input', 'Textarea', 'Select', 'Combobox', 'MultiSelect',
     'Date Picker', 'Time Picker', 'Checkbox', 'Radio Button', 'Switch', 'Slider', 'RangeSlider', 'File Upload'],
   'Elementi visivi ed effetti': ['Brace', 'Cursor & Smoke Effect'],
@@ -72,8 +72,8 @@ async function check(width, height) {
     const section = page.locator('article section').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
     assert.deepEqual(await section.getByRole('link').allInnerTexts(), names)
   }
-  assert.equal(await page.locator('article a').count(), 20)
-  assert.ok(await entries.evaluateAll(nodes => new Set(nodes.map(a => a.hash)).size === 20 && nodes.every(a => {
+  assert.equal(await page.locator('article a').count(), 21)
+  assert.ok(await entries.evaluateAll(nodes => new Set(nodes.map(a => a.hash)).size === 21 && nodes.every(a => {
     const rect = a.getBoundingClientRect()
     const icon = a.querySelector('svg')
     return a.hash.startsWith('#componenti/') && a.checkVisibility({ opacityProperty: true }) && icon.checkVisibility({ opacityProperty: true }) &&
