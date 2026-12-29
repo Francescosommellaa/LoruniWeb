@@ -5,7 +5,7 @@ import { unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { preview } from 'vite'
-import { paint, ratio } from './disabled-contrast.mjs'
+import { distinguish, paint, ratio } from './disabled-contrast.mjs'
 import { codeToggle, expectCode } from './studio-code-panel.mjs'
 import { setTheme } from './studio-theme.mjs'
 
@@ -62,7 +62,7 @@ async function check(width, height) {
     ['base', 'campo', 'grafia', 'disabled', 'guida'].map(id => 'componenti/label/' + id))
   const field = blocks.nth(1).getByRole('textbox', { name: 'Nome del cocktail', exact: true })
   const mixed = blocks.nth(2).getByRole('textbox', { name: 'pH della miscela', exact: true })
-  const pair = blocks.last().getByRole('textbox', { name: 'Guarnizione', exact: true })
+  const disabled = blocks.last().getByRole('textbox', { name: 'Guarnizione', exact: true })
   const labels = blocks.locator('label')
   const activate = el => touch ? el.tap() : el.click()
   const focused = el => el.evaluate(n => n.matches(':focus') && parseFloat(getComputedStyle(n).outlineWidth) >= 2)
@@ -76,11 +76,12 @@ async function check(width, height) {
     await setTheme(page, theme)
     const sample = blocks.first().locator('.example-frame').getByText('Nome del cocktail', { exact: true })
     assert.ok(await sample.evaluate(n => n.tagName === 'SPAN' && n.tabIndex === -1))
-    assert.equal(await labels.count(), 4)
-    assert.equal(await pair.count(), 2)
+    assert.equal(await labels.count(), 3)
+    assert.equal(await blocks.last().locator('input').count(), 1)
+    assert.equal(await disabled.count(), 1)
     assert.ok(await mixed.evaluate(n => n.required))
-    assert.ok(await pair.first().isEnabled() && await pair.last().isDisabled())
-    assert.equal(await pair.last().inputValue(), 'Rosmarino')
+    assert.ok(await mixed.isEnabled() && await disabled.isDisabled())
+    assert.equal(await disabled.inputValue(), 'Rosmarino')
     assert.equal(await labels.nth(1).innerText(), 'pH della miscela')
     for (const el of [sample, ...await labels.all()]) {
       assert.ok(await el.evaluate(n => {
@@ -93,12 +94,15 @@ async function check(width, height) {
       const { ink, fill } = await paint(el)
       assert.ok(ratio(ink, fill) >= 4.5)
     }
-    assert.notDeepEqual((await paint(labels.nth(2))).ink, (await paint(labels.last())).ink)
-    for (const [i, control] of [field, mixed, pair.first(), pair.last()].entries()) {
+    const inactive = (await paint(labels.last())).ink
+    assert.notDeepEqual((await paint(labels.nth(1))).ink, inactive)
+    assert.deepEqual(inactive, theme === 'light' ? [109, 109, 111] : [149, 149, 151])
+    await distinguish(disabled, mixed, 'text-input')
+    for (const [i, control] of [field, mixed, disabled].entries()) {
       const label = labels.nth(i)
       assert.ok(await control.evaluate(n => n.labels.length === 1 && n.labels[0].control === n &&
         n.id && n.labels[0].htmlFor === n.id && n.getBoundingClientRect().height === 48))
-      if (i === 3) {
+      if (control === disabled) {
         // Playwright's locator activation waits for the associated input to become enabled.
         await label.evaluate(n => n.scrollIntoView({ block: 'center', behavior: 'instant' }))
         const [x, y] = await label.evaluate(n => {
@@ -108,13 +112,25 @@ async function check(width, height) {
           return point
         })
         if (touch) await page.touchscreen.tap(x, y)
-        else await page.mouse.click(x, y)
+        else {
+          const appearance = () => control.evaluate(n => {
+            const s = getComputedStyle(n)
+            return [n.matches(':focus'), s.outline, s.borderColor, s.backgroundColor, n.value]
+          })
+          const before = await appearance()
+          await page.mouse.move(x, y)
+          await page.mouse.down()
+          assert.equal(await label.evaluate(n => getComputedStyle(n).getPropertyValue('--gesture').trim()), 'disabled')
+          assert.deepEqual(await appearance(), before)
+          await page.mouse.up()
+          assert.deepEqual(await appearance(), before)
+        }
       } else await activate(label)
-      assert.equal(await focused(control), i !== 3)
+      assert.equal(await focused(control), control !== disabled)
       assert.equal(await label.evaluate(n => n.matches(':focus') || n.getAnimations().length > 0), false)
     }
-    assert.ok(await pair.last().evaluate(n => !n.matches(':focus') && n.getAnimations().length === 0))
-    await pair.first().focus()
+    assert.ok(await disabled.evaluate(n => !n.matches(':focus') && n.getAnimations().length === 0))
+    await codeToggle(blocks.nth(2)).focus()
     await page.keyboard.press('Tab')
     assert.ok(await codeToggle(blocks.last()).evaluate(n => n.matches(':focus-visible')))
 
@@ -150,6 +166,10 @@ async function check(width, height) {
       await expectCode(toggle, true)
       const code = await block.locator('pre code').innerText()
       assert.match(code, /<(Label|TextInput)\b/)
+      if (await block.locator('input:disabled').count()) {
+        assert.equal(code.match(/<TextInput\b/g)?.length, 1)
+        assert.match(code, /<TextInput\b[^>]*label="Guarnizione"[^>]*\bdisabled\b/)
+      }
       const copy = block.getByRole('button', { name: /^Copia codice/ })
       await page.evaluate(() => { window.copied = null })
       await copy.press('Enter')
