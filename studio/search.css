@@ -16,7 +16,7 @@
   cursor: pointer;
 }
 .search-trigger { padding-inline: var(--dimensions-spacing-12); }
-.search-trigger:hover, .search-bar button:hover { background: var(--veil); }
+.search-trigger:hover, .search-bar button:enabled:hover { background: var(--veil); }
 .identity kbd {
   padding: var(--dimensions-spacing-2) var(--dimensions-spacing-4);
   border: var(--rule);
@@ -44,9 +44,24 @@ html:has(.studio-search[open]) { overflow: hidden; }
   padding: var(--dimensions-spacing-8) var(--dimensions-spacing-8) var(--dimensions-spacing-8) var(--dimensions-spacing-16);
 }
 .studio-search > .loruni-separatore { border-color: var(--line); }
-.search-bar input {
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
   flex: 1;
   min-width: 0;
+}
+.search-field .text-input-clear {
+  position: absolute;
+  inset-inline-end: 0;
+  touch-action: manipulation;
+}
+.search-field .text-input-clear svg { width: var(--dimensions-icon-m); height: var(--dimensions-icon-m); }
+.search-field .text-input-clear:disabled { visibility: hidden; opacity: 0; pointer-events: none; }
+.search-bar input {
+  width: 100%;
+  min-width: 0;
+  height: var(--dimensions-control-height-touch);
   border: none;
   border-radius: var(--dimensions-radius-m);
   padding: var(--dimensions-spacing-8);
@@ -54,6 +69,8 @@ html:has(.studio-search[open]) { overflow: hidden; }
   font: var(--font-ui-body-m);
   color: inherit;
 }
+.search-bar input::-webkit-search-cancel-button { display: none; }
+.search-bar input:not(:placeholder-shown) { padding-inline-end: var(--dimensions-control-height-touch); }
 .search-bar input::placeholder { color: var(--secondary); opacity: 1; }
 .search-bar input:focus-visible {
   outline: var(--dimensions-border-strong) solid var(--accent);
@@ -72,6 +89,8 @@ html:has(.studio-search[open]) { overflow: hidden; }
 .search-results a:focus-visible,
 .studio-search:not(:has(a:hover, a:focus)) section:first-child a:first-of-type { background: var(--veil); }
 @media (prefers-reduced-motion: no-preference) {
+  .search-field .text-input-clear { transition: opacity 145ms ease-in-out; }
+  .search-field .text-input-clear:disabled { transition: opacity 145ms ease-in-out, visibility 0s 145ms; }
   .studio-search[open] { animation: search-enter 210ms ease-in-out; }
   @keyframes search-enter { from { opacity: 0; transform: translateY(-8px); } }
 }
