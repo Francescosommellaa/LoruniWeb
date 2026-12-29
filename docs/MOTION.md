@@ -182,6 +182,10 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 29 dicembre 2026 · Al passaggio di un puntatore preciso e al focus interno, sfuma un velo Vermilion in 210 ms con `ease-in-out`. Riparti dall’opacità corrente anche al rientro. Guide, croci, testo e geometria restano fermi. Con movimento ridotto applica subito lo stato e con colori forzati lascia visibile il focus nativo.
 
+### Progress Bar
+
+29 dicembre 2026 · [Progress Bar](../src/components/ProgressBar.css) condivide i tempi di Misura e Scia. Il riempimento scorre lungo la traccia in 320 ms e il colore cambia in 170 ms con `ease-in-out`. Mantieni fermi i separatori e aggiorna subito numero, fase e valore accessibile. Inverti dalla posizione visibile anche durante un cambio di colore. Con movimento ridotto o colori forzati interrompi entrambi i passaggi e mostra l’ultimo valore, senza replay al ripristino.
+
 ### Misura
 
 29 dicembre 2026 · [Misura](../src/components/Misura.css) usa i tempi di Scia. Il valore accessibile e il numero cambiano subito. Gli archi seguono una sola percentuale in 320 ms e il colore cambia in 170 ms con `ease-in-out`. Inverti dal punto visibile. Nell’attesa il cerchio compie due giri in 1600 ms e si ferma. Al risultato interrompi la rotazione. Con movimento ridotto o colori forzati applica subito lo stato finale senza ripartenza al ripristino.

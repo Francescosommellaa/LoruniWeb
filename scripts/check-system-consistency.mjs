@@ -38,7 +38,7 @@ async function check(width, height) {
   await visit('')
   const entries = page.locator('article a[href^="#componenti/"]')
   const routes = await entries.evaluateAll(nodes => nodes.map(a => a.hash.split('/').pop()))
-  assert.equal(new Set(routes).size, 48)
+  assert.equal(new Set(routes).size, 49)
   assert.ok(routes.includes('label'))
   assert.ok(routes.includes('empty-state'))
   assert.ok(routes.includes('error'))
@@ -62,6 +62,7 @@ async function check(width, height) {
   assert.ok(routes.includes('griglia'))
   assert.ok(routes.includes('scroller'))
   assert.ok(routes.includes('misura'))
+  assert.ok(routes.includes('progress-bar'))
   assert.ok(routes.includes('feedback'))
   assert.ok(routes.includes('fieldset'))
   if (!touch) {

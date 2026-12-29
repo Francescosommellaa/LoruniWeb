@@ -1,0 +1,75 @@
+.loruni-progress {
+  --progress-ink: var(--colori-semantici-ui-accent-primary);
+  --progress-paper: var(--colori-semantici-ui-surface-default);
+  display: grid;
+  gap: var(--dimensions-spacing-8);
+  width: 100%;
+  max-width: 100%;
+  color: var(--colori-semantici-ui-text-primary);
+  font: var(--font-ui-label-m);
+  overflow-wrap: anywhere;
+}
+.loruni-progress[data-surface="dark"] {
+  --progress-ink: var(--colori-base-vermilion-300);
+  --progress-paper: var(--colori-semantici-brand-dominant);
+  color: var(--colori-semantici-ui-text-inverse);
+}
+.loruni-progress[data-tone="neutral"] { --progress-ink: currentColor; }
+.loruni-progress[data-tone="info"] {
+  --progress-ink: var(--colori-semantici-ui-status-info-foreground);
+  --progress-tint: var(--colori-semantici-ui-status-info-background);
+}
+.loruni-progress[data-tone="warning"] {
+  --progress-ink: var(--colori-semantici-ui-status-warning-foreground);
+  --progress-tint: var(--colori-semantici-ui-status-warning-background);
+}
+.loruni-progress[data-tone="success"] {
+  --progress-ink: var(--colori-semantici-ui-status-success-foreground);
+  --progress-tint: var(--colori-semantici-ui-status-success-background);
+}
+.loruni-progress[data-tone="error"] {
+  --progress-ink: var(--colori-semantici-ui-status-error-foreground);
+  --progress-tint: var(--colori-semantici-ui-status-error-background);
+}
+.progress-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--dimensions-spacing-4) var(--dimensions-spacing-8);
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  position: relative;
+  height: var(--dimensions-spacing-8);
+  overflow: hidden;
+  border-radius: var(--dimensions-radius-full);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.loruni-progress[data-size="small"] .progress-track { height: var(--dimensions-spacing-4); }
+.loruni-progress[data-size="large"] .progress-track { height: var(--dimensions-spacing-12); }
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--progress-ink);
+  transition: none;
+}
+.loruni-progress[data-surface="dark"] .progress-fill {
+  background: color-mix(in srgb, var(--progress-tint, var(--progress-ink)) 75%, var(--progress-ink));
+}
+.progress-stop {
+  position: absolute;
+  inset-block: 0;
+  width: var(--dimensions-spacing-2);
+  transform: translateX(-50%);
+  background: var(--progress-paper);
+}
+.progress-phase { font: var(--font-ui-body-s); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .progress-fill { transition: transform 320ms ease-in-out, background-color 170ms ease-in-out; }
+}
+@media (forced-colors: active) {
+  .progress-track { forced-color-adjust: none; background: GrayText; }
+  .loruni-progress[data-surface] .progress-fill { background: Highlight; }
+  .progress-stop { background: Canvas; }
+}
