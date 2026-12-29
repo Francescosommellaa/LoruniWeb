@@ -1,11 +1,11 @@
-import { useEffect, useEffectEvent, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
 import { ArrowUp, ChevronLeft, ChevronRight, Copy, Minus, Plus } from 'lucide-react'
-import { Button, ButtonBody, type ButtonProps } from './Button'
+import { ButtonBody, type ButtonProps } from './Button'
 import { scrollToStep } from './action-scroll'
 import { useChevron } from './use-chevron'
 import { useNumberStep } from './use-number-step'
 import { Chevron, type ChevronDirection } from './Chevron'
-import { prepareSelect, positionSelect } from './select-position'
+import { useActionMenu, type Command } from './useActionMenu'
 import '../styles/floating-menu.css'
 import './Select.css'
 import './Brace.css'
@@ -13,7 +13,6 @@ import './BackToTop.css'
 import './ActionButton.css'
 
 type CopyResult = 'copied' | 'manual' | undefined
-type Command = { label: string, onSelect: () => void, disabled?: boolean }
 type Disclosure = { 'aria-controls': string, expanded: boolean, onExpandedChange: (open: boolean) => void }
 type Action =
   | { action: 'dots', items: readonly Command[] }
@@ -205,85 +204,13 @@ function EmbeddedAction(props: Embedded) {
   </button>
 }
 
-function DotsMenu({ items, ref, action, ...common }: Extract<Action & Surface, { action: 'dots' }>) {
-  const id = useId()
-  const trigger = useRef<HTMLButtonElement>(null)
-  const popup = useRef<HTMLDivElement>(null)
-  const [open, setOpen] = useState(false)
-  const fromEnd = useRef(false)
-  const blocked = common.disabled || common.loading || String(common['aria-disabled']) === 'true'
-  useImperativeHandle(ref, () => trigger.current!, [])
-  useLayoutEffect(() => {
-    if (!open) return
-    const menu = popup.current!
-    if (blocked) return menu.hidePopover()
-    return positionSelect(trigger.current!, menu)
-  }, [open, blocked])
-
-  function focusItem(menu: HTMLDivElement) {
-    const available = menu.querySelectorAll('button:enabled')
-    const first = available[fromEnd.current ? available.length - 1 : 0]
-    if (first instanceof HTMLElement) first.focus({ preventScroll: true })
-    fromEnd.current = false
-  }
-
-  function close() {
-    popup.current?.hidePopover()
-    trigger.current?.focus({ preventScroll: true })
-  }
-
+function DotsMenu({ action, items, ...common }: Extract<Action & Surface, { action: 'dots' }>) {
+  const { control, panel } = useActionMenu({ ...common, items })
   return <>
-    <ButtonBody input={{ ...common, ref: trigger, className: 'action-button action-dots',
+    <ButtonBody input={{ ...common, ...control, className: 'action-button action-dots',
       iconPosition: 'only', icon: <Glyph action={action} />,
-      popoverTarget: id, 'aria-expanded': open, 'aria-controls': id,
-      onBlur: event => {
-        if (event.relatedTarget && !popup.current?.contains(event.relatedTarget)) popup.current?.hidePopover()
-      },
-      onKeyDown: event => {
-        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
-        event.preventDefault()
-        fromEnd.current = event.key === 'ArrowUp'
-        if (open) focusItem(popup.current!)
-        else event.currentTarget.click()
-      },
     }} feedback={icon => <Feedback icon={icon} />} />
-    <div id={id} ref={popup} role="group" aria-label={common['aria-label']} popover="auto"
-      className="select-menu floating-menu brace action-popup" data-surface="light"
-      inert={!open} aria-hidden={!open}
-      onBeforeToggle={event => {
-        const opening = event.newState === 'open'
-        if (opening) prepareSelect(trigger.current!, event.currentTarget)
-        setOpen(opening)
-      }}
-      onToggle={event => {
-        if (event.newState === 'open') focusItem(event.currentTarget)
-      }}
-      onBlur={event => {
-        const next = event.relatedTarget
-        if (next && next !== trigger.current && !event.currentTarget.contains(next)) event.currentTarget.hidePopover()
-      }}
-      onKeyDown={event => {
-        if (event.key === 'Escape') {
-          event.preventDefault()
-          close()
-        } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-          event.preventDefault()
-          const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button:enabled'))
-          const index = options.findIndex(item => item === document.activeElement)
-          const step = event.key === 'ArrowUp' ? -1 : 1
-          const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1
-            : (index + step + options.length) % options.length
-          options[next]?.focus()
-        }
-      }}>
-      <div className="select-items action-options">
-        {items.map(item => <Button key={item.label} variant="ghost" size="large" fullWidth disabled={item.disabled}
-          onClick={() => {
-            close()
-            item.onSelect()
-          }}>{item.label}</Button>)}
-      </div>
-    </div>
+    {panel}
   </>
 }
 

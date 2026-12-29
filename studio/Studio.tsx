@@ -18,6 +18,7 @@ import { demoActions } from './demo-actions'
 import { ComponentDocumentation } from './ComponentDocumentation'
 import { guideSections, type ComponentPage } from './component-guide'
 import { buttonGuide } from './ButtonPage'
+import { splitButtonGuide } from './SplitButtonPage'
 import { actionButtonGuide } from './ActionButtonPage'
 import { BannerPage } from './BannerPage'
 import { collapseGuide } from './CollapsePage'
@@ -198,6 +199,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/navigation-link', title: 'NavigationLink', guide: navigationGuide },
       { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
       { href: '#componenti/action-button', title: 'Action Button', guide: actionButtonGuide },
+      { href: '#componenti/split-button', title: 'Split Button', guide: splitButtonGuide },
     ],
   },
   {

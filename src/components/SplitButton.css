@@ -1,0 +1,25 @@
+.split-button {
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+.split-button > .loruni-button:first-child {
+  min-inline-size: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.split-button > .loruni-button:last-child {
+  flex: none;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.split-button > .loruni-button:last-child::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--dimensions-spacing-8);
+  inset-inline-start: calc(-1 * var(--dimensions-border-default));
+  border-inline-start: var(--dimensions-border-default) solid currentColor;
+  opacity: .4;
+  pointer-events: none;
+}
+.split-button > .loruni-button:focus-visible { z-index: 1; }

@@ -10,7 +10,7 @@ export function revealOption(list: HTMLElement, target?: string) {
 
 // Measure layout boxes, never the animated transform. Keep the popover in
 // the top layer even inside a scrolling or clipped ancestor.
-function placeSelect(trigger: HTMLElement, menu: HTMLElement) {
+function placeSelect(trigger: HTMLElement, menu: HTMLElement, alignEnd = false) {
   const view = window.visualViewport
   const gap = parseFloat(getComputedStyle(menu).paddingTop)
   const field = trigger.getBoundingClientRect()
@@ -35,7 +35,7 @@ function placeSelect(trigger: HTMLElement, menu: HTMLElement) {
   menu.style.setProperty('--available', Math.max(0, up ? above : below) + 'px')
   const box = menu.offsetWidth
   if (menu.classList.contains('brace')) menu.toggleAttribute('data-scrollable', box > menu.clientWidth)
-  const left = Math.max(x + gap, Math.min(field.left, x + width - gap - box))
+  const left = Math.max(x + gap, Math.min(alignEnd ? field.right - box : field.left, x + width - gap - box))
   menu.style.left = left + 'px'
   menu.style.top = (up ? field.top - gap - menu.offsetHeight : field.bottom + gap) + 'px'
   menu.toggleAttribute('data-above', up)
@@ -48,20 +48,20 @@ function placeSelect(trigger: HTMLElement, menu: HTMLElement) {
 
 // The starting style is captured as soon as the browser enters the top layer.
 // Measure while still inert. An interrupted close already has a layout box.
-export function prepareSelect(trigger: HTMLElement, menu: HTMLElement) {
+export function prepareSelect(trigger: HTMLElement, menu: HTMLElement, alignEnd = false) {
   if (menu.offsetWidth) return
   menu.style.transition = 'none'
   menu.style.display = 'block'
-  placeSelect(trigger, menu)
+  placeSelect(trigger, menu, alignEnd)
   // Commit the folded transform before the native open transition starts.
   void menu.offsetWidth
   menu.style.removeProperty('display')
   menu.style.removeProperty('transition')
 }
 
-export function positionSelect(trigger: HTMLElement, menu: HTMLElement) {
+export function positionSelect(trigger: HTMLElement, menu: HTMLElement, alignEnd = false) {
   const view = window.visualViewport
-  const place = () => placeSelect(trigger, menu)
+  const place = () => placeSelect(trigger, menu, alignEnd)
   // Fixed tools can consume both sides of a short viewport. Make room once
   // on open or resize without fighting subsequent manual page scrolling.
   function fit() {
