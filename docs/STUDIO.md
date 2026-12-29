@@ -130,7 +130,7 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 
 ## Scroller
 
-29 dicembre 2026 · [Scroller](../studio/ScrollerPage.tsx) segue il template Button tra Griglia e Separatore. Prova la colonna, la fila, i due assi e le due varianti con pulsanti. Verifica la rotella anche ai bordi e il cambio di movimento durante un passo con `node scripts/check-scroller.mjs <percorso-playwright>`.
+29 dicembre 2026 · [Scroller](../studio/ScrollerPage.tsx) segue il template Button tra Griglia e Separatore. Le cinque demo ricevono le stesse sei immagini WebP generate per lo Studio in `studio/scroller/`. Sono esempi, indipendenti dalla landing. Verifica caricamento, proporzioni e raggiungibilità con `node scripts/check-scroller-images.mjs <percorso-playwright>`. Verifica la rotella anche ai bordi e il cambio di movimento durante un passo con `node scripts/check-scroller.mjs <percorso-playwright>`.
 
 ## Separatore
 

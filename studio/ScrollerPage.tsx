@@ -11,9 +11,25 @@ import VerticalePulsantiCode from './scroller/VerticalePulsanti.tsx?raw'
 import { Esempio as OrizzontalePulsanti } from './scroller/OrizzontalePulsanti'
 import OrizzontalePulsantiCode from './scroller/OrizzontalePulsanti.tsx?raw'
 
+import spritz from './scroller/scroller-spritz.webp'
+import negroni from './scroller/scroller-negroni.webp'
+import salvia from './scroller/scroller-salvia.webp'
+import martini from './scroller/scroller-martini.webp'
+import espresso from './scroller/scroller-espresso.webp'
+import ciliegia from './scroller/scroller-ciliegia.webp'
+
+const foto = [
+  { src: spritz, nome: 'Spritz', nota: 'Arancia' },
+  { src: negroni, nome: 'Negroni', nota: 'Scorza di arancia' },
+  { src: salvia, nome: 'Sour', nota: 'Salvia' },
+  { src: martini, nome: 'Dry Martini', nota: 'Oliva verde' },
+  { src: espresso, nome: 'Espresso Martini', nota: 'Caffè' },
+  { src: ciliegia, nome: 'Highball', nota: 'Ciliegia' },
+]
+
 function sample(Example: typeof Verticale, source: string) {
   return {
-    demo: <Cursor enabled buttonStates style={{ padding: 'var(--gap)' }}><Example /></Cursor>,
+    demo: <Cursor enabled buttonStates style={{ padding: 'var(--gap)' }}><Example foto={foto} /></Cursor>,
     code: source.replace('../../src/components/', './components/').trim(),
   }
 }
@@ -23,7 +39,7 @@ export const scrollerGuide: ComponentGuide = {
   examples: [
     {
       id: 'verticale', title: 'Verticale',
-      description: 'Scorri le note aromatiche con la rotella o porta il focus sulla lista e usa le frecce.',
+      description: 'Scorri i cocktail con la rotella o porta il focus sulla lista e usa le frecce.',
       ...sample(Verticale, VerticaleCode),
     },
     {
@@ -33,12 +49,12 @@ export const scrollerGuide: ComponentGuide = {
     },
     {
       id: 'libero', title: 'Libero',
-      description: 'Esplora la scala delle spaziature in entrambe le direzioni.',
+      description: 'Scorri in entrambe le direzioni per esplorare la griglia di foto.',
       ...sample(Libero, LiberoCode),
     },
     {
       id: 'verticale-pulsanti', title: 'Verticale con pulsanti',
-      description: 'Avanza di un passaggio alla volta, anche quando il testo occupa più righe.',
+      description: 'Porta in vista una foto alla volta con le frecce in alto e in basso.',
       ...sample(VerticalePulsanti, VerticalePulsantiCode),
     },
     {

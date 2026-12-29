@@ -1,20 +1,19 @@
 import { Scroller } from '../../src/components/Scroller'
 
-const note = [
-  ['Bergamotto', 'Agrumato'], ['Salvia', 'Erbaceo'], ['Gelsomino', 'Floreale'],
-  ['Ginepro', 'Balsamico'], ['Cacao', 'Tostato'], ['Pepe rosa', 'Speziato'],
-]
+type Foto = { src: string, nome: string, nota: string }
 
-export function Esempio() {
+export function Esempio({ foto }: { foto: Foto[] }) {
   return (
-    <Scroller aria-label="Note aromatiche">
-      {note.map(([name, family]) =>
-        <div className="material-base" key={name} style={{
-          display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center',
-          padding: 'var(--dimensions-spacing-16)', gap: 'var(--dimensions-spacing-8)',
-        }}>
-          <span className="type-ui-label-l">{name}</span>
-          <span className="type-ui-body-s">{family}</span>
+    <Scroller aria-label="Cocktail e guarnizioni">
+      {foto.map(({ src, nome, nota }) =>
+        <div key={src} style={{ display: 'flex', alignItems: 'center', gap: 'var(--dimensions-spacing-16)' }}>
+          <img src={src} alt="" width={64} height={64} style={{
+            objectFit: 'cover', borderRadius: 'var(--dimensions-radius-m)',
+          }} />
+          <div>
+            <div className="type-ui-label-l">{nome}</div>
+            <div className="type-ui-body-s">{nota}</div>
+          </div>
         </div>)}
     </Scroller>
   )

@@ -1,17 +1,20 @@
 import { Scroller } from '../../src/components/Scroller'
 
-const nomi = ['Alba', 'Luce', 'Meriggio', 'Tramonto', 'Vespro', 'Luna', 'Eclissi']
+type Foto = { src: string, nome: string, nota: string }
 
-export function Esempio() {
+export function Esempio({ foto }: { foto: Foto[] }) {
   return (
     <Scroller direction="horizontal" buttons aria-label="Cocktail">
-      {nomi.map((name, index) =>
-        <div key={name} className="type-brand-editorial-s" style={{
-          width: '13rem', maxWidth: '85%', paddingBlock: 'var(--dimensions-spacing-48)',
-          borderRadius: 'var(--dimensions-radius-m)', textAlign: 'center',
-          background: `var(--colori-base-earth-${(index + 2) * 100})`,
-          color: 'var(--colori-base-neutral-50)',
-        }}>{name}</div>)}
+      {foto.map(({ src, nome }) =>
+        <figure key={src} style={{ width: '13rem', maxWidth: '85%', margin: 0 }}>
+          <img src={src} alt="" style={{
+            display: 'block', width: '100%', aspectRatio: '1', objectFit: 'cover',
+            borderRadius: 'var(--dimensions-radius-m)',
+          }} />
+          <figcaption className="type-brand-editorial-s" style={{ marginTop: 'var(--dimensions-spacing-8)' }}>
+            {nome}
+          </figcaption>
+        </figure>)}
     </Scroller>
   )
 }

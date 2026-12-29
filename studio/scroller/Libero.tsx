@@ -1,22 +1,18 @@
 import { Scroller } from '../../src/components/Scroller'
 
-const steps = [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96]
+type Foto = { src: string, nome: string, nota: string }
 
-export function Esempio() {
+export function Esempio({ foto }: { foto: Foto[] }) {
   return (
-    <Scroller direction="free" aria-label="Scala delle spaziature">
-      {steps.map(size =>
-        <div key={size} className="material-base type-ui-label-m" style={{
-          display: 'flex', alignItems: 'center', padding: 'var(--dimensions-spacing-12)',
-          gap: 'var(--dimensions-spacing-16)', minWidth: '62rem',
-        }}>
-          <span style={{ width: '4rem' }}>{size} px</span>
-          {steps.map(n =>
-            <span key={n} aria-hidden="true" style={{
-              width: `var(--dimensions-spacing-${size})`, height: 'var(--dimensions-spacing-16)',
-              background: 'var(--colori-base-vermilion-500)', borderRadius: 'var(--dimensions-radius-xs)',
-            }} />)}
-        </div>)}
+    <Scroller direction="free" aria-label="Dettagli dei cocktail" maxHeight="16rem">
+      <div style={{
+        display: 'grid', gridTemplateColumns: 'repeat(3, 20rem)', gap: 'var(--dimensions-spacing-8)',
+      }}>
+        {foto.map(({ src, nome, nota }) =>
+          <img key={src} src={src} alt={nome + ' · ' + nota} style={{
+            width: '100%', height: '12rem', objectFit: 'cover', borderRadius: 'var(--dimensions-radius-m)',
+          }} />)}
+      </div>
     </Scroller>
   )
 }
