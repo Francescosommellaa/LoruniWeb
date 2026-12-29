@@ -63,7 +63,30 @@ try {
             assert.equal(await samples.getAttribute('data-surface'), surface, route)
           }
         }
-        assert.equal(await page.locator('.loruni-field:not([data-surface=' + surface + '])').count(), 0, route)
+        const wrongSurface = '.loruni-field:not([data-surface=' + surface + '])'
+        if (route !== '#componenti/filtri') {
+          assert.equal(await page.locator(wrongSurface).count(), 0, route)
+          continue
+        }
+        // Only the search fields in the floating filter menus have a local light surface.
+        assert.equal(await page.locator(wrongSurface + ':not(.filter-menu .filter-search .loruni-field)').count(), 0, route)
+        const menus = page.locator('.filtri-guide .filter-menu')
+        assert.equal(await menus.count(), 8, route)
+        for (const menu of await menus.all()) {
+          const field = menu.locator('.filter-search .loruni-field')
+          assert.equal(await menu.getAttribute('data-surface'), 'light')
+          assert.equal(await field.getAttribute('data-surface'), 'light')
+          const trigger = page.locator('button[aria-controls="' + await menu.getAttribute('id') + '"]')
+          await trigger.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+          await change(trigger)
+          const search = field.getByRole('combobox')
+          await search.waitFor()
+          assert.equal(await menu.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(250, 250, 250)')
+          assert.equal(await field.getAttribute('data-surface'), 'light')
+          assert.equal(await search.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(237, 237, 237)')
+          await search.press('Escape')
+          await menu.waitFor({ state: 'hidden' })
+        }
       }
     }
     assert.deepEqual(errors, [])
