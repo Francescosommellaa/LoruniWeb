@@ -126,6 +126,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · Su richiesta del titolare, tutti e sei gli stati di Status Dot pulsano per tutta la loro durata. Ogni 1120 ms (due tempi di Onda) un alone si espande e si dissolve con `ease-in-out`. Il nucleo e il testo restano fermi. Eliminato conserva il centro vuoto e lo stesso diametro esterno dell’impulso. Al cambio di stato l’alone precedente scompare e parte un solo impulso del nuovo colore. Movimento ridotto e colori forzati fermano l’effetto senza riavviarlo al ripristino.
 
+### Avatar
+
+29 dicembre 2026 · [Avatar](../src/components/Avatar.css) incrocia le opacità di foto e iniziali in 210 ms con `ease-in-out` dopo il caricamento. Alla rimozione della foto torna alle iniziali con lo stesso ritmo. Inverti dal punto visibile solo per la stessa persona. Lascia fermi cerchio e nome. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay.
+
 ### Skeleton
 
 29 dicembre 2026 · Il titolare ha scelto vortici morbidi come nella scia del cursore. Due filamenti si piegano attorno a correnti di verso opposto, si separano e si ricongiungono. Usa il tempo trascorso dall’inizio dell’attesa per far evolvere le curve senza ripetere il disegno ogni 3700 ms. Il contenuto sostituisce subito il fumo anche a metà gesto. Con `animated={false}`, movimento ridotto o colori forzati resta la sagoma ferma. Dopo un’interruzione attendi un nuovo caricamento prima di ripartire. Verifica i fotogrammi a parità di fase fino a un minuto con `scripts/check-skeleton-vortices.mjs` e l’arresto con `scripts/check-skeleton-smoke.mjs`.

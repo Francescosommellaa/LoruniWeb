@@ -1,0 +1,35 @@
+.loruni-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  vertical-align: middle;
+  width: var(--dimensions-control-height-default);
+  height: var(--dimensions-control-height-default);
+  border-radius: var(--dimensions-radius-full);
+  overflow: hidden;
+  color: var(--colori-base-earth-800);
+  background: var(--colori-base-vermilion-100);
+  font: var(--font-ui-label-m);
+}
+[data-surface="dark"] .loruni-avatar {
+  color: var(--colori-base-vermilion-100);
+  background: var(--colori-base-earth-800);
+}
+.loruni-avatar > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loruni-avatar > [data-visible] { transition: none; }
+.loruni-avatar > [data-visible="false"] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loruni-avatar > [data-visible] {
+    transition: opacity var(--icon-motion, 210ms ease-in-out);
+  }
+}
+@media (forced-colors: active) {
+  .loruni-avatar { outline: var(--dimensions-border-default) solid CanvasText; }
+}
