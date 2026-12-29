@@ -98,7 +98,7 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 ### Status Dot
 
-29 dicembre 2026 · All’ingresso in coda o in corso, due impulsi di 1120 ms (due tempi di Onda) espandono e dissolvono un alone dietro il punto con `ease-in-out`. Il nucleo e il testo restano fermi. Un nuovo stato sostituisce subito il precedente. Gli esiti sono statici. Movimento ridotto e colori forzati fermano l’effetto senza riavviarlo al ripristino.
+29 dicembre 2026 · Su richiesta del titolare, tutti e sei gli stati di Status Dot pulsano per tutta la loro durata. Ogni 1120 ms (due tempi di Onda) un alone si espande e si dissolve con `ease-in-out`. Il nucleo e il testo restano fermi. Eliminato conserva il centro vuoto e lo stesso diametro esterno dell’impulso. Al cambio di stato l’alone precedente scompare e parte un solo impulso del nuovo colore. Movimento ridotto e colori forzati fermano l’effetto senza riavviarlo al ripristino.
 
 ### Skeleton
 
