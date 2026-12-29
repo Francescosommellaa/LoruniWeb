@@ -10,7 +10,7 @@ const studio = await serve('studio', 4390)
 const site = await serve('.', 4391)
 const groups = {
   'Azioni e navigazione': ['Button', 'Link', 'NavigationLink', 'Breadcrumbs', 'Action Button', 'Split Button', 'Switch'],
-  'Campi di input': ['Text Input', 'Label', 'Number Input', 'Textarea', 'Destructive Confirmation Input', 'Select', 'Combobox', 'MultiSelect', 'Filtri',
+  'Campi di input': ['Input', 'Label', 'Number Input', 'Textarea', 'Destructive Confirmation Input', 'Select', 'Combobox', 'MultiSelect', 'Filtri',
     'Date Picker', 'Time Picker', 'Checkbox', 'Radio Button', 'Choicebox', 'Slider', 'RangeSlider', 'File Upload', 'Feedback', 'Fieldset'],
   'Elementi visivi ed effetti': ['Toast', 'Error', 'Banner', 'Tooltip', 'Collapse', 'Mostra altro', 'Misura', 'Progress Bar', 'Griglia', 'Scroller', 'Separatore', 'Modal', 'Foglio', 'Destructive Action Modal', 'Skeleton', 'Empty State', 'Shaker', 'Badge', 'Status Dot', 'Avatar', 'Video', 'Brace', 'Cursor & Smoke Effect'],
 }
@@ -105,7 +105,7 @@ async function check(width, height) {
   await page.locator('summary').first().click()
   await open('#fondamenti/colori', 'details[open] .variable')
   await open('#componenti/button', '.button-sizes, .button-variants [role=group], .documentation-practices dl div, .button-loading-icon, .button-disabled [data-example=disabled], .component-pages')
-  await open('#componenti/text-input', '.input-reference dt, .input-reference dd')
+  await open('#componenti/input', '.input-guide .documentation-practices dt, .input-guide .documentation-practices dd')
   await open('#componenti/brace', '.brace-study li')
   await open('', '.bar-profile')
   await page.getByRole('button', { name: 'Rifiuta tutti' }).click()

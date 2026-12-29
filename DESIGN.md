@@ -83,7 +83,7 @@ La scala Loruni mantiene Low per Medium e High per Menu sul fondo chiaro. Gli al
 | Touch | 48 px | L | 12 px |
 | Large | 56 px | XL | 16 px |
 
-Button, NavigationLink e TextInput traducono Small, Medium e Large in Compact, Default e Touch. Quando il controllo passa al minimo touch passa anche al suo raggio. TextInput conserva la propria altezza. Textarea resta Touch durante la crescita. Il testo su più righe e le etichette delle direzioni non cambiano livello.
+Button, NavigationLink e Input traducono Small, Medium e Large in Compact, Default e Touch. Quando il controllo passa al minimo touch passa anche al suo raggio. Input conserva la propria altezza. Textarea resta Touch durante la crescita. Il testo su più righe e le etichette delle direzioni non cambiano livello.
 
 Per profili paralleli somma al raggio interno il padding e l’eventuale bordo esterno. Partendo dall’esterno sottrai la stessa distanza, fino a zero. Il selettore Studio/Sito web mantiene XL all’esterno, Spacing 8 e M all’interno. Una maschera a filo eredita il raggio. Una maschera dentro il bordo sottrae lo spessore. Nei gruppi arrotonda solo gli angoli esposti. Mantieni liberi i contorni di focus.
 
@@ -157,7 +157,7 @@ Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le cop
 
 ## Destructive Action Modal
 
-29 dicembre 2026 · Usa [DestructiveActionModal](src/components/DestructiveActionModal.tsx) per azioni che meritano una pausa, come eliminare una ricetta o nascondere una voce della carta per tutti. Il titolo identifica l’azione e coincide con il testo di Button Primary. La descrizione nomina l’elemento e le conseguenze. Riserva la fascia Error con icona decorativa alle sole azioni irreversibili. Usa Materiale Modal, Text Input, Button Secondary per annullare e Impulso Soft. Sotto 24 rem disponi i pulsanti a tutta larghezza nello stesso ordine.
+29 dicembre 2026 · Usa [DestructiveActionModal](src/components/DestructiveActionModal.tsx) per azioni che meritano una pausa, come eliminare una ricetta o nascondere una voce della carta per tutti. Il titolo identifica l’azione e coincide con il testo di Button Primary. La descrizione nomina l’elemento e le conseguenze. Riserva la fascia Error con icona decorativa alle sole azioni irreversibili. Usa Materiale Modal, Input, Button Secondary per annullare e Impulso Soft. Sotto 24 rem disponi i pulsanti a tutta larghezza nello stesso ordine.
 
 Il chiamante controlla apertura, attesa ed esito. Scegli una frase univoca, visibile e su una riga. Mantieni la stessa risorsa durante la conferma. Solo la corrispondenza esatta abilita Invio e il comando primario. Durante l’attesa impedisci modifiche, chiusura e invii ripetuti. Su errore riporta il focus al campo e conserva il valore. Dopo la chiusura restituisci il focus al comando iniziale. La verifica del testo evita errori di selezione. L’applicazione che esegue l’azione resta responsabile dei permessi e dell’esito.
 
@@ -314,7 +314,7 @@ Mantieni Primary e Secondary nelle tre taglie di Button, il minimo touch e i rag
 
 29 dicembre 2026 · Per aumentare o diminuire una quantità usa `action="increment"` e `action="decrement"`. Indica la quantità nel nome accessibile e collega il valore con `aria-controls`. Il pulsante passa +1 o −1 a `onStep`. La quantità, il passo effettivo e i limiti restano nel controllo che gestisce il valore. Blocca solo la direzione non disponibile. La ripetizione su pressione prolungata è facoltativa.
 
-29 dicembre 2026 · Il titolare richiede un solo occhio animato per mostrare e nascondere la password. Usa `action="password"`, collega il campo con `aria-controls` e passa `visible` e `onVisibilityChange`. Il componente assegna il nome dell’azione disponibile, «Mostra password» oppure «Nascondi password». Riceve solo lo stato di visibilità, mai il contenuto. In Text Input lo stesso pulsante è incorporato nel campo.
+29 dicembre 2026 · Il titolare richiede un solo occhio animato per mostrare e nascondere la password. Usa `action="password"`, collega il campo con `aria-controls` e passa `visible` e `onVisibilityChange`. Il componente assegna il nome dell’azione disponibile, «Mostra password» oppure «Nascondi password». Riceve solo lo stato di visibilità, mai il contenuto. In Input lo stesso pulsante è incorporato nel campo.
 
 29 dicembre 2026 · Il titolare richiede anche il chevron autonomo di Collapse. Con `action="chevron"` usa `direction="right"` per passare da destra a basso e `direction="down"` per passare da basso ad alto. Entrambi i gesti sono disponibili in ogni taglia e variante. Collega `aria-controls`, `expanded` e `onExpandedChange` al contenuto. Collapse conserva la propria intestazione e un solo bersaglio.
 
@@ -366,13 +366,18 @@ Collega `htmlFor` all’`id` univoco di un controllo nativo. Senza destinazione 
 
 Su puntatore grossolano evita che tocchi ravvicinati selezionino il testo dell’etichetta associata e impediscano il focus. Conserva la selezione nativa nel campo, sul testo isolato e con puntatore preciso.
 
-29 dicembre 2026 · Per la sola scheda Label il titolare ha richiesto un unico campo in «Campo disabilitato». Usa Text Input con `disabled` nativo, `--disabled-label`, riempimento e valore di Field. Verifica le regole [Disabled](#disabled) rispetto al campo attivo precedente. Il confronto resta nella prova.
+29 dicembre 2026 · Per la sola scheda Label il titolare ha richiesto un unico campo in «Campo disabilitato». Usa Input con `disabled` nativo, `--disabled-label`, riempimento e valore di Field. Verifica le regole [Disabled](#disabled) rispetto al campo attivo precedente. Il confronto resta nella prova.
 
-## Field e Text Input
+## Field e Input
+
+29 dicembre 2026 · Il titolare ha scelto Input al posto di Text Input e la guida di Button. [Input](src/components/Input.tsx) mantiene Superficie. Per le funzioni il riferimento è [Geist Input](https://vercel.com/geist/input). Gli import precedenti restano compatibili.
+
+- Usa `prefix` e `suffix` per frammenti di testo brevi e fissi, come il protocollo e il dominio di primo livello. Il campo riserva spazio ai due lati e collega i frammenti alla descrizione accessibile. Il valore nativo, la selezione, i vincoli e Cancella riguardano solo la parte modificabile. Per simboli decorativi usa `startIcon` e `endIcon`.
+- Nella ricerca modificabile con testo, Esc svuota il valore e mantiene il focus. A campo vuoto lascia Esc al contenitore. Rispetta composizione, sola lettura, disabilitazione e gestori che hanno già annullato il comando. Ctrl K e ⌘ K restano alla ricerca dello Studio.
 
 Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
 
-- `TextInput` supporta text, email, password, tel, url e search. Arimo Body M, raggio per altezza, Spacing 12 ai lati. Small, Medium e Large usano Control Height compact, default e touch. Large è il valore iniziale per i moduli pubblici. Su chiaro usa Surface Subtle, su scuro un neutro appena più chiaro di Brand Dominant. Il bordo è trasparente a riposo e neutro al passaggio.
+- `Input` supporta text, email, password, tel, url e search. Arimo Body M, raggio per altezza, Spacing 12 ai lati. Small, Medium e Large usano Control Height compact, default e touch. Large è il valore iniziale per i moduli pubblici. Su chiaro usa Surface Subtle, su scuro un neutro appena più chiaro di Brand Dominant. Il bordo è trasparente a riposo e neutro al passaggio.
 - Il contenuto e il completamento automatico non certificano la validità. Mostra Error o Success solo con un messaggio e un esito esplicito. Mantieni l’esito leggibile anche al passaggio e al focus. La sola lettura permette selezione e copia. Disabled esclude le azioni. Clear è facoltativo e disponibile solo con testo modificabile. Mostra e nascondi agiscono sullo stesso input password. Conserva testo e selezione. Cancella o Disabled riportano il campo alla modalità nascosta.
 - Usa Impulso Soft sull’intera superficie nativa, Cursor Text nelle aree Cursor e la tinta condivisa di Nebbia nei browser compatibili. Il browser gestisce selezione, compilazione e colori forzati. Nessun movimento aggiuntivo. Le prove dello Studio restano locali alla pagina, senza invio, persistenza o modulo sulla landing.
 
@@ -380,7 +385,7 @@ Il 28 dicembre 2026 il titolare ha segnalato un falso focus alla pressione sui c
 
 ## Number Input
 
-28 dicembre 2026 · Il titolare ha scelto Superficie con comandi discreti a destra e Contatore con comandi ampi ai lati. Entrambi usano Field, Text Input Superficie e le sue taglie Small, Medium e Large. In Contatore riserva almeno Touch ai comandi e centra il numero. Entrambe le modalità usano gli Action Button incorporati per i due passi. Conserva l’area di presa durante il movimento. Ogni pulsante ha il proprio focus e stato. Blocca solo il passo che oltrepasserebbe un limite.
+28 dicembre 2026 · Il titolare ha scelto Superficie con comandi discreti a destra e Contatore con comandi ampi ai lati. Entrambi usano Field, Input Superficie e le sue taglie Small, Medium e Large. In Contatore riserva almeno Touch ai comandi e centra il numero. Entrambe le modalità usano gli Action Button incorporati per i due passi. Conserva l’area di presa durante il movimento. Ogni pulsante ha il proprio focus e stato. Blocca solo il passo che oltrepasserebbe un limite.
 
 Lo stesso editor conserva anche il segno e la virgola provvisori. Invio o uscita confermano una bozza valida. Escape torna all’ultima conferma. Nessuna correzione automatica. Il passo vale per i comandi e le frecce verticali. Il modulo riceve solo il valore confermato senza simboli e con punto decimale. Il vuoto è distinto da zero. Gli importi usano unità intere alla precisione della valuta, le percentuali seguono i punti dello Slider. Vedi [la prova in Studio](docs/STUDIO.md#number-input).
 

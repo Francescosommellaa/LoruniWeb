@@ -5,7 +5,7 @@ import { Button } from './Button'
 import { Chevron } from './Chevron'
 import { MultiSelect } from './MultiSelect'
 import { SelectOptions } from './SelectOptions'
-import { TextInput } from './TextInput'
+import { Input } from './Input'
 import { search, type ComboboxOption } from './combobox-search'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import { useAssistedSearch } from './useAssistedSearch'
@@ -165,7 +165,7 @@ function Picker({ anchor, edit, caption, filters, values, change }: {
     </div>
   }
 
-  const searchField = <TextInput {...inputEvents} type="text" size="large" label={label} ref={input}
+  const searchField = <Input {...inputEvents} type="text" size="large" label={label} ref={input}
     role="combobox" value={query} clearable autoComplete="off" placeholder={choice ? 'Cerca un valore' : 'Cerca per nome'}
     aria-expanded={open} aria-controls={listId} aria-activedescendant={activeId} aria-autocomplete="list" />
   const optionsList = <>

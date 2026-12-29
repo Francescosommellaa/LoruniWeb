@@ -47,7 +47,8 @@ try {
     await page.goto('http://127.0.0.1:4287/#componenti/' + route)
     for (const surface of ['chiaro', 'scuro']) {
       await setTheme(page, surface)
-      const area = page.getByRole('region', { name: 'Fondo ' + surface })
+      const area = route === 'text-input' ? page.locator('.input-guide')
+        : page.getByRole('region', { name: 'Fondo ' + surface })
       const field = area.getByRole(['text-input', 'textarea'].includes(route) ? 'textbox' : 'combobox', { name: label, exact: true })
       await field.waitFor()
       await page.evaluate(() => document.fonts.ready)

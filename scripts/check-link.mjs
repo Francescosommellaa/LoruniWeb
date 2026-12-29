@@ -26,12 +26,12 @@ async function componentNavigation(page, touch) {
   await page.waitForURL(url + '#panoramica')
   await follow(sections.getByRole('link', { name: 'Componenti' }))
   await page.waitForURL(url + '#componenti')
-  for (const slug of ['button', 'link', 'text-input', 'brace', 'cursor']) {
+  for (const slug of ['button', 'link', 'input', 'brace', 'cursor']) {
     const href = '#componenti/' + slug
     const entry = main.locator('a[href="' + href + '"]')
     await follow(entry)
     await page.waitForURL(url + href)
-    const guide = slug === 'button' || slug === 'link'
+    const guide = slug === 'button' || slug === 'link' || slug === 'input'
     const back = (guide ? sections : main).getByRole('link', { name: 'Componenti', exact: true })
     await back.waitFor()
     assert.equal(await back.getAttribute('href'), '#componenti')
@@ -242,10 +242,10 @@ try {
     await page.goBack()
     await page.waitForURL(referenceURL)
     await inline.waitFor()
-    for (const route of ['button', 'text-input', 'brace', 'cursor']) {
+    for (const route of ['button', 'input', 'brace', 'cursor']) {
       await page.goto(url + '#componenti/' + route)
       await page.locator('article h1').waitFor()
-      await page.locator(route === 'button' ? 'header' : 'article').getByRole('link', { name: 'Componenti', exact: true }).waitFor()
+      await page.locator(route === 'button' || route === 'input' ? 'header' : 'article').getByRole('link', { name: 'Componenti', exact: true }).waitFor()
       await audit(page)
     }
     await page.goto('http://127.0.0.1:4248/')

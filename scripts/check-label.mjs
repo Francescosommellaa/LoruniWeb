@@ -49,9 +49,9 @@ async function check(width, height) {
   const entries = page.locator('article a[href^="#componenti/"]')
   await entries.first().waitFor()
   const routes = await entries.evaluateAll(nodes => nodes.map(a => a.hash))
-  const index = routes.indexOf('#componenti/text-input')
+  const index = routes.indexOf('#componenti/input')
   assert.deepEqual(routes.slice(index, index + 3),
-    ['#componenti/text-input', '#componenti/label', '#componenti/number-input'])
+    ['#componenti/input', '#componenti/label', '#componenti/number-input'])
   const link = entries.nth(index + 1)
   if (touch) await link.tap()
   else await link.press('Enter')
@@ -171,10 +171,10 @@ async function check(width, height) {
       await toggle.press('Enter')
       await expectCode(toggle, true)
       const code = await block.locator('pre code').innerText()
-      assert.match(code, /<(Label|TextInput)\b/)
+      assert.match(code, /<(Label|Input)\b/)
       if (await block.locator('input:disabled').count()) {
-        assert.equal(code.match(/<TextInput\b/g)?.length, 1)
-        assert.match(code, /<TextInput\b[^>]*label="Guarnizione"[^>]*\bdisabled\b/)
+        assert.equal(code.match(/<Input\b/g)?.length, 1)
+        assert.match(code, /<Input\b[^>]*label="Guarnizione"[^>]*\bdisabled\b/)
       }
       const copy = block.getByRole('button', { name: /^Copia codice/ })
       await page.evaluate(() => { window.copied = null })

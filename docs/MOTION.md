@@ -90,6 +90,10 @@ Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabl
 
 29 dicembre 2026 · L’etichetta resta ferma. Il browser porta il focus sul controllo associato e Impulso Soft ne evidenzia il contorno. Il testo isolato e i campi disabilitati non avviano l’impulso. In movimento ridotto o colori forzati conserva il contorno e interrompi l’effetto senza ripeterlo al ripristino.
 
+### Input
+
+29 dicembre 2026 · Impulso Soft segue il campo nativo intero. Prefisso e suffisso restano fermi anche durante la selezione e la cancellazione. Esc e la croce svuotano subito la ricerca. Per croce e occhio usa i gesti e le interruzioni di Action Button. Mantieni il risultato e il focus al cambio della preferenza di movimento.
+
 ### Number Input
 
 28 dicembre 2026 · Usa Impulso Soft sull’elemento nativo. Al passaggio evidenzia il singolo comando. In pressione comprimi il suo contenuto al 91% e riusa l’assestamento elastico al rilascio. Una pressione prolungata produce un solo gesto. Accompagna il nuovo numero con un breve spostamento verticale nella direzione del passo, senza dissolvenze o ritardi. Durante la digitazione mantieni ferma la riga. Con movimento ridotto interrompi subito gli effetti e non riprenderli al ritorno.
@@ -160,7 +164,7 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 ### Destructive Action Modal
 
-29 dicembre 2026 · La modale sale di Spacing 12 mentre appare. Usa il ritmo di Sospesa e Foglio, 270 ms in ingresso e 180 ms al ritorno con `ease-in-out`. Il fondo sfuma nello stesso intervallo. Inverti dalla posizione visibile e lascia al dialogo nativo il focus immediato. Text Input conserva Impulso Soft. Button gestisce Onda, Disabled e Shaker durante l’attesa. Movimento ridotto e colori forzati arrestano la transizione anche sullo sfondo, senza replay.
+29 dicembre 2026 · La modale sale di Spacing 12 mentre appare. Usa il ritmo di Sospesa e Foglio, 270 ms in ingresso e 180 ms al ritorno con `ease-in-out`. Il fondo sfuma nello stesso intervallo. Inverti dalla posizione visibile e lascia al dialogo nativo il focus immediato. Input conserva Impulso Soft. Button gestisce Onda, Disabled e Shaker durante l’attesa. Movimento ridotto e colori forzati arrestano la transizione anche sullo sfondo, senza replay.
 
 ### Modal
 

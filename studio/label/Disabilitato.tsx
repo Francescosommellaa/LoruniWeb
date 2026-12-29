@@ -1,5 +1,5 @@
-import { TextInput } from '../../src/components/TextInput'
+import { Input } from '../../src/components/Input'
 
 export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
-  return <TextInput surface={surface} label="Guarnizione" defaultValue="Rosmarino" disabled />
+  return <Input surface={surface} label="Guarnizione" defaultValue="Rosmarino" disabled />
 }

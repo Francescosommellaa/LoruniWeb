@@ -2,11 +2,11 @@ import { useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'reac
 import { ActionButton } from './ActionButton'
 import { Field } from './Field'
 import { numberModel, type NumberOptions, type NumberValue } from './number-model'
-import type { TextInputProps } from './TextInput'
+import type { InputProps } from './Input'
 import './TextInput.css'
 import './NumberInput.css'
 
-export type NumberInputProps = NumberOptions & Pick<TextInputProps,
+export type NumberInputProps = NumberOptions & Pick<InputProps,
   'id' | 'name' | 'label' | 'surface' | 'size' | 'required' | 'disabled' | 'readOnly' | 'placeholder' | 'clearable'> & {
   mode?: 'superficie' | 'contatore'
   value?: NumberValue

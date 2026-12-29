@@ -4,7 +4,7 @@ import { Checkbox } from '../src/components/Checkbox'
 import { Choicebox } from '../src/components/Choicebox'
 import { DestructiveConfirmationInput } from '../src/components/DestructiveConfirmationInput'
 import { Esempio as ConfirmationDisabled } from '../studio/destructive-confirmation-input/Disabilitato'
-import { TextInputSample } from '../studio/TextInputPage'
+import { Esempio as InputSample } from '../studio/input/Disabilitato'
 import { TextareaSample } from '../studio/TextareaPage'
 import { NumberInputSample } from '../studio/NumberInputPage'
 import { SelectSample } from '../studio/SelectPage'
@@ -54,7 +54,6 @@ function ConfirmationPair() {
 }
 
 const fields = {
-  'text-input': TextInputSample,
   'textarea': TextareaSample,
   'number-input': NumberInputSample,
   'select': SelectSample,
@@ -73,6 +72,15 @@ createRoot(document.getElementById('root')!).render(
   <div className="studio-shell">
     <main>
       <article className="components input-page">
+        <div className="component-documentation input-guide">
+          <div className="example-frame">
+            <div className="example-row">
+              <div data-example="available" data-field="text-input">
+                <InputSample surface={surface} disabled={false} />
+              </div>
+            </div>
+          </div>
+        </div>
         {Object.entries(fields).map(([name, Sample]) =>
           <div className="disabled-pair" data-surface={surface} key={name}>
             <div data-example="available" data-field={name}>
