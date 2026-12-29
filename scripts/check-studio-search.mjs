@@ -26,7 +26,7 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 249)
+      assert.equal(await links.count(), 251)
       assert.deepEqual(await panel.locator('a[href^="#componenti/label"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/label', ...['base', 'campo', 'grafia', 'disabled',
           'guida'].map(id => '#componenti/label/' + id)])
@@ -44,7 +44,7 @@ try {
           'guida'].map(id => '#componenti/choicebox/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/avatar"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/avatar', ...['foto', 'iniziali',
-          'guida'].map(id => '#componenti/avatar/' + id)])
+          'recensione', 'valutazione', 'guida'].map(id => '#componenti/avatar/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/filtri"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/filtri', ...['base', 'multipli', 'lista', 'suggerimenti', 'sola-lettura',
           'permanenti', 'si-no', 'guida'].map(id => '#componenti/filtri/' + id)])
