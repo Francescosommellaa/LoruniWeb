@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useRef, useState } from 'react'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { FieldValidation } from '../src/components/Field'
@@ -39,13 +40,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function TextareaPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Textarea</h1>
     <p className="lead">Elastica · Scrivi o incolla più righe, poi cancellale. Il campo segue il testo. Prova sui due fondi con dati di fantasia. L’asterisco indica un campo obbligatorio.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <Textarea {...props} label="Preparazione" minRows={2} defaultValue="Mescola con ghiaccio." showCount maxLength={120} />}

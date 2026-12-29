@@ -1,0 +1,133 @@
+:root[data-surface="dark"] {
+  color-scheme: dark;
+  --ink: var(--colori-semantici-ui-text-inverse);
+  --secondary: var(--colori-semantici-brand-surface);
+  --paper: var(--colori-semantici-brand-dominant);
+  --veil: color-mix(in srgb, var(--paper) 75%, var(--colori-base-neutral-800));
+  --line: var(--colori-base-neutral-800);
+  --action: var(--colori-base-vermilion-400);
+  --nebbia-surface: dark;
+  --brace-paper: var(--paper);
+  --brace-neutral: var(--line);
+  --brace-strength: 44%;
+}
+
+/* Artwork depicts specific colors, independent of the surrounding interface. */
+.hero, .cover, .smoke-stage {
+  --ink: var(--colori-semantici-ui-text-primary);
+  --paper: var(--colori-semantici-ui-surface-default);
+  --veil: var(--colori-semantici-ui-background-canvas);
+  --action: var(--colori-semantici-ui-action-primary);
+}
+:root[data-surface="dark"] .reader nav [aria-current] { --nebbia-surface: light; }
+.identity .loruni-switch { white-space: nowrap; }
+@media (max-width: 48rem) {
+  .identity .loruni-switch .field-label { grid-template-columns: var(--choice-width); }
+  .identity .loruni-switch .field-label > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+
+.theme-vapor { display: none; }
+/* Capture a single small texture. Only the snapshot drifts across the viewport. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root[data-changing] .theme-vapor {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 320px;
+    height: 180px;
+    pointer-events: none;
+    view-transition-name: vapor;
+    z-index: 4;
+  }
+  ::view-transition-group(vapor) {
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: none;
+    animation: theme-front 560ms ease-in-out both;
+    mask-image: radial-gradient(ellipse farthest-corner at var(--theme-origin), transparent calc(var(--theme-front) - 16%), black calc(var(--theme-front) + 6%), transparent calc(var(--theme-front) + 25%));
+  }
+  ::view-transition-new(vapor) {
+    height: 100%;
+    opacity: .46;
+    filter: blur(2px);
+    animation: vapor-rise 560ms ease-in-out both;
+  }
+}
+@keyframes vapor-rise {
+  from { transform: scale(1.2) translate(-6%, 8%); }
+  to { transform: scale(1.45) translate(8%, -12%); }
+}
+
+/* Two feathered edges expose the drifting vapor between the snapshots. */
+@property --theme-front {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: -32%;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(root) { animation: theme-front 560ms ease-in-out both; }
+  ::view-transition-image-pair(root) {
+    background:
+      radial-gradient(ellipse 32% 65% at 32% 40%, color-mix(in srgb, var(--colori-semantici-brand-light) 45%, transparent), transparent),
+      radial-gradient(ellipse 45% 36% at 74% 66%, color-mix(in srgb, var(--colori-semantici-brand-light) 33%, transparent), transparent),
+      radial-gradient(ellipse 38% 36% at 54% 46%, color-mix(in srgb, var(--colori-semantici-brand-dominant) 70%, transparent), transparent),
+      linear-gradient(135deg, var(--colori-base-neutral-800), var(--colori-base-neutral-300));
+    background-size: 80% 130%, 100% 160%, 105% 140%, cover;
+    animation: theme-smoke 560ms ease-in-out both;
+  }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: theme-blur 560ms ease-in-out both;
+  }
+  ::view-transition-old(root) {
+    mask-image: radial-gradient(ellipse farthest-corner at var(--theme-origin), transparent var(--theme-front), black calc(var(--theme-front) + 22%));
+  }
+  ::view-transition-new(root) {
+    mask-image: radial-gradient(ellipse farthest-corner at var(--theme-origin), black calc(var(--theme-front) - 16%), transparent calc(var(--theme-front) + 8%));
+  }
+}
+@keyframes theme-front { to { --theme-front: 120%; } }
+@keyframes theme-smoke {
+  from { background-position: -40% 0%, 0% 40%, 90% 30%, center; }
+  to { background-position: 80% 80%, 0% 100%, 0% 90%, center; }
+}
+@keyframes theme-blur {
+  0%, 100% { filter: blur(0); }
+  46% { filter: blur(3px); }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  ::view-transition-group(root), ::view-transition-image-pair(root),
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(root), ::view-transition-group(vapor) { display: none; animation: none; }
+}
+
+:root[data-surface="dark"] .index-entry:not([aria-current]) {
+  color: var(--ink);
+  background-color: var(--paper);
+}
+:root[data-surface="dark"] .index-entry:not([aria-current]):is(:hover, :focus-visible) {
+  color: var(--action);
+  background-color: var(--veil);
+}
+:root[data-surface="dark"] .index-entry:not([aria-current]):active {
+  color: var(--ink);
+  background-color: var(--line);
+}
+
+:root[data-surface="dark"] :is(.reader, .navigation-preview) nav a[aria-current]:hover {
+  background: var(--colori-semantici-brand-surface);
+}
+:root[data-surface="dark"] :is(.reader, .navigation-preview) nav a[aria-current]:active {
+  background: var(--colori-base-vermilion-100);
+}
+:root[data-surface="dark"] :is(.switcher button, summary):active { background: var(--line); }
+:root[data-surface="dark"] :is(header nav, .gallery) a:active { color: var(--colori-base-vermilion-200); }

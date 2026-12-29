@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useEffect, useState } from 'react'
 import { Button } from '../src/components/Button'
 import { Cursor } from '../src/components/cursor/Cursor'
@@ -45,6 +46,7 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function FileUploadPage() {
+  const surface = useSurface()
   // A missed drop must not navigate away or open the file in the browser.
   useEffect(() => {
     function preventOpen(event: DragEvent) {
@@ -62,8 +64,7 @@ export function FileUploadPage() {
     <h1 id="titolo">File Upload</h1>
     <p className="lead">Prova la selezione di immagini dal dispositivo. Solo i campioni simulano il caricamento e la verifica. Nessun file viene inviato o salvato.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <>

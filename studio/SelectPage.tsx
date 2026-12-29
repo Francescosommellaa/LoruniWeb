@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { BadgeCheck, ConciergeBell, UserRound, Users } from 'lucide-react'
 import { choices } from './drink-options'
@@ -69,13 +70,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function SelectPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Select</h1>
     <p className="lead">Sospesa · Usa Select per poche opzioni definite, come un ruolo o un’aliquota IVA. Il campo non è editabile. Una lettera porta alla voce corrispondente senza filtrare l’elenco.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <Select {...props} label="Lingua del menu" defaultValue="Italiano" options={languages} />}

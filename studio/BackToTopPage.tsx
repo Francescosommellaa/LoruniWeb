@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { BackToTop } from '../src/components/BackToTop'
 import { ComponentsLink } from './ComponentsLink'
@@ -53,14 +54,14 @@ function Example({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function BackToTopPage() {
+  const surface = useSurface()
   return (
     <article className="components brace-page">
       <ComponentsLink />
       <h1 id="titolo">BackToTop</h1>
       <p className="lead">Premi la freccia per tornare all’inizio del riquadro. Se usi il mouse, passa sulla linea orizzontale per far comparire il cerchio.</p>
       <div className="brace-study return-study">
-        <Example surface="light" />
-        <Example surface="dark" />
+        <Example surface={surface} />
       </div>
       <h2>Prova di nuovo</h2>
       <p>Scorri fino in fondo per far riapparire il comando. Con Tab raggiungi la freccia e con Invio risali. Su touch il cerchio è già visibile.</p>

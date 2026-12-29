@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useRef, useState } from 'react'
 import { Moon, Sparkles } from 'lucide-react'
 import { Banner, type BannerProps } from '../src/components/Banner'
@@ -24,6 +25,7 @@ function Example({ disabled }: { disabled: boolean }) {
 }
 
 export function BannerPage() {
+  const surface = useSurface()
   const [title, setTitle] = useState(initialTitle)
   const [description, setDescription] = useState('Sposta il puntatore sul banner per seguire la luce.')
   const [size, setSize] = useState('medium')
@@ -61,17 +63,17 @@ export function BannerPage() {
         <output>onDismiss · {count}</output>
       </div>
       <div className="banner-fields">
-        <TextInput label="Titolo" placeholder={initialTitle} size="medium" value={title}
+        <TextInput surface={surface} label="Titolo" placeholder={initialTitle} size="medium" value={title}
           onChange={e => setTitle(e.target.value)} />
-        <TextInput label="Descrizione" size="medium" value={description} onChange={e => setDescription(e.target.value)} />
-        <Select label="Dimensione" size="default" value={size} onValueChange={setSize}
+        <TextInput surface={surface} label="Descrizione" size="medium" value={description} onChange={e => setDescription(e.target.value)} />
+        <Select surface={surface} label="Dimensione" size="default" value={size} onValueChange={setSize}
           options={sizes.map(value => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
-        <Select label="Azione" size="default" value={kind} options={actions} onValueChange={setKind} />
+        <Select surface={surface} label="Azione" size="default" value={kind} options={actions} onValueChange={setKind} />
       </div>
       <div className="link-options" role="group" aria-label="Opzioni del banner">
-        <Checkbox label="Icona" checked={icon} onCheckedChange={setIcon} size="touch" />
-        <Checkbox label="Chiusura" checked={dismissible} onCheckedChange={setDismissible} size="touch" />
-        <Checkbox label="Disabled" checked={disabled} onCheckedChange={setDisabled}
+        <Checkbox surface={surface} label="Icona" checked={icon} onCheckedChange={setIcon} size="touch" />
+        <Checkbox surface={surface} label="Chiusura" checked={dismissible} onCheckedChange={setDismissible} size="touch" />
+        <Checkbox surface={surface} label="Disabled" checked={disabled} onCheckedChange={setDisabled}
           disabled={!action} size="touch" />
       </div>
       <DisabledComparison>{({ disabled }) => <Example disabled={disabled} />}</DisabledComparison>

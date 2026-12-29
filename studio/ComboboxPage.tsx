@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Wine } from 'lucide-react'
 import { choices, cocktails, ingredientChoices } from './drink-options'
@@ -84,13 +85,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function ComboboxPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Combobox</h1>
     <p className="lead">Assistita · Cerca in cataloghi di prodotti, ingredienti e fornitori. Il campo è editabile. Mentre scrivi, la lista si filtra e il completamento predittivo suggerisce il resto del nome.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <Combobox {...props} label="Aroma" defaultValue="Menta" options={ingredients} />}

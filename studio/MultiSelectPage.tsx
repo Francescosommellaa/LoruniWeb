@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useEffect, useState } from 'react'
 import { Martini } from 'lucide-react'
 import { Button } from '../src/components/Button'
@@ -77,13 +78,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function MultiSelectPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">MultiSelect</h1>
     <p className="lead">Assistita · Cerca e scegli più voci. Il contatore aggiorna il totale e il menu resta aperto per la scelta successiva.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <MultiSelect {...props} label="Aromi" defaultValue={['Menta', 'Lime']} options={fruit} />}

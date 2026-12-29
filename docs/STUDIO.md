@@ -1,5 +1,13 @@
 # Loruni Studio su Cloudflare Pages
 
+## Cerca
+
+Apri Cerca dalla barra o con Ctrl + K (⌘ K su Mac). Digita parte del titolo e usa le frecce e Invio per aprire un risultato. Esc riporta il focus al comando. Prova anche le nove destinazioni di Button e una ricerca senza risultati con `node scripts/check-studio-search.mjs <percorso-playwright>` e `node scripts/check-button-docs.mjs <percorso-playwright>`.
+
+## Tema globale
+
+29 dicembre 2026 · Per tutte le prove sui due fondi usa «Fondo scuro» accanto al menu Studio. Verifica gli stessi esempi in sequenza, incluse le coppie Disponibile e Disabled. Dopo la build esegui `node scripts/check-studio-theme.mjs <percorso-playwright>` per tema, navigazione, interruzioni e stato dei campi.
+
 Il 26 dicembre 2026 il Founder ha autorizzato lo Studio pubblico su [loruni-design-studio.pages.dev](https://loruni-design-studio.pages.dev). Questa configurazione sostituisce la proposta iniziale di Workers Static Assets. Al controllo del 26 dicembre 2026 anche `studio.loruni.it` è collegato a questo progetto e risponde senza autenticazione.
 
 | Progetto Pages | Ramo automatico | Directory pubblicata | Destinazione |

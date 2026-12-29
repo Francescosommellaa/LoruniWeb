@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { NumberInput } from '../src/components/NumberInput'
@@ -70,13 +71,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function NumberInputPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Number Input</h1>
     <p className="lead">Scrivi il valore o regolalo un passo alla volta. Superficie lascia spazio al numero. Contatore mette i due comandi a portata di pollice.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <>

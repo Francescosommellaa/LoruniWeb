@@ -1,5 +1,9 @@
 # Ownership del movimento
 
+## Tema dello Studio
+
+29 dicembre 2026 · Dal selettore in alto si diffonde una passata di fumo con sfocatura in movimento. Il fronte scopre il nuovo fondo senza spostare i controlli. Al cambio rapido prevale l’ultima scelta. In movimento ridotto e colori forzati interrompi subito l’effetto, senza riprenderlo al ripristino. Anche l’ingresso delle schede si esegue solo quando si apre la pagina.
+
 ## Famiglie di movimento
 
 29 dicembre 2026 · I riferimenti descrivono i gesti già presenti nel Design System. Si applicano alla proprietà animata. Nello stesso Button convivono l’Onda organica, la direzione dell’icona e il focus funzionale. L’attivazione resta immediata. Non attendere l’ultimo fotogramma per aggiornare il valore, seguire un indirizzo o escludere un comando.

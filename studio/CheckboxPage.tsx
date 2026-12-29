@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useRef, useState } from 'react'
 import { CircleAlert } from 'lucide-react'
 import { Button } from '../src/components/Button'
@@ -97,13 +98,13 @@ function Examples({ surface }: Surface) {
 }
 
 export function CheckboxPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Checkbox</h1>
     <p className="lead">Elastica · Tieni premuto il quadrato o il testo. Al rilascio cambia la selezione e il quadrato rimbalza. Prova anche Tab e Spazio.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <>

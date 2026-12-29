@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useRef, useState } from 'react'
 import { Brand } from '../src/components/Brand'
 import { Button } from '../src/components/Button'
@@ -168,7 +169,7 @@ function NebbiaStudy() {
   return (
     <>
       <h2>Nebbia</h2>
-      <p>Trascina su più righe e cambia direzione. La sfumatura segue il gesto e svanisce al rilascio. Confronta il velo sulle due superfici cambiando carattere e dimensione.</p>
+      <p>Trascina su più righe e cambia direzione. La sfumatura segue il gesto e svanisce al rilascio. Cambia tema per confrontare il velo sullo stesso testo. Prova caratteri e dimensioni diversi.</p>
       <label className="nebbia-type">
         Campione tipografico
         <select value={sample} onChange={event => setSample(event.target.value)}>
@@ -190,15 +191,18 @@ function NebbiaStudy() {
 }
 
 export function Motion() {
+  const surface = useSurface()
   const field = useRef<HTMLInputElement>(null)
   return (
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
+      <h2>Cambio di tema</h2>
+      <p>Usa l’interruttore accanto a Studio. Un velo di fumo sfuma nel nuovo colore e lascia il testo a fuoco. Puoi invertire il gesto in qualsiasi momento.</p>
       <h2>Scia</h2>
       <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea segue il colore del testo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
       <div className="scia-study">
         <Link href="https://www.w3.org/TR/css-color-4/" rel="noreferrer" icon={ArrowRight}>Colori CSS</Link>
-        <Link data-surface="dark" href="https://www.w3.org/TR/css-animations-1/" rel="noreferrer" icon={ArrowRight}>Animazioni CSS</Link>
+        <Link data-surface={surface} href="https://www.w3.org/TR/css-animations-1/" rel="noreferrer" icon={ArrowRight}>Animazioni CSS</Link>
       </div>
       <p>Apri una specifica del W3C e torna indietro. Il colore dipende dalla cronologia.</p>
       <h2>Impulso Soft</h2>
@@ -206,8 +210,8 @@ export function Motion() {
         <div>
           <Button variant="primary" icon={<ArrowRight />} iconPosition="end" onClick={() => field.current?.focus()}>Vai al campo</Button>
         </div>
-        <div data-surface="dark">
-          <TextInput ref={field} label="Nota di degustazione" surface="dark"
+        <div data-surface={surface}>
+          <TextInput ref={field} label="Nota di degustazione" surface={surface}
             autoComplete="off" spellCheck={false} placeholder="Es. scorza di cedro" />
         </div>
       </div>
@@ -234,6 +238,7 @@ export function Motion() {
 }
 
 export function Marks() {
+  const surface = useSurface()
   return (
     <>
       <p>Usa la versione nera su chiaro e quella bianca su scuro. Imposta solo la larghezza e conserva le proporzioni originali, senza filtri. La versione con fondo mantiene la tavola quadrata.</p>
@@ -241,8 +246,7 @@ export function Marks() {
         <section key={variant}>
           <h2>{variants[variant]}</h2>
           <div className={'marks ' + variant}>
-            <div><Brand variant={variant} /></div>
-            <div><Brand variant={variant} tone="paper" /></div>
+            <div><Brand variant={variant} tone={surface === 'dark' ? 'paper' : 'ink'} /></div>
           </div>
         </section>
       ))}

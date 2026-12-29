@@ -1,8 +1,9 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ComponentProps } from 'react'
+import { buttonSections } from './button-sections'
+import { useSurface } from './theme'
+import { useEffect, useEffectEvent, useRef, useState, type ComponentProps } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Button, type ButtonSize } from '../src/components/Button'
 import { NavigationLink } from '../src/components/NavigationLink'
-import { RadioButton, RadioGroup } from '../src/components/RadioButton'
 import { Cursor } from '../src/components/cursor/Cursor'
 import { ComponentExample } from './ComponentExample'
 import { ComponentsLink } from './ComponentsLink'
@@ -21,23 +22,15 @@ const states = {
 }
 
 const keys = <T extends string>(options: Record<T, string>) => Object.keys(options) as T[]
-const sections = {
-  dimensioni: 'Dimensioni', varianti: 'Varianti e dimensioni', icona: 'Solo icona',
-  icone: 'Prefix e Suffix', rounded: 'Rounded', loading: 'Loading',
-  larghezza: 'Larghezza completa', stati: 'Varianti e stati', guida: 'Quale controllo usare',
-}
-const indexLabels: Partial<typeof sections> = {
-  varianti: 'Varianti', larghezza: 'Larghezza', stati: 'Stati', guida: 'Guida',
-}
-const sectionId = (name: keyof typeof sections) => 'componenti/button/' + name
+const sectionId = (name: keyof typeof buttonSections) => 'componenti/button/' + name
 
 type ExampleProps = Omit<ComponentProps<typeof ComponentExample>, 'title' | 'id'> & {
-  name: Exclude<keyof typeof sections, 'guida'>
+  name: Exclude<keyof typeof buttonSections, 'guida'>
 }
 
 function ButtonExample({ name, children, ...props }: ExampleProps) {
   return (
-    <ComponentExample {...props} title={sections[name]} id={sectionId(name)}>
+    <ComponentExample {...props} title={buttonSections[name]} id={sectionId(name)}>
       <Cursor enabled buttonStates>{children}</Cursor>
     </ComponentExample>
   )
@@ -125,18 +118,11 @@ function Types() {
 }
 
 function States() {
-  const [surface, setSurface] = useState<'light' | 'dark'>('light')
+  const surface = useSurface()
   const { example, status } = useExamples()
   return (
     <ButtonExample name="stati"
       description="Confronta Focus visible e Disabled. Premi Salva per provare Confirmed."
-      actions={
-        <RadioGroup label="Fondo di varianti e stati" orientation="horizontal" value={surface}
-          onValueChange={value => setSurface(value === 'dark' ? 'dark' : 'light')}>
-          <RadioButton label="Chiaro" value="light" />
-          <RadioButton label="Scuro" value="dark" />
-        </RadioGroup>
-      }
       code={statesCode}>
       <div className="button-states" data-surface={surface}>
         {keys(variants).map(variant => (
@@ -272,7 +258,7 @@ function Loading() {
 function ButtonReference() {
   return (
     <>
-      <h2 id={sectionId('guida')} tabIndex={-1}>{sections.guida}</h2>
+      <h2 id={sectionId('guida')} tabIndex={-1}>{buttonSections.guida}</h2>
       <dl>
         <div><dt>Button</dt><dd>Esegue un’azione, come tornare indietro nella cronologia.</dd></div>
         <div><dt>NavigationLink</dt><dd>Porta a una pagina o sezione interna con un <code>href</code> reale.</dd></div>
@@ -303,30 +289,13 @@ function ButtonReference() {
 }
 
 export function ButtonPage() {
-  const article = useRef<HTMLElement>(null)
-  useLayoutEffect(() => {
-    // The entrance belongs to navigation. Restoring motion should only
-    // restart the live examples, even if the page opened in reduced mode.
-    const page = article.current!
-    const entrance = page.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === 'enter')
-    if (entrance?.pending) entrance.startTime = performance.now()
-    const finish = () => { if (page.isConnected) page.style.animationName = 'none' }
-    if (entrance) void entrance.finished.then(finish, finish)
-    else finish()
-  }, [])
-
   return (
-    <article className="components component-guide button-guide" ref={article}>
+    <article className="components component-guide button-guide">
       <div className="button-page-title">
         <h1 id="titolo">Button</h1>
         <ComponentsLink />
       </div>
       <p className="lead">Esegue un’azione, come salvare una modifica o aprire un menu.</p>
-      <nav aria-label="Sezioni di Button" className="button-index">
-        {keys(sections).map(name => (
-          <NavigationLink key={name} href={'#' + sectionId(name)}>{indexLabels[name] ?? sections[name]}</NavigationLink>
-        ))}
-      </nav>
       <Sizes />
       <NavigationLink className="button-size-reference" href="#fondamenti/dimensioni" scia="underlined">Dimensioni dei controlli nei Fondamenti</NavigationLink>
       <Types />

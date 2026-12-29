@@ -38,18 +38,6 @@
   gap: 0 var(--gap);
   margin-top: var(--dimensions-spacing-8);
 }
-:is(.link-preview, .link-states, .link-copy)[data-surface="dark"] {
-  --paper: var(--colori-semantici-ui-text-primary);
-  --secondary: var(--colori-semantici-brand-surface);
-  --nebbia-surface: dark;
-  color: var(--secondary);
-  background-color: var(--paper);
-  border-radius: var(--edge);
-}
-.link-preview[data-surface="dark"] {
-  --line: var(--colori-semantici-ui-text-secondary);
-  background-image: radial-gradient(var(--line) var(--dimensions-border-default), transparent var(--dimensions-border-default));
-}
 .link-copy, .link-states { padding: var(--dimensions-spacing-16); }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :is(.link-preview, .link-states) a:where([href]) > svg { transition: translate var(--icon-motion); }

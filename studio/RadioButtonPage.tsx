@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { RadioButton, RadioGroup } from '../src/components/RadioButton'
@@ -55,13 +56,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function RadioButtonPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Radio Button</h1>
     <p className="lead">Nucleo Elastico · Passa da una scelta all’altra. Il nucleo si ritira dal primo cerchio mentre si espande nel secondo.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <RadioGroup {...props} label="Servizio" defaultValue="tavolo">

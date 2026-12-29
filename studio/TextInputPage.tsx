@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Globe, LockKeyhole, Mail, Moon, Phone, Search, Sun } from 'lucide-react'
 import { Cursor } from '../src/components/cursor/Cursor'
@@ -42,13 +43,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function TextInputPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Text Input</h1>
     <p className="lead">Superficie · Scrivi, seleziona e cancella il testo sui due fondi. Prova con dati di fantasia. L’asterisco indica un campo obbligatorio.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <TextInput {...props} label="Ricerca" startIcon={<Search />} defaultValue="Vermilion" />}

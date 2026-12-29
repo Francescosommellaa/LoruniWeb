@@ -1,3 +1,5 @@
+import { Switch } from '../src/components/Switch'
+import { StudioSurface, useStudioTheme } from './theme'
 import { useLayoutEffect, useRef, useSyncExternalStore, type ComponentType } from 'react'
 import { preload } from 'react-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
@@ -10,6 +12,8 @@ import { LinkPage } from './LinkPage'
 import { NavigationLinkPage } from './NavigationLinkPage'
 import { BreadcrumbsPage } from './BreadcrumbsPage'
 import { BackToTopPage } from './BackToTopPage'
+import { StudioSearch } from './StudioSearch'
+import { buttonSections } from './button-sections'
 import { ButtonPage } from './ButtonPage'
 import { BannerPage } from './BannerPage'
 import { TextInputPage } from './TextInputPage'
@@ -202,6 +206,13 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
 ]
 const componentPages = componentGroups.flatMap(group => group.pages)
 
+const searchGroups = [
+  { title: 'Studio', pages: [{ title: 'Panoramica', href: '#panoramica' }, { title: 'Componenti', href: '#componenti' }] },
+  { title: 'Fondamenti', pages: topics.map(topic => ({ title: topic.title, href: link(topic.id) })) },
+  ...componentGroups,
+  { title: 'Button', pages: Object.entries(buttonSections).map(([id, title]) => ({ title, href: '#componenti/button/' + id })) },
+]
+
 function ComponentNavigation({ current }: { current: ComponentPage }) {
   const index = componentPages.indexOf(current)
   const previous = componentPages[index - 1]
@@ -244,18 +255,18 @@ function Components() {
   )
 }
 
-function SiteSwitcher() {
+function SiteSwitcher({ surface, dark, change }: ReturnType<typeof useStudioTheme>) {
   const menu = useRef<HTMLDivElement>(null)
   return (
     <div className="identity">
-      <a href="#panoramica" {...prepare('panoramica')}><Brand variant="wordmark" /></a>
+      <a href="#panoramica" {...prepare('panoramica')}><Brand variant="wordmark" tone={surface === 'dark' ? 'paper' : 'ink'} /></a>
       <div className="switcher floating-toggle" onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           menu.current?.hidePopover()
         }
       }}>
         <button className="floating-trigger" type="button" popoverTarget="destinations">Studio <ChevronDown className="floating-chevron" aria-hidden="true" /></button>
-        <div className="floating-menu" id="destinations" popover="auto" ref={menu} onClick={event => {
+        <div className="floating-menu" id="destinations" data-surface="light" popover="auto" ref={menu} onClick={event => {
           if (event.target instanceof Element && event.target.closest('a[href]')) menu.current?.hidePopover()
         }}>
           <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
@@ -264,6 +275,8 @@ function SiteSwitcher() {
           <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
         </div>
       </div>
+      <Switch label="Fondo scuro" size="touch" surface={surface} checked={dark} onCheckedChange={change} />
+      <StudioSearch groups={searchGroups} />
     </div>
   )
 }
@@ -312,11 +325,16 @@ function SectionNav({ section }: { section: string }) {
 }
 
 function subscribe(update: () => void) {
+  window.addEventListener('popstate', update)
   window.addEventListener('hashchange', update)
-  return () => window.removeEventListener('hashchange', update)
+  return () => {
+    window.removeEventListener('popstate', update)
+    window.removeEventListener('hashchange', update)
+  }
 }
 
 export function Studio() {
+  const theme = useStudioTheme()
   const hash = useSyncExternalStore(subscribe, () => location.hash)
   const previous = useRef(hash)
   const [page, slug] = hash.slice(1).split('/')
@@ -330,6 +348,15 @@ export function Studio() {
     : section === 'Panoramica' ? 'Design System' : section
 
   useLayoutEffect(() => {
+    // Enter only on navigation. Restoring motion must not move a live example.
+    const article = document.querySelector('main article')
+    if (article instanceof HTMLElement) {
+      const entrance = article.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === 'enter')
+      if (entrance?.pending) entrance.startTime = performance.now()
+      const finish = () => { if (article.isConnected) article.style.animationName = 'none' }
+      if (entrance) void entrance.finished.then(finish, finish)
+      else finish()
+    }
     document.title = title + ' · Loruni Studio'
     const heading = buttonSection && document.getElementById(hash.slice(1))
     if (heading) {
@@ -344,20 +371,29 @@ export function Studio() {
   }, [buttonSection, hash, title])
 
   return (
-    <div className="studio-shell">
-      <a className="skip" href="#contenuto" onClick={event => {
-        event.preventDefault()
-        document.querySelector('main')?.focus()
-      }}>Vai al contenuto</a>
-      <header className="scroll-header">
-        <SiteSwitcher />
-        <SectionNav section={section} />
-      </header>
-      <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
-        {section === 'Fondamenti' ? <Foundations topic={topic} /> : <Page />}
-        {component && <ComponentNavigation current={component} />}
-      </main>
-      <PageScroll />
-    </div>
+    <StudioSurface value={theme.surface}>
+      <svg className="theme-vapor" aria-hidden="true" width="320" height="180">
+        <filter id="studio-vapor" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".014 .036" numOctaves="4" seed="23" />
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 4 0 0 -1.6" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#studio-vapor)" />
+      </svg>
+      <div className="studio-shell">
+        <a className="skip" href="#contenuto" onClick={event => {
+          event.preventDefault()
+          document.querySelector('main')?.focus()
+        }}>Vai al contenuto</a>
+        <header className="scroll-header">
+          <SiteSwitcher {...theme} />
+          <SectionNav section={section} />
+        </header>
+        <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
+          {section === 'Fondamenti' ? <Foundations topic={topic} /> : <Page />}
+          {component && <ComponentNavigation current={component} />}
+        </main>
+        <PageScroll background={theme.surface} />
+      </div>
+    </StudioSurface>
   )
 }

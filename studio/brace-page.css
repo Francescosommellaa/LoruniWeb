@@ -14,11 +14,6 @@
   border: var(--rule);
   border-radius: calc(var(--brace-corner) + var(--frame-inset) + var(--dimensions-border-default));
 }
-.brace-frame[data-surface="dark"] {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
-}
 .brace-study .brace {
   max-height: 18rem;
   border-radius: var(--brace-corner);

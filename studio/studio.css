@@ -1,5 +1,6 @@
 @import '../src/styles/geometry.css';
 @import '../src/styles/disabled.css';
+@import './theme.css';
 
 :root {
   --ink: var(--colori-semantici-ui-text-primary);
@@ -257,7 +258,7 @@ header nav a[aria-current] { color: var(--ink); }
 .dimensioni i:nth-child(3) { width: 9%; --offset: 8cqw; }
 .dimensioni i:nth-child(4) { width: 12%; --offset: -6.5cqw; }
 .dimensioni i:last-child { width: 16%; --offset: -24.5cqw; }
-.movimento, .motion-study { background: var(--ink); }
+.movimento, .motion-study { background: var(--veil); }
 .trail { position: relative; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); transform: translateX(65%); }
 .trail::before {
   content: "";
@@ -414,7 +415,7 @@ summary {
   color: var(--paper);
   border-radius: var(--edge);
 }
-.shadow-grid, .marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.shadow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .shadow-stage { padding-block: var(--dimensions-spacing-64); }
 .shadow-stage span {
   background: var(--paper);
@@ -424,9 +425,7 @@ summary {
   text-align: center;
   padding-block: var(--dimensions-spacing-40);
 }
-.marks { gap: var(--dimensions-spacing-8); }
 .marks > div { display: grid; place-items: center; min-height: 15rem; background: var(--veil); border-radius: var(--edge); }
-.marks > div + div { background: var(--ink); }
 .marks img { width: min(78%, 16rem); }
 .marks:is(.vertical, .badge, .icon, .outline) img { width: min(50%, 7rem); }
 .motion-study { aspect-ratio: 3 / 1; }
@@ -447,9 +446,6 @@ summary {
   gap: var(--dimensions-spacing-12);
   padding: var(--dimensions-spacing-40) var(--dimensions-spacing-16);
   font: var(--font-ui-heading-s);
-}
-.scia-study a + a {
-  background: var(--ink);
 }
 .scia-study a:first-child { border-radius: var(--edge) 0 0 var(--edge); }
 .scia-study a:last-child { border-radius: 0 var(--edge) var(--edge) 0; }
@@ -472,10 +468,6 @@ summary {
   justify-items: center;
   padding: var(--dimensions-spacing-20) var(--dimensions-spacing-24);
   gap: var(--dimensions-spacing-8);
-}
-.impulso-study > [data-surface="dark"] {
-  background: var(--ink);
-  --nebbia-surface: dark;
 }
 .impulso-study .loruni-field {
   width: min(100%, 16rem);
@@ -515,8 +507,7 @@ summary {
   font: inherit;
   color: var(--ink);
 }
-.nebbia-study p + p { color: var(--paper); background: var(--ink); }
-.nebbia-study p + p, .scia-study a + a, .reader nav [aria-current], .hero, .tipografia {
+.reader nav [aria-current], .hero, .tipografia {
   --nebbia-surface: dark;
 }
 
@@ -659,7 +650,7 @@ header nav a:where([href]):active, .gallery a:where([href]):active { color: var(
   .hero h1 { font: var(--font-brand-display-l); }
   .hero p { font: var(--font-ui-body-m); }
   .hero img { width: 14%; }
-  .shadow-grid, .marks:is(.full, .horizontal) { grid-template-columns: 1fr; }
+  .shadow-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 50rem) {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }

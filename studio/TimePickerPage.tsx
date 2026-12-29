@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { TimePicker } from '../src/components/TimePicker'
@@ -47,13 +48,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function TimePickerPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Time Picker</h1>
     <p className="lead">Navigatore Assistito · Scrivi l’orario oppure scegli l’ora, il gruppo di dieci minuti e il minuto esatto.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <>

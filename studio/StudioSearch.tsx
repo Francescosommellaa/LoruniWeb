@@ -1,0 +1,107 @@
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Search } from 'lucide-react'
+import { NavigationLink } from '../src/components/NavigationLink'
+import './search.css'
+
+type Group = { title: string, pages: { title: string, href: string }[] }
+
+function normalize(text: string) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+}
+
+export function StudioSearch({ groups }: { groups: Group[] }) {
+  const panel = useRef<HTMLDialogElement>(null)
+  const field = useRef<HTMLInputElement>(null)
+  const results = useRef<HTMLDivElement>(null)
+  const openedAt = useRef('')
+  const [query, setQuery] = useState<string | null>(null)
+  const words = normalize(query?.trim() ?? '').split(/\s+/)
+  const matches = query === null ? [] : groups.map(group => ({
+    ...group,
+    pages: group.pages.filter(page => {
+      const text = normalize(group.title + ' ' + page.title + ' ' + page.href)
+      return words.every(word => text.includes(word))
+    }),
+  })).filter(group => group.pages.length)
+
+  function open() {
+    if (!panel.current!.open) setQuery('')
+    openedAt.current = location.hash
+    panel.current!.showModal()
+    field.current!.focus()
+    results.current!.scrollTop = 0
+  }
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !event.isComposing) {
+        event.preventDefault()
+        open()
+      }
+    }
+    const close = () => {
+      if (openedAt.current !== location.hash) panel.current?.close()
+    }
+    window.addEventListener('keydown', shortcut)
+    window.addEventListener('hashchange', close)
+    return () => {
+      window.removeEventListener('keydown', shortcut)
+      window.removeEventListener('hashchange', close)
+    }
+  }, [])
+
+  return <>
+    <button className="search-trigger" type="button" aria-label="Cerca" aria-haspopup="dialog"
+      aria-keyshortcuts="Control+k Meta+k" onClick={open}>
+      <Search aria-hidden="true" /><span>Cerca</span><kbd>Ctrl K</kbd>
+    </button>
+    <dialog className="studio-search" ref={panel} aria-label="Cerca nello Studio"
+      onClose={() => { if (!panel.current?.open) setQuery(null) }}
+      onClick={event => {
+        if (event.target === event.currentTarget) panel.current!.close()
+      }}
+      onKeyDown={event => {
+        if (event.nativeEvent.isComposing) return
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          panel.current!.close()
+          return
+        }
+        const links = Array.from(results.current!.querySelectorAll('a'))
+        if (event.key === 'Enter' && event.target === field.current) links[0]?.click()
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+        event.preventDefault()
+        const index = links.findIndex(link => link === document.activeElement)
+        const next = index + (event.key === 'ArrowDown' ? 1 : -1)
+        if (next < 0 || !links.length) field.current!.focus()
+        else links[Math.min(next, links.length - 1)].focus()
+      }}>
+      <div className="search-bar">
+        <Search aria-hidden="true" />
+        <input ref={field} type="search" autoComplete="off" placeholder="Cerca nello Studio…"
+          aria-label="Cerca nello Studio" value={query ?? ''} onChange={event => {
+            setQuery(event.target.value)
+            results.current!.scrollTop = 0
+          }} />
+        <button type="button" aria-label="Chiudi ricerca" onClick={() => panel.current!.close()}><kbd>Esc</kbd></button>
+      </div>
+      <div className="search-results brace" ref={results} onClick={event => {
+        const link = event.target instanceof Element && event.target.closest('a')
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        panel.current!.close()
+        if (link.hash === location.hash) {
+          const target = document.getElementById(link.hash.slice(1)) ?? document.querySelector('main')
+          target?.focus({ preventScroll: true })
+          target?.scrollIntoView({ block: 'start' })
+        }
+      }}>
+        {query !== null && !matches.length && <p role="status">Nessun risultato</p>}
+        {matches.map(group => <section key={group.title}>
+          <h2>{group.title}</h2>
+          {group.pages.map(page => <NavigationLink className="index-entry" icon={ArrowRight} iconPosition="start"
+            href={page.href} key={page.href}>{page.title}</NavigationLink>)}
+        </section>)}
+      </div>
+    </dialog>
+  </>
+}

@@ -1,7 +1,7 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from '../src/components/Link'
-import { Switch } from '../src/components/Switch'
 import { Checkbox } from '../src/components/Checkbox'
 import { DisabledComparison } from './DisabledComparison'
 import { ControlChoice } from './ControlChoice'
@@ -17,8 +17,7 @@ const states = [
 ]
 
 export function LinkPage() {
-  const [dark, setDark] = useState(false)
-  const surface = dark ? 'dark' : 'light'
+  const surface = useSurface()
   const [unavailable, setUnavailable] = useState(false)
   const [start, setStart] = useState(false)
   const [underlined, setUnderlined] = useState(false)
@@ -29,7 +28,6 @@ export function LinkPage() {
       <h1 id="titolo">Link</h1>
       <p className="lead">Usa Link per una pagina esterna o per un riferimento nel testo. Per passare da una pagina all’altra del sito usa NavigationLink.</p>
       <p>Le anteprime aprono le specifiche CSS del W3C. Provale con Tab e Invio, poi torna indietro.</p>
-      <Switch label="Fondo scuro" checked={dark} onCheckedChange={setDark} />
       <section className="link-preview" data-surface={surface} aria-label="Anteprima">
         <div>
           <span>Con icona</span>
@@ -47,9 +45,9 @@ export function LinkPage() {
         </div>
       </section>
       <div className="link-options" role="group" aria-label="Opzioni dell’anteprima">
-        <Checkbox label="Icona a sinistra" size="touch" checked={start} onCheckedChange={setStart} />
-        <Checkbox label="Sottolineatura a riposo" size="touch" checked={underlined} onCheckedChange={setUnderlined} />
-        <Checkbox label="Disabilita i tre link" size="touch" checked={unavailable} onCheckedChange={setUnavailable} />
+        <Checkbox surface={surface} label="Icona a sinistra" size="touch" checked={start} onCheckedChange={setStart} />
+        <Checkbox surface={surface} label="Sottolineatura a riposo" size="touch" checked={underlined} onCheckedChange={setUnderlined} />
+        <Checkbox surface={surface} label="Disabilita i tre link" size="touch" checked={unavailable} onCheckedChange={setUnavailable} />
       </div>
       <h2>Nel testo</h2>
       <p className="link-copy" data-surface={surface}>Per scegliere il carattere e l’interlinea, consulta la <Link inline data-sample="default" href="#fondamenti/tipografia">guida alla tipografia e alle dimensioni del testo</Link>. Il link segue le righe del paragrafo e resta sottolineato.</p>

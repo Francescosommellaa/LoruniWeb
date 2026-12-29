@@ -1,5 +1,13 @@
 # Design System LoruniWeb
 
+## Ricerca nello Studio
+
+29 dicembre 2026 · La ricerca in testata sostituisce l’indice interno di Button. Mostra le pagine dello Studio e le nove sezioni Button come collegamenti raggruppati. Filtra localmente, senza registrare o inviare le parole. Mantieni i collegamenti diretti, il focus sulla destinazione e la cronologia.
+
+## Tema dello Studio
+
+29 dicembre 2026 · Su richiesta del titolare, un solo Switch «Fondo scuro» nella testata, accanto a Studio, cambia l’intera interfaccia. All’apertura il fondo è chiaro. La scelta vale per la navigazione corrente. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Confronta Disponibile e Disabled insieme, prima in un tema e poi nell’altro. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni, illustrazioni e superficie del Banner mantengono i colori che illustrano.
+
 Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per il sito. Il contratto riguarda la base grafica della home corrente, delle informative, del consenso e di `/logo/`. Contenuti e pubblicazione restano separati.
 
 ## Stili condivisi

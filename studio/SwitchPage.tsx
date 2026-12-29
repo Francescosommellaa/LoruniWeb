@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { Switch } from '../src/components/Switch'
@@ -51,13 +52,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function SwitchPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Switch</h1>
     <p className="lead">Scatto · Il cursore scorre e il tratto ruota di un quarto di giro. Premi di nuovo durante la corsa per invertire la direzione.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <>

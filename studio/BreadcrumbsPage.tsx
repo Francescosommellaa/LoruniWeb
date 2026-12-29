@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { House, Layers, Palette } from 'lucide-react'
 import { Breadcrumbs, type BreadcrumbItem } from '../src/components/Breadcrumbs'
@@ -20,6 +21,7 @@ const paths = [
 ]
 
 export function BreadcrumbsPage() {
+  const surface = useSurface()
   const [path, setPath] = useState(paths[0].value)
   const [title, setTitle] = useState('Breadcrumbs')
   const [size, setSize] = useState('medium')
@@ -45,19 +47,19 @@ export function BreadcrumbsPage() {
             maxItems={limit ?? undefined} collapse={collapse} />
         </div>
         <div className="breadcrumb-fields">
-          <Select label="Percorso" size="default" options={paths} value={path} onValueChange={value => {
+          <Select surface={surface} label="Percorso" size="default" options={paths} value={path} onValueChange={value => {
             setPath(value)
             setTitle(value === 'colors' ? 'Neutri' : 'Breadcrumbs')
           }} />
-          <TextInput label="Pagina corrente" size="medium" value={title} onChange={event => setTitle(event.target.value)} />
-          <Select label="Dimensione" size="default" value={size} options={sizes.map(value => ({ value, label: value }))} onValueChange={setSize} />
-          <NumberInput label="Livelli visibili" size="medium" min={2} max={palette.length} value={limit}
+          <TextInput surface={surface} label="Pagina corrente" size="medium" value={title} onChange={event => setTitle(event.target.value)} />
+          <Select surface={surface} label="Dimensione" size="default" value={size} options={sizes.map(value => ({ value, label: value }))} onValueChange={setSize} />
+          <NumberInput surface={surface} label="Livelli visibili" size="medium" min={2} max={palette.length} value={limit}
             disabled={!collapse} onValueChange={setLimit} />
         </div>
         <div className="link-options" role="group" aria-label="Opzioni dell’anteprima">
-          <Checkbox label="Icona iniziale" size="touch" checked={icons} onCheckedChange={setIcons} />
-          <Checkbox label="Solo icona" size="touch" disabled={!icons} checked={icons && only} onCheckedChange={setOnly} />
-          <Checkbox label="Comprimi il percorso" size="touch" checked={collapse} onCheckedChange={setCollapse} />
+          <Checkbox surface={surface} label="Icona iniziale" size="touch" checked={icons} onCheckedChange={setIcons} />
+          <Checkbox surface={surface} label="Solo icona" size="touch" disabled={!icons} checked={icons && only} onCheckedChange={setOnly} />
+          <Checkbox surface={surface} label="Comprimi il percorso" size="touch" checked={collapse} onCheckedChange={setCollapse} />
         </div>
       </section>
       <h2>Stati</h2>

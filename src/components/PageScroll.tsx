@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { BackToTop } from './BackToTop'
 import './PageScroll.css'
 
-export function PageScroll({ home = false }: { home?: boolean }) {
+export function PageScroll({ home = false, background }: { home?: boolean, background?: 'light' | 'dark' }) {
   const end = useRef<HTMLDivElement>(null)
   const [atBottom, setAtBottom] = useState(false)
   const destination = useRef<HTMLElement | null>(null)
@@ -87,7 +87,7 @@ export function PageScroll({ home = false }: { home?: boolean }) {
     <div className="page-end" ref={end}>
       {home
         ? <BackToTop className="bar-top" href="#inizio" background="dark" atBottom={atBottom} />
-        : <BackToTop onReturn={returnToTop} atBottom={atBottom} />}
+        : <BackToTop background={background} onReturn={returnToTop} atBottom={atBottom} />}
     </div>
   )
 }

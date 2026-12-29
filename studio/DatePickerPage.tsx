@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { DatePicker } from '../src/components/DatePicker'
@@ -52,13 +53,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function DatePickerPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Date Picker</h1>
     <p className="lead">Navigatore Assistito · Scrivi una data o sceglila dal calendario. Premi il mese o l’anno per raggiungere una data lontana.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <>

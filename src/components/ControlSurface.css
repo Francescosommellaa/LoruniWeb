@@ -103,7 +103,7 @@
   --pressed: var(--colori-semantici-ui-surface-subtle);
 }
 /* Keep light ink over both the wave and the exposed dark background. */
-.dark-controls > .control-surface:is(
+:is(.dark-controls > *, :root[data-surface="dark"] *).control-surface:is(
   [data-variant="ghost"], [data-variant="outline"], .navigation-link:not([data-variant])
 ):not(:disabled, [aria-disabled]) {
   --text: var(--colori-semantici-ui-text-inverse);

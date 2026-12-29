@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { RangeSlider, type RangeValue } from '../src/components/RangeSlider'
@@ -66,13 +67,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function RangeSliderPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">RangeSlider</h1>
     <p className="lead">Superficie · Trascina un cursore per cambiare un estremo. Premi sulla traccia per spostare quello più vicino. La fascia scura mostra l’intervallo scelto.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <RangeSlider {...props} label="Intervallo" defaultValue={initial} formatValue={percent} />}

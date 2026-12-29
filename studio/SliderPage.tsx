@@ -1,3 +1,4 @@
+import { useSurface } from './theme'
 import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { Slider } from '../src/components/Slider'
@@ -59,13 +60,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
 }
 
 export function SliderPage() {
+  const surface = useSurface()
   return <article className="components input-page">
     <ComponentsLink />
     <h1 id="titolo">Slider</h1>
     <p className="lead">Superficie · Trascina il cursore o premi un punto della traccia. Il riempimento segue il gesto e il cursore si assesta al rilascio.</p>
     <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
+      <Examples surface={surface} />
     </Cursor>
     <DisabledComparison>
       {props => <Slider {...props} label="Livello" defaultValue={60} formatValue={percent} />}
