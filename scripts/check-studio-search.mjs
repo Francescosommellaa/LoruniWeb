@@ -26,10 +26,13 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 153)
+      assert.equal(await links.count(), 160)
       assert.deepEqual(await panel.locator('a[href^="#componenti/toast"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/toast', ...['base', 'righe', 'jsx', 'link', 'persistente',
           'azione', 'annulla', 'successo', 'avviso', 'errore', 'guida'].map(id => '#componenti/toast/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/switch"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/switch', ...['base', 'tema', 'dimensioni', 'etichetta',
+          'disabled', 'preferenze', 'guida'].map(id => '#componenti/switch/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/split-button"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/split-button', ...['base', 'allineamento', 'icona', 'prefisso',
           'guida'].map(id => '#componenti/split-button/' + id)])

@@ -5,11 +5,11 @@ import './disabled-comparison.css'
 
 type Example = { surface: 'light' | 'dark', disabled: boolean }
 
-export function DisabledComparison({ children }: { children: (props: Example) => ReactNode }) {
+export function DisabledComparison({ children, heading = true }: { children: (props: Example) => ReactNode, heading?: boolean }) {
   const surface = useSurface()
   const theme = surface === 'light' ? 'Chiaro' : 'Scuro'
   return <>
-    <h2>Disponibile e Disabled</h2>
+    {heading && <h2>Disponibile e Disabled</h2>}
     <Cursor enabled className="disabled-comparison">
       <div className="disabled-pair" data-surface={surface}>
         {[false, true].map(disabled => {

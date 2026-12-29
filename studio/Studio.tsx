@@ -37,7 +37,7 @@ import { DatePickerPage } from './DatePickerPage'
 import { TimePickerPage } from './TimePickerPage'
 import { CheckboxPage } from './CheckboxPage'
 import { RadioButtonPage } from './RadioButtonPage'
-import { SwitchPage } from './SwitchPage'
+import { switchGuide } from './SwitchPage'
 import { SliderPage } from './SliderPage'
 import { FileUploadPage } from './FileUploadPage'
 import { feedbackGuide } from './FeedbackPage'
@@ -202,6 +202,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
       { href: '#componenti/action-button', title: 'Action Button', guide: actionButtonGuide },
       { href: '#componenti/split-button', title: 'Split Button', guide: splitButtonGuide },
+      { href: '#componenti/switch', title: 'Switch', guide: switchGuide },
     ],
   },
   {
@@ -217,7 +218,6 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/time-picker', title: 'Time Picker', page: TimePickerPage },
       { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
       { href: '#componenti/radio-button', title: 'Radio Button', page: RadioButtonPage },
-      { href: '#componenti/switch', title: 'Switch', page: SwitchPage },
       { href: '#componenti/slider', title: 'Slider', page: SliderPage },
       { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
       { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },

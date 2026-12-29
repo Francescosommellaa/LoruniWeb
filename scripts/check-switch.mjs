@@ -21,7 +21,8 @@ async function check(width, height, surface) {
   await page.goto('http://127.0.0.1:4393/#componenti/switch')
   await setTheme(page, surface)
   const demo = page.getByRole('region', { name: 'Fondo ' + surface })
-  const control = name => demo.getByRole('switch', { name, exact: true })
+  const sizes = page.getByRole('region', { name: 'Dimensioni', exact: true })
+  const control = name => sizes.getByRole('switch', { name, exact: true })
   const label = node => node.locator('xpath=ancestor::label')
   const click = node => touch ? node.tap() : node.click()
   const finish = node => node.evaluate(el => Promise.all(el.getAnimations({ subtree: true })
@@ -33,7 +34,9 @@ async function check(width, height, surface) {
   await page.evaluate(() => document.fonts.ready)
   await finish(page.locator('article'))
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
-  assert.equal(await demo.locator('[aria-busy], [aria-checked=mixed], [aria-invalid=true]').count(), 0)
+  for (const area of [sizes, demo]) {
+    assert.equal(await area.locator('[aria-busy], [aria-checked=mixed], [aria-invalid=true]').count(), 0)
+  }
   const appearance = node => node.evaluate(el => {
     const thumb = el.nextElementSibling
     const box = el.getBoundingClientRect()
