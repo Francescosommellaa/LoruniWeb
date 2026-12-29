@@ -128,6 +128,10 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 
 29 dicembre 2026 · Apri `#componenti/foglio` dopo Separatore. Cerca include cinque destinazioni per Foglio, una per la pagina e quattro per dettaglio, filtri, nota e guida. In [Geist Sheet](https://vercel.com/geist/sheet) anche il bordo alto è disponibile. Qui coprirebbe la testata senza un caso distinto. Usa destra per il dettaglio, sinistra per affinare l’elenco, basso a filo per una nota breve. Nessuna voce dimostrativa descrive un’offerta commerciale. Esegui `node scripts/check-foglio.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px nei due temi. Controlla il contenuto dell’output dei cocktail, la X, Esc, il ritorno del focus, la riduzione del movimento e il codice copiabile.
 
+## Scroller
+
+29 dicembre 2026 · [Scroller](../studio/ScrollerPage.tsx) segue il template Button tra Griglia e Separatore. Prova la colonna, la fila, i due assi e le due varianti con pulsanti. Verifica la rotella anche ai bordi e il cambio di movimento durante un passo con `node scripts/check-scroller.mjs <percorso-playwright>`.
+
 ## Separatore
 
 29 dicembre 2026 · Apri `#componenti/separatore` dopo Griglia. La guida di Button presenta due orientamenti e l’uso in Materiale Base. Il rientro di [Geist](https://vercel.com/geist/separator) serve per una cornice sovrapposta. Verifica che la linea raggiunga entrambi i lati interni del bordo fisico con `node scripts/check-separatore.mjs <percorso-playwright>` a 1440, 390 e 320 px nei due temi. Con Tab passa tra i due link senza fermarti sulla linea.

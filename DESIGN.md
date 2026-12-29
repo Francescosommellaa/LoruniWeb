@@ -126,6 +126,10 @@ Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per
 
 29 dicembre 2026 · Per mantenere un riferimento visibile accanto alla pagina, usa Foglio con un titolo e un pulsante di apertura. Materiale Modal con Spacing 12 dal bordo, a destra per impostazione iniziale. La variante `edge` aderisce al bordo con angoli retti. Il clic esterno mantiene aperto il foglio. Chiudi con Action Button o Esc e torna al comando iniziale. Sotto 48 rem il dialogo diventa modale per evitare il focus dietro la superficie. Per i contenuti nel flusso preferisci Collapse. Escludi conferme distruttive.
 
+## Scroller
+
+29 dicembre 2026 · Usa [Scroller](src/components/Scroller.tsx) per elementi dello stesso livello. Indica il contenuto con `aria-label`. Scegli `direction="horizontal"` per una fila, `vertical` per una colonna o `free` per contenuti estesi su entrambi gli assi. Limita l’altezza con `maxHeight`. Le sfumature segnalano solo i lati con altro contenuto. Su un asse solo, `buttons` affianca due Action Button Outline alla lista. Ogni passo raggiunge l’inizio di un figlio diretto o il limite disponibile.
+
 ## Separatore
 
 29 dicembre 2026 · Usa una linea solo quando lo spazio lascia dubbi sul raggruppamento. Separatore usa lo spessore Default e il colore del bordo dei Materiali. Di base è orizzontale e decorativo. In una riga flex usa `orientation="vertical"`. Per un cambio di argomento usa `decorative={false}`, che espone il ruolo e l’orientamento senza aggiungere una tappa al focus. La cornice di Base occupa già spazio. Applica il padding ai contenuti, senza un secondo rientro sulla linea.

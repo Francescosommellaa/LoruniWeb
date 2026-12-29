@@ -1,0 +1,65 @@
+.loruni-scroller {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimensions-spacing-16);
+  min-width: 0;
+  width: 100%;
+}
+.scroller-window {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.scroller-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimensions-spacing-8);
+  overflow: hidden auto;
+  border-radius: var(--dimensions-radius-m);
+  scrollbar-width: thin;
+}
+.scroller-content > * { flex: none; }
+.loruni-scroller[data-direction="horizontal"] > .scroller-window > .scroller-content {
+  flex-direction: row;
+  overflow: auto hidden;
+}
+.loruni-scroller[data-direction="free"] > .scroller-window > .scroller-content {
+  overflow: auto;
+  align-items: flex-start;
+}
+.scroller-actions {
+  display: flex;
+  gap: var(--dimensions-spacing-8);
+  justify-content: center;
+  align-items: center;
+}
+.loruni-scroller[data-direction="vertical"] {
+  flex-direction: row;
+  align-items: center;
+}
+.loruni-scroller[data-direction="vertical"] > .scroller-actions {
+  flex-direction: column;
+  & .button-glyph svg { rotate: 90deg; }
+}
+
+/* Keep the viewport outline and system scrollbars outside the fades. */
+.scroller-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--dimensions-radius-m);
+  --fade: var(--dimensions-spacing-24);
+  --shade: color-mix(in srgb, currentColor 12%, transparent);
+  background:
+    linear-gradient(to right, var(--shade), transparent) left / var(--left, 0) 100%,
+    linear-gradient(to left, var(--shade), transparent) right / var(--right, 0) 100%,
+    linear-gradient(to bottom, var(--shade), transparent) top / 100% var(--top, 0),
+    linear-gradient(to top, var(--shade), transparent) bottom / 100% var(--bottom, 0);
+  background-repeat: no-repeat;
+}
+.scroller-window[data-edges~="left"]::after { --left: var(--fade); }
+.scroller-window[data-edges~="right"]::after { --right: var(--fade); }
+.scroller-window[data-edges~="top"]::after { --top: var(--fade); }
+.scroller-window[data-edges~="bottom"]::after { --bottom: var(--fade); }
