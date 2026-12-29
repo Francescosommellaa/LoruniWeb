@@ -13,8 +13,8 @@ const url = (process.argv[3] || 'http://127.0.0.1:4197/') + '#componenti/button'
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   await page.goto(url)
-  const button = page.locator('.button-preview button')
-  await page.getByLabel('Larghezza', { exact: true }).selectOption('full')
+  const button = page.locator('.button-wide button:first-child')
+  await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(420)
 

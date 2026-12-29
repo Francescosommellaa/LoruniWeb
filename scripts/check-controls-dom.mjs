@@ -57,7 +57,12 @@ function inspect() {
     }
     if (document.querySelector('.site-footer')) count('.footer-links a.navigation-link .scia[data-underlined]', 2)
     if (location.hash === '#componenti/banner') count('.banner-actions a.navigation-link .scia[data-underlined]', 4)
-    if (location.hash === '#componenti/button') count('.button-size-reference.navigation-link .scia[data-underlined]', 1)
+    if (location.hash === '#componenti/button') {
+      count('.button-size-reference.navigation-link .scia[data-underlined]', 1)
+      count('article :is(.button-lab, .button-settings, select, [role=combobox])', 0)
+      count('article .radio-group .loruni-radio input[type=radio]', 2)
+      count('article .component-example details pre code', 6)
+    }
     if (location.hash === '#componenti/cursor') {
       count('.preview-scene a.navigation-link .scia[data-underlined]', 1)
       count('.preview-scene a.navigation-link[data-card] .scia:not([data-underlined])', 1)

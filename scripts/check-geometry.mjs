@@ -22,14 +22,12 @@ try {
       await page.waitForSelector(selector)
       await page.evaluate(() => document.fonts.ready)
     }
-    await open('componenti/button', '.button-preview button')
-    const button = page.locator('.button-preview button')
+    await open('componenti/button', '.button-types button')
     for (const [size, height] of [['small', 32], ['medium', 40], ['large', 48]]) {
-      await page.getByLabel('Dimensione', { exact: true }).selectOption(size)
       const h = touch ? 48 : height
       const r = h === 32 ? 8 : 12
       for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
-        await page.getByLabel('Variante', { exact: true }).selectOption(variant)
+        const button = page.locator('.button-types [data-size=' + size + '][data-variant=' + variant + ']')
         await check(button, [h, r])
         const inset = ['primary', 'secondary'].includes(variant) ? 0 : 1
         await check(button.locator('.button-wave'), [h - 2 * inset, r - inset])

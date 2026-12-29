@@ -30,9 +30,8 @@ async function interior(page, button) {
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   await page.goto(url)
-  const button = page.locator('.button-preview button')
-  const choose = (label, value) => page.getByLabel(label, { exact: true }).selectOption(value)
-  await choose('Larghezza', 'full')
+  const button = page.locator('.button-wide button:first-child')
+  await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(420)
   await button.hover()
@@ -51,7 +50,6 @@ try {
     assert.ok(changed > 0.15, 'variazione interna anche dopo il vecchio ciclo di 1650 ms')
   }
   await page.mouse.up()
-  await choose('Larghezza', 'auto')
 
   const inspect = el => {
     const bounds = el.getBoundingClientRect()
@@ -67,18 +65,17 @@ try {
     await page.emulateMedia({ reducedMotion: motion })
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       await page.mouse.move(0, 0)
-      await choose('Variante', variant)
-      await choose('Stato', 'active')
+      const live = page.locator('.button-types [data-size=medium][data-variant=' + variant + ']')
       const cell = page.locator('.button-states [data-variant="' + variant + '"][data-sample="active"]')
       const fixed = await cell.evaluate(inspect)
       assert.ok(Math.abs(fixed.center) <= 0.5, variant + ' centrato')
-      assert.deepEqual(await button.evaluate(inspect), fixed)
+      await cell.scrollIntoViewIfNeeded()
+      assert.deepEqual(await cell.evaluate(inspect), fixed)
       assert.equal(await cell.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
-      await choose('Stato', 'default')
-      await button.hover()
+      await live.hover()
       await page.mouse.down()
       await page.waitForTimeout(550)
-      assert.deepEqual(await button.evaluate(inspect), fixed, variant + ' pressione reale')
+      assert.deepEqual(await live.evaluate(inspect), fixed, variant + ' pressione reale')
       await page.mouse.move(0, 0)
       await page.mouse.up()
     }

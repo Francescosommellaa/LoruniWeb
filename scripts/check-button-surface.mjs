@@ -13,8 +13,8 @@ const url = (process.argv[3] || 'http://127.0.0.1:4194/') + '#componenti/button'
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   await page.goto(url)
-  const button = page.locator('.button-preview button')
-  const choose = (name, label) => page.getByLabel(name, { exact: true }).selectOption({ label })
+  const example = name => page.locator('.button-types [data-size=medium][data-variant=' + name.toLowerCase() + ']')
+  let button = example('Primary')
   const frame = () => button.evaluate(el => {
     const content = el.querySelector('.button-content')
     const label = content.querySelector('span:not(.button-glyph)')
@@ -31,7 +31,8 @@ try {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(380)
   for (const name of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
-    await choose('Variante', name)
+    button = example(name)
+    await button.scrollIntoViewIfNeeded()
     await page.waitForTimeout(360)
     const rest = await frame()
     await button.hover()
@@ -58,12 +59,12 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await button.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
   assert.equal((await frame()).line, 'none')
-  await choose('Icona', 'Solo icona')
+  button = page.locator('.button-icons [data-icon-only]')
   assert.equal(await button.evaluate(el => getComputedStyle(el.querySelector('.button-glyph'), '::after').content), 'none')
   const sample = page.locator('.button-sizes button').first()
   await sample.click()
   assert.equal(await sample.locator('.lucide-check').count(), 0)
-  assert.match(await page.locator('.button-result').innerText(), /Small/)
+  assert.match(await page.locator('.button-sizes output').innerText(), /Small/)
   console.log('Superfici, assenza di sottolineatura e conferma contestuale OK', url)
 } finally {
   await browser.close()

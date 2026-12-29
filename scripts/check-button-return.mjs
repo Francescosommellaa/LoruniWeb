@@ -13,8 +13,8 @@ const url = (process.argv[3] || 'http://127.0.0.1:4199/') + '#componenti/button'
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   await page.goto(url)
-  const button = page.locator('.button-preview button')
-  await page.getByLabel('Larghezza', { exact: true }).selectOption('full')
+  const button = page.locator('.button-wide button:first-child')
+  await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(420)
 
@@ -71,7 +71,7 @@ try {
     assert.equal(await button.evaluate(el => el.matches(':hover') && !el.getAnimations({ subtree: true }).length), true)
     assert.deepEqual(await sample(), hover)
   }
-  assert.match(await page.locator('.button-preview output').innerText(), /\b2\b/)
+  assert.match(await page.locator('.button-wide output').innerText(), /\b2\b/)
   await page.mouse.click(...await button.evaluate(el => {
     const { x, y, width, height } = el.getBoundingClientRect()
     return [x + width / 2, y + height / 2]
@@ -79,7 +79,7 @@ try {
   await page.mouse.move(0, 0)
   await page.waitForTimeout(1050)
   assert.deepEqual(await sample(), rest)
-  assert.match(await page.locator('.button-preview output').innerText(), /\b3\b/)
+  assert.match(await page.locator('.button-wide output').innerText(), /\b3\b/)
   console.log('Ritorno continuo in hover dopo clic e tenuta OK', url)
 } finally {
   await browser.close()
