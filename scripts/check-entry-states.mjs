@@ -32,13 +32,19 @@ async function check(width, height) {
         style.borderTopWidth === '0px' && style.borderBottomWidth === '0px'))), path + ' · divisori o overflow')
     return rows
   }
-  async function states(rows) {
+  async function states(rows, centerPrivacyLink = false) {
     const first = rows.first()
     await rows.nth(1).focus()
     await page.keyboard.press('Shift+Tab')
     assert.ok(await first.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
     await page.keyboard.press('Tab')
     if (width < 700) return
+    if (centerPrivacyLink) {
+      // Center the settled link. During legal-enter its moving parent can trigger another scroll on hover.
+      await page.evaluate(() => Promise.all(document.getAnimations()
+        .filter(animation => animation.animationName === 'legal-enter').map(animation => animation.finished)))
+      await first.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    }
     const appearance = async () => {
       await first.evaluate(el => Promise.all(el.getAnimations().map(anim => anim.finished)))
       return first.evaluate(el => [getComputedStyle(el).backgroundColor, el.offsetWidth, el.offsetHeight,
@@ -48,6 +54,7 @@ async function check(width, height) {
     await first.hover()
     const hover = await appearance()
     await page.mouse.down()
+    if (centerPrivacyLink) assert.ok(await first.evaluate(el => el.matches(':active')), 'pressione sulla prima voce Privacy')
     const active = await appearance()
     assert.equal(new Set([rest[0], hover[0], active[0]]).size, 3)
     for (const state of [hover, active]) assert.deepEqual(state.slice(1), rest.slice(1))
@@ -102,7 +109,7 @@ async function check(width, height) {
   await open('#componenti/brace', '.brace-study li')
   await open('', '.bar-profile')
   await page.getByRole('button', { name: 'Rifiuta tutti' }).click()
-  await states(await open('privacy-policy', '.legal-toc a'))
+  await states(await open('privacy-policy', '.legal-toc a'), true)
   await open('cookie-policy', '.legal-table td')
   assert.deepEqual(errors, [])
   await page.close()
