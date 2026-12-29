@@ -138,6 +138,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · [Video](../src/components/Video.tsx) parte su richiesta. Il pulsante mantiene posizione e focus mentre il simbolo cambia con dissolvenza di 180 ms e scala dal 91% in 210 ms. L’inversione riparte dal punto visibile. Slider segue il tempo del filmato e la presa senza interpolazione. Con movimento ridotto o colori forzati interrompi riproduzione, transizioni e loop. Consenti la visione singola su richiesta. Il ritorno alla preferenza iniziale non avvia il filmato.
 
+### Empty State
+
+29 dicembre 2026 · Quando compare il messaggio, icona e testo percorrono Spacing 4 verso l’alto in 210 ms con `ease-in-out`. Il contenuto si legge subito. I controlli restano fermi e conservano Onda, Scia, Scatto e Impulso Soft. Sostituisci subito il messaggio con i dati disponibili, anche durante l’ingresso. Movimento ridotto e colori forzati interrompono il gesto senza riprenderlo.
+
 ### Skeleton
 
 29 dicembre 2026 · Il titolare ha scelto vortici morbidi come nella scia del cursore. Due filamenti si piegano attorno a correnti di verso opposto, si separano e si ricongiungono. Usa il tempo trascorso dall’inizio dell’attesa per far evolvere le curve senza ripetere il disegno ogni 3700 ms. Il contenuto sostituisce subito il fumo anche a metà gesto. Con `animated={false}`, movimento ridotto o colori forzati resta la sagoma ferma. Dopo un’interruzione attendi un nuovo caricamento prima di ripartire. Verifica i fotogrammi a parità di fase fino a un minuto con `scripts/check-skeleton-vortices.mjs` e l’arresto con `scripts/check-skeleton-smoke.mjs`.

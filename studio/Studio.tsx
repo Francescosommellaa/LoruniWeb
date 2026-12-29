@@ -37,6 +37,7 @@ import { avatarGuide } from './AvatarPage'
 import { videoGuide } from './VideoPage'
 import { shakerGuide } from './ShakerPage'
 import { skeletonGuide } from './SkeletonPage'
+import { emptyStateGuide } from './EmptyStatePage'
 import { scrollerGuide } from './ScrollerPage'
 import { separatoreGuide } from './SeparatorePage'
 import { TextInputPage } from './TextInputPage'
@@ -205,6 +206,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/foglio', title: 'Foglio', guide: foglioGuide },
   { href: '#componenti/destructive-action-modal', title: 'Destructive Action Modal', guide: destructiveActionModalGuide },
   { href: '#componenti/skeleton', title: 'Skeleton', guide: skeletonGuide },
+  { href: '#componenti/empty-state', title: 'Empty State', guide: emptyStateGuide },
   { href: '#componenti/shaker', title: 'Shaker', guide: shakerGuide },
   { href: '#componenti/badge', title: 'Badge', guide: badgeGuide },
   { href: '#componenti/status-dot', title: 'Status Dot', guide: statusDotGuide },
