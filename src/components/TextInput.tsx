@@ -1,5 +1,6 @@
 import { useImperativeHandle, useRef, useState, type ComponentPropsWithRef, type ReactElement } from 'react'
-import { Eye, EyeOff, X } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import { Field, type FieldProps } from './Field'
 import './TextInput.css'
 
@@ -45,10 +46,8 @@ export function TextInput({
       {startIcon && <span className="text-input-start" aria-hidden="true">{startIcon}</span>}
       <div className="text-input-end">
         {endIcon && <span aria-hidden="true">{endIcon}</span>}
-        {clearable && <button type="button" className="text-input-clear" aria-label={'Cancella ' + label}
-          disabled={disabled || readOnly} onMouseDown={event => event.preventDefault()} onClick={clear}>
-          <X aria-hidden="true" />
-        </button>}
+        {clearable && <ActionButton action="remove" embedded className="text-input-clear" aria-label={'Cancella ' + label}
+          disabled={disabled || readOnly} onRemove={clear} />}
         {password && <button type="button" aria-label={revealed ? 'Nascondi password' : 'Mostra password'}
           disabled={disabled} onMouseDown={event => event.preventDefault()} onClick={() => setVisible(!visible)}>
           {revealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}

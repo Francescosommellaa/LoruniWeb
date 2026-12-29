@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
-import { X, type LucideIcon } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import { Button, type ButtonProps, type ButtonSize } from './Button'
 import { Link, type LinkProps } from './Link'
 import { NavigationLink } from './NavigationLink'
@@ -98,8 +99,8 @@ export function Banner({
               ? <BannerDestination {...action} />
               : <Button size={size} variant="secondary" onClick={action.onClick} disabled={action.disabled}
                   loading={action.loading} confirmed={action.confirmed}>{action.label}</Button>)}
-            {dismissible && <Button variant="ghost" size={size} icon={<X />} iconPosition="only"
-              aria-label="Chiudi banner" onClick={() => {
+            {dismissible && <ActionButton action="close" variant="ghost" size={size}
+              aria-label="Chiudi banner" onClose={() => {
                 if (visible === undefined) setDismissed(true)
                 onDismiss?.()
               }} />}

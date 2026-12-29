@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
-import { ArrowUp, ChevronLeft, ChevronRight, Copy, Ellipsis } from 'lucide-react'
+import { ArrowUp, ChevronLeft, ChevronRight, Copy } from 'lucide-react'
 import { Button, ButtonBody, type ButtonProps } from './Button'
 import { scrollToStep } from './action-scroll'
 import { useChevron } from './use-chevron'
@@ -29,11 +29,15 @@ type Surface = Common & Pick<ButtonProps,
   'variant' | 'size' | 'rounded' | 'loading' | 'aria-disabled' | 'aria-describedby'> & { embedded?: false }
 type ChevronProps = Disclosure & { action: 'chevron', direction?: ChevronDirection } &
   (Surface | (Common & { embedded: true }))
+type CrossProps =
+  | (Surface & { action: 'close', onClose: () => void })
+  | (Surface & { action: 'remove', onRemove: () => void, onCancel?: () => void })
+  | (Common & { action: 'remove', embedded: true, className: 'text-input-clear' | 'select-clear', onRemove: () => void })
 type Embedded = Common & { embedded: true } & (
   | ({ action: 'dots', onKeyDown: ButtonProps['onKeyDown'] } & Disclosure)
   | { action: 'left' | 'right', 'aria-controls': string, onStep: (direction: -1 | 1) => void }
 )
-export type ActionButtonProps = (Action & Surface) | ChevronProps | Embedded
+export type ActionButtonProps = (Action & Surface) | ChevronProps | CrossProps | Embedded
 
 function Glyph({ action }: { action: Action['action'] }) {
   if (action === 'back-to-top') return <ArrowUp />
@@ -77,9 +81,31 @@ function Feedback({ icon }: { icon?: ReactElement }) {
 
 export function ActionButton(props: ActionButtonProps) {
   if (!props['aria-label'].trim()) throw Error('ActionButton richiede un nome accessibile')
+  if (props.action === 'close' || props.action === 'remove') return <CrossAction {...props} />
   if (props.action === 'chevron') return <ChevronAction {...props} />
   if (props.embedded) return <EmbeddedAction {...props} />
   return props.action === 'dots' ? <DotsMenu {...props} /> : <ActionControl {...props} />
+}
+
+function CrossAction(props: CrossProps) {
+  const { action, ref, disabled, 'aria-label': label } = props
+  const cancel = action === 'remove' && !props.embedded ? props.onCancel : undefined
+  const onClick = action === 'close' ? props.onClose : cancel ?? props.onRemove
+  const className = 'action-button action-' + action
+  // Keep the same button and diagonal when an upload switches to cancellation.
+  const icon = <svg className="action-cross" data-cancel={cancel ? '' : undefined}
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M6 6 18 18" />
+    <path d="M18 6 6 18" />
+    {action === 'remove' && !props.embedded && <circle cx="12" cy="12" r="10" pathLength="1" />}
+  </svg>
+  if (props.embedded) return <button type="button" ref={ref} className={className + ' ' + props.className}
+    disabled={disabled} aria-label={label} onMouseDown={event => event.preventDefault()} onClick={onClick}>{icon}</button>
+  return <ButtonBody input={{
+    ref, disabled, className, onClick, 'aria-label': label, icon, iconPosition: 'only',
+    size: props.size, variant: props.variant, rounded: props.rounded, loading: props.loading,
+    'aria-disabled': props['aria-disabled'], 'aria-describedby': props['aria-describedby'],
+  }} feedback={status => <Feedback icon={status} />} />
 }
 
 function ChevronAction(props: ChevronProps) {
@@ -112,7 +138,7 @@ function EmbeddedAction(props: Embedded) {
   }
   if (action === 'dots') return <button type="button" {...control} aria-expanded={props.expanded}
     onKeyDown={props.onKeyDown} onClick={() => props.onExpandedChange(!props.expanded)}>
-    <Ellipsis aria-hidden="true" />
+    <span className="button-glyph" aria-hidden="true"><Glyph action="dots" /></span>
   </button>
   const Icon = action === 'left' ? ChevronLeft : ChevronRight
   return <button type="button" {...control} onClick={() => props.onStep(action === 'left' ? -1 : 1)}>

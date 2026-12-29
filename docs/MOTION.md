@@ -128,7 +128,7 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### Breadcrumbs Essenziale
 
-29 dicembre 2026 · Il percorso, i tre punti e i link dei livelli intermedi cambiano soltanto colore con il ritmo condiviso `--icon-motion` ed ease-in-out, anche al ritorno. Il focus visibile conserva Impulso Soft con la sola eccezione cromatica approvata per Breadcrumbs. Usa lo stesso neutro della pressione per contorno e impulso. Il livello corrente resta fermo. Nessuna linea, onda o animazione del menu. In movimento ridotto e colori forzati interrompi la transizione.
+29 dicembre 2026 · Il percorso e i link dei livelli intermedi cambiano soltanto colore con il ritmo condiviso `--icon-motion` ed ease-in-out, anche al ritorno. Il focus visibile conserva Impulso Soft con la sola eccezione cromatica approvata per Breadcrumbs. Usa lo stesso neutro della pressione per contorno e impulso. Il livello corrente resta fermo. Su richiesta del titolare i tre punti condividono il gesto di Dots Menu in tinta neutra. Nessuna linea, onda o animazione del menu. In movimento ridotto e colori forzati interrompi la transizione.
 
 ### NavigationLink
 
@@ -160,11 +160,13 @@ Nello Studio la spunta conferma la registrazione di una prova locale o la copia 
 
 ### Action Button
 
-29 dicembre 2026 · Chevron condivide con Collapse il disegno originale e il gesto. Anticipo di 18° in 140 ms soltanto all’ingresso del mouse, rotazione di 90° o 180° in 170 ms. La superficie autonoma resta quella di Button. Niente secondo bersaglio nel titolo di Collapse. Nei comandi incorporati rispetta le dimensioni del contenitore e l’eccezione di Breadcrumbs per i tre punti statici.
+29 dicembre 2026 · Chevron condivide con Collapse il disegno originale e il gesto. Anticipo di 18° in 140 ms soltanto all’ingresso del mouse, rotazione di 90° o 180° in 170 ms. La superficie autonoma resta quella di Button. Niente secondo bersaglio nel titolo di Collapse. Nei comandi incorporati rispetta le dimensioni del contenitore e i colori neutri di Breadcrumbs.
 
 29 dicembre 2026 · Mantieni fermi il bersaglio e il centro del disegno. Le due linee esterne del menu formano la croce mentre quella centrale si accorcia. Collapse mantiene il proprio chevron. La copia raccoglie i fogli e disegna la spunta solo al successo, poi restituisce i fogli. La freccia si estende nella propria direzione e rientra alla pressione. Conserva il fotogramma corrente nelle inversioni. Con movimento ridotto mostra direttamente il risultato, senza ripartenza al ripristino.
 
-Dots Menu allunga i punti esterni fino a formare una croce. Il pannello e le sue azioni usano gli stessi tempi, origine e interruzioni di Select Sospesa.
+29 dicembre 2026 · Al passaggio del mouse in Dots Menu si alza leggermente soltanto il punto centrale. All’apertura si ritira mentre gli esterni si allungano in una X. Inverti dal fotogramma raggiunto. Lo stesso vale in Breadcrumbs, senza spostare i link. La X autonoma compie un quarto di giro al passaggio del mouse e si contrae alla pressione. In File Upload un tratto si ritira mentre si disegna il cerchio di annullamento. Con movimento ridotto applica direttamente lo stato finale.
+
+Il pannello di Dots Menu e le sue azioni usano gli stessi tempi, origine e interruzioni di Select Sospesa.
 
 ### Cursor e SmokeEffect nello Studio
 

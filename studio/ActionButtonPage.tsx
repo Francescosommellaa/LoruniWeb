@@ -12,6 +12,8 @@ import { Esempio as Menu } from './action-button/Menu'
 import menuCode from './action-button/Menu.tsx?raw'
 import { Esempio as DotsMenu } from './action-button/DotsMenu'
 import dotsMenuCode from './action-button/DotsMenu.tsx?raw'
+import { Esempio as Close } from './action-button/Close'
+import closeCode from './action-button/Close.tsx?raw'
 import { Esempio as Chevron } from './action-button/Chevron'
 import chevronCode from './action-button/Chevron.tsx?raw'
 import { Esempio as Scroll } from './action-button/Scroll'
@@ -62,6 +64,11 @@ export const actionButtonGuide: ComponentGuide = {
       ...sample(<DotsMenu />, dotsMenuCode),
     },
     {
+      id: 'chiudi', title: 'Chiudi e rimuovi',
+      description: 'Rimuovi Luna dalla selezione. Puoi ripristinarla con un clic.',
+      ...sample(<Close />, closeCode),
+    },
+    {
       id: 'chevron', title: 'Chevron',
       description: 'Apri e richiudi gli ingredienti di Luna.',
       ...sample(<Chevron />, chevronCode),
@@ -93,6 +100,7 @@ export const actionButtonGuide: ComponentGuide = {
     { label: 'Menu', text: <>Collega <code>aria-controls</code> al pannello e usa lo stesso valore per <code>expanded</code> e per la sua visibilità. Per le azioni secondarie passa a <code>dots</code> un elenco di comandi con nomi distinti.</> },
     { label: 'Chevron', text: <>Scegli <code>direction="right"</code> per ruotare verso il basso o <code>direction="down"</code> per ruotare verso l’alto. Entrambe le direzioni funzionano in ogni taglia. Se usi Collapse, il titolo include già il chevron.</> },
     { label: 'Direzione', text: <>Indica la zona da scorrere con <code>aria-controls</code>. Usa <code>page</code> e <code>onPageChange</code> per scorrere una pagina alla volta, <code>step</code> per i pixel o <code>onStep</code> per un gesto personalizzato. Per cambiare pagina usa NavigationLink.</> },
+    { label: 'X', text: <>Usa <code>close</code> con <code>onClose</code> per chiudere un avviso e <code>remove</code> con <code>onRemove</code> per togliere un elemento. Indica cosa chiudi o rimuovi nel nome accessibile e restituisci il focus a un comando disponibile.</> },
     { label: 'Tastiera', text: 'Tab raggiunge i comandi disponibili. Invio e Spazio li attivano. Nel menu a tre puntini usa le frecce per spostarti ed Esc per tornare al pulsante.' },
   ],
 }

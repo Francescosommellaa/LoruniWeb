@@ -96,7 +96,7 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 29 dicembre 2026 · Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Linear 2, testo inverso e Radius Card. Mantieni la zona delle azioni sul fondo scuro ad alto contrasto. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta i comandi su una riga propria quando manca spazio.
 
-Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un Button indipendente. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
+Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
 ## Griglia
 
@@ -174,7 +174,7 @@ Da disponibile il testo mantiene Scia al passaggio, il tratto più spesso alla p
 
 Taglie small, medium e large sulla scala Label e Icon dei comandi. Conserva il nome completo anche con la sola icona e quando la riga tronca il testo. Con `collapse` attivo, `maxItems` conta i livelli visibili (almeno due, tre per impostazione iniziale). Preserva radice e coda. Fra le due, il comando con i tre punti apre i livelli intermedi in ordine, sotto il percorso e sullo stesso fondo. Con la compressione disattivata mantieni ogni livello e consenti più righe.
 
-Su richiesta del titolare, solo in Breadcrumbs usa esclusivamente neutri anche per link, icone, tre punti e Impulso Soft. Su chiaro usa Neutral 800 a riposo, la miscela uniforme fra 800 e 950 al passaggio e Neutral 950 in pressione e per il focus. Su scuro usa rispettivamente 300, la miscela fra 300 e 50 e 50. Current conserva Disabled. Escludi Scia, movimento delle icone e variazioni legate alle visite. Vedi [Movimento](docs/MOTION.md#breadcrumbs-essenziale) e la [prova in Studio](docs/STUDIO.md).
+Su richiesta del titolare, solo in Breadcrumbs usa esclusivamente neutri anche per link, icone, tre punti e Impulso Soft. Su chiaro usa Neutral 800 a riposo, la miscela uniforme fra 800 e 950 al passaggio e Neutral 950 in pressione e per il focus. Su scuro usa rispettivamente 300, la miscela fra 300 e 50 e 50. Current conserva Disabled. Escludi Scia e variazioni legate alle visite. Solo i tre punti hanno il gesto di Dots Menu. Icone dei link e separatori restano fermi. Vedi [Movimento](docs/MOTION.md#breadcrumbs-essenziale) e la [prova in Studio](docs/STUDIO.md).
 
 ## NavigationLink
 
@@ -215,11 +215,15 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 
 29 dicembre 2026 · Il titolare richiede anche il chevron autonomo di Collapse. Con `action="chevron"` usa `direction="right"` per passare da destra a basso e `direction="down"` per passare da basso ad alto. Entrambi i gesti sono disponibili in ogni taglia e variante. Collega `aria-controls`, `expanded` e `onExpandedChange` al contenuto. Collapse conserva la propria intestazione e un solo bersaglio.
 
-Nello Studio riusa ActionButton per lo stesso comando. La modalità `embedded` conserva la geometria dei controlli composti. Il chevron di Combobox e MultiSelect lascia il focus al campo, i passi del calendario conservano le frecce a punta e i tre punti di Breadcrumbs restano fermi e neutri con i percorsi nativi nell’elenco. In Cursor usa la freccia sinistra di ActionButton per la scena precedente. I comandi con testo e le icone decorative restano nel loro componente.
+Nello Studio riusa ActionButton per lo stesso comando. La modalità `embedded` conserva la geometria dei controlli composti. Il chevron di Combobox e MultiSelect lascia il focus al campo, i passi del calendario conservano le frecce a punta e i tre punti di Breadcrumbs animano solo il simbolo e restano neutri con i percorsi nativi nell’elenco. In Cursor usa la freccia sinistra di ActionButton per la scena precedente. I comandi con testo e le icone decorative restano nel loro componente.
 
 29 dicembre 2026 · [ActionButton](src/components/ActionButton.tsx) è un Button quadrato con sola icona. Conserva Small, Medium, Large, Primary, Secondary, Outline, Ghost, `rounded`, minimo touch, focus, Onda, Disabled e Loading. Richiede un nome accessibile anche quando il simbolo è familiare. Per un comando ambiguo preferisci Button con testo.
 
 Usa `action="copy"` con testo esplicito, senza leggere gli appunti. Conferma per 900 ms solo dopo la scrittura e segnala il rifiuto. Per Collapse usa il suo chevron originale. Per `menu` collega lo stato del pannello con `expanded`, `onExpandedChange` e `aria-controls`. Per `left` e `right` indica la zona da scorrere o gestisci il passo nel componente che la controlla. Le direzioni che cambiano pagina restano NavigationLink.
+
+29 dicembre 2026 · La X di ActionButton usa `action="close"` con `onClose` per chiudere un avviso e `action="remove"` con `onRemove` per rimuovere un elemento o svuotare un campo. Assegna un nome che includa l’oggetto. Nei campi conserva geometria e ritorno del focus. In File Upload, finché è disponibile `onCancel`, il comando annulla il trasferimento e non rimuove il file.
+
+Il punto centrale di Dots Menu si solleva al passaggio del mouse. All’apertura i due esterni formano la X. Lo stesso gesto vale per i tre punti neutri di Breadcrumbs, conservando i link e il loro ordine.
 
 Per Dots Menu usa `action="dots"` e un elenco di comandi. Il pannello Sospesa riusa il posizionamento e il movimento di Select. Le voci eseguono azioni locali e restano pulsanti. Con Esc o dopo la scelta il focus torna al comando.
 

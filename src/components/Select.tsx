@@ -2,7 +2,8 @@ import {
   useId, useImperativeHandle, useLayoutEffect, useRef, useState,
   type ComponentPropsWithRef, type KeyboardEvent, type ReactElement,
 } from 'react'
-import { ChevronDown, X } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import { SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
 import { Field, type FieldProps } from './Field'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
@@ -170,10 +171,8 @@ export function Select({
           onBlur?.(event)
         }} />
       {clearable && selected && !disabled && !loading &&
-        <button type="button" className="select-clear" aria-label={'Cancella ' + label}
-          onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
-          <X aria-hidden="true" />
-        </button>}
+        <ActionButton action="remove" embedded className="select-clear" aria-label={'Cancella ' + label}
+          onRemove={() => choose('')} />}
       <div ref={menu} id={listId} className="select-menu floating-menu brace" popover="auto"
         role="listbox" aria-label={label} aria-busy={loading || undefined} inert={!open} aria-hidden={!open}
         onMouseDown={event => event.preventDefault()}

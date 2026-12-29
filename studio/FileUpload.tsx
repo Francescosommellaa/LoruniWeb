@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Ban, Check, CloudUpload, FileImage, FileText, Paperclip, Plus, X } from 'lucide-react'
+import { Check, CloudUpload, FileImage, FileText, Paperclip, Plus } from 'lucide-react'
+import { ActionButton } from '../src/components/ActionButton'
 import { Button } from '../src/components/Button'
 import { Field } from '../src/components/Field'
 import { rebound } from '../src/components/elastic-choice'
@@ -237,9 +238,10 @@ export function FileUpload(props: FileUploadProps) {
                     }}>
                     {stage === 'Caricamento' ? 'Concludi' : command}
                   </Button>}
-                  <Button size="small" disabled={disabled} variant="secondary" iconPosition="only"
-                    icon={pending ? <Ban /> : <X />} aria-label={(pending ? 'Annulla ' : 'Rimuovi ') + file.name}
-                    onClick={() => change(item, pending ? 'Annullato' : undefined)} />
+                  <ActionButton action="remove" size="small" disabled={disabled} variant="secondary"
+                    aria-label={(pending ? 'Annulla ' : 'Rimuovi ') + file.name}
+                    onCancel={pending ? () => change(item, 'Annullato') : undefined}
+                    onRemove={() => change(item, undefined)} />
                 </div>
               </li>
             })}

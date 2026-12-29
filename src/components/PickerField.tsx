@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { X, type LucideIcon } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import { Field } from './Field'
 import { SelectTrigger, type SelectProps } from './Select'
 import '../styles/floating-menu.css'
@@ -163,10 +164,8 @@ export function PickerField(props: FieldProps) {
               toggle(true)
             }
           }} />
-        {clearable && text && !disabled && <button type="button" className="select-clear"
-          aria-label={'Cancella ' + label} onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
-          <X aria-hidden="true" />
-        </button>}
+        {clearable && text && !disabled && <ActionButton action="remove" embedded className="select-clear"
+          aria-label={'Cancella ' + label} onRemove={() => choose('')} />}
         <select hidden ref={native} required={required} disabled={disabled} value={selected}
           name={!feedback ? name : undefined} onChange={event => choose(event.target.value)}
           onInvalid={event => {
@@ -209,10 +208,8 @@ export function PickerField(props: FieldProps) {
             }
           }} />
         <div className="text-input-end">
-          {clearable && text && !disabled && <button type="button" className="text-input-clear"
-            aria-label={'Cancella ' + label} onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
-            <X aria-hidden="true" />
-          </button>}
+          {clearable && text && !disabled && <ActionButton action="remove" embedded className="text-input-clear"
+            aria-label={'Cancella ' + label} onRemove={() => choose('')} />}
           <button type="button" aria-label={(open ? 'Chiudi ' : 'Apri ') + popupName + ' ' + label}
             disabled={disabled} aria-haspopup="dialog" aria-controls={open ? popupId : undefined} aria-expanded={open}
             onMouseDown={event => event.preventDefault()} onClick={() => {

@@ -1,5 +1,6 @@
 import { useCallback, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Minus, Plus, X } from 'lucide-react'
+import { Minus, Plus } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import { Field } from './Field'
 import { rebound } from './elastic-choice'
 import { numberModel, type NumberOptions, type NumberValue } from './number-model'
@@ -242,9 +243,9 @@ export function NumberInput({
                 }
               }} />
             <div className="text-input-end">
-              {clearable && !locked && text && <button type="button" className="text-input-clear"
-                aria-label={'Cancella ' + label} onMouseDown={event => event.preventDefault()}
-                onClick={() => { input.current!.focus(); edit('') }}><X aria-hidden="true" /></button>}
+              {clearable && !locked && text && <ActionButton action="remove" embedded className="text-input-clear"
+                aria-label={'Cancella ' + label}
+                onRemove={() => { input.current!.focus(); edit('') }} />}
               {!counter && button(-1)}
               {!counter && button(1)}
             </div>

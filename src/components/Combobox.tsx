@@ -2,7 +2,7 @@ import {
   useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState,
   type ComponentPropsWithRef,
 } from 'react'
-import { Search, X } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { ActionButton } from './ActionButton'
 import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
@@ -199,10 +199,8 @@ export function Combobox({
       {icon && <span className="text-input-start" aria-hidden="true">{icon}</span>}
       <div className="text-input-end">
         {clearable && (selected || text) && !disabled &&
-          <button type="button" className="text-input-clear" aria-label={'Cancella ' + label}
-            onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
-            <X aria-hidden="true" />
-          </button>}
+          <ActionButton action="remove" embedded className="text-input-clear" aria-label={'Cancella ' + label}
+            onRemove={() => choose('')} />}
         <ActionButton action="chevron" direction="down" embedded aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
           aria-controls={listId} expanded={open} disabled={disabled} onExpandedChange={expanded => {
             input.current!.focus({ preventScroll: true })

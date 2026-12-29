@@ -4,11 +4,16 @@
 .action-menu[aria-expanded="true"] path:last-child { transform: rotate(-45deg) translateY(-6px); }
 :is(.action-menu, .action-dots)[aria-expanded="true"] .button-glyph path:nth-child(2) { transform: scaleX(0); opacity: 0; }
 .action-dots .button-glyph path { vector-effect: non-scaling-stroke; stroke-width: 3; transform: scaleX(.04); }
-.action-dots .button-glyph path:first-child { transform: translateX(-7px) scaleX(.04); }
-.action-dots .button-glyph path:last-child { transform: translateX(7px) scaleX(.04); }
-.action-dots[aria-expanded="true"] .button-glyph path:first-child { transform: rotate(45deg); }
-.action-dots[aria-expanded="true"] .button-glyph path:last-child { transform: rotate(-45deg); }
+.action-dots .button-glyph { display: flex; }
+.action-dots .button-glyph path:first-child { transform: translateX(-7px) rotate(0deg) scaleX(.04); }
+.action-dots .button-glyph path:last-child { transform: translateX(7px) rotate(0deg) scaleX(.04); }
+.action-dots[aria-expanded="true"] .button-glyph path:first-child { transform: translateX(0) rotate(45deg) scaleX(1); }
+.action-dots[aria-expanded="true"] .button-glyph path:last-child { transform: translateX(0) rotate(-45deg) scaleX(1); }
 .action-dots[aria-expanded="true"] .button-glyph path { stroke-width: 2; }
+.action-cross circle { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.action-cross[data-cancel] circle { stroke-dashoffset: 0; opacity: 1; }
+.action-cross[data-cancel] path:nth-child(2) { transform: scale(0); opacity: 0; }
+.action-cross[data-cancel] path:first-child { transform: scale(1.17); }
 .action-left .button-glyph svg { transform: scaleX(-1); }
 .action-status {
   position: absolute;
@@ -49,7 +54,20 @@
   --hover: var(--colori-semantici-ui-background-canvas);
   --pressed: var(--colori-semantici-ui-surface-subtle);
 }
+/* Keep the end state under a stationary pointer when motion is restored. */
+.action-cross, .action-cross circle { transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .action-dots[aria-expanded="false"]:enabled:not([aria-disabled]):hover .button-glyph path:nth-child(2) {
+    transform: translateY(-3px) scaleX(.04);
+  }
+  .action-button:enabled:not([aria-disabled]):hover .action-cross:not([data-cancel]) { rotate: 90deg; }
+}
+.action-button:enabled:not([aria-disabled]):is(:active, [data-wave="contact"]) .action-cross { scale: .82; }
 @media (prefers-reduced-motion: no-preference) {
+  .action-button:enabled:not([aria-disabled]) .action-cross {
+    transition: rotate var(--icon-motion, 210ms ease-in-out), scale 140ms ease-in-out;
+  }
+  .action-cross circle { transition: stroke-dashoffset var(--icon-motion), opacity 145ms ease-in-out; }
   .action-button .button-glyph :is(path, rect) {
     transition: transform var(--icon-motion), stroke-width var(--icon-motion), opacity 145ms ease-in-out;
   }
@@ -83,4 +101,7 @@
   .action-button.control-surface:is(.action-left, .action-right):is(:active, [data-wave="contact"]):enabled:not([aria-disabled]) path {
     transform: translateX(-2px);
   }
+}
+@media (forced-colors: active) {
+  .breadcrumbs .action-dots .button-glyph path { transition: none; }
 }
