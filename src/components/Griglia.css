@@ -64,6 +64,7 @@
 }
 .griglia-cella[data-solid] { --cella-fill: var(--griglia-paper); }
 .griglia-cella:focus-within {
+  --griglia-accent: var(--impulso-ink);
   z-index: 1;
   background-color: var(--cella-highlight);
 }

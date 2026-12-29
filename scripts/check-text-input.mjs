@@ -1,3 +1,4 @@
+import { assertKeyboardField, assertPointerField } from './field-focus.mjs'
 import { setTheme } from './studio-theme.mjs'
 // Run after studio:build. The optional third argument selects the deployed Studio.
 import assert from 'node:assert/strict'
@@ -39,11 +40,11 @@ try {
       await setTheme(page, name)
       const area = page.locator('article.component-documentation.input-guide')
       const theme = name === 'Fondo chiaro' ? 'light' : 'dark'
-      assert.equal(await area.locator('.example-row[data-surface=' + theme + ']').count(), 8)
+      assert.equal(await area.locator('.example-row[data-surface=' + theme + ']').count(), 12)
       assert.equal(page.url(), base + '#componenti/input')
       const input = label => area.getByLabel(label, { exact: true })
       const text = input('Nome'), email = input('Email'), password = input('Password')
-      const search = input('Cerca'), tel = input('Telefono'), url = input('Sito web')
+      const search = input('Cerca'), tel = input('Telefono'), url = input('Link completo')
       const readonly = input('In sola lettura'), disabled = input('Disabilitato')
       for (const [field, type, size] of [[text, 'text', 48], [email, 'email', 48], [password, 'password', 48],
         [tel, 'tel', 40], [url, 'url', 40], [search, 'search', 32]]) {
@@ -67,6 +68,10 @@ try {
         assert.deepEqual(await box(text), initial)
       }
       await activate(text)
+      await assertPointerField(text)
+      await text.press('Shift+Tab')
+      await page.keyboard.press('Tab')
+      await assertKeyboardField(text)
       assert.equal(await style(text, 'outline-width'), '2px')
       assert.equal(await style(text, 'outline-offset'), '2px')
       await text.fill('Aurora')
@@ -91,7 +96,10 @@ try {
       assert.deepEqual(await box(password), before)
       await password.fill('Campione')
       await password.evaluate(el => el.setSelectionRange(2, 5))
-      const show = area.getByRole('button', { name: 'Mostra password' })
+      const eyes = area.getByRole('button', { name: 'Mostra password' })
+      assert.equal(await eyes.count(), 2)
+      assert.ok(await input('Chiave di accesso').locator('..').getByRole('button', { name: 'Mostra password' }).isDisabled())
+      const show = password.locator('..').getByRole('button', { name: 'Mostra password' })
       await activate(show)
       assert.equal(await password.getAttribute('type'), 'text')
       assert.equal(await password.inputValue(), 'Campione')
@@ -123,9 +131,9 @@ try {
       assert.ok(!await clear.isVisible())
       assert.equal(await search.evaluate(el => el.dispatchEvent(new KeyboardEvent('keydown',
         { key: 'Escape', bubbles: true, cancelable: true }))), true)
-      const domain = input('Dominio')
+      const domain = input('Lotto')
       const affixes = domain.locator('..').locator('.input-affix')
-      assert.deepEqual(await affixes.allInnerTexts(), ['https://', '.it'])
+      assert.deepEqual(await affixes.allInnerTexts(), ['LOT-', '-IT'])
       assert.ok(await domain.evaluate(el => {
         const [start, end] = el.parentElement.querySelectorAll('.input-affix')
         const css = getComputedStyle(el)
@@ -140,10 +148,10 @@ try {
       await domain.fill('esempio')
       await domain.press('Escape')
       assert.equal(await domain.inputValue(), 'esempio')
-      await activate(area.getByRole('button', { name: 'Cancella Dominio', exact: true }))
+      await activate(area.getByRole('button', { name: 'Cancella Lotto', exact: true }))
       assert.equal(await domain.inputValue(), '')
       assert.ok(await focused(domain))
-      assert.deepEqual(await affixes.allInnerTexts(), ['https://', '.it'])
+      assert.deepEqual(await affixes.allInnerTexts(), ['LOT-', '-IT'])
       await tel.fill('1234567890123456789012')
       assert.equal((await tel.inputValue()).length, 20)
       await activate(readonly)

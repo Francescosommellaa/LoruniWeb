@@ -113,7 +113,7 @@
   background: var(--colori-semantici-ui-surface-subtle);
 }
 .select-menu [data-current] {
-  outline: var(--dimensions-border-strong) solid var(--colori-semantici-brand-accent);
+  outline: var(--dimensions-border-strong) solid var(--impulso-ink);
   outline-offset: calc(-1 * var(--dimensions-border-strong));
 }
 @media (forced-colors: active) {

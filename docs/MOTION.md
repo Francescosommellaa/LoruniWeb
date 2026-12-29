@@ -82,17 +82,19 @@ La griglia segue l’altezza intrinseca anche se cambia una sezione interna. Dur
 
 ### Impulso Soft
 
-Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distanza. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
+29 dicembre 2026 · In tutti i campi distingui il gesto che porta il focus. Clic e tocco, anche sull’etichetta, mantengono la scrittura, il cursore e il bordo neutro o di stato senza impulso. Tab e Maiusc + Tab rendono visibile il contorno. Non avviare un impulso quando si scrive dopo il clic. In colori forzati conserva Highlight per entrambe le modalità.
 
-Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabled durante il gesto, interrompi anche impulso, pressione e rimbalzo. Un comando aria-disabled ancora raggiungibile da tastiera mantiene il contorno visibile senza impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
+Al focus visibile mostra subito il contorno neutro di 2 px con 2 px di distanza. Contorno e impulso seguono la superficie locale, Neutral 950 su chiaro o Neutral 50 su scuro. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
+
+Nel campo della ricerca integrata dello Studio e sui titoli di sezione evita di avviare un impulso. Al ritorno con Tab o frecce cambia subito il colore del separatore della ricerca, senza spostare i risultati. Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabled durante il gesto, interrompi anche impulso, pressione e rimbalzo. Un comando aria-disabled ancora raggiungibile da tastiera mantiene il contorno visibile senza impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
 
 ### Label
 
-29 dicembre 2026 · L’etichetta resta ferma. Il browser porta il focus sul controllo associato e Impulso Soft ne evidenzia il contorno. Il testo isolato e i campi disabilitati non avviano l’impulso. In movimento ridotto o colori forzati conserva il contorno e interrompi l’effetto senza ripeterlo al ripristino.
+29 dicembre 2026 · L’etichetta resta ferma. Il browser porta il focus sul controllo associato. Da tastiera Impulso Soft ne evidenzia il contorno. Il testo isolato e i campi disabilitati non avviano l’impulso. In movimento ridotto o colori forzati conserva il contorno e interrompi l’effetto senza ripeterlo al ripristino.
 
 ### Input
 
-29 dicembre 2026 · Impulso Soft segue il campo nativo intero. Prefisso e suffisso restano fermi anche durante la selezione e la cancellazione. Esc e la croce svuotano subito la ricerca. Per croce e occhio usa i gesti e le interruzioni di Action Button. Mantieni il risultato e il focus al cambio della preferenza di movimento.
+29 dicembre 2026 · Da tastiera Impulso Soft segue il campo nativo intero. Nel campo diviso il focus segue la parte attiva. Il selettore conserva menu, inversione e movimento ridotto di Combobox e la chevron di Action Button. Il cambio di valore mantiene ferma la divisione. Prefisso e suffisso fissi restano fermi anche durante la selezione e la cancellazione. Esc e la croce svuotano subito la ricerca. Per croce e occhio usa i gesti e le interruzioni di Action Button. Mantieni il risultato e il focus al cambio della preferenza di movimento.
 
 ### Number Input
 
@@ -186,7 +188,7 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 ### Griglia
 
-29 dicembre 2026 · Al passaggio di un puntatore preciso e al focus interno, sfuma un velo Vermilion in 210 ms con `ease-in-out`. Riparti dall’opacità corrente anche al rientro. Guide, croci, testo e geometria restano fermi. Con movimento ridotto applica subito lo stato e con colori forzati lascia visibile il focus nativo.
+29 dicembre 2026 · Al passaggio di un puntatore preciso sfuma un velo Vermilion. Al focus interno usa il neutro della superficie. Mantieni la transizione in 210 ms con `ease-in-out`. Riparti dall’opacità corrente anche al rientro. Guide, croci, testo e geometria restano fermi. Con movimento ridotto applica subito lo stato e con colori forzati lascia visibile il focus nativo.
 
 ### Progress Bar
 

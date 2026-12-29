@@ -362,6 +362,7 @@ export function Studio() {
     const heading = subsection && document.getElementById(target.slice(1))
     if (heading) {
       previous.current = hash
+      heading.setAttribute('data-focus-entry', '')
       heading.focus({ preventScroll: true })
       heading.scrollIntoView({ block: 'start', behavior: 'instant' })
     } else if (previous.current !== hash) {

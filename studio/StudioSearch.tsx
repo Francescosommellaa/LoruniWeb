@@ -43,6 +43,7 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
     if (dialog.open) field.current!.focus()
     else {
       setQuery('')
+      field.current!.setAttribute('data-focus-entry', '')
       showModalWithScrollLock(dialog, field.current)
     }
     dialog.scrollTop = 0
@@ -110,6 +111,7 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
         <Search aria-hidden="true" />
         <div className="search-field">
           <input ref={field} type="search" autoComplete="off" placeholder="Cerca nello Studio…"
+            onBlur={event => event.currentTarget.removeAttribute('data-focus-entry')}
             aria-label="Cerca nello Studio" value={query ?? ''} onChange={event => filter(event.target.value)} />
           <ActionButton action="remove" embedded className="text-input-clear" aria-label="Cancella ricerca"
             disabled={!query} onRemove={() => {

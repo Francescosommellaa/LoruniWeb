@@ -78,7 +78,7 @@ export function TextareaPage() {
       <dt>Default e Hover</dt>
       <dd>Il bordo delicato emerge al passaggio del puntatore. Il cursore Text indica dove scrivere.</dd>
       <dt>Focus e Filled</dt>
-      <dd>Impulso Soft segue il campo vuoto o compilato. Seleziona il testo per provare la tinta di Nebbia nei browser compatibili.</dd>
+      <dd>Con Tab compare Impulso Soft. Al clic o al tocco resta il bordo del campo. Seleziona il testo per provare la tinta di Nebbia nei browser compatibili.</dd>
       <dt>Expanded e Overflow</dt>
       <dd>Aggiungi righe in Ingredienti. Dalla sesta scorri nel campo con i tasti, la rotella o il tocco. Dove supportato compare Brace. Cancella per ridurre l’altezza. Il campo si ridimensiona solo in automatico.</dd>
       <dt>Read only e Disabled</dt>

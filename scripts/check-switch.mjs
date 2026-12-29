@@ -180,7 +180,7 @@ async function check(width, height, surface) {
     const css = getComputedStyle(el)
     return [el.matches(':focus-visible'), css.outlineColor, css.outlineWidth, css.outlineOffset,
       el.getAnimations().find(a => a.id === 'impulso-soft')?.effect.getTiming().duration ?? 0]
-  }), [true, 'rgb(231, 69, 29)', '2px', '2px', width === 320 ? 0 : 220])
+  }), [true, surface === 'scuro' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)', '2px', '2px', width === 320 ? 0 : 220])
   await page.keyboard.press('Space')
   assert.ok(await normal.isChecked())
   await finish(label(normal))

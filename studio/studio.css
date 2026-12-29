@@ -41,7 +41,7 @@ img { display: block; height: auto; }
 a { color: inherit; text-decoration: none; }
 svg { width: var(--dimensions-icon-m); height: var(--dimensions-icon-m); stroke-width: 1.75; flex: none; }
 a, summary, button { touch-action: manipulation; }
-:is(a, summary, button):focus-visible { outline: var(--dimensions-border-strong) solid var(--action); outline-offset: var(--dimensions-spacing-4); }
+:is(a, summary, button):focus-visible { outline: var(--dimensions-border-strong) solid var(--impulso-ink); outline-offset: var(--dimensions-spacing-4); }
 main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-spacing-24); }
 /* Container queries use the current rem, including text-only enlargement. */
 #root { container: studio / inline-size; }

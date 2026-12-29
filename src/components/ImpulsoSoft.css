@@ -1,15 +1,43 @@
+/* The nearest surface owns both the outline and the pulse. */
+:root, [data-surface="light"], .floating-menu, #cc-main {
+  --impulso-ink: var(--colori-base-neutral-950);
+}
+[data-surface="dark"], [data-dark="true"], .dark-controls {
+  --impulso-ink: var(--colori-base-neutral-50);
+}
+
 /* The shared ring takes priority over local focus colours, including the
    consent dialog. Nothing here replaces component shadows or transitions. */
 :focus-visible:not(:where(html, body, main, .section__toggle, .pm__title, .cm__title)),
 :read-write:focus,
 .section__toggle:focus-visible ~ .toggle__icon,
 [data-sample="focus"] {
-  outline: var(--dimensions-border-strong) solid var(--impulso-ink, var(--colori-semantici-brand-accent)) !important;
+  outline: var(--dimensions-border-strong) solid var(--impulso-ink) !important;
   outline-offset: var(--dimensions-spacing-2) !important;
 }
 
+@media (forced-colors: none) {
+  :root :is([data-field-pointer], [data-focus-entry]):focus {
+    outline: none !important;
+  }
+  .loruni-field {
+    --pointer-edge: color-mix(in srgb, var(--impulso-ink) 42%, var(--field-fill));
+    --pointer-halo: 0 0 0 var(--dimensions-spacing-2) color-mix(in srgb, var(--impulso-ink) 16%, transparent);
+  }
+  .loruni-field :is(.text-input input, .loruni-textarea, .select-trigger)[data-field-pointer]:focus {
+    border-color: var(--field-status, var(--pointer-edge));
+  }
+  .loruni-field :is(.text-input input, .loruni-textarea, .select-trigger)[data-field-pointer]:focus:not(:where(.input-split *)) {
+    box-shadow: var(--pointer-halo);
+  }
+}
+
 @media (forced-colors: active) {
-  :root { --impulso-ink: Highlight; }
+  [data-field-pointer]:focus {
+    outline: var(--dimensions-border-strong) solid Highlight !important;
+    outline-offset: var(--dimensions-spacing-2) !important;
+  }
+  :root, [data-surface], [data-dark], .dark-controls, .floating-menu, #cc-main, #cc-main .cm { --impulso-ink: Highlight !important; }
 }
 
 /* CSS cancels even a paused pulse as soon as either preference changes.
@@ -26,7 +54,7 @@
 @keyframes impulso-soft {
   from {
     box-shadow: 0 0 var(--dimensions-spacing-4) var(--dimensions-spacing-2)
-      color-mix(in srgb, var(--colori-semantici-brand-accent) 22%, transparent);
+      color-mix(in srgb, var(--impulso-ink) 22%, transparent);
   }
   to { box-shadow: 0 0 var(--dimensions-spacing-12) var(--dimensions-spacing-8) transparent; }
 }

@@ -13,7 +13,7 @@ const server = await preview({
 })
 
 const comparisons = {
-  button: 4, 'text-input': 1, textarea: 1, 'number-input': 2, select: 1, combobox: 1,
+  button: 4, 'text-input': 8, textarea: 1, 'number-input': 2, select: 1, combobox: 1,
   multiselect: 1, 'date-picker': 2, 'time-picker': 2, checkbox: 3, 'radio-button': 2,
   switch: 2, slider: 1, 'range-slider': 2, 'file-upload': 3,
 }
@@ -94,7 +94,7 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
       if (variant || await field.evaluate(el => el.matches('textarea, .select-trigger, .text-input input'))) {
         const colors = await distinguish(field, normal, variant || name)
         const { ink } = colors
-        if (!variant) {
+        if (!variant && route !== 'text-input') {
           palette[theme] ??= colors
           assert.deepEqual(colors, palette[theme], name + ' · palette Field')
         }
@@ -141,7 +141,7 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
       assert.equal(await clear.count(), 1)
       assert.ok(await clear.isDisabled() && await clear.isHidden(), name + ' · Cancella non disponibile')
       assert.equal(await clear.locator('svg.action-cross').count(), 1)
-      assert.equal(await off.locator('.input-affix').count(), 1)
+      assert.equal(await off.locator('.input-affix').count(), 2)
       assert.equal(await off.locator('.text-input-start svg').count(), 1)
     }
     for (const icon of await off.locator(parts).all()) {
@@ -149,7 +149,7 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
         assert.ok(await icon.isHidden(), name + ' · croce nascosta')
         continue
       }
-      assert.deepEqual((await paint(icon)).ink, palette[theme].ink, name + ' · icona o contatore')
+      assert.deepEqual((await paint(icon)).ink, route === 'text-input' ? disabledInk(theme) : palette[theme].ink, name + ' · icona o contatore')
     }
     for (const step of await off.locator('.number-editor .number-step .elastic-indicator').all()) {
       assert.equal(await step.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)')

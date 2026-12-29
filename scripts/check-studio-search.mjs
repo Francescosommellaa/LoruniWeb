@@ -26,13 +26,26 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 293)
+      const separator = panel.locator(':scope > .loruni-separatore')
+      const line = () => separator.evaluate(el => getComputedStyle(el).borderTopColor)
+      const rest = await line()
+      const ink = mode === 'dark' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)'
+      const integrated = async (keyboard = false) => {
+        assert.ok(await focus(field))
+        assert.deepEqual(await field.evaluate(el => [getComputedStyle(el).outlineStyle,
+          el.getAnimations().some(a => a.animationName === 'impulso-soft')]), ['none', false])
+        assert.ok(await separator.isVisible())
+        assert.equal(await line(), keyboard ? ink : rest)
+      }
+      assert.notEqual(rest, ink)
+      await integrated()
+      assert.equal(await links.count(), 297)
       assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-confirmation-input"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/destructive-confirmation-input', ...['base', 'errore',
           'disabled', 'guida'].map(id => '#componenti/destructive-confirmation-input/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/input"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/input', ...['dimensioni', 'icone', 'affissi', 'ricerca',
-          'validazione', 'password', 'sola-lettura', 'disabled', 'guida'].map(id => '#componenti/input/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/input', ...['dimensioni', 'affissi', 'segmenti', 'disabled', 'ricerca', 'scorciatoia',
+          'validazione', 'etichetta', 'arrotondati', 'icone', 'password', 'sola-lettura', 'guida'].map(id => '#componenti/input/' + id)])
       assert.equal(await panel.locator('a[href="#componenti/text-input"]').count(), 0)
       assert.deepEqual(await panel.locator('a[href^="#componenti/label"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/label', ...['base', 'campo', 'grafia', 'disabled',
@@ -148,12 +161,23 @@ try {
       await page.keyboard.press('Control+k')
       assert.ok(await focus(field))
       assert.equal(await field.inputValue(), '')
+      await integrated()
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Shift+Tab')
+      await integrated(true)
       await field.fill('button')
       await page.keyboard.press('ArrowDown')
       assert.ok(await focus(links.first()))
       await page.keyboard.press('ArrowDown')
       assert.ok(await focus(links.nth(1)))
       await page.keyboard.press('ArrowUp')
+      assert.ok(await focus(links.first()))
+      assert.equal(await line(), rest)
+      assert.equal(await links.first().evaluate(el => getComputedStyle(el).outlineStyle), 'solid')
+      await page.keyboard.press('ArrowUp')
+      await integrated(true)
+      assert.equal(await field.inputValue(), 'button')
+      await page.keyboard.press('ArrowDown')
       assert.ok(await focus(links.first()))
       await page.keyboard.press('Escape')
       await open.click()

@@ -53,6 +53,8 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
     ensure(css(el).color === expected, name(el) + ' · ' + css(el).color + ' anziché ' + expected)
   }
 
+  // The Input exception follows the component, also inside Label and confirmation dialogs.
+  const mutedInput = el => el.matches('.input-control > input, .input-split .loruni-select > input')
   // Isolate the available CSS reference. Never enable the demo or join a live radio group.
   function compare(root, labels, control) {
     if (forced) return
@@ -77,7 +79,11 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
       }
       if (control) {
         const on = copies[originals.indexOf(control)]
-        ensure(ratio(fill(on), fill(control)) >= 1.25, name(control) + ' · fondi sotto 1,25:1')
+        if (mutedInput(control)) {
+          const canvas = surface(control) === 'dark' ? [29, 29, 33] : [250, 250, 250]
+          ensure(ratio(fill(control), canvas) < ratio(fill(on), canvas), 'Fondo Input troppo marcato')
+          ensure(ratio(rgb(css(on).color), rgb(css(control).color)) >= 3, 'Valore Input poco distinto')
+        } else ensure(ratio(fill(on), fill(control)) >= 1.25, name(control) + ' · fondi sotto 1,25:1')
         ensure(ratio(rgb(css(on).color), fill(on)) >= 4.5, name(control) + ' · valore attivo sotto 4,5:1')
       }
     } finally { box.remove() }
@@ -140,7 +146,12 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
     const internal = el.matches('textarea,.select-trigger,.text-input input,select')
     if (internal && !forced) {
       const ink = getComputedStyle(el, el.matches(':placeholder-shown') ? '::placeholder' : null).color
-      ensure(ratio(rgb(ink), fill(el)) >= 4.5, name(el) + ' · valore interno sotto 4,5:1')
+      if (mutedInput(el)) {
+        const color = surface(el)
+        const paper = color === 'dark' ? [37, 37, 41] : [246, 246, 246]
+        ensure(rgb(ink).join() === disabledInk(color).join(), 'Tinta Input · ' + name(el))
+        ensure(fill(el).join() === paper.join(), 'Fondo Input · ' + name(el))
+      } else ensure(ratio(rgb(ink), fill(el)) >= 4.5, name(el) + ' · valore interno sotto 4,5:1')
     }
     if (field) compare(field, [...labels].filter(visible), internal ? el : null)
     if (!forced && el.matches('.checkbox-square input:is(:checked,:indeterminate),.radio-circle input:checked')) {
@@ -219,7 +230,13 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
         muted(icon)
       } else if (el.matches('input,textarea,select,.select-trigger')) checkField(el)
       else if (el.matches('.action-button') && el.closest('.loruni-field')) {
-        if (!forced) ensure(ratio(rgb(css(el).color), fill(el)) >= 4.5, 'Comando interno · ' + name(el))
+        if (!forced) {
+          const field = el.closest('.text-input')?.querySelector(':scope > input:disabled')
+          if (field && mutedInput(field)) {
+            muted(el)
+            all(el, 'svg').forEach(muted)
+          } else ensure(ratio(rgb(css(el).color), fill(el)) >= 4.5, 'Comando interno · ' + name(el))
+        }
       } else {
         // A new transparent action still has to meet the global palette.
         muted(el)
