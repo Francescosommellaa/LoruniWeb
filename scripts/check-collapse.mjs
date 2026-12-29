@@ -36,17 +36,50 @@ function compile(modules) {
 async function motion(page, area, width) {
   const trigger = area.locator('.collapse-trigger')
   const panel = area.locator('.collapse-panel')
+  const arrow = trigger.locator('.floating-chevron')
+  const state = () => arrow.evaluate(icon => {
+    const style = getComputedStyle(icon)
+    const rect = icon.getBoundingClientRect()
+    return {
+      angle: parseFloat(style.rotate) || 0, color: style.color,
+      fill: getComputedStyle(icon.parentElement).backgroundColor,
+      center: [rect.x + rect.width / 2, rect.y + rect.height / 2].map(Math.round),
+    }
+  })
   if (width === 1440) {
-    const fill = () => trigger.evaluate(el => getComputedStyle(el).backgroundColor)
     await page.mouse.move(0, 0)
-    const rest = await fill()
+    await trigger.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const rest = await state()
+    assert.equal(rest.fill, 'rgba(0, 0, 0, 0)')
     await trigger.hover()
-    const hover = await fill()
+    await settle(area)
+    assert.deepEqual(await state(), { ...rest, angle: 18 })
+    await page.mouse.move(0, 0)
+    await settle(area)
+    assert.deepEqual(await state(), rest)
+    await trigger.hover()
+    await settle(area)
     await page.mouse.down()
-    assert.equal(new Set([rest, hover, await fill()]).size, 3)
+    await settle(area)
+    const pressed = await state()
+    assert.notEqual(pressed.color, rest.color)
+    assert.deepEqual(pressed, { ...rest, color: pressed.color })
     await page.mouse.up()
   } else await trigger.tap()
   await settle(area)
+  assert.equal((await state()).angle, 0)
+  assert.equal(await arrow.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).b), 1)
+  if (width === 1440) {
+    await page.mouse.move(0, 0)
+    await trigger.hover()
+    await settle(area)
+    assert.equal((await state()).angle, -18)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.equal((await state()).angle, 0)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await settle(area)
+    assert.equal((await state()).angle, 0)
+  }
   const height = (await panel.boundingBox()).height
   assert.ok(height > 0)
   await area.getByRole('button', { name: 'Chiudi' }).press('Enter')
@@ -78,14 +111,14 @@ async function motion(page, area, width) {
   })
   const [opening, closing, reopening] = frames
   if (width === 320) {
-    assert.deepEqual(frames.map(f => f.mid), [[height, -1, 1], [0, 1, 1], [height, -1, 1]])
+    assert.deepEqual(frames.map(f => f.mid), [[height, 0, 1], [0, 1, 1], [height, 0, 1]])
     assert.ok(frames.every(f => !Object.keys(f.durations).length))
   } else {
     assert.equal(opening.durations['grid-template-rows'], 270)
     assert.equal(opening.durations.transform, 170)
     assert.equal(opening.durations.opacity, 145)
     assert.ok(opening.mid[0] > 0 && opening.mid[0] < height)
-    assert.ok(Math.abs(opening.mid[1]) < 1 && opening.mid[2] > 0 && opening.mid[2] < 1)
+    assert.ok(opening.mid[1] > 0 && opening.mid[1] < 1 && opening.mid[2] > 0 && opening.mid[2] < 1)
     assert.deepEqual(closing.start, opening.mid)
     assert.ok(closing.mid[0] < opening.mid[0] && closing.mid[0] > 0)
     assert.deepEqual(reopening.start, closing.mid)
@@ -119,13 +152,22 @@ async function check(width, height, theme) {
   assert.equal(await guide.locator('h1').allTextContents().then(t => t[0]), 'Collapse')
   await page.evaluate(() => document.fonts.ready)
   await setTheme(page, theme)
+  await guide.evaluate(el => Promise.all(el.getAnimations().filter(a => a.animationName === 'enter').map(a => a.finished)))
   await settle(guide)
   const demo = id => guide.locator('[aria-labelledby="componenti/collapse/' + id + '"] .collapse-demo')
   const triggers = el => el.locator('.collapse-trigger')
   await motion(page, demo('stati'), width)
   const sizes = demo('dimensioni')
   assert.deepEqual(await triggers(sizes).evaluateAll(nodes => nodes.map(n => n.offsetHeight)),
-    width === 1440 ? [32, 40] : [48, 48])
+    width === 1440 ? [32, 80] : [48, 68])
+  assert.deepEqual(await triggers(sizes).evaluateAll(nodes => nodes.map(n => getComputedStyle(n).fontSize)),
+    width === 1440 ? ['14px', '24px'] : ['14px', '20px'])
+  assert.ok(await guide.locator('.loruni-collapse:has(> .collapse-item:only-child)').evaluateAll(nodes =>
+    nodes.length >= 9 && nodes.every(n => [n, n.firstElementChild].every(el =>
+      getComputedStyle(el).borderTopWidth === '0px' && getComputedStyle(el).borderBottomWidth === '0px'))))
+  assert.deepEqual(await demo('multiple').locator('.collapse-item').evaluateAll(nodes =>
+    nodes.map(n => [getComputedStyle(n).borderTopWidth, getComputedStyle(n).borderBottomWidth])),
+    [['1px', '0px'], ['1px', '1px']])
   assert.deepEqual(await sizes.locator('.loruni-button').evaluateAll(nodes => nodes.map(n => n.offsetHeight)),
     width === 1440 ? [40, 40] : [48, 48])
   const expanded = el => triggers(el).evaluateAll(nodes => nodes.map(n => n.ariaExpanded === 'true'))

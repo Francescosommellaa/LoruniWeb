@@ -40,6 +40,8 @@ Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src
 
 La griglia segue l’altezza intrinseca anche se cambia una sezione interna. Durante il gesto limita il disegno al pannello, poi libera il contorno dei controlli. Inverti dal fotogramma corrente. La chiusura rende subito inerte il contenuto. Con movimento ridotto applica lo stato finale anche a metà transizione, senza replay al ripristino.
 
+29 dicembre 2026 · #141. Medium indica destra da chiuso e basso da aperto. Small conserva basso e alto. Come in Switch, al passaggio del mouse il chevron anticipa il gesto di 18° verso la prossima posizione in 140 ms con `ease-in-out`. In uscita e in pressione annulla l’anticipo. Mantieni fermi titolo, icona iniziale e centro della freccia. Nessun anticipo su touch, con movimento ridotto o se disabilitato.
+
 ### Impulso Soft
 
 Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distanza. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
