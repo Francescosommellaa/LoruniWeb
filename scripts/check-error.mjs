@@ -90,7 +90,7 @@ async function check(width, height) {
   await guide.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)))
   const blocks = guide.locator('.component-example')
   assert.deepEqual(await guide.locator('h2').evaluateAll(nodes => nodes.map(n => n.id)),
-    ['base', 'etichetta', 'senza-etichetta', 'dimensioni', 'riferimento', 'guida'].map(id => 'componenti/error/' + id))
+    ['base', 'etichetta', 'senza-etichetta', 'dimensioni', 'card', 'card-azione', 'riferimento', 'guida'].map(id => 'componenti/error/' + id))
   const messages = guide.locator('.loruni-error')
   const demo = blocks.first()
   const status = demo.locator('[aria-live="polite"]')
@@ -102,7 +102,7 @@ async function check(width, height) {
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     const samples = await messages.evaluateAll(inspect)
-    assert.equal(samples.length, 7)
+    assert.equal(samples.length, 9)
     assert.ok(samples.every(s => s.visible && s.contrast >= 4.5), JSON.stringify(samples))
     assert.deepEqual(samples.slice(3, 6).map(s => s.size), [[14, 16], [16, 20], [18, 24]])
     assert.deepEqual(samples[0].size, [16, 20])
@@ -172,7 +172,7 @@ async function check(width, height) {
   await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
   assert.deepEqual(errors, [])
   await page.close()
-  console.log(width, 'px · Error, temi, 5 esempi, contrasto, riprova, riferimento, movimento e codice OK')
+  console.log(width, 'px · Error, temi, 7 esempi, contrasto, riprova, riferimento, movimento e codice OK')
 }
 
 try {
