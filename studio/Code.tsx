@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { ActionButton } from '../src/components/ActionButton'
+import { useSurface } from './theme'
 import './code.css'
 
 // Only decorate the static Studio snippets. Keep unmatched text and whitespace verbatim.
@@ -49,6 +50,7 @@ function highlightCss(source: string) {
 type CodeProps = { title: string, code: string, language?: 'tsx' | 'css' }
 
 export function Code({ title, code, language = 'tsx' }: CodeProps) {
+  const surface = useSurface()
   const file = language === 'css' ? 'design-system.css' : 'src/Esempio.tsx'
   const [result, setResult] = useState<'copied' | 'manual'>()
 
@@ -63,8 +65,8 @@ export function Code({ title, code, language = 'tsx' }: CodeProps) {
           onCopyResult={setResult} aria-label={'Copia codice · ' + title} />
       </div>
       <span className="code-lines" aria-hidden="true">{code.split('\n').map((_, i) => i + 1).join('\n')}</span>
-      <pre className="brace" tabIndex={0} role="region" aria-label={file + ' · ' + title}>
-        <code data-language={language}>{language === 'css' ? highlightCss(code) : highlight(code)}</code>
+      <pre className="brace" data-surface={surface} tabIndex={0} role="region" aria-label={file + ' · ' + title}>
+        <code className="brace-horizontal-content" data-language={language}>{language === 'css' ? highlightCss(code) : highlight(code)}</code>
       </pre>
     </div>
   )

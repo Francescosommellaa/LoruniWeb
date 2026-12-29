@@ -52,6 +52,7 @@
   outline-offset: var(--dimensions-spacing-4);
 }
 .studio-code code {
+  display: block;
   margin: 0;
   font: inherit;
   color: inherit;

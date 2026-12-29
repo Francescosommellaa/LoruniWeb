@@ -25,6 +25,7 @@
   font: var(--font-ui-caption);
 }
 .studio-search {
+  --brace-corner: var(--dimensions-radius-xl);
   padding: 0;
   width: min(40rem, 94vw);
   max-width: none;
@@ -38,7 +39,6 @@
 }
 .studio-search[open] { display: flex; flex-direction: column; }
 .studio-search::backdrop { background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 64%, transparent); }
-html:has(.studio-search[open]) { overflow: hidden; }
 .search-bar {
   flex: none;
   padding: var(--dimensions-spacing-8) var(--dimensions-spacing-8) var(--dimensions-spacing-8) var(--dimensions-spacing-16);
@@ -79,7 +79,23 @@ html:has(.studio-search[open]) { overflow: hidden; }
 @media (forced-colors: active) {
   .search-bar input:focus-visible { outline-color: Highlight; }
 }
-.search-results { overflow: auto; overscroll-behavior: contain; padding: var(--dimensions-spacing-8); }
+.search-results {
+  --brace-corner: 0px var(--dimensions-radius-xl);
+  overscroll-behavior: contain;
+}
+.search-results > div { padding: var(--dimensions-spacing-8); }
+@media (hover: hover) {
+  .search-results > div { padding-right: calc(var(--dimensions-spacing-8) - var(--brace-gutter, 0px)); }
+}
+/* When a fixed search field would leave no room for results, scroll them together. */
+@media (height < 12rem) {
+  .studio-search.brace[open] { display: block; overscroll-behavior: contain; }
+  .studio-search .search-results { overflow: visible; }
+  @media (hover: hover) {
+    .studio-search.brace .search-bar { margin-right: var(--brace-space, 0px); }
+    .studio-search.brace .search-results { --brace-gutter: inherit; }
+  }
+}
 .search-results h2, .search-results p {
   padding: var(--dimensions-spacing-12) var(--dimensions-spacing-16) var(--dimensions-spacing-8);
   font: var(--font-ui-body-s);

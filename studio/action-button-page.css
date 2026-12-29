@@ -9,8 +9,20 @@
 .action-demo .action-bar > button { flex: none; }
 .action-demo .action-drinks {
   width: min(28rem, 94vw);
+  overflow: hidden;
+}
+.action-drinks .brace {
+  --brace-corner: var(--dimensions-radius-xl);
+  overscroll-behavior: contain;
+}
+.action-drinks .brace > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--dimensions-spacing-16);
   padding: var(--dimensions-spacing-16);
+}
+@media (hover: hover) {
+  .action-drinks .brace > div { padding-right: calc(var(--dimensions-spacing-16) - var(--brace-gutter, 0px)); }
 }
 .action-drinks .action-bar { align-items: end; }
 .action-drinks .loruni-field { flex: 1; min-width: 0; }

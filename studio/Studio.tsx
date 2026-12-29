@@ -64,6 +64,7 @@ import '../src/styles/floating-menu.css'
 import { TextareaPage } from './TextareaPage'
 import { confirmationInputGuide } from './DestructiveConfirmationInputPage'
 import { BracePage } from './BracePage'
+import { Brace } from '../src/components/Brace'
 import { CursorPage } from './CursorPage'
 
 const topics = [
@@ -302,10 +303,12 @@ function SiteSwitcher({ surface, preference, change }: ReturnType<typeof useStud
         <div className="floating-menu" id="destinations" data-surface="light" popover="auto" ref={menu} onClick={event => {
           if (event.target instanceof Element && event.target.closest('a[href]')) menu.current?.hidePopover()
         }}>
-          <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
-            Studio <Check aria-hidden="true" />
-          </NavigationLink>
-          <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
+          <Brace nativeFocus label="Destinazioni">
+            <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
+              Studio <Check aria-hidden="true" />
+            </NavigationLink>
+            <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
+          </Brace>
         </div>
       </div>
       <Cursor enabled>
