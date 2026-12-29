@@ -15,7 +15,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
     await page.goto(base + '#componenti/text-input')
     await setTheme(page, surface)
-    const selector = '.input-examples[data-surface="' + surface + '"]'
+    const selector = '.input-guide:has(.example-row[data-surface="' + surface + '"])'
     const area = page.locator(selector)
     const name = area.locator('input[autocomplete="given-name"]')
     const email = area.locator('input[type=email]')

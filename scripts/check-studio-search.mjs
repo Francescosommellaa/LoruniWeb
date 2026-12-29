@@ -26,7 +26,11 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 279)
+      assert.equal(await links.count(), 288)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/input"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/input', ...['dimensioni', 'icone', 'affissi', 'ricerca',
+          'validazione', 'password', 'sola-lettura', 'disabled', 'guida'].map(id => '#componenti/input/' + id)])
+      assert.equal(await panel.locator('a[href="#componenti/text-input"]').count(), 0)
       assert.deepEqual(await panel.locator('a[href^="#componenti/label"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/label', ...['base', 'campo', 'grafia', 'disabled',
           'guida'].map(id => '#componenti/label/' + id)])
