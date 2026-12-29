@@ -24,7 +24,7 @@
     "design:sync": "node scripts/design-system.mjs",
     "design:check": "node scripts/design-system.mjs --check",
     "brand:sync": "node scripts/brand-assets.mjs",
-    "brand:check": "node scripts/brand-assets.mjs --check",
+    "brand:check": "node scripts/brand-assets.mjs --check && node scripts/check-icons.mjs",
     "skills:check": "node scripts/check-skills.mjs && node --test scripts/check-skills.test.mjs"
   },
   "dependencies": {
