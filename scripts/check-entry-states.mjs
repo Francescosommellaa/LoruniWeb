@@ -13,7 +13,6 @@ const groups = {
   'Campi di input': ['Text Input', 'Number Input', 'Textarea', 'Select', 'Combobox', 'MultiSelect',
     'Date Picker', 'Time Picker', 'Checkbox', 'Radio Button', 'Switch', 'Slider', 'RangeSlider', 'File Upload'],
   'Elementi visivi ed effetti': ['Brace', 'Cursor & Smoke Effect'],
-  'Fondamenti correlati': ['Raggi e bordi', 'Ombre', 'Dimensioni'],
 }
 
 async function check(width, height) {
@@ -73,14 +72,25 @@ async function check(width, height) {
     const section = page.locator('article section').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
     assert.deepEqual(await section.getByRole('link').allInnerTexts(), names)
   }
-  assert.ok(await entries.evaluateAll(nodes => new Set(nodes.map(a => a.hash)).size === 23 && nodes.every(a => {
+  assert.equal(await page.locator('article a').count(), 20)
+  assert.ok(await entries.evaluateAll(nodes => new Set(nodes.map(a => a.hash)).size === 20 && nodes.every(a => {
     const rect = a.getBoundingClientRect()
     const icon = a.querySelector('svg')
-    return a.checkVisibility({ opacityProperty: true }) && icon.checkVisibility({ opacityProperty: true }) &&
+    return a.hash.startsWith('#componenti/') && a.checkVisibility({ opacityProperty: true }) && icon.checkVisibility({ opacityProperty: true }) &&
       rect.height === 48 && getComputedStyle(a).borderRadius === '12px' &&
       rect.right - icon.getBoundingClientRect().right === 16 && a.scrollWidth <= a.clientWidth
   })))
   await states(entries)
+  await page.getByRole('link', { name: 'Fondamenti', exact: true }).click()
+  const foundations = page.getByRole('navigation', { name: 'Fondamenti' })
+  for (const [id, name] of [['raggi', 'Raggi e bordi'], ['ombre', 'Ombre'], ['dimensioni', 'Dimensioni']]) {
+    const link = foundations.getByRole('link', { name, exact: true })
+    if (width < 700) await link.tap()
+    else await link.press('Enter')
+    await page.getByRole('heading', { level: 1, name, exact: true }).waitFor()
+    assert.equal(new URL(page.url()).hash, '#fondamenti/' + id)
+    assert.equal(await link.getAttribute('aria-current'), 'page')
+  }
   await open('#fondamenti/spaziature', '.scale > div')
   await states(page.locator('.reader nav a'))
   await open('#fondamenti/tipografia', '.specimen')

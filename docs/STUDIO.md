@@ -20,7 +20,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato l’indice per responsabilità. Azioni e navigazione raccoglie Button, Link, NavigationLink e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Brace e Cursor & Smoke Effect. Fondamenti correlati rimanda a Raggi e bordi, Ombre e Dimensioni, fuori dalla sequenza delle schede.
+Il 29 dicembre 2026 il titolare ha approvato un indice riservato alle 20 schede dei componenti, divise in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Ombre e Dimensioni apri Fondamenti dal menu principale.
 
 In fondo a ogni scheda segui l’ordine dell’indice Componenti anche al cambio di gruppo. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso NavigationLink. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
 
