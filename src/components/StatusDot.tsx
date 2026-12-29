@@ -18,7 +18,7 @@ export type StatusDotProps = {
 function pulseOnEntry(node: HTMLSpanElement | null) {
   if (!node) return
   const [wave] = node.getAnimations()
-  wave?.effect?.updateTiming({ iterations: 2 })
+  wave?.effect?.updateTiming({ iterations: Infinity })
   node.style.animationIterationCount = '0'
 }
 
@@ -30,8 +30,7 @@ export function StatusDot({ state, label = false, decorative = false }: StatusDo
       role={standalone ? 'img' : undefined} aria-label={standalone ? name : undefined}
       title={standalone ? name : undefined} aria-hidden={decorative || undefined}>
       <span className="status-dot-mark" aria-hidden="true">
-        {(state === 'queued' || state === 'building') &&
-          <span key={state} className="status-dot-wave" ref={pulseOnEntry} />}
+        <span key={state} className="status-dot-wave" ref={pulseOnEntry} />
       </span>
       {label && name}
     </span>
