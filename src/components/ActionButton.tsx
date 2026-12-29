@@ -14,7 +14,10 @@ import './ActionButton.css'
 
 type CopyResult = 'copied' | 'manual' | undefined
 type Disclosure = { 'aria-controls': string, expanded: boolean, onExpandedChange: (open: boolean) => void }
+type Dialog = Disclosure & { action: 'dialog', icon: ReactElement }
 type Action =
+  | Dialog
+  | { action: 'command', icon: ReactElement, onAction: () => void }
   | { action: 'dots', items: readonly Command[] }
   | { action: 'back-to-top', atBottom?: boolean, background?: 'light' | 'dark', onReturn: () => void, className?: string }
   | { action: 'copy', text: string, onCopyResult?: (result: CopyResult) => void }
@@ -27,8 +30,10 @@ type Common = Pick<ButtonProps, 'disabled' | 'ref'> & {
 }
 type Surface = Common & Pick<ButtonProps,
   'variant' | 'size' | 'rounded' | 'loading' | 'aria-disabled' | 'aria-describedby'> & { embedded?: false }
-type ChevronProps = Disclosure & { action: 'chevron', direction?: ChevronDirection } &
-  (Surface | (Common & { embedded: true }))
+type ChevronProps = { action: 'chevron', direction?: ChevronDirection } & (
+  | (Disclosure & (Surface | (Common & { embedded: true })))
+  | (Surface & { ref?: never, menu: ReturnType<typeof useActionMenu>['control'] })
+)
 type StepProps = ({ action: 'increment' } | { action: 'decrement' }) & {
   'aria-controls': string
   onStep: (direction: -1 | 1) => void
@@ -45,12 +50,13 @@ type CrossProps =
   | (Surface & { action: 'remove', onRemove: () => void, onCancel?: () => void })
   | (Common & { action: 'remove', embedded: true, className: 'text-input-clear' | 'select-clear', onRemove: () => void })
 type Embedded = Common & { embedded: true } & (
+  | (Dialog & { className?: string, keepFieldFocus?: boolean, shortcut?: { keys: string, hint: string } })
   | ({ action: 'dots', onKeyDown: ButtonProps['onKeyDown'] } & Disclosure)
   | { action: 'left' | 'right', 'aria-controls': string, onStep: (direction: -1 | 1) => void }
 )
 export type ActionButtonProps = (Action & Surface) | ChevronProps | CrossProps | PasswordProps | StepProps | Embedded
 
-function Glyph({ action }: { action: Action['action'] }) {
+function Glyph({ action }: { action: Exclude<Action['action'], 'dialog' | 'command'> }) {
   if (action === 'back-to-top') return <ArrowUp />
   if (action === 'copy') return <Copy />
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
@@ -167,13 +173,23 @@ function CrossAction(props: CrossProps) {
 }
 
 function ChevronAction(props: ChevronProps) {
-  const { expanded, onExpandedChange, direction = 'right', disabled, ref } = props
+  const { direction = 'right', disabled, ref } = props
+  const expanded = 'menu' in props ? props.menu['aria-expanded'] === true : props.expanded
   const blocked = disabled || (!props.embedded && (props.loading || String(props['aria-disabled']) === 'true'))
   const gesture = useChevron(expanded, blocked)
   const control = {
     ...gesture, ref, disabled, className: 'action-button action-chevron',
-    'data-chevron': direction, 'aria-expanded': expanded, 'aria-controls': props['aria-controls'],
-    'aria-label': props['aria-label'], onClick: () => onExpandedChange(!expanded),
+    'data-chevron': direction, 'aria-label': props['aria-label'],
+    ...('menu' in props ? {
+      ...props.menu,
+      onKeyDown: ((event) => {
+        gesture.onKeyDown()
+        props.menu.onKeyDown?.(event)
+      }) satisfies ButtonProps['onKeyDown'],
+    } : {
+      'aria-expanded': expanded, 'aria-controls': props['aria-controls'],
+      onClick: () => props.onExpandedChange(!expanded),
+    }),
   }
   const icon = <Chevron direction={direction} />
   // The text field owns focus, colour and hit area, including its compact size.
@@ -190,10 +206,19 @@ function ChevronAction(props: ChevronProps) {
 // and the calendar handles disabled boundaries and focus transfers.
 function EmbeddedAction(props: Embedded) {
   const { action, ref, disabled } = props
+  const className = action === 'dialog' ? props.className : undefined
   const control = {
-    ref, disabled, className: 'action-button action-' + action,
-    'aria-label': props['aria-label'], 'aria-controls': props['aria-controls'],
+    ref, disabled, className: ['action-button', 'action-' + action, className].filter(Boolean).join(' '),
+    'aria-label': props['aria-label'],
+    'aria-controls': action === 'dialog' && !props.expanded ? undefined : props['aria-controls'],
   }
+  if (action === 'dialog') return <button type="button" {...control}
+    aria-haspopup="dialog" aria-expanded={props.expanded} aria-keyshortcuts={props.shortcut?.keys}
+    onMouseDown={props.keepFieldFocus ? event => event.preventDefault() : undefined}
+    onClick={() => props.onExpandedChange(!props.expanded)}>
+    {props.icon}
+    {props.shortcut && <><span>{props['aria-label']}</span><kbd>{props.shortcut.hint}</kbd></>}
+  </button>
   if (action === 'dots') return <button type="button" {...control} aria-expanded={props.expanded}
     onKeyDown={props.onKeyDown} onClick={() => props.onExpandedChange(!props.expanded)}>
     <span className="button-glyph" aria-hidden="true"><Glyph action="dots" /></span>
@@ -237,6 +262,7 @@ function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
   }, [result, confirmed])
 
   async function activate() {
+    if (props.action === 'command') return props.onAction()
     if (props.action === 'back-to-top') return props.onReturn()
     if (props.action === 'copy') {
       if (pending.current) return
@@ -270,7 +296,8 @@ function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
     <ButtonBody input={{
       className: top ? ['action-button back-to-top', top.className].filter(Boolean).join(' ') : 'action-button action-' + action,
       ...(top && { 'data-bottom': top.atBottom !== false || undefined }),
-      icon: <Glyph action={action} />, iconPosition: 'only',
+      icon: 'icon' in props ? props.icon : <Glyph action={props.action} />, iconPosition: 'only',
+      'aria-haspopup': action === 'dialog' ? 'dialog' : undefined,
       'aria-label': label, 'aria-controls': controls, 'aria-expanded': expanded,
       'aria-disabled': props['aria-disabled'], 'aria-describedby': props['aria-describedby'],
       size: size ?? (top ? 'large' : 'medium'),

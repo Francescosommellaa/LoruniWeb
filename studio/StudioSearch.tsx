@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowRight, Search } from 'lucide-react'
 import { ActionButton } from '../src/components/ActionButton'
 import { NavigationLink } from '../src/components/NavigationLink'
@@ -12,6 +12,7 @@ function normalize(text: string) {
 }
 
 export function StudioSearch({ groups }: { groups: Group[] }) {
+  const panelId = useId()
   const panel = useRef<HTMLDialogElement>(null)
   const field = useRef<HTMLInputElement>(null)
   const results = useRef<HTMLDivElement>(null)
@@ -58,11 +59,10 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
   }, [])
 
   return <>
-    <button className="search-trigger" type="button" aria-label="Cerca" aria-haspopup="dialog"
-      aria-keyshortcuts="Control+k Meta+k" onClick={open}>
-      <Search aria-hidden="true" /><span>Cerca</span><kbd>Ctrl K</kbd>
-    </button>
-    <dialog className="studio-search" ref={panel} aria-label="Cerca nello Studio"
+    <ActionButton action="dialog" embedded className="search-trigger" icon={<Search aria-hidden="true" />}
+      aria-label="Cerca" shortcut={{ keys: 'Control+k Meta+k', hint: 'Ctrl K' }}
+      aria-controls={panelId} expanded={query !== null} onExpandedChange={next => next ? open() : panel.current?.close()} />
+    <dialog className="studio-search" id={panelId} ref={panel} aria-label="Cerca nello Studio"
       onClose={() => { if (!panel.current?.open) setQuery(null) }}
       onClick={event => {
         if (event.target === event.currentTarget) panel.current!.close()

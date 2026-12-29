@@ -210,14 +210,12 @@ export function PickerField(props: FieldProps) {
         <div className="text-input-end">
           {clearable && text && !disabled && <ActionButton action="remove" embedded className="text-input-clear"
             aria-label={'Cancella ' + label} onRemove={() => choose('')} />}
-          <button type="button" aria-label={(open ? 'Chiudi ' : 'Apri ') + popupName + ' ' + label}
-            disabled={disabled} aria-haspopup="dialog" aria-controls={open ? popupId : undefined} aria-expanded={open}
-            onMouseDown={event => event.preventDefault()} onClick={() => {
-              if (open) input.current?.focus({ preventScroll: true })
-              toggle(!open)
-            }}>
-            <Icon aria-hidden="true" />
-          </button>
+          <ActionButton action="dialog" embedded keepFieldFocus icon={<Icon aria-hidden="true" />}
+            aria-label={(open ? 'Chiudi ' : 'Apri ') + popupName + ' ' + label}
+            disabled={disabled} aria-controls={popupId} expanded={open} onExpandedChange={next => {
+              if (!next) input.current?.focus({ preventScroll: true })
+              toggle(next)
+            }} />
         </div>
       </div>}
       {!selectionOnly && name && !disabled && !feedback && <input type="hidden" name={name} value={selected} />}

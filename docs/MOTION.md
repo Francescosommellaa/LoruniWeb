@@ -182,6 +182,8 @@ Nello Studio la spunta conferma la registrazione di una prova locale o la copia 
 
 ### Action Button
 
+29 dicembre 2026 · Nei comandi dei pannelli conserva il disegno durante l’apertura. La lente si avvicina, le lancette ruotano e il calendario si solleva. Le transizioni usano 210 ms e ripartono dal punto visibile. Alla pressione comprimi solo il simbolo. Con movimento ridotto applica subito lo stato finale senza ripetere il gesto. In Split Button conserva il movimento del chevron e quello dei fogli nella copia simulata, senza mostrare la spunta della copia reale.
+
 29 dicembre 2026 · Per i passi numerici riusa la pressione e l’assestamento elastico di Number Input, anche nei comandi autonomi. Al passaggio si estende il tratto verticale del più o quello orizzontale del meno. Al rilascio il più sale, il meno scende e il segno torna al centro. Un solo gesto per pressione prolungata, senza muovere il pulsante. In movimento ridotto il valore cambia senza spostamenti né rimbalzi.
 
 29 dicembre 2026 · L’occhio aperto invita a mostrare la password. Quando il testo diventa visibile le palpebre si incontrano, la pupilla si ritira e compaiono le ciglia. Il gesto inverso riapre lo stesso occhio. Usa il ritmo condiviso di 210 ms con `ease-in-out` e conserva il fotogramma nelle inversioni. Il tipo del campo e il nome accessibile cambiano subito. Con movimento ridotto applica lo stato finale senza replay.
