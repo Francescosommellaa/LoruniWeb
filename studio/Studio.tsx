@@ -30,6 +30,7 @@ import { showMoreGuide } from './ShowMorePage'
 import { misuraGuide } from './MisuraPage'
 import { grigliaGuide } from './GrigliaPage'
 import { destructiveActionModalGuide } from './DestructiveActionModalPage'
+import { modalGuide } from './ModalPage'
 import { foglioGuide } from './FoglioPage'
 import { badgeGuide } from './BadgePage'
 import { statusDotGuide } from './StatusDotPage'
@@ -202,6 +203,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/griglia', title: 'Griglia', guide: grigliaGuide },
   { href: '#componenti/scroller', title: 'Scroller', guide: scrollerGuide },
   { href: '#componenti/separatore', title: 'Separatore', guide: separatoreGuide },
+  { href: '#componenti/modal', title: 'Modal', guide: modalGuide },
   { href: '#componenti/foglio', title: 'Foglio', guide: foglioGuide },
   { href: '#componenti/destructive-action-modal', title: 'Destructive Action Modal', guide: destructiveActionModalGuide },
   { href: '#componenti/skeleton', title: 'Skeleton', guide: skeletonGuide },
