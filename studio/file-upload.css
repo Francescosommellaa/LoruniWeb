@@ -83,7 +83,13 @@
   color: var(--field-secondary);
 }
 .upload-info strong { color: var(--field-ink); font: var(--font-ui-label-m); }
-.upload-info progress { width: 100%; height: var(--dimensions-spacing-8); }
+/* Shaker is the only visible indicator. Keep the native indeterminate progress accessible. */
+.upload-stage progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
 .upload-stage, .upload-actions {
   display: flex;
   align-items: center;

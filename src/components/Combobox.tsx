@@ -7,7 +7,7 @@ import { ActionButton } from './ActionButton'
 import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
 import type { SelectProps } from './Select'
-import { SelectOptions } from './SelectOptions'
+import { SelectIcon, SelectOptions } from './SelectOptions'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import {
   flatten, search,
@@ -196,7 +196,7 @@ export function Combobox({
           onBlur?.(event)
         }} />
       {completion}
-      {icon && <span className="text-input-start" aria-hidden="true">{icon}</span>}
+      <SelectIcon icon={icon} busy={busy} editable />
       <div className="text-input-end">
         {clearable && (selected || text) && !disabled &&
           <ActionButton action="remove" embedded className="text-input-clear" aria-label={'Cancella ' + label}

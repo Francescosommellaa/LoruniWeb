@@ -3,7 +3,7 @@ import { ActionButton } from './ActionButton'
 import { Button } from './Button'
 import type { ComboboxProps } from './Combobox'
 import { Field } from './Field'
-import { SelectOptions } from './SelectOptions'
+import { SelectIcon, SelectOptions } from './SelectOptions'
 import { flatten, search, type ComboboxOption, type ComboboxOptions } from './combobox-search'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import { useAssistedSearch } from './useAssistedSearch'
@@ -228,7 +228,7 @@ export function MultiSelect({
           aria-required={required} aria-invalid={control['aria-invalid']} aria-busy={busy || undefined}
           aria-describedby={[control['aria-describedby'], listId + '-info'].filter(Boolean).join(' ')} />
         {completion}
-        {icon && <span className="text-input-start" aria-hidden="true">{icon}</span>}
+        <SelectIcon icon={icon} busy={busy} editable />
         <div className="text-input-end">
           {count > 0 && <span className="multiselect-count" aria-hidden="true">{count}</span>}
           <ActionButton action="chevron" direction="down" embedded aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
