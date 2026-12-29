@@ -140,6 +140,10 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 29 dicembre 2026 · La modale sale di Spacing 12 mentre appare. Usa il ritmo di Sospesa e Foglio, 270 ms in ingresso e 180 ms al ritorno con `ease-in-out`. Il fondo sfuma nello stesso intervallo. Inverti dalla posizione visibile e lascia al dialogo nativo il focus immediato. Text Input conserva Impulso Soft. Button gestisce Onda, Disabled e Shaker durante l’attesa. Movimento ridotto e colori forzati arrestano la transizione anche sullo sfondo, senza replay.
 
+### Modal
+
+29 dicembre 2026 · Come Sospesa, Modal entra in 270 ms e rientra in 180 ms con `ease-in-out`. Al centro accompagna la dissolvenza con una salita di Spacing 12. Sotto 48 rem parti dal bordo inferiore. Il velo segue l’opacità del dialogo. Il CSS governa entrambi i versi e riparte dal fotogramma visibile. Chiudi subito il dialogo nativo, senza attendere la transizione. Interrompi anche il velo con movimento ridotto o colori forzati. Lascia a Button, Checkbox, Combobox e Toast le rispettive animazioni.
+
 ### Foglio
 
 29 dicembre 2026 · La superficie scorre dal bordo scelto in 270 ms e rientra in 180 ms, con lo stesso ease-in-out di Sospesa. Solo il CSS del dialogo controlla la trasformazione. Inverti dalla posizione visibile e restituisci subito il focus alla chiusura. In movimento ridotto e colori forzati passa allo stato finale senza replay.

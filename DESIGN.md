@@ -140,6 +140,14 @@ Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le cop
 
 Il chiamante controlla apertura, attesa ed esito. Scegli una frase univoca, visibile e su una riga. Mantieni la stessa risorsa durante la conferma. Solo la corrispondenza esatta abilita Invio e il comando primario. Durante l’attesa impedisci modifiche, chiusura e invii ripetuti. Su errore riporta il focus al campo e conserva il valore. Dopo la chiusura restituisci il focus al comando iniziale. La verifica del testo evita errori di selezione. L’applicazione che esegue l’azione resta responsabile dei permessi e dell’esito.
 
+## Modal
+
+29 dicembre 2026 · Apri [Modal](src/components/Modal.tsx) per una decisione breve o un messaggio da leggere prima di proseguire. Per confrontare un dettaglio con la pagina usa Foglio. Tieni separate le conferme distruttive. Usa il dialogo nativo con titolo visibile, materiale Modal, sfondo oscurato e azioni Button. Il corpo scorre fra il titolo e le azioni. Con `inset` isola il dettaglio in Materiale Base. Sotto 48 rem il dialogo si appoggia in basso.
+
+Il focus parte dal titolo. Con `initialFocus` puoi indicare un comando o un campo. Tab resta nel dialogo. Esc chiude prima l’elenco attivo di Combobox. All’uscita con Esc, clic esterno, Chiudi o azione conclusa ripristina subito focus e scorrimento. Le modifiche dipendono solo dalla conferma esplicita.
+
+Su fondo scuro il riempimento del campo coincide con quello del dialogo. Usa il bordo del materiale per distinguerli a riposo. Adatta il pannello allo spazio sopra la tastiera senza contrastare lo zoom. Su schermi stretti o bassi posiziona il Toast in alto per lasciare libere le azioni.
+
 ## Foglio
 
 29 dicembre 2026 · Per mantenere un riferimento visibile accanto alla pagina, usa Foglio con un titolo e un pulsante di apertura. Materiale Modal con Spacing 12 dal bordo, a destra per impostazione iniziale. La variante `edge` aderisce al bordo con angoli retti. Il clic esterno mantiene aperto il foglio. Chiudi con Action Button o Esc e torna al comando iniziale. Sotto 48 rem il dialogo diventa modale per evitare il focus dietro la superficie. Per i contenuti nel flusso preferisci Collapse. Escludi conferme distruttive.

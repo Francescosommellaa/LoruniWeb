@@ -26,7 +26,10 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 231)
+      assert.equal(await links.count(), 243)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/modal"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/modal', ...['base', 'scorrimento', 'singola', 'disabilitate',
+          'riquadro', 'focus', 'campo', 'mobile', 'combobox', 'toast', 'guida'].map(id => '#componenti/modal/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-action-modal"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/destructive-action-modal', ...['irreversibile', 'reversibile',
           'caricamento', 'errore', 'guida'].map(id => '#componenti/destructive-action-modal/' + id)])
