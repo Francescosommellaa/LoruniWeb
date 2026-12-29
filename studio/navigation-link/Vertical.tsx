@@ -1,11 +1,12 @@
 import { NavigationLink } from '../../src/components/NavigationLink'
 
-export function Esempio() {
+export function Esempio({ current = 'Orari' }: { current?: string } = {}) {
   return (
-    <nav aria-label="Azioni e navigazione">
-      <NavigationLink className="index-entry" href="#componenti/button">Button</NavigationLink>
-      <NavigationLink className="index-entry" href="#componenti/link">Link</NavigationLink>
-      <NavigationLink className="index-entry" href="#componenti/navigation-link" aria-current="page">NavigationLink</NavigationLink>
+    <nav aria-label="Menu laterale">
+      {['Carta', 'Eventi', 'Orari'].map(label => (
+        <NavigationLink key={label} className="index-entry" href={'#' + label.toLowerCase()}
+          aria-current={label === current ? 'page' : undefined}>{label}</NavigationLink>
+      ))}
     </nav>
   )
 }

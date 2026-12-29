@@ -13,14 +13,14 @@ import './banner-page.css'
 const sizes = ['small', 'medium', 'large'] as const
 const actions = ['Button', 'NavigationLink', 'Nessuna'].map(label => ({ label, value: label }))
 const initialTitle = 'Luce al tramonto'
-const gradient = { label: 'Vedi gradienti', href: '#fondamenti/gradienti' }
+const program = { label: 'Vedi programma', href: '#programma' }
 
 function Example({ disabled }: { disabled: boolean }) {
   const [moon, setMoon] = useState(false)
   return <>
     <Banner title={initialTitle} icon={moon ? Moon : Sparkles} size="small"
       action={{ label: 'Cambia icona', disabled, onClick: () => setMoon(!moon) }} />
-    <Banner title={initialTitle} size="small" action={{ ...gradient, disabled }} />
+    <Banner title={initialTitle} size="small" action={{ ...program, disabled }} />
   </>
 }
 
@@ -37,7 +37,7 @@ export function BannerPage() {
   const [visible, setVisible] = useState(true)
   const [count, setCount] = useState(0)
   const toggle = useRef<HTMLButtonElement>(null)
-  const action: BannerProps['action'] = kind === 'NavigationLink' ? { ...gradient, disabled }
+  const action: BannerProps['action'] = kind === 'NavigationLink' ? { ...program, disabled }
     : kind === 'Button' ? { label: 'Cambia icona', disabled, onClick() {
       setIcon(true)
       setMoon(!moon)

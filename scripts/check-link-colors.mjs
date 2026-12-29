@@ -1,3 +1,4 @@
+import { simulate } from './demo-actions.mjs'
 import { linkReference } from './link-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
@@ -135,18 +136,38 @@ async function check(width, height) {
       await stroke(link, visited, true)
     }
   }
-  // Both variant destinations were visited above. Check real pixels after returning to the guide.
-  await page.goto(guide)
+  // The isolated page still uses real browser history for the two native variants.
   await setTheme(page, 'light')
   await page.mouse.move(0, 0)
+  const native = page.locator('.native-variants a')
+  assert.equal(await native.count(), 2)
+  for (const [i, variant] of (await native.all()).entries()) {
+    assert.ok(await inkPixels(variant, earth) > 0)
+    await stroke(variant, earth, i === 1)
+  }
+  await page.goto(guide)
   const variants = page.locator('.link-variants a')
   await variants.first().waitFor()
   await page.evaluate(() => document.fonts.ready)
   assert.equal(await variants.count(), 2)
-  for (const [i, variant] of (await variants.all()).entries()) {
-    assert.ok(await inkPixels(variant, earth) > 0)
-    await stroke(variant, earth, i === 1)
+  for (const variant of await variants.all()) {
+    await simulate(variant, a => width === 1440 ? a.click() : a.tap())
   }
+  for (const { dark, visited } of themes) {
+    await setTheme(page, dark ? 'dark' : 'light')
+    await page.mouse.move(0, 0)
+    for (const [i, variant] of (await variants.all()).entries()) {
+      assert.ok(await inkPixels(variant, visited) > 0)
+      await stroke(variant, visited, i === 1)
+    }
+  }
+  await page.goto(guide + '/icone')
+  assert.ok(await inkPixels(variants.first(), earthOnDark) > 0)
+  await page.locator('header nav a[href="#componenti"]').click()
+  await page.waitForURL('**/#componenti')
+  await page.goBack()
+  await variants.first().waitFor()
+  assert.equal(await inkPixels(variants.first(), earthOnDark), 0)
   assert.deepEqual(errors, [])
   console.log(width, 'Link · colori, linee, icone, entrambi i fondi e cronologia OK')
 }

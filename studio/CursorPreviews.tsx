@@ -47,11 +47,11 @@ export function CursorPreviews() {
       <Example kind="image" label="Immagine" description="Due angoli incorniciano il dettaglio.">
         <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />
       </Example>
-      <Example kind="card" label="Card" description="La freccia indica che puoi aprire la scheda.">
-        <NavigationLink scia="plain" data-card="" href="#componenti/button" icon={ArrowUpRight}>Pulsanti</NavigationLink>
+      <Example kind="card" label="Card" description="La freccia indica una scheda di esempio.">
+        <NavigationLink scia="plain" data-card="" href="#aurora" icon={ArrowUpRight}>Aurora</NavigationLink>
       </Example>
       <Example kind="link" label="Link" description="La catena segnala un collegamento.">
-        <NavigationLink href="#componenti/link" scia="underlined">Scopri Link</NavigationLink>
+        <NavigationLink href="#ricetta" scia="underlined">Vedi ricetta</NavigationLink>
       </Example>
       <Example kind="drag" label="Trascinamento" description="Quando vedi le frecce, trascina la presa.">
         <div className="preview-slider">

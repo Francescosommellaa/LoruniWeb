@@ -83,7 +83,7 @@ async function check(width, height) {
       if (i === 0 || i === 4) {
         assert.equal(await links.locator('svg').count(), 0)
         assert.equal(await links.locator('.scia[data-underlined]').count(), 1)
-        assert.deepEqual(await links.allInnerTexts(), ['Font CSS', 'Dimensioni CSS'])
+        assert.deepEqual(await links.allInnerTexts(), ['Menu', 'Ricette'])
         assert.doesNotMatch(code, /icon=| inline|target=|lucide-react/)
         assert.equal(code.match(/ underlined/g)?.length, 1)
       }

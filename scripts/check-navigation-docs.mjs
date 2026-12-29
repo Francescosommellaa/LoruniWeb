@@ -1,3 +1,4 @@
+import { simulate } from './demo-actions.mjs'
 import { setTheme } from './studio-theme.mjs'
 import { codePanel, codeToggle, expectCode } from './studio-code-panel.mjs'
 import assert from 'node:assert/strict'
@@ -64,12 +65,12 @@ async function check(width, height) {
   const routes = links => links.evaluateAll(nodes => nodes.map(a => [a.rel, a.hash]))
   assert.deepEqual(await routes(page.locator('article + .component-pages a')),
     [['prev', '#componenti/link'], ['next', '#componenti/breadcrumbs']])
-  assert.deepEqual(await routes(directions), [['prev', '#componenti/banner'], ['next', '#componenti/brace']])
-  const checkCurrent = async () => {
+  assert.deepEqual(await routes(directions), [['prev', '#alba'], ['next', '#tramonto']])
+  const checkCurrent = async (item = '#orari') => {
     assert.equal(await guide.locator('[aria-current]').count(), 2)
-    assert.equal(await guide.locator('.navigation-preview nav [aria-current=page]').getAttribute('href'), '#componenti/navigation-link')
-    assert.equal(await bar.locator('[aria-current=page]').getAttribute('href'), '#componenti')
-    assert.deepEqual(await bar.locator('a').allInnerTexts(), ['Panoramica', 'Fondamenti', 'Componenti'])
+    assert.equal(await guide.locator('.navigation-preview nav [aria-current=page]').getAttribute('href'), '#orari')
+    assert.equal(await bar.locator('[aria-current=page]').getAttribute('href'), item)
+    assert.deepEqual(await bar.locator('a').allInnerTexts(), ['Carta', 'Eventi', 'Orari'])
     assert.ok(await bar.evaluate(nav => {
       const current = nav.querySelector('[aria-current]').getBoundingClientRect()
       const line = nav.querySelector('.indicator')
@@ -112,7 +113,7 @@ async function check(width, height) {
         assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.dataset.size)), i === 3 ? sizes.concat(sizes) : sizes)
         for (const [index, item] of (await links.all()).entries()) {
           if (i === 2) {
-            assert.equal(await item.getAttribute('aria-label'), 'Panoramica')
+            assert.equal(await item.getAttribute('aria-label'), 'Inizio')
             assert.ok(await item.evaluate(a => a.offsetHeight === a.offsetWidth && !a.innerText && !!a.querySelector('svg')))
           }
           if (i === 3) {
@@ -180,19 +181,26 @@ async function check(width, height) {
       await page.mouse.move(point.x, point.y)
       await page.waitForTimeout(720)
       assert.equal((await arrow.boundingBox()).x - start.x, index ? 4 : -4)
-      await page.mouse.click(point.x, point.y)
-    } else await page.touchscreen.tap(point.x, point.y)
-    await page.waitForURL('**/#componenti/' + (index ? 'brace' : 'banner'))
+      await simulate(link, () => page.mouse.click(point.x, point.y))
+    } else await simulate(link, () => page.touchscreen.tap(point.x, point.y))
     await page.mouse.move(0, 0)
+    await checkCurrent()
+  }
+  for (const hash of ['#carta', '#eventi', '#orari']) {
+    await simulate(bar.locator('[href="' + hash + '"]'), a => touch ? a.tap() : a.click())
+    await bar.locator('.indicator').evaluate(line => Promise.all(line.getAnimations().map(a => a.finished)))
+    await checkCurrent(hash)
+    assert.equal(await page.locator('header nav [aria-current]').getAttribute('href'), '#componenti')
+  }
+  for (const [selector, destination] of [['.component-pages [rel=prev]', 'componenti/link'],
+    ['.component-pages [rel=next]', 'componenti/breadcrumbs'], ['header nav [href="#componenti"]', 'componenti']]) {
+    await page.locator(selector).click()
+    await page.waitForURL('**/#' + destination)
     await page.goBack()
     await guide.waitFor()
     await checkRestoration()
     await checkCurrent()
   }
-  await bar.locator('[href="#componenti"]').click()
-  await page.waitForURL('**/#componenti')
-  await page.goBack()
-  await guide.waitFor()
   await page.evaluate(() => { window.deny = true })
   const first = codeToggle(examples.first())
   await first.press('Space')

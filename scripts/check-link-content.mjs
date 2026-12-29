@@ -1,3 +1,4 @@
+import { paint, ratio } from './disabled-contrast.mjs'
 import { linkReference } from './link-reference.mjs'
 // Run after the Studio build. Use only internal demo targets.
 import assert from 'node:assert/strict'
@@ -8,7 +9,17 @@ const studio = await preview({
   root: 'studio', preview: { host: '127.0.0.1', port: 4281, strictPort: true }, logLevel: 'error',
 })
 
+async function checkContrast(node) {
+  const { ink, fill } = await paint(node)
+  const contrast = ratio(ink, fill)
+  assert.ok(contrast >= 4.5, 'Contrasto Link ' + contrast + ' per ' + ink + ' su ' + fill)
+}
+
 try {
+  const probe = await freshPage()
+  // 119 on white is just below 4.5. Exercise the same decimal syntax as color-mix.
+  await probe.setContent('<span style="color:color(srgb .466667 .466667 .466667);background:white">Prova</span>')
+  await assert.rejects(checkContrast(probe.locator('span')), /Contrasto Link 4\.47/)
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
     const page = await freshPage({ viewport: { width, height }, hasTouch: width < 700 })
     await page.goto('http://127.0.0.1:4281/#componenti/link')
@@ -16,17 +27,9 @@ try {
     const url = page.url()
     await linkReference(page)
     const examples = page.locator('.link-preview a')
-    const contrasts = await page.locator('.link-states a').evaluateAll(nodes => {
-      const luminance = color => color.match(/\d+/g).slice(0, 3).reduce((sum, component, i) => {
-        const c = Number(component) / 255
-        return sum + [0.2126, 0.7152, 0.0722][i] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-      }, 0)
-      return nodes.map(el => {
-        const style = getComputedStyle(el)
-        return (luminance(style.backgroundColor) + 0.05) / (luminance(style.color) + 0.05)
-      })
-    })
-    assert.ok(contrasts.length === 5 && contrasts.every(ratio => ratio >= 4.5))
+    const states = page.locator('.link-states a')
+    assert.equal(await states.count(), 5)
+    for (const link of await states.all()) await checkContrast(link)
     assert.equal(await examples.count(), 3)
     const first = examples.first()
     const plain = examples.nth(1)

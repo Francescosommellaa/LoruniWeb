@@ -14,6 +14,7 @@ import { SectionNav } from './navigation-link/SectionNav'
 import { BreadcrumbsPage } from './BreadcrumbsPage'
 import { BackToTopPage } from './BackToTopPage'
 import { StudioSearch } from './StudioSearch'
+import { demoActions } from './demo-actions'
 import { ComponentDocumentation } from './ComponentDocumentation'
 import { guideSections, type ComponentPage } from './component-guide'
 import { buttonGuide } from './ButtonPage'
@@ -180,7 +181,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
     pages: [
       { href: '#componenti/button', title: 'Button', guide: buttonGuide },
       { href: '#componenti/link', title: 'Link', guide: linkGuide },
-      { href: '#componenti/navigation-link', title: 'NavigationLink', guide: navigationGuide(sections, visualPages, prepare) },
+      { href: '#componenti/navigation-link', title: 'NavigationLink', guide: navigationGuide },
       { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
       { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
     ],
@@ -325,7 +326,7 @@ export function Studio() {
           <SiteSwitcher {...theme} />
           <SectionNav section={section} sections={sections} label="Design System" prepare={prepare} />
         </header>
-        <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
+        <main {...(component && demoActions)} id="contenuto" tabIndex={-1} aria-labelledby="titolo">
           {section === 'Fondamenti' ? <Foundations topic={topic} />
             : component ? <ComponentDocumentation key={component.href} current={component} catalog={componentPages} prepare={prepare} />
             : section === 'Componenti' ? <Components /> : <Overview />}

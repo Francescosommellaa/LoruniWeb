@@ -4,8 +4,8 @@ import { Link } from '../../src/components/Link'
 export function Esempio() {
   return (
     <>
-      <Link href="https://www.w3.org/TR/css-text-3/" rel="noreferrer" icon={ArrowRight} iconPosition="start">Testo CSS</Link>
-      <Link href="https://www.w3.org/TR/css-color-4/" rel="noreferrer" icon={ArrowRight}>Colori CSS</Link>
+      <Link href="https://example.invalid/lista" rel="noreferrer" icon={ArrowRight} iconPosition="start">Lista</Link>
+      <Link href="https://example.invalid/ricetta" rel="noreferrer" icon={ArrowRight}>Ricetta</Link>
     </>
   )
 }

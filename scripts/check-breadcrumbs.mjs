@@ -1,3 +1,4 @@
+import { simulate } from './demo-actions.mjs'
 // Run after pnpm studio:deploy with the local Playwright path.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -41,17 +42,17 @@ async function check(width, height) {
   })
   const trails = page.locator('article nav')
   const demo = trails.first()
-  const home = demo.getByRole('link', { name: 'Panoramica' })
-  const link = demo.getByRole('link', { name: 'Componenti' })
+  const home = demo.getByRole('link', { name: 'Inizio' })
+  const link = demo.getByRole('link', { name: 'Cocktail' })
   const current = demo.locator('[aria-current=page]')
   assert.ok(await home.locator('svg').isVisible())
   assert.ok(await home.evaluate(a => {
     const label = a.querySelector('.breadcrumb-label')
     return getComputedStyle(label).clipPath === 'inset(50%)' && a.clientWidth === 48
-  }), 'Panoramica mantiene la sola icona')
-  assert.equal(await link.getAttribute('href'), '#componenti')
+  }), 'Inizio mantiene la sola icona')
+  assert.equal(await link.getAttribute('href'), '#cocktail')
   assert.equal(await demo.locator('.lucide-chevron-right[aria-hidden=true]:visible').count(), 2)
-  assert.equal(await current.innerText(), 'Breadcrumbs')
+  assert.equal(await current.innerText(), 'Aurora')
   assert.ok(await current.evaluate(el => el.tabIndex < 0 && !el.closest('a,button') &&
     getComputedStyle(el).color === 'rgb(109, 109, 111)' && !el.getAnimations({ subtree: true }).length))
   assert.equal(await trails.locator(':is(a,button) :is(a,button,input,[tabindex])').count(), 0)
@@ -94,7 +95,7 @@ async function check(width, height) {
   const menu = page.locator('article ol[aria-label="Livelli intermedi"]:visible')
   const items = menu.getByRole('link')
   assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
-  assert.deepEqual(await items.allInnerTexts(), ['Fondamenti', 'Colori'])
+  assert.deepEqual(await items.allInnerTexts(), ['Menu', 'Analcolici'])
   assert.ok(await items.first().evaluate(el => el.matches(':focus') && el.checkVisibility()))
   await page.keyboard.press('ArrowDown')
   assert.ok(await items.last().evaluate(el => el.matches(':focus')))
@@ -108,12 +109,12 @@ async function check(width, height) {
   assert.equal(await menu.count(), 0)
   if (touch) {
     await trigger.tap()
-    await items.last().tap()
+    await simulate(items.last(), a => a.tap())
   } else {
     await trigger.click()
-    await items.last().press('Enter')
+    await simulate(items.last(), a => a.press('Enter'))
   }
-  await page.waitForURL('**/#fondamenti/colori')
+  assert.equal(await current.textContent(), long)
   assert.deepEqual(errors, [])
   await page.close()
   console.log(width, 'px · Breadcrumbs, stati, troncamento e menu OK')

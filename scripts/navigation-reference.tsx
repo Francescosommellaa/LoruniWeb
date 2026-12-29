@@ -1,3 +1,7 @@
+import { Banner } from '../src/components/Banner'
+import { Breadcrumbs } from '../src/components/Breadcrumbs'
+import { PageDirections } from '../studio/navigation-link/PageDirections'
+import { SectionNav } from '../studio/navigation-link/SectionNav'
 import { createRoot } from 'react-dom/client'
 import { Switch } from '../src/components/Switch'
 import { StudioSurface, useStudioTheme } from '../studio/theme'
@@ -61,6 +65,20 @@ export function Reference() {
               </>}
             </DisabledComparison>
           </article>
+          <section className="native-navigation">
+            <Banner title="Luce al tramonto" size="small" action={{ label: 'Vedi gradienti', href: '#fondamenti/gradienti' }} />
+            <Breadcrumbs label="Percorso compresso" maxItems={2} items={[
+              { label: 'Panoramica', href: '#panoramica' }, { label: 'Fondamenti', href: '#fondamenti' },
+              { label: 'Colori', href: '#fondamenti/colori' }, { label: 'Neutri' },
+            ]} />
+            <NavigationLink scia="plain" data-card="" href="#componenti/button">Pulsanti</NavigationLink>
+            <NavigationLink scia="underlined" href="#componenti/link">Scopri Link</NavigationLink>
+            <SectionNav sections={['Panoramica', 'Fondamenti', 'Componenti']} section="Componenti" label="Sezioni" />
+            <PageDirections current="#componenti/collapse" label="Direzioni" catalog={[
+              { title: 'Banner', href: '#componenti/banner' }, { title: 'Collapse', href: '#componenti/collapse' },
+              { title: 'Brace', href: '#componenti/brace' },
+            ]} />
+          </section>
         </main>
       </div>
     </StudioSurface.Provider>
