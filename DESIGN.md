@@ -6,7 +6,7 @@
 
 ## Tema dello Studio
 
-29 dicembre 2026 · Su richiesta del titolare, lo Switch a tre posizioni accanto a Studio cambia l’intera interfaccia. Sistema segue il dispositivo ed è la scelta iniziale. Chiaro e Scuro restano memorizzati nello stesso browser anche dopo la ricarica. Selezionare Sistema cancella la preferenza manuale, anche quando il fondo resta uguale. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Confronta Disponibile e Disabled insieme, prima in un tema e poi nell’altro. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni, illustrazioni e superficie del Banner mantengono i colori che illustrano.
+29 dicembre 2026 · Su richiesta del titolare, lo Switch a tre posizioni accanto a Studio cambia l’intera interfaccia. Sistema segue il dispositivo ed è la scelta iniziale. Chiaro e Scuro restano memorizzati nello stesso browser anche dopo la ricarica. Selezionare Sistema cancella la preferenza manuale, anche quando il fondo resta uguale. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Verifica [Disabled](#disabled) in entrambi i temi. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni, illustrazioni e superficie del Banner mantengono i colori che illustrano.
 
 Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per il sito. Il contratto riguarda la base grafica della home corrente, delle informative, del consenso e di `/logo/`. Contenuti e pubblicazione restano separati.
 
@@ -44,19 +44,22 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 ### Disabled
 
-28 dicembre 2026 · Il titolare ha scelto l’attenuazione selettiva. La regola sostituisce il fondo pieno obbligatorio. In Studio mostra per ogni controllo la stessa configurazione iniziale disponibile e Disabled su chiaro e scuro, con lo stesso testo, valore, scelta, icone e dimensioni. Includi combinazioni parziali, estremi e comandi interni. Dal 29 dicembre 2026 la regola include ogni variante di Link e NavigationLink.
+29 dicembre 2026 · #247. Il titolare ha esteso a tutto il design system la regola di Fieldset. Vale anche per i nuovi componenti e per le singole opzioni di un gruppo. Usa l’attenuazione selettiva definita in [disabled.css](src/styles/disabled.css).
+
+- Per testi esterni disabilitati, legende, etichette, descrizioni, suggerimenti, valori e contatori esterni usa `--disabled-label`, che segue [Link Disabled](#link) sulla superficie locale. Su chiaro usa Border Subtle (#BDBDBE), su scuro Text Secondary (#454548), con colori forzati GrayText. Per questi testi verifica la tinta esatta e almeno 3 a 1 rispetto al testo attivo corrispondente. Il contrasto sul fondo scende sotto 4,5 a 1. Conserva almeno 4,5 a 1 per il testo attivo. Se è bloccata una sola voce, mantieni leggibili e attivi titolo del gruppo e altre voci.
+- Nello Studio mostra soltanto gli esempi bloccati nella sezione Disabilitato. Usa le demo disponibili già presenti nella scheda per il confronto. Riserva alle prove isolate le copie attive, le coppie a parità di contenuto e i controlli usati solo per riattivare un esempio. Verifica valori, selezioni, icone, misure e passaggi di stato su entrambi i fondi. Mantieni le funzioni reali degli esempi di selezione parziale.
 
 - Usa i ruoli di `src/styles/disabled.css` derivati dai token Figma. Attenua etichetta, suggerimenti, valori, contatori, icone e bordi esistenti. Riduci il contrasto dei riempimenti che già esistono, togli il rilievo delle ombre. Conserva segni, selezioni, posizioni, geometria e contenuti. Niente sfondi dedicati, opacità d’insieme, lucchetti, simboli aggiunti, veli, trame o sfocature.
 - Ghost e Outline restano trasparenti, solo Outline conserva il bordo. I comandi interni trasparenti e le voci nei menu flottanti mantengono il fondo sottostante. Se è indisponibile una sola azione, come un passo al limite, attenua solo quel comando. Mantieni le azioni ancora ammesse.
 - Preferisci disabled nativo, fuori da Tab e dai dati del modulo. Per aria-disabled impedisci l’azione anche da tastiera e conserva il focus visibile quando previsto. Nessuna risposta a passaggio, pressione, trascinamento, ripetizione o rilascio, anche al cambio di stato durante il gesto. Conserva Cursor Disabled, il fallback nativo e i colori di sistema in colori forzati.
 - Read-only conserva focus, selezione e copia. Loading comunica l’attesa e mantiene il comportamento di focus del componente. Conferma, errore, selezione e stato vuoto restano distinguibili. Preserva stile, animazioni e interazioni degli stati disponibili.
 
-29 dicembre 2026 · #143. Per le azioni disabilitate il titolare ha scelto di privilegiare la distinzione dal comando disponibile. Verifica le tinte esatte al posto del minimo di 4,5 a 1 sul fondo per questi soli stati di Button, Link, NavigationLink e Collapse e per le singole icone bloccate dello [Switch a tre scelte](#switch-scatto). Dal 29 dicembre la stessa eccezione vale per i testi disabilitati di [Fieldset](#fieldset). Applica la regola del fondo locale anche nei componenti che li includono, come Banner.
+29 dicembre 2026 · #143. Per le azioni disabilitate il titolare ha scelto di privilegiare la distinzione dal comando disponibile. Verifica le tinte esatte al posto del minimo di 4,5 a 1 sul fondo per questi soli stati di Button, Link, NavigationLink e Collapse e per le singole icone bloccate dello [Switch a tre scelte](#switch-scatto). Applica la regola del fondo locale anche nei componenti che li includono, come Banner.
 
 - Azioni trasparenti · Usa [Link Disabled](#link) su testo, icone, eventuale linea e bordo Outline. Mantieni almeno 3 a 1 fra testo disponibile e disabilitato. Verifica la trasparenza e l’assenza del bordo su Ghost.
 - Azioni piene · Primary usa Vermilion 100 sul fondo e una miscela sRGB di Earth 200 al 40% e Neutral 400 al 60% per testo e icone. Secondary usa Neutral 400 sul fondo e Neutral 500 al 75% con Neutral 600 al 25% per testo e icone. Mantieni almeno 1,25 a 1 tra i riempimenti disponibili e attenuati.
 
-Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Per gli altri controlli mantieni almeno 4,5 a 1 per testo e segni sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch e slider valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
+Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Per i contenuti interni dei campi e i segni mantieni almeno 4,5 a 1 sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch e slider valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
 
 ## Materiali
 
@@ -343,7 +346,7 @@ Il titolare ha chiesto un comando minimale. Centra Label S e Chevron S tra due S
 
 ## Fieldset
 
-29 dicembre 2026 · #220. Il titolare estende [Link Disabled](#link) ai testi di Fieldset. Usa `--link-disabled` sul fondo locale per legenda, descrizione, nota, etichette e suggerimenti disabilitati. Verifica Border Subtle (#BDBDBE) su chiaro, Text Secondary (#454548) su scuro e GrayText in colori forzati. Per questi testi bloccati vale la tinta esatta in luogo del minimo di 4,5 a 1 sul fondo. Mantieni almeno 3 a 1 fra legenda disponibile e disabilitata. Conserva segni, riempimenti, messaggi di stato e tinte di Primary e Secondary. Un’opzione disabilitata da sola non attenua il gruppo.
+29 dicembre 2026 · #220. Il titolare estende [Link Disabled](#link) ai testi di Fieldset. Usa `--disabled-label`, collegato a `--link-disabled` sul fondo locale, per legenda, descrizione, nota, etichette e suggerimenti disabilitati. Verifica Border Subtle (#BDBDBE) su chiaro, Text Secondary (#454548) su scuro e GrayText in colori forzati. Per questi testi bloccati vale la tinta esatta in luogo del minimo di 4,5 a 1 sul fondo. Mantieni almeno 3 a 1 fra legenda disponibile e disabilitata. Conserva segni, riempimenti, messaggi di stato e tinte di Primary e Secondary. Un’opzione disabilitata da sola non attenua il gruppo.
 
 29 dicembre 2026 · [Fieldset](src/components/Fieldset.tsx) raccoglie controlli correlati su Materiale Medium. Usa una legenda visibile o un nome accessibile se il contesto identifica già il gruppo. Descrizione, messaggio e nota sono associati al gruppo. Errore e avviso combinano testo, icona e colore di stato. Mostra il piè di pagina solo con una nota o azioni. Permetti al testo e ai comandi di andare a capo.
 
@@ -514,7 +517,7 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 
 - Assegna un nome al gruppo con `label`. Ogni elemento di `options` richiede un `value` univoco, `label` e `description`. Usa `name` distinti tra gruppi nello stesso modulo. `surface` segue il fondo locale.
 - La scelta singola usa RadioGroup e una stringa. Con `multiple` usa Checkbox e un elenco di stringhe. Imposta `defaultValue` per il valore iniziale o gestisci `value` e `onValueChange` insieme. In modalità controllata il chiamante gestisce anche il reset.
-- `disabled` vale per il gruppo o per la singola opzione. Spiega il motivo vicino alle scelte. Conserva selezione e geometria. Le opzioni bloccate restano fuori da Tab e dai dati del modulo. Il segno nativo distingue la selezione anche senza il colore del bordo.
+- `disabled` vale per il gruppo o per la singola opzione. Spiega il motivo vicino alle scelte. Conserva selezione e geometria. Le opzioni bloccate restano fuori da Tab e dai dati del modulo. Il segno nativo distingue la selezione anche senza il colore del bordo. Per testi e confronto nello Studio segui la [regola generale Disabled](#disabled).
 
 ## Switch Scatto
 
@@ -528,7 +531,7 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 | large | 56 × 32 px | 24 px | 56 px |
 
 - Dimensioni alla base di 16 px. Centra il cursore sulla semicirconferenza di arrivo. La riga cliccabile ha un minimo Touch sui puntatori grossolani. `labelPosition` posiziona il testo prima (`start`) o dopo (`end`, predefinito) la capsula. `surface` sceglie light o dark.
-- Disabled, variante B approvata il 28 dicembre 2026. Fondo, bordo e tratto hanno lo stesso colore. Dal 29 dicembre 2026 sul chiaro usa per Switch la miscela di neutri 400/500 (#A9A9AB) per il fondo e 800/950 (#3B3B3E) per il cursore, con etichetta 600. Sullo scuro usa la coppia inversa della traccia (miscela 800/600 e 400/300), con etichetta 500. Il rapporto tra il fondo bloccato e ciascuno dei due stati disponibili deve raggiungere almeno 1,60 sul chiaro e 2,30 sullo scuro. Almeno 4,5 per etichetta, cursore e tratto. Niente ombra o risposta alla pressione.
+- Disabled, variante B approvata il 28 dicembre 2026. Fondo, bordo e tratto hanno lo stesso colore. Dal 29 dicembre 2026 sul chiaro usa per Switch la miscela di neutri 400/500 (#A9A9AB) per il fondo e 800/950 (#3B3B3E) per il cursore. Sullo scuro usa la coppia inversa della traccia (miscela 800/600 e 400/300). Per le etichette applica la [regola generale Disabled](#disabled). Il rapporto tra il fondo bloccato e ciascuno dei due stati disponibili deve raggiungere almeno 1,60 sul chiaro e 2,30 sullo scuro. Almeno 4,5 per cursore e tratto. Niente ombra o risposta alla pressione.
 - Se una o due delle tre scelte sono bloccate, applica solo alle loro icone `--link-disabled` (Border Subtle sul chiaro, Text Secondary sullo scuro). Mantieni il fondo continuo e un solo cursore. Verifica almeno 3 a 1 tra la stessa icona disponibile a riposo e bloccata, misurando il colore effettivo dopo la fusione sullo scuro. In colori forzati usa GrayText.
 - Usa `checked` con `onCheckedChange(boolean)` oppure `defaultChecked`. Il chiamante ripristina il valore controllato al reset. Tab porta il focus e Spazio cambia la scelta. Dal 29 dicembre 2026 la capsula di default è senza testo visibile. Assegna un nome stabile con `aria-label`. Passa `label` per mostrare esplicitamente il testo. `description` si aggiunge ad aria-describedby.
 - `id`, `name`, `value`, `form`, `disabled`, `required`, ref ed eventi raggiungono il controllo nativo. Solo On abilitato entra nel modulo. Due soli valori, senza stato parziale, di errore o di caricamento dedicato.
@@ -562,7 +565,7 @@ Usa `value` con `onValueChange` oppure `defaultValue`. `onValueCommit` conferma 
 
 `value`, `defaultValue`, `onValueChange` e `onValueCommit` usano una coppia di numeri. Il modulo contiene due valori con lo stesso `name`, leggibili con `FormData.getAll`. Ogni estremo ha nome accessibile, limiti aggiornati, descrizione e valore formattato. Il primo usa `id`, il secondo aggiunge `-max`.
 
-Per **entrambi gli slider** in Disabled conserva la palette condivisa del 28 dicembre (neutri 400 e 800 sul chiaro, coppia inversa sullo scuro). La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, attenua testo e valore. Niente ombre o risposta alla pressione. Confronta nel primo gruppo di esempi a parità di posizione su entrambi i fondi.
+Per **entrambi gli slider** in Disabled conserva la palette condivisa del 28 dicembre (neutri 400 e 800 sul chiaro, coppia inversa sullo scuro). La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, applica a etichetta e valore esterno la [regola generale Disabled](#disabled). Niente ombre o risposta alla pressione. Confronta nelle prove isolate a parità di posizione su entrambi i fondi.
 
 ## File Upload
 

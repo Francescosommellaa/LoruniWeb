@@ -4,6 +4,7 @@ import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { paint, ratio } from './disabled-contrast.mjs'
 import { codeToggle, expectCode } from './studio-code-panel.mjs'
+import { disabledReference, checkDisabledText, checkGrayText } from './disabled-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -46,8 +47,14 @@ async function check(width, height, theme) {
   const group = i => blocks.nth(i).locator('fieldset')
   const single = group(0)
   const multi = group(1)
-  const partial = group(2)
+  const option = group(2)
   const locked = group(3)
+  assert.deepEqual(await option.locator('input').evaluateAll(nodes => nodes.map(n => n.value)), ['spezie'])
+  assert.deepEqual(await locked.locator('input').evaluateAll(nodes => nodes.map(n => n.value)), ['fresco', 'intenso'])
+  for (const i of [2, 3]) {
+    assert.equal(await blocks.nth(i).locator('input:enabled').count(), 0)
+    assert.equal(await blocks.nth(i).locator('input:disabled').count(), i - 1)
+  }
   assert.equal(await single.getByRole('radio').count(), 2)
   assert.equal(await multi.getByRole('checkbox').count(), 3)
   assert.ok(await guide.evaluate((el, theme) => document.documentElement.scrollWidth <= innerWidth &&
@@ -58,10 +65,52 @@ async function check(width, height, theme) {
         return card.offsetHeight >= 48 && card.scrollWidth <= card.clientWidth && hint.innerText &&
           [input, input.labels[0], hint].every(e => e.checkVisibility({ opacityProperty: true }) && e.offsetWidth > 0)
       })), theme))
-  for (const text of await guide.locator('fieldset :is(.field-label, .field-hint, legend)').all()) {
-    const { ink, fill } = await paint(text)
-    assert.ok(ratio(ink, fill) >= 4.5, theme + ' · contrasto ' + await text.innerText())
+  const textParts = '.field-label, .field-hint'
+  const card = (group, index) => group.locator('.elastic-choice').nth(index)
+  async function checkText(active, muted) {
+    for (const text of await active.locator('legend, ' + textParts).all()) {
+      const { ink, fill } = await paint(text)
+      assert.ok(ratio(ink, fill) >= 4.5, theme + ' · contrasto ' + await text.innerText())
+    }
+    const legend = muted.locator('legend')
+    if (await muted.isDisabled()) await checkDisabledText(legend, active.locator('legend'), theme)
+    else {
+      const { ink, fill } = await paint(legend)
+      assert.ok(ratio(ink, fill) >= 4.5)
+      assert.deepEqual(ink, (await paint(active.locator('legend'))).ink)
+    }
+    for (const tile of await muted.locator('.elastic-choice').all()) {
+      const input = tile.locator('input')
+      const twin = active.locator('.elastic-choice').filter({ has: active.page().locator('input[value="' + await input.inputValue() + '"]') })
+      for (const part of ['.field-label', '.field-hint']) {
+        const label = tile.locator(part)
+        assert.equal(await label.innerText(), await twin.locator(part).innerText())
+        if (await input.isDisabled()) await checkDisabledText(label, twin.locator(part), theme)
+        else assert.deepEqual(await paint(label), await paint(twin.locator(part)))
+      }
+    }
   }
+  await checkText(multi, option)
+  await checkText(single, locked)
+
+  const lab = await disabledReference(page, theme, errors)
+  const partial = lab.locator('.loruni-choicebox').first()
+  const editable = lab.locator('.loruni-choicebox').last()
+  assert.equal(await partial.locator('input:disabled').count(), 1)
+  for (const field of [partial, editable]) {
+    assert.ok(await field.evaluate((el, theme) => el.dataset.surface === theme && el.querySelector('legend').innerText &&
+      el.scrollWidth <= el.clientWidth && [...el.querySelectorAll('input')].every(input => {
+        const card = input.closest('.loruni-field')
+        const hint = document.getElementById(input.getAttribute('aria-describedby'))
+        return card.offsetHeight >= 48 && card.scrollWidth <= card.clientWidth && hint.innerText &&
+          [input, input.labels[0], hint].every(e => e.checkVisibility({ opacityProperty: true }) && e.offsetWidth > 0)
+      }), theme))
+  }
+  assert.deepEqual(await values(partial), await values(multi))
+  assert.deepEqual(await values(editable), await values(single))
+  await checkText(multi, partial)
+  await checkText(single, editable)
+  await page.bringToFront()
 
   // Hit-test actual coordinates. The label can cover text outside its own box.
   async function activate(card, edge = false) {
@@ -69,10 +118,9 @@ async function check(width, height, theme) {
     const rect = await (edge ? card : card.locator('.field-hint')).boundingBox()
     const x = rect.x + (edge ? 9 : rect.width / 2)
     const y = rect.y + (edge ? rect.height - 9 : rect.height / 2)
-    if (touch) await page.touchscreen.tap(x, y)
-    else await page.mouse.click(x, y)
+    if (touch) await card.page().touchscreen.tap(x, y)
+    else await card.page().mouse.click(x, y)
   }
-  const card = (group, index) => group.locator('.elastic-choice').nth(index)
   assert.deepEqual(await values(single), ['fresco'])
   await activate(card(single, 1))
   assert.deepEqual(await values(single), ['intenso'])
@@ -91,11 +139,9 @@ async function check(width, height, theme) {
   await page.keyboard.press('Space')
   assert.deepEqual(await values(multi), ['agrumi', 'spezie'])
   assert.deepEqual(await values(single), ['fresco'])
-  assert.equal(await partial.locator('input:disabled').count(), 1)
-  await activate(card(partial, 2))
-  assert.deepEqual(await values(partial), ['agrumi'])
-  await activate(card(partial, 1))
-  assert.deepEqual(await values(partial), ['agrumi', 'erbe'])
+  await activate(card(option, 0))
+  assert.deepEqual(await values(option), [])
+  assert.equal(await option.locator('input:disabled').count(), 1)
   assert.ok(await locked.evaluate(el => {
     const form = document.createElement('form')
     form.append(el.cloneNode(true))
@@ -103,11 +149,6 @@ async function check(width, height, theme) {
   }))
   await activate(card(locked, 1), true)
   assert.deepEqual(await values(locked), ['fresco'])
-  const edit = blocks.nth(3).getByRole('checkbox')
-  await edit.press('Space')
-  await activate(card(locked, 1))
-  await edit.press('Space')
-  assert.deepEqual(await values(locked), ['intenso'])
   assert.equal(await locked.locator('input:disabled').count(), 2)
 
   const target = card(multi, 1)
@@ -143,6 +184,25 @@ async function check(width, height, theme) {
   await blocks.first().getByRole('button', { name: /^Copia codice/ }).press('Enter')
   await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
   assert.equal(new URL(page.url()).hash, '#componenti/choicebox')
+  await page.emulateMedia({ forcedColors: 'active' })
+  await checkGrayText(option.locator(textParts))
+  await checkGrayText(locked.locator('legend, ' + textParts))
+
+  await page.emulateMedia({ forcedColors: 'none' })
+  await lab.bringToFront()
+  await activate(card(partial, 2))
+  assert.deepEqual(await values(partial), ['agrumi'])
+  await activate(card(partial, 1))
+  assert.deepEqual(await values(partial), ['agrumi', 'erbe'])
+  await activate(card(editable, 1), true)
+  assert.deepEqual(await values(editable), ['fresco'])
+  const edit = lab.getByRole('checkbox', { name: 'Modifica il profilo' })
+  await edit.press('Space')
+  await activate(card(editable, 1))
+  await edit.press('Space')
+  assert.deepEqual(await values(editable), ['intenso'])
+  assert.equal(await editable.locator('input:disabled').count(), 2)
+  await lab.close()
   assert.deepEqual(errors, [])
   await page.close()
   console.log(width, theme, '· Choicebox, selezioni, accessibilità, interruzione e codice OK')

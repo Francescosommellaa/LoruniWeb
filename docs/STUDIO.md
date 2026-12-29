@@ -9,6 +9,7 @@ Dal 29 dicembre 2026 ogni nuova scheda usa [ComponentDocumentation](../studio/Co
 3. Il template separa i blocchi con la stessa linea sottile e lo stesso spazio su entrambi i lati. [ComponentExample](../studio/ComponentExample.tsx) inserisce automaticamente «Mostra codice» in ogni esempio. Usa un [Collapse](../src/components/Collapse.tsx) Small a sezione singola, senza divisori, chiuso all’ingresso e indipendente dagli altri esempi. Il titolo dell’esempio descrive il pulsante. Invio e Spazio aprono e chiudono il pannello. [Code](../studio/Code.tsx) gestisce la copia e le istruzioni in caso di rifiuto.
 4. Usa titoli in italiano. Conserva il nome ufficiale del componente e le proprietà API. Concludi con **Buone pratiche**. Riassumi scelta semantica, uso, vincoli tecnici e accessibilità. Evita di ripetere le demo.
 5. Dopo l’ultimo divisore il template mostra le direzioni disponibili nell’ordine del catalogo, anche tra gruppi. Nessun ritorno circolare.
+6. In Disabilitato applica la [regola globale](../DESIGN.md#disabled). Mostra soltanto il controllo o le opzioni bloccate. Se esiste già una demo disponibile usala come riferimento. Lascia alle prove isolate i duplicati, i confronti affiancati e i comandi per riattivare la demo. Verifica sui due temi il colore esatto del testo bloccato, la distinzione dal testo attivo, la selezione conservata e l’assenza di risposta al gesto. Controlla GrayText con colori forzati.
 
 Esporta un oggetto `ComponentGuide` e assegnalo a `guide` nel catalogo. Compila `description`, `examples` (con `id`, `title`, eventuale `description`, `demo` e `code`) e `practices` (coppie `label` e `text`). Aggiungi `comparison` per confrontare controlli simili. Button e [Link](../studio/LinkPage.tsx) usano solo le regole sintetiche. La ricerca trova Buone pratiche con l’ancora `guida`, riservata al template.
 
@@ -42,7 +43,7 @@ Apri Cerca dalla barra o con Ctrl + K (⌘ K su Mac). Digita parte del titolo e 
 
 Verifica preferenza, fluidità e visibilità della testata al ricaricamento con `node scripts/check-theme-preference.mjs <percorso-playwright>`, `node scripts/check-theme-motion.mjs <percorso-playwright>` e `node scripts/check-studio-reload.mjs <percorso-playwright>`.
 
-29 dicembre 2026 · Per tutte le prove sui due fondi scegli Chiaro o Scuro nel gruppo Tema accanto al menu Studio. Con Tab raggiungi la scelta attuale e con le frecce torna a Sistema. Verifica gli stessi esempi in sequenza, incluse le coppie Disponibile e Disabled. Dopo la build esegui `node scripts/check-studio-theme.mjs <percorso-playwright>` per tema, navigazione, interruzioni e stato dei campi.
+29 dicembre 2026 · Per tutte le prove sui due fondi scegli Chiaro o Scuro nel gruppo Tema accanto al menu Studio. Con Tab raggiungi la scelta attuale e con le frecce torna a Sistema. Verifica gli stessi esempi in sequenza, incluse le demo disabilitate. Esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` per i confronti isolati e `node scripts/check-disabled-pointer.mjs <percorso-playwright>` per puntatore e pressione. Dopo la build esegui `node scripts/check-studio-theme.mjs <percorso-playwright>` per tema, navigazione, interruzioni e stato dei campi.
 
 Il 26 dicembre 2026 il Founder ha autorizzato lo Studio pubblico su [loruni-design-studio.pages.dev](https://loruni-design-studio.pages.dev). Questa configurazione sostituisce la proposta iniziale di Workers Static Assets. Al controllo del 26 dicembre 2026 anche `studio.loruni.it` è collegato a questo progetto e risponde senza autenticazione.
 
@@ -292,7 +293,7 @@ Dopo la build esegui `node scripts/check-radio.mjs <percorso-playwright>` e la p
 
 ## Choicebox
 
-29 dicembre 2026 · In `#componenti/choicebox`, tra Radio Button e Slider, il template di Button mostra scelta singola, scelta multipla, un’opzione disabilitata e un gruppo disabilitato. I profili e le note aromatiche sono esempi locali. Prova il testo, il margine interno e l’indicatore. Riattiva il profilo, cambialo e bloccalo di nuovo. La scelta deve restare visibile.
+29 dicembre 2026 · In `#componenti/choicebox`, tra Radio Button e Slider, il template di Button mostra scelta singola, scelta multipla, un’opzione disabilitata e un gruppo disabilitato. I profili e le note aromatiche sono esempi locali. Prova il testo, il margine interno e l’indicatore. In Opzione disabilitata mostra solo Spezie. In Gruppo disabilitato mostra i due profili con Fresco selezionato. Nella prova isolata, verifica la selezione di Agrumi ed Erbe con Spezie bloccata. Riattiva il profilo, cambialo e bloccalo di nuovo. La scelta deve restare visibile.
 
 Esegui `node scripts/check-choicebox.mjs <percorso-playwright>` dopo la build su entrambi i temi a 1440, 390 e 320 px. Verifica frecce, Tab, Spazio, tocco, contrasto, interruzione del rimbalzo, movimento ridotto, pannelli e copia. Per lo Studio pubblicato aggiungi l’URL con la barra finale.
 
