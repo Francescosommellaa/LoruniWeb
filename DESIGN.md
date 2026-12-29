@@ -108,6 +108,10 @@ Su indicazione del titolare, lato e allineamento sono automatici. Prova prima so
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
+## Status Dot
+
+29 dicembre 2026 · [StatusDot](src/components/StatusDot.tsx) indica la fase o l’esito di un’operazione. Il punto misura Spacing 8 e usa il raggio Full. In coda, In corso, Pronto ed Errore usano rispettivamente Warning, Info, Success ed Error. Annullato è neutro ed Eliminato è un anello. Sul fondo scuro usa la miscela di Toast. Mostra il nome in Body S con `label` quando lo stato è indispensabile. Il punto isolato ha un nome accessibile, con `decorative` lo fornisce il testo adiacente.
+
 ## Shaker
 
 29 dicembre 2026 · [Shaker](src/components/Shaker.tsx) indica una breve attesa di durata incerta dopo un’azione. Usa le icone S, M, L e XL con `size` pari a `small`, `medium` (predefinita), `large` e `xl`. Riserva XL alla visualizzazione autonoma. Lo shaker Parisienne eredita il colore del testo. Usa `label` per descrivere l’operazione, oppure `decorative` se un messaggio di stato la annuncia già. In Button e Action Button usa `loading`, che mantiene le tre misure dei controlli, il nome, il focus e il blocco degli invii.
