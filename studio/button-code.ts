@@ -1,3 +1,11 @@
+export const variants = {
+  primary: 'Primary', secondary: 'Secondary', outline: 'Outline', ghost: 'Ghost',
+}
+export const sizes = { small: 'Small', medium: 'Medium', large: 'Large' }
+export const shapes = ['Standard', 'Rounded'] as const
+
+export const keys = <T extends string>(options: Record<T, string>) => Object.keys(options) as T[]
+
 const buttonImport = "import { Button } from './components/Button'"
 
 export function snippet(lines: string[]) {

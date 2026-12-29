@@ -1,8 +1,8 @@
 import { Switch } from '../src/components/Switch'
 import { StudioSurface, useStudioTheme } from './theme'
-import { useLayoutEffect, useRef, useSyncExternalStore, type ComponentType } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
 import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
@@ -13,8 +13,9 @@ import { NavigationLinkPage } from './NavigationLinkPage'
 import { BreadcrumbsPage } from './BreadcrumbsPage'
 import { BackToTopPage } from './BackToTopPage'
 import { StudioSearch } from './StudioSearch'
-import { buttonSections } from './button-sections'
-import { ButtonPage } from './ButtonPage'
+import { ComponentDocumentation } from './ComponentDocumentation'
+import { guideSections, type ComponentPage } from './component-guide'
+import { buttonGuide } from './ButtonPage'
 import { BannerPage } from './BannerPage'
 import { TextInputPage } from './TextInputPage'
 import { NumberInputPage } from './NumberInputPage'
@@ -164,12 +165,11 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
   )
 }
 
-type ComponentPage = { href: string, title: string, warm?: string, page: ComponentType }
 const componentGroups: { title: string, pages: ComponentPage[] }[] = [
   {
     title: 'Azioni e navigazione',
     pages: [
-      { href: '#componenti/button', title: 'Button', page: ButtonPage },
+      { href: '#componenti/button', title: 'Button', guide: buttonGuide },
       { href: '#componenti/link', title: 'Link', page: LinkPage },
       { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
       { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
@@ -210,32 +210,8 @@ const searchGroups = [
   { title: 'Studio', pages: [{ title: 'Panoramica', href: '#panoramica' }, { title: 'Componenti', href: '#componenti' }] },
   { title: 'Fondamenti', pages: topics.map(topic => ({ title: topic.title, href: link(topic.id) })) },
   ...componentGroups,
-  { title: 'Button', pages: Object.entries(buttonSections).map(([id, title]) => ({ title, href: '#componenti/button/' + id })) },
+  ...componentPages.flatMap(guideSections),
 ]
-
-function ComponentNavigation({ current }: { current: ComponentPage }) {
-  const index = componentPages.indexOf(current)
-  const previous = componentPages[index - 1]
-  const next = componentPages[index + 1]
-  return (
-    <nav className="component-pages" aria-label="Sfoglia i componenti">
-      {previous && (
-        <div>
-          <small id="previous-component">Precedente</small>
-          <NavigationLink rel="prev" surface="ghost" aria-describedby="previous-component" href={previous.href} icon={ArrowLeft} iconPosition="start"
-            {...(previous.warm && prepare(previous.warm))}>{previous.title}</NavigationLink>
-        </div>
-      )}
-      {next && (
-        <div>
-          <small id="next-component">Successivo</small>
-          <NavigationLink rel="next" surface="ghost" aria-describedby="next-component" href={next.href} icon={ArrowRight}
-            {...(next.warm && prepare(next.warm))}>{next.title}</NavigationLink>
-        </div>
-      )}
-    </nav>
-  )
-}
 
 function Components() {
   return (
@@ -341,9 +317,9 @@ export function Studio() {
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topicId = slug === 'ombre' ? 'materiali' : slug
   const topic = topics.find(item => item.id === topicId) ?? topics[0]
-  const buttonSection = hash.startsWith('#componenti/button/')
-  const component = componentPages.find(item => item.href === (buttonSection ? '#componenti/button' : hash))
-  const Page = component?.page ?? (section === 'Componenti' ? Components : Overview)
+  const component = componentPages.find(item => item.href === hash ||
+    ('guide' in item && hash.startsWith(item.href + '/')))
+  const subsection = component && hash !== component.href
   const title = component ? component.title + ' · Componenti'
     : section === 'Fondamenti' ? topic.title + ' · Fondamenti'
     : section === 'Panoramica' ? 'Design System' : section
@@ -359,7 +335,7 @@ export function Studio() {
       else finish()
     }
     document.title = title + ' · Loruni Studio'
-    const heading = buttonSection && document.getElementById(hash.slice(1))
+    const heading = subsection && document.getElementById(hash.slice(1))
     if (heading) {
       previous.current = hash
       heading.focus({ preventScroll: true })
@@ -369,7 +345,7 @@ export function Studio() {
       document.querySelector('main')?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
     }
-  }, [buttonSection, hash, title])
+  }, [subsection, hash, title])
 
   return (
     <StudioSurface value={theme.surface}>
@@ -390,8 +366,9 @@ export function Studio() {
           <SectionNav section={section} />
         </header>
         <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
-          {section === 'Fondamenti' ? <Foundations topic={topic} /> : <Page />}
-          {component && <ComponentNavigation current={component} />}
+          {section === 'Fondamenti' ? <Foundations topic={topic} />
+            : component ? <ComponentDocumentation key={component.href} current={component} catalog={componentPages} prepare={prepare} />
+            : section === 'Componenti' ? <Components /> : <Overview />}
         </main>
         <PageScroll background={theme.surface} />
       </div>

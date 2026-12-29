@@ -1,5 +1,21 @@
 # Loruni Studio su Cloudflare Pages
 
+## Standard obbligatorio per le schede dei componenti
+
+Dal 29 dicembre 2026 ogni nuova scheda usa [ComponentDocumentation](../studio/ComponentDocumentation.tsx). [Button](../studio/ButtonPage.tsx) è la prima applicazione di riferimento. Le schede esistenti passano allo stesso formato alla migrazione.
+
+1. Registra la scheda una volta in `componentGroups` di [Studio](../studio/Studio.tsx). Il catalogo fornisce nome, percorso e ordine. Scrivi una frase che spieghi quando usare il componente.
+2. Dopo il divisore, prepara almeno un esempio con identificatore stabile, titolo, eventuale frase di aiuto, demo interattiva e modulo TSX copiabile. Usa il componente ufficiale con i suoi token e gli stessi parametri nella demo e nel codice. Lascia i contatori di collaudo nello Studio.
+3. Il template separa i blocchi con la stessa linea sottile e lo stesso spazio su entrambi i lati. [ComponentExample](../studio/ComponentExample.tsx) gestisce «Mostra codice» chiuso all’ingresso, attivazione nativa da tastiera, copia e istruzioni in caso di rifiuto.
+4. Concludi con **Best practices**. Riassumi scelta semantica, uso, vincoli tecnici e accessibilità. Evita di ripetere le demo.
+5. Dopo l’ultimo divisore il template mostra le direzioni disponibili nell’ordine del catalogo, anche tra gruppi. Nessun ritorno circolare.
+
+Esporta un oggetto `ComponentGuide` e assegnalo a `guide` nel catalogo. Compila `description`, `examples` (con `id`, `title`, eventuale `description`, `demo` e `code`) e `practices` (coppie `label` e `text`). Aggiungi `comparison` per confrontare controlli simili. In Button «Quale controllo usare» è un h3 dentro «Best practices» (h2). La ricerca trova entrambi con la stessa ancora `guida`, riservata al template.
+
+La scheda fornisce solo dati e demo. Non ricreare titoli di pagina, spaziature, divisori, accordion, ricerca o navigazione. Limita il CSS locale alla disposizione dei campioni. Conserva gli identificatori pubblicati, il focus, gli effetti e il movimento ridotto.
+
+Verifica dopo la build con `node scripts/check-component-documentation.mjs <percorso-playwright>` per Button e `node scripts/check-component-pages.mjs <percorso-playwright>` per il catalogo. Per ogni migrazione verifica anche le demo, le ancore, l’apertura con Invio e Spazio, la copia esatta e negata, la compilazione degli esempi e i due temi a 1440, 390 e 320 px.
+
 ## Cerca
 
 Apri Cerca dalla barra o con Ctrl + K (⌘ K su Mac). Digita parte del titolo e usa le frecce e Invio per aprire un risultato. Esc riporta il focus al comando. Prova anche le nove destinazioni di Button e una ricerca senza risultati con `node scripts/check-studio-search.mjs <percorso-playwright>` e `node scripts/check-button-docs.mjs <percorso-playwright>`.
