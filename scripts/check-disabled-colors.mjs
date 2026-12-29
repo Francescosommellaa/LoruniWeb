@@ -1,3 +1,4 @@
+import { disabledReference, checkDisabledText, checkGrayText, disabledInk } from './disabled-reference.mjs'
 import { buttonReference } from './button-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
@@ -35,7 +36,7 @@ async function switchIconInk(icon, background) {
   }, { bytes: [...png], background: background[0] })
 }
 
-async function compare(page, route, touch, palette, withIcon = false) {
+async function compare(page, route, touch, palette, labs, withIcon = false) {
   const selector = 'input:not([type=hidden], [type=file]), textarea, .select-trigger, .loruni-button'
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
@@ -44,9 +45,14 @@ async function compare(page, route, touch, palette, withIcon = false) {
     // Compare the two live groups without icons and the two isolated groups with arrows.
     const reference = withIcon ? await buttonReference(page, theme) : null
     const disabled = route === 'button' ? page.locator('.button-disabled[data-surface=' + theme + ']') : pair
-    const on = route === 'switch'
-      ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=available]')
-      : (reference ?? pair).locator('[data-example=available]')
+    let on
+    if (route === 'switch') on = page.locator('.switch-guide [data-surface=' + theme + '][data-example=available]')
+    else if (route === 'button') on = (reference ?? pair).locator('[data-example=available]')
+    else {
+      assert.equal(await pair.locator('[data-example=available], input:enabled, textarea:enabled, button:enabled').count(), 0, route)
+      assert.equal(await page.getByText('Disponibile e Disabled', { exact: true }).count(), 0)
+      on = labs[theme].locator('[data-field="' + route + '"]')
+    }
     const off = route === 'switch'
       ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=disabled] > .switch-stack')
       : (reference ?? disabled).locator('[data-example=disabled]')
@@ -117,9 +123,16 @@ async function compare(page, route, touch, palette, withIcon = false) {
       assert.deepEqual(await appearance(), before, name)
       for (const group of groups) assert.equal(await group.evaluate(el => el.getAnimations({ subtree: true }).length), 0, name)
     }
-    for (const part of await off.locator('.field-label, legend, .textarea-count, .slider-value').all()) {
-      const { ink, fill } = await paint(part)
-      assert.ok(ratio(ink, fill) >= 4.5, name + ' · testo esterno')
+    const outer = '.field-label, legend, .textarea-count, .slider-value, .field-hint'
+    const labels = off.locator(outer)
+    assert.equal(await labels.count(), await on.locator(outer).count(), name)
+    for (const [i, part] of (await labels.all()).entries()) {
+      await checkDisabledText(part, on.locator(outer).nth(i), theme)
+    }
+    if (route !== 'button') {
+      await page.emulateMedia({ forcedColors: 'active' })
+      await checkGrayText(labels)
+      await page.emulateMedia({ forcedColors: 'none' })
     }
     const parts = '.text-input-start svg, .text-input-end svg, .multiselect-count, .number-step svg, .upload-count, .upload-alternative'
     for (const icon of await off.locator(parts).all()) {
@@ -159,15 +172,19 @@ async function check(width, height) {
     await distinguish(sample.and(page.locator(':disabled')), sample.and(page.locator('[data-example=available] button')), variant)
   }
   const palette = {}
+  const labs = {}
+  for (const theme of ['light', 'dark']) labs[theme] = await disabledReference(page, theme, errors)
+  await page.bringToFront()
   for (const route of Object.keys(comparisons)) {
     await visit(route)
-    await compare(page, route, touch, palette)
-    if (route === 'button') await compare(page, route, touch, palette, true)
+    await compare(page, route, touch, palette, labs)
+    if (route === 'button') await compare(page, route, touch, palette, labs, true)
   }
+  for (const lab of Object.values(labs)) await lab.close()
   await visit('checkbox')
   const tracks = {
-    chiaro: { fill: [189, 189, 190], disk: [69, 69, 72], label: [109, 109, 111], minimum: 1.60 },
-    scuro: { fill: [87, 87, 90], disk: [211, 211, 211], label: [149, 149, 151], minimum: 2.30 },
+    chiaro: { fill: [189, 189, 190], disk: [69, 69, 72], label: disabledInk('light'), minimum: 1.60 },
+    scuro: { fill: [87, 87, 90], disk: [211, 211, 211], label: disabledInk('dark'), minimum: 2.30 },
   }
   for (const surface of ['chiaro', 'scuro']) {
     await setTheme(page, surface)
@@ -184,8 +201,7 @@ async function check(width, height) {
       assert.equal(await square.evaluate(el => getComputedStyle(el).opacity), '1', name)
       const { fill } = await paint(off)
       assert.ok(ratio(fill, (await paint(box(available))).fill) >= 1.25, name + ' · fondo ' + surface)
-      const label = await paint(off.locator('xpath=ancestor::label'))
-      assert.ok(ratio(label.ink, label.fill) >= 4.5, name + ' · etichetta')
+      await checkDisabledText(off.locator('xpath=ancestor::label'), box(available).locator('xpath=ancestor::label'), surface)
       if (mark !== undefined) {
         const glyph = square.locator('svg').nth(mark)
         assert.equal(await glyph.evaluate(el => getComputedStyle(el).opacity), '1')
@@ -250,7 +266,7 @@ async function check(width, height) {
       console.log(width, name, surface, 'fondo', background.toFixed(2), 'tratto', mark.toFixed(2))
       assert.ok(background >= reference.minimum, name + ' · fondo ' + surface)
       assert.ok(mark >= 4.5 && ratio(state.fill, state.disk) >= 4.5, name + ' · cursore e tratto')
-      assert.ok(ratio(state.label, (await paint(label)).fill) >= 4.5, name + ' · etichetta')
+      await checkDisabledText(label, enabled.locator('xpath=ancestor::label'), surface)
       assert.deepEqual(state, { fill: reference.fill, border: reference.fill, disk: reference.disk,
         line: reference.fill, label: reference.label, scale: 1 })
       if (!touch) {
@@ -282,7 +298,7 @@ async function check(width, height) {
       assert.deepEqual(state, { rail, fill, disks: route === 'slider' ? [rail] : [rail, rail], label: text, value: text })
       const background = ratio(rail, (await paint(on.locator('.slider-track'))).fill)
       assert.ok(background >= limit && ratio(rail, fill) >= 4.5)
-      assert.ok(ratio(text, (await paint(off.locator('.field-label'))).fill) >= 4.5)
+      await checkDisabledText(off.locator('.field-label'), on.locator('.field-label'), surface)
       console.log(width, route, surface, 'fondo', background.toFixed(2), 'cursore', ratio(rail, fill).toFixed(2))
       await off.locator('.slider-track').scrollIntoViewIfNeeded()
       const box = await off.locator('.slider-track').boundingBox()
@@ -338,8 +354,8 @@ async function check(width, height) {
         await normal.press('Escape')
       }
       const colors = await distinguish(off, normal, route + ' ' + surface)
-      const label = await paint(area.locator('label').filter({ hasText: disabled }))
-      assert.ok(ratio(label.ink, label.fill) >= 4.5, 'Etichetta ' + disabled)
+      await checkDisabledText(area.locator('label').filter({ hasText: disabled }),
+        normal.locator('xpath=ancestor::div[contains(@class,"loruni-field")]').locator('.field-label'), surface)
       const fieldBox = off.locator('xpath=ancestor::div[contains(@class,"loruni-field")]')
       for (const part of await fieldBox.locator('.multiselect-count, .floating-chevron, .select-value').all()) {
         assert.deepEqual((await paint(part)).ink, colors.ink, route + ' · contenuto disabilitato')

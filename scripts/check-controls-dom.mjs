@@ -143,6 +143,16 @@ async function inspect() {
       }
       for (const [slug, n] of [['link', 2], ['navigation-link', 3], ['banner', 2]]) {
         if (location.hash !== '#componenti/' + slug) continue
+        if (slug === 'banner') {
+          // The available link belongs to the interactive preview above Disabled.
+          document.querySelectorAll('.banner-fields .select-trigger')[1].click()
+          await new Promise(resolve => setTimeout(resolve, 0))
+          const action = [...document.querySelectorAll('.banner-fields [role=option]')]
+            .find(option => option.textContent.trim() === 'NavigationLink')
+          require(action, 'Azione NavigationLink assente')
+          action.click()
+          await new Promise(resolve => setTimeout(resolve, 0))
+        }
         const surfaces = document.documentElement.dataset.surface === 'dark' ? ['dark', 'light'] : ['light', 'dark']
         for (const surface of surfaces) {
           const toggle = document.querySelector('header input[type=radio][value=' + surface + ']')
@@ -152,7 +162,12 @@ async function inspect() {
           if (changing) await new Promise(resolve => setTimeout(resolve, 750))
           require(toggle.checked && document.documentElement.dataset.surface === surface, surface)
           if (slug === 'banner') {
-            count('.disabled-pair[data-surface=' + surface + '] .banner-actions a.navigation-link .scia[data-underlined]', n)
+            const stroke = ' .scia[data-underlined]'
+            count('.banner-actions a.navigation-link' + stroke, n)
+            count('.banner-preview .banner-actions a.navigation-link[href="#programma"]' + stroke, 1)
+            const example = '.disabled-pair[data-surface=' + surface + ']'
+            count(example + ' [data-example=available]', 0)
+            count(example + ' .banner-actions a.navigation-link[aria-disabled=true]:not([href])' + stroke, 1)
             continue
           }
           if (slug === 'link') {

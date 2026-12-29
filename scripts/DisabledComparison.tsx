@@ -1,7 +1,7 @@
-import { useSurface } from './theme'
+import { useSurface } from '../studio/theme'
 import type { ReactNode } from 'react'
 import { Cursor } from '../src/components/cursor/Cursor'
-import './disabled-comparison.css'
+import '../studio/disabled-comparison.css'
 
 type Example = { surface: 'light' | 'dark', disabled: boolean }
 

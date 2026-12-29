@@ -2,7 +2,7 @@ import { useSurface } from './theme'
 import { useEffect, useState } from 'react'
 import { Button } from '../src/components/Button'
 import { Cursor } from '../src/components/cursor/Cursor'
-import { DisabledComparison } from './DisabledComparison'
+import { DisabledExample, type ExampleProps } from './DisabledExample'
 import { ComponentsLink } from './ComponentsLink'
 import { FileUpload, type UploadItem } from './FileUpload'
 import './text-input-page.css'
@@ -45,6 +45,14 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
   </section>
 }
 
+export function FileUploadSample(props: ExampleProps) {
+  return <>
+    <FileUpload {...props} label="Immagini" profile="images" multiple />
+    <FileUpload {...props} label="Foto" mode="deposito" profile="images" multiple />
+    <FileUpload {...props} label="Galleria" mode="raccolta" profile="images" multiple />
+  </>
+}
+
 export function FileUploadPage() {
   const surface = useSurface()
   // A missed drop must not navigate away or open the file in the browser.
@@ -66,13 +74,7 @@ export function FileUploadPage() {
     <Cursor enabled className="input-study">
       <Examples surface={surface} />
     </Cursor>
-    <DisabledComparison>
-      {props => <>
-        <FileUpload {...props} label="Immagini" profile="images" multiple />
-        <FileUpload {...props} label="Foto" mode="deposito" profile="images" multiple />
-        <FileUpload {...props} label="Galleria" mode="raccolta" profile="images" multiple />
-      </>}
-    </DisabledComparison>
+    <DisabledExample sample={FileUploadSample} />
     <h2>Dal trasferimento alla verifica</h2>
     <p>In Raccolta scegli Avvia, poi Concludi. Il trasferimento termina, ma Aurora resta in Verifica. Scegli Verifica per vedere il campione approvato. Le anteprime riproducono i gradienti del Design System.</p>
     <p>Alba simula un errore temporaneo. Puoi riprovare una volta e annullare anche durante la verifica. Un rifiuto richiede invece una nuova selezione.</p>

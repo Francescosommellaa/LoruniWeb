@@ -6,6 +6,7 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { preview } from 'vite'
 import { distinguish, paint, ratio } from './disabled-contrast.mjs'
+import { checkDisabledText, checkGrayText } from './disabled-reference.mjs'
 import { codeToggle, expectCode } from './studio-code-panel.mjs'
 import { setTheme } from './studio-theme.mjs'
 
@@ -91,12 +92,16 @@ async function check(width, height) {
           box.width > 0 && box.left >= 0 && box.right <= innerWidth && s.fontFamily.includes('Arimo') &&
           s.fontWeight === '600' && s.fontSize === '14px' && s.lineHeight === '20px' && s.textTransform === 'none'
       }))
-      const { ink, fill } = await paint(el)
-      assert.ok(ratio(ink, fill) >= 4.5)
+      if (await el.evaluate(n => n.control?.disabled)) {
+        await checkDisabledText(el, labels.nth(1), theme)
+      } else {
+        const { ink, fill } = await paint(el)
+        assert.ok(ratio(ink, fill) >= 4.5)
+      }
     }
     const inactive = (await paint(labels.last())).ink
     assert.notDeepEqual((await paint(labels.nth(1))).ink, inactive)
-    assert.deepEqual(inactive, theme === 'light' ? [109, 109, 111] : [149, 149, 151])
+    assert.deepEqual(inactive, theme === 'light' ? [189, 189, 190] : [69, 69, 72])
     await distinguish(disabled, mixed, 'text-input')
     for (const [i, control] of [field, mixed, disabled].entries()) {
       const label = labels.nth(i)
@@ -154,6 +159,7 @@ async function check(width, height) {
     assert.equal(await mixed.evaluate(n => n.getAnimations().length), 0)
     assert.equal(await field.inputValue(), 'Luna')
     await page.emulateMedia({ forcedColors: 'active' })
+    await checkGrayText(labels.last())
     await activate(labels.first())
     assert.ok(await focused(field))
     assert.equal(await field.evaluate(n => n.getAnimations().length), 0)

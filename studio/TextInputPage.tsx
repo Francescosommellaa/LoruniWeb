@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Globe, LockKeyhole, Mail, Moon, Phone, Search, Sun } from 'lucide-react'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { FieldValidation } from '../src/components/Field'
-import { DisabledComparison } from './DisabledComparison'
+import { DisabledExample, type ExampleProps } from './DisabledExample'
 import { ComponentsLink } from './ComponentsLink'
 import { TextInput } from '../src/components/TextInput'
 import './text-input-page.css'
@@ -42,6 +42,10 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
   </section>
 }
 
+export function TextInputSample(props: ExampleProps) {
+  return <TextInput {...props} label="Ricerca" startIcon={<Search />} defaultValue="Vermilion" />
+}
+
 export function TextInputPage() {
   const surface = useSurface()
   return <article className="components input-page">
@@ -51,9 +55,7 @@ export function TextInputPage() {
     <Cursor enabled className="input-study">
       <Examples surface={surface} />
     </Cursor>
-    <DisabledComparison>
-      {props => <TextInput {...props} label="Ricerca" startIcon={<Search />} defaultValue="Vermilion" />}
-    </DisabledComparison>
+    <DisabledExample sample={TextInputSample} />
 
     <h2>Quando mostrare un messaggio</h2>
     <p>Scrivi “aurora” in Email e premi Tab. Il campo segnala l’errore. Correggi con “aurora@example.org” e premi di nuovo Tab. La conferma riguarda solo il formato. L’indirizzo potrebbe anche non esistere.</p>

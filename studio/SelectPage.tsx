@@ -5,7 +5,7 @@ import { choices } from './drink-options'
 import { Button } from '../src/components/Button'
 import { Cursor } from '../src/components/cursor/Cursor'
 import { Select } from '../src/components/Select'
-import { DisabledComparison } from './DisabledComparison'
+import { DisabledExample, type ExampleProps } from './DisabledExample'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -69,6 +69,10 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
   </section>
 }
 
+export function SelectSample(props: ExampleProps) {
+  return <Select {...props} label="Lingua del menu" defaultValue="Italiano" options={languages} />
+}
+
 export function SelectPage() {
   const surface = useSurface()
   return <article className="components input-page">
@@ -78,9 +82,7 @@ export function SelectPage() {
     <Cursor enabled className="input-study">
       <Examples surface={surface} />
     </Cursor>
-    <DisabledComparison>
-      {props => <Select {...props} label="Lingua del menu" defaultValue="Italiano" options={languages} />}
-    </DisabledComparison>
+    <DisabledExample sample={SelectSample} />
 
     <h2>Prova la selezione</h2>
     <p>Premi Verifica a campo vuoto. L’asterisco indica che Ruolo è obbligatorio. Scegli Barista, riapri e passa su Sala. Il segno di spunta resta su Barista. Prova la croce per cancellare. La verifica avviene solo in questa pagina.</p>

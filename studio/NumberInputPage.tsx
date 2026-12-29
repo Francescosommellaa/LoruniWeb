@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { NumberInput } from '../src/components/NumberInput'
 import { Cursor } from '../src/components/cursor/Cursor'
-import { DisabledComparison } from './DisabledComparison'
+import { DisabledExample, type ExampleProps } from './DisabledExample'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -70,6 +70,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
   </section>
 }
 
+export function NumberInputSample(props: ExampleProps) {
+  return <>
+    <NumberInput {...props} label="Dose" defaultValue={25} suffix="ml" />
+    <NumberInput {...props} label="Porzioni" mode="contatore" defaultValue={2} />
+  </>
+}
+
 export function NumberInputPage() {
   const surface = useSurface()
   return <article className="components input-page">
@@ -79,12 +86,7 @@ export function NumberInputPage() {
     <Cursor enabled className="input-study">
       <Examples surface={surface} />
     </Cursor>
-    <DisabledComparison>
-      {props => <>
-        <NumberInput {...props} label="Dose" defaultValue={25} suffix="ml" />
-        <NumberInput {...props} label="Porzioni" mode="contatore" defaultValue={2} />
-      </>}
-    </DisabledComparison>
+    <DisabledExample sample={NumberInputSample} />
     <h2>Prova la conferma</h2>
     <p>Scrivi 1,25 in Prezzo e confrontalo con l’ultima conferma. Premi Invio o esci dal campo. Ora scrivi una terza cifra decimale e premi Invio. Escape ripristina il prezzo confermato.</p>
     <p>Verifica mostra i valori del modulo sul dispositivo. Ripristina riporta Prezzo e Bicchieri ai valori iniziali.</p>

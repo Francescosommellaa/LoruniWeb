@@ -1,0 +1,74 @@
+.loruni-video {
+  container: video / inline-size;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--dimensions-spacing-12);
+}
+.loruni-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: var(--dimensions-radius-l);
+  background: var(--colori-semantici-brand-dominant);
+}
+.loruni-video:has(.video-controls) video { cursor: pointer; }
+.video-controls {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--dimensions-spacing-12);
+}
+.video-symbol { display: grid; }
+.video-symbol svg {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(.91);
+  transition: none;
+}
+.video-symbol[data-playing="false"][data-ended="false"] .lucide-play,
+.video-symbol[data-playing="true"] .lucide-pause,
+.video-symbol[data-ended="true"] .lucide-rotate-ccw {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .video-symbol svg { transition: opacity 180ms ease-in-out, transform var(--icon-motion); }
+}
+.video-controls .loruni-slider { flex: 1; }
+.video-controls .field-label {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.video-time {
+  font: var(--font-ui-label-s);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.loruni-video:fullscreen {
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: var(--dimensions-spacing-16);
+  color: var(--colori-semantici-ui-text-inverse);
+  background: var(--colori-semantici-brand-dominant);
+}
+.loruni-video:fullscreen video { height: 100%; }
+.loruni-video:fullscreen .control-surface[data-variant="ghost"] {
+  --text: var(--colori-semantici-ui-text-inverse);
+  --hover-text: var(--text);
+  --hover: var(--colori-base-neutral-800);
+  --pressed: var(--colori-base-earth-800);
+}
+@container video (width < 22rem) {
+  .video-controls { gap: var(--dimensions-spacing-8); }
+  .video-time span { display: none; }
+}
+@container video (width < 12rem) {
+  .video-controls { flex-wrap: wrap; justify-content: space-between; }
+  .video-controls .loruni-slider { order: -1; flex-basis: 100%; }
+}
