@@ -1,10 +1,10 @@
 import { Switch } from '../../src/components/Switch'
 
-export function Esempio({ surface, disabled }: { surface: 'light' | 'dark', disabled: boolean }) {
+export function Esempio({ surface }: { surface: 'light' | 'dark' }) {
   return (
     <>
-      <Switch surface={surface} label="Promemoria" disabled={disabled} />
-      <Switch surface={surface} label="Notifiche" disabled={disabled} defaultChecked />
+      <Switch surface={surface} label="Suono di conferma" disabled />
+      <Switch surface={surface} label="Vibrazione al tocco" disabled defaultChecked />
     </>
   )
 }

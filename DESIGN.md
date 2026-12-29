@@ -436,7 +436,7 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 
 29 dicembre 2026 · La variante `ThemeSwitch` ha tre posizioni esclusive. Nella stessa capsula Full mostra dispositivo, sole e luna da sinistra a destra. Il cursore circolare con ombra Low si centra sull’icona scelta. Le icone restano visibili al posto del tratto. Usa un gruppo «Tema» con tre radio nativi, un solo ingresso con Tab, selezione con le frecce e focus Impulso Soft. Conserva il contratto binario di `Switch`.
 
-29 dicembre 2026 · La scheda Switch si trova in Azioni e navigazione dopo Split Button. Mostra scelte immediate, le quattro taglie, la posizione dell’etichetta, i due stati bloccati, il tema a tre posizioni e il comportamento nel modulo. La demo di `ThemeSwitch` simula la scelta e non modifica il tema dello Studio. Per il cambio reale usa la testata. Se la scelta avvia un caricamento, affianca lo Shaker Parisienne al messaggio di stato e lascia disponibile lo Switch per annullarlo.
+29 dicembre 2026 · La scheda Switch si trova in Azioni e navigazione dopo Split Button. Mostra scelte immediate, il tema a tre posizioni, le quattro misure, la posizione dell’etichetta e i due stati bloccati. In Dimensioni mantieni i nomi delle misure accessibili senza stamparli accanto alle capsule. In Disabilitato mostra soltanto gli Switch bloccati, senza intestazioni per fondo o stato. Riserva il modulo alle prove isolate. La demo di `ThemeSwitch` simula la scelta e non modifica il tema dello Studio. Per il cambio reale usa la testata. Se la scelta avvia un caricamento, affianca lo Shaker Parisienne al messaggio di stato e lascia disponibile lo Switch per annullarlo.
 
 Vedi [movimento](docs/MOTION.md#switch-scatto) e [prova in Studio](docs/STUDIO.md#switch).
 

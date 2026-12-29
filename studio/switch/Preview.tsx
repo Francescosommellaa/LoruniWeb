@@ -3,14 +3,15 @@ import { useSurface } from '../theme'
 
 type Sample = (props: { surface: 'light' | 'dark' }) => React.ReactNode
 
-export function Preview({ Example, layout = 'stack' }: { Example: Sample, layout?: 'stack' | 'theme' | 'form' }) {
+type Props = { Example: Sample, layout?: 'stack' | 'theme', state?: 'available' | 'disabled' }
+
+export function Preview({ Example, layout = 'stack', state }: Props) {
   const surface = useSurface()
-  const name = surface === 'light' ? 'Fondo chiaro' : 'Fondo scuro'
   return (
     <Cursor enabled className="switch-preview">
-      {layout === 'form'
-        ? <section className="switch-stack" aria-label={name}><Example surface={surface} /></section>
-        : <div className={'switch-' + layout}><Example surface={surface} /></div>}
+      <div className={'switch-' + layout} data-surface={surface} data-example={state}>
+        <Example surface={surface} />
+      </div>
     </Cursor>
   )
 }
