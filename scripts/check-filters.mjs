@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url)
 const { chromium } = require(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4613, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['base', 'lista', 'suggerimenti', 'sola-lettura', 'permanenti', 'si-no']
+const ids = ['base', 'multipli', 'lista', 'suggerimenti', 'sola-lettura', 'permanenti', 'si-no']
 
 function compile(sources) {
   const files = []
@@ -53,7 +53,7 @@ async function check(width, height) {
   await blocks.first().waitFor()
   assert.deepEqual(await blocks.evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-labelledby'))),
     ids.map(id => 'componenti/filtri/' + id))
-  const [base, list, suggested, fixed, permanent, binary] = await blocks.all()
+  const [base, , list, suggested, fixed, permanent, binary] = await blocks.all()
   const button = (block, name) => block.getByRole('button', { name, exact: true })
   const add = block => button(block, 'Aggiungi filtro')
   const popup = page.locator('.filter-menu:popover-open')
@@ -213,7 +213,7 @@ async function check(width, height) {
   await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
   assert.deepEqual(errors, [])
   await page.close()
-  console.log(width, 'px · Filtri, 6 esempi, temi, movimento e codice OK')
+  console.log(width, 'px · Filtri, 7 esempi, temi, movimento e codice OK')
 }
 
 try {

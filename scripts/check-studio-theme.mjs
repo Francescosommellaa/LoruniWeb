@@ -71,7 +71,7 @@ try {
         // Only the search fields in the floating filter menus have a local light surface.
         assert.equal(await page.locator(wrongSurface + ':not(.filter-menu .filter-search .loruni-field)').count(), 0, route)
         const menus = page.locator('.filtri-guide .filter-menu')
-        assert.equal(await menus.count(), 8, route)
+        assert.equal(await menus.count(), 9, route)
         for (const menu of await menus.all()) {
           const field = menu.locator('.filter-search .loruni-field')
           assert.equal(await menu.getAttribute('data-surface'), 'light')
