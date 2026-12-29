@@ -26,7 +26,10 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 48)
+      assert.equal(await links.count(), 56)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/collapse"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/collapse', ...['default', 'multiple', 'dimensioni',
+          'stati', 'disabled', 'contenuti', 'guida'].map(id => '#componenti/collapse/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/link/"]').evaluateAll(nodes =>
         nodes.map(a => a.hash.split('/').pop())), ['varianti', 'icone', 'testo', 'nuova-scheda', 'disabled', 'guida'])
       assert.equal(await panel.locator('a[href^="#componenti/button/"]').count(), 9)
