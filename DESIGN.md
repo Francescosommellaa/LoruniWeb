@@ -136,6 +136,12 @@ Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le cop
 
 29 dicembre 2026 · Nei campi Select, Combobox e MultiSelect lo shaker occupa il posto dell’icona iniziale durante il caricamento delle opzioni. Mantieni selezione, conteggio, apertura e messaggio di stato. In Selezionate la ricerca è locale. In File Upload mostra lo shaker durante la lettura della firma e, con `showProgress`, nel trasferimento simulato. Verifica richiede un comando, quindi lo shaker si ferma prima. Skeleton riserva lo spazio dei contenuti, Misura rappresenta un valore e il cursore Loading conserva la clessidra.
 
+## Empty State
+
+29 dicembre 2026 · Quando la lista è pronta e vuota, spiega che cosa manca e come far comparire il primo elemento. Se è un filtro a escludere tutti i risultati, lascialo a disposizione. Durante l’attesa usa Skeleton. Distingui sempre un errore di caricamento da un risultato vuoto.
+
+[EmptyState](src/components/EmptyState.tsx) centra titolo e descrizione sulla superficie che li ospita. Scegli il livello del titolo nella gerarchia di pagina. L’icona è decorativa. Lascia libero lo spazio delle azioni se non c’è un passo utile. Altrimenti usa un solo Button principale e, se serve, un Link di approfondimento. Gestisci i risultati e il focus nel chiamante. Per i filtri mantieni una regione di aggiornamento cortese durante il cambio.
+
 ## Skeleton
 
 29 dicembre 2026 · Riserva lo spazio di un contenuto asincrono solo se ne conosci la struttura. Usa `width` e `height` per dati ancora assenti, oppure `loading` per conservare la misura di un contenuto già montato. Il fondo usa il tratto dei Materiali. `rounded` segue Radius M, `pill` Full e `squared` None. Le sagome sono decorative e inerti. Lascia i comandi all’esterno, segnala l’attesa sul gruppo e sostituisci le sagome anche in caso di errore o risultato vuoto. Per azioni già avviate resta valido lo shaker di Button.
