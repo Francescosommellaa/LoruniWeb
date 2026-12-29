@@ -6,7 +6,8 @@ import { join } from 'node:path'
 const files = root => readdirSync(root, { recursive: true, withFileTypes: true })
   .filter(entry => entry.isFile()).map(entry => join(entry.parentPath, entry.name))
 
-const portrait = readFileSync('studio/avatar/avatar-elena.webp')
+const portraits = new Map(['elena', 'marco', 'sara', 'andrea'].map(name =>
+  [name, readFileSync('studio/avatar/avatar-' + name + '.webp')]))
 
 function checkCursors(root) {
   const cursors = new Set(['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled', 'loading'])
@@ -35,7 +36,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   assert.match(headers, /frame-ancestors 'none'/)
   checkCursors('dist-studio')
   const photos = new Set(['spritz', 'negroni', 'salvia', 'martini', 'espresso', 'ciliegia'])
-  let hasPortrait = false
+  const missingPortraits = new Set(portraits.keys())
   for (const file of files('dist-studio')) {
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
     assert.doesNotMatch(path, /message-circle-circle-color/, 'Feedback usa il fumetto nel colore del testo')
@@ -43,10 +44,10 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
       assert.match(path, /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading)-[\w-]+\.svg$/)
       continue
     }
-    if (/^assets\/avatar-elena-[\w-]+\.webp$/.test(path)) {
-      assert.ok(!hasPortrait, 'Ritratto di Avatar duplicato')
-      assert.ok(readFileSync(file).equals(portrait), path)
-      hasPortrait = true
+    const portrait = /^assets\/avatar-([a-z]+)-[\w-]+\.webp$/.exec(path)
+    if (portrait) {
+      assert.ok(missingPortraits.delete(portrait[1]), 'Ritratto di Avatar estraneo o duplicato ' + path)
+      assert.ok(readFileSync(file).equals(portraits.get(portrait[1])), path)
       continue
     }
     const photo = /^assets\/scroller-([a-z]+)-[\w-]+\.webp$/.exec(path)
@@ -61,7 +62,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
     }
   }
   assert.deepEqual([...photos], [], 'Mancano foto di Scroller')
-  assert.ok(hasPortrait, 'Manca il ritratto di Avatar')
+  assert.deepEqual([...missingPortraits], [], 'Mancano ritratti di Avatar')
   for (const asset of ['design-system.css', 'favicon.ico', 'favicon-dark.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
     assert.ok(readFileSync('dist-studio/' + asset).equals(readFileSync('public/' + asset)), asset)
   }
@@ -73,8 +74,11 @@ test('la distribuzione del sito non contiene pagine, link o codice dello Studio'
   for (const file of files('dist')) {
     assert.doesNotMatch(file, /studio/i)
     assert.doesNotMatch(file, /scroller-.*\.webp$/i)
-    assert.doesNotMatch(file, /avatar-elena.*\.webp$/i)
-    if (/\.webp$/i.test(file)) assert.ok(!readFileSync(file).equals(portrait), file)
+    assert.doesNotMatch(file, /avatar-(?:elena|marco|sara|andrea).*\.webp$/i)
+    if (/\.webp$/i.test(file)) {
+      const bytes = readFileSync(file)
+      for (const portrait of portraits.values()) assert.ok(!bytes.equals(portrait), file)
+    }
     if (/\.(html|css|js)$/.test(file)) {
       assert.doesNotMatch(readFileSync(file, 'utf8'), /Loruni Studio|studio\.loruni\.it|studio-shell|#fondamenti|#componenti/i)
     }
