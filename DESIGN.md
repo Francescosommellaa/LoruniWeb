@@ -2,6 +2,8 @@
 
 ## Ricerca nello Studio
 
+30 dicembre 2026 · In Cerca distingui i gruppi con titoli Label L nel colore pieno del testo e con più spazio fra le sezioni. A sinistra di ogni risultato usa un’icona funzionale legata alla destinazione. Riusa la stessa icona per la stessa funzione in guide diverse. Mantieni ordine, nomi e percorsi del catalogo. Applica gli stati delle [righe di navigazione](#navigationlink).
+
 29 dicembre 2026 · La ricerca in testata sostituisce l’indice interno di Button. Mostra le pagine dello Studio e le nove sezioni Button come collegamenti raggruppati. Filtra localmente, senza registrare o inviare le parole. Mantieni i collegamenti diretti, il focus sulla destinazione e la cronologia.
 
 ## Tema dello Studio
@@ -288,6 +290,8 @@ Taglie small, medium e large sulla scala Label e Icon dei comandi. Conserva il n
 Su richiesta del titolare, solo in Breadcrumbs usa esclusivamente neutri anche per link, icone, tre punti e Impulso Soft. Su chiaro usa Neutral 800 a riposo, la miscela uniforme fra 800 e 950 al passaggio e Neutral 950 in pressione e per il focus. Su scuro usa rispettivamente 300, la miscela fra 300 e 50 e 50. Current conserva Disabled. Escludi Scia e variazioni legate alle visite. Solo i tre punti hanno il gesto di Dots Menu. Icone dei link e separatori restano fermi. Vedi [Movimento](docs/MOTION.md#breadcrumbs-essenziale) e la [prova in Studio](docs/STUDIO.md).
 
 ## NavigationLink
+
+30 dicembre 2026 · Per le righe di indice (`index-entry`), compresi i risultati di Cerca, il titolare chiede di aumentare l’enfasi al passaggio. A riposo mescola in sRGB il 60% del testo pieno del tema con il 40% del neutro Disabled locale. Al passaggio, al focus visibile e in pressione usa Text Primary su chiaro o Text Inverse su scuro. Testo e icona cambiano insieme. Mantieni il contorno del focus e l’indicatore della pagina corrente. In Disabled resta solo il neutro attenuato di [Link](#disabled), senza risposta al gesto.
 
 29 dicembre 2026 · La scheda usa il template di Button e Link. Mostra le tre superfici senza icone anche in Disabilitato. Riusa la barra dello Studio con il suo indicatore e le direzioni di catalogo con frecce e diciture cliccabili. Le direzioni di esempio usano nomi fittizi. Ogni menu dimostrativo aggiorna il proprio indicatore senza cambiare pagina. Le direzioni finali appartengono invece alla scheda aperta. Conserva una sola voce corrente in ciascun menu anche quando la ricerca apre una sezione.
 

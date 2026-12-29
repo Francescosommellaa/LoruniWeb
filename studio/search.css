@@ -100,12 +100,15 @@
 }
 .search-results h2, .search-results p {
   padding: var(--dimensions-spacing-12) var(--dimensions-spacing-16) var(--dimensions-spacing-8);
-  font: var(--font-ui-body-s);
-  color: var(--secondary);
+  overflow-wrap: anywhere;
 }
+.search-results section + section { margin-block-start: var(--dimensions-spacing-16); }
+.search-results h2 { font: var(--font-ui-label-l); color: var(--ink); }
+.search-results p { font: var(--font-ui-body-s); color: var(--secondary); }
 .search-results .index-entry { display: flex; gap: var(--dimensions-spacing-12); }
-.search-results a:focus-visible,
-.studio-search:not(:has(a:hover, a:focus)) section:first-child a:first-of-type { background: var(--veil); }
+.search-results a[href]:focus-visible:not(:active),
+.studio-search:not(:has(a[href]:hover)) a[href]:focus:not(:active),
+.studio-search:not(:has(a[href]:hover, a:focus)) section:first-child a:nth-child(1 of a[href]) { background: var(--veil); }
 @media (prefers-reduced-motion: no-preference) {
   .search-field .text-input-clear { transition: opacity 145ms ease-in-out; }
   .search-field .text-input-clear:disabled { transition: opacity 145ms ease-in-out, visibility 0s 145ms; }

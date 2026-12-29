@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ArrowRight, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { ActionButton } from '../src/components/ActionButton'
 import { Brace } from '../src/components/Brace'
 import { showModalWithScrollLock } from '../src/components/dialog-scroll'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Separatore } from '../src/components/Separatore'
+import { searchIcon } from './search-icons'
 import { useSurface } from './theme'
 import './search.css'
 
@@ -82,7 +83,7 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
           }
           return
         }
-        const link = event.target instanceof Element && event.target.closest('a')
+        const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]')
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
         event.currentTarget.close()
         if (link.hash === location.hash) {
@@ -98,7 +99,7 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
           panel.current!.close()
           return
         }
-        const links = Array.from(results.current!.querySelectorAll('a'))
+        const links = Array.from(results.current!.querySelectorAll<HTMLAnchorElement>('a[href]'))
         if (event.key === 'Enter' && event.target === field.current) links[0]?.click()
         if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
         event.preventDefault()
@@ -126,7 +127,7 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
         {query !== null && !matches.length && <p role="status">Nessun risultato</p>}
         {matches.map(group => <section key={group.title}>
           <h2>{group.title}</h2>
-          {group.pages.map(page => <NavigationLink className="index-entry" icon={ArrowRight} iconPosition="start"
+          {group.pages.map(page => <NavigationLink className="index-entry" icon={searchIcon(page.href)} iconPosition="start"
             href={page.href} key={page.href}>{page.title}</NavigationLink>)}
         </section>)}
       </Brace>
