@@ -235,6 +235,8 @@ Mantieni Primary e Secondary nelle tre taglie di Button, il minimo touch e i rag
 
 ## Action Button
 
+29 dicembre 2026 · Usa `action="dialog"` per aprire un pannello con un’icona. In Date Picker e Time Picker il campo conserva il focus alla pressione, nei controlli di sola selezione l’icona resta parte dell’unico comando con testo. In Cerca la lente, l’etichetta e la scorciatoia appartengono allo stesso pulsante anche quando resta visibile solo la lente. In Split Button il chevron usa il menu condiviso. Con `iconOnly` l’azione principale passa a `action="command"` l’icona e la funzione da eseguire. Una simulazione di copia non scrive negli appunti.
+
 29 dicembre 2026 · Per aumentare o diminuire una quantità usa `action="increment"` e `action="decrement"`. Indica la quantità nel nome accessibile e collega il valore con `aria-controls`. Il pulsante passa +1 o −1 a `onStep`. La quantità, il passo effettivo e i limiti restano nel controllo che gestisce il valore. Blocca solo la direzione non disponibile. La ripetizione su pressione prolungata è facoltativa.
 
 29 dicembre 2026 · Il titolare richiede un solo occhio animato per mostrare e nascondere la password. Usa `action="password"`, collega il campo con `aria-controls` e passa `visible` e `onVisibilityChange`. Il componente assegna il nome dell’azione disponibile, «Mostra password» oppure «Nascondi password». Riceve solo lo stato di visibilità, mai il contenuto. In Text Input lo stesso pulsante è incorporato nel campo.

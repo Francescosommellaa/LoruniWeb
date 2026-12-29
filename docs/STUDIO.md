@@ -24,6 +24,8 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 
 ## Cerca
 
+Verifica la lente anche quando la larghezza nasconde l’etichetta. Dopo la build esegui `node scripts/check-action-integrations.mjs <percorso-playwright>` per provare apertura, cancellazione e ritorno del focus, i due comandi di Split Button in Solo icona e i pulsanti dei campi modificabili di data e ora. Controlla entrambe le superfici.
+
 29 dicembre 2026 · Se il campo contiene testo, la X di Action Button sostituisce il comando nativo. «Cancella ricerca» svuota il campo, gli restituisce il focus e mostra di nuovo tutti i risultati dall’inizio. Il pannello resta aperto. Verifica anche il caso senza risultati, Tab e Invio con `node scripts/check-action-search.mjs <percorso-playwright>`.
 
 Apri Cerca dalla barra o con Ctrl + K (⌘ K su Mac). Digita parte del titolo e usa le frecce e Invio per aprire un risultato. Esc riporta il focus al comando. Prova anche le nove destinazioni di Button, le sei di Link e una ricerca senza risultati con `node scripts/check-studio-search.mjs <percorso-playwright>` e `node scripts/check-button-docs.mjs <percorso-playwright>`.

@@ -1,7 +1,6 @@
 import { useRef, type ReactElement } from 'react'
 import { Button, type ButtonSize } from './Button'
-import { Chevron } from './Chevron'
-import { useChevron } from './use-chevron'
+import { ActionButton } from './ActionButton'
 import { useActionMenu, type Command } from './useActionMenu'
 import './SplitButton.css'
 
@@ -28,23 +27,16 @@ export function SplitButton({
   }
   if (!items.length || items.length > 4) throw Error('SplitButton richiede da una a quattro alternative')
 
-  const { control, panel, open } = useActionMenu({
+  const { control, panel } = useActionMenu({
     anchor, items: commands, 'aria-label': menuButtonLabel, disabled, alignEnd: menuAlignment === 'bottom-end',
   })
-  const gesture = useChevron(open, disabled)
   const shared = { size, variant, disabled }
   return <>
     <div className="split-button" ref={anchor}>
       {iconOnly
-        ? <Button {...shared} onClick={onSelect} icon={icon} iconPosition="only" aria-label={label} />
+        ? <ActionButton {...shared} action="command" onAction={onSelect} icon={icon} aria-label={label} />
         : <Button {...shared} onClick={onSelect} prefixIcon={icon}>{label}</Button>}
-      <Button {...shared} {...gesture} {...control}
-        onKeyDown={event => {
-          gesture.onKeyDown()
-          control.onKeyDown?.(event)
-        }}
-        aria-label={menuButtonLabel} data-chevron="down"
-        icon={<Chevron direction="down" />} iconPosition="only" />
+      <ActionButton {...shared} action="chevron" direction="down" menu={control} aria-label={menuButtonLabel} />
     </div>
     {panel}
   </>
