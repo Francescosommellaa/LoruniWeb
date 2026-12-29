@@ -34,7 +34,8 @@ function compile(modules) {
   }
 }
 
-async function motion(page, area, width) {
+async function motion(page, demo, width) {
+  const area = demo.locator('.collapse-item').first()
   const trigger = area.locator('.collapse-trigger')
   const panel = area.locator('.collapse-panel')
   const arrow = trigger.locator('.floating-chevron')
@@ -83,10 +84,40 @@ async function motion(page, area, width) {
   }
   const height = (await panel.boundingBox()).height
   assert.ok(height > 0)
-  await area.getByRole('button', { name: 'Chiudi' }).press('Enter')
+  const all = demo.locator('.loruni-button')
+  assert.ok(await all.evaluate(n => !n.closest('.loruni-collapse')))
+  const checkGroup = async states => {
+    assert.deepEqual(await demo.locator('.collapse-trigger').evaluateAll(nodes =>
+      nodes.map(n => n.ariaExpanded === 'true')), states)
+    assert.equal(await demo.locator('output').innerText(), states.filter(Boolean).length + ' di 3 aperte')
+    assert.equal(await all.innerText(), states.every(Boolean) ? 'Chiudi tutto' : 'Apri tutto')
+  }
+  await checkGroup([true, false, false])
+  await all.press('Enter')
+  await settle(demo)
+  await checkGroup([true, true, true])
+  assert.equal(await demo.getByRole('checkbox').count(), 6)
+  const box = area.getByRole('checkbox', { name: 'Riempire il portaghiaccio' })
+  await box.press('Space')
+  assert.ok(await box.isChecked())
+  // A controlled close must restore focus even when it starts inside the panel.
+  await all.evaluate(button => button.click())
   assert.ok(await trigger.evaluate(n => n === document.activeElement))
-  await settle(area)
+  await settle(demo)
+  await checkGroup([false, false, false])
   assert.equal((await panel.boundingBox()).height, 0)
+  if (width < 700) await all.tap()
+  else await all.click()
+  await settle(demo)
+  assert.ok(await box.isChecked())
+  await demo.locator('.collapse-trigger').nth(1).press('Space')
+  await checkGroup([true, false, true])
+  await all.press('Enter')
+  await checkGroup([true, true, true])
+  await all.press('Enter')
+  await settle(demo)
+  await checkGroup([false, false, false])
+  assert.ok(await all.evaluate(n => n === document.activeElement))
 
   // Sample the same paint on both sides of each reversal.
   const frames = await area.evaluate(async el => {
@@ -173,6 +204,14 @@ async function check(width, height, theme) {
     width === 1440 ? [40, 40] : [48, 48])
   const expanded = el => triggers(el).evaluateAll(nodes => nodes.map(n => n.ariaExpanded === 'true'))
   const hit = el => width < 700 ? el.tap() : el.click()
+  const portions = sizes.getByRole('button', { name: 'Cambia dosi' })
+  assert.equal(await portions.count(), 2)
+  for (const n of [1, 2, 3, 4, 1]) {
+    assert.deepEqual(await sizes.locator('dl').evaluateAll(lists =>
+      lists.map(list => [...list.querySelectorAll('dd')].map(el => el.innerText))),
+      Array(2).fill([12 * n + ' cl', 2 * n + ' cl', String(3 * n)]))
+    await hit(portions.nth(n % 2))
+  }
   const group = demo('default')
   const first = triggers(group).first()
   const second = triggers(group).nth(1)
@@ -199,10 +238,11 @@ async function check(width, height, theme) {
   assert.deepEqual(await expanded(multi), [false, true])
   const disabled = demo('disabled')
   assert.ok(await disabled.locator('button:disabled').count() >= 3)
+  assert.equal(await disabled.locator('button:enabled').count(), 0)
   const before = await expanded(disabled)
   const expectedInk = theme === 'light' ? [189, 189, 190] : [69, 69, 72]
   for (const size of ['small', 'medium']) {
-    const rows = disabled.locator('.loruni-collapse[data-size=' + size + '] .collapse-trigger')
+    const rows = sizes.locator('.loruni-collapse[data-size=' + size + '] .collapse-trigger')
     const available = rows.first()
     const active = await paint(available)
     assert.ok(await available.isEnabled() && ratio(active.ink, active.fill) >= 4.5)
@@ -240,6 +280,8 @@ async function check(width, height, theme) {
   assert.deepEqual(await expanded(disabled), before)
 
   const nested = demo('contenuti')
+  assert.deepEqual(await nested.locator('.loruni-collapse').evaluateAll(nodes =>
+    nodes.map(n => n.dataset.size)), ['medium', 'small'])
   const field = nested.getByRole('textbox')
   await field.fill('Rosmarino')
   const fieldHeight = (await field.boundingBox()).height
