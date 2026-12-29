@@ -40,7 +40,8 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
   const selector = 'input:not([type=hidden], [type=file]), textarea, .select-trigger, .loruni-button'
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
-    const root = route === 'button' ? '.button-variants' : '.disabled-pair'
+    const root = route === 'button' ? '.button-variants'
+      : route === 'text-input' ? '.input-guide .example-row:has(input:disabled)' : '.disabled-pair'
     const pair = page.locator(root + '[data-surface=' + theme + ']')
     // Compare the two live groups without icons and the two isolated groups with arrows.
     const reference = withIcon ? await buttonReference(page, theme) : null
@@ -134,8 +135,20 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
       await checkGrayText(labels)
       await page.emulateMedia({ forcedColors: 'none' })
     }
-    const parts = '.text-input-start svg, .text-input-end svg, .multiselect-count, .number-step svg, .upload-count, .upload-alternative'
+    const parts = '.input-affix, .text-input-start svg, .text-input-end svg, .multiselect-count, .number-step svg, .upload-count, .upload-alternative'
+    if (route === 'text-input') {
+      const clear = off.locator('button.text-input-clear')
+      assert.equal(await clear.count(), 1)
+      assert.ok(await clear.isDisabled() && await clear.isHidden(), name + ' · Cancella non disponibile')
+      assert.equal(await clear.locator('svg.action-cross').count(), 1)
+      assert.equal(await off.locator('.input-affix').count(), 1)
+      assert.equal(await off.locator('.text-input-start svg').count(), 1)
+    }
     for (const icon of await off.locator(parts).all()) {
+      if (route === 'text-input' && await icon.evaluate(el => el.matches('button.text-input-clear svg.action-cross'))) {
+        assert.ok(await icon.isHidden(), name + ' · croce nascosta')
+        continue
+      }
       assert.deepEqual((await paint(icon)).ink, palette[theme].ink, name + ' · icona o contatore')
     }
     for (const step of await off.locator('.number-editor .number-step .elastic-indicator').all()) {
@@ -318,7 +331,8 @@ async function check(width, height) {
     await visit(route)
     for (const surface of ['chiaro', 'scuro']) {
       await setTheme(page, surface)
-      const area = page.getByRole('region', { name: 'Fondo ' + surface })
+      const area = route === 'text-input' ? page.locator('.input-guide')
+        : page.getByRole('region', { name: 'Fondo ' + surface })
       const control = name => area.getByRole(option ? 'combobox' : 'textbox', { name, exact: true })
       const off = control(disabled)
       const normal = control(field)

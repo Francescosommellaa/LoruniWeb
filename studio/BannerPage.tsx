@@ -5,7 +5,7 @@ import { Banner, type BannerProps } from '../src/components/Banner'
 import { Button } from '../src/components/Button'
 import { Checkbox } from '../src/components/Checkbox'
 import { Select } from '../src/components/Select'
-import { TextInput } from '../src/components/TextInput'
+import { Input } from '../src/components/Input'
 import { ComponentsLink } from './ComponentsLink'
 import { DisabledExample } from './DisabledExample'
 import './banner-page.css'
@@ -63,9 +63,9 @@ export function BannerPage() {
         <output>onDismiss · {count}</output>
       </div>
       <div className="banner-fields">
-        <TextInput surface={surface} label="Titolo" placeholder={initialTitle} size="medium" value={title}
+        <Input surface={surface} label="Titolo" placeholder={initialTitle} size="medium" value={title}
           onChange={e => setTitle(e.target.value)} />
-        <TextInput surface={surface} label="Descrizione" size="medium" value={description} onChange={e => setDescription(e.target.value)} />
+        <Input surface={surface} label="Descrizione" size="medium" value={description} onChange={e => setDescription(e.target.value)} />
         <Select surface={surface} label="Dimensione" size="default" value={size} onValueChange={setSize}
           options={sizes.map(value => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
         <Select surface={surface} label="Azione" size="default" value={kind} options={actions} onValueChange={setKind} />
