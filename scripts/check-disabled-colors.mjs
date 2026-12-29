@@ -26,8 +26,12 @@ async function compare(page, route, touch, palette, withIcon = false) {
     // Compare the two live groups without icons and the two isolated groups with arrows.
     const reference = withIcon ? await buttonReference(page, theme) : null
     const disabled = route === 'button' ? page.locator('.button-disabled[data-surface=' + theme + ']') : pair
-    const on = (reference ?? pair).locator('[data-example=available]')
-    const off = (reference ?? disabled).locator('[data-example=disabled]')
+    const on = route === 'switch'
+      ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=available]')
+      : (reference ?? pair).locator('[data-example=available]')
+    const off = route === 'switch'
+      ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=disabled]')
+      : (reference ?? disabled).locator('[data-example=disabled]')
     const controls = off.locator(selector)
     const name = route + ' ' + theme
     assert.equal(await controls.count(), comparisons[route], name)
@@ -174,11 +178,11 @@ async function check(width, height) {
   await visit('switch')
   for (const surface of ['chiaro', 'scuro']) {
     await setTheme(page, surface)
-    const area = page.getByRole('region', { name: 'Fondo ' + surface })
-    const toggle = name => area.getByRole('switch', { name, exact: true })
+    const toggle = (group, name) => page.locator('.switch-guide [data-example=' + group + ']')
+      .getByRole('switch', { name, exact: true })
     const reference = tracks[surface]
-    for (const [name, available] of [['Vibrazione', 'Avvisi'], ['Segnale luminoso', 'Suoni']]) {
-      const field = toggle(name)
+    for (const name of ['Suono di conferma', 'Vibrazione al tocco']) {
+      const field = toggle('disabled', name)
       const track = field.locator('..')
       const label = field.locator('xpath=ancestor::label')
       const disk = track.locator('.switch-thumb')
@@ -193,7 +197,7 @@ async function check(width, height) {
         scale: await track.evaluate(el => el.getBoundingClientRect().width / el.offsetWidth),
       })
       const state = await sample()
-      const background = ratio(state.fill, (await paint(toggle(available))).fill)
+      const background = ratio(state.fill, (await paint(toggle('available', name))).fill)
       const mark = ratio(state.disk, state.line)
       console.log(width, name, surface, 'fondo', background.toFixed(2), 'tratto', mark.toFixed(2))
       assert.ok(background >= reference.minimum, name + ' · fondo ' + surface)

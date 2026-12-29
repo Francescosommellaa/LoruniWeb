@@ -1,7 +1,8 @@
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-import { preview } from 'vite'
+import { readFileSync } from 'node:fs'
+import { build, preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -9,18 +10,43 @@ const server = await preview({
   root: 'studio', preview: { host: '127.0.0.1', port: 4393, strictPort: true }, logLevel: 'error',
 })
 
+// The form exercises the native contract in a separate document, never in the published guide.
+const { output } = await build({
+  configFile: false, publicDir: false, logLevel: 'error',
+  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  build: { write: false, rollupOptions: { input: 'scripts/switch-reference.tsx', output: { format: 'iife' } } },
+})
+const formHtml = readFileSync('dist-studio/index.html', 'utf8')
+  .replace(/src="\/assets\/index-[^"]+\.js"/, 'src="/switch-reference.js"')
+
 async function check(width, height, surface) {
   const touch = width < 700
-  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch,
+  const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch,
     reducedMotion: width === 320 ? 'reduce' : 'no-preference' })
   const errors = []
-  page.on('pageerror', e => errors.push(e.message))
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
-  page.on('request', r => { if (r.method() !== 'GET' || r.isNavigationRequest() && !r.url().endsWith('/')) errors.push(r.method()) })
-  page.setDefaultTimeout(5000)
+  const page = await context.newPage()
+  const form = await context.newPage()
+  for (const target of [page, form]) {
+    target.on('pageerror', e => errors.push(e.message))
+    target.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
+    target.on('request', r => { if (r.method() !== 'GET' || r.isNavigationRequest() && !r.url().endsWith('/')) errors.push(r.method()) })
+    target.setDefaultTimeout(5000)
+  }
+  const origin = 'http://127.0.0.1:4393/'
+  await form.route(origin, route => route.fulfill({
+    contentType: 'text/html',
+    body: formHtml.replace('<html ', '<html data-surface="' + (surface === 'scuro' ? 'dark' : 'light') + '" '),
+  }))
+  await form.route(origin + 'switch-reference.js', route => route.fulfill({
+    contentType: 'text/javascript', body: output.find(chunk => chunk.type === 'chunk').code,
+  }))
+  await form.goto(origin)
+  await form.locator('form').waitFor()
+  await form.evaluate(() => document.fonts.ready)
   await page.goto('http://127.0.0.1:4393/#componenti/switch')
   await setTheme(page, surface)
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  const demo = form.getByRole('region', { name: 'Fondo ' + surface })
+  const live = page.getByRole('region', { name: 'Disabilitato', exact: true })
   const sizes = page.getByRole('region', { name: 'Dimensioni', exact: true })
   const control = name => sizes.getByRole('switch', { name, exact: true })
   const label = node => node.locator('xpath=ancestor::label')
@@ -34,7 +60,7 @@ async function check(width, height, surface) {
   await page.evaluate(() => document.fonts.ready)
   await finish(page.locator('article'))
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
-  for (const area of [sizes, demo]) {
+  for (const area of [sizes, demo, live]) {
     assert.equal(await area.locator('[aria-busy], [aria-checked=mixed], [aria-invalid=true]').count(), 0)
   }
   const appearance = node => node.evaluate(el => {
@@ -94,14 +120,18 @@ async function check(width, height, surface) {
     }
   }
   assert.ok(!await normal.isChecked())
-  const blocked = demo.locator('input:disabled')
-  assert.deepEqual(await blocked.evaluateAll(nodes => nodes.map(n => n.checked).sort()), [false, true])
-  for (const node of await blocked.all()) {
+  const blocked = []
+  for (const area of [demo, live]) {
+    const fields = area.locator('input:disabled')
+    assert.deepEqual(await fields.evaluateAll(nodes => nodes.map(n => n.checked).sort()), [false, true])
+    blocked.push(...await fields.all())
+  }
+  for (const node of blocked) {
     const state = await appearance(node)
     await label(node).scrollIntoViewIfNeeded()
     const { x, y, width: w, height: h } = await label(node).boundingBox()
-    if (touch) await page.touchscreen.tap(x + w / 2, y + h / 2)
-    else await page.mouse.click(x + w / 2, y + h / 2)
+    if (touch) await node.page().touchscreen.tap(x + w / 2, y + h / 2)
+    else await node.page().mouse.click(x + w / 2, y + h / 2)
     assert.deepEqual(await appearance(node), state)
     assert.ok(!await node.evaluate(el => el.matches(':focus')))
   }
@@ -282,7 +312,7 @@ async function check(width, height, surface) {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await finish(label(normal))
     assert.deepEqual(await pose(normal), rest)
-    for (const node of await blocked.all()) {
+    for (const node of blocked) {
       const before = await pose(node)
       await label(node).hover()
       await finish(label(node))
@@ -297,7 +327,7 @@ async function check(width, height, surface) {
   assert.deepEqual(await appearance(normal), [23, 3, 3, 2, 8, true])
   assert.deepEqual(errors, [])
   console.log('Switch', width, surface, 'OK')
-  await page.close()
+  await context.close()
 }
 
 try {
