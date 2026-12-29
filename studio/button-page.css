@@ -1,8 +1,3 @@
-.button-size-reference {
-  min-height: var(--dimensions-control-height-touch);
-  color: var(--action);
-  font: var(--font-ui-label-m);
-}
 .button-types h3, .button-states h3 {
   margin: 0;
   font: var(--font-ui-heading-s);

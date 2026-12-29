@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { NavigationLink } from '../src/components/NavigationLink'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { ComponentGuide } from './component-guide'
 import { pixels } from './token-values'
@@ -13,9 +12,7 @@ export const buttonGuide: ComponentGuide = {
   examples: [
     {
       id: 'dimensioni', title: 'Dimensioni',
-      description: <>Medium è la misura predefinita. Confronta ogni taglia con Disabled.{' '}
-        <NavigationLink className="button-size-reference" href="#fondamenti/dimensioni" scia="underlined">Dimensioni dei controlli nei Fondamenti</NavigationLink>
-      </>,
+      description: 'Medium è la misura predefinita. Confronta ogni taglia con Disabled.',
       demo: preview(<Sizes />),
       code: snippet(keys(sizes).flatMap(size => [
         `<Button size="${size}">Continua</Button>`, `<Button size="${size}" disabled>Continua</Button>`,

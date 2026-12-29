@@ -2,7 +2,6 @@ import { practices, type ComponentPage, type Practice } from './component-guide'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { ComponentExample } from './ComponentExample'
-import { ComponentsLink } from './ComponentsLink'
 import './component-documentation.css'
 
 type Props = {
@@ -26,10 +25,7 @@ function Guide({ current }: { current: ComponentPage }) {
   const sectionId = (id: string) => path + '/' + id
   return (
     <article className={'components component-documentation ' + path.split('/').at(-1) + '-guide'}>
-      <div className="documentation-title">
-        <h1 id="titolo">{current.title}</h1>
-        <ComponentsLink />
-      </div>
+      <h1 id="titolo">{current.title}</h1>
       <p className="lead">{description}</p>
       {examples.map(({ id, title, description, code, demo }) => (
         <ComponentExample key={id} id={sectionId(id)} title={title} description={description} code={code}>

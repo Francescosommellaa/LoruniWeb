@@ -3,14 +3,6 @@
   margin-block: var(--dimensions-spacing-16) var(--section-space);
   border-bottom: var(--rule);
 }
-.documentation-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--dimensions-spacing-16);
-}
-.documentation-title .components-link { margin: 0; }
 .component-documentation .lead { max-width: none; margin-bottom: var(--section-space); }
 .component-documentation > section {
   border-top: var(--rule);
