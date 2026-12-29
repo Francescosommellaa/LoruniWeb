@@ -36,11 +36,18 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   checkCursors('dist-studio')
   const photos = new Set(['spritz', 'negroni', 'salvia', 'martini', 'espresso', 'ciliegia'])
   let hasPortrait = false
+  let bookmark = false
   for (const file of files('dist-studio')) {
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
     assert.doesNotMatch(path, /message-circle-circle-color/, 'Feedback usa il fumetto nel colore del testo')
     if (/^assets\/cursor-.*\.svg$/.test(path)) {
       assert.match(path, /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading)-[\w-]+\.svg$/)
+      continue
+    }
+    if (/^assets\/bookmark-outline-color-[\w-]+\.svg$/.test(path)) {
+      assert.equal(bookmark, false, 'Segnalibro duplicato')
+      assert.ok(readFileSync(file).equals(readFileSync('src/icons/actions/bookmark-outline-color.svg')), path)
+      bookmark = true
       continue
     }
     if (/^assets\/avatar-elena-[\w-]+\.webp$/.test(path)) {
@@ -61,6 +68,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
     }
   }
   assert.deepEqual([...photos], [], 'Mancano foto di Scroller')
+  assert.ok(bookmark, 'Manca il segnalibro di Empty State')
   assert.ok(hasPortrait, 'Manca il ritratto di Avatar')
   for (const asset of ['design-system.css', 'favicon.ico', 'favicon-dark.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
     assert.ok(readFileSync('dist-studio/' + asset).equals(readFileSync('public/' + asset)), asset)
