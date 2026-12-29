@@ -17,21 +17,24 @@ export function SectionNav({ section, sections, label, prepare }: Props) {
     const line = indicator.current!
     const active = nav.current!.querySelector('a[aria-current]')
     if (!active) {
-      line.style.gridColumn = ''
+      line.style.removeProperty('--section-track')
       return
     }
 
     // Capture the visible line before switching tracks, including mid-reversal.
-    const from = line.style.gridColumn ? line.getBoundingClientRect() : null
+    const from = line.style.getPropertyValue('--section-track') ? line.getBoundingClientRect() : null
     const to = active.getBoundingClientRect()
     const viewport = window.innerWidth
     line.classList.remove('moving')
-    line.style.gridColumn = column + ' / span 1'
+    line.style.setProperty('--section-track', String(column))
     if (!from?.width || !to.width) return
 
-    line.style.setProperty('--slide-x', from.left - to.left + 'px')
+    const target = line.getBoundingClientRect()
+    line.style.setProperty('--slide-x', from.left - target.left + 'px')
+    line.style.setProperty('--slide-y', from.top - target.top + 'px')
     line.style.setProperty('--slide-scale', String(from.width / to.width - 1))
     line.style.setProperty('--slide-viewport', viewport + 'px')
+    line.style.setProperty('--slide-rem', getComputedStyle(document.documentElement).fontSize)
     // Commit the starting state before transitioning back to the new track.
     line.getBoundingClientRect()
     line.classList.add('moving')

@@ -94,13 +94,18 @@ html:has(.studio-search[open]) { overflow: hidden; }
   .studio-search[open] { animation: search-enter 210ms ease-in-out; }
   @keyframes search-enter { from { opacity: 0; transform: translateY(-8px); } }
 }
-@media (max-width: 62rem) {
+@container studio (width <= 62rem) {
   .search-trigger :is(span, kbd) { display: none; }
 }
-@media (max-width: 52rem) {
+@container studio (width <= 52rem) {
   header .identity { gap: var(--dimensions-spacing-4); }
 }
-@media (max-width: 40rem) {
+@container studio (width <= 40rem) {
   header .identity { width: min(100%, 23rem); justify-content: space-between; }
   .identity .switcher { margin-right: auto; padding-left: 0; }
+}
+@container studio (width < 17.5rem) {
+  .search-bar { padding: var(--dimensions-spacing-4); gap: var(--dimensions-spacing-4); }
+  .search-bar > svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
+  .search-bar input { padding-inline-start: var(--dimensions-spacing-4); }
 }

@@ -22,6 +22,12 @@ Seleziona il codice e chiudi il pannello con Spazio. Il velo di Nebbia deve spar
 
 Verifica dopo la build con `node scripts/check-component-documentation.mjs <percorso-playwright>` per Button e `node scripts/check-component-pages.mjs <percorso-playwright>` per il catalogo. Per ogni migrazione verifica anche le demo, le ancore, l’apertura con Invio e Spazio, la copia esatta e negata, la compilazione degli esempi e i due temi a 1440, 390 e 320 px.
 
+## Testata e ingrandimento del testo
+
+29 dicembre 2026 · La testata usa la larghezza disponibile in rapporto al carattere radice. Quando manca spazio, Cerca mantiene la lente e il nome accessibile, la navigazione passa sotto i comandi e, alle misure più strette, dispone le tre voci in verticale. La linea segue la sezione corrente anche al cambio di direzione. La ricerca deve portare il focus al titolo senza coprirlo.
+
+Dopo la build esegui `node scripts/check-studio-header.mjs <percorso-playwright>`. Su Button e Choicebox verifica l’ingrandimento del solo testo dal 100% al 200% e il ritorno, entrambi i temi, l’apertura del menu, la ricerca, la navigazione e il selettore del tema. Aggiungi l’URL dello Studio con la barra finale per la verifica pubblica. Usa anche `check-section-nav.mjs` per il ridimensionamento durante il movimento e `check-studio-reload.mjs` per scorrimento e ricarica.
+
 ## Cerca
 
 Verifica la lente anche quando la larghezza nasconde l’etichetta. Dopo la build esegui `node scripts/check-action-integrations.mjs <percorso-playwright>` per provare apertura, cancellazione e ritorno del focus, i due comandi di Split Button in Solo icona e i pulsanti dei campi modificabili di data e ora. Controlla entrambe le superfici.
@@ -58,7 +64,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 42 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, Label e Number Input, include Filtri dopo MultiSelect e Choicebox dopo Radio Button e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Skeleton, Shaker, Badge, Status Dot, Avatar, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 43 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, Label e Number Input, include Filtri dopo MultiSelect e Choicebox dopo Radio Button e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Destructive Action Modal, Skeleton, Shaker, Badge, Status Dot, Avatar, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Cerca, Calendario, Orologio, Comando personalizzato, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -134,7 +140,13 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 
 ## Skeleton
 
-29 dicembre 2026 · In `#componenti/skeleton` dopo Foglio, prova «In caricamento» nelle quattro demo del template di Button. Le misure fisse riuniscono larghezza, altezza e contenuto in arrivo di [Geist Skeleton](https://vercel.com/geist/skeleton). Le capsule seguono il testo, i gradienti mostrano i tre profili e l’elenco resta statico. L’estensione di un pixel per il bordo dei pulsanti non serve sulle sagome prive di bordo. Cerca include la pagina, i quattro esempi e Buone pratiche. Dopo la build esegui `node scripts/check-skeleton.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px nei due temi per ingombri, focus, movimento ridotto e codice copiabile.
+29 dicembre 2026 · In `#componenti/skeleton` dopo Destructive Action Modal, prova «In caricamento» nelle quattro demo del template di Button. Le misure fisse riuniscono larghezza, altezza e contenuto in arrivo di [Geist Skeleton](https://vercel.com/geist/skeleton). Le capsule seguono il testo, i gradienti mostrano i tre profili e l’elenco resta statico. L’estensione di un pixel per il bordo dei pulsanti non serve sulle sagome prive di bordo. Cerca include la pagina, i quattro esempi e Buone pratiche. Dopo la build esegui `node scripts/check-skeleton.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px nei due temi per ingombri, focus, movimento ridotto e codice copiabile.
+
+## Destructive Action Modal
+
+29 dicembre 2026 · Apri [Destructive Action Modal](../studio/DestructiveActionModalPage.tsx) in `#componenti/destructive-action-modal` dopo Foglio. Il template di Button raccoglie quattro esempi locali ispirati a [Geist](https://vercel.com/geist/destructive-action-modal). Prova Luna per l’azione irreversibile, Alba per quella reversibile, Classici per l’attesa e Tramonto per l’errore con nuovo tentativo. Ogni esempio usa lo stesso modulo per demo e codice. La ricerca include la scheda, gli esempi e Buone pratiche.
+
+Dopo la build esegui `node scripts/check-destructive-action-modal.mjs <percorso-playwright>` a 1440, 390 e 320 px sui due temi. Controlla maiuscole e spazi, Invio, focus, annullamento, errore, interruzione del movimento e codice copiabile. La prova accetta anche l’URL dello Studio come ultimo argomento. Le demo non modificano dati e non contattano servizi.
 
 ## Foglio
 
