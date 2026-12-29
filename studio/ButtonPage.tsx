@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
-import { Link } from '../src/components/Link'
+import { NavigationLink } from '../src/components/NavigationLink'
 import { ControlChoice } from './ControlChoice'
 import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
@@ -150,7 +150,7 @@ function Comparison() {
           </div>
         ))}
       </div>
-      <Link className="button-size-reference" href="#fondamenti/dimensioni" underlined>Dimensioni dei controlli nei Fondamenti</Link>
+      <NavigationLink className="button-size-reference" href="#fondamenti/dimensioni" scia="underlined">Dimensioni dei controlli nei Fondamenti</NavigationLink>
       <h2>Varianti e stati</h2>
       <p>Hover, pressione e focus sono mostrati anche a riposo. Prova i pulsanti con il puntatore oppure usa Tab e poi Invio o Spazio.</p>
       <output className="button-result">{last ? last + ' · Prove registrate ' + count : 'Nessun esempio attivato'}</output>

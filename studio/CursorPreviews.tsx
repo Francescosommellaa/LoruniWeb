@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { ArrowUpRight, Moon } from 'lucide-react'
 import { Button } from '../src/components/Button'
-import { Link } from '../src/components/Link'
+import { NavigationLink } from '../src/components/NavigationLink'
 import { Slider } from '../src/components/Slider'
 import { TextInput } from '../src/components/TextInput'
 import { Cursor } from '../src/components/cursor/Cursor'
@@ -47,10 +47,10 @@ export function CursorPreviews() {
         <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />
       </Example>
       <Example kind="card" label="Card" description="La freccia indica che puoi aprire la scheda.">
-        <Link data-card="" href="#componenti/button" icon={ArrowUpRight}>Pulsanti</Link>
+        <NavigationLink scia="plain" data-card="" href="#componenti/button" icon={ArrowUpRight}>Pulsanti</NavigationLink>
       </Example>
       <Example kind="link" dark label="Link" description="La catena segnala un collegamento.">
-        <Link href="#componenti/link" underlined>Scopri Link</Link>
+        <NavigationLink href="#componenti/link" scia="underlined">Scopri Link</NavigationLink>
       </Example>
       <Example kind="drag" label="Trascinamento" description="Quando vedi le frecce, trascina la presa.">
         <div className="preview-slider">

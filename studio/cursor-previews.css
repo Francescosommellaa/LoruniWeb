@@ -31,10 +31,9 @@
     radial-gradient(ellipse at 70% 100%, #ffad52, #df461e 48%, #521c21 88%);
 }
 .preview-sunset { place-self: stretch; border-radius: inherit; }
-.preview-scene .loruni-link {
+.preview-scene .navigation-link {
   min-height: var(--dimensions-control-height-touch);
   font: var(--font-ui-heading-s);
-  --visited-ink: var(--paper);
   color: var(--paper);
 }
 .preview-scene [data-card] {

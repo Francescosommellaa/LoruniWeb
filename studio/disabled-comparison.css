@@ -29,7 +29,6 @@
 }
 .disabled-pair[data-surface="dark"] {
   --nebbia-surface: dark;
-  --visited-ink: var(--colori-base-vermilion-300);
   color: var(--paper);
   background: var(--ink);
   border-color: var(--ink);

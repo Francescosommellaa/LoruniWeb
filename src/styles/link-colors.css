@@ -1,0 +1,13 @@
+/* Semantic roles follow the closest surface, including nested comparisons. */
+:root, [data-surface="light"] {
+  --link-rest: var(--colori-semantici-ui-text-primary);
+  --link-action: var(--colori-semantici-ui-action-primary);
+  --link-visited: var(--colori-base-earth-700);
+  --link-disabled: var(--colori-semantici-ui-border-subtle);
+}
+[data-surface="dark"], [data-dark="true"] {
+  --link-rest: var(--colori-semantici-ui-text-inverse);
+  --link-action: color-mix(in srgb, var(--colori-semantici-brand-accent) 80%, var(--link-rest));
+  --link-visited: color-mix(in srgb, var(--colori-semantici-brand-support) 60%, var(--link-rest));
+  --link-disabled: var(--colori-semantici-ui-text-secondary);
+}

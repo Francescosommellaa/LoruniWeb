@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type PointerEvent } from 'rea
 import { X, type LucideIcon } from 'lucide-react'
 import { Button, type ButtonProps, type ButtonSize } from './Button'
 import { Link, type LinkProps } from './Link'
+import { NavigationLink } from './NavigationLink'
 import './Banner.css'
 
 type BannerAction = { label: string, disabled?: boolean } & (
@@ -41,6 +42,15 @@ function illuminate({ pointerType, currentTarget, clientX, clientY }: PointerEve
 
 function dim({ currentTarget }: PointerEvent<HTMLDivElement>) {
   delete currentTarget.dataset.lit
+}
+
+function BannerDestination({ href, target, rel, disabled, label }: BannerAction & { href: string }) {
+  const origin = globalThis.location?.origin ?? 'https://loruni.it'
+  const destination = new URL(href, globalThis.document?.baseURI ?? origin)
+  const attributes = { href, target, rel, disabled }
+  return destination.origin === origin
+    ? <NavigationLink {...attributes} scia="underlined">{label}</NavigationLink>
+    : <Link {...attributes} underlined>{label}</Link>
 }
 
 export function Banner({
@@ -85,8 +95,7 @@ export function Banner({
           </div>
           {(action || dismissible) && <div className="banner-actions dark-controls">
             {action && (action.href !== undefined
-              ? <Link href={action.href} target={action.target} rel={action.rel} disabled={action.disabled}
-                  underlined>{action.label}</Link>
+              ? <BannerDestination {...action} />
               : <Button size={size} variant="secondary" onClick={action.onClick} disabled={action.disabled}
                   loading={action.loading} confirmed={action.confirmed}>{action.label}</Button>)}
             {dismissible && <Button variant="ghost" size={size} icon={<X />} iconPosition="only"

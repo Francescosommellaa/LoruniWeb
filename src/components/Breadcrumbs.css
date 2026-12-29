@@ -58,7 +58,7 @@
   height: var(--dimensions-icon-s);
   color: var(--disabled-label);
 }
-.breadcrumbs :is(.loruni-link, [aria-current], button) {
+.breadcrumbs :is(.navigation-link, [aria-current], button) {
   display: inline-flex;
   position: relative;
   align-items: center;
@@ -77,33 +77,32 @@
   padding: 0;
   cursor: pointer;
 }
-.breadcrumbs :is([data-icon-only], button) {
+.breadcrumbs :is([data-crumb-icon-only], button) {
   justify-content: center;
   inline-size: var(--dimensions-control-height-touch);
   min-block-size: var(--dimensions-control-height-touch);
 }
-.breadcrumbs .loruni-link[data-icon-only]:not([data-inline]) { margin-block: 0; }
-.breadcrumbs :is(.scia, [aria-current] > span) {
+.breadcrumbs .navigation-link { border-radius: var(--dimensions-radius-m); }
+.breadcrumbs :is(.breadcrumb-label, [aria-current] > span) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   transition: none;
 }
-.breadcrumbs [data-icon-only] > span:not(.link-hit) {
+.breadcrumbs [data-crumb-icon-only] > span {
   position: absolute;
   clip-path: inset(50%);
   max-width: 100%;
 }
-.breadcrumbs .scia::before, .breadcrumbs .scia::after { content: none; }
-.breadcrumbs :is(a.loruni-link, button) {
+.breadcrumbs :is(a.navigation-link, button) {
   /* Impulso Soft reads this colour for both its ring and its fading edge. */
   --colori-semantici-brand-accent: var(--crumb-pressed);
   color: var(--crumb-link);
 }
 @media (hover: hover) {
-  .breadcrumbs :is(a.loruni-link, button):hover { color: var(--crumb-hover); }
+  .breadcrumbs :is(a.navigation-link, button):hover { color: var(--crumb-hover); }
 }
-.breadcrumbs :is(a.loruni-link, button):active { color: var(--crumb-pressed); }
+.breadcrumbs :is(a.navigation-link, button):active { color: var(--crumb-pressed); }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .breadcrumbs :is(a.loruni-link, button) { transition: color var(--icon-motion); }
+  .breadcrumbs :is(a.navigation-link, button) { transition: color var(--icon-motion); }
 }

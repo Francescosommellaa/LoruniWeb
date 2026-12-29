@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ChevronRight, Ellipsis, type LucideIcon } from 'lucide-react'
 import type { ControlSize } from './ControlSurface'
-import { Link } from './Link'
+import { NavigationLink } from './NavigationLink'
 import { validDestination } from './control-contract'
 import './ControlSurface.css'
 import './Breadcrumbs.css'
@@ -23,7 +23,7 @@ export type BreadcrumbsProps = {
 
 function CurrentLevel({ label, icon: Icon, iconOnly }: BreadcrumbItem) {
   return (
-    <span aria-current="page" title={label} data-icon-only={iconOnly || undefined}>
+    <span aria-current="page" title={label} data-crumb-icon-only={iconOnly || undefined}>
       {Icon && <Icon aria-hidden="true" />}
       <span>{label}</span>
     </span>
@@ -31,11 +31,14 @@ function CurrentLevel({ label, icon: Icon, iconOnly }: BreadcrumbItem) {
 }
 
 function Level({ item }: { item: BreadcrumbItem }) {
-  const { label, href, icon, iconOnly } = item
+  const { label, href, icon: Icon, iconOnly } = item
   if (!validDestination(href)) throw Error('Destinazione Breadcrumbs non valida')
   return (
-    <Link href={href} icon={icon} iconPosition="start" title={label}
-      data-icon-only={iconOnly || undefined} aria-label={iconOnly ? label : undefined}>{label}</Link>
+    <NavigationLink href={href} title={label} data-crumb-icon-only={iconOnly || undefined}
+      aria-label={iconOnly ? label : undefined}>
+      <>{Icon && <Icon aria-hidden="true" />}</>
+      <span className="breadcrumb-label">{label}</span>
+    </NavigationLink>
   )
 }
 

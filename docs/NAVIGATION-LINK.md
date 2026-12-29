@@ -3,7 +3,7 @@
 28 dicembre 2026 · Specifica del titolare. Integra [Design](../DESIGN.md#navigationlink)
 e conserva il [movimento approvato](MOTION.md#navigationlink).
 
-Usa Link nei contenuti, NavigationLink per una destinazione della struttura
+Dal 29 dicembre 2026 usa Link per destinazioni esterne o riferimenti nel testo, NavigationLink per navigare tra le pagine
 e Button per un’azione. «Torna a Fondamenti» ha un indirizzo preciso.
 «Torna indietro» nella cronologia è un comando. Non annidare mai elementi
 interattivi, neppure nelle icone o nelle copertine.
@@ -30,7 +30,7 @@ identifica l’ambiente corrente con `true`, distinto dalla pagina.
 La posizione resta visibile a riposo, al passaggio, durante la pressione
 e al focus. La barra e l’indice mantengono gli indicatori propri. Sulle
 superfici un tratto fisso interno resta sopra l’onda, separato dal focus
-esterno. Niente spunte di conferma. Solo «Scorri» e «Scegli il tuo gusto» usano `scia="plain"` e `scia="underlined"` rispettivamente. Nessuna visita anche in questi due casi.
+esterno. Niente spunte di conferma. «Scorri» e «Scegli il tuo gusto» usano `scia="plain"` e `scia="underlined"` rispettivamente. Il footer, il rimando di Button, Banner interno e le due anteprime Cursor conservano il trattamento Scia precedente. Nessun percorso assume il colore di visita.
 
 ## Prova
 

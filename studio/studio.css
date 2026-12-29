@@ -450,8 +450,6 @@ summary {
 }
 .scia-study a + a {
   background: var(--ink);
-  color: var(--paper);
-  --visited-ink: var(--colori-base-vermilion-300);
 }
 .scia-study a:first-child { border-radius: var(--edge) 0 0 var(--edge); }
 .scia-study a:last-child { border-radius: 0 var(--edge) var(--edge) 0; }

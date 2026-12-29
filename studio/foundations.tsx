@@ -195,12 +195,12 @@ export function Motion() {
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
       <h2>Scia</h2>
-      <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea riprende il colore del link a riposo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
+      <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea segue il colore del testo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
       <div className="scia-study">
-        <Link href="#fondamenti/colori" icon={ArrowRight}>Colori del marchio</Link>
-        <Link href="#componenti/button" icon={ArrowRight}>Varianti di Button</Link>
+        <Link href="https://www.w3.org/TR/css-color-4/" rel="noreferrer" icon={ArrowRight}>Colori CSS</Link>
+        <Link data-surface="dark" href="https://www.w3.org/TR/css-animations-1/" rel="noreferrer" icon={ArrowRight}>Animazioni CSS</Link>
       </div>
-      <p>Apri un link e torna indietro. Il colore dipende dalla cronologia.</p>
+      <p>Apri una specifica del W3C e torna indietro. Il colore dipende dalla cronologia.</p>
       <h2>Impulso Soft</h2>
       <div className="impulso-study">
         <div>

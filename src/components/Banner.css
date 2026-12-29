@@ -14,7 +14,6 @@
   --banner-shade: var(--colori-semantici-brand-dominant);
   --banner-veil: color-mix(in srgb, var(--banner-shade), transparent);
   --nebbia-surface: dark;
-  --visited-ink: var(--colori-base-vermilion-300);
   display: flex;
   align-items: center;
   flex-wrap: wrap;

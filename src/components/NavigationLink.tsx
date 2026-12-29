@@ -16,7 +16,7 @@ export type NavigationLinkProps = NavigationAnchorProps & (
   size?: ControlSize
   fullWidth?: boolean
 } & (
-  | { scia: 'plain' | 'underlined', children: string, icon: LucideIcon, iconPosition?: 'start' | 'end',
+  | { scia: 'plain' | 'underlined', children: string, icon?: LucideIcon, iconPosition?: 'start' | 'end',
       surface?: never, size?: never, fullWidth?: never, matchLocation?: never, 'aria-current'?: never }
   | { children: string, scia?: never, surface?: Surface, icon?: LucideIcon, iconPosition?: 'start' | 'end' }
   | { children: (string | ReactElement)[], scia?: never, surface?: never, size?: never, icon?: never, iconPosition?: never }

@@ -10,7 +10,7 @@ import { DisabledComparison } from './DisabledComparison'
 import './banner-page.css'
 
 const sizes = ['small', 'medium', 'large'] as const
-const actions = ['Button', 'Link', 'Nessuna'].map(label => ({ label, value: label }))
+const actions = ['Button', 'NavigationLink', 'Nessuna'].map(label => ({ label, value: label }))
 const initialTitle = 'Luce al tramonto'
 const gradient = { label: 'Vedi gradienti', href: '#fondamenti/gradienti' }
 
@@ -35,7 +35,7 @@ export function BannerPage() {
   const [visible, setVisible] = useState(true)
   const [count, setCount] = useState(0)
   const toggle = useRef<HTMLButtonElement>(null)
-  const action: BannerProps['action'] = kind === 'Link' ? { ...gradient, disabled }
+  const action: BannerProps['action'] = kind === 'NavigationLink' ? { ...gradient, disabled }
     : kind === 'Button' ? { label: 'Cambia icona', disabled, onClick() {
       setIcon(true)
       setMoon(!moon)

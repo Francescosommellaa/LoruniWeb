@@ -39,7 +39,7 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 - Preferisci disabled nativo, fuori da Tab e dai dati del modulo. Per aria-disabled impedisci l’azione anche da tastiera e conserva il focus visibile quando previsto. Nessuna risposta a passaggio, pressione, trascinamento, ripetizione o rilascio, anche al cambio di stato durante il gesto. Conserva Cursor Disabled, il fallback nativo e i colori di sistema in colori forzati.
 - Read-only conserva focus, selezione e copia. Loading comunica l’attesa e mantiene il comportamento di focus del componente. Conferma, errore, selezione e stato vuoto restano distinguibili. Preserva stile, animazioni e interazioni degli stati disponibili.
 
-Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Almeno 4,5 a 1 per testo e segni sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le azioni trasparenti verifica l’assenza di riempimento e almeno 3 a 1 tra i due inchiostri. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch e slider valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
+Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Salvo [Link Disabled](#link), almeno 4,5 a 1 per testo e segni sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le azioni trasparenti verifica l’assenza di riempimento e almeno 3 a 1 tra i due inchiostri. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch e slider valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
 
 ## Geometria
 
@@ -68,7 +68,7 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 29 dicembre 2026 · Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Linear 2, testo inverso e Radius Card. Mantieni la zona delle azioni sul fondo scuro ad alto contrasto. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta i comandi su una riga propria quando manca spazio.
 
-Solo i comandi ricevono il gesto. Usa Button per un’azione e Link per una destinazione, anche in Disabled. La chiusura è un Button indipendente. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
+Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un Button indipendente. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
 ## Brace
 
@@ -89,34 +89,44 @@ Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo d
 | Scelta | Esempio | Proprietà distintive | Stati esclusivi |
 | --- | --- | --- | --- |
 | Button, comando su `button` | Apri menu, cambia foto, conferma, torna indietro nella cronologia | `variant`, `size`, `fullWidth`, `disabled`, `loading`, `confirmed` | Disabled, Loading, Confirmed |
-| Link, riferimento su `a` | Consulta l’informativa, scrivi al locale | `href`, `disabled`, `inline`, `underlined` | Visited secondo il browser |
+| Link, riferimento su `a` | Fonte esterna, citazione nel testo, email | `href`, `disabled`, `inline`, `underlined` | Visited secondo il browser |
 | NavigationLink, percorso su `a` | Menu, indice, Esplora i cocktail, Successivo | `href`, `disabled`, `surface`, `size`, `fullWidth`, posizione di menu | Current solo nel gruppo che indica la posizione |
 
 Nessun Button Link, ruolo sostitutivo, destinazione fittizia o comando su un’ancora. Non intercettare l’attivazione per navigare. Per le eccezioni native e le prove vedi [audit dei controlli](docs/CONTROLS-AUDIT.md).
 
 ## Link già visitati
 
-Il 28 dicembre 2026 il titolare ha scelto :visited nativo. Per i contenuti usa solo il colore Earth 700 su chiaro o Vermilion 300 su scuro. Mantieni icone, sottolineature, ingombro ed effetti. Il browser decide in base alla cronologia. Un indirizzo aperto dal menu può risultare visitato anche nel testo. Menu, ritorni, pagina corrente, marchi, salti di accessibilità, telefono ed email mantengono il proprio aspetto. Nessuna spunta o descrizione aggiunta dall’app.
+Il 28 dicembre 2026 il titolare ha scelto `:visited` nativo. Per i colori aggiornati il 29 dicembre vedi [Link](#link). Mantieni icone, sottolineature, ingombro ed effetti. Il browser decide in base alla cronologia. Un indirizzo aperto dal menu può risultare visitato anche nel testo. Menu, ritorni, pagina corrente, marchi, salti di accessibilità, telefono ed email mantengono il proprio aspetto. Nessuna spunta o descrizione aggiunta dall’app.
 
 ## Scia
 
 Il 28 dicembre 2026 il titolare ha scelto Scia per i link e ha eliminato il rialzo al passaggio da tutti i pulsanti e collegamenti. L’area attiva e il testo restano fermi. Le icone conservano i propri gesti.
 
-Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il tratto usa il colore del testo a riposo e Border Default. Se il colore cambia al passaggio, indica quello di partenza con `--scia-ink`. Per i link già sottolineati usa `underlined` per conservare il segno a riposo sullo stesso tratto. Mantieni gli indicatori di navigazione e le sottolineature native nei paragrafi delle informative.
+Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il tratto usa il colore corrente del testo e Border Default. Per i link già sottolineati usa `underlined` per conservare il segno a riposo sullo stesso tratto. Mantieni gli indicatori di navigazione e le sottolineature native nei paragrafi delle informative.
 
 ## Link
 
-Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento di contenuto usa Link. Link e NavigationLink richiedono una destinazione valida. Quando disponibili rendono un’ancora con href. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
+Il 28 dicembre 2026 il titolare ha separato Link da Button. Dal 29 dicembre 2026 usa Link solo per una destinazione esterna, un recapito o un riferimento dentro un testo. In una frase usa `inline`, anche per una pagina interna. Per navigare tra pagine del sito o dello Studio usa sempre NavigationLink, anche nel footer, nei Breadcrumbs e nei rimandi autonomi. La regola vale anche nelle demo. Link e NavigationLink richiedono una destinazione valida. Quando disponibili rendono un’ancora con href. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
 
 29 dicembre 2026 · Su richiesta del titolare entrambe le primitive accettano `disabled` booleano. Secondo [ARIA in HTML del W3C](https://www.w3.org/TR/html-aria/#el-a), in Disabled rendi `<a role="link" aria-disabled="true">` senza `href`, attributo HTML `disabled`, destinazione alternativa o attributi di apertura. Conserva il nome accessibile, ometti l’annuncio di nuova scheda. Il componente gestisce ruolo e stato. Escludi Tab, attivazione, prefetch al passaggio, Current e Visited. Ferma subito Scia, onda e movimento delle icone. Mantieni eventuali linee a riposo nello stesso inchiostro attenuato del testo. Le superfici seguono ControlSurface. Alla riattivazione ripristina la navigazione nativa. Verifica i confronti in Studio con `node scripts/check-disabled-links.mjs <percorso-playwright>`.
 
-29 dicembre 2026 · Il titolare conferma il colore terracotta del Link disponibile su chiaro. Solo per questa coppia accetta 1,08 a 1 tra Earth 200 (`#b3441f`) e il neutro Disabled (`#6d6d6f`) su `#fafafa`. Verifica i colori esatti e almeno 4,5 a 1 sul fondo in entrambi gli stati. Mantieni le soglie condivise per tutti gli altri confronti.
+29 dicembre 2026 · Colori approvati per Link. Usa i ruoli semantici di Link sul fondo che ospita il testo. Icona e linea seguono `currentColor`. Le percentuali delle miscele sono in sRGB.
+
+| Stato | Chiaro | Scuro |
+| --- | --- | --- |
+| Default | Text Primary | Text Inverse |
+| Hover e Active | Action Primary | Brand Accent 80% e Text Inverse 20% |
+| Focus | Colore a riposo e Impulso Soft | Colore a riposo e Impulso Soft |
+| Visited | Earth 700 | Brand Support 60% e Text Inverse 40% |
+| Disabled | Border Subtle (Neutral 400) | Text Secondary (Neutral 800) |
+
+La visita modifica il riposo, anche al focus. Hover e Active prevalgono sulla visita. Disabled prevale sempre. Conserva almeno 4,5 a 1 sul fondo per il testo disponibile. Solo per Link Disabled verifica invece i due neutri esatti e almeno 3 a 1 rispetto al colore Default sullo stesso fondo. Questa regola sostituisce la deroga terracotta. In colori forzati lascia al sistema le tinte di visita e disabilitazione.
 
 Da disponibile il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Il focus visibile segue il contenuto, mentre l’area touch del link autonomo rimane ampia. Nel testo eredita la tipografia e sottolinea sempre il testo. Nei link autonomi la linea a riposo è facoltativa. Le icone iniziali o finali restano fuori dal tratto. Per una nuova scheda usa noopener e comunica l’apertura alle tecnologie assistive. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
 
 ## Breadcrumbs · Essenziale
 
-29 dicembre 2026 · Il percorso è una lista ordinata in una navigazione con nome. Ogni livello precedente usa Link con destinazione nativa. L’ultimo è testo statico con `aria-current="page"` e l’inchiostro Disabled del fondo, icona inclusa. Non ha destinazione né focus. Il separatore fisso ChevronRight è decorativo.
+29 dicembre 2026 · Il percorso è una lista ordinata in una navigazione con nome. Ogni livello precedente usa NavigationLink con destinazione nativa. L’ultimo è testo statico con `aria-current="page"` e l’inchiostro Disabled del fondo, icona inclusa. Non ha destinazione né focus. Il separatore fisso ChevronRight è decorativo.
 
 Taglie small, medium e large sulla scala Label e Icon dei comandi. Conserva il nome completo anche con la sola icona e quando la riga tronca il testo. Con `collapse` attivo, `maxItems` conta i livelli visibili (almeno due, tre per impostazione iniziale). Preserva radice e coda. Fra le due, il comando con i tre punti apre i livelli intermedi in ordine, sotto il percorso e sullo stesso fondo. Con la compressione disattivata mantieni ogni livello e consenti più righe.
 
@@ -126,7 +136,7 @@ Su richiesta del titolare, solo in Breadcrumbs usa esclusivamente neutri anche p
 
 28 dicembre 2026 · Il titolare distingue menu e ritorni dai collegamenti di contenuto. Usa NavigationLink per la struttura di navigazione, compresi gli indici, le schede e le loro frecce. Mostra la posizione corrente con aria-current e l’indicatore del menu, senza Scia, spunta o colore di visita. Componenti, Torna al sito e i collegamenti Precedente e Successivo in fondo alle schede usano la stessa superficie Ghost. La freccia precede il nome a sinistra per il ritorno e lo segue a destra per l’avanzamento. Nelle schede mantieni l’etichetta di direzione sopra il nome, nella stessa area cliccabile. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone. Marchi, salti di accessibilità e riferimenti nei paragrafi mantengono le proprie ancore native.
 
-Eccezione approvata il 28 dicembre 2026. «Scorri» e «Scegli il tuo gusto» guidano fra sezioni con NavigationLink e conservano Scia, icone, area attiva e linea a riposo esistenti, senza Visited. CTA, ritorni e direzioni non acquisiscono Current per coincidenza di indirizzo.
+Scia è ammessa solo nei percorsi che già la usavano. Dal 29 dicembre 2026 includono le informative del footer, il rimando alle dimensioni di Button, l’azione interna di Banner e le due anteprime Cursor. «Scorri» e «Scegli il tuo gusto» guidano fra sezioni con NavigationLink e conservano Scia, icone, area attiva e linea a riposo esistenti, senza Visited. CTA, ritorni e direzioni non acquisiscono Current per coincidenza di indirizzo.
 
 La [scheda tecnica di NavigationLink](docs/NAVIGATION-LINK.md) descrive taglie, larghezza, icone e nomi accessibili. Il percorso determina l’unica voce con `aria-current="page"` in ciascun menu. Hover, pressione e focus mantengono leggibile la posizione. «Torna a Fondamenti» indica una destinazione. «Torna indietro» nella cronologia richiede Button.
 
