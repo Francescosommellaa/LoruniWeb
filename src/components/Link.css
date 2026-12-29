@@ -19,7 +19,6 @@ p .loruni-link .link-hit { display: none; }
 .loruni-link[data-inline] svg:last-child { margin-inline-start: var(--dimensions-spacing-8); }
 
 .loruni-link { color: var(--link-rest); }
-.loruni-link[aria-disabled="true"] { --disabled-action-ink: var(--link-disabled); }
 
 /* Limit history styling to content. Structural anchors can share the same URL. */
 :is(.loruni-link, .legal-body a):is(:visited, [data-sample="visited"]):not(:where(
@@ -35,5 +34,4 @@ p .loruni-link .link-hit { display: none; }
 }
 @media (forced-colors: active) {
   :is(.loruni-link, .legal-body a) { --link-visited: VisitedText; }
-  .loruni-link[aria-disabled="true"] { --link-disabled: GrayText; }
 }

@@ -1,3 +1,5 @@
+@import './link-colors.css';
+
 :root {
   /* Existing light and dark surfaces converge toward the middle of the scale.
      Keep enough contrast for text and selected marks inside each surface. */
@@ -5,12 +7,14 @@
   --disabled-deep: color-mix(in srgb, var(--colori-semantici-brand-dominant) 67%, var(--colori-base-neutral-500));
   --disabled-on-pale: color-mix(in srgb, var(--colori-base-neutral-800) 75%, var(--colori-base-neutral-600));
   --disabled-on-deep: var(--colori-base-neutral-400);
-  --disabled-primary: color-mix(in srgb, var(--colori-semantici-ui-action-primary) 30%, var(--colori-semantici-ui-surface-default));
+  --disabled-primary: var(--colori-base-vermilion-100);
+  --disabled-on-primary: color-mix(in srgb, var(--colori-semantici-ui-action-primary) 40%, var(--colori-base-neutral-400));
+  --disabled-secondary: var(--colori-base-neutral-400);
+  --disabled-on-secondary: color-mix(in srgb, var(--colori-base-neutral-500) 75%, var(--colori-base-neutral-600));
 }
 :root, [data-surface="light"] {
   --disabled-label: var(--colori-base-neutral-600);
   --disabled-edge: var(--colori-base-neutral-500);
-  --disabled-action-ink: var(--disabled-label);
   --field-inactive: var(--disabled-pale);
   --disabled-ink: var(--disabled-on-pale);
   --disabled-track: var(--colori-base-neutral-400);
@@ -19,16 +23,15 @@
 [data-surface="dark"], [data-dark="true"] {
   --disabled-label: var(--colori-base-neutral-500);
   --disabled-edge: color-mix(in srgb, var(--colori-base-neutral-600) 55%, var(--colori-base-neutral-800));
-  --disabled-action-ink: color-mix(in srgb, var(--colori-base-neutral-500) 80%, var(--colori-base-neutral-600));
   --field-inactive: var(--disabled-deep);
   --disabled-ink: var(--disabled-on-deep);
   --disabled-track: color-mix(in srgb, var(--colori-base-neutral-800) 55%, var(--colori-base-neutral-600));
   --disabled-mark: color-mix(in srgb, var(--colori-base-neutral-400) 45%, var(--colori-base-neutral-300));
 }
 
-/* Content and navigation without a painted ControlSurface share the action ink. */
+/* Use the nearest surface even inside a dark banner on a light page. */
 :is(.loruni-link, .navigation-link)[aria-disabled="true"]:not([data-variant]) {
-  color: var(--disabled-action-ink);
+  color: var(--link-disabled);
   border-color: transparent;
   box-shadow: none;
   transition: none;
@@ -48,6 +51,6 @@
     --disabled-label: GrayText;
     --disabled-edge: GrayText;
     --disabled-ink: GrayText;
-    --disabled-action-ink: GrayText;
+    --disabled-on-secondary: GrayText;
   }
 }
