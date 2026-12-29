@@ -93,8 +93,10 @@ async function check(width) {
     }
   }
   for (const variant of ['Principale', 'Secondario', 'Con bordo', 'Senza sfondo']) {
-    const label = guide.locator('.button-types').getByText(variant, { exact: true })
-    assert.ok(await label.first().isVisible())
+    const button = guide.locator('.button-types').getByRole('button', { name: 'Continua · ' + variant, exact: true })
+    assert.ok(await button.isVisible())
+    assert.equal(await button.innerText(), 'Continua')
+    assert.equal(await guide.locator('.button-types').getByText(variant, { exact: true }).count(), 0)
   }
   for (const example of await examples.all()) {
     await example.locator('summary').click()
@@ -109,6 +111,8 @@ async function check(width) {
   }
   assert.equal(modules.length, 8)
   assert.match(modules[1], /confirmed=/)
+  assert.doesNotMatch(modules[1], /size|small|medium|large/i)
+  for (const variant of ['primary', 'secondary', 'outline', 'ghost']) assert.ok(modules[1].includes(variant))
   assert.doesNotMatch(modules[0] + modules[1], /disabled/)
   assert.equal(modules[3].match(/prefixIcon=/g).length, 3)
   assert.equal(modules[3].match(/suffixIcon=/g).length, 3)

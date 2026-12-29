@@ -67,6 +67,13 @@ export function ButtonReference() {
         </div>
       ))}
     </div>
+    {variants.map(variant => (
+      <div key={variant} className="example-row variant-sizes">
+        {sizes.map(size => (
+          <Button key={size} size={size} variant={variant} suffixIcon={<ArrowRight />}>Continua</Button>
+        ))}
+      </div>
+    ))}
     <div className="example-row button-disabled-sizes">
       {sizes.map(size => <Button key={size} size={size} disabled>Continua</Button>)}
     </div>

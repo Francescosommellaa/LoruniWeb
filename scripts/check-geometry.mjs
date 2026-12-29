@@ -1,3 +1,4 @@
+import { buttonReference } from './button-reference.mjs'
 // Run after both builds with the existing Playwright installation.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -23,16 +24,23 @@ try {
       await page.evaluate(() => document.fonts.ready)
     }
     await open('componenti/button', '.button-types button')
+    const reference = await buttonReference(page)
     for (const [size, height] of [['small', 32], ['medium', 40], ['large', 48]]) {
       const h = touch ? 48 : height
       const r = h === 32 ? 8 : 12
+      await check(page.locator('.button-sizes [data-size=' + size + ']'), [h, r])
       for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
-        const button = page.locator('.button-types [data-size=' + size + '][data-variant=' + variant + ']')
-        await check(button, [h, r])
-        const inset = ['primary', 'secondary'].includes(variant) ? 0 : 1
-        await check(button.locator('.button-wave'), [h - 2 * inset, r - inset])
+        const selector = ' [data-size=' + size + '][data-variant=' + variant + ']'
+        const buttons = [reference.locator('.variant-sizes' + selector)]
+        if (size === 'medium') buttons.push(page.locator('.button-types' + selector))
+        for (const button of buttons) {
+          await check(button, [h, r])
+          const inset = ['primary', 'secondary'].includes(variant) ? 0 : 1
+          await check(button.locator('.button-wave'), [h - 2 * inset, r - inset])
+        }
       }
     }
+    await reference.close()
     await open('componenti/navigation-link', '.navigation-preview nav')
     await check(page.locator('.navigation-preview nav a[aria-current]').first(), [48, 12])
     assert.deepEqual(await page.locator('.navigation-sizes a').evaluateAll(nodes =>

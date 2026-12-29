@@ -69,14 +69,13 @@ async function check(width, height) {
       assert.ok(await button.locator('.lucide-check').isVisible())
       assert.match(await result.innerText(), /\b1\b/)
     }
-    assert.equal(await matrix.locator('button:visible').count(), 12)
+    assert.equal(await matrix.locator('button:visible').count(), 4)
     assert.equal(await matrix.locator('button:disabled').count(), 0)
     assert.equal(await page.locator('.button-disabled button:disabled:visible').count(), 4)
     assert.equal(await matrix.locator('[data-example=available] button:enabled:visible').count(), 4)
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       const row = matrix.locator('button[data-variant=' + variant + ']')
-      assert.deepEqual(await row.evaluateAll(nodes => nodes.map(n => n.dataset.size)),
-        ['small', 'medium', 'large'])
+      assert.deepEqual(await row.evaluateAll(nodes => nodes.map(n => n.dataset.size)), ['medium'])
       assert.ok(await row.evaluateAll(nodes => nodes.every(n => n.offsetWidth <= n.parentElement.clientWidth)))
       const disabled = page.locator('.button-disabled [data-example=disabled] [data-variant=' + variant + ']')
       assert.equal(await disabled.getAttribute('data-size'), 'medium')
@@ -100,6 +99,9 @@ async function check(width, height) {
     assert.equal(await reference.locator('.loading-variants .button-shaker:visible').count(), 4)
     assert.equal(await reference.locator('section button:visible').count(), 28)
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
+      const sizes = reference.locator('.variant-sizes button[data-variant=' + variant + ']:visible')
+      assert.deepEqual(await sizes.evaluateAll(nodes => nodes.map(n => n.dataset.size)), ['small', 'medium', 'large'])
+      assert.ok(await sizes.evaluateAll(nodes => nodes.every(n => n.offsetWidth <= n.parentElement.clientWidth)))
       const row = reference.locator('section button[data-variant=' + variant + ']')
       assert.deepEqual(await row.evaluateAll(nodes => nodes.map(n => n.dataset.sample)),
         ['default', 'hover', 'active', 'focus', 'disabled', 'loading', 'confirmed'])
@@ -112,7 +114,7 @@ async function check(width, height) {
   await button.locator('.lucide-check').waitFor({ state: 'detached', timeout: 1600 })
   await button.click()
   const recorded = await result.innerText()
-  assert.match(recorded, /Principale · Medio/)
+  assert.match(recorded, /Principale · Prove registrate/)
   await setTheme(page, 'light')
   assert.equal(await matrix.evaluate(color), paper)
   assert.equal(await result.innerText(), recorded)

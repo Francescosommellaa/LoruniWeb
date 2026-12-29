@@ -31,15 +31,28 @@ try {
     await page.waitForURL(url + '#componenti/button')
     await page.waitForSelector('h1:text-is("Button")')
     await page.evaluate(() => document.fonts.ready)
-    const type = (variant, size = 'medium') => page.locator('.button-types [data-size=' + size + '][data-variant=' + variant + ']')
+    const type = variant => page.locator('.button-types [data-size=medium][data-variant=' + variant + ']')
     const button = type('primary')
     const count = page.locator('.button-variants output')
     const layout = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
     assert.ok(await layout())
-    assert.equal(await page.locator('.button-variants button').count(), 12)
+    assert.equal(await page.locator('.button-variants button').count(), 4)
     assert.equal(await page.locator('.button-disabled button:disabled').count(), 4)
     assert.equal(await page.locator('.button-states').count(), 0)
-    assert.deepEqual(await page.locator('.button-types h3').allTextContents(), ['Principale', 'Secondario', 'Con bordo', 'Senza sfondo'])
+    for (const [selector, names] of [
+      ['.button-sizes', ['Piccolo', 'Medio', 'Grande']],
+      ['.button-types', ['Principale', 'Secondario', 'Con bordo', 'Senza sfondo']],
+    ]) {
+      const group = page.locator(selector)
+      assert.deepEqual(await group.locator('button:visible').evaluateAll(nodes => nodes.map(n => n.ariaLabel)),
+        names.map(name => 'Continua · ' + name))
+      assert.deepEqual(await group.evaluate(el => {
+        const copy = el.cloneNode(true)
+        copy.querySelectorAll('button, output').forEach(n => n.remove())
+        return copy.textContent.trim()
+      }), '')
+      assert.deepEqual(await group.locator('button').allInnerTexts(), names.map(() => 'Continua'))
+    }
     assert.doesNotMatch(await page.locator('article').innerText(), /danger/i)
     assert.equal(await button.evaluate(el => el.type), 'button')
     if (touch) await button.tap()
@@ -69,7 +82,7 @@ try {
     assert.ok(await button.isEnabled())
     assert.equal(await button.getAttribute('aria-disabled'), null)
     for (const [size, pixels] of [['Small', 32], ['Medium', 40], ['Large', 48]]) {
-      assert.equal((await type('primary', size.toLowerCase()).boundingBox()).height, touch ? 48 : pixels)
+      assert.equal((await page.locator('.button-sizes [data-size=' + size.toLowerCase() + ']').boundingBox()).height, touch ? 48 : pixels)
     }
     for (const variant of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
       const button = type(variant.toLowerCase())
@@ -93,7 +106,7 @@ try {
     const cells = reference.locator('section button')
     assert.equal(await cells.count(), 28)
     const samples = []
-    for (const controls of [cells, reference.locator('.loading-variants button, .button-disabled-sizes button'), page.locator('.button-variants button, .button-disabled button, .button-loading button')]) {
+    for (const controls of [cells, reference.locator('.variant-sizes button, .loading-variants button, .button-disabled-sizes button'), page.locator('.button-variants button, .button-disabled button, .button-loading button')]) {
       samples.push(...await controls.evaluateAll(nodes => nodes.map(el => {
       let bg = el
       while (getComputedStyle(bg).backgroundColor === 'rgba(0, 0, 0, 0)') bg = bg.parentElement
