@@ -12,7 +12,8 @@ const server = await preview({
 async function appearance(link) {
   return link.evaluate(async el => {
     await Promise.all(el.getAnimations().map(anim => anim.finished))
-    const text = el.querySelector('.scia')
+    if (el.querySelector('.scia')) throw Error('Scia nel percorso')
+    const text = el.querySelector('.breadcrumb-label')
     const css = getComputedStyle(el)
     return [css.color, css.backgroundColor, css.boxShadow, css.textDecorationLine,
       getComputedStyle(text, '::before').content, getComputedStyle(text, '::after').content,
@@ -44,6 +45,10 @@ async function check(width, height) {
   const link = demo.getByRole('link', { name: 'Componenti' })
   const current = demo.locator('[aria-current=page]')
   assert.ok(await home.locator('svg').isVisible())
+  assert.ok(await home.evaluate(a => {
+    const label = a.querySelector('.breadcrumb-label')
+    return getComputedStyle(label).clipPath === 'inset(50%)' && a.clientWidth === 48
+  }), 'Panoramica mantiene la sola icona')
   assert.equal(await link.getAttribute('href'), '#componenti')
   assert.equal(await demo.locator('.lucide-chevron-right[aria-hidden=true]:visible').count(), 2)
   assert.equal(await current.innerText(), 'Breadcrumbs')
@@ -52,7 +57,7 @@ async function check(width, height) {
   assert.equal(await trails.locator(':is(a,button) :is(a,button,input,[tabindex])').count(), 0)
   assert.ok(await trails.evaluateAll(nodes => nodes.length >= 4 && nodes.every(nav =>
     nav.scrollWidth <= nav.clientWidth && nav.querySelectorAll('[aria-current=page]').length === 1 &&
-    [...nav.querySelectorAll('a')].every(a => a.matches('.loruni-link[href]')))))
+    [...nav.querySelectorAll('a')].every(a => a.matches('.navigation-link[href]:not(.loruni-link)')))))
   const rest = await appearance(link)
   assert.deepEqual(rest.slice(0, 6), ['rgb(69, 69, 72)', 'rgba(0, 0, 0, 0)', 'none', 'none', 'none', 'none'])
   if (!touch) {

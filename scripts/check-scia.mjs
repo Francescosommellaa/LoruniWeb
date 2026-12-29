@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
+import { animationURL, localReferences } from './link-browser.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -19,7 +20,6 @@ async function settle() {
 }
 
 // Inspect the ink and the halo separately in the last row of the label and below it.
-let baseInk
 async function frame(label, fraction) {
   if (fraction !== undefined) await label.evaluate((el, t) => {
     const motion = el.getAnimations()
@@ -29,6 +29,8 @@ async function frame(label, fraction) {
       a.currentTime = Number(a.effect.getTiming().duration) * t
     }
   }, fraction)
+  const baseInk = await label.evaluate(el => getComputedStyle(el).color.match(/\d+/g).map(Number))
+  assert.deepEqual(baseInk, await label.evaluate(el => el.closest('a').matches(':hover')) ? [179, 68, 31] : [29, 29, 33])
   const { x, y, width, height } = await label.boundingBox()
   const png = await page.screenshot({ clip: {
     x: Math.ceil(x), y: Math.round(y + height) - 2, width: Math.floor(width) - 1, height: 7,
@@ -54,6 +56,7 @@ async function frame(label, fraction) {
 }
 
 try {
+  await localReferences(page)
   await page.goto(url)
   await settle()
   const cover = page.locator('.gallery .cover').first()
@@ -73,7 +76,6 @@ try {
   const label = link.locator('.scia')
   await link.scrollIntoViewIfNeeded()
   const rest = await label.boundingBox()
-  baseInk = await label.evaluate(el => getComputedStyle(el).color.match(/\d+/g).map(Number))
   const off = await frame(label)
   assert.equal(off.coverage, 0)
   await link.hover()
@@ -110,13 +112,16 @@ try {
   await settle()
   assert.deepEqual(await frame(label), off)
   await page.keyboard.press('Enter')
-  await page.waitForSelector('.button-preview')
+  await page.waitForURL(animationURL)
+  await page.getByRole('heading', { name: 'W3C' }).waitFor()
   for (const width of [390, 320]) {
     const mobile = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 740 }, hasTouch: true })
+    await localReferences(mobile)
     await mobile.goto(url + '#fondamenti/movimento')
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await mobile.locator('.scia-study a').last().tap()
-    await mobile.waitForSelector('.button-preview')
+    await mobile.waitForURL(animationURL)
+    await mobile.getByRole('heading', { name: 'W3C' }).waitFor()
     await mobile.close()
   }
   await page.goto('http://127.0.0.1:4202/')

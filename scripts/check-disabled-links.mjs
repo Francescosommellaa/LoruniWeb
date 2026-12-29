@@ -98,8 +98,19 @@ try {
             !a.querySelector('canvas') && getComputedStyle(a).opacity === '1' &&
             [...a.querySelectorAll('.scia')].every(s => getComputedStyle(s, '::before').content === 'none')))
           const variant = await off.getAttribute('data-variant') || 'ghost'
-          const colors = await distinguish(off, on, variant)
           const other = await paint(on)
+          const colors = slug === 'link' ? await paint(off) : await distinguish(off, on, variant)
+          if (slug === 'link') {
+            assert.ok(await off.isDisabled())
+            assert.deepEqual(colors.ink, theme === 'light' ? [189, 189, 190] : [69, 69, 72])
+            assert.deepEqual(colors.fill, other.fill)
+            assert.ok(ratio(other.ink, colors.ink) >= 3)
+            assert.ok(ratio(other.ink, other.fill) >= 4.5)
+            assert.deepEqual(await off.evaluate(a => {
+              const css = getComputedStyle(a)
+              return [css.backgroundColor, css.borderTopColor]
+            }), ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)'])
+          }
           legibility.push(ratio(colors.ink, colors.fill))
           if (variant === 'ghost') inks.push(ratio(colors.ink, other.ink))
           else fills.push(ratio(colors.fill, other.fill))
@@ -120,18 +131,17 @@ try {
         await toggle.evaluate(input => input.click())
         assert.equal(await page.locator('.link-preview [aria-disabled=true]:not([href],[target],:focus)').count(), 3)
         const neutral = await paint(page.locator('.disabled-pair[data-surface=light] [data-example=disabled] a').first())
-        // The approved exception applies only to these exact colors on this surface.
+        // Only disabled content links use the strongly attenuated neutrals.
         assert.equal(accents.length, 3)
         for (const [i, accent] of accents.entries()) {
           const inactive = await paint(samples.nth(i))
-          assert.deepEqual(accent, { ink: [179, 68, 31], fill: [250, 250, 250] })
-          assert.deepEqual(inactive, { ink: [109, 109, 111], fill: [250, 250, 250] })
+          assert.deepEqual(accent, { ink: [29, 29, 33], fill: [250, 250, 250] })
+          assert.deepEqual(inactive, { ink: [189, 189, 190], fill: [250, 250, 250] })
           assert.deepEqual(inactive.ink, neutral.ink)
           assert.ok(ratio(accent.ink, accent.fill) >= 4.5)
-          assert.ok(ratio(inactive.ink, inactive.fill) >= 4.5)
-          assert.ok(ratio(accent.ink, inactive.ink) >= 1.08)
+          assert.ok(ratio(accent.ink, inactive.ink) >= 3)
         }
-        console.log(width, 'Link terracotta su chiaro', ratio(accents[0].ink, neutral.ink).toFixed(2))
+        console.log(width, 'Link su chiaro', ratio(accents[0].ink, neutral.ink).toFixed(2))
         await toggle.uncheck()
         assert.deepEqual(await samples.evaluateAll(nodes => nodes.map(a => [a.href, a.target, a.ariaLabel])), original)
       }

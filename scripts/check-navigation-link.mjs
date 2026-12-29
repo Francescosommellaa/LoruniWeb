@@ -1,6 +1,6 @@
 // After pnpm studio:deploy. Supply the path of the existing Playwright installation.
 import assert from 'node:assert/strict'
-import { closeProfile, earth, freshPage, inkPixels, nativeVisit, vermilion } from './link-browser.mjs'
+import { closeProfile, colorsURL, earth, earthOnDark, freshPage, inkPixels, localReferences, nativeVisit } from './link-browser.mjs'
 import { preview } from 'vite'
 
 const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port, strictPort: true }, logLevel: 'error' })
@@ -39,6 +39,7 @@ try {
     page.on('pageerror', e => errors.push(e.message))
     page.on('response', r => { if (r.status() >= 400) errors.push([r.status(), new URL(r.url()).pathname]) })
     const follow = link => touch ? link.tap() : link.click()
+    await localReferences(page)
     await page.goto(url + '#componenti/button')
     const expected = await page.locator('.button-states [data-variant=secondary][data-sample=focus]').evaluate(ring)
     assert.equal(expected[0], '12px')
@@ -75,7 +76,10 @@ try {
     await content.waitFor()
     assert.equal(await content.getAttribute('data-visited'), null)
     await follow(content)
-    await page.waitForURL(url + '#fondamenti/colori')
+    await page.waitForURL(colorsURL)
+    await page.goBack()
+    await content.waitFor()
+    await follow(menu.locator('[href="#fondamenti"]'))
     await follow(topics.locator('[href="#fondamenti/ombre"]'))
     await page.waitForURL(url + '#fondamenti/ombre')
     await page.waitForSelector('h1:text-is("Ombre")')
@@ -134,7 +138,11 @@ try {
     assert.equal(await page.locator('.legal-home').getAttribute('href'), '/')
     await page.goBack()
     await footer.waitFor()
-    await nativeVisit(footer, vermilion)
+    await page.mouse.move(0, 0)
+    assert.ok(await footer.evaluate(a => a.matches('a.navigation-link[href]')))
+    assert.equal(await footer.locator('.scia[data-underlined]').count(), 1)
+    assert.equal(await inkPixels(footer, earthOnDark), 0)
+    assert.ok(await inkPixels(footer, [250, 250, 250]) > 0)
     assert.equal(await footer.evaluate(el => getComputedStyle(el, '::before').content), 'none')
     assert.equal(await footer.getAttribute('data-visited'), null)
     assert.equal(await footer.locator('svg').count(), 0)

@@ -192,7 +192,13 @@ export function audit(files) {
             const example = file === 'studio/NavigationLinkPage.tsx' && node.children.length === 1 && (
               literal('scia').includes('plain') && node.children[0].value === 'Scorri' ||
               literal('scia').includes('underlined') && node.children[0].value === 'Scegli il tuo gusto')
-            if (!home && !example) report('Scia fuori deroga')
+            const underlined = literal('scia').includes('underlined')
+            const reference = underlined && (file === 'src/components/SiteFooter.tsx' ||
+              file === 'src/components/Banner.tsx' ||
+              file === 'studio/ButtonPage.tsx' && literal('href').includes('#fondamenti/dimensioni'))
+            const cursor = file === 'studio/CursorPreviews.tsx' && (underlined && literal('href').includes('#componenti/link') ||
+              literal('scia').includes('plain') && literal('href').includes('#componenti/button'))
+            if (!home && !example && !reference && !cursor) report('Scia fuori deroga')
           }
         }
         for (const [key, value] of props) {

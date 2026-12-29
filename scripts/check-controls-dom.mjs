@@ -15,13 +15,15 @@ function inspect() {
   const child = parent + ',input,select,textarea,details,label,iframe,[controls],[tabindex],[contenteditable],[role=switch],[role=checkbox],[role=menuitem]'
   const disabled = 'a:is(.loruni-link,.navigation-link)[role=link][aria-disabled=true]' +
     ':not([href],[disabled],[tabindex],[accesskey],[autofocus],[contenteditable],[draggable],[target],[rel],[ping],[download],[aria-current],[data-sample],[data-wave])'
+  const selectPage = ['#componenti/banner', '#componenti/breadcrumbs'].includes(location.hash)
+  const selectTrigger = 'button.select-trigger[role=combobox][aria-haspopup=listbox][aria-controls]'
   const invalid = [
-    ':is(' + parent + ') :is(' + child + ')', 'button[href]', 'button[role]',
+    ':is(' + parent + ') :is(' + child + ')', 'button[href]', selectPage ? 'button[role]:not(' + selectTrigger + ')' : 'button[role]',
     'a:not([href],' + disabled + ')', 'a:is([role],[aria-disabled]):not(' + disabled + ')',
     '.loruni-button:not(button)', '.loruni-button[aria-current]', '.loruni-link:not(a)',
     '.loruni-link[aria-current]', '.navigation-link:not(a)', '.navigation-link.loruni-link',
     'a:is([disabled],[aria-busy],[aria-pressed],[data-confirmed],[data-visited])',
-    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor) .scia',
+    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor,.footer-links a,.banner-actions a,.button-size-reference,.preview-scene a) .scia',
     '.navigation-link[aria-current]:not(#bar-nav a,.legal-toc a,header nav a,.reader nav a,#destinations a,.navigation-preview a,.navigation-states a)',
   ].join(',')
   const sample = document.createElement('button')
@@ -35,13 +37,30 @@ function inspect() {
       probe.innerHTML = '<a class="loruni-link" role="link" aria-disabled="true" ' + extra + '>Prova</a>'
       require(probe.querySelector(invalid), 'sonda Disabled ' + extra)
     }
+    if (selectPage) {
+      count(selectTrigger, 2)
+      for (const trigger of document.querySelectorAll(selectTrigger)) {
+        const list = document.getElementById(trigger.getAttribute('aria-controls'))
+        require(list?.matches('[role=listbox]') && trigger.popoverTargetElement === list, 'Select senza lista associata')
+      }
+    }
     const violation = document.querySelector(invalid)
     require(!violation, violation?.outerHTML.slice(0, 100))
     require(document.querySelector('main a[href]'), 'pagina vuota')
     for (const a of document.links) {
       const href = a.getAttribute('href').trim()
       require(href && href !== '#' && ['http:', 'https:', 'mailto:', 'tel:'].includes(a.protocol), 'href')
+      if (a.matches('.loruni-link') && a.origin === location.origin) {
+        require(a.matches('p .loruni-link[data-inline]'), 'Link interno fuori testo')
+      }
       if (a.target === '_blank') require(a.relList.contains('noopener') && !a.relList.contains('opener'), 'rel')
+    }
+    if (document.querySelector('.site-footer')) count('.footer-links a.navigation-link .scia[data-underlined]', 2)
+    if (location.hash === '#componenti/banner') count('.banner-actions a.navigation-link .scia[data-underlined]', 4)
+    if (location.hash === '#componenti/button') count('.button-size-reference.navigation-link .scia[data-underlined]', 1)
+    if (location.hash === '#componenti/cursor') {
+      count('.preview-scene a.navigation-link .scia[data-underlined]', 1)
+      count('.preview-scene a.navigation-link[data-card] .scia:not([data-underlined])', 1)
     }
     for (const menu of document.querySelectorAll('nav')) require(menu.querySelectorAll('[aria-current]').length <= 1, 'Current duplicato')
     if (location.hash === '#cocktail' || location.hash === '#inizio') {
@@ -68,8 +87,6 @@ function inspect() {
       if (['#componenti/link', '#componenti/navigation-link', '#componenti/button'].includes(location.hash)) {
         const article = document.querySelector('article').innerText
         require(article.includes('Focus visible e Disabled') && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
-      }
-      if (location.hash.startsWith('#componenti/')) {
         require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
           h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
       }
@@ -131,4 +148,4 @@ async function verify(root, routes) {
 }
 
 await verify('.', ['#cocktail', '#inizio', 'privacy-policy#titolare', 'cookie-policy#titolare', 'cookie-policy#gestore'])
-await verify('studio', ['#componenti/button', '#componenti/link', '#componenti/navigation-link', '#fondamenti/movimento'])
+await verify('studio', ['#componenti/button', '#componenti/link', '#componenti/navigation-link', '#fondamenti/movimento', '#componenti/cursor', '#componenti/breadcrumbs', '#componenti/banner'])

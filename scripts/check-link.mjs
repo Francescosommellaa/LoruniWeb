@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { closeProfile, earth, freshPage, nativeVisit } from './link-browser.mjs'
+import { animationURL, closeProfile, colorsURL, earth, freshPage, localReferences, nativeVisit } from './link-browser.mjs'
 import { preview } from 'vite'
 
 const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port, strictPort: true }, logLevel: 'error' })
@@ -115,7 +115,8 @@ async function motion(page, link) {
     assert.equal(await sample.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
     for (const key of ['center', 'ink', 'border', 'background', 'underline']) assert.equal(active[key], fixed[key], key)
     assert.equal(active.underline, '2px')
-    assert.notEqual(active.ink, end.ink)
+    assert.equal(active.ink, end.ink)
+    assert.equal(active.ink, 'rgb(179, 68, 31)')
     assert.deepEqual(await label.boundingBox(), bounds)
     await page.mouse.move(0, 0)
     await page.mouse.up()
@@ -132,6 +133,7 @@ try {
     const page = await freshPage({ viewport: { width, height }, hasTouch: touch })
     page.on('pageerror', e => errors.push(e.message))
     page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
+    await localReferences(page)
     await page.goto(url + '#componenti')
     await componentNavigation(page, touch)
     const entry = page.getByRole('link', { name: 'Link', exact: true })
@@ -151,10 +153,10 @@ try {
     }
     const links = page.locator('.link-preview a.loruni-link')
     const link = links.first()
-    assert.equal(await link.getAttribute('href'), '#fondamenti/colori')
+    assert.equal(await link.getAttribute('href'), colorsURL)
     assert.equal(await links.last().getAttribute('target'), '_blank')
     assert.ok((await links.last().getAttribute('rel')).split(/\s+/).includes('noopener'))
-    assert.ok(await page.getByRole('link', { name: /Movimento.*nuova scheda/i }).isVisible())
+    assert.ok(await page.getByRole('link', { name: /Animazioni CSS.*nuova scheda/i }).isVisible())
     if (!touch) {
       await motion(page, link)
       await link.evaluate(el => el.addEventListener('contextmenu', event => {
@@ -174,7 +176,7 @@ try {
       assert.equal(await link.getAttribute('data-visited'), null)
       await page.keyboard.press('Enter')
     } else await link.tap()
-    await page.waitForURL(url + '#fondamenti/colori')
+    await page.waitForURL(colorsURL)
     await page.goBack()
     await link.waitFor()
     await nativeVisit(link, earth)
@@ -182,13 +184,13 @@ try {
     assert.equal(await link.getAttribute('data-visited'), null)
     assert.equal(await link.locator('svg').count(), 1)
     if (!touch) {
-      for (const [target, modifiers] of [[links.last(), []], [link, ['Control']]]) {
+      for (const [target, modifiers] of [[links.last(), []], [page.locator('.link-copy a'), ['Control']]]) {
         // Chrome reports Ctrl+click as a new tab without a popup opener.
         const tab = modifiers.length ? page.context().waitForEvent('page') : page.waitForEvent('popup')
         const [opened] = await Promise.all([tab, target.click({ modifiers })])
         assert.notEqual(opened, page)
         assert.equal(page.context().pages().length, 2)
-        await opened.waitForURL(url + await target.getAttribute('href'))
+        await opened.waitForURL(modifiers.length ? url + '#fondamenti/tipografia' : animationURL)
         assert.equal(await opened.evaluate(() => window.opener === null), true)
         await opened.close()
         assert.equal(page.url(), url + '#componenti/link')
