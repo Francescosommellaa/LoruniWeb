@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Check, Minus } from 'lucide-react'
 import { Field } from './Field'
-import { rebound } from './elastic-choice'
+import { choicePress, rebound } from './elastic-choice'
 import { useNativeToggle, type NativeToggleProps } from './useNativeToggle'
 import './Checkbox.css'
 
@@ -35,7 +35,7 @@ export function Checkbox({
     previous.current = state
   }, [input, indeterminate, state, invalid, feedback])
 
-  return <div className="loruni-checkbox elastic-choice" data-size={size}>
+  return <div className="loruni-checkbox elastic-choice" data-size={size} {...choicePress}>
     <Field inline id={id} label={label} surface={surface} required={required} disabled={disabled}
       helperText={description} aria-describedby={describedBy}
       validation={error ? { state: 'error', message: feedback }

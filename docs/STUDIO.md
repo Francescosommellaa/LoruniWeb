@@ -218,6 +218,8 @@ Dopo la build esegui `node scripts/check-switch.mjs <percorso-playwright>` a 144
 
 ## Slider
 
+Dopo la build esegui anche `node scripts/check-elastic-recovery.mjs <percorso-playwright>`. A 390 px verifica la temperatura al primo fotogramma dopo un reset annullato e uno effettivo, poi interrompi il rimbalzo di Intensità. A 320 px tocca le opzioni Ghiaccio di Radio Button. Ripristinare il movimento subito dopo il gesto non deve avviare una nuova animazione.
+
 In `#componenti/slider` confronta le quattro tracce e i due fondi. Prova pressione, trascinamento con inversione e rilascio. In Intensità confronta il dato corrente con l’ultima conferma anche tenendo una freccia premuta. Temperatura va da −10 a 10 °C a passi di 0,1. Verifica esclude Volume. Ripristina riporta i due valori iniziali. Luce ambiente è continua, senza numero a lato.
 
 Dopo la build esegui `node scripts/check-slider.mjs <percorso-playwright>` in Chrome a 1440, 390 e 320 px sui due fondi. La prova confronta le coordinate durante il gesto, le unità, il focus, gli estremi, i valori del modulo e la riduzione del movimento. Il tocco è emulato. Completa sul dispositivo con lettore di schermo e tocco fisico.

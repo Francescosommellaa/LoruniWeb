@@ -93,8 +93,9 @@
     /* Explicitly cancel any release transition still running underneath. */
     transition: none;
     animation: elastic-bounce var(--elastic-duration) var(--elastic-easing);
+    &[data-bounce="running"] { animation-iteration-count: 0; }
   }
-  .elastic-choice .field-label:is(:active, :has(input:active)):has(:enabled) > .elastic-indicator,
+  .elastic-choice[data-press] .field-label:has(:enabled) > .elastic-indicator,
   .elastic-frame input:enabled[data-press] + .elastic-indicator {
     animation: none;
     scale: var(--elastic-press);

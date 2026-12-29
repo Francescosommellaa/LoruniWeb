@@ -66,7 +66,9 @@ export function Slider({
   onChange, onKeyDown, onKeyUp, onBlur, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, ...props
 }: SliderProps) {
   const [current, setCurrent] = useState(value ?? defaultValue ?? (min + max) / 2)
-  const { input, thumb, keys, finishKeys } = useSliderInput({ form, disabled, onKeyDown, onKeyUp, onBlur }, onValueCommit, field => {
+  const { input, thumb, keys, finishKeys } = useSliderInput({
+    form, disabled, onKeyDown, onKeyUp, onBlur, previewReset: value === undefined ? setCurrent : undefined,
+  }, onValueCommit, field => {
     if (value !== undefined) field.valueAsNumber = value
     setCurrent(field.valueAsNumber)
   })
