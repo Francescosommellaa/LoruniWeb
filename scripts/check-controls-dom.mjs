@@ -23,7 +23,7 @@ async function inspect() {
     '.loruni-button:not(button)', '.loruni-button[aria-current]', '.loruni-link:not(a)',
     '.loruni-link[aria-current]', '.navigation-link:not(a)', '.navigation-link.loruni-link',
     'a:is([disabled],[aria-busy],[aria-pressed],[data-confirmed],[data-visited])',
-    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor,.footer-links a,.banner-actions a,.button-size-reference,.preview-scene a) .scia',
+    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor,.footer-links a,.banner-actions a,.preview-scene a) .scia',
     '.navigation-link[aria-current]:not(#bar-nav a,.legal-toc a,header nav a,.reader nav a,#destinations a,.navigation-preview a,.navigation-states a)',
   ].join(',')
   const sample = document.createElement('button')
@@ -58,7 +58,9 @@ async function inspect() {
     if (document.querySelector('.site-footer')) count('.footer-links a.navigation-link .scia[data-underlined]', 2)
 
     if (location.hash === '#componenti/button') {
-      count('.button-size-reference.navigation-link .scia[data-underlined]', 1)
+      count('article :is(.button-size-reference, .components-link, a[href="#componenti"], a[href^="#fondamenti"])', 0)
+      count('header nav a.navigation-link[href="#componenti"][aria-current=page]', 1)
+      count('.component-pages a.navigation-link[rel=next][href="#componenti/link"]', 1)
       count('article :is(.button-lab, .button-settings, select, [role=combobox])', 0)
       count('article .radio-group .loruni-radio input[type=radio]', 0)
       count('article .component-example details pre code[data-language=tsx]', 8)
