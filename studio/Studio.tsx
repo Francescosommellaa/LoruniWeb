@@ -21,6 +21,7 @@ import { buttonGuide } from './ButtonPage'
 import { splitButtonGuide } from './SplitButtonPage'
 import { actionButtonGuide } from './ActionButtonPage'
 import { toastGuide } from './ToastPage'
+import { tooltipGuide } from './TooltipPage'
 import { BannerPage } from './BannerPage'
 import { collapseGuide } from './CollapsePage'
 import { misuraGuide } from './MisuraPage'
@@ -181,6 +182,7 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
 const visualPages: ComponentPage[] = [
   { href: '#componenti/toast', title: 'Toast', guide: toastGuide },
   { href: '#componenti/banner', title: 'Banner', page: BannerPage },
+  { href: '#componenti/tooltip', title: 'Tooltip', guide: tooltipGuide },
   { href: '#componenti/collapse', title: 'Collapse', guide: collapseGuide },
   { href: '#componenti/misura', title: 'Misura', guide: misuraGuide },
   { href: '#componenti/griglia', title: 'Griglia', guide: grigliaGuide },

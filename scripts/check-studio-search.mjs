@@ -26,7 +26,10 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 160)
+      assert.equal(await links.count(), 169)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/tooltip"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/tooltip', ...['posizione', 'immediato', 'allineamento',
+          'contenuto', 'stato', 'comando', 'aspetto', 'guida'].map(id => '#componenti/tooltip/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/toast"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/toast', ...['base', 'righe', 'jsx', 'link', 'persistente',
           'azione', 'annulla', 'successo', 'avviso', 'errore', 'guida'].map(id => '#componenti/toast/' + id)])

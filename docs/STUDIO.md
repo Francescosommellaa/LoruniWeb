@@ -58,7 +58,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 32 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Toast, Banner, Collapse, Misura, Griglia, Separatore, Foglio, Skeleton, Shaker, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 33 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Misura, Griglia, Separatore, Foglio, Skeleton, Shaker, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -86,9 +86,15 @@ Dopo la build esegui `node scripts/check-split-button.mjs <percorso-playwright>`
 
 Dopo la build esegui `node scripts/check-toast.mjs <percorso-playwright>`. Controlla che il messaggio lasci il focus sul pulsante iniziale, che Annulla ripristini Luna e che il riferimento alla carta resti nella demo. Verifica anche pausa e scadenza, Esc, cambio di messaggio, entrambi i temi e movimento ridotto.
 
+## Tooltip
+
+29 dicembre 2026 · In `#componenti/tooltip` la [scheda](../studio/TooltipPage.tsx) usa il template di Button per sette esempi ispirati a [Geist](https://vercel.com/geist/tooltip). Prova la posizione automatica, l’apertura immediata, i bordi dello schermo, il testo formattato, gli stati, il pulsante con icona e la presentazione del testo con o senza punta. Cerca comprende anche Buone pratiche.
+
+Dopo la build esegui `node scripts/check-tooltip.mjs <percorso-playwright>` e `node scripts/check-tooltip-space.mjs <percorso-playwright>` sui due temi a 1440, 768, 390 e 320 px. Passa dal controllo al testo, premi Esc e verifica il focus. Su touch il primo tocco attiva anche il comando. Tocca di nuovo o all’esterno per chiudere. La seconda prova verifica anche il ripiego sopra un gruppo di pulsanti.
+
 ## Collapse
 
-Apri `#componenti/collapse` tra Banner e Misura. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La ricerca comprende la pagina, i sei esempi e Buone pratiche.
+Apri `#componenti/collapse` tra Tooltip e Misura. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La ricerca comprende la pagina, i sei esempi e Buone pratiche.
 
 In Più sezioni aperte confronta le righe Medium con le sezioni singole in Dimensioni. Le linee delimitano solo il gruppo. «Mostra codice» mantiene la taglia Small nella cornice dell’esempio, senza linea aggiuntiva. Passa sul titolo da chiuso e da aperto per vedere l’anticipo della freccia nei due versi.
 
