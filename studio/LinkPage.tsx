@@ -21,7 +21,7 @@ function example(name: string, demo: ReactNode, source: string) {
 }
 
 export const linkGuide: ComponentGuide = {
-  description: 'Rimanda a una risorsa esterna, a un recapito o a una pagina citata nel testo.',
+  description: 'Rimanda a una risorsa esterna, a un recapito o a una pagina citata nel testo. Qui il clic mostra il colore di visita senza aprire la destinazione.',
   examples: [
     {
       id: 'varianti', title: 'Varianti',
@@ -40,7 +40,7 @@ export const linkGuide: ComponentGuide = {
     },
     {
       id: 'nuova-scheda', title: 'Nuova scheda',
-      description: 'Con target="_blank" il link annuncia l’apertura alle tecnologie assistive e aggiunge noopener.',
+      description: 'Con target="_blank" il link annuncia l’apertura e aggiunge noopener. Nella demo la scheda resta chiusa.',
       ...example('blank', <NewTab />, newtabCode),
     },
     {

@@ -3,7 +3,11 @@
   width: min(100%, 14rem);
   gap: var(--dimensions-spacing-8);
 }
-.navigation-preview nav a { min-inline-size: var(--dimensions-control-height-touch); }
+.navigation-preview > div, .navigation-horizontal > div { display: contents; }
+.navigation-preview nav a, .navigation-horizontal nav a {
+  min-inline-size: var(--dimensions-control-height-touch);
+}
+.navigation-horizontal nav a { justify-content: center; }
 .navigation-arrows > div {
   display: flex;
   flex-wrap: wrap;

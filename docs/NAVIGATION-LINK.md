@@ -44,7 +44,8 @@ il confronto completo dei menu, degli stati e delle dieci coppie.
 Dopo le due build locali esegui `node scripts/check-navigation-link.mjs <percorso-playwright>`
 e `node scripts/check-navigation-states.mjs <percorso-playwright>`. A 1440 × 960,
 390 × 844 e 320 × 740 apri `#componenti/navigation-link`, ricarica, attiva
-Button con Invio o tocco, poi usa Indietro e Avanti. Verifica una voce corrente
+Carta con Invio o tocco e controlla che cambi solo il menu locale.
+Usa le direzioni di catalogo per provare Indietro e Avanti. Verifica una voce corrente
 per menu, nome della sola icona, contorno, tenuta, inversione, contrasto,
 ingombri e arresto dell’onda al cambio della preferenza di movimento.
 Controlla sulla landing anche il passaggio diretto fra frammenti. Il controllo

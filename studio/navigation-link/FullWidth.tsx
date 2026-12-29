@@ -4,8 +4,8 @@ import { NavigationLink } from '../../src/components/NavigationLink'
 export function Esempio() {
   return (
     <div>
-      <NavigationLink href="#componenti/cursor" surface="primary" fullWidth icon={ArrowRight}>
-        Cursor &amp; Smoke Effect
+      <NavigationLink href="#cocktail" surface="primary" fullWidth icon={ArrowRight}>
+        Scopri i cocktail
       </NavigationLink>
     </div>
   )

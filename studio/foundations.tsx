@@ -1,3 +1,4 @@
+import { demoActions } from './demo-actions'
 import { useSurface } from './theme'
 import { useRef, useState } from 'react'
 import { Brand } from '../src/components/Brand'
@@ -244,11 +245,11 @@ export function Motion() {
       <p>Usa l’interruttore accanto a Studio. Un velo di fumo sfuma nel nuovo colore e lascia il testo a fuoco. Puoi invertire il gesto in qualsiasi momento.</p>
       <h2>Scia</h2>
       <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea segue il colore del testo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
-      <div className="scia-study">
-        <Link href="https://www.w3.org/TR/css-color-4/" rel="noreferrer" icon={ArrowRight}>Colori CSS</Link>
-        <Link data-surface={surface} href="https://www.w3.org/TR/css-animations-1/" rel="noreferrer" icon={ArrowRight}>Animazioni CSS</Link>
+      <div className="scia-study" {...demoActions}>
+        <Link href="https://example.invalid/carta" rel="noreferrer" icon={ArrowRight}>Carta serale</Link>
+        <Link data-surface={surface} href="https://example.invalid/ricette" rel="noreferrer" icon={ArrowRight}>Ricette estive</Link>
       </div>
-      <p>Apri una specifica del W3C e torna indietro. Il colore dipende dalla cronologia.</p>
+      <p>Attiva un link per vedere il colore di visita. La prova si azzera quando lasci questa pagina.</p>
       <h2>Impulso Soft</h2>
       <div className="impulso-study">
         <div>
