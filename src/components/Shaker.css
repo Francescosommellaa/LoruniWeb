@@ -1,0 +1,39 @@
+.shaker-status {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+.shaker-status > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.loruni-shaker {
+  --shaker-size: var(--dimensions-icon-m);
+  width: var(--shaker-size);
+  height: var(--shaker-size);
+  vertical-align: middle;
+  flex: none;
+  stroke-width: var(--dimensions-border-strong);
+  transform: rotate(-32deg);
+}
+.loruni-shaker:where([data-shaker-size="small"]) { --shaker-size: var(--dimensions-icon-s); }
+.loruni-shaker:where([data-shaker-size="large"]) { --shaker-size: var(--dimensions-icon-l); }
+.loruni-shaker:where([data-shaker-size="xl"]) { --shaker-size: var(--dimensions-icon-xl); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .loruni-shaker {
+    --swing: var(--dimensions-spacing-2);
+    --back: calc(-1 * var(--swing));
+    animation: shaker-parisienne 1400ms ease-in-out infinite;
+  }
+}
+@keyframes shaker-parisienne {
+  0%, 62%, 100% { transform: rotate(-32deg); }
+  10%, 32% { transform: translate(var(--back), var(--back)) rotate(-52deg); }
+  21%, 43% { transform: translate(var(--swing), var(--swing)) rotate(-24deg); }
+  53% { transform: rotate(-37deg); }
+}

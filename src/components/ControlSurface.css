@@ -159,10 +159,6 @@
   }
 }
 .control-surface[aria-busy] { cursor: progress; }
-.button-shaker {
-  stroke-width: var(--dimensions-border-strong);
-  transform: rotate(-32deg);
-}
 .control-surface[data-confirmed] { cursor: default; }
 .control-surface:is([aria-busy], [data-confirmed]) .button-content { opacity: 0; }
 
@@ -270,17 +266,6 @@
     animation: button-settle 320ms ease-in-out;
   }
   .control-surface[data-confirmed] > svg path { animation: button-draw 320ms ease-in-out; }
-  .button-shaker {
-    --swing: var(--dimensions-spacing-2);
-    --back: calc(-1 * var(--swing));
-    animation: button-shake 1400ms ease-in-out infinite;
-  }
-}
-@keyframes button-shake {
-  0%, 62%, 100% { transform: rotate(-32deg); }
-  10%, 32% { transform: translate(var(--back), var(--back)) rotate(-52deg); }
-  21%, 43% { transform: translate(var(--swing), var(--swing)) rotate(-24deg); }
-  53% { transform: rotate(-37deg); }
 }
 @keyframes button-flow {
   42% { transform: scaleY(1.13); }
