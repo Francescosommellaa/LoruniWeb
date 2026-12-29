@@ -7,6 +7,7 @@ import { Link } from '../src/components/Link'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
 import { pixels, value } from './token-values'
+import '../src/styles/materials.css'
 
 // Keep the order and names of the shared stylesheet. Resolve aliases only for the displayed values.
 const sheet = document.querySelector<HTMLLinkElement>('link[href="/design-system.css"]')?.sheet
@@ -148,18 +149,48 @@ export function Radii() {
   )
 }
 
-export function Shadows() {
-  return (
-    <div className="shadow-grid">
-      {group('effect-shadow').map(name => (
-        <section key={name}>
-          <div className="shadow-stage"><span style={{boxShadow: css(name)}}>{name.endsWith('low') ? 'Low' : 'High'}</span></div>
-          <code>{name}</code>
-          <code>{value(name)}</code>
-        </section>
-      ))}
-    </div>
-  )
+const materials = [
+  {
+    title: 'Superficie',
+    intro: 'Per i contenuti che occupano spazio nella pagina.',
+    levels: [
+      ['base', 'Base', 'Un bordo senza ombra delimita il contenuto.', 'm'],
+      ['small', 'Piccola', 'Un rilievo leggero separa le voci di un elenco.', 'm'],
+      ['medium', 'Media', 'Una scheda si distingue dal fondo della pagina.', 'l'],
+      ['large', 'Grande', 'Una scheda in evidenza emerge tra le altre.', 'xl'],
+    ],
+  },
+  {
+    title: 'Fluttuante',
+    intro: 'Per gli elementi che si aprono sopra la pagina.',
+    levels: [
+      ['tooltip', 'Tooltip', 'Un suggerimento vicino al comando.', 'm'],
+      ['menu', 'Menu', 'Un elenco di opzioni sopra il contenuto.', 'xl'],
+      ['modal', 'Modale', 'Una finestra di dialogo in primo piano.', 'xl'],
+      ['fullscreen', 'Schermo intero', 'Un pannello che copre tutta la vista.', '2xl'],
+    ],
+  },
+]
+
+export function Materials() {
+  return materials.map(({ title, intro, levels }) => (
+    <section key={title}>
+      <h2>{title}</h2>
+      <p>{intro}</p>
+      <div className="material-grid">
+        {levels.map(([id, name, use, radius]) => (
+          <figure key={id}>
+            <div className="material-stage"><span className={'material-' + id}>{name}</span></div>
+            <figcaption>
+              <code>material-{id}</code>
+              <small>Raggio {pixels('--dimensions-radius-' + radius)}</small>
+              <p>{use}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))
 }
 
 const nebbiaSamples = ['ui-body-l', 'ui-body-s', 'brand-heading-s', 'brand-editorial-m', 'brand-heading-l']
@@ -219,7 +250,7 @@ export function Motion() {
       <NebbiaStudy />
       <h2>Un gesto per ogni anteprima</h2>
       <p>Ogni gesto accelera e rallenta gradualmente. Il bianco guida i colori e rimane in primo piano anche quando gli altri cerchi si fermano. Le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>
-      <p>Un blocco si divide per mostrare gli spazi. Dal quadrato più grande si aprono a ventaglio quelli più piccoli. La luce segue i bordi dal basso lungo la curva. Le ombre separano due superfici.</p>
+      <p>Un blocco si divide per mostrare gli spazi. Dal quadrato più grande si aprono a ventaglio quelli più piccoli. La luce segue i bordi dal basso lungo la curva. In Materiali i due piani si separano e quello in primo piano si solleva.</p>
       <p>Una scia accompagna il movimento. Una fascia di luce rivela il marchio senza deformarlo. Le etichette restano ferme.</p>
       <h2>Una linea che segue la scelta</h2>
       <p>La linea sotto la sezione attiva scorre verso la nuova voce e si adatta alla sua larghezza. Se cambi direzione, riparte dal punto che ha raggiunto.</p>

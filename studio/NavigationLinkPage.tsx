@@ -46,7 +46,7 @@ export function NavigationLinkPage() {
       <p>Usa Primary per la destinazione principale, Secondary per una seconda possibilità e Ghost per risalire di livello.</p>
       <div className="navigation-surfaces">
         <div><NavigationLink href="#fondamenti/colori" surface="primary" icon={ArrowRight}>Colori</NavigationLink><span>Primary</span></div>
-        <div><NavigationLink href="#fondamenti/ombre" surface="secondary">Ombre</NavigationLink><span>Secondary</span></div>
+        <div><NavigationLink href="#fondamenti/materiali" surface="secondary">Materiali</NavigationLink><span>Secondary</span></div>
         <div><NavigationLink href="#fondamenti" surface="ghost" icon={ArrowLeft} iconPosition="start">Torna a Fondamenti</NavigationLink><span>Ghost</span></div>
       </div>
       <h2>Dimensioni</h2>
@@ -67,7 +67,7 @@ export function NavigationLinkPage() {
       <DisabledComparison>
         {({ disabled }) => <>
           <NavigationLink disabled={disabled} href="#componenti/button">Button</NavigationLink>
-          <NavigationLink disabled={disabled} href="#fondamenti/ombre" size="small">Ombre</NavigationLink>
+          <NavigationLink disabled={disabled} href="#fondamenti/materiali" size="small">Materiali</NavigationLink>
           <NavigationLink disabled={disabled} href="#fondamenti/colori" surface="primary" icon={ArrowRight}>Colori</NavigationLink>
           <NavigationLink disabled={disabled} href="#fondamenti/dimensioni" surface="secondary" size="small">Dimensioni</NavigationLink>
           <NavigationLink disabled={disabled} href="#fondamenti" surface="ghost" icon={ArrowLeft} iconPosition="start">Fondamenti</NavigationLink>
