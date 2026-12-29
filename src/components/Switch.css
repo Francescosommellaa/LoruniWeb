@@ -101,7 +101,7 @@
 }
 .switch-track input:checked + .switch-thumb > span { background: var(--colori-semantici-brand-dominant); }
 @media (forced-colors: none) {
-  .loruni-switch .switch-track input:disabled {
+  .loruni-switch .switch-track > input:disabled {
     background: var(--disabled-track);
     border-color: var(--disabled-track);
   }

@@ -4,13 +4,10 @@
   gap: var(--dimensions-spacing-8);
   max-width: 26rem;
 }
-.switch-theme, .switch-guide output {
+.switch-guide output {
   display: flex;
   align-items: center;
   gap: var(--dimensions-spacing-8);
-}
-.switch-theme { gap: var(--dimensions-spacing-16); }
-.switch-guide output {
   min-height: 1lh;
   font: var(--font-ui-label-m);
 }

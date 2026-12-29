@@ -1,17 +1,23 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { ChoiceSwitch, type ChoiceSwitchProps } from './ChoiceSwitch'
 import { Field } from './Field'
 import { rebound } from './elastic-choice'
 import { snapSwitch, stillMoving } from './switch-motion'
 import { useNativeToggle, type NativeToggleProps } from './useNativeToggle'
 import './Switch.css'
 
-export type SwitchProps = Omit<NativeToggleProps, 'aria-busy' | 'label'> & (
+type BinarySwitchProps = Omit<NativeToggleProps, 'aria-busy' | 'label'> & (
   | { label?: never, 'aria-label': string, labelPosition?: never }
   | { label: string, labelPosition?: 'start' | 'end' }
 )
 
-export function Switch(options: SwitchProps) {
-  const name = options.label ?? options['aria-label']
+export type SwitchProps<T extends string = string> = BinarySwitchProps | ChoiceSwitchProps<T>
+
+export function Switch<T extends string>(props: SwitchProps<T>) {
+  return 'options' in props ? <ChoiceSwitch {...props} /> : <BinarySwitch {...props} />
+}
+
+function BinarySwitch(options: BinarySwitchProps) {
   const {
     label, labelPosition = 'end', size = 'default', id, surface, description, required, disabled,
     onChange, onCheckedChange, 'aria-describedby': describedBy, ...props
@@ -67,7 +73,7 @@ export function Switch(options: SwitchProps) {
       }
     }}
     onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
-    <Field inline id={id} label={name} surface={surface} required={required} disabled={disabled}
+    <Field inline id={id} label={label ?? ''} surface={surface} required={required} disabled={disabled}
       helperText={description} aria-describedby={describedBy}>
       {control => <span className="switch-track elastic-frame" data-anticipate={hover ? '' : undefined}>
         <input {...props} {...control} {...native} type="checkbox" role="switch" onChange={event => {

@@ -25,9 +25,9 @@ export const switchGuide: ComponentGuide = {
       code: snippet(base),
     },
     {
-      id: 'tema', title: 'Tema a tre posizioni',
-      description: 'Scegli Sistema, Chiaro o Scuro con un clic o con le frecce. Per cambiare il tema dello Studio usa il selettore in alto.',
-      demo: <Preview Example={Tema} layout="theme" />,
+      id: 'tema', title: 'Tre scelte',
+      description: 'Scegli una delle tre opzioni con un clic o con le frecce. In questo esempio puoi provare i temi senza cambiare lo Studio.',
+      demo: <Preview Example={Tema} />,
       code: snippet(tema),
     },
     {
@@ -49,10 +49,10 @@ export const switchGuide: ComponentGuide = {
     },
   ],
   practices: [
-    { label: 'Scelta immediata', text: <>Usa <code>Switch</code> per una singola impostazione. Per selezionare più voci da confermare insieme usa Checkbox. Per il tema usa <code>ThemeSwitch</code> con tre opzioni esclusive.</> },
+    { label: 'Scelta immediata', text: <>Usa <code>Switch</code> per una singola impostazione. Per selezionare più voci da confermare insieme usa Checkbox. Con <code>options</code> proponi tre scelte esclusive.</> },
     { label: 'Testo', text: <>Assegna un nome accessibile con <code>aria-label</code>. Per mostrare il testo accanto allo Switch usa <code>label</code>. Usa <code>description</code> per chiarire l’effetto o spiegare perché il comando è bloccato.</> },
     { label: 'Dimensioni', text: <>Usa <code>size</code> per scegliere la misura. L’altezza minima della riga va da {pixels('--dimensions-control-height-compact')} a {pixels('--dimensions-control-height-large')}. Su schermo tattile riserva almeno {pixels('--dimensions-control-height-touch')}.</> },
-    { label: 'Stato', text: <>Con <code>defaultChecked</code> imposti il valore iniziale. Per gestirlo dall’esterno usa <code>checked</code> e <code>onCheckedChange</code>.</> },
+    { label: 'Stato', text: <>Con <code>defaultChecked</code> imposti il valore iniziale. Per gestirlo dall’esterno usa <code>checked</code> e <code>onCheckedChange</code>. Usa <code>disabled</code> sullo Switch o sulle singole opzioni.</> },
     { label: 'Attesa', text: <>Se la scelta avvia un caricamento, affianca lo Shaker Parisienne al messaggio. Lascia libero il cursore per invertire la scelta.</> },
     { label: 'Tastiera', text: 'Raggiungi il comando con Tab. Usa Spazio per accendere o spegnere e le frecce per cambiare tema. Con movimento ridotto il cursore arriva subito a destinazione.' },
   ],
