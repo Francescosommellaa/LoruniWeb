@@ -58,7 +58,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 41 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, include Filtri dopo MultiSelect e Choicebox dopo Radio Button e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Skeleton, Shaker, Badge, Status Dot, Avatar, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 42 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, Label e Number Input, include Filtri dopo MultiSelect e Choicebox dopo Radio Button e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Skeleton, Shaker, Badge, Status Dot, Avatar, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Cerca, Calendario, Orologio, Comando personalizzato, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -163,6 +163,12 @@ Dopo la build esegui `node scripts/check-misura.mjs <percorso-playwright>` a 144
 ## Banner Immersiva
 
 Apri `#componenti/banner`. Modifica titolo, descrizione, icona, taglia e azione. Prova il comando e il collegamento di esempio al programma anche in Disabled. Confronta la chiusura con il cambio esterno di visibilità osservando il conteggio di `onDismiss`. Dopo la build esegui `node scripts/check-banner.mjs <percorso-playwright>`.
+
+## Label
+
+29 dicembre 2026 · In `#componenti/label`, tra Text Input e Number Input, la [scheda](../studio/LabelPage.tsx) usa il template di Button. Cerca include la pagina, Base, Con campo, Grafia originale, Campo disabilitato e Buone pratiche. Premi il nome del cocktail per scrivere, verifica la grafia di «pH» e confronta i due campi Guarnizione. Le prove restano locali.
+
+Dopo la build esegui `node scripts/check-label.mjs <percorso-playwright>` a 1440, 390 e 320 px sui due temi. Controlla associazione, tastiera, tocco emulato, contrasto, interruzione di Impulso Soft, colori forzati, codice copiabile e copia negata. Per lo Studio pubblicato aggiungi l’URL con la barra finale.
 
 ## Number Input
 

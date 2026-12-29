@@ -1,0 +1,6 @@
+.label-guide .example-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  overflow-wrap: anywhere;
+}
