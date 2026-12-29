@@ -82,6 +82,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · Usa il ritmo condiviso di 210 ms con `ease-in-out` per ingresso, uscita e intensità della luce. Il centro segue il puntatore sulla superficie. In uscita conserva l’ultima posizione e sfuma la luce. Testo, icona e comandi restano fermi. La chiusura esclude subito i controlli, dissolve il contenuto e libera lo spazio senza deformarlo. Una riapertura inverte il gesto in corso. In movimento ridotto rimuovi la luce e applica subito la visibilità finale, anche durante il gesto.
 
+### Griglia
+
+29 dicembre 2026 · Al passaggio di un puntatore preciso e al focus interno, sfuma un velo Vermilion in 210 ms con `ease-in-out`. Riparti dall’opacità corrente anche al rientro. Guide, croci, testo e geometria restano fermi. Con movimento ridotto applica subito lo stato e con colori forzati lascia visibile il focus nativo.
+
 ### Misura
 
 29 dicembre 2026 · [Misura](../src/components/Misura.css) usa i tempi di Scia. Il valore accessibile e il numero cambiano subito. Gli archi seguono una sola percentuale in 320 ms e il colore cambia in 170 ms con `ease-in-out`. Inverti dal punto visibile. Nell’attesa il cerchio compie due giri in 1600 ms e si ferma. Al risultato interrompi la rotazione. Con movimento ridotto o colori forzati applica subito lo stato finale senza ripartenza al ripristino.

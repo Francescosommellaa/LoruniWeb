@@ -98,6 +98,10 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un Button indipendente. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
+## Griglia
+
+29 dicembre 2026 · Usa Griglia quando le guide fanno parte della composizione. Le linee e le croci sono decorative. Cella lascia intravedere le guide o le copre con `solid` solo all’interno della propria area. Le coordinate seguono le linee CSS Grid. Per ogni asse usa un valore fisso o una terna per smartphone, tablet e desktop. Mantieni ordine di lettura e focus dei contenuti. La scheda usa il template di Button.
+
 ## Misura
 
 29 dicembre 2026 · [Misura](src/components/Misura.tsx) rappresenta una percentuale su un cerchio di 20, 32, 64 o 128 px. Da 32 px `showValue` mostra il numero intero senza unità. Associa il nome visibile con `aria-labelledby`. Il valore accessibile conserva i decimali. Con `indeterminate` ometti il valore e affianca un messaggio di attesa.
