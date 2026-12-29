@@ -1,3 +1,4 @@
+import { navigationReference } from './navigation-reference.mjs'
 import { freshExample, setTheme } from './studio-theme.mjs'
 // After pnpm studio:deploy. Keep the same frames and viewports for both revisions.
 import assert from 'node:assert/strict'
@@ -60,6 +61,7 @@ async function check(width, height) {
       }))
     expect(!mismatches.length, route + ' icone misurate/attese ' + [...new Set(mismatches)].join(', '))
 
+    if (route === 'navigation-link' && !touch) await navigationReference(page)
     for (const surface of surfaces) {
       if (route === 'checkbox' && surface === 'dark') await freshExample(page)
       await setTheme(page, surface)

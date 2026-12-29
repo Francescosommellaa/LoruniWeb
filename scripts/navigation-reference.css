@@ -1,0 +1,77 @@
+.navigation-preview {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  border: var(--rule);
+  border-radius: var(--edge);
+}
+.navigation-preview section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  gap: var(--dimensions-spacing-16);
+  padding: var(--gap);
+}
+.navigation-preview h2 {
+  justify-self: start;
+  margin: 0;
+  font: var(--font-ui-heading-s);
+}
+.navigation-preview nav {
+  display: grid;
+  width: min(100%, 14rem);
+  gap: var(--dimensions-spacing-8);
+  font: var(--font-ui-label-m);
+}
+.navigation-preview section:last-child {
+  border-radius: 0 var(--radius-card-inner) var(--radius-card-inner) 0;
+  background: var(--preview-grid);
+}
+.navigation-preview section:last-child h2 { background: var(--paper); }
+.navigation-preview section:last-child nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+@media (max-width: 24rem) {
+  .navigation-preview section:last-child nav a { padding-inline: var(--dimensions-spacing-8); }
+}
+.navigation-preview nav a {
+  min-inline-size: var(--dimensions-control-height-touch);
+}
+.navigation-states, .navigation-sizes, .navigation-surfaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
+  gap: var(--dimensions-spacing-16);
+  padding-block: var(--dimensions-spacing-20);
+  --cell: calc(var(--dimensions-spacing-96) * 2);
+}
+.navigation-states { --cell: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-40)); }
+:is(.navigation-states, .navigation-sizes, .navigation-surfaces) > div {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--dimensions-spacing-12);
+}
+:is(.navigation-sizes, .navigation-surfaces) > div { grid-template-rows: minmax(var(--dimensions-control-height-touch), auto) auto; }
+:is(.navigation-states, .navigation-sizes, .navigation-surfaces) > div > span {
+  color: var(--secondary);
+  font: var(--font-ui-body-s);
+  text-transform: capitalize;
+}
+.navigation-width {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--dimensions-spacing-16);
+}
+@media (max-width: 48rem) {
+  .navigation-preview { grid-template-columns: minmax(0, 1fr); }
+  .navigation-preview section:last-child { border-radius: 0 0 var(--radius-card-inner) var(--radius-card-inner); }
+}
+@media (width > 24rem) {
+  .component-guide.navigation-guide dl div { grid-template-columns: calc(var(--dimensions-spacing-64) * 2) minmax(0, 1fr); }
+}
+@media (max-width: 24rem) {
+  .navigation-guide h1 { font: var(--font-brand-display-m); }
+}

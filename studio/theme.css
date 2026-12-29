@@ -109,4 +109,4 @@
   background: var(--colori-base-vermilion-100);
 }
 :root[data-surface="dark"] :is(.switcher button, summary):active { background: var(--line); }
-:root[data-surface="dark"] :is(header nav, .gallery) a:active { color: var(--colori-base-vermilion-200); }
+:root[data-surface="dark"] :is(nav:where(.section-nav), .gallery) a:active { color: var(--colori-base-vermilion-200); }
