@@ -2,7 +2,7 @@
 
 ## Tema dello Studio
 
-29 dicembre 2026 · Dal selettore in alto si diffonde una passata di fumo con sfocatura in movimento. Il fronte scopre il nuovo fondo senza spostare i controlli. Al cambio rapido prevale l’ultima scelta. In movimento ridotto e colori forzati interrompi subito l’effetto, senza riprenderlo al ripristino. Anche l’ingresso delle schede si esegue solo quando si apre la pagina.
+29 dicembre 2026 · Dal selettore in alto si diffonde una passata di fumo con sfocatura in movimento. Accompagna la dissolvenza tra i fondi con una trama di fumo che si espande dal comando. Anima solo trasformazione, opacità e sfocatura, senza ridisegnare gradienti e maschere a ogni fotogramma. Mantieni fermi i controlli. Al cambio rapido prevale l’ultima scelta. In movimento ridotto e colori forzati interrompi subito l’effetto, senza riprenderlo al ripristino. Anche l’ingresso delle schede si esegue solo quando si apre la pagina.
 
 ## Famiglie di movimento
 
@@ -156,7 +156,7 @@ Il 28 dicembre 2026 il titolare ha rimosso le regolazioni, il confronto e i camp
 
 ### Scorrimento della home e dello Studio
 
-28 dicembre 2026 · Regola richiesta dal titolare e descritta in Fondamenti → Movimento. La testata esce verso l’alto in discesa e ricompare appena si risale. In cima, con menu aperto o focus da tastiera nella barra, tienila visibile. Ignora i piccoli rimbalzi del bordo. Lascia libero lo scorrimento manuale e mantieni la barra di scorrimento del sistema.
+28 dicembre 2026 · Regola richiesta dal titolare e descritta in Fondamenti → Movimento. La testata esce verso l’alto in discesa e ricompare appena si risale. In Studio mantienila visibile anche durante il ripristino iniziale della posizione e all’apertura diretta di una sezione. In cima, con menu aperto o focus da tastiera nella barra, tienila visibile. Ignora i piccoli rimbalzi del bordo. Lascia libero lo scorrimento manuale e mantieni la barra di scorrimento del sistema.
 
 Al fondo una linea centrata si apre sul bordo inferiore. Al passaggio o al focus si raccoglie in un cerchio con la freccia verso l’alto. Mantieni ferma l’area attiva e inverti il gesto all’uscita. Senza hover mostra il cerchio per il primo tocco. Il ritorno accelera e rallenta gradualmente, si può interrompere e arriva subito con movimento ridotto, anche al cambio di preferenza. La home conserva l’ancora nativa e lo Studio conserva la scheda. Il cambio di scheda resta immediato.
 

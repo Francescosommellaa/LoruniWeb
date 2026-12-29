@@ -2,7 +2,11 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { BackToTop } from './BackToTop'
 import './PageScroll.css'
 
-export function PageScroll({ home = false, background }: { home?: boolean, background?: 'light' | 'dark' }) {
+export function PageScroll({ home = false, background, route }: {
+  home?: boolean
+  background?: 'light' | 'dark'
+  route?: string
+}) {
   const end = useRef<HTMLDivElement>(null)
   const [atBottom, setAtBottom] = useState(false)
   const destination = useRef<HTMLElement | null>(null)
@@ -11,13 +15,15 @@ export function PageScroll({ home = false, background }: { home?: boolean, backg
     const edge = end.current!
     const shell = edge.parentElement!
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const position = { previous: 0, limit: 0, bottom: false }
+    const position = { previous: 0, limit: 0, bottom: null as boolean | null }
+    let restoring = route !== undefined
+    if (restoring) shell.removeAttribute('data-descending')
 
     function update() {
       const { previous, limit } = position
       const y = Math.max(0, Math.min(scrollY, limit))
       if (y <= 1 || Math.abs(y - previous) >= 5) {
-        shell.toggleAttribute('data-descending', y > 1 && y > previous)
+        shell.toggleAttribute('data-descending', !restoring && y > 1 && y > previous)
         position.previous = y
       }
       shell.toggleAttribute('data-scrolled', y > 1)
@@ -48,6 +54,7 @@ export function PageScroll({ home = false, background }: { home?: boolean, backg
       destination.current = null
     }
     function stop() {
+      restoring = false
       if (!destination.current) return
       finish()
       window.scrollTo({ top: scrollY, behavior: 'instant' })
@@ -70,12 +77,34 @@ export function PageScroll({ home = false, background }: { home?: boolean, backg
     const observer = new ResizeObserver(measure)
     observer.observe(shell)
     measure()
+    // History restoration, anchor positioning and font layout can all move
+    // the initial viewport. Start tracking direction at the resulting offset.
+    let frame = 0
+    function settle() {
+      void document.fonts.ready.then(() => {
+        if (controller.signal.aborted || !restoring) return
+        frame = requestAnimationFrame(() => {
+          if (!restoring) return
+          const anchor = document.getElementById(location.hash.slice(1))
+          if (anchor && anchor === document.activeElement) {
+            anchor.scrollIntoView({ block: 'start', behavior: 'instant' })
+          }
+          measure()
+          restoring = false
+        })
+      })
+    }
+    if (restoring) {
+      if (document.readyState === 'complete') settle()
+      else window.addEventListener('load', settle, { ...options, once: true })
+    }
     return () => {
+      cancelAnimationFrame(frame)
       observer.disconnect()
       controller.abort()
       finish()
     }
-  }, [home])
+  }, [home, route])
 
   function returnToTop() {
     destination.current = end.current!.parentElement!

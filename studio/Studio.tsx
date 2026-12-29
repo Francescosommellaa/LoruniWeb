@@ -370,7 +370,7 @@ export function Studio() {
             : component ? <ComponentDocumentation key={component.href} current={component} catalog={componentPages} prepare={prepare} />
             : section === 'Componenti' ? <Components /> : <Overview />}
         </main>
-        <PageScroll background={theme.surface} />
+        <PageScroll background={theme.surface} route={hash} />
       </div>
     </StudioSurface>
   )

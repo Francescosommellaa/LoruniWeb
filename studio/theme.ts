@@ -2,6 +2,19 @@ import { createContext, useContext, useLayoutEffect, useRef, useState } from 're
 import { flushSync } from 'react-dom'
 
 type Surface = 'light' | 'dark'
+const themeKey = 'loruni.studio.theme'
+const system = matchMedia('(prefers-color-scheme: dark)')
+const systemTheme = (): Surface => system.matches ? 'dark' : 'light'
+
+function savedTheme(): Surface | null {
+  try {
+    const value = localStorage.getItem(themeKey)
+    return value === 'light' || value === 'dark' ? value : null
+  } catch {
+    return null
+  }
+}
+
 export const StudioSurface = createContext<Surface>('light')
 export const useSurface = () => useContext(StudioSurface)
 
@@ -12,8 +25,10 @@ function clearTransition() {
 }
 
 export function useStudioTheme() {
-  const [surface, setSurface] = useState<Surface>('light')
-  const [dark, setDark] = useState(false)
+  const [initial] = useState(savedTheme)
+  const manual = useRef(initial !== null)
+  const [surface, setSurface] = useState(initial ?? systemTheme())
+  const [dark, setDark] = useState(surface === 'dark')
   const active = useRef<ViewTransition | null>(null)
 
   useLayoutEffect(() => {
@@ -22,19 +37,46 @@ export function useStudioTheme() {
     return () => { delete root.dataset.surface }
   }, [surface])
 
-  useLayoutEffect(() => () => {
+  function cancel() {
     active.current?.skipTransition()
     active.current = null
     clearTransition()
+  }
+
+  useLayoutEffect(() => {
+    function sync(preference: Surface | null) {
+      cancel()
+      manual.current = preference !== null
+      const next = preference ?? systemTheme()
+      setSurface(next)
+      setDark(next === 'dark')
+    }
+    function followSystem() {
+      if (!manual.current) sync(null)
+    }
+    function fromTab(event: StorageEvent) {
+      if (event.key === themeKey || event.key === null) sync(savedTheme())
+    }
+    system.addEventListener('change', followSystem)
+    window.addEventListener('storage', fromTab)
+    return () => {
+      system.removeEventListener('change', followSystem)
+      window.removeEventListener('storage', fromTab)
+      cancel()
+    }
   }, [])
 
   function change(checked: boolean) {
     setDark(checked)
     const next = checked ? 'dark' : 'light'
+    manual.current = true
+    try {
+      localStorage.setItem(themeKey, next)
+    } catch {
+      // Storage can be blocked even when the page itself is usable.
+    }
     const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)')
-    active.current?.skipTransition()
-    active.current = null
-    clearTransition()
+    cancel()
     const root = document.documentElement
     if (!document.startViewTransition || reduced.matches || next === surface) {
       setSurface(next)

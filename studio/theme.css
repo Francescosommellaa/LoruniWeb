@@ -33,7 +33,8 @@
 }
 
 .theme-vapor { display: none; }
-/* Capture a single small texture. Only the snapshot drifts across the viewport. */
+:root[data-changing] .scroll-header { transition-property: translate; }
+/* Rasterize one soft smoke texture, then move its snapshot from the switch. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :root[data-changing] .theme-vapor {
     display: block;
@@ -41,67 +42,45 @@
     inset: 0;
     width: 320px;
     height: 180px;
+    mask-image: radial-gradient(ellipse closest-side, black 20%, transparent);
     pointer-events: none;
     view-transition-name: vapor;
     z-index: 4;
   }
+  ::view-transition { pointer-events: none; }
   ::view-transition-group(vapor) {
     inset: 0;
     width: 100vw;
     height: 100vh;
     transform: none;
-    animation: theme-front 560ms ease-in-out both;
-    mask-image: radial-gradient(ellipse farthest-corner at var(--theme-origin), transparent calc(var(--theme-front) - 16%), black calc(var(--theme-front) + 6%), transparent calc(var(--theme-front) + 25%));
+    /* Fade one fixed blur instead of recomputing its radius on each frame. */
+    backdrop-filter: blur(2px);
+    animation: theme-blur 560ms ease-in-out both;
   }
   ::view-transition-new(vapor) {
     height: 100%;
-    opacity: .46;
-    filter: blur(2px);
-    animation: vapor-rise 560ms ease-in-out both;
+    transform-origin: var(--theme-origin);
+    animation: theme-smoke 560ms cubic-bezier(.22, .61, .36, 1) both;
   }
-}
-@keyframes vapor-rise {
-  from { transform: scale(1.2) translate(-6%, 8%); }
-  to { transform: scale(1.45) translate(8%, -12%); }
-}
-
-/* Two feathered edges expose the drifting vapor between the snapshots. */
-@property --theme-front {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: -32%;
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  ::view-transition { pointer-events: none; }
-  ::view-transition-group(root) { animation: theme-front 560ms ease-in-out both; }
-  ::view-transition-image-pair(root) {
-    background:
-      radial-gradient(ellipse 32% 65% at 32% 40%, color-mix(in srgb, var(--colori-semantici-brand-light) 45%, transparent), transparent),
-      radial-gradient(ellipse 45% 36% at 74% 66%, color-mix(in srgb, var(--colori-semantici-brand-light) 33%, transparent), transparent),
-      radial-gradient(ellipse 38% 36% at 54% 46%, color-mix(in srgb, var(--colori-semantici-brand-dominant) 70%, transparent), transparent),
-      linear-gradient(135deg, var(--colori-base-neutral-800), var(--colori-base-neutral-300));
-    background-size: 80% 130%, 100% 160%, 105% 140%, cover;
-    animation: theme-smoke 560ms ease-in-out both;
-  }
+  ::view-transition-group(root) { animation: none; }
   ::view-transition-old(root), ::view-transition-new(root) {
     mix-blend-mode: normal;
-    animation: theme-blur 560ms ease-in-out both;
+    animation: none;
   }
-  ::view-transition-old(root) {
-    mask-image: radial-gradient(ellipse farthest-corner at var(--theme-origin), transparent var(--theme-front), black calc(var(--theme-front) + 22%));
-  }
-  ::view-transition-new(root) {
-    mask-image: radial-gradient(ellipse farthest-corner at var(--theme-origin), black calc(var(--theme-front) - 16%), transparent calc(var(--theme-front) + 8%));
-  }
+  ::view-transition-new(root) { animation: theme-reveal 560ms ease-in-out both; }
 }
-@keyframes theme-front { to { --theme-front: 120%; } }
 @keyframes theme-smoke {
-  from { background-position: -40% 0%, 0% 40%, 90% 30%, center; }
-  to { background-position: 80% 80%, 0% 100%, 0% 90%, center; }
+  0% { filter: opacity(0); transform: scale(.12); }
+  32% { filter: opacity(.58); }
+  100% { filter: opacity(0); transform: translateY(-18%) scale(1.95); }
+}
+@keyframes theme-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes theme-blur {
-  0%, 100% { filter: blur(0); }
-  46% { filter: blur(3px); }
+  0%, 100% { opacity: 0; }
+  46% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
