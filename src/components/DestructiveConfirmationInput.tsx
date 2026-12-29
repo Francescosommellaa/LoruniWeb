@@ -1,8 +1,8 @@
 import type { ChangeEventHandler } from 'react'
-import { TextInput, type TextInputProps } from './TextInput'
+import { Input, type InputProps } from './Input'
 import './DestructiveConfirmationInput.css'
 
-export type DestructiveConfirmationInputProps = Pick<TextInputProps,
+export type DestructiveConfirmationInputProps = Pick<InputProps,
   'id' | 'name' | 'ref' | 'surface' | 'readOnly' | 'disabled' | 'onBlur' | 'aria-describedby'
 > & {
   verificationPhrase: string
@@ -21,7 +21,7 @@ export function DestructiveConfirmationInput({
   const label = 'Per confermare, scrivi' + subject + ' «' + verificationPhrase + '»'
 
   return <div translate="no" className="destructive-confirmation-input notranslate">
-    <TextInput {...{ id, name, ref, surface, readOnly, disabled, label, value, onChange, onBlur }}
+    <Input {...{ id, name, ref, surface, readOnly, disabled, label, value, onChange, onBlur }}
       aria-describedby={describedBy} autoComplete="off" autoCapitalize="none" autoCorrect="off"
       spellCheck={false} lang="zxx" dir="ltr"
       onKeyDown={event => {

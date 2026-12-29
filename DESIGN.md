@@ -399,7 +399,7 @@ Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nat
 
 ## Destructive Confirmation Input
 
-29 dicembre 2026 · [DestructiveConfirmationInput](src/components/DestructiveConfirmationInput.tsx) è il campo di conferma usato anche da Destructive Action Modal. Usalo da solo quando serve mostrare un riepilogo o un elenco insieme alla richiesta. Mantieni Text Input Superficie, Field e Impulso Soft. L’etichetta associata al controllo contiene la frase esatta ed eventualmente il nome del tipo di elemento. Conserva grafia, punteggiatura e spazi. Escludi traduzione, suggerimenti di completamento, maiuscole e correzioni automatiche.
+29 dicembre 2026 · [DestructiveConfirmationInput](src/components/DestructiveConfirmationInput.tsx) è il campo di conferma usato anche da Destructive Action Modal. Usalo da solo quando serve mostrare un riepilogo o un elenco insieme alla richiesta. Mantieni Input Superficie, Field e Impulso Soft. L’etichetta associata al controllo contiene la frase esatta ed eventualmente il nome del tipo di elemento. Conserva grafia, punteggiatura e spazi. Escludi traduzione, suggerimenti di completamento, maiuscole e correzioni automatiche.
 
 La pagina controlla valore, errore ed esecuzione. Scegli un nome univoco non vuoto su una riga e confrontalo con `===` sia per abilitare il comando sia prima di eseguirlo. Usa `reserveError` per riservare lo spazio del messaggio previsto. In sola lettura conserva selezione e copia. Con Disabled escludi il campo dal focus e dall’invio. Il riferimento punta all’input nativo. La corrispondenza del nome non verifica i permessi.
 

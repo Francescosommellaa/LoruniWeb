@@ -160,7 +160,7 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 ### Destructive Confirmation Input
 
-29 dicembre 2026 · Mantieni il focus di Text Input con Impulso Soft e la selezione con Nebbia. Il confronto aggiorna subito il comando. L’errore noto conserva la propria altezza alla correzione. Nella demo Button gestisce l’Onda. La modale conserva ingresso e ritorno. Il campo non aggiunge animazioni e rispetta la riduzione del movimento anche durante la modifica.
+29 dicembre 2026 · Mantieni il focus di Input con Impulso Soft e la selezione con Nebbia. Il confronto aggiorna subito il comando. L’errore noto conserva la propria altezza alla correzione. Nella demo Button gestisce l’Onda. La modale conserva ingresso e ritorno. Il campo non aggiunge animazioni e rispetta la riduzione del movimento anche durante la modifica.
 
 ### Destructive Action Modal
 
