@@ -1,0 +1,7 @@
+.progress-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--dimensions-spacing-24);
+  padding: var(--gap);
+}

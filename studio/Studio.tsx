@@ -27,6 +27,7 @@ import { BannerPage } from './BannerPage'
 import { collapseGuide } from './CollapsePage'
 import { showMoreGuide } from './ShowMorePage'
 import { misuraGuide } from './MisuraPage'
+import { progressBarGuide } from './ProgressBarPage'
 import { grigliaGuide } from './GrigliaPage'
 import { destructiveActionModalGuide } from './DestructiveActionModalPage'
 import { foglioGuide } from './FoglioPage'
@@ -196,6 +197,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/collapse', title: 'Collapse', guide: collapseGuide },
   { href: '#componenti/mostra-altro', title: 'Mostra altro', guide: showMoreGuide },
   { href: '#componenti/misura', title: 'Misura', guide: misuraGuide },
+  { href: '#componenti/progress-bar', title: 'Progress Bar', guide: progressBarGuide },
   { href: '#componenti/griglia', title: 'Griglia', guide: grigliaGuide },
   { href: '#componenti/scroller', title: 'Scroller', guide: scrollerGuide },
   { href: '#componenti/separatore', title: 'Separatore', guide: separatoreGuide },

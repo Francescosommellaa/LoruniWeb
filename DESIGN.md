@@ -156,6 +156,12 @@ Il chiamante controlla apertura, attesa ed esito. Scegli una frase univoca, visi
 
 29 dicembre 2026 · Usa Griglia quando le guide fanno parte della composizione. Le linee e le croci sono decorative. Cella lascia intravedere le guide o le copre con `solid` solo all’interno della propria area. Le coordinate seguono le linee CSS Grid. Per ogni asse usa un valore fisso o una terna per smartphone, tablet e desktop. Mantieni ordine di lettura e focus dei contenuti. La scheda usa il template di Button.
 
+## Progress Bar
+
+29 dicembre 2026 · [ProgressBar](src/components/ProgressBar.tsx) mostra quanto lavoro è stato svolto. Dai un nome all’operazione con `label`. Senza `max` leggi una percentuale, con un totale esplicito leggi le unità svolte sul totale. Limita il valore tra zero e il massimo. Per valori non finiti usa zero, per totali non validi torna alla scala percentuale. Per un’attesa senza un totale noto usa Shaker.
+
+La traccia ha estremità Full e spessori Small, Medium e Large di Spacing 4, 8 e 12. Il riempimento usa Accent Primary su chiaro e Vermilion 300 su scuro. Scegli `tone` in base allo stato e spiega ogni cambio di significato anche nel testo. Con `stops` indica in ordine i nomi di fasi di pari durata. Mantieni leggibili la fase corrente e il valore anche a movimento ridotto.
+
 ## Misura
 
 29 dicembre 2026 · [Misura](src/components/Misura.tsx) rappresenta una percentuale su un cerchio di 20, 32, 64 o 128 px. Da 32 px `showValue` mostra il numero intero senza unità. Associa il nome visibile con `aria-labelledby`. Il valore accessibile conserva i decimali. Con `indeterminate` ometti il valore e affianca un messaggio di attesa.
