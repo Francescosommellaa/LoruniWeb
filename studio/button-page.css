@@ -18,8 +18,7 @@
   place-items: center;
   gap: var(--dimensions-spacing-24);
   border-radius: var(--radius-card-inner) 0 0 var(--radius-card-inner);
-  background: radial-gradient(var(--line) var(--dimensions-border-default), transparent var(--dimensions-border-default))
-    center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
+  background: var(--preview-grid);
 }
 .button-preview h2, .button-preview output { justify-self: start; background: var(--paper); }
 .component-guide output, .button-sizes > div > span, .button-states div > span {

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { ArrowUpRight, Moon } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { Link } from '../src/components/Link'
+import { Slider } from '../src/components/Slider'
 import { TextInput } from '../src/components/TextInput'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { cursorAssets } from '../src/components/cursor/cursor-assets'
@@ -53,9 +54,9 @@ export function CursorPreviews() {
       </Example>
       <Example kind="drag" label="Trascinamento" description="Quando vedi le frecce, trascina la presa.">
         <div className="preview-slider">
-          <input type="range" aria-label="Percentuale" step={5} value={level}
-            onChange={event => setLevel(event.currentTarget.valueAsNumber)} />
-          <output>{level}%</output>
+          <Slider id="cursor-level" label="Percentuale" size="touch" step={5} value={level}
+            onValueChange={setLevel} showValue={false} aria-valuetext={level + '%'} />
+          <output htmlFor="cursor-level">{level}%</output>
         </div>
       </Example>
       <Example kind="disabled" dark label="Non disponibile" description="La barra indica che il comando è bloccato.">

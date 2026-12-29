@@ -1,5 +1,5 @@
 import { cookieInventory, legalAudit, legalConfig, legalDocuments, legalSources } from '../../lib/legal-config'
-import { showCookiePreferences } from '../../lib/cookie-consent'
+import { CookiePreferences } from '../../components/CookiePreferences'
 import { Confirmation, LegalLayout, type LegalSection } from './LegalLayout'
 
 const sections: LegalSection[] = [
@@ -65,7 +65,7 @@ const sections: LegalSection[] = [
     id: 'scelta', title: 'Come esprimere e modificare la scelta', content: <>
       <p>“Rifiuta tutti” mantiene solo i necessari; “Accetta tutti” abilita tutte le categorie; “Personalizza” consente scelte separate. Nessuna categoria facoltativa è preselezionata. Leggere una pagina, seguire un link o scorrere non equivale ad accettare.</p>
       <p>Puoi aprire il pannello da ogni footer. Sulle informative il banner non si apre automaticamente, così puoi leggerle senza interruzioni: questa scelta di visualizzazione non concede alcun consenso.</p>
-      <button type="button" className="legal-preferences" onClick={showCookiePreferences} aria-haspopup="dialog">Apri le preferenze cookie</button>
+      <CookiePreferences />
     </>,
   },
   {

@@ -1,5 +1,5 @@
 import { legalAudit, legalConfig, legalDocuments, legalSources } from '../../lib/legal-config'
-import { showCookiePreferences } from '../../lib/cookie-consent'
+import { CookiePreferences } from '../../components/CookiePreferences'
 import { Confirmation, LegalLayout, type LegalSection } from './LegalLayout'
 
 const { controller, confirmations } = legalConfig
@@ -109,7 +109,7 @@ const sections: LegalSection[] = [
     id: 'revoca', title: 'Revocare o modificare il consenso', content: <>
       <p>Puoi cambiare scelta da “Preferenze cookie”, senza perdere l’accesso alle informative. La revoca opera per il futuro e non rende illeciti i trattamenti già svolti sulla base del consenso precedente.</p>
       <p>Quando occorre interrompere servizi già caricati, la pagina si ricarica. La revoca rimuove i cookie conosciuti gestiti dal sito; non elimina retroattivamente dati già ricevuti dai fornitori.</p>
-      <button type="button" className="legal-preferences" onClick={showCookiePreferences} aria-haspopup="dialog">Apri le preferenze cookie</button>
+      <CookiePreferences />
     </>,
   },
   {

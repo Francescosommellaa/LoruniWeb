@@ -9,8 +9,7 @@
   border: var(--rule);
   border-radius: var(--edge);
   padding-inline: var(--dimensions-spacing-16);
-  background: radial-gradient(var(--line) var(--dimensions-border-default), transparent var(--dimensions-border-default))
-    center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
+  background: var(--preview-grid);
 }
 .link-states {
   --cell: 10rem;
@@ -41,25 +40,12 @@
 }
 :is(.link-preview, .link-states) a.loruni-link:where([href]):is(:active, [data-sample="active"]) { color: var(--link-active); }
 .link-preview a { font: var(--font-ui-heading-s); }
-.link-options, .link-options label {
+.link-options {
   display: flex;
   align-items: center;
-  gap: var(--dimensions-spacing-8);
-}
-.link-options {
   flex-wrap: wrap;
   gap: 0 var(--gap);
   margin-top: var(--dimensions-spacing-8);
-  font: var(--font-ui-body-s);
-}
-.link-options label {
-  min-height: var(--dimensions-control-height-touch);
-  cursor: pointer;
-}
-.link-options input {
-  width: var(--dimensions-icon-s);
-  height: var(--dimensions-icon-s);
-  accent-color: var(--action);
 }
 .link-copy a { color: var(--action); }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Brand } from '../src/components/Brand'
 import { Button } from '../src/components/Button'
+import { TextInput } from '../src/components/TextInput'
 import { Link } from '../src/components/Link'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
@@ -205,10 +206,10 @@ export function Motion() {
         <div>
           <Button variant="primary" icon={<ArrowRight />} iconPosition="end" onClick={() => field.current?.focus()}>Vai al campo</Button>
         </div>
-        <label>
-          Nota di degustazione
-          <input ref={field} type="text" autoComplete="off" spellCheck={false} placeholder="Es. scorza di cedro" />
-        </label>
+        <div data-surface="dark">
+          <TextInput ref={field} label="Nota di degustazione" surface="dark"
+            autoComplete="off" spellCheck={false} placeholder="Es. scorza di cedro" />
+        </div>
       </div>
       <p>Passa dal pulsante al campo con Tab e torna con Maiusc + Tab. In 220 ms l’impulso si dissolve. Resta il contorno Vermilion di 2 px, a 2 px dal bordo. Con il movimento ridotto appare solo il contorno.</p>
       <NebbiaStudy />

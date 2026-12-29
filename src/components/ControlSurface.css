@@ -100,6 +100,16 @@
   --hover-text: var(--colori-base-earth-400);
   --pressed: var(--colori-semantici-ui-surface-subtle);
 }
+/* Keep light ink over both the wave and the exposed dark background. */
+.dark-controls > .control-surface:is(
+  [data-variant="ghost"], [data-variant="outline"], .navigation-link:not([data-variant])
+):not(:disabled, [aria-disabled]) {
+  --text: var(--colori-semantici-ui-text-inverse);
+  --hover-text: var(--text);
+  --hover: var(--colori-base-neutral-800);
+  --pressed: var(--colori-base-earth-800);
+  &[data-variant="outline"] { --hover-stroke: var(--text); }
+}
 /* Studio can hold the same visual state for side-by-side comparison. */
 .control-surface[data-sample="hover"]:not(:disabled, [aria-disabled], [data-confirmed]) {
   --feedback: var(--hover);

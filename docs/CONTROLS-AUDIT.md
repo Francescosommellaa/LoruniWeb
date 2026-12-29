@@ -13,16 +13,37 @@ Sorgenti iniziali `7f3415b`, riallineate a `0c1181e` e `a65c2c3` includendo Sele
 
 ## Inventario per funzione
 
+29 dicembre 2026 · [#104](https://github.com/Francescosommellaa/LoruniWeb/issues/104), base `0eccda1`. I comandi per aprire il consenso appartengono al sito. Quelli dentro il pannello appartengono a CookieConsent. Le classi di pagina conservano gli ingombri, mentre Button e ControlSurface gestiscono pressione, Onda e ritorno. Il gruppo `dark-controls` applica i colori dei controlli trasparenti disponibili ai soli figli diretti. La griglia di Button, Link e NavigationLink in Studio usa un solo fondo `--preview-grid`.
+
 | Ambito e sorgenti | Scelta ed eccezioni |
 | --- | --- |
 | Landing, `src/Home.tsx` | Button apre e chiude il menu, cambia foto ed espande i gusti. NavigationLink indica la sezione solo nel menu, incluso Contattaci. Esplora i cocktail, Torna in alto e le due direzioni con Scia sono percorsi senza posizione. Link per l’indirizzo email. L’ancora sul marchio conserva la grafica e chiude il menu senza annullare il salto. Il salto al contenuto è nativo. |
-| Footer e informative, `SiteFooter`, `LegalLayout`, `PrivacyPolicy`, `CookiePolicy` | Link per le due informative nel footer. NavigationLink per il ritorno al sito e l’indice con frammenti. Ancore native per marchio, salto e riferimenti nei paragrafi, con sottolineatura, selezione e lettura senza JavaScript. I pulsanti nativi aprono il dialogo di consenso con lo stile dedicato. Il pannello gestisce i propri controlli e riceve ancore HTML da costanti in `legal-config.ts`. |
+| Footer e informative, `SiteFooter`, `LegalLayout`, `PrivacyPolicy`, `CookiePolicy` | Link per le due informative nel footer. NavigationLink per il ritorno al sito e l’indice con frammenti. Ancore native per marchio, salto e riferimenti nei paragrafi, con sottolineatura, selezione e lettura senza JavaScript. `CookiePreferences` usa Button Ghost sottolineato nel footer e Primary nelle informative, con `aria-haspopup="dialog"` e lo stesso gestore. Il pannello gestisce i propri controlli e riceve ancore HTML da costanti in `legal-config.ts`. |
+| `public/logo/index.html` | Documento statico senza React. L’ancora apre l’SVG originale, con sottolineatura e focus nativo stilizzato. Foglio Figma e font locali. |
 | Studio, `Studio.tsx`, `ComponentsLink` | NavigationLink per barra, copertine, indici, rimandi di percorso, ambiente, Componenti, Precedente e Successivo. La barra e l’indice di Fondamenti seguono il router. Il selettore indica l’ambiente con `true`. Restano nativi marchio, pulsante popover e salto al contenuto. Quest’ultimo porta il focus al main senza sostituire la route hash. Il preriscaldamento su focus o passaggio non attiva link. |
-| Studio, schede Button, Link e NavigationLink | I pulsanti di prova e Ripristina modificano lo stato locale. Dimensioni e guide citate sono riferimenti. I menu e le coppie dimostrative indicano la pagina, le altre anteprime sono percorsi. Select HTML e checkbox native regolano le dimostrazioni. |
-| Studio, `foundations`, `CursorPage`, `CursorPreviews` | Link per i riferimenti in Scia. Button sposta il focus sul campo o cambia scena. I disclosure details/summary, il selettore e il campo di prova conservano tastiera e comportamento HTML. I pulsanti nativi di replay incorporano la scena e ne rispettano il movimento ridotto. |
+| Studio, schede Button, Link e NavigationLink | I pulsanti di prova e Ripristina modificano lo stato locale. Dimensioni e guide citate sono riferimenti. I menu e le coppie dimostrative indicano la pagina, le altre anteprime sono percorsi. Le tre opzioni di Link usano Checkbox controllate di taglia Touch. I selettori HTML del configuratore Button conservano l’interazione nativa prevista dalle prove di stato. |
+| Studio, `foundations`, `CursorPage`, `CursorPreviews` | Link per i riferimenti in Scia. Button porta il focus al TextInput su scuro o cambia scena. Slider Touch regola la percentuale a passi di 5 con un solo output visivo associato e valore accessibile. Restano nativi details/summary, selettore tipografico di Nebbia e replay delle scene con movimento ridotto. |
 | Campi e schede correlate | TextInput e Textarea usano i controlli nativi con etichette e comandi interni di cancellazione o visibilità. Select mantiene il trigger combobox associato alla listbox, le opzioni, il pulsante di cancellazione e il select per il modulo. Verifica, Ripristina e cambio dello stato di caricamento nella scheda Select sono Button. Nessuna modifica ai campi. |
 
-## Prove riproducibili
+## Confronto del 29 dicembre · #104
+
+Base `0eccda1`. Compilare sito e Studio con `pnpm studio:deploy`. Usare Chrome, i tre viewport indicati sotto e la stessa installazione di Playwright per entrambe le build.
+
+- In Privacy Policy confrontare `.legal-preferences` e `.cookie-preferences` dopo il caricamento dei font. Prima mancavano variante e canvas su entrambi i pulsanti. Dopo compaiono Primary e Ghost con Onda. Ingombri invariati di 197 × 48 e 113 × 48 px. Nei ritagli a riposo del footer coincidono tutti i pixel. Sulle informative variano 48 pixel ai bordi arrotondati. Identiche le 18 misure di `check-control-geometry` della home.
+- Su Link, Movimento e Cursor contare rispettivamente `.link-options .loruni-checkbox input`, `.impulso-study .loruni-field[data-surface=dark] .text-input input` e `[data-preview=drag] .loruni-slider input`. Da 0, 0, 0 a 3, 1, 1. Esercitare le opzioni, il ritorno del focus e i 21 valori con `check-link-content`, `check-disabled-links`, `check-impulso-soft`, `check-cursor-previews` e `check-cursor-frames`.
+- In una sessione pulita rifiutare i facoltativi, aprire dal footer e dai due articoli con Invio o tocco, verificare gli interruttori facoltativi spenti e chiudere con Esc. Controllare separatamente il comando Personalizza del banner. Verificare anche HTML, indice, metadati e lettura delle informative e apertura di `/logo/` senza JavaScript.
+
+### Prove approvate dal titolare per #104
+
+Eseguire `node scripts/check-system-usage.mjs <playwright>` e `node scripts/check-ghost-start.mjs <playwright>` dopo entrambe le build. Per il confronto negativo usare le stesse prove sulle build della base `0eccda1`.
+
+| Prova | Criterio iniziale e riscontro | Criterio approvato e controllo negativo |
+| --- | --- | --- |
+| Comandi del consenso | FAIL sulla home, 2 anziché 1 includendo Personalizza. | Contare separatamente banner e sito. Controllare anche il totale, il comando del footer, i comandi nelle informative e la presenza di opzioni facoltative spente. PASS sul consolidamento. Sulla base falliscono le verifiche di Button, Checkbox, TextInput e Slider. Un comando extra fuori dai due ambiti fa fallire il totale, 3 anziché 2. |
+| Posizione Ghost | FAIL, coordinata verticale da 84,6 a 80 px durante l’ingresso dell’articolo. | Confrontare posizione relativa all’articolo e dimensioni, misurate nello stesso fotogramma. PASS sul consolidamento. In una copia della build uno spostamento di 1 px sul solo link nel CSS servito produce FAIL. La CSP impedisce di simulare lo spostamento con uno stile inline. |
+| Avvio Ghost | FAIL, Chrome ha esposto 579,3000000000001 ms per il fotogramma 579,3 ms. | Confrontare in microsecondi interi e verificare anche `pending === false`. PASS sul consolidamento. La prova respinge un ritardo di 1 µs, un avvio mancante e una transizione ancora in attesa. Sulla base tutte e tre le transizioni risultano in attesa. Durate di 560, 650 e 210 ms, osservazione a 720 ms e arresto con movimento ridotto invariati. |
+
+## Prove riproducibili del 28 dicembre
 
 Usare Node 24, le dipendenze bloccate e Chrome di sistema. Per gli script browser passare il percorso di Playwright già installato come ultimo argomento. I tre viewport di riferimento sono 1440 × 960, 390 × 844 e 320 × 740, con touch emulato sui due più stretti.
 

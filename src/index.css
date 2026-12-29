@@ -27,8 +27,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
 a { color: inherit; text-underline-offset: 0.25em; }
 button:enabled { cursor: pointer; }
-.loruni-bar, .site-footer { --nebbia-surface: dark; }
-.loruni-bar, .site-footer { --visited-ink: var(--colori-base-vermilion-300); }
+.loruni-bar, .site-footer {
+  --nebbia-surface: dark;
+  --visited-ink: var(--colori-base-vermilion-300);
+}
 .loruni-bar #cocktail { --nebbia-surface: light; }
 :focus-visible { outline: var(--dimensions-border-strong) solid currentColor; outline-offset: var(--dimensions-spacing-4); }
 .skip-link {
@@ -60,7 +62,13 @@ button:enabled { cursor: pointer; }
 }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimensions-spacing-4) var(--dimensions-spacing-24); }
 .brand-home, .footer-links :is(button, a) { min-height: var(--dimensions-control-height-touch); }
-.footer-links button { text-decoration: underline; text-underline-offset: 0.25em; }
+.footer-links .cookie-preferences {
+  --inset: var(--dimensions-spacing-0);
+  border: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 
 @media (max-width: 760px) {
   .site-header { padding-block: var(--dimensions-spacing-20); }

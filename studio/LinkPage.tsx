@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from '../src/components/Link'
+import { Checkbox } from '../src/components/Checkbox'
 import { DisabledComparison } from './DisabledComparison'
 import { ControlChoice } from './ControlChoice'
 import { ComponentsLink } from './ComponentsLink'
@@ -41,9 +42,9 @@ export function LinkPage() {
         </div>
       </section>
       <div className="link-options" role="group" aria-label="Opzioni dell’anteprima">
-        <label><input type="checkbox" checked={start} onChange={event => setStart(event.target.checked)} />Icona a sinistra</label>
-        <label><input type="checkbox" checked={underlined} onChange={event => setUnderlined(event.target.checked)} />Sottolineatura a riposo</label>
-        <label><input type="checkbox" checked={unavailable} onChange={event => setUnavailable(event.target.checked)} />Disabilita i tre link</label>
+        <Checkbox label="Icona a sinistra" size="touch" checked={start} onCheckedChange={setStart} />
+        <Checkbox label="Sottolineatura a riposo" size="touch" checked={underlined} onCheckedChange={setUnderlined} />
+        <Checkbox label="Disabilita i tre link" size="touch" checked={unavailable} onCheckedChange={setUnavailable} />
       </div>
       <h2>Nel testo</h2>
       <p className="link-copy">Per scegliere il carattere e l’interlinea, consulta la <Link inline href="#fondamenti/tipografia">guida alla tipografia e alle dimensioni del testo</Link>. Il link segue le righe del paragrafo e resta sottolineato.</p>

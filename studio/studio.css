@@ -10,6 +10,8 @@
   --accent: var(--colori-semantici-brand-accent);
   --action: var(--colori-semantici-ui-action-primary);
   --rule: var(--dimensions-border-default) solid var(--line);
+  --preview-grid: radial-gradient(var(--line) var(--dimensions-border-default), transparent var(--dimensions-border-default))
+    center / var(--dimensions-spacing-16) var(--dimensions-spacing-16);
   --gap: var(--dimensions-spacing-24);
   --edge: var(--radius-card);
   --round: var(--dimensions-radius-full);
@@ -473,25 +475,15 @@ summary {
   padding: var(--dimensions-spacing-20) var(--dimensions-spacing-24);
   gap: var(--dimensions-spacing-8);
 }
-.impulso-study label {
+.impulso-study > [data-surface="dark"] {
   background: var(--ink);
-  color: var(--paper);
-  font: var(--font-ui-label-m);
-  gap: var(--dimensions-spacing-16);
   --nebbia-surface: dark;
 }
-.impulso-study input {
+.impulso-study .loruni-field {
   width: min(100%, 16rem);
-  min-width: 0;
-  min-height: var(--dimensions-control-height-touch);
-  border: var(--dimensions-border-default) solid var(--line);
-  border-radius: var(--round);
-  background: var(--ink);
-  color: inherit;
-  padding-inline: var(--dimensions-spacing-16);
-  font: var(--font-ui-body-m);
+  gap: var(--dimensions-spacing-16);
+  text-align: center;
 }
-.impulso-study input::placeholder { color: var(--line); }
 .nebbia-type {
   display: flex;
   flex-wrap: wrap;

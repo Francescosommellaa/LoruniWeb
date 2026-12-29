@@ -15,7 +15,8 @@ export function DisabledComparison({ children }: { children: (props: Example) =>
             const title = theme + (disabled ? ' · Disabled' : ' · Disponibile')
             return <div key={title} role="group" aria-label={title}>
               <h3>{title}</h3>
-              <div data-example={disabled ? 'disabled' : 'available'}>
+              <div data-example={disabled ? 'disabled' : 'available'}
+                className={surface === 'dark' ? 'dark-controls' : undefined}>
                 {children({ surface, disabled })}
               </div>
             </div>
