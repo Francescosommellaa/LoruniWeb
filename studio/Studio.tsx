@@ -24,6 +24,7 @@ import { collapseGuide } from './CollapsePage'
 import { misuraGuide } from './MisuraPage'
 import { grigliaGuide } from './GrigliaPage'
 import { foglioGuide } from './FoglioPage'
+import { shakerGuide } from './ShakerPage'
 import { skeletonGuide } from './SkeletonPage'
 import { separatoreGuide } from './SeparatorePage'
 import { TextInputPage } from './TextInputPage'
@@ -183,6 +184,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/separatore', title: 'Separatore', guide: separatoreGuide },
   { href: '#componenti/foglio', title: 'Foglio', guide: foglioGuide },
   { href: '#componenti/skeleton', title: 'Skeleton', guide: skeletonGuide },
+  { href: '#componenti/shaker', title: 'Shaker', guide: shakerGuide },
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
 ]
