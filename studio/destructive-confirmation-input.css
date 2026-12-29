@@ -3,11 +3,5 @@
   grid-template-columns: minmax(0, 30rem);
 }
 .destructive-confirmation-input-guide form > div:last-child {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--dimensions-spacing-12);
   margin-block-start: var(--dimensions-spacing-16);
 }
-.destructive-confirmation-input-guide output { font: var(--font-ui-body-s); }
-.destructive-confirmation-input-guide output:empty { display: none; }

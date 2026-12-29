@@ -23,8 +23,8 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
         impostaEliminata(false)
       }} />
     <div>
-      <Button type="submit" disabled={nome !== ricetta}>Elimina ricetta</Button>
-      <output>{eliminata ? 'Ricetta eliminata.' : ''}</output>
+      <Button type="submit" confirmed={eliminata} disabled={!eliminata && nome !== ricetta}>Elimina ricetta</Button>
+      <output className="sr-only">{eliminata ? 'Ricetta eliminata.' : ''}</output>
     </div>
   </form>
 }
