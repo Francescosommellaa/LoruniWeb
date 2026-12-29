@@ -105,6 +105,12 @@
 }
 .switch-track input:checked + .switch-thumb > span { background: var(--colori-semantici-brand-dominant); }
 @media (forced-colors: none) {
+  /* White on white uses Low's geometry with High's opacity. */
+  .loruni-switch [data-surface="light"] .switch-track > input:enabled:not(:checked) + .switch-thumb,
+  .choice-switch .switch-track[data-surface="light"]:not([aria-disabled]) > .switch-thumb {
+    box-shadow: 0 var(--dimensions-spacing-4) var(--dimensions-spacing-12)
+      color-mix(in srgb, var(--colori-semantici-brand-dominant) 18%, transparent);
+  }
   .loruni-switch .switch-track > input:disabled {
     background: var(--disabled-track);
     border-color: var(--disabled-track);
@@ -150,7 +156,7 @@
 }
 
 @media (forced-colors: active) {
-  .switch-thumb, .switch-track input:disabled + .switch-thumb {
+  .switch-track .switch-thumb, .switch-track input:disabled + .switch-thumb {
     forced-color-adjust: none;
     background: CanvasText;
     box-shadow: none;

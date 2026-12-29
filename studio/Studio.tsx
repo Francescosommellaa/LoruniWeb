@@ -1,3 +1,4 @@
+import { Cursor } from '../src/components/cursor/Cursor'
 import { ThemeSwitch } from '../src/components/ThemeSwitch'
 import { StudioSurface, useStudioTheme } from './theme'
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
@@ -285,7 +286,9 @@ function SiteSwitcher({ surface, preference, change }: ReturnType<typeof useStud
           <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
         </div>
       </div>
-      <ThemeSwitch surface={surface} value={preference} onChange={change} />
+      <Cursor enabled>
+        <ThemeSwitch surface={surface} value={preference} onChange={change} />
+      </Cursor>
       <StudioSearch groups={searchGroups} />
     </div>
   )
