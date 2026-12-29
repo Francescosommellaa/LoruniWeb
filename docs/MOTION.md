@@ -134,6 +134,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · [Avatar](../src/components/Avatar.css) incrocia le opacità di foto e iniziali in 210 ms con `ease-in-out` dopo il caricamento. Alla rimozione della foto torna alle iniziali con lo stesso ritmo. Inverti dal punto visibile solo per la stessa persona. Lascia fermi cerchio e nome. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay.
 
+### Video
+
+29 dicembre 2026 · [Video](../src/components/Video.tsx) parte su richiesta. Il pulsante mantiene posizione e focus mentre il simbolo cambia con dissolvenza di 180 ms e scala dal 91% in 210 ms. L’inversione riparte dal punto visibile. Slider segue il tempo del filmato e la presa senza interpolazione. Con movimento ridotto o colori forzati interrompi riproduzione, transizioni e loop. Consenti la visione singola su richiesta. Il ritorno alla preferenza iniziale non avvia il filmato.
+
 ### Skeleton
 
 29 dicembre 2026 · Il titolare ha scelto vortici morbidi come nella scia del cursore. Due filamenti si piegano attorno a correnti di verso opposto, si separano e si ricongiungono. Usa il tempo trascorso dall’inizio dell’attesa per far evolvere le curve senza ripetere il disegno ogni 3700 ms. Il contenuto sostituisce subito il fumo anche a metà gesto. Con `animated={false}`, movimento ridotto o colori forzati resta la sagoma ferma. Dopo un’interruzione attendi un nuovo caricamento prima di ripartire. Verifica i fotogrammi a parità di fase fino a un minuto con `scripts/check-skeleton-vortices.mjs` e l’arresto con `scripts/check-skeleton-smoke.mjs`.

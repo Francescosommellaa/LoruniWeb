@@ -64,7 +64,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 43 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, include Filtri dopo MultiSelect e Choicebox dopo Radio Button e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Error, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Destructive Action Modal, Skeleton, Shaker, Badge, Status Dot, Avatar, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 44 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, include Filtri dopo MultiSelect e Choicebox dopo Radio Button e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Error, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Destructive Action Modal, Skeleton, Shaker, Badge, Status Dot, Avatar, Video, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Cerca, Calendario, Orologio, Comando personalizzato, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -135,6 +135,12 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 ## Avatar
 
 29 dicembre 2026 · [Avatar](../studio/AvatarPage.tsx) segue Status Dot in Elementi visivi ed effetti. Dal [riferimento Geist](https://vercel.com/geist/avatar) riprende la foto singola e le iniziali per chi firma una recensione. In `#componenti/avatar` nascondi e ripristina la foto locale. Cerca include Avatar, Foto, Iniziali e Buone pratiche. Verifica le due demo del template di Button con `node scripts/check-avatar.mjs <percorso-playwright>` dopo la build, anche con immagine illeggibile, movimento ridotto e colori forzati.
+
+## Video
+
+29 dicembre 2026 · In `#componenti/video` dopo Avatar, [Video](../studio/VideoPage.tsx) riprende i tre casi di [Geist](https://vercel.com/geist/video) nel template di Button. Cerca include la scheda, Riproduzione in loop, Senza ripetizione, Senza controlli integrati e Buone pratiche. Il corto originale Vermilion dura 12 secondi (1600 × 900, 30 fps, H.264 senza audio). La copertina WebP proviene dallo stesso render con il logo completo chiaro. Vite distribuisce entrambi solo nello Studio.
+
+Dopo la build esegui `node scripts/check-video.mjs <percorso-playwright>`. A 1440, 390 e 320 px sui due temi verifica la copertina prima del download, avvio e pausa, ricerca nel filmato, fine e ripetizione, interruzione al cambio di preferenza, file illeggibile e i tre moduli TSX. Prova anche entrata e uscita dallo schermo intero e inversione rapida dei comandi.
 
 ## Shaker
 

@@ -130,6 +130,10 @@ Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le cop
 
 29 dicembre 2026 · [Avatar](src/components/Avatar.tsx) identifica chi firma una recensione. Il cerchio usa Control Height Default (40 px), Radius Full e Label M. Per le iniziali usa Earth 800 su Vermilion 100 e inverti i colori sul fondo scuro. Ritaglia la foto al centro senza deformarla. Mantieni le iniziali del primo e dell’ultimo nome durante l’attesa e in caso di errore. Accanto al nome visibile usa `decorative`. Da solo, l’avatar ha il nome della persona. Nessuna azione sul cerchio.
 
+## Video
+
+29 dicembre 2026 · [Video](src/components/Video.tsx) presenta filmati brevi senza audio. Usa una copertina locale in 16∶9 con Radius L e conserva l’intero fotogramma. Descrivi l’azione in `label`. Sotto l’immagine usa Button per avvio, pausa e schermo intero dove disponibile, Slider per la posizione e Label S con cifre tabulari per il tempo. Riserva la barra al filmato. Con `controls={false}` fornisci un comando esterno sempre raggiungibile che usi l’azione corrente e `toggle`.
+
 ## Shaker
 
 29 dicembre 2026 · [Shaker](src/components/Shaker.tsx) indica una breve attesa di durata incerta dopo un’azione. Usa le icone S, M, L e XL con `size` pari a `small`, `medium` (predefinita), `large` e `xl`. Riserva XL alla visualizzazione autonoma. Lo shaker Parisienne eredita il colore del testo. Usa `label` per descrivere l’operazione, oppure `decorative` se un messaggio di stato la annuncia già. In Button e Action Button usa `loading`, che mantiene le tre misure dei controlli, il nome, il focus e il blocco degli invii.
