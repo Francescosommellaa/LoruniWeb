@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Button } from './Button'
 import { ActionButton } from './ActionButton'
+import { Separatore } from './Separatore'
 import '../styles/materials.css'
 import './Foglio.css'
 
@@ -68,6 +69,7 @@ export function Foglio({ trigger, title, side = 'right', variant = 'inset', chil
           <h2 id={id + '-title'}>{title}</h2>
           <ActionButton action="close" variant="ghost" aria-label="Chiudi" onClose={close} />
         </div>
+        <Separatore />
         <div className="foglio-body">{children}</div>
       </dialog>, document.body,
     )}
