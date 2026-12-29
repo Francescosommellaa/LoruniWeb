@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ComponentProps } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Button, type ButtonSize } from '../src/components/Button'
 import { NavigationLink } from '../src/components/NavigationLink'
@@ -24,6 +24,14 @@ const states = {
 
 const keys = <T extends string>(options: Record<T, string>) => Object.keys(options) as T[]
 const snippet = (lines: string[]) => ['<>', ...lines.map(line => '  ' + line), '</>'].join('\n')
+
+function ButtonExample({ children, ...props }: ComponentProps<typeof ComponentExample>) {
+  return (
+    <ComponentExample {...props}>
+      <Cursor enabled buttonStates>{children}</Cursor>
+    </ComponentExample>
+  )
+}
 
 function useExamples() {
   const [count, setCount] = useState(0)
@@ -58,7 +66,7 @@ function useExamples() {
 function Sizes() {
   const [result, setResult] = useState({ size: '', count: 0 })
   return (
-    <ComponentExample title="Dimensioni" description="Medium è la dimensione predefinita."
+    <ButtonExample title="Dimensioni" description="Medium è la dimensione predefinita."
       code={snippet(keys(sizes).map(size => `<Button size="${size}">Continua</Button>`))}>
       <div className="button-sizes">
         {keys(sizes).map(size => (
@@ -71,14 +79,14 @@ function Sizes() {
         ))}
         <output className="button-result">{result.size} · Prove registrate · {result.count}</output>
       </div>
-    </ComponentExample>
+    </ButtonExample>
   )
 }
 
 function Types() {
   const { example, status } = useExamples()
   return (
-    <ComponentExample title="Varianti e dimensioni"
+    <ButtonExample title="Varianti e dimensioni"
       code={snippet(keys(sizes).flatMap(size => keys(variants).map(variant =>
         `<Button variant="${variant}" size="${size}" icon={<ArrowRight />} iconPosition="end">Continua</Button>`)))}>
       <div className="button-types">
@@ -94,7 +102,7 @@ function Types() {
         ))}
         {status}
       </div>
-    </ComponentExample>
+    </ButtonExample>
   )
 }
 
@@ -102,7 +110,7 @@ function States() {
   const [surface, setSurface] = useState<'light' | 'dark'>('light')
   const { example, status } = useExamples()
   return (
-    <ComponentExample title="Varianti e stati"
+    <ButtonExample title="Varianti e stati"
       description="Confronta Focus visible e Disabled sui due fondi."
       actions={
         <RadioGroup label="Fondo di varianti e stati" orientation="horizontal" value={surface}
@@ -113,7 +121,7 @@ function States() {
       }
       code={snippet(keys(variants).flatMap(variant => ['', ' disabled', ' loading'].map(state =>
         `<Button variant="${variant}"${state} icon={<ArrowRight />} iconPosition="end">Prova</Button>`)))}>
-      <Cursor enabled className="button-states" data-surface={surface}>
+      <div className="button-states" data-surface={surface}>
         {keys(variants).map(variant => (
           <section key={variant} aria-label={variants[variant]}>
             <h3>{variants[variant]}</h3>
@@ -132,8 +140,8 @@ function States() {
           </section>
         ))}
         {status}
-      </Cursor>
-    </ComponentExample>
+      </div>
+    </ButtonExample>
   )
 }
 
@@ -141,7 +149,7 @@ function Icons() {
   const { example, status } = useExamples()
   const shapes = ['Standard', 'Rounded'] as const
   return (
-    <ComponentExample title="Solo icona" description="Indica l’azione con aria-label."
+    <ButtonExample title="Solo icona" description="Indica l’azione con aria-label."
       css={roundedCss}
       code={snippet(shapes.flatMap(shape => keys(sizes).map(size =>
         `<Button size="${size}"${shape === 'Rounded' ? ' className="rounded"' : ''} icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />`)))}>
@@ -157,14 +165,14 @@ function Icons() {
         ))}
         {status}
       </div>
-    </ComponentExample>
+    </ButtonExample>
   )
 }
 
 function PrefixSuffix() {
   const { example, status } = useExamples()
   return (
-    <ComponentExample title="Prefix and suffix" css={prefixSuffixCss}
+    <ButtonExample title="Prefix and suffix" css={prefixSuffixCss}
       code={snippet([
         '<Button icon={<ArrowLeft />}>Indietro</Button>',
         '<Button icon={<ArrowRight />} iconPosition="end">Continua</Button>',
@@ -176,14 +184,14 @@ function PrefixSuffix() {
         <Button className="prefix-suffix" icon={<><ArrowLeft /><ArrowRight /></>} {...example('Due icone')}>Scambia</Button>
         {status}
       </div>
-    </ComponentExample>
+    </ButtonExample>
   )
 }
 
 function Rounded() {
   const { example, status } = useExamples()
   return (
-    <ComponentExample title="Rounded" css={roundedCss}
+    <ButtonExample title="Rounded" css={roundedCss}
       code={snippet(keys(sizes).map(size =>
         `<Button className="rounded" variant="outline" size="${size}">Continua</Button>`))}>
       <div className="example-row button-rounded">
@@ -192,14 +200,14 @@ function Rounded() {
         ))}
         {status}
       </div>
-    </ComponentExample>
+    </ButtonExample>
   )
 }
 
 function Wide() {
   const { example, status } = useExamples()
   return (
-    <ComponentExample title="Larghezza completa"
+    <ButtonExample title="Larghezza completa"
       code={snippet([
         '<Button fullWidth icon={<ArrowRight />} iconPosition="end">Continua</Button>',
         '<Button fullWidth icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />',
@@ -209,7 +217,7 @@ function Wide() {
         <Button fullWidth icon={<ArrowRight />} iconPosition="only" aria-label="Continua" {...example('Solo icona')} />
         {status}
       </div>
-    </ComponentExample>
+    </ButtonExample>
   )
 }
 
@@ -231,7 +239,7 @@ function LoadingButton({ size, onComplete }: { size: ButtonSize, onComplete: () 
 function Loading() {
   const [completed, setCompleted] = useState(0)
   return (
-    <ComponentExample title="Loading" description="Premi un pulsante con la freccia per provare il caricamento." css={loadingLabelCss}
+    <ButtonExample title="Loading" description="Premi un pulsante con la freccia per provare il caricamento." css={loadingLabelCss}
       code={snippet(keys(sizes).map(size =>
         `<Button className="loading-label" variant="secondary" size="${size}" loading>Continua</Button>`))}>
       <div className="example-row button-loading-text">
@@ -243,28 +251,28 @@ function Loading() {
         {keys(sizes).map(size => <LoadingButton key={size} size={size} onComplete={() => setCompleted(n => n + 1)} />)}
         <output>Azioni completate · {completed}</output>
       </div>
-    </ComponentExample>
+    </ButtonExample>
   )
 }
 
 function DisabledExamples() {
   return (
     <>
-      <ComponentExample title="Disabled"
+      <ButtonExample title="Disabled"
         code={snippet(keys(sizes).map(size => `<Button size="${size}" disabled>Continua</Button>`))}>
-        <Cursor enabled className="example-row button-disabled-sizes">
+        <div className="example-row button-disabled-sizes">
           {keys(sizes).map(size => <Button key={size} size={size} disabled>Continua</Button>)}
-        </Cursor>
-      </ComponentExample>
-      <ComponentExample title="Disabled variants"
+        </div>
+      </ButtonExample>
+      <ButtonExample title="Disabled variants"
         code={snippet(keys(variants).map(variant =>
           `<Button variant="${variant}" disabled>${variants[variant]}</Button>`))}>
-        <Cursor enabled className="example-row button-disabled-variants">
+        <div className="example-row button-disabled-variants">
           {keys(variants).map(variant => (
             <Button key={variant} variant={variant} disabled>{variants[variant]}</Button>
           ))}
-        </Cursor>
-      </ComponentExample>
+        </div>
+      </ButtonExample>
     </>
   )
 }

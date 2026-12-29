@@ -9,18 +9,23 @@ import './cursor.css'
 const cursors = Object.fromEntries(Object.entries(cursorAssets).map(([name, src]) =>
   [`--cursor-${name}`, `url("${src}") 12 12`])) as CSSProperties
 
-export function Cursor({ enabled, ref, style, children, ...props }: ComponentProps<'div'> & { enabled: boolean }) {
+type CursorProps = ComponentProps<'div'> & { enabled: boolean, buttonStates?: boolean }
+
+export function Cursor({ enabled, buttonStates, ref, style, children, ...props }: CursorProps) {
   const host = useRef<HTMLDivElement>(null)
   useImperativeHandle(ref, () => host.current!, [])
   const available = usePointerEffects()
   const active = enabled && available
   useLayoutEffect(() => {
-    if (active) return animateCursor(host.current!)
-  }, [active])
+    if (active) return animateCursor(host.current!, buttonStates)
+  }, [active, buttonStates])
   if (active) {
-    for (const href of Object.values(cursorAssets)) preload(href, { as: 'image' })
+    for (const [name, href] of Object.entries(cursorAssets)) {
+      if (name !== 'loading' || buttonStates) preload(href, { as: 'image' })
+    }
   }
-  return <div {...props} ref={host} data-cursor={active || undefined} style={{ ...style, ...cursors }}>
+  return <div {...props} ref={host} data-cursor={active || undefined}
+    data-button-states={buttonStates || undefined} style={{ ...style, ...cursors }}>
     {children}
   </div>
 }

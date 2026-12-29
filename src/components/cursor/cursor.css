@@ -40,4 +40,12 @@
     --gesture: disabled;
     cursor: var(--cursor-disabled), not-allowed;
   }
+  [data-cursor][data-button-states] .loruni-button[aria-busy="true"]:not(:disabled) {
+    --gesture: loading;
+    cursor: var(--cursor-loading), progress;
+  }
+  [data-cursor][data-button-states] .loruni-button[data-confirmed] {
+    --gesture: rest;
+    cursor: var(--cursor-rest), default;
+  }
 }
