@@ -1,0 +1,62 @@
+.components.component-documentation {
+  --section-space: var(--dimensions-spacing-32);
+  margin-block: var(--dimensions-spacing-16) var(--section-space);
+  border-bottom: var(--rule);
+}
+.component-documentation .lead { max-width: none; margin-bottom: var(--section-space); }
+.component-documentation > section {
+  border-top: var(--rule);
+  padding-block: var(--section-space);
+}
+.component-documentation h2[id] {
+  margin: 0;
+  scroll-margin-block-start: var(--dimensions-spacing-96);
+}
+.component-documentation h2:focus-visible { outline-offset: var(--dimensions-spacing-4); }
+.documentation-practices h3 {
+  margin: var(--dimensions-spacing-32) 0 0;
+  font: var(--font-ui-heading-m);
+}
+.documentation-practices dl {
+  display: grid;
+  gap: var(--dimensions-spacing-16);
+  margin: var(--dimensions-spacing-20) 0 0;
+}
+.documentation-practices dl > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--dimensions-spacing-16);
+}
+.documentation-practices dt { font: var(--font-ui-label-l); }
+.documentation-practices dd { margin: 0; color: var(--secondary); }
+.documentation-practices code {
+  display: inline;
+  font: var(--font-ui-label-m);
+  color: var(--ink);
+}
+@media (max-width: 40rem) {
+  .components.component-documentation { --section-space: var(--dimensions-spacing-24); }
+  .component-documentation h2[id] {
+    scroll-margin-block-start: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-24));
+  }
+  .documentation-practices dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dimensions-spacing-4);
+  }
+}
+@media (max-width: 22rem) {
+  .component-documentation .example-frame { --gap: var(--dimensions-spacing-12); }
+}
+
+/* Existing guides keep their layout until migrated. */
+.component-guide dl { margin: 0; }
+.component-guide dl div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--dimensions-spacing-16);
+  padding-block: var(--dimensions-spacing-16);
+}
+.component-guide dd, .component-guide ul { margin: 0; color: var(--secondary); }
+.component-guide ul { padding-inline-start: var(--dimensions-spacing-20); }
+.component-guide li + li { margin-top: var(--dimensions-spacing-8); }
+.component-guide li::marker { color: var(--action); }

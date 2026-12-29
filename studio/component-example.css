@@ -1,4 +1,3 @@
-.component-example { margin-block: var(--dimensions-spacing-40); }
 .example-heading {
   display: flex;
   align-items: center;
@@ -62,7 +61,4 @@
   color: var(--ink);
   font: var(--font-ui-body-s);
   font-family: ui-monospace, monospace;
-}
-@media (max-width: 40rem) {
-  .component-example { margin-block: var(--dimensions-spacing-32); }
 }

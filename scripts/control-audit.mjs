@@ -194,8 +194,7 @@ export function audit(files) {
               literal('scia').includes('underlined') && node.children[0].value === 'Scegli il tuo gusto')
             const underlined = literal('scia').includes('underlined')
             const reference = underlined && (file === 'src/components/SiteFooter.tsx' ||
-              file === 'src/components/Banner.tsx' ||
-              file === 'studio/ButtonPage.tsx' && literal('href').includes('#fondamenti/dimensioni'))
+              file === 'src/components/Banner.tsx')
             const cursor = file === 'studio/CursorPreviews.tsx' && (underlined && literal('href').includes('#componenti/link') ||
               literal('scia').includes('plain') && literal('href').includes('#componenti/button'))
             if (!home && !example && !reference && !cursor) report('Scia fuori deroga')

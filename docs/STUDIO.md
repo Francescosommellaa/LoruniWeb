@@ -1,5 +1,21 @@
 # Loruni Studio su Cloudflare Pages
 
+## Standard obbligatorio per le schede dei componenti
+
+Dal 29 dicembre 2026 ogni nuova scheda usa [ComponentDocumentation](../studio/ComponentDocumentation.tsx). [Button](../studio/ButtonPage.tsx) è la prima applicazione di riferimento. Le schede esistenti passano allo stesso formato alla migrazione.
+
+1. Registra la scheda una volta in `componentGroups` di [Studio](../studio/Studio.tsx). Il catalogo fornisce nome, percorso e ordine. Scrivi una frase che spieghi quando usare il componente. Usa «Componenti» nella barra per tornare all’indice. Evita frecce di ritorno duplicate e rimandi ai Fondamenti nel corpo della scheda.
+2. Dopo il divisore, prepara almeno un esempio con identificatore stabile, titolo, eventuale frase di aiuto, demo interattiva e modulo TSX copiabile. Usa il componente ufficiale con i suoi token e gli stessi parametri nella demo e nel codice. Lascia i contatori di collaudo nello Studio.
+3. Il template separa i blocchi con la stessa linea sottile e lo stesso spazio su entrambi i lati. [ComponentExample](../studio/ComponentExample.tsx) gestisce «Mostra codice» chiuso all’ingresso, attivazione nativa da tastiera, copia e istruzioni in caso di rifiuto.
+4. Concludi con **Best practices**. Riassumi scelta semantica, uso, vincoli tecnici e accessibilità. Evita di ripetere le demo.
+5. Dopo l’ultimo divisore il template mostra le direzioni disponibili nell’ordine del catalogo, anche tra gruppi. Nessun ritorno circolare.
+
+Esporta un oggetto `ComponentGuide` e assegnalo a `guide` nel catalogo. Compila `description`, `examples` (con `id`, `title`, eventuale `description`, `demo` e `code`) e `practices` (coppie `label` e `text`). Aggiungi `comparison` per confrontare controlli simili. In Button «Quale controllo usare» è un h3 dentro «Best practices» (h2). La ricerca trova entrambi con la stessa ancora `guida`, riservata al template.
+
+La scheda fornisce solo dati e demo. Non ricreare titoli di pagina, spaziature, divisori, accordion, ricerca o navigazione. Limita il CSS locale alla disposizione dei campioni. Conserva gli identificatori pubblicati, il focus, gli effetti e il movimento ridotto.
+
+Verifica dopo la build con `node scripts/check-component-documentation.mjs <percorso-playwright>` per Button e `node scripts/check-component-pages.mjs <percorso-playwright>` per il catalogo. Per ogni migrazione verifica anche le demo, le ancore, l’apertura con Invio e Spazio, la copia esatta e negata, la compilazione degli esempi e i due temi a 1440, 390 e 320 px.
+
 ## Cerca
 
 Apri Cerca dalla barra o con Ctrl + K (⌘ K su Mac). Digita parte del titolo e usa le frecce e Invio per aprire un risultato. Esc riporta il focus al comando. Prova anche le nove destinazioni di Button e una ricerca senza risultati con `node scripts/check-studio-search.mjs <percorso-playwright>` e `node scripts/check-button-docs.mjs <percorso-playwright>`.
@@ -40,7 +56,7 @@ In fondo a ogni scheda segui l’ordine dell’indice Componenti anche al cambio
 
 Separa le voci con spaziature e titoli, senza divisori. Conserva i bordi dei controlli e delle anteprime. Per le righe di navigazione usa il minimo Touch con Radius L. Distingui passaggio, pressione e focus da tastiera senza spostare testo e icone a riposo. Mantieni riconoscibile la pagina corrente.
 
-Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano lo stesso Ghost di Componenti. La direzione rimane visibile sopra il nome della destinazione e si può cliccare anche sull’etichetta. In Button il riferimento a Dimensioni dei controlli nei Fondamenti si trova accanto agli esempi di dimensione.
+Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano lo stesso Ghost di Componenti. La direzione rimane visibile sopra il nome della destinazione e si può cliccare anche sull’etichetta. Per le misure generali apri Fondamenti e scegli Dimensioni.
 
 Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwright>` per confrontare i due collegamenti con Componenti. Verifica l’onda, lo spostamento delle frecce e il ritorno allo stato iniziale.
 
@@ -156,9 +172,9 @@ In `#componenti/text-input` prova i sei tipi sui due fondi con dati di fantasia.
 
 In `#componenti/textarea` prova Elastica sui due fondi. Aggiungi e cancella righe in Messaggio, incolla un elenco in Ingredienti e riduci la larghezza con una selezione attiva. Dopo la build esegui `node scripts/check-textarea.mjs <percorso-playwright>` a 1440, 390 e 320 px e `node scripts/check-textarea-autofill.mjs <percorso-playwright>` per il riempimento nativo su più righe. Per ripetere sullo Studio pubblicato aggiungi il suo URL con la barra finale. Prova anche lo scorrimento della ricetta in sola lettura.
 
-Apri le schede da Componenti e torna all’indice dalla freccia. Il ritorno e le voci dell’indice sono link con una sola icona, anche dopo la visita. Ripristina e Cambia scena sono comandi locali.
+Apri le schede da Componenti e torna all’indice dalla barra. Nelle schede precedenti al template verifica anche la freccia di ritorno. Ripristina e Cambia scena sono comandi locali.
 
-Le tre schede condividono «Quale controllo usare» in `ControlChoice.tsx`. Vedi [criteri di scelta](../DESIGN.md#comandi-riferimenti-e-percorsi) e [audit e limiti](CONTROLS-AUDIT.md). `pnpm check` verifica anche contratti TypeScript, alias, composizione e rendering. Dopo le due build, `pnpm controls:dom` usa Chrome di sistema (o `CHROME_BIN`) su loopback, senza installazioni. Quality esegue anche questo controllo. Pages mantiene il comando di build senza dipendere da Chrome.
+Button include il confronto nelle Best practices. Link e NavigationLink condividono «Quale controllo usare» in `ControlChoice.tsx`. Vedi [criteri di scelta](../DESIGN.md#comandi-riferimenti-e-percorsi) e [audit e limiti](CONTROLS-AUDIT.md). `pnpm check` verifica anche contratti TypeScript, alias, composizione e rendering. Dopo le due build, `pnpm controls:dom` usa Chrome di sistema (o `CHROME_BIN`) su loopback, senza installazioni. Quality esegue anche questo controllo. Pages mantiene il comando di build senza dipendere da Chrome.
 
 In `#componenti/navigation-link` confronta la pagina corrente con le altre destinazioni nei due menu e nei quattro stati. Le [prove di NavigationLink](NAVIGATION-LINK.md#prova) coprono anche taglie, superfici, cronologia, ritorni Ghost e assenza di Visited anche nel footer.
 

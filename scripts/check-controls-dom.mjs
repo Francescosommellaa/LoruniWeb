@@ -23,7 +23,7 @@ async function inspect() {
     '.loruni-button:not(button)', '.loruni-button[aria-current]', '.loruni-link:not(a)',
     '.loruni-link[aria-current]', '.navigation-link:not(a)', '.navigation-link.loruni-link',
     'a:is([disabled],[aria-busy],[aria-pressed],[data-confirmed],[data-visited])',
-    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor,.footer-links a,.banner-actions a,.button-size-reference,.preview-scene a) .scia',
+    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor,.footer-links a,.banner-actions a,.preview-scene a) .scia',
     '.navigation-link[aria-current]:not(#bar-nav a,.legal-toc a,header nav a,.reader nav a,#destinations a,.navigation-preview a,.navigation-states a)',
   ].join(',')
   const sample = document.createElement('button')
@@ -58,7 +58,9 @@ async function inspect() {
     if (document.querySelector('.site-footer')) count('.footer-links a.navigation-link .scia[data-underlined]', 2)
 
     if (location.hash === '#componenti/button') {
-      count('.button-size-reference.navigation-link .scia[data-underlined]', 1)
+      count('article :is(.button-size-reference, .components-link, a[href="#componenti"], a[href^="#fondamenti"])', 0)
+      count('header nav a.navigation-link[href="#componenti"][aria-current=page]', 1)
+      count('.component-pages a.navigation-link[rel=next][href="#componenti/link"]', 1)
       count('article :is(.button-lab, .button-settings, select, [role=combobox])', 0)
       count('article .radio-group .loruni-radio input[type=radio]', 0)
       count('article .component-example details pre code[data-language=tsx]', 8)
@@ -99,8 +101,18 @@ async function inspect() {
       if (['#componenti/link', '#componenti/navigation-link', '#componenti/button'].includes(location.hash)) {
         const article = document.querySelector('article').innerText
         require(article.includes('Focus visible e Disabled') && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
-        require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
-          h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
+        if (location.hash === '#componenti/button') {
+          const visible = h => h.offsetHeight > 0 && h.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+          const heading = [...document.querySelectorAll('article section > h2')].find(h =>
+            h.innerText === 'Best practices' && visible(h))
+          require(heading, 'Best practices assente')
+          require([...heading.parentElement.querySelectorAll(':scope > h3')].some(h =>
+            h.innerText === 'Quale controllo usare' && visible(h) &&
+            (heading.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)), 'confronto assente')
+        } else {
+          require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
+            h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
+        }
       }
       if (location.hash === '#componenti/navigation-link') count('.navigation-preview nav [aria-current=page]', 2)
       if (location.hash === '#componenti/link') count('.link-states a[data-sample=visited]', 1)
