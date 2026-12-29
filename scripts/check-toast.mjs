@@ -91,10 +91,21 @@ async function check(width, height) {
           await page.keyboard.press('Tab')
           assert.ok(await focused(toast.getByRole('button').first()))
         }
-        await activate(toast.getByRole('button', { name: i === 5 ? 'Mostra' : 'Annulla', exact: true }))
+        const action = toast.getByRole('button', { name: i === 5 ? 'Mostra' : 'Annulla', exact: true })
+        if (i === 6) assert.equal(await trigger(i).innerText(), 'Aggiungi Luna')
+        await activate(action)
+        if (i === 5) {
+          await toast.getByText('Bergamotto e salvia', { exact: true }).waitFor()
+          await toast.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+          assert.equal(await toast.locator('.toast-message').innerText(), 'Bergamotto e salvia')
+          assert.equal(await action.count(), 0)
+          if (!touch) assert.ok(await focused(trigger(i)))
+          await page.keyboard.press('Escape')
+        }
         await toast.waitFor({ state: 'detached' })
-        assert.match(await blocks.nth(i).locator('.example-row').innerText(),
-          i === 5 ? /Bergamotto e salvia/ : /Luna nei preferiti/)
+        assert.equal(await trigger(i).innerText(), i === 5 ? 'Cerca Luna' : 'Rimuovi Luna')
+        assert.ok(await blocks.nth(i).locator('.example-row').evaluate(el =>
+          [...el.children].every(node => node.matches('button, .loruni-toast, .toast-announcement'))))
         if (!touch) assert.ok(await focused(trigger(i)))
         continue
       }

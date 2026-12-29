@@ -79,8 +79,16 @@ async function check(width, height, surface) {
   await click(master)
   await click(submit)
   assert.equal(await group.getAttribute('aria-invalid'), null)
-  assert.ok(await form.getByText('Menta, Arancia').isVisible())
+  assert.deepEqual(await values(), [['guarnizione', 'menta'], ['guarnizione', 'arancia'], ['conferma', 'si']])
+  for (const option of [mint, orange]) {
+    assert.ok(await option.isChecked() && await label(option).isVisible())
+    assert.deepEqual(await mark(option), [true, false])
+  }
+  assert.equal(await form.locator('output').count(), 0)
+  assert.ok(await submit.locator('.lucide-check').evaluate(el =>
+    el.checkVisibility({ opacityProperty: true }) && el.getBoundingClientRect().width > 0))
   await click(demo.getByRole('button', { name: 'Ripristina' }))
+  assert.equal(await submit.locator('.lucide-check').count(), 0)
   assert.deepEqual(await values(), [['guarnizione', 'menta']])
   assert.deepEqual(await state(master), [false, true])
   await click(master)

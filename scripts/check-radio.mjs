@@ -159,8 +159,13 @@ async function check(width, height, surface) {
   }
   assert.equal(await ice.locator('input:checked').count(), 1)
   await click(action('Verifica'))
-  assert.ok((await demo.locator('output').innerText()).includes('senza') && await demo.locator('output').isVisible())
+  assert.ok(await none.isChecked() && await label(none).isVisible())
+  assert.deepEqual(await data(), [['ghiaccio', 'senza']])
+  assert.equal(await demo.locator('form output').count(), 0)
+  assert.ok(await action('Verifica').locator('.lucide-check').evaluate(el =>
+    el.checkVisibility({ opacityProperty: true }) && el.getBoundingClientRect().width > 0))
   await click(action('Ripristina'))
+  assert.equal(await action('Verifica').locator('.lucide-check').count(), 0)
   assert.deepEqual(await data(), [])
   assert.equal(await ice.getAttribute('aria-invalid'), null)
   assert.ok(await option('Corto').isChecked())
