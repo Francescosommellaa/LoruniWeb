@@ -187,6 +187,8 @@ La prova simula anche una tastiera che riduce la parte visibile a 300 px, confro
 
 ## Foglio
 
+29 dicembre 2026 · Dopo la build esegui `node scripts/check-dialog-scroll.mjs <percorso-playwright>` per Foglio e Destructive Action Modal. Con le barre visibili confronta la geometria della pagina prima, durante e dopo l’apertura a 1440, 768, 767 e 390 px. A 640 × 260 trascina Brace in entrambi i temi e controlla che il testo resti fermo mentre la presa si allarga.
+
 29 dicembre 2026 · Apri `#componenti/foglio` dopo Modal. Cerca include cinque destinazioni per Foglio, una per la pagina e quattro per dettaglio, filtri, nota e guida. In [Geist Sheet](https://vercel.com/geist/sheet) anche il bordo alto è disponibile. Qui coprirebbe la testata senza un caso distinto. Usa destra per il dettaglio, sinistra per affinare l’elenco, basso a filo per una nota breve. Nessuna voce dimostrativa descrive un’offerta commerciale. Esegui `node scripts/check-foglio.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px nei due temi. Controlla il contenuto dell’output dei cocktail, la X, Esc, il ritorno del focus, la riduzione del movimento e il codice copiabile.
 
 ## Scroller

@@ -2,6 +2,8 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { TriangleAlert } from 'lucide-react'
 import { Button } from './Button'
+import { Brace } from './Brace'
+import { showModalWithScrollLock } from './dialog-scroll'
 import { DestructiveConfirmationInput } from './DestructiveConfirmationInput'
 import '../styles/materials.css'
 import './DestructiveActionModal.css'
@@ -37,7 +39,7 @@ export function DestructiveActionModal({
   useLayoutEffect(() => {
     if (!open) return
     const dialog = panel.current!
-    dialog.showModal()
+    showModalWithScrollLock(dialog, field.current)
     return () => dialog.close()
   }, [open, title, verificationPhrase])
 
@@ -59,28 +61,30 @@ export function DestructiveActionModal({
         event.stopPropagation()
         if (event.target === event.currentTarget) dismiss()
       }}>
-      <form method="dialog" onSubmit={event => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (open && matches && !loading && field.current?.value === verificationPhrase) onConfirm()
-      }}>
-        <div className="destructive-body">
-          <div>
-            <h2 id={id + '-title'}>{title}</h2>
-            <p id={id + '-description'}>{description}</p>
+      <Brace direct nativeFocus className="destructive-scroll" surface={surface} label={title}>
+        <form method="dialog" onSubmit={event => {
+          event.preventDefault()
+          event.stopPropagation()
+          if (open && matches && !loading && field.current?.value === verificationPhrase) onConfirm()
+        }}>
+          <div className="destructive-body">
+            <div>
+              <h2 id={id + '-title'}>{title}</h2>
+              <p id={id + '-description'}>{description}</p>
+            </div>
+            <DestructiveConfirmationInput ref={field} surface={surface} verificationPhrase={verificationPhrase}
+              value={entry?.value ?? ''} readOnly={loading} error={error}
+              onChange={event => setEntry({ title, phrase: verificationPhrase, value: event.currentTarget.value })} />
+            <div className="destructive-actions">
+              <Button variant="secondary" disabled={loading} onClick={dismiss}>{cancelLabel}</Button>
+              <Button type="submit" disabled={!matches && !loading} loading={loading}>{title}</Button>
+            </div>
           </div>
-          <DestructiveConfirmationInput ref={field} surface={surface} verificationPhrase={verificationPhrase}
-            value={entry?.value ?? ''} readOnly={loading} error={error}
-            onChange={event => setEntry({ title, phrase: verificationPhrase, value: event.currentTarget.value })} />
-          <div className="destructive-actions">
-            <Button variant="secondary" disabled={loading} onClick={dismiss}>{cancelLabel}</Button>
-            <Button type="submit" disabled={!matches && !loading} loading={loading}>{title}</Button>
-          </div>
-        </div>
-        {irreversibleDescription && <p className="destructive-warning" id={id + '-warning'}>
-          <TriangleAlert aria-hidden="true" />{irreversibleDescription}
-        </p>}
-      </form>
+          {irreversibleDescription && <p className="destructive-warning" id={id + '-warning'}>
+            <TriangleAlert aria-hidden="true" />{irreversibleDescription}
+          </p>}
+        </form>
+      </Brace>
     </dialog>,
     document.body,
   )

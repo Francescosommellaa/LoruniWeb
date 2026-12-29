@@ -15,7 +15,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
 
   return (
     <>
-      <Foglio trigger="Filtra cocktail" title="Filtra per gusto" side="left">
+      <Foglio surface={surface} trigger="Filtra cocktail" title="Filtra per gusto" side="left">
         <p>Mostra i cocktail con almeno una delle note selezionate.</p>
         {['Agrumato', 'Erbaceo', 'Affumicato'].map(nota => (
           <Checkbox key={nota} label={nota} surface={surface} checked={filtri.includes(nota)}

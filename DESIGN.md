@@ -159,6 +159,8 @@ Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le cop
 
 ## Destructive Action Modal
 
+29 dicembre 2026 · Come in Modal, conserva lo spazio della barra già presente quando blocchi la pagina. Se manca altezza, fai scorrere in Brace tutto il modulo, compreso l’avviso finale. Il campo di conferma riceve il focus iniziale.
+
 29 dicembre 2026 · Usa [DestructiveActionModal](src/components/DestructiveActionModal.tsx) per azioni che meritano una pausa, come eliminare una ricetta o nascondere una voce della carta per tutti. Il titolo identifica l’azione e coincide con il testo di Button Primary. La descrizione nomina l’elemento e le conseguenze. Riserva la fascia Error con icona decorativa alle sole azioni irreversibili. Usa Materiale Modal, Input, Button Secondary per annullare e Impulso Soft. Sotto 24 rem disponi i pulsanti a tutta larghezza nello stesso ordine.
 
 Il chiamante controlla apertura, attesa ed esito. Scegli una frase univoca, visibile e su una riga. Mantieni la stessa risorsa durante la conferma. Solo la corrispondenza esatta abilita Invio e il comando primario. Durante l’attesa impedisci modifiche, chiusura e invii ripetuti. Su errore riporta il focus al campo e conserva il valore. Dopo la chiusura restituisci il focus al comando iniziale. La verifica del testo evita errori di selezione. L’applicazione che esegue l’azione resta responsabile dei permessi e dell’esito.
@@ -172,6 +174,8 @@ Il focus parte dal titolo. Con `initialFocus` puoi indicare un comando o un camp
 Su fondo scuro il riempimento del campo coincide con quello del dialogo. Usa il bordo del materiale per distinguerli a riposo. Adatta il pannello allo spazio sopra la tastiera senza contrastare lo zoom. Su schermi stretti o bassi posiziona il Toast in alto per lasciare libere le azioni.
 
 ## Foglio
+
+29 dicembre 2026 · Lascia fermo il titolo e usa Brace nel corpo del foglio con il tema indicato da `surface`. Quando il foglio diventa modale, conserva lo spazio della barra della pagina. Su schermo ampio lascia scorrere la pagina.
 
 29 dicembre 2026 · Per mantenere un riferimento visibile accanto alla pagina, usa Foglio con un titolo e un pulsante di apertura. Materiale Modal con Spacing 12 dal bordo, a destra per impostazione iniziale. La variante `edge` aderisce al bordo con angoli retti. Il clic esterno mantiene aperto il foglio. Chiudi con Action Button o Esc e torna al comando iniziale. Sotto 48 rem il dialogo diventa modale per evitare il focus dietro la superficie. Per i contenuti nel flusso preferisci Collapse. Escludi conferme distruttive.
 

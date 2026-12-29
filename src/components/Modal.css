@@ -43,8 +43,6 @@
   .loruni-modal[open] { opacity: 0; transform: var(--modal-start); }
   .loruni-modal[open]::backdrop { opacity: 0; }
 }
-html:has(.loruni-modal:modal) { overflow: hidden; }
-html:has(.loruni-modal[data-page-scrollbar]:modal) { scrollbar-gutter: stable; }
 
 .modal-heading, .modal-actions {
   display: flex;

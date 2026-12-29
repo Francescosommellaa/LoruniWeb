@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type Reac
 import { createPortal } from 'react-dom'
 import { ActionButton } from './ActionButton'
 import { Brace } from './Brace'
+import { showModalWithScrollLock } from './dialog-scroll'
 import { Button } from './Button'
 import { Separatore } from './Separatore'
 import '../styles/materials.css'
@@ -97,14 +98,8 @@ export function Modal({ trigger, title, children, actions, initialFocus, onOpen,
     onOpen?.()
     dialog.style.removeProperty('--modal-top')
     dialog.style.removeProperty('--modal-height')
-    dialog.toggleAttribute('data-page-scrollbar', document.documentElement.clientWidth < window.innerWidth)
     opener.current!.focus({ preventScroll: true })
-    const target = initialFocus?.current ?? heading.current!
-    // Let showModal focus the requested element directly, without a stop on Chiudi.
-    const previous = target.autofocus
-    target.setAttribute('autofocus', '')
-    dialog.showModal()
-    if (!previous) target.removeAttribute('autofocus')
+    showModalWithScrollLock(dialog, initialFocus?.current ?? heading.current)
     body.current!.scrollTop = 0
   }
 

@@ -2,6 +2,8 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Button } from './Button'
 import { ActionButton } from './ActionButton'
+import { Brace } from './Brace'
+import { showModalWithScrollLock } from './dialog-scroll'
 import { Separatore } from './Separatore'
 import '../styles/materials.css'
 import './Foglio.css'
@@ -11,10 +13,11 @@ type FoglioProps = {
   title: string
   side?: 'right' | 'left' | 'bottom'
   variant?: 'inset' | 'edge'
+  surface?: 'light' | 'dark'
   children: ReactNode
 }
 
-export function Foglio({ trigger, title, side = 'right', variant = 'inset', children }: FoglioProps) {
+export function Foglio({ trigger, title, side = 'right', variant = 'inset', surface = 'light', children }: FoglioProps) {
   const id = useId()
   const panel = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
@@ -23,7 +26,7 @@ export function Foglio({ trigger, title, side = 'right', variant = 'inset', chil
   function close() {
     setOpen(false)
     panel.current!.close()
-    opener.current!.focus()
+    opener.current!.focus({ preventScroll: true })
   }
 
   useLayoutEffect(() => {
@@ -32,7 +35,7 @@ export function Foglio({ trigger, title, side = 'right', variant = 'inset', chil
     const narrow = matchMedia('(width < 48rem)')
     function show() {
       if (dialog.open) dialog.close()
-      if (narrow.matches) dialog.showModal()
+      if (narrow.matches) showModalWithScrollLock(dialog)
       else dialog.show()
     }
     function escape(event: KeyboardEvent) {
@@ -62,7 +65,7 @@ export function Foglio({ trigger, title, side = 'right', variant = 'inset', chil
       }}>{trigger}</Button>
     {createPortal(
       <dialog ref={panel} id={id} aria-labelledby={id + '-title'}
-        className="loruni-foglio material-modal" data-side={side} data-variant={variant}
+        className="loruni-foglio material-modal" data-side={side} data-variant={variant} data-surface={surface}
         onCancel={event => { event.preventDefault(); close() }}
         onClose={event => { if (!event.currentTarget.open) setOpen(false) }}>
         <div className="foglio-heading">
@@ -70,7 +73,7 @@ export function Foglio({ trigger, title, side = 'right', variant = 'inset', chil
           <ActionButton action="close" variant="ghost" aria-label="Chiudi" onClose={close} />
         </div>
         <Separatore />
-        <div className="foglio-body">{children}</div>
+        <Brace nativeFocus label={title} surface={surface} className="foglio-body">{children}</Brace>
       </dialog>, document.body,
     )}
   </>
