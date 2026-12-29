@@ -71,14 +71,22 @@ try {
   }
   for (const surface of ['Chiaro', 'Scuro']) {
     await setTheme(page, surface)
+    const samples = await buttonReference(page, surface === 'Scuro' ? 'dark' : 'light')
     for (const name of ['loading', 'disabled']) {
       const group = page.locator(name === 'loading' ? '.button-loading-icon button' : '.button-disabled [data-example=disabled] button:disabled')
-      assert.equal(await group.count(), 4)
+      assert.equal(await group.count(), name === 'loading' ? 3 : 4)
       for (const button of await group.all()) {
         await button.hover()
         await settled(button, name)
       }
     }
+    const variants = samples.locator('.loading-variants button')
+    assert.equal(await variants.count(), 4)
+    for (const button of await variants.all()) {
+      await button.hover()
+      await settled(button, 'loading')
+    }
+    await samples.close()
   }
   const reference = await buttonReference(page, 'dark')
   const action = reference.locator('.button-load button').first()

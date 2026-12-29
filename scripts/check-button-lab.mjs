@@ -29,8 +29,8 @@ async function check(width, height) {
   const examples = guide.locator('.component-example')
   assert.equal(await examples.count(), 8)
   assert.deepEqual(await examples.locator('h2').allInnerTexts(), [
-    'Dimensioni', 'Varianti e dimensioni', 'Solo icona', 'Prefix e Suffix', 'Rounded',
-    'Disabled', 'Loading', 'Larghezza completa',
+    'Dimensioni', 'Varianti', 'Solo icona', 'Prefisso e suffisso', 'Angoli arrotondati',
+    'Disabilitato', 'Caricamento', 'Larghezza completa',
   ])
   assert.equal(await examples.first().locator('h2').innerText(), 'Dimensioni')
   assert.equal(await guide.locator('.radio-group .loruni-radio input:visible').count(), 0)
@@ -71,13 +71,12 @@ async function check(width, height) {
     }
     assert.equal(await matrix.locator('button:visible').count(), 12)
     assert.equal(await matrix.locator('button:disabled').count(), 0)
-    assert.equal(await page.locator('.button-disabled button:disabled:visible').count(), 7)
+    assert.equal(await page.locator('.button-disabled button:disabled:visible').count(), 4)
     assert.equal(await matrix.locator('[data-example=available] button:enabled:visible').count(), 4)
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       const row = matrix.locator('button[data-variant=' + variant + ']')
       assert.deepEqual(await row.evaluateAll(nodes => nodes.map(n => n.dataset.size)),
         ['small', 'medium', 'large'])
-      assert.ok(await page.locator('.button-loading-icon [data-variant=' + variant + '] .button-shaker').isVisible())
       assert.ok(await row.evaluateAll(nodes => nodes.every(n => n.offsetWidth <= n.parentElement.clientWidth)))
       const disabled = page.locator('.button-disabled [data-example=disabled] [data-variant=' + variant + ']')
       assert.equal(await disabled.getAttribute('data-size'), 'medium')
@@ -92,7 +91,13 @@ async function check(width, height) {
       assert.equal(await result.innerText(), before)
     }
     assert.ok(await layout())
+    for (const kind of ['text', 'icon']) {
+      const group = page.locator('.button-loading-' + kind + ' [data-variant=primary][aria-busy=true]')
+      assert.deepEqual(await group.evaluateAll(items => items.map(b => b.dataset.size)), ['small', 'medium', 'large'])
+      assert.equal(await group.locator('.button-shaker:visible').count(), 3)
+    }
     const reference = await buttonReference(page, surface)
+    assert.equal(await reference.locator('.loading-variants .button-shaker:visible').count(), 4)
     assert.equal(await reference.locator('section button:visible').count(), 28)
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       const row = reference.locator('section button[data-variant=' + variant + ']')
@@ -107,7 +112,7 @@ async function check(width, height) {
   await button.locator('.lucide-check').waitFor({ state: 'detached', timeout: 1600 })
   await button.click()
   const recorded = await result.innerText()
-  assert.match(recorded, /Primary · Medium/)
+  assert.match(recorded, /Principale · Medio/)
   await setTheme(page, 'light')
   assert.equal(await matrix.evaluate(color), paper)
   assert.equal(await result.innerText(), recorded)

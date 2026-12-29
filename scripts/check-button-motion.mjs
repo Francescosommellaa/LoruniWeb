@@ -93,7 +93,7 @@ try {
     assert.equal(await moving(button), false)
     for (const state of ['Disabled', 'Loading']) {
       const sample = page.locator(state === 'Disabled' ? '.button-disabled [data-example=disabled] [data-variant=primary]:disabled' :
-        '.button-loading-icon [data-variant=primary][aria-busy=true]')
+        '.button-loading-icon [data-size=medium][data-variant=primary][aria-busy=true]')
       assert.ok(await sample.isDisabled())
       const before = await sample.innerHTML()
       await sample.evaluate(el => el.click())

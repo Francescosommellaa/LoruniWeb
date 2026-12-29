@@ -1,3 +1,4 @@
+import { buttonReference } from './button-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -16,15 +17,18 @@ const comparisons = {
   switch: 2, slider: 1, 'range-slider': 2, 'file-upload': 3,
 }
 
-async function compare(page, route, touch, palette) {
+async function compare(page, route, touch, palette, withIcon = false) {
   const selector = 'input:not([type=hidden], [type=file]), textarea, .select-trigger, .loruni-button'
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     const root = route === 'button' ? '.button-variants' : '.disabled-pair'
     const pair = page.locator(root + '[data-surface=' + theme + ']')
-    const on = pair.locator('[data-example=available]')
-    const off = (route === 'button' ? page.locator('.button-disabled[data-surface=' + theme + ']') : pair)
-      .locator('[data-example=disabled]')
+    // Match each live group to the same Button composition in the other state.
+    const reference = route === 'button' ? await buttonReference(page, theme) : null
+    const available = reference && !withIcon ? reference : pair
+    const disabled = !reference ? pair : withIcon ? reference : page.locator('.button-disabled[data-surface=' + theme + ']')
+    const on = available.locator('[data-example=available]')
+    const off = disabled.locator('[data-example=disabled]')
     const controls = off.locator(selector)
     const name = route + ' ' + theme
     assert.equal(await controls.count(), comparisons[route], name)
@@ -35,7 +39,7 @@ async function compare(page, route, touch, palette) {
       const read = nodes => nodes.map(n => [n.dataset.variant, n.innerText, n.dataset.size, n.querySelectorAll('svg').length])
       const available = await on.locator(selector).evaluateAll(read)
       assert.deepEqual(available.map(item => item[0]), ['primary', 'secondary', 'outline', 'ghost'])
-      assert.ok(available.every(item => item[3] === 1), name)
+      assert.ok(available.every(item => item[3] === Number(withIcon)), name)
       assert.deepEqual(await controls.evaluateAll(read), available, name)
     }
     await compareContent()
@@ -79,14 +83,15 @@ async function compare(page, route, touch, palette) {
       const groups = route === 'button' ? await off.all() : [off]
       const appearance = () => Promise.all(groups.map(group => group.evaluate(snapshot)))
       const before = await appearance()
-      if (touch) await page.touchscreen.tap(x, y)
+      const target = field.page()
+      if (touch) await target.touchscreen.tap(x, y)
       else {
-        await page.mouse.move(x, y)
-        await page.mouse.down()
-        await page.waitForTimeout(170)
+        await target.mouse.move(x, y)
+        await target.mouse.down()
+        await target.waitForTimeout(170)
         assert.deepEqual(await appearance(), before, name)
-        await page.mouse.up()
-        await page.mouse.move(1, 1)
+        await target.mouse.up()
+        await target.mouse.move(1, 1)
       }
       assert.deepEqual(await appearance(), before, name)
       for (const group of groups) assert.equal(await group.evaluate(el => el.getAnimations({ subtree: true }).length), 0, name)
@@ -104,6 +109,10 @@ async function compare(page, route, touch, palette) {
     }
     await compareContent()
     assert.equal(await page.locator(':popover-open').count(), 0, name)
+    if (reference) {
+      assert.equal(await reference.locator(':popover-open').count(), 0, name)
+      await reference.close()
+    }
   }
   console.log(route, '· confronto su chiaro e scuro', page.viewportSize().width)
 }
@@ -132,6 +141,7 @@ async function check(width, height) {
   for (const route of Object.keys(comparisons)) {
     await visit(route)
     await compare(page, route, touch, palette)
+    if (route === 'button') await compare(page, route, touch, palette, true)
   }
   await visit('checkbox')
   const tracks = {
@@ -287,13 +297,19 @@ async function check(width, height) {
     }
   }
   await visit('button')
+  const reference = await buttonReference(page, await page.locator('html').getAttribute('data-surface'))
   for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
-    const state = name => page.locator((name === 'loading' ? '.button-loading-icon' :
-      name === 'default' ? '.button-variants [data-example=available]' : '.button-disabled [data-example=disabled]') +
-      ' [data-variant=' + variant + ']')
-    const disabled = await distinguish(state('disabled'), state('default'), variant)
-    assert.notDeepEqual(await paint(state('loading')), disabled)
+    const control = ' [data-variant=' + variant + ']'
+    const disabled = await distinguish(page.locator('.button-disabled' + control),
+      page.locator('.button-variants [data-example=available]' + control), variant)
+    assert.notDeepEqual(await paint(reference.locator('.loading-variants' + control)), disabled)
+    if (variant === 'primary') {
+      const loading = page.locator('.button-loading button')
+      assert.equal(await loading.count(), 6)
+      for (const button of await loading.all()) assert.notDeepEqual(await paint(button), disabled)
+    }
   }
+  await reference.close()
   await visit('cursor')
   await setTheme(page, 'dark')
   const dark = await paint(page.locator('[data-preview="disabled"] button:disabled'))

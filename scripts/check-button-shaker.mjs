@@ -15,7 +15,7 @@ try {
   await page.goto(url)
   await page.locator('.button-loading').waitFor()
   const shakers = page.locator('.button-loading button')
-  assert.equal(await shakers.count(), 7)
+  assert.equal(await shakers.count(), 6)
   assert.equal(await page.locator('.button-load, .button-load-icon').count(), 0)
   for (const button of await shakers.all()) {
     assert.ok(await button.isDisabled())
@@ -30,7 +30,7 @@ try {
   for (const glyph of await glyphs.all()) assert.ok(await glyph.evaluate(running))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await glyphs.evaluateAll(nodes => nodes.flatMap(n => n.getAnimations({ subtree: true })).length), 0)
-  assert.equal(await page.locator('.button-loading .button-shaker:visible').count(), 7)
+  assert.equal(await page.locator('.button-loading .button-shaker:visible').count(), 6)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   for (const glyph of await glyphs.all()) assert.ok(await glyph.evaluate(running))
   const reference = await buttonReference(page)
@@ -39,7 +39,18 @@ try {
   await page.waitForTimeout(420)
   const iconOnly = reference.locator('.button-load-icon')
   assert.equal(await iconOnly.locator('button[data-icon-only]').count(), 3)
-  const samples = page.locator('.button-loading-icon [aria-busy="true"]')
+  for (const kind of ['text', 'icon']) {
+    const group = page.locator('.button-loading-' + kind + ' [data-variant=primary][aria-busy=true]')
+    assert.deepEqual(await group.evaluateAll(items => items.map(b => b.dataset.size)), ['small', 'medium', 'large'])
+    for (const item of await group.all()) {
+      if (kind === 'icon') {
+        const box = await item.boundingBox()
+        assert.equal(box.width, box.height)
+        assert.ok(await item.and(page.getByRole('button', { name: /Continua/ })).isVisible())
+      }
+    }
+  }
+  const samples = reference.locator('.loading-variants [aria-busy="true"]')
   assert.equal(await samples.count(), 4)
   assert.equal(await samples.locator('svg.button-shaker').count(), 4)
   for (const group of [loading, iconOnly]) {

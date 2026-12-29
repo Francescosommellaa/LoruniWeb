@@ -55,6 +55,26 @@ export function ButtonReference() {
       </section>
     ))}
     <Button prefixIcon={<ArrowLeft />} suffixIcon={<ArrowRight />}>Scambia</Button>
+    <div className="example-row">
+      {variants.map(variant => (
+        <div key={variant} data-example="available"><Button variant={variant}>Continua</Button></div>
+      ))}
+    </div>
+    <div className="example-row">
+      {variants.map(variant => (
+        <div key={variant} data-example="disabled">
+          <Button variant={variant} disabled suffixIcon={<ArrowRight />}>Continua</Button>
+        </div>
+      ))}
+    </div>
+    <div className="example-row button-disabled-sizes">
+      {sizes.map(size => <Button key={size} size={size} disabled>Continua</Button>)}
+    </div>
+    <Cursor enabled buttonStates className="example-row loading-variants">
+      {variants.map(variant => (
+        <Button key={variant} variant={variant} loading icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />
+      ))}
+    </Cursor>
     <LoadingGroup iconOnly={false} />
     <LoadingGroup iconOnly />
   </>

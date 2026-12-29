@@ -37,9 +37,9 @@ try {
     const layout = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
     assert.ok(await layout())
     assert.equal(await page.locator('.button-variants button').count(), 12)
-    assert.equal(await page.locator('.button-disabled button:disabled').count(), 7)
+    assert.equal(await page.locator('.button-disabled button:disabled').count(), 4)
     assert.equal(await page.locator('.button-states').count(), 0)
-    assert.deepEqual(await page.locator('.button-types h3').allTextContents(), ['Primary', 'Secondary', 'Outline', 'Ghost'])
+    assert.deepEqual(await page.locator('.button-types h3').allTextContents(), ['Principale', 'Secondario', 'Con bordo', 'Senza sfondo'])
     assert.doesNotMatch(await page.locator('article').innerText(), /danger/i)
     assert.equal(await button.evaluate(el => el.type), 'button')
     if (touch) await button.tap()
@@ -93,7 +93,7 @@ try {
     const cells = reference.locator('section button')
     assert.equal(await cells.count(), 28)
     const samples = []
-    for (const controls of [cells, page.locator('.button-variants button, .button-disabled button, .button-loading-icon button')]) {
+    for (const controls of [cells, reference.locator('.loading-variants button, .button-disabled-sizes button'), page.locator('.button-variants button, .button-disabled button, .button-loading button')]) {
       samples.push(...await controls.evaluateAll(nodes => nodes.map(el => {
       let bg = el
       while (getComputedStyle(bg).backgroundColor === 'rgba(0, 0, 0, 0)') bg = bg.parentElement
@@ -119,7 +119,8 @@ try {
       assert.equal(await icon.evaluate(el => parseFloat(getComputedStyle(el).borderRadius) >= el.offsetHeight / 2), i >= 3)
     }
     const arrows = page.locator('.button-prefix-suffix button')
-    assert.equal(await arrows.count(), 2)
+    assert.equal(await arrows.count(), 6)
+    assert.deepEqual(await arrows.evaluateAll(sampleSizes), [...sizes, ...sizes])
     assert.equal(await page.getByRole('button', { name: 'Scambia' }).count(), 0)
     const both = reference.getByRole('button', { name: 'Scambia' })
     assert.ok(await both.isVisible())
@@ -128,11 +129,11 @@ try {
       const label = await control.locator('.button-label').boundingBox()
       assert.ok(label.width > 0)
       const glyphs = control.locator('svg')
-      assert.equal(await glyphs.count(), i === 2 ? 2 : 1)
+      assert.equal(await glyphs.count(), i === 6 ? 2 : 1)
       const first = await glyphs.first().boundingBox()
       const last = await glyphs.last().boundingBox()
-      if (i !== 1) assert.ok(first.width > 0 && first.x + first.width <= label.x)
-      if (i !== 0) assert.ok(last.width > 0 && last.x >= label.x + label.width)
+      if (i < 3 || i === 6) assert.ok(first.width > 0 && first.x + first.width <= label.x)
+      if (i >= 3) assert.ok(last.width > 0 && last.x >= label.x + label.width)
     }
     const rounded = page.locator('.button-rounded button')
     assert.deepEqual(await rounded.evaluateAll(sampleSizes), sizes)
@@ -140,15 +141,17 @@ try {
       assert.ok(await item.evaluate(n => n.offsetWidth > n.offsetHeight && n.offsetHeight > 0 &&
         parseFloat(getComputedStyle(n).borderRadius) >= n.offsetHeight / 2))
     }
-    const unavailable = page.locator('.button-disabled-sizes button')
+    const unavailable = reference.locator('.button-disabled-sizes button')
     const disabledVariants = page.locator('.button-disabled [data-example=disabled] button')
     assert.deepEqual(await unavailable.evaluateAll(sampleSizes), sizes)
     assert.deepEqual(await disabledVariants.evaluateAll(nodes => nodes.map(n => n.dataset.variant)),
       ['primary', 'secondary', 'outline', 'ghost'])
-    assert.deepEqual(await disabledVariants.evaluateAll(items => items.map(b => {
-      const heading = b.parentElement.querySelector('span')
-      return heading.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && heading.innerText
-    })), ['Primary', 'Secondary', 'Outline', 'Ghost'])
+    assert.equal(await page.locator('.button-disabled-sizes').count(), 0)
+    assert.equal(await disabledVariants.locator('.button-glyph, svg').count(), 0)
+    assert.deepEqual(await disabledVariants.evaluateAll(items => items.map(b => b.parentElement.innerText)),
+      Array(4).fill('Continua'))
+    assert.deepEqual(await disabledVariants.evaluateAll(items => items.map(b => b.ariaLabel)),
+      ['Principale', 'Secondario', 'Con bordo', 'Senza sfondo'].map(name => 'Continua · ' + name))
     for (const control of [...await unavailable.all(), ...await disabledVariants.all()]) {
       assert.ok(await control.isVisible())
       assert.ok(await control.evaluate(n => {

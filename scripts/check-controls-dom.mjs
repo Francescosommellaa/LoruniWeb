@@ -65,16 +65,20 @@ async function inspect() {
       count('article .radio-group .loruni-radio input[type=radio]', 0)
       count('article .component-example details pre code[data-language=tsx]', 8)
       count('article .component-example details pre code[data-language=css]', 0)
-      count('.button-disabled-sizes button:disabled', 3)
+      count('.button-disabled-sizes, .button-disabled [data-example=disabled] > span, .button-disabled svg, .button-disabled .button-glyph', 0)
       count('.button-states', 0)
       count('.button-disabled [data-example=disabled] button:disabled', 4)
       count('.button-types button:enabled', 12)
-      count('.button-prefix-suffix button', 2)
+      count('.button-prefix-suffix button', 6)
       count('.button-load, .button-load-icon, .button-sizes button:disabled, .button-types button:disabled', 0)
-      count('.button-loading button', 7)
+      count('.button-loading button', 6)
       for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
         count('.button-types [data-variant=' + variant + '][data-size=medium]', 1)
-        count('.button-loading-icon [data-variant=' + variant + '][data-icon-only] .button-shaker', 1)
+        count('.button-disabled [data-variant=' + variant + ']:disabled', 1)
+      }
+      for (const size of ['small', 'medium', 'large']) {
+        count('.button-loading-icon [data-variant=primary][data-size=' + size + '][data-icon-only] .button-shaker', 1)
+        count('.button-loading-text [data-variant=primary][data-size=' + size + '] .button-shaker', 1)
       }
       count('.button-loading-text button[aria-busy=true][aria-disabled=true]', 3)
     }
@@ -114,8 +118,8 @@ async function inspect() {
         if (location.hash === '#componenti/button') {
           const visible = h => h.offsetHeight > 0 && h.checkVisibility({ opacityProperty: true, visibilityProperty: true })
           const heading = [...document.querySelectorAll('article section > h2')].find(h =>
-            h.innerText === 'Best practices' && visible(h))
-          require(heading, 'Best practices assente')
+            h.innerText === 'Buone pratiche' && visible(h))
+          require(heading, 'Buone pratiche assente')
           require(!/Quale controllo usare|Varianti e stati|Scambia/.test(article), 'esempi ridondanti')
           require(heading.parentElement.querySelector('dl').offsetHeight > 0, 'regole assenti')
         } else {
@@ -148,7 +152,7 @@ async function inspect() {
           }
         }
       }
-      if (location.hash === '#componenti/button') count('.button-loading-icon button[aria-busy=true][aria-disabled=true]', 4)
+      if (location.hash === '#componenti/button') count('.button-loading-icon button[aria-busy=true][aria-disabled=true]', 3)
     }
     document.body.dataset.controls = 'ok'
   } catch (error) {

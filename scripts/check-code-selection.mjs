@@ -16,7 +16,7 @@ async function check(width) {
   const article = page.locator('main article')
   await article.evaluate(el => Promise.all([document.fonts.ready, ...el.getAnimations().map(a => a.finished)]))
   await setTheme(page, width === 390 ? 'light' : 'dark')
-  const example = article.locator('.component-example').filter({ hasText: 'Varianti e dimensioni' })
+  const example = article.locator('.component-example').filter({ has: page.getByRole('heading', { name: 'Varianti', exact: true }) })
   const toggle = example.locator('summary')
   const details = example.locator('details')
   const fog = page.locator('.nebbia i')
@@ -24,7 +24,7 @@ async function check(width) {
   if (width === 1440) {
     await toggle.evaluate(el => scrollBy({ top: el.getBoundingClientRect().top - 140, behavior: 'instant' }))
     const a = await toggle.boundingBox()
-    const b = await article.getByRole('heading', { name: 'Prefix e Suffix' }).boundingBox()
+    const b = await article.getByRole('heading', { name: 'Prefisso e suffisso' }).boundingBox()
     await page.mouse.move(a.x + 43, a.y + 22)
     await page.mouse.down()
     await page.mouse.move(b.x + 135, b.y + 20, { steps: 20 })

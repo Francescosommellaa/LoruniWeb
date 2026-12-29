@@ -92,7 +92,7 @@ async function check(width) {
       if (!touch) assert.ok(await button.evaluate(el => el === document.activeElement))
     }
   }
-  for (const variant of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
+  for (const variant of ['Principale', 'Secondario', 'Con bordo', 'Senza sfondo']) {
     const label = guide.locator('.button-types').getByText(variant, { exact: true })
     assert.ok(await label.first().isVisible())
   }
@@ -110,7 +110,12 @@ async function check(width) {
   assert.equal(modules.length, 8)
   assert.match(modules[1], /confirmed=/)
   assert.doesNotMatch(modules[0] + modules[1], /disabled/)
+  assert.equal(modules[3].match(/prefixIcon=/g).length, 3)
+  assert.equal(modules[3].match(/suffixIcon=/g).length, 3)
   assert.match(modules[5], /disabled/)
+  assert.doesNotMatch(modules[5], /sizes|size=|[Ii]con|ArrowRight|lucide/)
+  assert.equal(modules[6].match(/variant="primary"/g).length, 2)
+  assert.equal(modules[6].match(/size=\{size\}/g).length, 2)
   assert.doesNotMatch(modules[6], /onClick|Caricamento/)
   assert.match(modules[6], /iconPosition="only"/)
   assert.doesNotMatch(modules.join(' '), /Scambia/)

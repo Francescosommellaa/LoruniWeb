@@ -17,7 +17,7 @@ async function check(width, height) {
   await page.goto('http://127.0.0.1:4427/#componenti/button')
   const article = page.locator('main article')
   await article.evaluate(el => Promise.all([document.fonts.ready, ...el.getAnimations().map(a => a.finished)]))
-  const example = article.locator('.component-example').filter({ hasText: 'Varianti e dimensioni' })
+  const example = article.locator('.component-example').filter({ has: page.getByRole('heading', { name: 'Varianti', exact: true }) })
   const toggle = example.locator('summary')
   const code = example.locator('pre code')
   const copy = example.getByRole('button', { name: /^Copia codice/ })
