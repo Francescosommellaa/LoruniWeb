@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Vapor } from './Vapor'
+import { followSmoke } from './skeleton-smoke'
 import '../styles/materials.css'
 import './Skeleton.css'
 
@@ -21,6 +22,7 @@ function startSmoke(node: HTMLSpanElement | null) {
   flow?.effect?.updateTiming({ iterations: Infinity })
   // The explicit timing above takes precedence for this instance only.
   layer.style.animationIterationCount = '0'
+  if (flow) return followSmoke(layer, flow)
 }
 
 export function Skeleton({
