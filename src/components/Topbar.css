@@ -1,0 +1,46 @@
+.loruni-topbar {
+  --topbar-inset: var(--dimensions-spacing-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--topbar-inset);
+}
+.topbar-identity, .topbar-actions, .topbar-navigation {
+  display: flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  min-block-size: var(--dimensions-control-height-touch);
+}
+/* Equal outer columns keep navigation centered when the two groups differ. */
+.topbar-identity, .topbar-actions {
+  flex: 1 1 0;
+  min-inline-size: max-content;
+}
+.topbar-actions { justify-content: flex-end; }
+.topbar-navigation { justify-content: center; }
+.loruni-topbar:has(> .topbar-navigation:last-child)::after {
+  content: "";
+  flex: 1 1 0;
+}
+
+@container (width <= 40rem) {
+  .loruni-topbar {
+    --topbar-inset: var(--dimensions-spacing-4);
+    flex-wrap: wrap;
+    justify-content: center;
+    reading-flow: flex-visual;
+  }
+  .topbar-identity, .topbar-actions { max-inline-size: 11.5rem; }
+  .loruni-topbar:has(> .topbar-navigation:last-child)::after { content: none; }
+  .topbar-navigation { order: 1; flex-basis: 100%; }
+}
+@container (width <= 23rem) or (40rem < width <= 45rem) {
+  .topbar-identity, .topbar-actions { gap: var(--dimensions-spacing-4); }
+}
+@container (width < 20rem) {
+  .topbar-identity, .topbar-actions {
+    flex-basis: 100%;
+    max-inline-size: none;
+    justify-content: space-between;
+  }
+}

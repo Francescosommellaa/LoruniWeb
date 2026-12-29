@@ -1,5 +1,6 @@
 import { Cursor } from '../src/components/cursor/Cursor'
 import { ThemeSwitch } from '../src/components/ThemeSwitch'
+import { Topbar } from '../src/components/Topbar'
 import { StudioSurface, useStudioTheme } from './theme'
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
@@ -289,32 +290,25 @@ function Components() {
   )
 }
 
-function SiteSwitcher({ surface, preference, change }: ReturnType<typeof useStudioTheme>) {
+function SiteSwitcher() {
   const menu = useRef<HTMLDivElement>(null)
   return (
-    <div className="identity">
-      <a href="#panoramica" {...prepare('panoramica')}><Brand variant="wordmark" tone={surface === 'dark' ? 'paper' : 'ink'} /></a>
-      <div className="switcher floating-toggle" onBlur={event => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
-          menu.current?.hidePopover()
-        }
+    <div className="switcher floating-toggle" onBlur={event => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+        menu.current?.hidePopover()
+      }
+    }}>
+      <button className="floating-trigger" type="button" popoverTarget="destinations">Studio <ChevronDown className="floating-chevron" aria-hidden="true" /></button>
+      <div className="floating-menu" id="destinations" data-surface="light" popover="auto" ref={menu} onClick={event => {
+        if (event.target instanceof Element && event.target.closest('a[href]')) menu.current?.hidePopover()
       }}>
-        <button className="floating-trigger" type="button" popoverTarget="destinations">Studio <ChevronDown className="floating-chevron" aria-hidden="true" /></button>
-        <div className="floating-menu" id="destinations" data-surface="light" popover="auto" ref={menu} onClick={event => {
-          if (event.target instanceof Element && event.target.closest('a[href]')) menu.current?.hidePopover()
-        }}>
-          <Brace nativeFocus label="Destinazioni">
-            <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
-              Studio <Check aria-hidden="true" />
-            </NavigationLink>
-            <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
-          </Brace>
-        </div>
+        <Brace nativeFocus label="Destinazioni">
+          <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
+            Studio <Check aria-hidden="true" />
+          </NavigationLink>
+          <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
+        </Brace>
       </div>
-      <Cursor enabled>
-        <ThemeSwitch surface={surface} value={preference} onChange={change} />
-      </Cursor>
-      <StudioSearch groups={searchGroups} />
     </div>
   )
 }
@@ -380,10 +374,20 @@ export function Studio() {
           event.preventDefault()
           document.querySelector('main')?.focus()
         }}>Vai al contenuto</a>
-        <header className="scroll-header">
-          <SiteSwitcher {...theme} />
-          <SectionNav section={section} sections={sections} label="Design System" prepare={prepare} />
-        </header>
+        <Topbar className="scroll-header"
+          identity={<>
+            <a className="identity" href="#panoramica" {...prepare('panoramica')}>
+              <Brand variant="wordmark" tone={theme.surface === 'dark' ? 'paper' : 'ink'} />
+            </a>
+            <SiteSwitcher />
+          </>}
+          navigation={<SectionNav section={section} sections={sections} label="Design System" prepare={prepare} />}
+          actions={<>
+            <Cursor enabled>
+              <ThemeSwitch surface={theme.surface} value={theme.preference} onChange={theme.change} />
+            </Cursor>
+            <StudioSearch groups={searchGroups} />
+          </>} />
         <main {...(component && demoActions)} id="contenuto" tabIndex={-1} aria-labelledby="titolo">
           {section === 'Fondamenti' ? <Foundations topic={topic} />
             : component ? <ComponentDocumentation key={component.href} current={component} catalog={componentPages} prepare={prepare} />

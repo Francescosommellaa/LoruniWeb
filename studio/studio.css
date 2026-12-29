@@ -49,31 +49,22 @@ main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-
 .skip { position: absolute; z-index: 3; top: var(--dimensions-spacing-8); background: var(--paper); padding: var(--dimensions-spacing-12); }
 .skip:not(:focus) { transform: translateY(-150%); }
 
-header, .identity, nav:where(.section-nav) a, .gallery a > span, .hero-link, .next {
+.identity, nav:where(.section-nav) a, .gallery a > span, .hero-link, .next {
   display: flex;
   align-items: center;
 }
-header {
-  --header-inset: var(--dimensions-spacing-8);
+.studio-shell > .loruni-topbar {
   position: sticky;
   background: var(--paper);
-  justify-content: space-between;
-  padding-block: var(--header-inset);
 }
-.identity {
-  gap: var(--dimensions-spacing-16);
-  font: var(--font-ui-heading-s);
-  min-height: var(--dimensions-control-height-touch);
-}
-.identity img { width: 5.75rem; }
+.identity { min-height: var(--dimensions-control-height-touch); }
+.identity img { width: 5rem; }
 .switcher {
-  --trigger-ratio: .54;
+  --trigger-ratio: .46;
   position: relative;
-  padding-left: var(--dimensions-spacing-4);
 }
 .switcher button {
-  min-width: calc(var(--menu-width) * var(--trigger-ratio));
-  font: inherit;
+  font: var(--font-ui-label-m);
   background: transparent;
   color: inherit;
   border: none;
@@ -82,7 +73,7 @@ header {
 .switcher svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
 .switcher:has(:popover-open) button { background: var(--veil); }
 #destinations {
-  --menu-top: calc(var(--header-inset) + var(--dimensions-control-height-touch) + var(--dimensions-spacing-8));
+  --menu-top: calc(var(--topbar-inset) + var(--dimensions-control-height-touch) + var(--dimensions-spacing-8));
   position: fixed;
   inset: var(--menu-top) auto auto;
   margin: 0;
@@ -756,7 +747,6 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
 }
 @container studio (width <= 40rem) {
   .studio-shell { width: calc(100% - var(--dimensions-spacing-32)); }
-  header { --header-inset: var(--dimensions-spacing-4); flex-direction: column; }
   header nav:where(.section-nav) { width: min(100%, 23rem); justify-content: space-between; gap: var(--dimensions-spacing-4); }
   .identity img { width: 4.75rem; }
   .component-documentation h2[id] {
@@ -783,15 +773,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
     --bar-rows: 3;
   }
   header { --dimensions-control-height-touch: var(--bar-row); }
-  header .identity {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    row-gap: 0;
-  }
   header .identity img { width: min(3.75rem, 24vw); }
-  header .identity .switcher { grid-column: 2 / 4; justify-self: end; margin: 0; }
-  header .identity > :has(> .choice-switch) { grid-column: 1 / 3; }
-  header .identity .choice-switch { --side: min(48px, 1.75rem); }
   #destinations {
     position-area: none;
     inset: var(--menu-top) 0 auto;

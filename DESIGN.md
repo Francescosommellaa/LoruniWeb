@@ -330,6 +330,10 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 
 Mantieni Primary e Secondary nelle tre taglie di Button, il minimo touch e i raggi esterni. Il divisore interno resta fermo. Con `iconOnly` usa `label` come nome accessibile e `menuButtonLabel` per descrivere separatamente le opzioni. Con `disabled` disabilita entrambi. Il menu condivide i pulsanti Ghost, i tasti e il ritorno del focus con Dots Menu.
 
+## Topbar
+
+30 dicembre 2026 · [Topbar](src/components/Topbar.tsx) raccoglie identità a sinistra, navigazione centrata nella barra e azioni a destra. Il marchio originale e il menu Studio formano un gruppo. Usa Label M per il menu e le sezioni, Icon S per tema e ricerca. A larghezza ridotta porta le sezioni sotto i comandi e mantieni visibile la sezione corrente. Conserva le aree touch anche quando il simbolo è piccolo.
+
 ## Action Button
 
 29 dicembre 2026 · Nella scheda di Action Button presenta Cerca, Calendario, Orologio e Comando personalizzato in quattro esempi autonomi con codice. Cerca filtra i cocktail di esempio. Calendario e Orologio riusano i pannelli di Date Picker e Time Picker. La scelta aggiorna il valore annunciato, Esc conserva quello precedente. Duplica annuncia il nome della copia e lascia intatti gli appunti. Come in Button, evita risultati di prova accanto al comando. Mantieni visibile il valore tra i due comandi di quantità.

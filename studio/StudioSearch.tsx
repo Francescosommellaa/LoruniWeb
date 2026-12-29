@@ -69,7 +69,7 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
   }, [])
 
   return <>
-    <ActionButton action="dialog" variant="ghost" size="large" className="search-trigger" icon={<Search />}
+    <ActionButton action="dialog" variant="ghost" size="small" className="search-trigger" icon={<Search />}
       aria-label="Cerca" aria-keyshortcuts="Control+k Meta+k"
       aria-controls={panelId} expanded={query !== null} onExpandedChange={next => next ? open() : panel.current?.close()} />
     <dialog className="studio-search brace" data-surface={surface} id={panelId} ref={panel} aria-label="Cerca nello Studio"
