@@ -2,6 +2,8 @@ import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
 import { Checkbox } from '../src/components/Checkbox'
 import { Choicebox } from '../src/components/Choicebox'
+import { DestructiveConfirmationInput } from '../src/components/DestructiveConfirmationInput'
+import { Esempio as ConfirmationDisabled } from '../studio/destructive-confirmation-input/Disabilitato'
 import { TextInputSample } from '../studio/TextInputPage'
 import { TextareaSample } from '../studio/TextareaPage'
 import { NumberInputSample } from '../studio/NumberInputPage'
@@ -41,6 +43,16 @@ export function EditableChoices() {
   </>
 }
 
+function ConfirmationPair() {
+  const [value, setValue] = useState('Al')
+  return <section data-field="destructive-confirmation-input">
+    <DestructiveConfirmationInput surface={surface} verificationPhrase="Alba"
+      value={value} onChange={event => setValue(event.currentTarget.value)} />
+    <ConfirmationDisabled surface={surface} />
+    <button type="button">Successivo</button>
+  </section>
+}
+
 const fields = {
   'text-input': TextInputSample,
   'textarea': TextareaSample,
@@ -68,6 +80,7 @@ createRoot(document.getElementById('root')!).render(
             </div>
           </div>)}
         <section className="example-row"><EditableChoices /></section>
+        <ConfirmationPair />
       </article>
     </main>
   </div>,

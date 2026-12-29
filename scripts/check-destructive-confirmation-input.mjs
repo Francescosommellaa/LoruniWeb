@@ -6,6 +6,8 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { preview } from 'vite'
 import { codeToggle, expectCode } from './studio-code-panel.mjs'
+import { checkDisabledText, checkGrayText, disabledReference } from './disabled-reference.mjs'
+import { distinguish } from './disabled-contrast.mjs'
 import { setTheme } from './studio-theme.mjs'
 
 const require = createRequire(import.meta.url)
@@ -70,12 +72,12 @@ async function check(width, height) {
   const errorExample = blocks.nth(1)
   const wrong = errorExample.getByRole('textbox', { name: 'Per confermare, scrivi il nome della bozza «Tramonto»', exact: true })
   const message = 'Il nome della bozza deve coincidere esattamente.'
-  const pair = blocks.last().getByRole('textbox')
+  const disabled = blocks.last().getByRole('textbox')
   const history = await page.evaluate(() => window.history.length)
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     const inputs = guide.getByRole('textbox')
-    assert.equal(await inputs.count(), 4)
+    assert.equal(await inputs.count(), 3)
     for (const input of await inputs.all()) {
       assert.ok(await input.evaluate((el, theme) => {
         const label = el.labels[0]
@@ -126,12 +128,38 @@ async function check(width, height) {
     assert.equal(await errorExample.evaluate(el => el.offsetHeight), heightBefore)
     await wrong.fill('tramonto')
     assert.ok(await errorExample.getByText(message, { exact: true }).isVisible())
-    assert.deepEqual(await pair.evaluateAll(nodes => nodes.map(el => [el.value, el.disabled, el.labels[0].innerText])),
-      [['Al', false, 'Per confermare, scrivi «Alba»'], ['Al', true, 'Per confermare, scrivi «Alba»']])
-    await pair.first().focus()
+    const snapshot = el => [el.value, el.disabled, el.labels[0].innerText]
+    assert.equal(await disabled.count(), 1)
+    assert.deepEqual(await disabled.evaluate(snapshot), ['Al', true, 'Per confermare, scrivi «Alba»'])
+    await codeToggle(errorExample).focus()
     await page.keyboard.press('Tab')
     assert.ok(await focused(codeToggle(blocks.last())))
+    const label = blocks.last().locator('label')
+    for (const target of [label, disabled]) {
+      await target.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      const { x, y, width, height } = await target.boundingBox()
+      const center = [x + width / 2, y + height / 2]
+      assert.ok(await target.evaluate((el, point) => document.elementFromPoint(...point) === el, center))
+      if (touch) await page.touchscreen.tap(...center)
+      else await page.mouse.click(...center)
+      assert.ok(!await focused(disabled))
+      assert.equal(await disabled.inputValue(), 'Al')
+    }
+    const lab = await disabledReference(page, theme, problems)
+    const group = lab.locator('[data-field="destructive-confirmation-input"]')
+    const pair = group.getByRole('textbox')
+    assert.deepEqual(await pair.evaluateAll(nodes => nodes.map(el => [el.value, el.disabled, el.labels[0].innerText])),
+      [['Al', false, 'Per confermare, scrivi «Alba»'], ['Al', true, 'Per confermare, scrivi «Alba»']])
     assert.ok(await pair.last().isDisabled())
+    await checkDisabledText(label, group.locator('label').first(), theme)
+    await distinguish(disabled, pair.first(), 'text-input')
+    await pair.first().focus()
+    await lab.keyboard.press('Tab')
+    assert.ok(await focused(group.getByRole('button')))
+    await lab.close()
+    await page.emulateMedia({ forcedColors: 'active' })
+    await checkGrayText(label)
+    await page.emulateMedia({ forcedColors: 'none' })
     const sources = []
     for (const block of await blocks.all()) {
       const toggle = codeToggle(block)
