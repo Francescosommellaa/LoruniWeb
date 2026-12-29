@@ -1,3 +1,4 @@
+import { codePanel, codeToggle, expectCode } from './studio-code-panel.mjs'
 import { buttonReference } from './button-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 // After the Studio build, pass Playwright's path and optionally the published Studio URL.
@@ -118,12 +119,15 @@ async function check(width, height) {
   await setTheme(page, 'light')
   assert.equal(await matrix.evaluate(color), paper)
   assert.equal(await result.innerText(), recorded)
-  const docs = page.locator('article details')
-  assert.ok(await docs.count() > 0)
+  const docs = guide.locator(codePanel)
+  assert.equal(await docs.count(), 8)
   for (const item of await docs.all()) {
-    assert.equal(await item.getAttribute('open'), null)
-    await item.locator('summary').press('Enter')
-    assert.ok(await item.evaluate(el => el.open && el.offsetHeight > el.querySelector('summary').offsetHeight))
+    const toggle = codeToggle(item)
+    await expectCode(toggle, false)
+    const closed = await item.evaluate(el => el.offsetHeight)
+    await toggle.press('Enter')
+    await expectCode(toggle, true)
+    assert.ok(await item.evaluate(el => el.offsetHeight) > closed)
   }
   const text = await docs.allInnerTexts()
   for (const prop of ['variant', 'size', 'fullWidth', 'iconPosition', 'prefixIcon', 'suffixIcon', 'rounded', 'showLabelWhileLoading', 'disabled', 'loading', 'confirmed', 'aria-label']) {
@@ -138,8 +142,10 @@ async function check(width, height) {
     assert.equal(await example.locator('pre code[data-language=css]').count(), 0)
     assert.match(await code.innerText(), /import \{ Button \} from '\.\/components\/Button'/)
     assert.doesNotMatch(await code.innerText(), /className=|style=|\.css\b/)
-    assert.equal(await example.locator('summary').innerText(), 'Mostra codice')
-    await example.locator('summary').press('Enter')
+    const toggle = codeToggle(example)
+    assert.equal(await toggle.innerText(), 'Mostra codice')
+    await toggle.press('Enter')
+    await expectCode(toggle, false)
     assert.ok(await code.isHidden())
   }
   assert.equal(await result.innerText(), recorded)

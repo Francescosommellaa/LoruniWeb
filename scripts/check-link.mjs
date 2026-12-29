@@ -198,7 +198,7 @@ try {
       assert.equal(await link.getAttribute('data-menu'), 'true')
       await page.keyboard.press('Escape')
       await page.mouse.move(0, 0)
-      await page.locator('.component-example:has(.link-variants) summary').focus()
+      await page.locator('.component-example:has(.link-variants)').getByRole('button', { name: 'Mostra codice', exact: true }).focus()
       await page.keyboard.press('Shift+Tab')
       assert.ok(await page.locator('.link-variants a').nth(1).evaluate(el => el.matches(':focus-visible') && !el.querySelector('svg')))
       await links.first().focus()

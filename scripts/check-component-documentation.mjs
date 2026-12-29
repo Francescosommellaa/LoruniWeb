@@ -1,3 +1,4 @@
+import { codePanel, codeToggle, expectCode } from './studio-code-panel.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -52,14 +53,18 @@ async function check(width, height) {
     assert.equal(await nav.locator('a').count(), 1)
     assert.equal(await nav.locator('a[rel=next]').getAttribute('href'), '#componenti/link')
     for (const example of await article.locator('.component-example').all()) {
-      const toggle = example.getByText('Mostra codice', { exact: true })
+      assert.equal(await example.locator(codePanel).count(), 1)
+      const toggle = codeToggle(example)
+      await expectCode(toggle, false)
       const code = example.locator('pre code')
       assert.ok(await toggle.isVisible() && await code.isHidden())
       assert.ok(await example.locator('.loruni-button').first().isVisible())
       await toggle.press('Enter')
+      await expectCode(toggle, true)
       assert.ok(await code.isVisible())
       assert.ok(await example.getByRole('button', { name: /^Copia codice/ }).isVisible())
       await toggle.press('Space')
+      await expectCode(toggle, false)
       assert.ok(await code.isHidden())
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))

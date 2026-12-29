@@ -1,3 +1,4 @@
+import { codeToggle, expectCode } from './studio-code-panel.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,11 +19,12 @@ async function check(width, height) {
   const article = page.locator('main article')
   await article.evaluate(el => Promise.all([document.fonts.ready, ...el.getAnimations().map(a => a.finished)]))
   const example = article.locator('.component-example').filter({ has: page.getByRole('heading', { name: 'Varianti', exact: true }) })
-  const toggle = example.locator('summary')
+  const toggle = codeToggle(example)
   const code = example.locator('pre code')
   const copy = example.getByRole('button', { name: /^Copia codice/ })
   assert.ok(await code.isHidden())
   await toggle.press('Enter')
+  await expectCode(toggle, true)
   const source = await code.innerText()
   const lines = source.split('\n')
   assert.match(source, /<Button /)
@@ -57,6 +59,7 @@ async function check(width, height) {
   }
   assert.notEqual(...backgrounds)
   await toggle.press('Space')
+  await expectCode(toggle, false)
   assert.ok(await code.isHidden())
   assert.deepEqual(errors, [])
   await page.close()

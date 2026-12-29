@@ -1,4 +1,5 @@
 import { setTheme } from './studio-theme.mjs'
+import { codeToggle, expectCode } from './studio-code-panel.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -101,11 +102,14 @@ async function check(width) {
     assert.equal(await guide.locator('.button-types').getByText(variant, { exact: true }).count(), 0)
   }
   for (const example of await examples.all()) {
-    await example.locator('summary').click()
+    const toggle = codeToggle(example)
+    await expectCode(toggle, false)
+    await toggle.click()
+    await expectCode(toggle, true)
     const code = await example.locator('pre code').innerText()
     assert.match(code, /export (default )?function /)
     await page.evaluate(() => { window.written = null })
-    const copy = example.locator('details button')
+    const copy = example.locator('.studio-code button')
     await copy.click()
     await copy.locator('.lucide-check').waitFor()
     assert.equal(await page.evaluate(() => window.written), code)
@@ -128,7 +132,7 @@ async function check(width) {
   assert.doesNotMatch(modules.join(' '), /Scambia/)
   if (!touch) compile(modules)
   await page.evaluate(() => { window.deny = true })
-  const copy = examples.first().locator('details button')
+  const copy = examples.first().locator('.studio-code button')
   await copy.click()
   await examples.first().getByText(/copia manualmente/i).waitFor()
   assert.equal(await copy.locator('.lucide-check').count(), 0)

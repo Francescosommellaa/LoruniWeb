@@ -30,6 +30,8 @@ async function inspect() {
   sample.innerHTML = '<span><input></span>'
   const require = (ok, message) => { if (!ok) throw Error(message) }
   const count = (selector, n) => require(document.querySelectorAll(selector).length === n, selector)
+  const code = '.component-example .example-frame > .loruni-collapse[data-size=small]:last-child'
+  const closedCode = code + ' > .collapse-item:only-child > button.collapse-trigger[aria-expanded=false] + .collapse-panel[inert][aria-hidden=true]'
   try {
     require(sample.querySelector(invalid), 'sonda negativa annidamento')
     for (const extra of ['href="/x"', 'tabindex="0"', 'target="_blank"', 'aria-current="page"', 'disabled']) {
@@ -63,8 +65,8 @@ async function inspect() {
       count('.component-pages a.navigation-link[rel=next][href="#componenti/link"]', 1)
       count('article :is(.button-lab, .button-settings, select, [role=combobox])', 0)
       count('article .radio-group .loruni-radio input[type=radio]', 0)
-      count('article .component-example details pre code[data-language=tsx]', 8)
-      count('article .component-example details pre code[data-language=css]', 0)
+      count('article ' + closedCode + ' .studio-code pre code[data-language=tsx]', 8)
+      count('article .component-example pre code[data-language=css]', 0)
       count('.button-disabled-sizes, .button-disabled [data-example=disabled] > span, .button-disabled svg, .button-disabled .button-glyph', 0)
       count('.button-states', 0)
       count('.button-disabled [data-example=disabled] button:disabled', 4)
@@ -129,12 +131,12 @@ async function inspect() {
       if (location.hash === '#componenti/navigation-link') {
         count('.navigation-preview nav [aria-current=page]', 1)
         count('.navigation-horizontal nav a[aria-current=page][href="#componenti"]', 1)
-        count('.navigation-link-guide .component-example details:not([open])', 9)
+        count('.navigation-link-guide ' + closedCode, 9)
         count('.navigation-link-guide :is([data-sample], .components-link, .scia, .disabled-pair)', 0)
         count('.navigation-directions a.navigation-link[data-variant=ghost]', 2)
       }
       if (location.hash === '#componenti/link') {
-        count('.link-guide .component-example details:not([open])', 5)
+        count('.link-guide ' + closedCode, 5)
         count('.link-guide :is([data-sample], .components-link, [href^="#fondamenti"], input)', 0)
       }
       for (const [slug, n] of [['link', 2], ['navigation-link', 3], ['banner', 2]]) {

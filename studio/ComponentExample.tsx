@@ -10,11 +10,9 @@ type ComponentExampleProps = {
   actions?: ReactNode
   children: ReactNode
   code: string
-  codeDisclosure?: 'collapse'
 }
 
-export function ComponentExample({ id, title, description, actions, children, code, codeDisclosure }: ComponentExampleProps) {
-  const source = <Code title={title} code={code} />
+export function ComponentExample({ id, title, description, actions, children, code }: ComponentExampleProps) {
   return (
     <section className="component-example" aria-labelledby={id}>
       <div className="example-heading">
@@ -24,14 +22,11 @@ export function ComponentExample({ id, title, description, actions, children, co
       {description && <p>{description}</p>}
       <div className="example-frame">
         {children}
-        {codeDisclosure === 'collapse' ? (
-          <Collapse size="small">
-            <CollapseItem value="code" title="Mostra codice" aria-describedby={id}>{source}</CollapseItem>
-          </Collapse>
-        ) : <details>
-          <summary aria-describedby={id}>Mostra codice</summary>
-          {source}
-        </details>}
+        <Collapse size="small">
+          <CollapseItem value="code" title="Mostra codice" aria-describedby={id}>
+            <Code title={title} code={code} />
+          </CollapseItem>
+        </Collapse>
       </div>
     </section>
   )

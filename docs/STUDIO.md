@@ -6,13 +6,15 @@ Dal 29 dicembre 2026 ogni nuova scheda usa [ComponentDocumentation](../studio/Co
 
 1. Registra la scheda una volta in `componentGroups` di [Studio](../studio/Studio.tsx). Il catalogo fornisce nome, percorso e ordine. Scrivi una frase che spieghi quando usare il componente. Usa «Componenti» nella barra per tornare all’indice. Evita frecce di ritorno duplicate e rimandi ai Fondamenti nel corpo della scheda.
 2. Dopo il divisore, prepara almeno un esempio con identificatore stabile, titolo, eventuale frase di aiuto, demo interattiva e modulo TSX copiabile. Usa il componente ufficiale con i suoi token e gli stessi parametri nella demo e nel codice. Lascia i contatori di collaudo nello Studio.
-3. Il template separa i blocchi con la stessa linea sottile e lo stesso spazio su entrambi i lati. [ComponentExample](../studio/ComponentExample.tsx) gestisce «Mostra codice» chiuso all’ingresso, attivazione nativa da tastiera, copia e istruzioni in caso di rifiuto.
+3. Il template separa i blocchi con la stessa linea sottile e lo stesso spazio su entrambi i lati. [ComponentExample](../studio/ComponentExample.tsx) inserisce automaticamente «Mostra codice» in ogni esempio. Usa un [Collapse](../src/components/Collapse.tsx) Small a sezione singola, senza divisori, chiuso all’ingresso e indipendente dagli altri esempi. Il titolo dell’esempio descrive il pulsante. Invio e Spazio aprono e chiudono il pannello. [Code](../studio/Code.tsx) gestisce la copia e le istruzioni in caso di rifiuto.
 4. Usa titoli in italiano. Conserva il nome ufficiale del componente e le proprietà API. Concludi con **Buone pratiche**. Riassumi scelta semantica, uso, vincoli tecnici e accessibilità. Evita di ripetere le demo.
 5. Dopo l’ultimo divisore il template mostra le direzioni disponibili nell’ordine del catalogo, anche tra gruppi. Nessun ritorno circolare.
 
 Esporta un oggetto `ComponentGuide` e assegnalo a `guide` nel catalogo. Compila `description`, `examples` (con `id`, `title`, eventuale `description`, `demo` e `code`) e `practices` (coppie `label` e `text`). Aggiungi `comparison` per confrontare controlli simili. Button e [Link](../studio/LinkPage.tsx) usano solo le regole sintetiche. La ricerca trova Buone pratiche con l’ancora `guida`, riservata al template.
 
 La scheda fornisce solo dati e demo. Non ricreare titoli di pagina, spaziature, divisori, accordion, ricerca o navigazione. Limita il CSS locale alla disposizione dei campioni. Conserva gli identificatori pubblicati, il focus, gli effetti e il movimento ridotto.
+
+Seleziona il codice e chiudi il pannello con Spazio. Il velo di Nebbia deve sparire senza modificare la selezione nativa. Solo lo Studio indica a Nebbia i pannelli «Mostra codice» di cui osservare l’attributo `inert` durante una selezione. Verifica con `node scripts/check-code-selection.mjs <percorso-playwright>`.
 
 Verifica dopo la build con `node scripts/check-component-documentation.mjs <percorso-playwright>` per Button e `node scripts/check-component-pages.mjs <percorso-playwright>` per il catalogo. Per ogni migrazione verifica anche le demo, le ancore, l’apertura con Invio e Spazio, la copia esatta e negata, la compilazione degli esempi e i due temi a 1440, 390 e 320 px.
 
@@ -64,7 +66,7 @@ Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwrigh
 
 ## Collapse
 
-Apri `#componenti/collapse` tra Banner e Brace. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La guida sceglie `codeDisclosure: 'collapse'` per «Mostra codice» in ComponentExample. Le altre schede conservano la propria apertura. La ricerca comprende la pagina, i sei esempi e Buone pratiche.
+Apri `#componenti/collapse` tra Banner e Brace. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La ricerca comprende la pagina, i sei esempi e Buone pratiche.
 
 In Più sezioni aperte confronta le righe Medium con le sezioni singole in Dimensioni. Le linee delimitano solo il gruppo. «Mostra codice» mantiene la taglia Small nella cornice dell’esempio, senza linea aggiuntiva. Passa sul titolo da chiuso e da aperto per vedere l’anticipo della freccia nei due versi.
 
