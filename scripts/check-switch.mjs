@@ -173,6 +173,7 @@ async function check(width, height, surface) {
   assert.deepEqual(await values(), [['suoni', 'si']])
   assert.deepEqual(await appearance(managed), [3, 23, 3, 8, 2, true])
   await page.bringToFront()
+  if (!touch) await page.mouse.move(1, 1)
   await first.focus()
   await page.keyboard.press('Tab')
   assert.deepEqual(await normal.evaluate(el => {
@@ -184,6 +185,7 @@ async function check(width, height, surface) {
   assert.ok(await normal.isChecked())
   await finish(label(normal))
   const color = () => normal.evaluate(el => getComputedStyle(el).backgroundColor)
+  if (!touch) assert.equal(await label(normal).evaluate(el => el.matches(':hover')), false)
   const active = await color()
   const pose = node => node.evaluate(el => {
     const disk = el.nextElementSibling
@@ -241,6 +243,7 @@ async function check(width, height, surface) {
       translate: 'none', scale: '1', angle: '90deg' })
     await label(normal).hover()
     await finish(label(normal))
+    assert.ok(await label(normal).evaluate(el => el.matches(':hover')))
     assert.notEqual(await color(), active)
     const hover = await pose(normal)
     await page.mouse.down()
