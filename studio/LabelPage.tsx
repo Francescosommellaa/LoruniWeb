@@ -32,9 +32,7 @@ export const labelGuide: ComponentGuide = {
     { id: 'grafia', title: 'Grafia originale',
       description: 'La grafia di «pH» resta invariata. L’asterisco indica un campo obbligatorio.',
       ...sample(Grafia, grafia) },
-    { id: 'disabled', title: 'Campo disabilitato',
-      description: 'Prova entrambe le etichette. Solo la prima permette di modificare la guarnizione.',
-      ...sample(Disabilitato, disabilitato) },
+    { id: 'disabled', title: 'Campo disabilitato', ...sample(Disabilitato, disabilitato) },
   ],
   practices: [
     { label: 'Testo', text: 'Scegli un nome breve e preciso. Lascia nel campo un esempio del valore da inserire.' },

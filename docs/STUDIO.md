@@ -178,7 +178,7 @@ Apri `#componenti/banner`. Modifica titolo, descrizione, icona, taglia e azione.
 
 ## Label
 
-29 dicembre 2026 · In `#componenti/label`, tra Text Input e Number Input, la [scheda](../studio/LabelPage.tsx) usa il template di Button. Cerca include la pagina, Base, Con campo, Grafia originale, Campo disabilitato e Buone pratiche. Premi il nome del cocktail per scrivere, verifica la grafia di «pH» e confronta i due campi Guarnizione. Le prove restano locali.
+29 dicembre 2026 · In `#componenti/label`, tra Text Input e Number Input, la [scheda](../studio/LabelPage.tsx) usa il template di Button. Cerca include la pagina, Base, Con campo, Grafia originale, Campo disabilitato e Buone pratiche. Premi il nome del cocktail per scrivere e verifica la grafia di «pH». In Campo disabilitato mostra soltanto Guarnizione con valore Rosmarino, anche nel codice. Tab passa direttamente da «Mostra codice» di Grafia originale a quello del campo bloccato. Le prove restano locali.
 
 Dopo la build esegui `node scripts/check-label.mjs <percorso-playwright>` a 1440, 390 e 320 px sui due temi. Controlla associazione, tastiera, tocco emulato, contrasto, interruzione di Impulso Soft, colori forzati, codice copiabile e copia negata. Per lo Studio pubblicato aggiungi l’URL con la barra finale.
 

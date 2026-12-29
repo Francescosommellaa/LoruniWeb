@@ -331,6 +331,8 @@ Collega `htmlFor` all’`id` univoco di un controllo nativo. Senza destinazione 
 
 Su puntatore grossolano evita che tocchi ravvicinati selezionino il testo dell’etichetta associata e impediscano il focus. Conserva la selezione nativa nel campo, sul testo isolato e con puntatore preciso.
 
+29 dicembre 2026 · Per la sola scheda Label il titolare ha richiesto un unico campo in «Campo disabilitato». Usa Text Input con `disabled` nativo, `--disabled-label`, riempimento e valore di Field. Verifica le regole [Disabled](#disabled) rispetto al campo attivo precedente. Il confronto resta nella prova.
+
 ## Field e Text Input
 
 Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
