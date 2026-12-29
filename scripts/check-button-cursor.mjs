@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const server = process.argv[3] ? null : await preview({
+  root: 'studio', preview: { host: '127.0.0.1', port: 4382, strictPort: true }, logLevel: 'error',
+})
+const url = (process.argv[3] || 'http://127.0.0.1:4382/') + '#componenti/button'
+const browser = await chromium.launch({ channel: 'chrome' })
+const errors = []
+
+async function open(width) {
+  const page = await browser.newPage({ viewport: { width, height: 940 }, hasTouch: width < 700 })
+  page.on('pageerror', e => errors.push(e.message))
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
+  page.setDefaultTimeout(5000)
+  await page.goto(url)
+  await page.locator('.button-guide').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  await page.locator('.button-guide').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+  return page
+}
+
+const fallback = { hover: 'pointer', press: 'pointer', disabled: 'not-allowed', loading: 'progress' }
+
+async function settled(button, name) {
+  await button.page().waitForTimeout(200)
+  const cursor = await button.evaluate(el => {
+    const target = [...document.querySelectorAll(':hover')].at(-1)
+    if (!el.contains(target)) throw Error('Puntatore fuori dal pulsante')
+    return getComputedStyle(target).cursor
+  })
+  assert.match(cursor, new RegExp('^url\\("[^"]+/cursor-' + name + '-[\\w-]+\\.svg"\\) 12 12, ' + fallback[name] + '$'))
+}
+
+async function native(page) {
+  assert.equal(await page.locator('.button-guide [data-cursor]').count(), 0)
+  assert.ok(await page.locator('.example-frame button').evaluateAll(buttons =>
+    buttons.length > 0 && buttons.every(b => !getComputedStyle(b).cursor.includes('url('))))
+  assert.equal(await page.locator('.button-loading-text button').first().evaluate(b => getComputedStyle(b).cursor), 'progress')
+}
+
+try {
+  const page = await open(1440)
+  const frames = page.locator('.example-frame')
+  assert.equal(await frames.count(), 10)
+  assert.equal(await frames.locator('summary').evaluateAll(items => items.some(el => el.closest('[data-cursor]'))), false)
+  const sample = page.locator('.button-loading-text button').first()
+  await sample.hover()
+  await settled(sample, 'loading')
+  const icon = await sample.evaluate(b => getComputedStyle(b).cursor.split('"')[1])
+  const image = await page.request.get(icon)
+  assert.equal(image.status(), 200)
+  const svg = await image.text()
+  assert.match(svg, /width="24" height="24" viewBox="4 4 24 24"/)
+  assert.match(svg, /<path id="mark"/)
+  for (const frame of await frames.all()) {
+    const buttons = frame.locator('button')
+    assert.ok(await buttons.evaluateAll(items => items.length && items.every(el => {
+      const expected = el.ariaBusy === 'true' ? 'loading' : el.disabled ? 'disabled' : 'hover'
+      return getComputedStyle(el).cursor.includes('/cursor-' + expected + '-')
+    })))
+    const button = buttons.first()
+    await button.hover()
+    const name = await button.evaluate(el => el.ariaBusy === 'true' ? 'loading' : el.disabled ? 'disabled' : 'hover')
+    await settled(button, name)
+  }
+  for (const surface of ['Chiaro', 'Scuro']) {
+    await page.getByRole('radio', { name: surface }).check()
+    for (const name of ['loading', 'disabled']) {
+      const group = page.locator('.button-states [data-sample=' + name + ']')
+      assert.equal(await group.count(), 4)
+      for (const button of await group.all()) {
+        await button.hover()
+        await settled(button, name)
+      }
+    }
+  }
+  const action = page.locator('.button-load button').first()
+  await action.hover()
+  await settled(action, 'hover')
+  await page.mouse.down()
+  await settled(action, 'press')
+  await page.mouse.up()
+  await page.locator('.button-load button[aria-busy=true]').waitFor()
+  await settled(action, 'loading')
+  await page.locator('.button-load button[aria-busy=true]').waitFor({ state: 'detached' })
+  await settled(action, 'hover')
+  assert.match(await page.locator('.button-load output').innerText(), /· 1$/)
+  await sample.hover()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('.button-guide [data-cursor]').first().waitFor({ state: 'detached' })
+  await native(page)
+  await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'active' })
+  await native(page)
+  await page.emulateMedia({ forcedColors: 'none' })
+  await page.locator('.button-loading-text button').first().hover()
+  await settled(sample, 'loading')
+  for (const width of [390, 320]) {
+    const mobile = await open(width)
+    await native(mobile)
+    await mobile.locator('.button-load button').first().tap()
+    await mobile.locator('.button-load button[aria-busy=true]').waitFor()
+    await native(mobile)
+    await mobile.close()
+  }
+  assert.deepEqual(errors, [])
+  console.log('Button Cursor PASS · 10 anteprime, Chiaro/Scuro, mouse fermo, fallback e touch emulato')
+} finally {
+  await browser.close()
+  await server?.close()
+}

@@ -7,11 +7,11 @@ const files = root => readdirSync(root, { recursive: true, withFileTypes: true }
   .filter(entry => entry.isFile()).map(entry => join(entry.parentPath, entry.name))
 
 function checkCursors(root) {
-  const cursors = new Set(['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled'])
+  const cursors = new Set(['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled', 'loading'])
   for (const file of files(root)) {
     const path = file.replaceAll('\\', '/').slice(root.length + 1)
-    if (!/cursor-(rest|hover|press|text|image|card|link|drag|disabled)-/.test(path)) continue
-    const cursor = /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled)-[\w-]+\.svg$/.exec(path)
+    if (!/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading)-/.test(path) && !/^assets\/cursor-.*\.svg$/.test(path)) continue
+    const cursor = /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading)-[\w-]+\.svg$/.exec(path)
     assert.ok(cursor, path)
     assert.ok(cursors.delete(cursor[1]), 'Stato Cursor duplicato')
     assert.ok(readFileSync(file).equals(readFileSync('src/components/cursor/cursor-' + cursor[1] + '.svg')), path)
@@ -35,7 +35,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   for (const file of files('dist-studio')) {
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
     if (/^assets\/cursor-.*\.svg$/.test(path)) {
-      assert.match(path, /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled)-[\w-]+\.svg$/)
+      assert.match(path, /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading)-[\w-]+\.svg$/)
       continue
     }
     assert.match(path, /^(index\.html|_headers|assets\/[\w.-]+\.(js|css)|fonts\/[\w.-]+\.(css|txt|ttf)|brand\/[\w-]+\.svg|favicon(?:-dark)?\.ico|design-system\.css)$/)
