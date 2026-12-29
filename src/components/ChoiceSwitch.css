@@ -63,10 +63,7 @@
 .choice-switch .switch-track label[aria-disabled] svg {
   transition: none;
   mix-blend-mode: normal;
-  color: color-mix(in srgb, var(--disabled-label) 80%, var(--colori-semantici-brand-dominant));
-}
-.choice-switch [data-surface="dark"]:not([aria-disabled]) label[aria-disabled] input:not(:checked) + svg {
-  color: var(--disabled-label);
+  color: var(--link-disabled);
 }
 .choice-switch .switch-track[aria-disabled] {
   background: var(--disabled-track);

@@ -14,8 +14,7 @@
 
 .loruni-switch {
   --switch-hover-angle: 18deg;
-  --switch-light: color-mix(in srgb, var(--colori-semantici-ui-surface-subtle) 90%, var(--colori-semantici-brand-dominant));
-  --choice-fill: var(--switch-light);
+  --choice-fill: var(--colori-semantici-ui-surface-default);
   --choice-ink: var(--colori-semantici-brand-dominant);
   --choice-easing: var(--elastic-easing);
   --choice-width: calc(var(--area) + var(--dimensions-spacing-4));
@@ -27,7 +26,7 @@
 }
 .loruni-switch .loruni-field[data-surface="dark"] {
   --choice-fill: var(--colori-semantici-brand-dominant);
-  --choice-ink: var(--switch-light);
+  --choice-ink: color-mix(in srgb, var(--colori-semantici-ui-surface-subtle) 90%, var(--colori-semantici-brand-dominant));
   --switch-hover-mix: var(--choice-fill);
 }
 .loruni-switch[data-size="compact"] { --side: var(--dimensions-icon-m); }

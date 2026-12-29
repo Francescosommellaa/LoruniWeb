@@ -17,6 +17,24 @@ const comparisons = {
   switch: 2, slider: 1, 'range-slider': 2, 'file-upload': 3,
 }
 
+// The available icon uses difference blending in dark mode. Sample the painted stroke.
+async function switchIconInk(icon, background) {
+  await icon.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const png = await icon.screenshot()
+  return icon.evaluate(async (_, { bytes, background }) => {
+    const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }))
+    const { width, height } = bitmap
+    const ctx = new OffscreenCanvas(width, height).getContext('2d')
+    ctx.drawImage(bitmap, 0, 0)
+    const { data } = ctx.getImageData(0, 0, width, height)
+    let stroke = 0
+    for (let i = 4; i < data.length; i += 4) {
+      if (Math.abs(data[i] - background) > Math.abs(data[stroke] - background)) stroke = i
+    }
+    return [...data.slice(stroke, stroke + 3)]
+  }, { bytes: [...png], background: background[0] })
+}
+
 async function compare(page, route, touch, palette, withIcon = false) {
   const selector = 'input:not([type=hidden], [type=file]), textarea, .select-trigger, .loruni-button'
   for (const theme of ['light', 'dark']) {
@@ -183,14 +201,27 @@ async function check(width, height) {
     const partial = page.locator('.switch-guide [data-example=disabled]').getByRole('radiogroup')
     const blocked = partial.locator('input:disabled + svg')
     const available = partial.locator('input:enabled:not(:checked) + svg')
+    const example = page.locator('.switch-guide [aria-labelledby="componenti/switch/tema"]').getByRole('radiogroup')
+    const sun = example.getByRole('radio', { name: 'Chiaro', exact: true })
+    assert.ok(await sun.isEnabled() && !await sun.isChecked())
     const muted = await paint(blocked)
-    assert.ok(ratio(muted.ink, muted.fill) >= 4.5, 'Switch · icona bloccata')
-    assert.notDeepEqual(muted.ink, (await paint(available)).ink)
-    assert.deepEqual(muted.fill, (await paint(available)).fill)
     const pale = [216, 216, 217]
     const deep = [29, 29, 33]
-    if (surface === 'chiaro') assert.deepEqual(muted.ink, [93, 93, 95])
-    assert.deepEqual(muted.fill, surface === 'chiaro' ? pale : deep)
+    const paper = (await paint(page.locator('body'))).fill
+    const activeInk = await switchIconInk(sun.locator('+ svg'), paper)
+    const blockedInk = await switchIconInk(blocked, paper)
+    const contrast = ratio(activeInk, blockedInk)
+    console.log(width, 'Switch · sole', surface, activeInk, blockedInk, contrast.toFixed(2))
+    assert.deepEqual(muted.ink, surface === 'chiaro' ? [189, 189, 190] : [69, 69, 72])
+    assert.deepEqual(blockedInk, muted.ink)
+    assert.ok(contrast >= 3, 'Switch · icona disponibile e bloccata')
+    assert.notDeepEqual(muted.ink, (await paint(available)).ink)
+    assert.deepEqual(muted.fill, (await paint(available)).fill)
+    assert.deepEqual(paper, surface === 'chiaro' ? [250, 250, 250] : deep)
+    assert.deepEqual(muted.fill, paper)
+    for (const group of [page.locator('header').getByRole('radiogroup'), example, partial]) {
+      assert.deepEqual((await paint(group)).fill, paper, 'Switch · fondo delle tre scelte')
+    }
     const reference = surface === 'chiaro'
       ? { ...tracks.chiaro, fill: [169, 169, 171], disk: [59, 59, 62] }
       : tracks.scuro
@@ -212,7 +243,8 @@ async function check(width, height) {
       const state = await sample()
       const enabled = toggle('available', name)
       const normal = (await paint(enabled)).fill
-      assert.deepEqual(normal, await enabled.isChecked() === (surface === 'scuro') ? pale : deep)
+      const on = surface === 'scuro' ? pale : deep
+      assert.deepEqual(normal, await enabled.isChecked() ? on : paper)
       const background = ratio(state.fill, normal)
       const mark = ratio(state.disk, state.line)
       console.log(width, name, surface, 'fondo', background.toFixed(2), 'tratto', mark.toFixed(2))
