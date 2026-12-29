@@ -34,7 +34,7 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 
 ## Testata e ingrandimento del testo
 
-29 dicembre 2026 · La testata usa la larghezza disponibile in rapporto al carattere radice. Quando manca spazio, Cerca mantiene la lente e il nome accessibile, la navigazione passa sotto i comandi e, alle misure più strette, dispone le tre voci in verticale. La linea segue la sezione corrente anche al cambio di direzione. La ricerca deve portare il focus al titolo senza coprirlo.
+29 dicembre 2026 · La testata usa la larghezza disponibile in rapporto al carattere radice. Quando manca spazio, la navigazione passa sotto i comandi e, alle misure più strette, dispone le tre voci in verticale. La linea segue la sezione corrente anche al cambio di direzione. La ricerca deve portare il focus al titolo senza coprirlo.
 
 Dopo la build esegui `node scripts/check-studio-header.mjs <percorso-playwright>`. Su Button e Choicebox verifica l’ingrandimento del solo testo dal 100% al 200% e il ritorno, entrambi i temi, l’apertura del menu, la ricerca, la navigazione e il selettore del tema. Aggiungi l’URL dello Studio con la barra finale per la verifica pubblica. Usa anche `check-section-nav.mjs` per il ridimensionamento durante il movimento e `check-studio-reload.mjs` per scorrimento e ricarica.
 
@@ -46,7 +46,7 @@ Dopo la build esegui `node scripts/check-studio-brace.mjs <percorso-playwright>`
 
 Con puntatore, a 390 × 150 trascina a fondo la barra del menu Studio, di Cerca e di Cerca un cocktail in Action Button. Ripeti per Cerca a 390 × 420. A 390 × 844 trascina a destra il codice del primo esempio di Button. La presa si allarga da 3 a 6 px mantenendo fermi i contenuti. Dopo il rilascio attendi `scrollend` e verifica che resti al massimo 1 px da percorrere. In colori forzati lascia la barra al sistema.
 
-Verifica la lente anche quando la larghezza nasconde l’etichetta. Dopo la build esegui `node scripts/check-action-integrations.mjs <percorso-playwright>` per provare apertura, cancellazione e ritorno del focus, i due comandi di Split Button in Solo icona e i pulsanti dei campi modificabili di data e ora. Controlla entrambe le superfici.
+30 dicembre 2026 · A ogni larghezza verifica che l’Action Button Ghost mostri solo la lente, senza fondo a riposo, etichetta visibile o tasti accanto. Dopo la build esegui `node scripts/check-action-integrations.mjs <percorso-playwright>` per provare apertura, cancellazione e ritorno del focus, i due comandi di Split Button in Solo icona e i pulsanti dei campi modificabili di data e ora. Controlla entrambe le superfici.
 
 29 dicembre 2026 · Se il campo contiene testo, la X di Action Button sostituisce il comando nativo. «Cancella ricerca» svuota il campo, gli restituisce il focus e mostra di nuovo tutti i risultati dall’inizio. Il pannello resta aperto. Verifica anche il caso senza risultati, Tab e Invio con `node scripts/check-action-search.mjs <percorso-playwright>`.
 
@@ -126,7 +126,7 @@ Tra Dimensioni e Riferimento della richiesta, confronta Card e Card con azione. 
 
 Dopo la build esegui `node scripts/check-tooltip.mjs <percorso-playwright>` e `node scripts/check-tooltip-space.mjs <percorso-playwright>` sui due temi a 1440, 768, 390 e 320 px. Passa dal controllo al testo, premi Esc e verifica il focus. Su touch il primo tocco attiva anche il comando. Tocca di nuovo o all’esterno per chiudere. La seconda prova verifica anche il ripiego sopra un gruppo di pulsanti.
 
-Lo Studio attiva [ControlHint](../src/components/ControlHint.tsx) nei componenti condivisi. Il suggerimento usa il nome del comando o il testo del precedente `title`. Anche Cerca lo mostra quando resta visibile la sola icona. I comandi Disabled restano inattivi. La landing conserva i propri attributi nativi.
+Lo Studio attiva [ControlHint](../src/components/ControlHint.tsx) nei componenti condivisi. Il suggerimento usa il nome del comando o il testo del precedente `title`. La lente mostra «Cerca» anche su desktop. I comandi Disabled restano inattivi. La landing conserva i propri attributi nativi.
 
 Esegui `node scripts/check-studio-tooltips.mjs <percorso-playwright>` alle stesse larghezze e nei due temi. Controlla il passaggio da Mostra password a Nascondi password, i quattro comandi Disabled di Action Button e il ritorno del focus alla chiusura di Cerca. Verifica anche i sei punti isolati in Status Dot, ciascuno con il nome del proprio stato e senza `title`.
 

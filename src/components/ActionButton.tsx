@@ -17,7 +17,7 @@ type CopyResult = 'copied' | 'manual' | undefined
 type Disclosure = { 'aria-controls': string, expanded: boolean, onExpandedChange: (open: boolean) => void }
 type Dialog = Disclosure & { action: 'dialog', icon: ReactElement }
 type Action =
-  | Dialog
+  | (Dialog & Pick<ButtonProps, 'className' | 'aria-keyshortcuts'>)
   | { action: 'command', icon: ReactElement, onAction: () => void }
   | { action: 'dots', items: readonly Command[] }
   | { action: 'back-to-top', atBottom?: boolean, background?: 'light' | 'dark', onReturn: () => void, className?: string }
@@ -252,6 +252,7 @@ function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
   const controls = 'aria-controls' in props && (action !== 'dialog' || expanded) ? props['aria-controls'] : undefined
   const confirmed = action === 'copy' && result === 'copied'
   const top = props.action === 'back-to-top' ? props : undefined
+  const className = 'className' in props ? props.className : undefined
 
   useEffect(() => {
     if (!result) return
@@ -295,10 +296,11 @@ function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
 
   return <>
     <ButtonBody input={{
-      className: top ? ['action-button back-to-top', top.className].filter(Boolean).join(' ') : 'action-button action-' + action,
+      className: ['action-button', top ? 'back-to-top' : 'action-' + action, className].filter(Boolean).join(' '),
       ...(top && { 'data-bottom': top.atBottom !== false || undefined }),
       icon: 'icon' in props ? props.icon : <Glyph action={props.action} />, iconPosition: 'only',
       'aria-haspopup': action === 'dialog' ? 'dialog' : undefined,
+      'aria-keyshortcuts': action === 'dialog' ? props['aria-keyshortcuts'] : undefined,
       'aria-label': label, 'aria-controls': controls, 'aria-expanded': expanded,
       'aria-disabled': props['aria-disabled'], 'aria-describedby': props['aria-describedby'],
       size: size ?? (top ? 'large' : 'medium'),

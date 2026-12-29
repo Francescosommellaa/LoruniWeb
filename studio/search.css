@@ -1,11 +1,11 @@
-.search-trigger, .search-bar, .search-bar button {
+.search-bar, .search-bar button {
   display: flex;
   gap: var(--dimensions-spacing-8);
   align-items: center;
   font: var(--font-ui-label-m);
   color: inherit;
 }
-.search-trigger, .search-bar button {
+.search-bar button {
   min-height: var(--dimensions-control-height-touch);
   min-width: var(--dimensions-control-height-touch);
   justify-content: center;
@@ -15,8 +15,7 @@
   background: transparent;
   cursor: pointer;
 }
-.search-trigger { padding-inline: var(--dimensions-spacing-12); }
-.search-trigger:hover, .search-bar button:enabled:hover { background: var(--veil); }
+.search-bar button:enabled:hover { background: var(--veil); }
 .identity kbd {
   padding: var(--dimensions-spacing-2) var(--dimensions-spacing-4);
   border: var(--rule);
@@ -112,9 +111,6 @@
   .search-field .text-input-clear:disabled { transition: opacity 145ms ease-in-out, visibility 0s 145ms; }
   .studio-search[open] { animation: search-enter 210ms ease-in-out; }
   @keyframes search-enter { from { opacity: 0; transform: translateY(-8px); } }
-}
-@container studio (width <= 62rem) {
-  .search-trigger :is(span, kbd) { display: none; }
 }
 @container studio (width <= 52rem) {
   header .identity { gap: var(--dimensions-spacing-4); }
