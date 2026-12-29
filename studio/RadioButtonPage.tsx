@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { RadioButton, RadioGroup } from '../src/components/RadioButton'
 import { Cursor } from '../src/components/cursor/Cursor'
-import { DisabledComparison } from './DisabledComparison'
+import { DisabledExample, type ExampleProps } from './DisabledExample'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -55,6 +55,13 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
   </section>
 }
 
+export function RadioButtonSample(props: ExampleProps) {
+  return <RadioGroup {...props} label="Servizio" defaultValue="tavolo">
+    <RadioButton value="tavolo" label="Al tavolo" />
+    <RadioButton value="banco" label="Al banco" />
+  </RadioGroup>
+}
+
 export function RadioButtonPage() {
   const surface = useSurface()
   return <article className="components input-page">
@@ -64,12 +71,7 @@ export function RadioButtonPage() {
     <Cursor enabled className="input-study">
       <Examples surface={surface} />
     </Cursor>
-    <DisabledComparison>
-      {props => <RadioGroup {...props} label="Servizio" defaultValue="tavolo">
-        <RadioButton value="tavolo" label="Al tavolo" />
-        <RadioButton value="banco" label="Al banco" />
-      </RadioGroup>}
-    </DisabledComparison>
+    <DisabledExample sample={RadioButtonSample} />
     <h2>Prova la selezione</h2>
     <p>Usa Tab per entrare nel gruppo e le frecce per cambiare scelta. Spazio seleziona la voce con il focus. Premi di nuovo sulla stessa voce e la selezione rimane.</p>
     <p>In Ghiaccio premi Verifica a gruppo vuoto. Seleziona Cubetti e premi ↓ per saltare Tritato. Verifica mostra il valore del modulo, Ripristina lo svuota. La prova rimane sul dispositivo.</p>

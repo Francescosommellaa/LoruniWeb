@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Button } from '../src/components/Button'
 import { RangeSlider, type RangeValue } from '../src/components/RangeSlider'
 import { Cursor } from '../src/components/cursor/Cursor'
-import { DisabledComparison } from './DisabledComparison'
+import { DisabledExample, type ExampleProps } from './DisabledExample'
 import { ComponentsLink } from './ComponentsLink'
 import './text-input-page.css'
 import './select-page.css'
@@ -66,6 +66,10 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
   </section>
 }
 
+export function RangeSliderSample(props: ExampleProps) {
+  return <RangeSlider {...props} label="Intervallo" defaultValue={initial} formatValue={percent} />
+}
+
 export function RangeSliderPage() {
   const surface = useSurface()
   return <article className="components input-page">
@@ -75,9 +79,7 @@ export function RangeSliderPage() {
     <Cursor enabled className="input-study">
       <Examples surface={surface} />
     </Cursor>
-    <DisabledComparison>
-      {props => <RangeSlider {...props} label="Intervallo" defaultValue={initial} formatValue={percent} />}
-    </DisabledComparison>
+    <DisabledExample sample={RangeSliderSample} />
     <h2>Prova i due cursori</h2>
     <p>Con Tab raggiungi prima il minimo e poi il massimo. Le frecce spostano il cursore attivo di un passo. Home ed End lo portano agli estremi della corsa disponibile. I due cursori possono incontrarsi e mantengono lo stesso ordine.</p>
     <p>In Intensità confronta la coppia a lato con l’ultima conferma. In Temperatura scegli un intervallo a cavallo dello zero. Verifica mostra i valori del modulo e Ripristina riporta le regolazioni ai valori iniziali. La prova rimane sul dispositivo.</p>
