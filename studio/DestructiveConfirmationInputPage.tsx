@@ -35,7 +35,7 @@ export const confirmationInputGuide: ComponentGuide = {
     },
     {
       id: 'disabled', title: 'Disabilitato',
-      description: 'Completa il primo nome. Il secondo campo conserva il testo, ma resta escluso dalla modifica e dal percorso di Tab.',
+      description: 'Il campo conserva il testo già digitato. Non puoi modificarlo e il tasto Tab lo salta.',
       ...sample(Disabilitato, disabilitato),
     },
   ],

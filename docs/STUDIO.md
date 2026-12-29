@@ -225,7 +225,7 @@ Esegui `node --test scripts/number-input.test.mjs`, poi `pnpm studio:deploy` e `
 
 ## Destructive Confirmation Input
 
-29 dicembre 2026 · Apri la [scheda](../studio/DestructiveConfirmationInputPage.tsx) in `#componenti/destructive-confirmation-input` dopo Textarea. Il template di Button comprende i casi base e con errore di [Geist](https://vercel.com/geist/destructive-confirmation-input), la coppia disponibile e disabilitata e Buone pratiche. Prova Luna-07 con Invio o con il pulsante, correggi la maiuscola in Tramonto e confronta i due campi Alba. La conferma è locale e ripetibile.
+29 dicembre 2026 · Apri la [scheda](../studio/DestructiveConfirmationInputPage.tsx) in `#componenti/destructive-confirmation-input` dopo Textarea. Il template di Button comprende i casi base e con errore di [Geist](https://vercel.com/geist/destructive-confirmation-input), Disabilitato e Buone pratiche. Prova Luna-07 con Invio o con il pulsante, correggi la maiuscola in Tramonto e verifica che Alba conservi il testo già digitato. La conferma è locale e ripetibile. Il confronto con un campo identico disponibile resta nella [prova isolata](../scripts/disabled-reference.tsx).
 
 Dopo la build esegui `node scripts/check-destructive-confirmation-input.mjs <percorso-playwright>` e `node scripts/check-destructive-action-modal.mjs <percorso-playwright>` nei due temi a 1440, 390 e 320 px. Controlla il testo esatto, il focus, gli errori, la disabilitazione, il movimento ridotto e il codice copiabile. Entrambi accettano l’URL dello Studio come ultimo argomento.
 
