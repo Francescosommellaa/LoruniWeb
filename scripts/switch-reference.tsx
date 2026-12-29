@@ -1,8 +1,10 @@
+import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
-import { Button } from '../../src/components/Button'
-import { Switch } from '../../src/components/Switch'
+import { AlignCenter, AlignLeft, AlignRight } from 'lucide-react'
+import { Button } from '../src/components/Button'
+import { Switch } from '../src/components/Switch'
 
-export function Esempio({ surface }: { surface: 'light' | 'dark' }) {
+export function Preferences({ surface }: { surface: 'light' | 'dark' }) {
   const [alerts, setAlerts] = useState(false)
   const [result, setResult] = useState('')
 
@@ -30,3 +32,20 @@ export function Esempio({ surface }: { surface: 'light' | 'dark' }) {
     </form>
   )
 }
+
+const options = [
+  { value: 'left', label: 'Sinistra', Icon: AlignLeft, disabled: true },
+  { value: 'center', label: 'Centro', Icon: AlignCenter },
+  { value: 'right', label: 'Destra', Icon: AlignRight, disabled: true },
+] as const
+
+const surface = document.documentElement.dataset.surface === 'dark' ? 'dark' : 'light'
+createRoot(document.getElementById('root')!).render(
+  <section className="switch-stack" aria-label={surface === 'dark' ? 'Fondo scuro' : 'Fondo chiaro'}>
+    <Preferences surface={surface} />
+    {[false, true].map(disabled =>
+      <Switch key={String(disabled)} options={options} surface={surface} disabled={disabled}
+        aria-label={disabled ? 'Blocco completo' : 'Due bloccate'} value="center"
+        onValueChange={() => { throw Error('Scelta bloccata') }} />)}
+  </section>,
+)

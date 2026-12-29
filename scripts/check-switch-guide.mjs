@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url)
 const { chromium } = require(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4596, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['base', 'tema', 'dimensioni', 'etichetta', 'disabled', 'preferenze']
+const ids = ['base', 'tema', 'dimensioni', 'etichetta', 'disabled']
 
 function compile(sources) {
   const files = []
@@ -52,6 +52,43 @@ async function check(width, height) {
   const hit = el => touch ? el.tap() : el.click()
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
+    assert.equal(await guide.locator('form, h3').count(), 0)
+    const disabled = blocks.nth(4)
+    assert.equal(await disabled.getByRole('switch').count(), 2)
+    assert.equal(await disabled.getByRole('switch', { disabled: true }).count(), 2)
+    const partial = disabled.getByRole('radiogroup')
+    assert.equal(await partial.count(), 1)
+    const choices = partial.getByRole('radio')
+    assert.deepEqual(await choices.evaluateAll(nodes => nodes.map(n => [n.disabled, n.checked])),
+      [[false, true], [true, false], [false, false]])
+    await partial.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const blocked = await choices.nth(1).boundingBox()
+    const x = blocked.x + blocked.width / 2
+    const y = blocked.y + blocked.height / 2
+    if (touch) await page.touchscreen.tap(x, y)
+    else await page.mouse.click(x, y)
+    assert.ok(await choices.first().isChecked())
+    assert.equal(await partial.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
+    await choices.first().press('ArrowRight')
+    assert.ok(await choices.last().isChecked())
+    await choices.last().press('ArrowLeft')
+    assert.ok(await choices.first().isChecked())
+    await hit(choices.last())
+    assert.ok(await choices.last().isChecked())
+    await hit(choices.first())
+    assert.ok(await choices.first().isChecked())
+    const sizes = blocks.nth(2)
+    assert.equal(await sizes.getByRole('switch').count(), 8)
+    for (const name of ['Compact', 'Default', 'Touch', 'Large']) {
+      for (const suffix of ['', ', inizialmente On']) {
+        const input = sizes.getByRole('switch', { name: name + suffix, exact: true })
+        assert.ok(await input.isVisible())
+        assert.ok(await input.evaluate(el => {
+          const caption = el.labels[0].lastElementChild
+          return caption.offsetWidth <= 1 && caption.offsetHeight <= 1 && getComputedStyle(caption).clipPath !== 'none'
+        }), name)
+      }
+    }
     const header = page.locator('header input[type=radio]:checked')
     const before = await page.evaluate(() => Object.entries(localStorage))
     const sample = blocks.nth(1).getByRole('radiogroup', { name: 'Tema' })
@@ -111,7 +148,7 @@ async function check(width, height) {
   await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
   assert.deepEqual(errors, [])
   await page.close()
-  console.log(width, 'px · Switch, 6 esempi, temi, movimento e codice OK')
+  console.log(width, 'px · Switch, 5 esempi, temi, movimento e codice OK')
 }
 
 try {

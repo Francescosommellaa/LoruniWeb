@@ -1,18 +1,27 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { ChoiceSwitch, type ChoiceSwitchProps } from './ChoiceSwitch'
 import { Field } from './Field'
 import { rebound } from './elastic-choice'
 import { snapSwitch, stillMoving } from './switch-motion'
 import { useNativeToggle, type NativeToggleProps } from './useNativeToggle'
 import './Switch.css'
 
-export type SwitchProps = Omit<NativeToggleProps, 'aria-busy'> & {
-  labelPosition?: 'start' | 'end'
+type BinarySwitchProps = Omit<NativeToggleProps, 'aria-busy' | 'label'> & (
+  | { label?: never, 'aria-label': string, labelPosition?: never }
+  | { label: string, labelPosition?: 'start' | 'end' }
+)
+
+export type SwitchProps<T extends string = string> = BinarySwitchProps | ChoiceSwitchProps<T>
+
+export function Switch<T extends string>(props: SwitchProps<T>) {
+  return 'options' in props ? <ChoiceSwitch {...props} /> : <BinarySwitch {...props} />
 }
 
-export function Switch({
-  label, labelPosition = 'end', size = 'default', id, surface, description, required, disabled,
-  onChange, onCheckedChange, 'aria-describedby': describedBy, ...props
-}: SwitchProps) {
+function BinarySwitch(options: BinarySwitchProps) {
+  const {
+    label, labelPosition = 'end', size = 'default', id, surface, description, required, disabled,
+    onChange, onCheckedChange, 'aria-describedby': describedBy, ...props
+  } = options
   const input = useRef<HTMLInputElement>(null)
   const { native, selected, update } = useNativeToggle(input, props)
   const thumb = useRef<HTMLSpanElement>(null)
@@ -39,7 +48,7 @@ export function Switch({
     previous.current = selected
   }, [input, selected, disabled])
 
-  return <div className="loruni-switch elastic-choice" data-size={size} data-label-position={labelPosition}
+  return <div className="loruni-switch elastic-choice" data-size={size} data-label-position={label === undefined ? 'none' : labelPosition}
     onPointerEnter={event => {
       if (event.pointerType !== 'mouse' || event.buttons || input.current!.matches(':disabled')) return
       const motion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)')
@@ -64,7 +73,7 @@ export function Switch({
       }
     }}
     onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
-    <Field inline id={id} label={label} surface={surface} required={required} disabled={disabled}
+    <Field inline id={id} label={label ?? ''} surface={surface} required={required} disabled={disabled}
       helperText={description} aria-describedby={describedBy}>
       {control => <span className="switch-track elastic-frame" data-anticipate={hover ? '' : undefined}>
         <input {...props} {...control} {...native} type="checkbox" role="switch" onChange={event => {

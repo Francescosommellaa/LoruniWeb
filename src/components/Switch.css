@@ -14,11 +14,21 @@
 
 .loruni-switch {
   --switch-hover-angle: 18deg;
-  --choice-fill: var(--colori-semantici-ui-surface-subtle);
+  --switch-light: color-mix(in srgb, var(--colori-semantici-ui-surface-subtle) 90%, var(--colori-semantici-brand-dominant));
+  --choice-fill: var(--switch-light);
   --choice-ink: var(--colori-semantici-brand-dominant);
   --choice-easing: var(--elastic-easing);
   --choice-width: calc(var(--area) + var(--dimensions-spacing-4));
   --switch-inset: calc(var(--dimensions-spacing-2) + var(--dimensions-border-default));
+}
+.loruni-switch [data-surface="light"] {
+  --disabled-track: color-mix(in srgb, var(--colori-base-neutral-400) 51%, var(--colori-base-neutral-500));
+  --disabled-mark: color-mix(in srgb, var(--colori-base-neutral-800) 75%, var(--colori-base-neutral-950));
+}
+.loruni-switch .loruni-field[data-surface="dark"] {
+  --choice-fill: var(--colori-semantici-brand-dominant);
+  --choice-ink: var(--switch-light);
+  --switch-hover-mix: var(--choice-fill);
 }
 .loruni-switch[data-size="compact"] { --side: var(--dimensions-icon-m); }
 .loruni-switch[data-size="default"] { --side: var(--dimensions-icon-l); }
@@ -30,6 +40,17 @@
   --side: var(--dimensions-icon-xl);
   --choice-width: var(--area);
   --switch-inset: var(--dimensions-spacing-4);
+}
+.loruni-switch[data-label-position="none"] .field-label {
+  width: var(--choice-width);
+  grid-template-columns: var(--choice-width);
+}
+.loruni-switch[data-label-position="none"] .field-label > span:last-child {
+  position: absolute;
+  clip-path: inset(50%);
+  width: var(--dimensions-border-default);
+  height: var(--dimensions-border-default);
+  overflow: hidden;
 }
 .loruni-switch[data-label-position="start"] .field-label {
   grid-template-columns: minmax(0, 1fr) var(--choice-width);
@@ -54,12 +75,12 @@
   background: var(--choice-ink);
   border-color: var(--choice-ink);
 }
-.loruni-switch [data-surface="dark"] input:enabled:checked {
+.loruni-switch .loruni-field[data-surface="dark"] input:enabled:not(:checked) {
   border-color: var(--colori-semantici-ui-border-control);
 }
 @media (hover: hover) {
   .loruni-switch .field-label:hover input:enabled:checked {
-    background: color-mix(in srgb, var(--choice-ink) 90%, var(--colori-semantici-ui-text-inverse));
+    background: color-mix(in srgb, var(--choice-ink) 90%, var(--switch-hover-mix, var(--colori-semantici-ui-text-inverse)));
   }
 }
 .switch-track .switch-thumb {
@@ -83,9 +104,9 @@
   background: var(--colori-semantici-ui-border-control);
   rotate: calc(90deg * var(--switch-position) + var(--switch-anticipation));
 }
-.switch-track input:checked + .switch-thumb > span { background: var(--choice-ink); }
+.switch-track input:checked + .switch-thumb > span { background: var(--colori-semantici-brand-dominant); }
 @media (forced-colors: none) {
-  .loruni-switch .switch-track input:disabled {
+  .loruni-switch .switch-track > input:disabled {
     background: var(--disabled-track);
     border-color: var(--disabled-track);
   }

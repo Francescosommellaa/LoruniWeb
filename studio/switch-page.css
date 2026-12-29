@@ -1,37 +1,23 @@
-.switch-preview, .switch-guide .disabled-comparison { padding: var(--gap); }
+.switch-preview { padding: var(--gap); }
 .switch-stack {
   display: grid;
   gap: var(--dimensions-spacing-8);
   max-width: 26rem;
 }
-.switch-theme, .switch-guide output {
+.switch-guide output {
   display: flex;
   align-items: center;
   gap: var(--dimensions-spacing-8);
-}
-.switch-theme { gap: var(--dimensions-spacing-16); }
-.switch-guide output {
   min-height: 1lh;
   font: var(--font-ui-label-m);
 }
-.switch-guide .disabled-pair { padding: 0; border: 0; }
 .switch-sizes {
   --column: var(--dimensions-control-height-large);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--column);
+  grid-template-columns: repeat(2, var(--column));
   gap: var(--dimensions-spacing-16);
 }
-.switch-sizes .loruni-switch[data-label-position] .field-label {
-  grid-template-columns: minmax(0, 1fr) var(--column);
-}
-.switch-sizes .switch-track { justify-self: center; }
-.switch-sizes > :last-child .loruni-switch[data-label-position] .field-label {
-  grid-template-columns: var(--column);
-}
-.switch-sizes > :last-child .field-label > span:last-child {
-  position: absolute;
-  clip-path: inset(50%);
-  width: var(--dimensions-border-default);
-  height: var(--dimensions-border-default);
-  overflow: hidden;
+.switch-sizes > [role="group"] {
+  display: grid;
+  justify-items: center;
 }

@@ -82,7 +82,7 @@ Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabl
 
 La corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms raggiungono il picco al 58% del tempo e rientrano insieme con ease-in-out. Al picco il cursore si espande al 111%. Limita la corsa oltre il punto di arrivo allo spazio rimasto tra il cerchio ingrandito e il bordo interno della capsula. Alla rapida inversione riparti dalla posizione visibile e proporziona il superamento alla corsa rimasta. Etichetta e descrizione restano ferme. Con movimento ridotto mostra subito posizione e orientamento finali anche cambiando preferenza durante lo scatto. Nessun replay al ripristino.
 
-29 dicembre 2026 · Nel selettore del tema usa lo stesso Scatto su tre centri equidistanti. Il disco percorre uno o due intervalli in 340 ms. Al passaggio l’icona anticipa di 18° e torna diritta in pressione e in uscita. Solo il disco si comprime e rimbalza. Anche se il fondo non cambia, sposta il disco sulla nuova scelta. Avvia il fumo solo se cambia il colore effettivo.
+29 dicembre 2026 · Nello Switch a tre scelte usa lo stesso Scatto su tre centri equidistanti. Le opzioni bloccate non reagiscono a passaggio e pressione. Il cursore può attraversarle per raggiungere una scelta disponibile. Il disco percorre uno o due intervalli in 340 ms. Al passaggio l’icona anticipa di 18° e torna diritta in pressione e in uscita. Solo il disco si comprime e rimbalza. Anche se il fondo non cambia, sposta il disco sulla nuova scelta. Nella testata avvia il fumo solo se cambia il colore effettivo.
 
 ### Slider Superficie
 

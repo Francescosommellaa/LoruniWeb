@@ -7,8 +7,8 @@ export function Esempio({ surface }: { surface: 'light' | 'dark' }) {
         <div key={initial} role="group" aria-label={'Stato iniziale ' + initial}>
           {(['compact', 'default', 'touch', 'large'] as const).map(size => {
             const name = size[0].toUpperCase() + size.slice(1)
-            return <Switch key={size} size={size} surface={surface} labelPosition="start"
-              label={initial === 'Off' ? name : name + ', inizialmente On'} defaultChecked={initial === 'On'} />
+            return <Switch key={size} size={size} surface={surface}
+              aria-label={initial === 'Off' ? name : name + ', inizialmente On'} defaultChecked={initial === 'On'} />
           })}
         </div>)}
     </div>

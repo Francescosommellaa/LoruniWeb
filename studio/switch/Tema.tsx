@@ -1,15 +1,10 @@
 import { useState } from 'react'
-import { ThemeSwitch } from '../../src/components/ThemeSwitch'
-
-const nomi = { system: 'Sistema', light: 'Chiaro', dark: 'Scuro' }
+import { Switch } from '../../src/components/Switch'
+import { themes } from '../../src/components/theme-options'
 
 export function Esempio({ surface }: { surface: 'light' | 'dark' }) {
-  const [tema, impostaTema] = useState<keyof typeof nomi>('system')
+  const [tema, impostaTema] = useState<typeof themes[number]['value']>('system')
 
-  return (
-    <>
-      <ThemeSwitch surface={surface} value={tema} onChange={impostaTema} />
-      <output>{nomi[tema]}</output>
-    </>
-  )
+  return <Switch aria-label="Tema" options={themes} size="large"
+    surface={surface} value={tema} onValueChange={impostaTema} />
 }
