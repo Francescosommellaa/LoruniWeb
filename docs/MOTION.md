@@ -34,6 +34,10 @@ Le opzioni, le didascalie, i contenuti dei picker e le barre dei comandi di Mult
 
 Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src/styles/floating-menu.css`. Conservare i tempi di apertura, rientro, comparsa delle voci e rotazione del chevron. Misurare il menu ancora inattivo prima del primo fotogramma. Quando si apre verso l’alto invertire l’origine verticale. Quando è più largo del controllo allineare entrambi i bordi al campo all’inizio e alla fine del gesto. Una riapertura durante il rientro riparte dallo stato visibile. La chiusura esclude subito le voci dall’interazione. Verificare anche la riduzione del movimento a menu aperto.
 
+### Feedback
+
+29 dicembre 2026 · Il pannello di Feedback riusa Sospesa, con l’origine sul bordo del pulsante e i campi che compaiono dopo la superficie. Inverti il gesto dalla posizione visibile. Esc chiude un livello alla volta, prima Select e poi il pannello. Il giudizio applica il rimbalzo di Elastica alla sola espressione scelta, lasciando fermi il bersaglio e la domanda. In movimento ridotto conserva il segno di selezione senza rimbalzo né riapertura animata.
+
 ### Collapse
 
 29 dicembre 2026 · [Collapse](../src/components/Collapse.css) segue Select Sospesa nel flusso della pagina. La riga della griglia passa da 0fr a 1fr in 270 ms e rientra in 180 ms. Il contenuto compare in 145 ms dopo 65 ms e scompare in 85 ms. La classe condivisa `floating-chevron` ruota la freccia in 170 ms a partire dallo stesso cambio di stato. Tutti i passaggi usano `ease-in-out`.

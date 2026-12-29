@@ -31,6 +31,7 @@ import { RadioButtonPage } from './RadioButtonPage'
 import { SwitchPage } from './SwitchPage'
 import { SliderPage } from './SliderPage'
 import { FileUploadPage } from './FileUploadPage'
+import { feedbackGuide } from './FeedbackPage'
 import { RangeSliderPage } from './RangeSliderPage'
 import { ComboboxPage } from './ComboboxPage'
 import '../src/styles/floating-menu.css'
@@ -203,6 +204,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/slider', title: 'Slider', page: SliderPage },
       { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
       { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },
+      { href: '#componenti/feedback', title: 'Feedback', guide: feedbackGuide },
     ],
   },
   { title: 'Elementi visivi ed effetti', pages: visualPages },

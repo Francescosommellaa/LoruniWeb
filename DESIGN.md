@@ -401,6 +401,12 @@ Per **entrambi gli slider** in Disabled usa la palette dello Switch. La traccia 
 
 I file locali restano Selezionati, senza invio, anteprima, progresso o approvazione. Solo i campioni dichiarati possono mostrare gli stati successivi. La fine del trasferimento porta a Verifica. Solo dopo esito positivo si vede l’anteprima di esempio. Nessun PDF reale senza CDR. Vedi [contratto e condizioni per la produzione](docs/FILE-UPLOAD.md).
 
+## Feedback
+
+29 dicembre 2026 · [Feedback](src/components/Feedback.tsx) raccoglie un commento e un giudizio facoltativo su quattro livelli. Il pulsante Outline apre il pannello Menu. Con `inline` il modulo resta in pagina su Base. Usa `prefixIcon` o `suffixIcon` per affiancare il nome del pulsante. I giudizi sono radio nativi con etichette accessibili e indicatori elastici. Sul materiale scuro il fondo Dominant distingue i campi dalla superficie.
+
+Il commento richiede almeno un carattere diverso dagli spazi. Se `topics` contiene scelte, Select richiede anche un argomento. `onSubmit` riceve testo, giudizio, argomento ed eventuali `metadata` di contesto. Durante l’attesa blocca il doppio invio. Conserva la bozza alla chiusura o in caso di errore. All’esito positivo svuota i campi e riporta il focus al pulsante se il pannello è aperto. In linea mostra la conferma nel modulo. Le [demo dello Studio](docs/STUDIO.md#feedback) simulano l’invio senza rete o persistenza.
+
 ## Logo
 
 Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/components/Brand.tsx`.

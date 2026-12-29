@@ -54,7 +54,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 23 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e Action Button. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Banner, Collapse, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 24 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e Action Button. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Banner, Collapse, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` dopo la build. Controlla anche l’inversione delle icone a metà corsa e la copia negata.
 
@@ -179,6 +179,12 @@ Dopo la build esegui `node scripts/check-range-slider.mjs <percorso-playwright>`
 Il 28 dicembre 2026 il titolare ha autorizzato la simulazione e il [contratto di sicurezza](FILE-UPLOAD.md). In `#componenti/file-upload` confronta Superficie, Deposito e Raccolta su entrambi i fondi. Prova Controlla a vuoto, aggiungi due immagini e rimuovine una. Trascina un file fuori e dentro Deposito. In Raccolta completa Aurora, riprova Alba e annulla. Verifica che il PDF rifiutato non si possa aprire né ritentare.
 
 Dopo `pnpm studio:deploy` (sola verifica locale) esegui `node scripts/check-file-upload.mjs <percorso-playwright>` con Chrome. Prova i due fondi a 1440 × 940, 390 × 844 e 320 × 740, tocco emulato e movimento ridotto a 320. Il test di policy è incluso in `pnpm check`. Verifica separatamente dispositivo fisico e lettore di schermo. Nessun test client certifica il server.
+
+## Feedback
+
+29 dicembre 2026 · In `#componenti/feedback` prova le sei varianti richieste da [Geist](https://vercel.com/geist/feedback) nel template di Button. Lo Studio permette di provarle anche su schermi stretti. La demo non trasmette né persiste commenti. I metadati di esempio identificano solo la sezione della carta.
+
+Dopo la build esegui `node scripts/check-feedback.mjs <percorso-playwright>` sui due temi a 1440, 390 e 320 px. Controlla le quattro espressioni, il commento, il tema del commento con Select, la chiusura con Esc e il ritorno del focus, le icone ufficiali e il codice copiabile.
 
 ## Confine pubblico
 
