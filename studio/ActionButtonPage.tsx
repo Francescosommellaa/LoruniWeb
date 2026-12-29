@@ -18,6 +18,15 @@ import { Esempio as Password } from './action-button/Password'
 import passwordCode from './action-button/Password.tsx?raw'
 import { Esempio as Counter } from './action-button/Counter'
 import counterCode from './action-button/Counter.tsx?raw'
+import { Esempio as Search } from './action-button/Search'
+import searchCode from './action-button/Search.tsx?raw'
+import { Esempio as Calendar } from './action-button/Calendar'
+import calendarCode from './action-button/Calendar.tsx?raw'
+import { Esempio as Clock } from './action-button/Clock'
+import clockCode from './action-button/Clock.tsx?raw'
+import pickerCode from './action-button/useExamplePicker.ts?raw'
+import { Esempio as Command } from './action-button/Command'
+import commandCode from './action-button/Command.tsx?raw'
 import { Esempio as Chevron } from './action-button/Chevron'
 import chevronCode from './action-button/Chevron.tsx?raw'
 import { Esempio as Scroll } from './action-button/Scroll'
@@ -35,7 +44,8 @@ import './action-button-page.css'
 function sample(demo: ReactNode, source: string) {
   return {
     demo: <Cursor enabled buttonStates className="example-row action-demo">{demo}</Cursor>,
-    code: source.replaceAll('../../src/components/', './components/').trim(),
+    code: source.replace("import { useExamplePicker } from './useExamplePicker'", pickerCode.trim())
+      .replaceAll('../../src/components/', './components/').trim(),
   }
 }
 
@@ -83,6 +93,26 @@ export const actionButtonGuide: ComponentGuide = {
       ...sample(<Counter />, counterCode),
     },
     {
+      id: 'cerca', title: 'Cerca',
+      description: 'Apri la ricerca e scrivi «Alba». Premi Invio per scegliere il primo risultato.',
+      ...sample(<StudioSurface.Consumer>{surface => <Search surface={surface} />}</StudioSurface.Consumer>, searchCode),
+    },
+    {
+      id: 'calendario', title: 'Calendario',
+      description: 'Scegli una data per la serata. Con Esc mantieni quella precedente.',
+      ...sample(<StudioSurface.Consumer>{surface => <Calendar surface={surface} />}</StudioSurface.Consumer>, calendarCode),
+    },
+    {
+      id: 'orologio', title: 'Orologio',
+      description: 'Scegli l’ora, poi i minuti. Usa «Adesso» per impostare l’ora locale.',
+      ...sample(<Clock />, clockCode),
+    },
+    {
+      id: 'comando', title: 'Comando personalizzato',
+      description: 'Duplica la ricetta di Luna. Ogni copia riceve un numero e lascia intatti gli appunti.',
+      ...sample(<Command />, commandCode),
+    },
+    {
       id: 'chevron', title: 'Chevron',
       description: 'Apri e richiudi gli ingredienti di Luna.',
       ...sample(<Chevron />, chevronCode),
@@ -117,6 +147,8 @@ export const actionButtonGuide: ComponentGuide = {
     { label: 'X', text: <>Usa <code>close</code> con <code>onClose</code> per chiudere un avviso e <code>remove</code> con <code>onRemove</code> per togliere un elemento. Indica cosa chiudi o rimuovi nel nome accessibile e restituisci il focus a un comando disponibile.</> },
     { label: 'Password', text: <>Usa <code>visible</code> per il tipo del campo e per l’occhio. Il nome del comando segue la visibilità. Con <code>TextInput</code> di tipo <code>password</code> il pulsante è già incluso.</> },
     { label: 'Quantità', text: <>Usa <code>increment</code> e <code>decrement</code> per passare +1 o −1 a <code>onStep</code>. Ai limiti disattiva solo il verso che li supererebbe. Con <code>repeatOnHold</code> puoi tenere premuto il pulsante o la barra spaziatrice. In Number Input i comandi sono già inclusi.</> },
+    { label: 'Pannelli', text: <>Usa <code>dialog</code> con <code>icon</code> e <code>aria-controls</code>. All’apertura porta il focus nel pannello. Dopo una scelta o con Esc riportalo al pulsante.</> },
+    { label: 'Comando', text: <>Con <code>command</code> scegli l’icona e passa la funzione a <code>onAction</code>. Mostra il risultato accanto al pulsante.</> },
     { label: 'Tastiera', text: 'Tab raggiunge i comandi disponibili. Invio e Spazio li attivano. Nel menu a tre puntini usa le frecce per spostarti ed Esc per tornare al pulsante.' },
   ],
 }
