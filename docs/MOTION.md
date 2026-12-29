@@ -42,6 +42,10 @@ Le opzioni, le didascalie, i contenuti dei picker e le barre dei comandi di Mult
 
 Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src/styles/floating-menu.css`. Conservare i tempi di apertura, rientro, comparsa delle voci e rotazione del chevron. Misurare il menu ancora inattivo prima del primo fotogramma. Quando si apre verso l’alto invertire l’origine verticale. Quando è più largo del controllo allineare entrambi i bordi al campo all’inizio e alla fine del gesto. Una riapertura durante il rientro riparte dallo stato visibile. La chiusura esclude subito le voci dall’interazione. Verificare anche la riduzione del movimento a menu aperto.
 
+### Fieldset
+
+29 dicembre 2026 · La superficie resta ferma. Checkbox gestisce la risposta elastica e Button l’Onda e la conferma. Comunica subito errore e avviso. Il template di Button gestisce ingresso e apertura del codice. Conserva valori e stato dei pannelli durante il cambio di tema e interrompi il movimento alla richiesta di riduzione.
+
 ### Feedback
 
 29 dicembre 2026 · Il fumetto di Feedback indica un commento. Tienilo fermo prima e dopo l’etichetta, anche al passaggio, alla pressione e al rilascio. Conserva l’Onda del pulsante e lo spostamento delle frecce direzionali di Button.

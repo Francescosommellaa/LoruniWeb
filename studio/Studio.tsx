@@ -44,6 +44,7 @@ import { switchGuide } from './SwitchPage'
 import { SliderPage } from './SliderPage'
 import { FileUploadPage } from './FileUploadPage'
 import { feedbackGuide } from './FeedbackPage'
+import { fieldsetGuide } from './FieldsetPage'
 import { RangeSliderPage } from './RangeSliderPage'
 import { ComboboxPage } from './ComboboxPage'
 import '../src/styles/floating-menu.css'
@@ -228,6 +229,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
       { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },
       { href: '#componenti/feedback', title: 'Feedback', guide: feedbackGuide },
+      { href: '#componenti/fieldset', title: 'Fieldset', guide: fieldsetGuide },
     ],
   },
   { title: 'Elementi visivi ed effetti', pages: visualPages },
