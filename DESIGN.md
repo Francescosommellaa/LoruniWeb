@@ -110,6 +110,8 @@ Nello Studio i comandi con sola icona mostrano il proprio nome con Tooltip. Lo s
 
 L’etichetta iniziale «Errore» può indicare la sezione o essere omessa quando il messaggio basta. Per un errore di sistema passa un messaggio pubblico e un riferimento stabile in `error`. Mostra il riferimento solo su richiesta con Collapse Small. Lascia al contesto l’annuncio degli aggiornamenti e il comando per riprovare.
 
+29 dicembre 2026 · La variante `card` di Error sostituisce un contenuto non disponibile. Centra il simbolo, un titolo che identifica il problema e una descrizione su Materiale Base con le tinte dello stato Error. Scegli il livello del titolo secondo la pagina. Aggiungi un Button solo se offre una via di recupero concreta. Se il caricamento è riuscito e la lista è vuota, usa Empty State.
+
 ## Banner · Immersiva
 
 29 dicembre 2026 · Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Linear 2, testo inverso e Radius Card. Mantieni la zona delle azioni sul fondo scuro ad alto contrasto. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta i comandi su una riga propria quando manca spazio.

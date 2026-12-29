@@ -96,7 +96,9 @@ Dopo la build esegui `node scripts/check-toast.mjs <percorso-playwright>`. Contr
 
 ## Error
 
-29 dicembre 2026 · [Error](../studio/ErrorPage.tsx) segue Toast. In `#componenti/error` prova a ricaricare la carta, confronta le etichette e le tre taglie, poi apri il riferimento della richiesta. Il collegamento di esempio resta nello Studio. Il template di Button raccoglie cinque esempi ispirati a [Geist Error](https://vercel.com/geist/error) e Buone pratiche. Cerca raggiunge le sette destinazioni. Dopo la build esegui `node scripts/check-error.mjs <percorso-playwright>` nei due temi a 1440, 390 e 320 px.
+29 dicembre 2026 · [Error](../studio/ErrorPage.tsx) segue Toast. In `#componenti/error` prova a ricaricare la carta, confronta le etichette e le tre taglie, poi apri il riferimento della richiesta. Il collegamento di esempio resta nello Studio. Il template di Button raccoglie sette esempi ispirati a [Geist Error](https://vercel.com/geist/error) e [Error Card](https://vercel.com/geist/error-card), seguiti da Buone pratiche. Cerca raggiunge le nove destinazioni.
+
+Tra Dimensioni e Riferimento della richiesta, confronta Card e Card con azione. Nella seconda premi Riprova per caricare la ricetta di Luna e Mostra errore per tornare alla scheda iniziale. Dopo la build esegui `node scripts/check-error.mjs <percorso-playwright>` e `node scripts/check-error-card.mjs <percorso-playwright>` nei due temi a 1440, 390 e 320 px.
 
 ## Tooltip
 
