@@ -80,6 +80,12 @@ Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwrigh
 
 Dopo la build esegui `node scripts/check-split-button.mjs <percorso-playwright>` a 1440, 390 e 320 px sui due temi. Controlla la geometria a ingresso concluso, il ritorno del focus con Esc e dopo la scelta, la chiusura esterna, il movimento ridotto e il codice copiabile. Ripeti `check-action-button.mjs` per Dots Menu.
 
+## Toast
+
+29 dicembre 2026 · Apri `#componenti/toast` tra Feedback e Banner. La [scheda](../studio/ToastPage.tsx) usa il template di Button per i dieci esempi di [Geist Toast](https://vercel.com/geist/toast). Le demo e il codice copiabile provengono dagli stessi moduli TSX. Prova il messaggio semplice, il testo su più righe, JSX, Link, la persistenza, un’azione, Annulla, conferma, avviso ed errore.
+
+Dopo la build esegui `node scripts/check-toast.mjs <percorso-playwright>`. Controlla che il messaggio lasci il focus sul pulsante iniziale, che Annulla ripristini Luna e che il riferimento alla carta resti nella demo. Verifica anche pausa e scadenza, Esc, cambio di messaggio, entrambi i temi e movimento ridotto.
+
 ## Collapse
 
 Apri `#componenti/collapse` tra Banner e Misura. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La ricerca comprende la pagina, i sei esempi e Buone pratiche.

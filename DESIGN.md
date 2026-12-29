@@ -92,6 +92,10 @@ Il 28 dicembre 2026 il titolare ha scelto Impulso Soft per il focus di sito e St
 
 Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `src/components/ImpulsoSoft.css` segue `:focus-visible` e mantiene il feedback nei campi modificabili. `ImpulsoSoft` si monta una volta per applicazione. Non richiede una classe sui singoli controlli. Vedi [Movimento](docs/MOTION.md#impulso-soft) per durata, interruzione e alternative accessibili.
 
+## Toast
+
+29 dicembre 2026 · [Toast](src/components/Toast.tsx) conferma un esito senza interrompere la pagina. Segui gli [usi di Geist](https://vercel.com/geist/toast) con il materiale Fluttuante Menu di Loruni, testo Body M e un solo messaggio in basso a destra. Su schermi stretti lascia andare a capo testo e azione. Conferma, avviso ed errore abbinano il testo a un segno distinto nei colori semantici di stato. Usa Link per un riferimento, Button per un’azione facoltativa e Action Button per chiudere. Mantieni nella pagina le istruzioni indispensabili.
+
 ## Banner · Immersiva
 
 29 dicembre 2026 · Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Linear 2, testo inverso e Radius Card. Mantieni la zona delle azioni sul fondo scuro ad alto contrasto. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta i comandi su una riga propria quando manca spazio.

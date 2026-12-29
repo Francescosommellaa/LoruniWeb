@@ -1,0 +1,76 @@
+.toast-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.loruni-toast {
+  --inset: var(--dimensions-spacing-16);
+  position: fixed;
+  inset: auto var(--inset) calc(var(--inset) + env(safe-area-inset-bottom)) auto;
+  box-sizing: border-box;
+  width: min(26rem, 100% - 2 * var(--inset));
+  max-height: calc(100dvh - 2 * var(--inset) - env(safe-area-inset-bottom));
+  margin: 0;
+  padding: var(--dimensions-spacing-12) var(--dimensions-spacing-12) var(--dimensions-spacing-12) var(--inset);
+  align-items: center;
+  gap: var(--dimensions-spacing-12);
+  font: var(--font-ui-body-m);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(var(--inset));
+  pointer-events: none;
+  transition: opacity 180ms ease-in-out, transform 180ms ease-in-out,
+    display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.loruni-toast:popover-open {
+  display: flex;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-duration: 270ms;
+}
+
+@starting-style {
+  .loruni-toast:popover-open { opacity: 0; transform: translateY(var(--inset)); }
+}
+
+.toast-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dimensions-spacing-12);
+}
+.toast-message { flex: 1 1 10rem; min-width: 0; }
+.toast-icon {
+  width: var(--dimensions-icon-m);
+  height: auto;
+  flex: none;
+  color: var(--ink);
+}
+.loruni-toast[data-variant="success"] {
+  --ink: var(--colori-semantici-ui-status-success-foreground);
+  --tint: var(--colori-semantici-ui-status-success-background);
+}
+.loruni-toast[data-variant="warning"] {
+  --ink: var(--colori-semantici-ui-status-warning-foreground);
+  --tint: var(--colori-semantici-ui-status-warning-background);
+}
+.loruni-toast[data-variant="error"] {
+  --ink: var(--colori-semantici-ui-status-error-foreground);
+  --tint: var(--colori-semantici-ui-status-error-background);
+}
+[data-surface="dark"] .toast-icon { color: color-mix(in srgb, var(--tint) 75%, var(--ink)); }
+
+@media (width < 30rem) {
+  .loruni-toast { --inset: var(--dimensions-spacing-12); }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .loruni-toast, .loruni-toast:popover-open { transition: none; }
+}

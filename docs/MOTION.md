@@ -17,6 +17,10 @@
 
 Con movimento ridotto applica lo stato finale anche alle transizioni già avviate. Dichiarare `transition: none` alla base evita che la proprietà predefinita `all` conservi una transizione in corso. Controlla separatamente pseudo-elementi, riempimenti, segni e icone. Al ripristino nessun replay. Per la prova su entrambi i fondi vedi [audit trasversale](DESIGN-SYSTEM-AUDIT.md).
 
+## Toast
+
+29 dicembre 2026 · La superficie sale dal margine inferiore con una dissolvenza in 270 ms e torna verso lo stesso bordo in 180 ms. Il CSS governa opacità e trasformazione, anche quando si inverte il gesto. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay. Il tempo di lettura si ferma con puntatore, focus o scheda nascosta. Mantieni i gesti propri di Link, Button e Action Button.
+
 ## Continuità delle interazioni
 
 Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progettazione identifica l’origine del gesto, l’elemento che si muove e il punto di arrivo. Verifica anche il percorso inverso e le interruzioni. Le durate citate sono quelle dello Studio e si possono calibrare sul contesto.
