@@ -134,7 +134,9 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 
 ## Avatar
 
-29 dicembre 2026 · [Avatar](../studio/AvatarPage.tsx) segue Status Dot in Elementi visivi ed effetti. Dal [riferimento Geist](https://vercel.com/geist/avatar) riprende la foto singola e le iniziali per chi firma una recensione. In `#componenti/avatar` nascondi e ripristina la foto locale. Cerca include Avatar, Foto, Iniziali e Buone pratiche. Verifica le due demo del template di Button con `node scripts/check-avatar.mjs <percorso-playwright>` dopo la build, anche con immagine illeggibile, movimento ridotto e colori forzati.
+29 dicembre 2026 · [Avatar](../studio/AvatarPage.tsx) segue Status Dot in Elementi visivi ed effetti. Dal [riferimento Geist](https://vercel.com/geist/avatar) riprende la foto singola e le iniziali per chi firma una recensione. In `#componenti/avatar` nascondi e ripristina la foto locale. Cerca include Avatar, Foto, Iniziali, Recensione, Valutazione complessiva e Buone pratiche.
+
+Il titolare ha richiesto due esempi di utilizzo. In `#componenti/avatar/recensione` il nome accompagna il ritratto, le stelle e il commento. In `#componenti/avatar/valutazione` quattro volti affiancano la media di 5 stelle su 375 valutazioni. Nomi, ritratti generati, recensione e dati sono fittizi e riservati allo Studio. Verifica le quattro demo del template di Button con `node scripts/check-avatar.mjs <percorso-playwright>` dopo la build, anche con immagine illeggibile, movimento ridotto e colori forzati.
 
 ## Video
 
