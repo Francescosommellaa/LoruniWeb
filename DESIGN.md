@@ -6,7 +6,7 @@
 
 ## Tema dello Studio
 
-29 dicembre 2026 · Su richiesta del titolare, un solo Switch «Fondo scuro» nella testata, accanto a Studio, cambia l’intera interfaccia. Al primo accesso segui il tema del sistema e i suoi cambiamenti. Dal primo uso dello Switch ricorda la scelta nello stesso browser anche dopo la ricarica, fino al prossimo cambio manuale o alla cancellazione dei dati locali. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Confronta Disponibile e Disabled insieme, prima in un tema e poi nell’altro. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni, illustrazioni e superficie del Banner mantengono i colori che illustrano.
+29 dicembre 2026 · Su richiesta del titolare, lo Switch a tre posizioni accanto a Studio cambia l’intera interfaccia. Sistema segue il dispositivo ed è la scelta iniziale. Chiaro e Scuro restano memorizzati nello stesso browser anche dopo la ricarica. Selezionare Sistema cancella la preferenza manuale, anche quando il fondo resta uguale. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Confronta Disponibile e Disabled insieme, prima in un tema e poi nell’altro. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni, illustrazioni e superficie del Banner mantengono i colori che illustrano.
 
 Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per il sito. Il contratto riguarda la base grafica della home corrente, delle informative, del consenso e di `/logo/`. Contenuti e pubblicazione restano separati.
 
@@ -411,6 +411,8 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 - Disabled, variante B approvata il 28 dicembre 2026. Fondo, bordo e tratto hanno lo stesso colore. Sul chiaro usa i neutri condivisi della traccia (400 per il fondo, 800 per il cursore) con etichetta 600. Sullo scuro usa la coppia inversa della traccia (miscela 800/600 e 400/300), con etichetta 500. Il rapporto tra il fondo bloccato e ciascuno dei due stati disponibili deve raggiungere almeno 1,60 sul chiaro e 2,30 sullo scuro. Almeno 4,5 per etichetta, cursore e tratto. Niente ombra o risposta alla pressione.
 - Usa `checked` con `onCheckedChange(boolean)` oppure `defaultChecked`. Il chiamante ripristina il valore controllato al reset. Tab porta il focus e Spazio cambia la scelta. `label` è il nome stabile, `description` si aggiunge ad aria-describedby.
 - `id`, `name`, `value`, `form`, `disabled`, `required`, ref ed eventi raggiungono il controllo nativo. Solo On abilitato entra nel modulo. Due soli valori, senza stato parziale, di errore o di caricamento dedicato.
+
+29 dicembre 2026 · La variante `ThemeSwitch` ha tre posizioni esclusive. Nella stessa capsula Full mostra dispositivo, sole e luna da sinistra a destra. Il cursore circolare con ombra Low si centra sull’icona scelta. Le icone restano visibili al posto del tratto. Usa un gruppo «Tema» con tre radio nativi, un solo ingresso con Tab, selezione con le frecce e focus Impulso Soft. Conserva il contratto binario di `Switch`.
 
 Vedi [movimento](docs/MOTION.md#switch-scatto) e [prova in Studio](docs/STUDIO.md#switch).
 

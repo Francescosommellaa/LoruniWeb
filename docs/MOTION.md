@@ -72,6 +72,8 @@ Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabl
 
 La corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms raggiungono il picco al 58% del tempo e rientrano insieme con ease-in-out. Al picco il cursore si espande al 111%. Limita la corsa oltre il punto di arrivo allo spazio rimasto tra il cerchio ingrandito e il bordo interno della capsula. Alla rapida inversione riparti dalla posizione visibile e proporziona il superamento alla corsa rimasta. Etichetta e descrizione restano ferme. Con movimento ridotto mostra subito posizione e orientamento finali anche cambiando preferenza durante lo scatto. Nessun replay al ripristino.
 
+29 dicembre 2026 · Nel selettore del tema usa lo stesso Scatto su tre centri equidistanti. Il disco percorre uno o due intervalli in 340 ms. Al passaggio l’icona anticipa di 18° e torna diritta in pressione e in uscita. Solo il disco si comprime e rimbalza. Anche se il fondo non cambia, sposta il disco sulla nuova scelta. Avvia il fumo solo se cambia il colore effettivo.
+
 ### Slider Superficie
 
 28 dicembre 2026 · Al passaggio schiarisci lievemente il riempimento. Comprimi il cursore al 91% in pressione, allargalo durante il trascinamento e riusa il rimbalzo della Checkbox al rilascio. Una nuova pressione interrompe l’assestamento. Posizione, lunghezza del riempimento e valore cambiano insieme senza transizioni, anche invertendo direzione. Impulso Soft resta sul controllo nativo. Con movimento ridotto annulla la deformazione e il rimbalzo senza ripeterli al ripristino.

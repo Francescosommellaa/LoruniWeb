@@ -1,4 +1,4 @@
-import { Switch } from '../src/components/Switch'
+import { ThemeSwitch } from '../src/components/ThemeSwitch'
 import { StudioSurface, useStudioTheme } from './theme'
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
@@ -249,7 +249,7 @@ function Components() {
   )
 }
 
-function SiteSwitcher({ surface, dark, change }: ReturnType<typeof useStudioTheme>) {
+function SiteSwitcher({ surface, preference, change }: ReturnType<typeof useStudioTheme>) {
   const menu = useRef<HTMLDivElement>(null)
   return (
     <div className="identity">
@@ -269,7 +269,7 @@ function SiteSwitcher({ surface, dark, change }: ReturnType<typeof useStudioThem
           <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
         </div>
       </div>
-      <Switch label="Fondo scuro" size="touch" surface={surface} checked={dark} onCheckedChange={change} />
+      <ThemeSwitch surface={surface} value={preference} onChange={change} />
       <StudioSearch groups={searchGroups} />
     </div>
   )

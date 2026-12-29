@@ -66,6 +66,8 @@ export function SwitchPage() {
         <Switch {...props} label="Notifiche" defaultChecked />
       </>}
     </DisabledComparison>
+    <h2>Tema a tre posizioni</h2>
+    <p>Prova lo Switch accanto al menu Studio. Il dispositivo segue il tema di sistema, il sole sceglie Chiaro e la luna Scuro. Il cerchio scatta sull’icona scelta. Con Tab raggiungi la selezione e con le frecce la cambi.</p>
     <h2>Prova i due stati</h2>
     <p>La prima colonna parte in Off, la seconda in On. Ogni interruttore è indipendente. Premi sul testo o sulla capsula. Con Tab percorri le taglie di una colonna, con Spazio cambi lo stato.</p>
     <p>In Preferenze cambia Avvisi e Suoni. Verifica mostra le scelte che entrano nel modulo. Ripristina riporta i valori iniziali. La prova rimane sul dispositivo.</p>
