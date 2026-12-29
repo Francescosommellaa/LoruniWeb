@@ -1,6 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { Copy } from 'lucide-react'
-import { Button } from '../src/components/Button'
+import { useState, type ReactNode } from 'react'
+import { ActionButton } from '../src/components/ActionButton'
 import './code.css'
 
 // Only decorate the static Studio snippets. Keep unmatched text and whitespace verbatim.
@@ -52,20 +51,6 @@ type CodeProps = { title: string, code: string, language?: 'tsx' | 'css' }
 export function Code({ title, code, language = 'tsx' }: CodeProps) {
   const file = language === 'css' ? 'design-system.css' : 'src/Esempio.tsx'
   const [result, setResult] = useState<'copied' | 'manual'>()
-  useEffect(() => {
-    if (!result) return
-    const timer = window.setTimeout(() => setResult(undefined), result === 'copied' ? 900 : 5000)
-    return () => window.clearTimeout(timer)
-  }, [result])
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(code)
-      setResult('copied')
-    } catch {
-      setResult('manual')
-    }
-  }
 
   return (
     <div className="studio-code">
@@ -74,8 +59,8 @@ export function Code({ title, code, language = 'tsx' }: CodeProps) {
       </div>
       <div className="code-actions">
         <span>{file}</span>
-        <Button size="small" variant="outline" icon={<Copy />} iconPosition="only"
-          confirmed={result === 'copied'} onClick={copy} aria-label={'Copia codice · ' + title} />
+        <ActionButton size="small" variant="outline" action="copy" text={code}
+          onCopyResult={setResult} aria-label={'Copia codice · ' + title} />
       </div>
       <span className="code-lines" aria-hidden="true">{code.split('\n').map((_, i) => i + 1).join('\n')}</span>
       <pre className="brace" tabIndex={0} role="region" aria-label={file + ' · ' + title}>

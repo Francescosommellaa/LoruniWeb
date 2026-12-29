@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactElement } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { ControlSurface, type ControlContent, type ControlSize, type ControlVariant } from './ControlSurface'
 import { checkControl, type CommandProps } from './control-contract'
@@ -24,6 +24,14 @@ export type ButtonProps = Omit<CommandProps, 'children'> & ButtonContent & (
 }
 
 export function Button(input: ButtonProps) {
+  return <ButtonBody input={input} />
+}
+
+/** Shared button mechanics. ActionButton keeps feedback mounted through its exit. */
+export function ButtonBody({ input, feedback }: {
+  input: ButtonProps
+  feedback?: (icon: ReactElement | undefined) => ReactNode
+}) {
   checkControl('Button', input)
   const {
     variant = 'primary', size = 'medium', fullWidth, loading, disabled, confirmed,
@@ -76,6 +84,7 @@ export function Button(input: ButtonProps) {
     </svg>
   ) : undefined
   const withLabel = loading && showLabelWhileLoading
+  const status = showCheck ? <Check aria-hidden="true" /> : showLabelWhileLoading ? undefined : shaker
   return (
     <button
       title={only ? props['aria-label'] : undefined}
@@ -140,8 +149,7 @@ export function Button(input: ButtonProps) {
         suffixIcon={withLabel && !prefixIcon ? undefined : suffixIcon}>
         {only ? undefined : <span className="button-label">{children}</span>}
       </ControlSurface>
-      {!showLabelWhileLoading && shaker}
-      {showCheck && <Check aria-hidden="true" />}
+      {feedback ? feedback(status) : status}
     </button>
   )
 }

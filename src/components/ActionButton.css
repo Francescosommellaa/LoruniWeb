@@ -1,0 +1,86 @@
+.action-button .button-glyph svg { overflow: visible; }
+.action-button .button-glyph :is(path, rect) { transform-origin: 12px 12px; transition: none; }
+.action-menu[aria-expanded="true"] path:first-child { transform: rotate(45deg) translateY(6px); }
+.action-menu[aria-expanded="true"] path:last-child { transform: rotate(-45deg) translateY(-6px); }
+:is(.action-menu, .action-dots)[aria-expanded="true"] path:nth-child(2) { transform: scaleX(0); opacity: 0; }
+.action-dots path { vector-effect: non-scaling-stroke; stroke-width: 3; transform: scaleX(.04); }
+.action-dots path:first-child { transform: translateX(-7px) scaleX(.04); }
+.action-dots path:last-child { transform: translateX(7px) scaleX(.04); }
+.action-dots[aria-expanded="true"] path:first-child { transform: rotate(45deg); }
+.action-dots[aria-expanded="true"] path:last-child { transform: rotate(-45deg); }
+.action-dots[aria-expanded="true"] path { stroke-width: 2; }
+.action-left .button-glyph svg { transform: scaleX(-1); }
+.action-status {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.action-feedback {
+  transition: none;
+  display: flex;
+  grid-area: 1 / 1;
+  pointer-events: none;
+  z-index: 1;
+}
+.action-feedback[data-leaving] { opacity: 0; transform: scale(.65); }
+.action-button:is([aria-busy], [data-confirmed]) .button-content { transform: scale(.65); }
+.action-copy[data-confirmed] .lucide-copy rect { transform: translate(-3px, -3px); }
+.action-copy[data-confirmed] .lucide-copy path { transform: translate(3px, 3px); }
+:root[data-surface="dark"] .action-button:is([aria-busy], [data-confirmed]):is([data-variant="ghost"], [data-variant="outline"]) {
+  color: var(--colori-semantici-ui-text-inverse);
+}
+.action-popup {
+  --gap: var(--dimensions-spacing-8);
+  --inset: var(--dimensions-spacing-12);
+}
+.action-options { display: grid; min-width: min(11rem, 70vw); }
+.action-options .loruni-button[data-variant="ghost"] {
+  justify-items: start;
+  text-align: left;
+  padding-inline: var(--dimensions-spacing-12);
+  --control-radius: var(--dimensions-radius-m);
+  font: var(--font-ui-label-m);
+}
+:root[data-surface] .action-popup .action-options .loruni-button[data-variant="ghost"]:enabled {
+  --text: var(--colori-semantici-ui-text-primary);
+  --hover-text: var(--text);
+  --hover: var(--colori-semantici-ui-background-canvas);
+  --pressed: var(--colori-semantici-ui-surface-subtle);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action-button .button-glyph :is(path, rect) {
+    transition: transform var(--icon-motion), stroke-width var(--icon-motion), opacity 145ms ease-in-out;
+  }
+  .action-button:not(.back-to-top) .button-content, .action-feedback {
+    transition: opacity 145ms ease-in-out, transform 180ms ease-in-out;
+  }
+  @starting-style {
+    .action-feedback { opacity: 0; transform: scale(.65); }
+  }
+  .action-feedback .lucide-check path {
+    stroke-dasharray: 24;
+    transition: stroke-dashoffset 240ms ease-in-out;
+    @starting-style { stroke-dashoffset: -24; }
+  }
+  .action-button:is(.action-left, .action-right)[data-wave="release"] .button-glyph path {
+    animation: action-step 260ms ease-in-out;
+  }
+  @keyframes action-step {
+    0%, 100% { translate: 0; }
+    45% { translate: 2px; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .action-button:hover:enabled:not(:active, [aria-disabled]) {
+      &.action-copy .lucide-copy rect { transform: translate(1px, 1px); }
+      &.action-copy .lucide-copy path { transform: translate(-1px, -1px); }
+      &.action-menu[aria-expanded="false"] path:nth-child(2) { transform: scaleX(.72); }
+      &:is(.action-left, .action-right) path:first-child { transform: translateX(1px) scaleX(1.13); }
+      &:is(.action-left, .action-right) path:last-child { transform: translateX(2px); }
+    }
+  }
+  .action-button:is(.action-left, .action-right):is(:active, [data-wave="contact"]):enabled:not([aria-disabled]) path {
+    transform: translateX(-2px);
+  }
+}

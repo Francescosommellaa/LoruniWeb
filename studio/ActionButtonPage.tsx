@@ -1,0 +1,90 @@
+import type { ReactNode } from 'react'
+import { Cursor } from '../src/components/cursor/Cursor'
+import type { ComponentGuide } from './component-guide'
+import { StudioSurface } from './theme'
+import { Esempio as Sizes } from './action-button/Sizes'
+import sizesCode from './action-button/Sizes.tsx?raw'
+import { Esempio as Variants } from './action-button/Variants'
+import variantsCode from './action-button/Variants.tsx?raw'
+import { Esempio as Copy } from './action-button/Copy'
+import copyCode from './action-button/Copy.tsx?raw'
+import { Esempio as Menu } from './action-button/Menu'
+import menuCode from './action-button/Menu.tsx?raw'
+import { Esempio as DotsMenu } from './action-button/DotsMenu'
+import dotsMenuCode from './action-button/DotsMenu.tsx?raw'
+import { Esempio as Scroll } from './action-button/Scroll'
+import scrollCode from './action-button/Scroll.tsx?raw'
+import { Esempio as BackToTop } from './action-button/BackToTop'
+import backToTopCode from './action-button/BackToTop.tsx?raw'
+import { Esempio as Loading } from './action-button/Loading'
+import loadingCode from './action-button/Loading.tsx?raw'
+import { Esempio as Disabled } from './action-button/Disabled'
+import disabledCode from './action-button/Disabled.tsx?raw'
+import './brace-page.css'
+import './back-to-top-page.css'
+import './action-button-page.css'
+
+function sample(demo: ReactNode, source: string) {
+  return {
+    demo: <Cursor enabled buttonStates className="example-row action-demo">{demo}</Cursor>,
+    code: source.replaceAll('../../src/components/', './components/').trim(),
+  }
+}
+
+export const actionButtonGuide: ComponentGuide = {
+  description: 'Usa Action Button quando basta un’icona per riconoscere il comando.',
+  examples: [
+    {
+      id: 'dimensioni', title: 'Dimensioni',
+      description: 'Copia la sigla della taglia. Da sinistra trovi S, M e L.',
+      ...sample(<Sizes />, sizesCode),
+    },
+    {
+      id: 'varianti', title: 'Varianti',
+      description: 'Copia il nome della variante. In ordine trovi Primary, Secondary, Outline e Ghost.',
+      ...sample(<Variants />, variantsCode),
+    },
+    {
+      id: 'copia', title: 'Copia',
+      description: 'La spunta appare solo quando il testo è negli appunti.',
+      ...sample(<Copy />, copyCode),
+    },
+    {
+      id: 'menu', title: 'Menu',
+      description: 'Apri la carta e scegli una sezione. Puoi richiuderla anche con Esc.',
+      ...sample(<Menu />, menuCode),
+    },
+    {
+      id: 'dots-menu', title: 'Dots Menu',
+      description: 'Usa i tre puntini per salvare il cocktail o aggiungerlo alla selezione.',
+      ...sample(<DotsMenu />, dotsMenuCode),
+    },
+    {
+      id: 'scorrimento', title: 'Scorrimento orizzontale',
+      description: 'Sfoglia i cocktail con le frecce o trascina la selezione con un dito.',
+      ...sample(<Scroll />, scrollCode),
+    },
+    {
+      id: 'back-to-top', title: 'BackToTop',
+      description: 'Passa sulla linea o raggiungila con Tab. Premi la freccia per risalire nel riquadro. Su touch il cerchio è già visibile.',
+      ...sample(<StudioSurface.Consumer>{surface => <BackToTop surface={surface} />}</StudioSurface.Consumer>, backToTopCode),
+    },
+    {
+      id: 'attesa', title: 'In attesa',
+      description: 'Lo shaker indica che il comando è in corso. Il pulsante mantiene il focus e ignora altre attivazioni.',
+      ...sample(<Loading />, loadingCode),
+    },
+    {
+      id: 'disabled', title: 'Disabilitato',
+      ...sample(<Disabled />, disabledCode),
+    },
+  ],
+  practices: [
+    { label: 'Nome', text: <>Assegna un <code>aria-label</code> che descriva l’azione e il suo oggetto. Se il simbolo è ambiguo, usa Button con testo.</> },
+    { label: 'Forma', text: <>Scegli <code>size</code> e <code>variant</code> come per Button. Usa <code>rounded</code> per il profilo circolare. Su touch lascia almeno 48 px per lato.</> },
+    { label: 'Copia', text: <>Mostra il testo anche fuori dal comando. Se la copia viene rifiutata, lascia che la persona possa selezionarlo. Usa <code>onCopyResult</code> per personalizzare il messaggio.</> },
+    { label: 'Menu', text: <>Collega <code>aria-controls</code> al pannello e usa lo stesso valore per <code>expanded</code> e per la sua visibilità. Per le azioni secondarie passa a <code>dots</code> un elenco di comandi con nomi distinti.</> },
+    { label: 'Direzione', text: <>Indica la zona da scorrere con <code>aria-controls</code>. Usa <code>page</code> e <code>onPageChange</code> per scorrere una pagina alla volta, <code>step</code> per i pixel o <code>onStep</code> per un gesto personalizzato. Per cambiare pagina usa NavigationLink.</> },
+    { label: 'Tastiera', text: 'Tab raggiunge i comandi disponibili. Invio e Spazio li attivano. Nel menu a tre puntini usa le frecce per spostarti ed Esc per tornare al pulsante.' },
+  ],
+}

@@ -261,6 +261,8 @@ export function Motion() {
         </div>
       </div>
       <p>Passa dal pulsante al campo con Tab e torna con Maiusc + Tab. In 220 ms l’impulso si dissolve. Resta il contorno Vermilion di 2 px, a 2 px dal bordo. Con il movimento ridotto appare solo il contorno.</p>
+      <h2>Action Button</h2>
+      <p>Apri il menu e richiudilo a metà gesto. Le linee tornano dalla posizione raggiunta. Nel menu delle azioni i punti esterni si allungano e formano una croce. Le frecce si allungano nella direzione del passo. Quando la copia riesce, i due fogli lasciano spazio alla spunta per 900 ms.</p>
       <NebbiaStudy />
       <h2>Un gesto per ogni anteprima</h2>
       <p>Ogni gesto accelera e rallenta gradualmente. Il bianco guida i colori e rimane in primo piano anche quando gli altri cerchi si fermano. Le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>

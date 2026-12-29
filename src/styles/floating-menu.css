@@ -41,14 +41,14 @@
     --menu-opening: transform 270ms ease-in-out;
     transition: var(--menu-opening);
   }
-  .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 0; transition: opacity 85ms ease-in-out; }
-  .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }
+  .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 0; transition: opacity 85ms ease-in-out; }
+  .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }
   @starting-style {
     .floating-menu:popover-open { transform: var(--folded); }
-    .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 0; }
+    .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 0; }
   }
   .floating-chevron { transition: transform 170ms ease-in-out; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .floating-menu, .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools), .floating-chevron { transition: none; }
+  .floating-menu, .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options), .floating-chevron { transition: none; }
 }

@@ -1,0 +1,14 @@
+.action-demo > :is(.action-bar, .loruni-collapse, .return-study) { width: 100%; min-width: 0; }
+.action-demo .action-bar, .action-demo .action-choices {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dimensions-spacing-12);
+}
+.action-demo .action-bar output { text-align: center; }
+.action-demo .action-bar > button { flex: none; }
+.action-demo .action-bar [role="region"] { min-width: 0; }
+.action-demo .collapse-content { padding-block: var(--dimensions-spacing-16) 0; }
+.action-demo .action-choices { flex-wrap: wrap; justify-content: start; }
+.action-demo > [role="status"]:not(.action-status) { flex-basis: 100%; font: var(--font-ui-body-s); }
+.action-demo .return-study { max-width: 32rem; margin-inline: auto; }

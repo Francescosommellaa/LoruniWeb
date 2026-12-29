@@ -12,12 +12,12 @@ import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
 import { SectionNav } from './navigation-link/SectionNav'
 import { BreadcrumbsPage } from './BreadcrumbsPage'
-import { BackToTopPage } from './BackToTopPage'
 import { StudioSearch } from './StudioSearch'
 import { demoActions } from './demo-actions'
 import { ComponentDocumentation } from './ComponentDocumentation'
 import { guideSections, type ComponentPage } from './component-guide'
 import { buttonGuide } from './ButtonPage'
+import { actionButtonGuide } from './ActionButtonPage'
 import { BannerPage } from './BannerPage'
 import { collapseGuide } from './CollapsePage'
 import { TextInputPage } from './TextInputPage'
@@ -183,7 +183,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/link', title: 'Link', guide: linkGuide },
       { href: '#componenti/navigation-link', title: 'NavigationLink', guide: navigationGuide },
       { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
-      { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
+      { href: '#componenti/action-button', title: 'Action Button', guide: actionButtonGuide },
     ],
   },
   {
@@ -271,7 +271,8 @@ function subscribe(update: () => void) {
 
 export function Studio() {
   const theme = useStudioTheme()
-  const hash = useSyncExternalStore(subscribe, () => location.hash)
+  const route = useSyncExternalStore(subscribe, () => location.hash)
+  const hash = route === '#componenti/back-to-top' ? '#componenti/action-button/back-to-top' : route
   const previous = useRef(hash)
   const [page, slug] = hash.slice(1).split('/')
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]

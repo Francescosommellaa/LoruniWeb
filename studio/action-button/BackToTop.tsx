@@ -1,11 +1,7 @@
-import { useSurface } from './theme'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { BackToTop } from '../src/components/BackToTop'
-import { ComponentsLink } from './ComponentsLink'
-import './brace-page.css'
-import './back-to-top-page.css'
+import { ActionButton } from '../../src/components/ActionButton'
 
-function Example({ surface }: { surface: 'light' | 'dark' }) {
+export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const title = surface === 'light' ? 'Fondo chiaro' : 'Fondo scuro'
   const region = useRef<HTMLDivElement>(null)
   const [bottom, setBottom] = useState(true)
@@ -26,14 +22,14 @@ function Example({ surface }: { surface: 'light' | 'dark' }) {
     const pane = region.current!
     returning.current = true
     pane.focus({ preventScroll: true })
-    pane.scrollTo({ top: 0 })
+    pane.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
   }
 
   return (
-    <section>
-      <h2>{title}</h2>
+    <div className="brace-study return-study">
       <div className="brace-frame" data-surface={surface}>
         <div className="brace brace-window" data-surface={surface} tabIndex={0} role="region" aria-label={title}
+          style={{ height: '16rem', textAlign: 'center' }}
           ref={region} onScrollEnd={() => { returning.current = false }}
           onScroll={event => {
             const pane = event.currentTarget
@@ -41,32 +37,14 @@ function Example({ surface }: { surface: 'light' | 'dark' }) {
             if (reached !== bottom) setBottom(reached)
           }}>
           <div>
-            <div className="return-path" aria-hidden="true">
+            <div className="return-path" aria-hidden="true" style={{ height: '40rem', display: 'grid', alignContent: 'space-between' }}>
               <span>Inizio</span>
               <span>Fine</span>
             </div>
-            <BackToTop background={surface} atBottom={bottom} onReturn={rise} />
+            <ActionButton action="back-to-top" aria-label="Torna in alto" background={surface} atBottom={bottom} onReturn={rise} />
           </div>
         </div>
       </div>
-    </section>
-  )
-}
-
-export function BackToTopPage() {
-  const surface = useSurface()
-  return (
-    <article className="components brace-page">
-      <ComponentsLink />
-      <h1 id="titolo">BackToTop</h1>
-      <p className="lead">Premi la freccia per tornare all’inizio del riquadro. Se usi il mouse, passa sulla linea orizzontale per far comparire il cerchio.</p>
-      <div className="brace-study return-study">
-        <Example surface={surface} />
-      </div>
-      <h2>Prova di nuovo</h2>
-      <p>Scorri fino in fondo per far riapparire il comando. Con Tab raggiungi la freccia e con Invio risali. Su touch il cerchio è già visibile.</p>
-      <h2>Pagina o riquadro</h2>
-      <p>Il comando agisce solo sull’area in cui si trova. Quello in fondo alla pagina ti riporta al titolo della scheda. Con il movimento ridotto arrivi subito a destinazione.</p>
-    </article>
+    </div>
   )
 }

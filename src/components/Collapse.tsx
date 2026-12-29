@@ -1,4 +1,4 @@
-import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { ChevronDown, ChevronRight, type LucideIcon } from 'lucide-react'
 import '../styles/floating-menu.css'
 import './Collapse.css'
@@ -99,11 +99,17 @@ export function CollapseItem({ value, title, icon: Icon, disabled, children, 'ar
       <span>{title}</span>
       <Chevron className="floating-chevron" aria-hidden="true" />
     </button>
-    <div ref={panel} id={id + '-panel'} role="group" aria-labelledby={id}
-      aria-hidden={!expanded} inert={!expanded} className="collapse-panel">
-      <div className="collapse-track">
-        <div className="collapse-content">{children}</div>
-      </div>
+    <CollapsePanel ref={panel} id={id + '-panel'} aria-labelledby={id} expanded={expanded}>{children}</CollapsePanel>
+  </div>
+}
+
+export function CollapsePanel({ expanded, children, ...props }: {
+  id: string, expanded: boolean, children: ReactNode, ref?: Ref<HTMLDivElement>,
+  'aria-labelledby'?: string, 'aria-label'?: string
+}) {
+  return <div {...props} role="group" aria-hidden={!expanded} inert={!expanded} className="collapse-panel">
+    <div className="collapse-track">
+      <div className="collapse-content">{children}</div>
     </div>
   </div>
 }

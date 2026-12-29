@@ -174,9 +174,9 @@ La [scheda tecnica di NavigationLink](docs/NAVIGATION-LINK.md) descrive taglie, 
 
 ## BackToTop
 
-28 dicembre 2026 · Usa `BackToTop` per «Torna in alto». Passa `href="#inizio"` per un percorso nativo con NavigationLink, oppure `onReturn` per un comando Button che conserva l’indirizzo. Il contenitore gestisce scorrimento, focus e interruzioni. Comunica con `atBottom` quando mostrare il controllo e con `background` il fondo chiaro o scuro. Mantieni fissa l’area attiva durante la trasformazione della linea in cerchio.
+28 dicembre 2026 · Usa `BackToTop` per «Torna in alto». Passa `href="#inizio"` per un percorso nativo con NavigationLink, oppure `onReturn` per un comando che conserva l’indirizzo. Dal 29 dicembre 2026 il comando usa `ActionButton` con `action="back-to-top"`. Il preset conserva per default Large e la superficie adatta al fondo. Il contenitore gestisce scorrimento, focus e interruzioni. Comunica con `atBottom` quando mostrare il controllo e con `background` il fondo chiaro o scuro. Mantieni fissa l’area attiva durante la trasformazione della linea in cerchio.
 
-Vedi [Movimento](docs/MOTION.md#scorrimento-della-home-e-dello-studio) e la scheda Studio `#componenti/back-to-top`. Dopo le due build esegui `node scripts/check-back-to-top.mjs <percorso-playwright>` e `node scripts/check-page-scroll.mjs <percorso-playwright>`.
+Vedi [Movimento](docs/MOTION.md#scorrimento-della-home-e-dello-studio) e la sezione Studio `#componenti/action-button/back-to-top`. Il vecchio indirizzo apre la stessa sezione. Dopo le due build esegui `node scripts/check-back-to-top.mjs <percorso-playwright>` e `node scripts/check-page-scroll.mjs <percorso-playwright>`.
 
 ## Button
 
@@ -196,6 +196,14 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 - Focus visibile da tastiera. Disabled è nativo. Loading mantiene nome, ingombro e focus e blocca nuove attivazioni. Il tipo predefinito è button. Usa `confirmed` solo dopo un esito positivo noto all’interfaccia. Il clic da solo non dimostra l’esito di un’operazione.
 - Il 28 dicembre 2026 il titolare ha confermato il blocco del singolo comando mentre mostra la spunta. Conserva nome e focus. Riattiva il comando quando termina la conferma, che nello Studio dura 900 ms. I comandi senza conferma restano ripetibili.
 - In Loading il titolare ha scelto uno shaker da cocktail. Occupa lo stesso spazio dell’icona della taglia corrente e usa il colore del testo. Resta decorativo e il pulsante conserva il proprio nome.
+
+## Action Button
+
+29 dicembre 2026 · [ActionButton](src/components/ActionButton.tsx) è un Button quadrato con sola icona. Conserva Small, Medium, Large, Primary, Secondary, Outline, Ghost, `rounded`, minimo touch, focus, Onda, Disabled e Loading. Richiede un nome accessibile anche quando il simbolo è familiare. Per un comando ambiguo preferisci Button con testo.
+
+Usa `action="copy"` con testo esplicito, senza leggere gli appunti. Conferma per 900 ms solo dopo la scrittura e segnala il rifiuto. Per Collapse usa il suo chevron originale. Per `menu` collega lo stato del pannello con `expanded`, `onExpandedChange` e `aria-controls`. Per `left` e `right` indica la zona da scorrere o gestisci il passo nel componente che la controlla. Le direzioni che cambiano pagina restano NavigationLink.
+
+Per Dots Menu usa `action="dots"` e un elenco di comandi. Il pannello Sospesa riusa il posizionamento e il movimento di Select. Le voci eseguono azioni locali e restano pulsanti. Con Esc o dopo la scelta il focus torna al comando.
 
 ## Collapse
 
