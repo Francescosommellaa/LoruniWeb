@@ -36,6 +36,17 @@
   --choice-width: var(--area);
   --switch-inset: var(--dimensions-spacing-4);
 }
+.loruni-switch[data-label-position="none"] .field-label {
+  width: var(--choice-width);
+  grid-template-columns: var(--choice-width);
+}
+.loruni-switch[data-label-position="none"] .field-label > span:last-child {
+  position: absolute;
+  clip-path: inset(50%);
+  width: var(--dimensions-border-default);
+  height: var(--dimensions-border-default);
+  overflow: hidden;
+}
 .loruni-switch[data-label-position="start"] .field-label {
   grid-template-columns: minmax(0, 1fr) var(--choice-width);
 }

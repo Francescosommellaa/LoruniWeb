@@ -20,14 +20,7 @@
   grid-template-columns: repeat(2, var(--column));
   gap: var(--dimensions-spacing-16);
 }
-.switch-sizes .loruni-switch[data-label-position] .field-label {
-  grid-template-columns: var(--column);
-}
-.switch-sizes .switch-track { justify-self: center; }
-.switch-sizes .field-label > span:last-child {
-  position: absolute;
-  clip-path: inset(50%);
-  width: var(--dimensions-border-default);
-  height: var(--dimensions-border-default);
-  overflow: hidden;
+.switch-sizes > [role="group"] {
+  display: grid;
+  justify-items: center;
 }

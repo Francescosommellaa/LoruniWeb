@@ -20,7 +20,7 @@ export const switchGuide: ComponentGuide = {
   examples: [
     {
       id: 'base', title: 'Acceso e spento',
-      description: 'Premi il testo o la capsula. Il tratto passa da orizzontale a verticale all’accensione.',
+      description: 'Premi la capsula. Il tratto passa da orizzontale a verticale all’accensione.',
       demo: <Preview Example={Base} state="available" />,
       code: snippet(base),
     },
@@ -50,7 +50,7 @@ export const switchGuide: ComponentGuide = {
   ],
   practices: [
     { label: 'Scelta immediata', text: <>Usa <code>Switch</code> per una singola impostazione. Per selezionare più voci da confermare insieme usa Checkbox. Per il tema usa <code>ThemeSwitch</code> con tre opzioni esclusive.</> },
-    { label: 'Testo', text: <>Dai alla preferenza un nome stabile con <code>label</code>. Usa <code>description</code> per chiarire l’effetto o spiegare perché il comando è bloccato.</> },
+    { label: 'Testo', text: <>Assegna un nome accessibile con <code>aria-label</code>. Per mostrare il testo accanto allo Switch usa <code>label</code>. Usa <code>description</code> per chiarire l’effetto o spiegare perché il comando è bloccato.</> },
     { label: 'Dimensioni', text: <>Usa <code>size</code> per scegliere la misura. L’altezza minima della riga va da {pixels('--dimensions-control-height-compact')} a {pixels('--dimensions-control-height-large')}. Su schermo tattile riserva almeno {pixels('--dimensions-control-height-touch')}.</> },
     { label: 'Stato', text: <>Con <code>defaultChecked</code> imposti il valore iniziale. Per gestirlo dall’esterno usa <code>checked</code> e <code>onCheckedChange</code>.</> },
     { label: 'Attesa', text: <>Se la scelta avvia un caricamento, affianca lo Shaker Parisienne al messaggio. Lascia libero il cursore per invertire la scelta.</> },
