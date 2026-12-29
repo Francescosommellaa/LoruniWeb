@@ -205,6 +205,10 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 
 ## Action Button
 
+29 dicembre 2026 · Il titolare richiede anche il chevron autonomo di Collapse. Con `action="chevron"` usa `direction="right"` per passare da destra a basso e `direction="down"` per passare da basso ad alto. Entrambi i gesti sono disponibili in ogni taglia e variante. Collega `aria-controls`, `expanded` e `onExpandedChange` al contenuto. Collapse conserva la propria intestazione e un solo bersaglio.
+
+Nello Studio riusa ActionButton per lo stesso comando. La modalità `embedded` conserva la geometria dei controlli composti. Il chevron di Combobox e MultiSelect lascia il focus al campo, i passi del calendario conservano le frecce a punta e i tre punti di Breadcrumbs restano fermi e neutri con i percorsi nativi nell’elenco. In Cursor usa la freccia sinistra di ActionButton per la scena precedente. I comandi con testo e le icone decorative restano nel loro componente.
+
 29 dicembre 2026 · [ActionButton](src/components/ActionButton.tsx) è un Button quadrato con sola icona. Conserva Small, Medium, Large, Primary, Secondary, Outline, Ghost, `rounded`, minimo touch, focus, Onda, Disabled e Loading. Richiede un nome accessibile anche quando il simbolo è familiare. Per un comando ambiguo preferisci Button con testo.
 
 Usa `action="copy"` con testo esplicito, senza leggere gli appunti. Conferma per 900 ms solo dopo la scrittura e segnala il rifiuto. Per Collapse usa il suo chevron originale. Per `menu` collega lo stato del pannello con `expanded`, `onExpandedChange` e `aria-controls`. Per `left` e `right` indica la zona da scorrere o gestisci il passo nel componente che la controlla. Le direzioni che cambiano pagina restano NavigationLink.

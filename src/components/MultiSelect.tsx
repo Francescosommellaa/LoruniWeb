@@ -1,5 +1,5 @@
 import { useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import { Button } from './Button'
 import type { ComboboxProps } from './Combobox'
 import { Field } from './Field'
@@ -231,15 +231,12 @@ export function MultiSelect({
         {icon && <span className="text-input-start" aria-hidden="true">{icon}</span>}
         <div className="text-input-end">
           {count > 0 && <span className="multiselect-count" aria-hidden="true">{count}</span>}
-          <button type="button" tabIndex={-1} aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
-            aria-controls={listId} aria-expanded={open} disabled={disabled}
-            onMouseDown={event => event.preventDefault()} onClick={() => {
+          <ActionButton action="chevron" direction="down" embedded aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
+            aria-controls={listId} expanded={open} disabled={disabled} onExpandedChange={expanded => {
               focus()
-              if (open) restore()
-              else toggle(true)
-            }}>
-            <ChevronDown className="floating-chevron" aria-hidden="true" />
-          </button>
+              if (expanded) toggle(true)
+              else restore()
+            }} />
         </div>
       </div>
       <div ref={menu} className="select-menu floating-menu combobox-menu multiselect-menu" popover="manual"

@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { ChevronRight, Ellipsis, type LucideIcon } from 'lucide-react'
+import { ChevronRight, type LucideIcon } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import type { ControlSize } from './ControlSurface'
 import { NavigationLink } from './NavigationLink'
 import { validDestination } from './control-contract'
@@ -98,17 +99,15 @@ export function Breadcrumbs({
             <li key={index}>
               {index > 0 && <ChevronRight className="breadcrumb-separator" aria-hidden="true" />}
               {index === 1 && hidden.length ? (
-                <button ref={trigger} type="button" aria-label="Livelli intermedi" aria-expanded={open}
-                  aria-controls={id} onClick={() => setStart(open ? null : 'first')}
+                <ActionButton action="dots" embedded ref={trigger} aria-label="Livelli intermedi" expanded={open}
+                  aria-controls={id} onExpandedChange={expanded => setStart(expanded ? 'first' : null)}
                   onKeyDown={event => {
                     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                       event.preventDefault()
                       setStart(event.key === 'ArrowUp' ? 'last' : 'first')
                     }
                     if (event.key === 'Escape') setStart(null)
-                  }}>
-                  <Ellipsis aria-hidden="true" />
-                </button>
+                  }} />
               ) : index === items.length - 1 ? <CurrentLevel {...item} /> : <Level item={item} />}
             </li>
           )

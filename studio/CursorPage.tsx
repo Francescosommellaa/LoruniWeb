@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { useId, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { ActionButton } from '../src/components/ActionButton'
 import { ComponentsLink } from './ComponentsLink'
 import { Button } from '../src/components/Button'
 import { Cursor } from '../src/components/cursor/Cursor'
@@ -13,6 +14,7 @@ const scenes = ['Tramonto', 'Eclissi', 'Chiaro', 'Scuro']
 
 export function CursorPage() {
   const available = useSceneMotion()
+  const sceneId = useId()
   const [scene, setScene] = useState(0)
 
   return (
@@ -24,15 +26,15 @@ export function CursorPage() {
         : 'Gli effetti sono disattivati su questo dispositivo. Puoi comunque cambiare scena.'}</p>
       <Cursor className="smoke-lab" enabled={available}>
         <div className="smoke-stage" data-scene={scenes[scene]}>
-          <div className="scene-image" data-image={scene < 2 || undefined}><SmokeArtwork scene={scenes[scene]} /></div>
+          <div id={sceneId} className="scene-image" data-image={scene < 2 || undefined}><SmokeArtwork scene={scenes[scene]} /></div>
           <SmokeEffect lightSurface={scenes[scene] === 'Chiaro'} />
           <div className="scene-title" aria-live="polite" aria-atomic="true">
             <span>0{scene + 1} / 04</span>
             <em>{scenes[scene]}</em>
           </div>
           <div className="scene-buttons">
-            <Button icon={<ArrowLeft />} iconPosition="only" aria-label="Scena precedente" variant="secondary" size="large"
-              onClick={() => setScene(i => (i + scenes.length - 1) % scenes.length)} />
+            <ActionButton action="left" aria-controls={sceneId} aria-label="Scena precedente" variant="secondary" size="large"
+              onStep={step => setScene(i => (i + scenes.length + step) % scenes.length)} />
             <Button icon={<ArrowRight />} iconPosition="end" size="large"
               onClick={() => setScene(i => (i + 1) % scenes.length)}>Cambia scena</Button>
           </div>

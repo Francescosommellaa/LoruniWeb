@@ -56,7 +56,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 25 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e Action Button. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Banner, Collapse, Misura, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
-In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` dopo la build. Controlla anche l’inversione delle icone a metà corsa e la copia negata.
+In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
 Da Panoramica apri Materiali e confronta i quattro livelli di Superficie con i quattro di Fluttuante. Base ha solo il bordo. Schermo intero proietta l’ombra più ampia. Dopo la build esegui `node scripts/check-materials.mjs <percorso-playwright>` a 1440, 390 e 320 px. Anche il vecchio collegamento `#fondamenti/ombre` deve mostrare Materiali.
 

@@ -152,6 +152,8 @@ Nello Studio la spunta conferma la registrazione di una prova locale o la copia 
 
 ### Action Button
 
+29 dicembre 2026 · Chevron condivide con Collapse il disegno originale e il gesto. Anticipo di 18° in 140 ms soltanto all’ingresso del mouse, rotazione di 90° o 180° in 170 ms. La superficie autonoma resta quella di Button. Niente secondo bersaglio nel titolo di Collapse. Nei comandi incorporati rispetta le dimensioni del contenitore e l’eccezione di Breadcrumbs per i tre punti statici.
+
 29 dicembre 2026 · Mantieni fermi il bersaglio e il centro del disegno. Le due linee esterne del menu formano la croce mentre quella centrale si accorcia. Collapse mantiene il proprio chevron. La copia raccoglie i fogli e disegna la spunta solo al successo, poi restituisce i fogli. La freccia si estende nella propria direzione e rientra alla pressione. Conserva il fotogramma corrente nelle inversioni. Con movimento ridotto mostra direttamente il risultato, senza ripartenza al ripristino.
 
 Dots Menu allunga i punti esterni fino a formare una croce. Il pannello e le sue azioni usano gli stessi tempi, origine e interruzioni di Select Sospesa.

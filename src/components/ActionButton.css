@@ -2,13 +2,13 @@
 .action-button .button-glyph :is(path, rect) { transform-origin: 12px 12px; transition: none; }
 .action-menu[aria-expanded="true"] path:first-child { transform: rotate(45deg) translateY(6px); }
 .action-menu[aria-expanded="true"] path:last-child { transform: rotate(-45deg) translateY(-6px); }
-:is(.action-menu, .action-dots)[aria-expanded="true"] path:nth-child(2) { transform: scaleX(0); opacity: 0; }
-.action-dots path { vector-effect: non-scaling-stroke; stroke-width: 3; transform: scaleX(.04); }
-.action-dots path:first-child { transform: translateX(-7px) scaleX(.04); }
-.action-dots path:last-child { transform: translateX(7px) scaleX(.04); }
-.action-dots[aria-expanded="true"] path:first-child { transform: rotate(45deg); }
-.action-dots[aria-expanded="true"] path:last-child { transform: rotate(-45deg); }
-.action-dots[aria-expanded="true"] path { stroke-width: 2; }
+:is(.action-menu, .action-dots)[aria-expanded="true"] .button-glyph path:nth-child(2) { transform: scaleX(0); opacity: 0; }
+.action-dots .button-glyph path { vector-effect: non-scaling-stroke; stroke-width: 3; transform: scaleX(.04); }
+.action-dots .button-glyph path:first-child { transform: translateX(-7px) scaleX(.04); }
+.action-dots .button-glyph path:last-child { transform: translateX(7px) scaleX(.04); }
+.action-dots[aria-expanded="true"] .button-glyph path:first-child { transform: rotate(45deg); }
+.action-dots[aria-expanded="true"] .button-glyph path:last-child { transform: rotate(-45deg); }
+.action-dots[aria-expanded="true"] .button-glyph path { stroke-width: 2; }
 .action-left .button-glyph svg { transform: scaleX(-1); }
 .action-status {
   position: absolute;
@@ -72,7 +72,7 @@
     45% { translate: 2px; }
   }
   @media (hover: hover) and (pointer: fine) {
-    .action-button:hover:enabled:not(:active, [aria-disabled]) {
+    .action-button.control-surface:hover:enabled:not(:active, [aria-disabled]) {
       &.action-copy .lucide-copy rect { transform: translate(1px, 1px); }
       &.action-copy .lucide-copy path { transform: translate(-1px, -1px); }
       &.action-menu[aria-expanded="false"] path:nth-child(2) { transform: scaleX(.72); }
@@ -80,7 +80,7 @@
       &:is(.action-left, .action-right) path:last-child { transform: translateX(2px); }
     }
   }
-  .action-button:is(.action-left, .action-right):is(:active, [data-wave="contact"]):enabled:not([aria-disabled]) path {
+  .action-button.control-surface:is(.action-left, .action-right):is(:active, [data-wave="contact"]):enabled:not([aria-disabled]) path {
     transform: translateX(-2px);
   }
 }

@@ -12,6 +12,8 @@ import { Esempio as Menu } from './action-button/Menu'
 import menuCode from './action-button/Menu.tsx?raw'
 import { Esempio as DotsMenu } from './action-button/DotsMenu'
 import dotsMenuCode from './action-button/DotsMenu.tsx?raw'
+import { Esempio as Chevron } from './action-button/Chevron'
+import chevronCode from './action-button/Chevron.tsx?raw'
 import { Esempio as Scroll } from './action-button/Scroll'
 import scrollCode from './action-button/Scroll.tsx?raw'
 import { Esempio as BackToTop } from './action-button/BackToTop'
@@ -60,6 +62,11 @@ export const actionButtonGuide: ComponentGuide = {
       ...sample(<DotsMenu />, dotsMenuCode),
     },
     {
+      id: 'chevron', title: 'Chevron',
+      description: 'Apri e richiudi gli ingredienti di Luna.',
+      ...sample(<Chevron />, chevronCode),
+    },
+    {
       id: 'scorrimento', title: 'Scorrimento orizzontale',
       description: 'Sfoglia i cocktail con le frecce o trascina la selezione con un dito.',
       ...sample(<Scroll />, scrollCode),
@@ -84,6 +91,7 @@ export const actionButtonGuide: ComponentGuide = {
     { label: 'Forma', text: <>Scegli <code>size</code> e <code>variant</code> come per Button. Usa <code>rounded</code> per il profilo circolare. Su touch lascia almeno 48 px per lato.</> },
     { label: 'Copia', text: <>Mostra il testo anche fuori dal comando. Se la copia viene rifiutata, lascia che la persona possa selezionarlo. Usa <code>onCopyResult</code> per personalizzare il messaggio.</> },
     { label: 'Menu', text: <>Collega <code>aria-controls</code> al pannello e usa lo stesso valore per <code>expanded</code> e per la sua visibilità. Per le azioni secondarie passa a <code>dots</code> un elenco di comandi con nomi distinti.</> },
+    { label: 'Chevron', text: <>Scegli <code>direction="right"</code> per ruotare verso il basso o <code>direction="down"</code> per ruotare verso l’alto. Entrambe le direzioni funzionano in ogni taglia. Se usi Collapse, il titolo include già il chevron.</> },
     { label: 'Direzione', text: <>Indica la zona da scorrere con <code>aria-controls</code>. Usa <code>page</code> e <code>onPageChange</code> per scorrere una pagina alla volta, <code>step</code> per i pixel o <code>onStep</code> per un gesto personalizzato. Per cambiare pagina usa NavigationLink.</> },
     { label: 'Tastiera', text: 'Tab raggiunge i comandi disponibili. Invio e Spazio li attivano. Nel menu a tre puntini usa le frecce per spostarti ed Esc per tornare al pulsante.' },
   ],

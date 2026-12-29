@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { scrollPage } from '../../src/components/action-scroll'
 import { ActionButton } from '../../src/components/ActionButton'
 
 export function Esempio() {
@@ -13,7 +14,7 @@ export function Esempio() {
         display: 'flex', flex: 1, alignItems: 'center', minHeight: 'var(--dimensions-control-height-touch)',
         overflowX: 'auto', overflowY: 'hidden', scrollbarWidth: 'none', scrollSnapType: 'x mandatory',
       }}
-      onScrollEnd={({ currentTarget: area }) => setIndex(Math.round(area.scrollLeft / area.clientWidth))}>
+      onScrollEnd={({ currentTarget: area }) => setIndex(scrollPage(area))}>
       {names.map(name =>
         <span key={name} className="type-brand-editorial-m"
           style={{ flex: '0 0 100%', scrollSnapAlign: 'start', textAlign: 'center' }}>{name}</span>

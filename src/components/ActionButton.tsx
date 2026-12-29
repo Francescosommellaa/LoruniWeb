@@ -1,6 +1,9 @@
 import { useEffect, useEffectEvent, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
-import { ArrowUp, Copy } from 'lucide-react'
+import { ArrowUp, ChevronLeft, ChevronRight, Copy, Ellipsis } from 'lucide-react'
 import { Button, ButtonBody, type ButtonProps } from './Button'
+import { scrollToStep } from './action-scroll'
+import { useChevron } from './use-chevron'
+import { Chevron, type ChevronDirection } from './Chevron'
 import { prepareSelect, positionSelect } from './select-position'
 import '../styles/floating-menu.css'
 import './Select.css'
@@ -10,18 +13,27 @@ import './ActionButton.css'
 
 type CopyResult = 'copied' | 'manual' | undefined
 type Command = { label: string, onSelect: () => void, disabled?: boolean }
+type Disclosure = { 'aria-controls': string, expanded: boolean, onExpandedChange: (open: boolean) => void }
 type Action =
   | { action: 'dots', items: readonly Command[] }
   | { action: 'back-to-top', atBottom?: boolean, background?: 'light' | 'dark', onReturn: () => void, className?: string }
   | { action: 'copy', text: string, onCopyResult?: (result: CopyResult) => void }
-  | { action: 'menu', 'aria-controls': string, expanded: boolean, onExpandedChange: (open: boolean) => void }
+  | ({ action: 'menu' } & Disclosure)
   | { action: 'left' | 'right', 'aria-controls': string, step?: number, onStep?: (direction: -1 | 1) => void }
   | { action: 'left' | 'right', 'aria-controls': string, page: number, onPageChange: (page: number) => void }
 
-export type ActionButtonProps = Action & Pick<ButtonProps,
-  'variant' | 'size' | 'rounded' | 'disabled' | 'loading' | 'ref' | 'aria-disabled' | 'aria-describedby'> & {
+type Common = Pick<ButtonProps, 'disabled' | 'ref'> & {
   'aria-label': string
 }
+type Surface = Common & Pick<ButtonProps,
+  'variant' | 'size' | 'rounded' | 'loading' | 'aria-disabled' | 'aria-describedby'> & { embedded?: false }
+type ChevronProps = Disclosure & { action: 'chevron', direction?: ChevronDirection } &
+  (Surface | (Common & { embedded: true }))
+type Embedded = Common & { embedded: true } & (
+  | ({ action: 'dots', onKeyDown: ButtonProps['onKeyDown'] } & Disclosure)
+  | { action: 'left' | 'right', 'aria-controls': string, onStep: (direction: -1 | 1) => void }
+)
+export type ActionButtonProps = (Action & Surface) | ChevronProps | Embedded
 
 function Glyph({ action }: { action: Action['action'] }) {
   if (action === 'back-to-top') return <ArrowUp />
@@ -65,10 +77,50 @@ function Feedback({ icon }: { icon?: ReactElement }) {
 
 export function ActionButton(props: ActionButtonProps) {
   if (!props['aria-label'].trim()) throw Error('ActionButton richiede un nome accessibile')
+  if (props.action === 'chevron') return <ChevronAction {...props} />
+  if (props.embedded) return <EmbeddedAction {...props} />
   return props.action === 'dots' ? <DotsMenu {...props} /> : <ActionControl {...props} />
 }
 
-function DotsMenu({ items, ref, action, ...common }: Extract<ActionButtonProps, { action: 'dots' }>) {
+function ChevronAction(props: ChevronProps) {
+  const { expanded, onExpandedChange, direction = 'right', disabled, ref } = props
+  const blocked = disabled || (!props.embedded && (props.loading || String(props['aria-disabled']) === 'true'))
+  const gesture = useChevron(expanded, blocked)
+  const control = {
+    ...gesture, ref, disabled, className: 'action-button action-chevron',
+    'data-chevron': direction, 'aria-expanded': expanded, 'aria-controls': props['aria-controls'],
+    'aria-label': props['aria-label'], onClick: () => onExpandedChange(!expanded),
+  }
+  const icon = <Chevron direction={direction} />
+  // The text field owns focus, colour and hit area, including its compact size.
+  if (props.embedded) return <button type="button" {...control} tabIndex={-1}
+    onMouseDown={event => event.preventDefault()}>{icon}</button>
+  return <ButtonBody input={{
+    ...control, icon, iconPosition: 'only', size: props.size, variant: props.variant,
+    rounded: props.rounded, loading: props.loading, 'aria-disabled': props['aria-disabled'],
+    'aria-describedby': props['aria-describedby'],
+  }} feedback={status => <Feedback icon={status} />} />
+}
+
+// Keep the host's native layout. Breadcrumbs owns its ordered list of links,
+// and the calendar handles disabled boundaries and focus transfers.
+function EmbeddedAction(props: Embedded) {
+  const { action, ref, disabled } = props
+  const control = {
+    ref, disabled, className: 'action-button action-' + action,
+    'aria-label': props['aria-label'], 'aria-controls': props['aria-controls'],
+  }
+  if (action === 'dots') return <button type="button" {...control} aria-expanded={props.expanded}
+    onKeyDown={props.onKeyDown} onClick={() => props.onExpandedChange(!props.expanded)}>
+    <Ellipsis aria-hidden="true" />
+  </button>
+  const Icon = action === 'left' ? ChevronLeft : ChevronRight
+  return <button type="button" {...control} onClick={() => props.onStep(action === 'left' ? -1 : 1)}>
+    <Icon aria-hidden="true" />
+  </button>
+}
+
+function DotsMenu({ items, ref, action, ...common }: Extract<Action & Surface, { action: 'dots' }>) {
   const id = useId()
   const trigger = useRef<HTMLButtonElement>(null)
   const popup = useRef<HTMLDivElement>(null)
@@ -150,29 +202,7 @@ function DotsMenu({ items, ref, action, ...common }: Extract<ActionButtonProps, 
   </>
 }
 
-// Opposite arrows can interrupt the same rail. Only the latest destination
-// should finish when reduced motion changes mid-scroll.
-const activeScrolls = new WeakMap<HTMLElement, AbortController>()
-
-function scrollToStep(area: HTMLElement, left: number) {
-  activeScrolls.get(area)?.abort()
-  const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  const finish = () => area.scrollTo({ left, behavior: 'instant' })
-  if (motion.matches) {
-    finish()
-    return null
-  }
-  const controller = new AbortController()
-  activeScrolls.set(area, controller)
-  const stop = () => controller.abort()
-  const options = { signal: controller.signal, once: true }
-  for (const event of ['scrollend', 'wheel', 'pointerdown', 'keydown']) area.addEventListener(event, stop, options)
-  motion.addEventListener('change', finish, options)
-  area.scrollTo({ left, behavior: 'smooth' })
-  return controller
-}
-
-function ActionControl(props: Exclude<ActionButtonProps, { action: 'dots' }>) {
+function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
   const { action, size, variant, rounded, loading, disabled, ref, 'aria-label': label } = props
   const [result, setResult] = useState<CopyResult>()
   const pending = useRef(false)

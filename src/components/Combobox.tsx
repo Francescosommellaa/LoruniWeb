@@ -2,7 +2,8 @@ import {
   useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState,
   type ComponentPropsWithRef,
 } from 'react'
-import { ChevronDown, Search, X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
 import type { SelectProps } from './Select'
@@ -202,15 +203,12 @@ export function Combobox({
             onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
             <X aria-hidden="true" />
           </button>}
-        <button type="button" tabIndex={-1} aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
-          aria-controls={listId} aria-expanded={open} disabled={disabled}
-          onMouseDown={event => event.preventDefault()} onClick={() => {
+        <ActionButton action="chevron" direction="down" embedded aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
+          aria-controls={listId} expanded={open} disabled={disabled} onExpandedChange={expanded => {
             input.current!.focus({ preventScroll: true })
-            if (open) restore()
-            else toggle(true)
-          }}>
-          <ChevronDown className="floating-chevron" aria-hidden="true" />
-        </button>
+            if (expanded) toggle(true)
+            else restore()
+          }} />
       </div>
       <div ref={menu} id={listId} className="select-menu floating-menu brace combobox-menu" popover="manual"
         role="listbox" aria-label={label} aria-busy={busy || undefined}

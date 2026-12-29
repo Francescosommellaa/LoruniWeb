@@ -1,6 +1,7 @@
 import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
-import { ChevronDown, ChevronRight, type LucideIcon } from 'lucide-react'
-import '../styles/floating-menu.css'
+import type { LucideIcon } from 'lucide-react'
+import { useChevron } from './use-chevron'
+import { Chevron } from './Chevron'
 import './Collapse.css'
 
 type Selection<T> = {
@@ -63,20 +64,11 @@ export function CollapseItem({ value, title, icon: Icon, disabled, children, 'ar
   const id = useId()
   const trigger = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
-  const [hover, setHover] = useState<{ motion: MediaQueryList, expanded: boolean } | null>(null)
-  const center = () => setHover(null)
   if (!group) throw new Error('CollapseItem richiede un Collapse.')
   const expanded = group.open(value)
   const unavailable = group.disabled || disabled
-  const Chevron = group.small ? ChevronDown : ChevronRight
-
-  // Like Switch, anticipate once per mouse entry. Don't replay after a press
-  // or when the motion preference changes under a stationary pointer.
-  if (hover && (unavailable || hover.expanded !== expanded)) center()
-  useLayoutEffect(() => {
-    hover?.motion.addEventListener('change', center)
-    return () => hover?.motion.removeEventListener('change', center)
-  }, [hover])
+  const direction = group.small ? 'down' : 'right'
+  const gesture = useChevron(expanded, unavailable)
 
   // A controlled change can close a panel while one of its fields has focus.
   useLayoutEffect(() => {
@@ -87,17 +79,11 @@ export function CollapseItem({ value, title, icon: Icon, disabled, children, 'ar
     <button ref={trigger} id={id} type="button" className="collapse-trigger"
       data-control-height={group.small ? 'compact' : 'default'}
       aria-expanded={expanded} aria-controls={id + '-panel'} aria-describedby={description}
-      disabled={unavailable} data-anticipate={hover ? '' : undefined}
-      onPointerEnter={event => {
-        if (unavailable || event.pointerType !== 'mouse' || event.buttons) return
-        const motion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)')
-        if (motion.matches) setHover({ motion, expanded })
-      }}
-      onPointerDown={center} onPointerLeave={center} onPointerCancel={center} onKeyDown={center}
+      disabled={unavailable} data-chevron={direction} {...gesture}
       onClick={() => group.toggle(value)}>
       {Icon && <Icon aria-hidden="true" />}
       <span>{title}</span>
-      <Chevron className="floating-chevron" aria-hidden="true" />
+      <Chevron direction={direction} />
     </button>
     <CollapsePanel ref={panel} id={id + '-panel'} aria-labelledby={id} expanded={expanded}>{children}</CollapsePanel>
   </div>
