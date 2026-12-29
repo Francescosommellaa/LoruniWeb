@@ -17,7 +17,7 @@
   gap: var(--dimensions-spacing-8);
   overflow: hidden auto;
   border-radius: var(--dimensions-radius-m);
-  scrollbar-width: thin;
+  --brace-corner: var(--dimensions-radius-m);
 }
 .scroller-content > * { flex: none; }
 .loruni-scroller[data-direction="horizontal"] > .scroller-window > .scroller-content {
@@ -43,7 +43,21 @@
   & .button-glyph svg { rotate: 90deg; }
 }
 
-/* Keep the viewport outline and system scrollbars outside the fades. */
+/* Leave room for the full grip without moving the photographs. */
+@media (hover: hover) {
+  .scroller-window:is([data-edges~="top"], [data-edges~="bottom"]) > .scroller-content {
+    padding-right: var(--brace-space, 0px);
+  }
+  .scroller-window:is([data-edges~="left"], [data-edges~="right"]) > .scroller-content {
+    padding-bottom: var(--brace-space, 0px);
+  }
+}
+.scroller-window:is([data-edges~="top"], [data-edges~="bottom"])::after {
+  right: calc(var(--dimensions-spacing-12) / 2);
+}
+.scroller-window:is([data-edges~="left"], [data-edges~="right"])::after {
+  bottom: calc(var(--dimensions-spacing-12) / 2);
+}
 .scroller-window::after {
   content: "";
   position: absolute;

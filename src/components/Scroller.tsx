@@ -1,32 +1,24 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Brace } from './Brace'
 import { ActionButton } from './ActionButton'
 import { scrollPosition, scrollToStep } from './action-scroll'
+import { horizontalWheel } from './scroller-wheel'
 import './Scroller.css'
 
 type ScrollerProps = {
   'aria-label': string
   children: ReactNode
+  surface?: 'light' | 'dark'
   maxHeight?: CSSProperties['maxHeight']
 } & (
   | { direction?: 'vertical' | 'horizontal', buttons?: boolean }
   | { direction: 'free', buttons?: never }
 )
 
-function horizontalWheel(event: WheelEvent) {
-  if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
-    event.altKey || event.shiftKey || event.deltaX || !event.deltaY) return
-  const area = event.currentTarget as HTMLElement
-  const unit = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? area.clientWidth
-    : event.deltaMode === WheelEvent.DOM_DELTA_LINE ? parseFloat(getComputedStyle(area).fontSize) : 1
-  const before = area.scrollLeft
-  if (event.deltaY > 0 ? before >= area.scrollWidth - area.clientWidth : before <= 0) return
-  area.scrollLeft += event.deltaY * unit
-  if (area.scrollLeft !== before) event.preventDefault()
-}
-
-export function Scroller({ 'aria-label': label, children, direction = 'vertical', buttons, maxHeight }: ScrollerProps) {
+export function Scroller({ 'aria-label': label, children, direction = 'vertical', buttons, surface, maxHeight }: ScrollerProps) {
   const id = useId()
   const viewport = useRef<HTMLDivElement>(null)
+  const wheel = useRef<ReturnType<typeof horizontalWheel> | null>(null)
   const motion = useRef<AbortController | null>(null)
   const [destination, setDestination] = useState<{ start: boolean, end: boolean } | null>(null)
   const [edges, setEdges] = useState('')
@@ -51,16 +43,17 @@ export function Scroller({ 'aria-label': label, children, direction = 'vertical'
     for (const child of area.children) resize.observe(child)
     measure()
     area.addEventListener('scroll', measure)
-    if (horizontal) area.addEventListener('wheel', horizontalWheel, { passive: false })
+    wheel.current = horizontal ? horizontalWheel(area) : null
     return () => {
       resize.disconnect()
       area.removeEventListener('scroll', measure)
-      area.removeEventListener('wheel', horizontalWheel)
+      wheel.current?.dispose()
       motion.current?.abort()
     }
   }, [children, horizontal, vertical])
 
   function step(sign: -1 | 1) {
+    wheel.current?.stop()
     const area = viewport.current!
     const limit = vertical ? area.scrollHeight - area.clientHeight : area.scrollWidth - area.clientWidth
     const from = scrollPosition(area, vertical)
@@ -80,10 +73,10 @@ export function Scroller({ 'aria-label': label, children, direction = 'vertical'
   return (
     <div className="loruni-scroller" data-direction={direction}>
       <div className="scroller-window" data-edges={edges}>
-        <div ref={viewport} className="scroller-content" id={id} role="region" aria-label={label}
-          tabIndex={0} style={{ maxHeight: horizontal ? undefined : maxHeight ?? '12rem' }}>
+        <Brace direct ref={viewport} className="scroller-content" id={id} label={label} surface={surface}
+          style={{ maxHeight: horizontal ? undefined : maxHeight ?? '12rem' }}>
           {children}
-        </div>
+        </Brace>
       </div>
       {buttons && <div className="scroller-actions">
         <ActionButton action="left" variant="outline" rounded aria-controls={id} onStep={step}
