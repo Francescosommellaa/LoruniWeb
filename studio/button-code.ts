@@ -61,9 +61,9 @@ export function Esempio() {
 export const variantsCode = `import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 ${buttonImport}
-import type { ButtonSize, ButtonVariant } from './components/Button'
+import type { ButtonVariant } from './components/Button'
 
-function Azione({ variant, size }: { variant: ButtonVariant, size: ButtonSize }) {
+function Azione({ variant, nome }: { variant: ButtonVariant, nome: string }) {
   const [total, setTotal] = useState(0)
   const [confirmed, setConfirmed] = useState(false)
   useEffect(() => {
@@ -79,7 +79,7 @@ function Azione({ variant, size }: { variant: ButtonVariant, size: ButtonSize })
 
   return (
     <div>
-      <Button variant={variant} size={size} suffixIcon={<ArrowRight />}
+      <Button variant={variant} suffixIcon={<ArrowRight />} aria-label={'Continua · ' + nome}
         onClick={registra} confirmed={confirmed}>Continua</Button>
       <output>Azioni registrate · {total}</output>
     </div>
@@ -87,11 +87,10 @@ function Azione({ variant, size }: { variant: ButtonVariant, size: ButtonSize })
 }
 
 export function Esempio() {
-  const variants = ['primary', 'secondary', 'outline', 'ghost'] as const
-  const sizes = ['small', 'medium', 'large'] as const
-  return <>{variants.map(variant => (
-    <div key={variant}>
-      {sizes.map(size => <Azione key={size} variant={variant} size={size} />)}
-    </div>
-  ))}</>
+  return (
+    <>
+${keys(variants).map(variant =>
+  `      <Azione variant="${variant}" nome="${variants[variant]}" />`).join('\n')}
+    </>
+  )
 }`

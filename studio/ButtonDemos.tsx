@@ -3,10 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { keys, shapes, sizes, variants } from './button-code'
 import { useSurface } from './theme'
-import { pixels } from './token-values'
 import './button-page.css'
-
-const heights = { small: 'compact', medium: 'default', large: 'touch' }
 
 function useExamples() {
   const [count, setCount] = useState(0)
@@ -41,14 +38,10 @@ function useExamples() {
 export function Sizes() {
   const [result, setResult] = useState({ size: '', count: 0 })
   return (
-    <div className="button-sizes">
+    <div className="example-row button-sizes">
       {keys(sizes).map(size => (
-        <div key={size}>
-          <span>{sizes[size]} · <span className="button-base-height">{pixels('--dimensions-control-height-' + heights[size])}</span>
-            <span className="button-touch-height">{pixels('--dimensions-control-height-touch')} su touch</span>
-          </span>
-          <Button size={size} onClick={() => setResult(r => ({ size: sizes[size], count: r.count + 1 }))}>Continua</Button>
-        </div>
+        <Button key={size} size={size} aria-label={'Continua · ' + sizes[size]}
+          onClick={() => setResult(r => ({ size: sizes[size], count: r.count + 1 }))}>Continua</Button>
       ))}
       <output className="button-result">{result.size} · Prove registrate · {result.count}</output>
     </div>
@@ -60,21 +53,14 @@ export function Types() {
   const surface = useSurface()
   return (
     <div className="button-variants" data-surface={surface}>
-      {keys(variants).map(variant => (
-        <div key={variant} role="group" aria-label={variants[variant]}>
-          <div className="button-types">
-            <h3>{variants[variant]}</h3>
-            {keys(sizes).map(size => (
-              <div key={size} data-example={size === 'medium' ? 'available' : undefined}>
-                <span>{sizes[size]}</span>
-                <Button size={size} variant={variant} suffixIcon={<ArrowRight />}
-                  aria-label={'Continua · ' + variants[variant] + ' ' + sizes[size]}
-                  {...example(variants[variant] + ' · ' + sizes[size])}>Continua</Button>
-              </div>
-            ))}
+      <div className="button-types" role="group" aria-label="Varianti">
+        {keys(variants).map(variant => (
+          <div key={variant} data-example="available">
+            <Button variant={variant} suffixIcon={<ArrowRight />} aria-label={'Continua · ' + variants[variant]}
+              {...example(variants[variant])}>Continua</Button>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
       {status}
     </div>
   )
@@ -158,22 +144,16 @@ export function Disabled() {
 export function Loading() {
   return (
     <div className="button-loading">
-      <div>
-        <h3>Con testo</h3>
-        <div className="button-loading-text">
-          {keys(sizes).map(size => (
-            <Button key={size} showLabelWhileLoading variant="primary" size={size} loading>Continua</Button>
-          ))}
-        </div>
+      <div className="button-loading-text" role="group" aria-label="Con testo">
+        {keys(sizes).map(size => (
+          <Button key={size} showLabelWhileLoading variant="primary" size={size} loading>Continua</Button>
+        ))}
       </div>
-      <div>
-        <h3>Solo icona</h3>
-        <div className="button-loading-icon">
-          {keys(sizes).map(size => (
-            <Button key={size} size={size} variant="primary" loading icon={<ArrowRight />} iconPosition="only"
-              aria-label={'Continua · ' + sizes[size]} />
-          ))}
-        </div>
+      <div className="button-loading-icon" role="group" aria-label="Solo icona">
+        {keys(sizes).map(size => (
+          <Button key={size} size={size} variant="primary" loading icon={<ArrowRight />} iconPosition="only"
+            aria-label={'Continua · ' + sizes[size]} />
+        ))}
       </div>
     </div>
   )
