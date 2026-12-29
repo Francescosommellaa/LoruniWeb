@@ -2,7 +2,8 @@
   --crumb-icon: var(--dimensions-icon-m);
   --crumb-gap: var(--dimensions-spacing-8);
   --crumb-link: var(--colori-semantici-ui-text-secondary);
-  --crumb-current: var(--disabled-label);
+  --crumb-current: var(--colori-semantici-ui-text-muted);
+  --crumb-separator: var(--colori-semantici-ui-text-muted);
   --crumb-hover: color-mix(in srgb, var(--crumb-link), var(--crumb-pressed));
   --crumb-pressed: var(--colori-semantici-ui-text-primary);
   min-inline-size: 0;
@@ -20,6 +21,7 @@
 :is([data-surface="dark"], [data-dark="true"]) .breadcrumbs {
   --crumb-link: var(--colori-base-neutral-300);
   --crumb-current: color-mix(in srgb, var(--colori-base-neutral-500) 80%, var(--colori-base-neutral-600));
+  --crumb-separator: var(--colori-base-neutral-500);
   --crumb-pressed: var(--colori-semantici-ui-text-inverse);
 }
 .breadcrumbs ol, .breadcrumbs ol > li, .breadcrumbs ol > li + li {
@@ -58,7 +60,7 @@
 .breadcrumbs .breadcrumb-separator {
   width: var(--dimensions-icon-s);
   height: var(--dimensions-icon-s);
-  color: var(--disabled-label);
+  color: var(--crumb-separator);
 }
 .breadcrumbs :is(.navigation-link, [aria-current], button) {
   display: inline-flex;

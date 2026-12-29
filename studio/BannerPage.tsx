@@ -7,7 +7,7 @@ import { Checkbox } from '../src/components/Checkbox'
 import { Select } from '../src/components/Select'
 import { TextInput } from '../src/components/TextInput'
 import { ComponentsLink } from './ComponentsLink'
-import { DisabledComparison } from './DisabledComparison'
+import { DisabledExample } from './DisabledExample'
 import './banner-page.css'
 
 const sizes = ['small', 'medium', 'large'] as const
@@ -76,7 +76,7 @@ export function BannerPage() {
         <Checkbox surface={surface} label="Disabled" checked={disabled} onCheckedChange={setDisabled}
           disabled={!action} size="touch" />
       </div>
-      <DisabledComparison>{({ disabled }) => <Example disabled={disabled} />}</DisabledComparison>
+      <DisabledExample sample={Example} />
     </article>
   )
 }

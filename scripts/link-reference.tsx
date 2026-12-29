@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from '../src/components/Link'
 import { Checkbox } from '../src/components/Checkbox'
-import { DisabledComparison } from '../studio/DisabledComparison'
+import { DisabledComparison } from './DisabledComparison'
 
 const states = [
   ['Default', 'Colori CSS', 'css-color-4'],

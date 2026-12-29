@@ -1,0 +1,74 @@
+import { createRoot } from 'react-dom/client'
+import { useState } from 'react'
+import { Checkbox } from '../src/components/Checkbox'
+import { Choicebox } from '../src/components/Choicebox'
+import { TextInputSample } from '../studio/TextInputPage'
+import { TextareaSample } from '../studio/TextareaPage'
+import { NumberInputSample } from '../studio/NumberInputPage'
+import { SelectSample } from '../studio/SelectPage'
+import { ComboboxSample } from '../studio/ComboboxPage'
+import { MultiSelectSample } from '../studio/MultiSelectPage'
+import { DatePickerSample } from '../studio/DatePickerPage'
+import { TimePickerSample } from '../studio/TimePickerPage'
+import { CheckboxSample } from '../studio/CheckboxPage'
+import { RadioButtonSample } from '../studio/RadioButtonPage'
+import { SliderSample } from '../studio/SliderPage'
+import { RangeSliderSample } from '../studio/RangeSliderPage'
+import { FileUploadSample } from '../studio/FileUploadPage'
+
+// Exercise the original mixed and editable groups away from the public examples.
+const note = [
+  { value: 'agrumi', label: 'Agrumi', description: 'Scorza di limone e pompelmo rosa.' },
+  { value: 'erbe', label: 'Erbe', description: 'Salvia, basilico e menta fresca.' },
+  { value: 'spezie', label: 'Spezie', description: 'Pepe nero e cardamomo.', disabled: true },
+]
+const profili = [
+  { value: 'fresco', label: 'Fresco', description: 'Lime e menta, con un finale leggero.' },
+  { value: 'intenso', label: 'Intenso', description: 'Cacao e caffè, con un finale amaro.' },
+]
+
+const surface = document.documentElement.dataset.surface === 'dark' ? 'dark' : 'light'
+
+export function EditableChoices() {
+  const [modifica, consentiModifica] = useState(false)
+  return <>
+    <Choicebox multiple surface={surface} label="Note aromatiche"
+      options={note} defaultValue={['agrumi']} />
+    <Checkbox surface={surface} label="Modifica il profilo"
+      checked={modifica} onCheckedChange={consentiModifica} />
+    <Choicebox surface={surface} label="Profilo del cocktail"
+      options={profili} defaultValue="fresco" disabled={!modifica} />
+  </>
+}
+
+const fields = {
+  'text-input': TextInputSample,
+  'textarea': TextareaSample,
+  'number-input': NumberInputSample,
+  'select': SelectSample,
+  'combobox': ComboboxSample,
+  'multiselect': MultiSelectSample,
+  'date-picker': DatePickerSample,
+  'time-picker': TimePickerSample,
+  'checkbox': CheckboxSample,
+  'radio-button': RadioButtonSample,
+  'slider': SliderSample,
+  'range-slider': RangeSliderSample,
+  'file-upload': FileUploadSample,
+}
+
+createRoot(document.getElementById('root')!).render(
+  <div className="studio-shell">
+    <main>
+      <article className="components input-page">
+        {Object.entries(fields).map(([name, Sample]) =>
+          <div className="disabled-pair" data-surface={surface} key={name}>
+            <div data-example="available" data-field={name}>
+              <Sample surface={surface} disabled={false} />
+            </div>
+          </div>)}
+        <section className="example-row"><EditableChoices /></section>
+      </article>
+    </main>
+  </div>,
+)

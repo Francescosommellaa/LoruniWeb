@@ -140,6 +140,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · [Avatar](../src/components/Avatar.css) incrocia le opacità di foto e iniziali in 210 ms con `ease-in-out` dopo il caricamento. Alla rimozione della foto torna alle iniziali con lo stesso ritmo. Inverti dal punto visibile solo per la stessa persona. Lascia fermi cerchio e nome. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay.
 
+### Video
+
+29 dicembre 2026 · [Video](../src/components/Video.tsx) parte su richiesta. Il pulsante mantiene posizione e focus mentre il simbolo cambia con dissolvenza di 180 ms e scala dal 91% in 210 ms. L’inversione riparte dal punto visibile. Slider segue il tempo del filmato e la presa senza interpolazione. Con movimento ridotto o colori forzati interrompi riproduzione, transizioni e loop. Consenti la visione singola su richiesta. Il ritorno alla preferenza iniziale non avvia il filmato.
+
 ### Empty State
 
 29 dicembre 2026 · Quando compare il messaggio, icona e testo percorrono Spacing 4 verso l’alto in 210 ms con `ease-in-out`. Il contenuto si legge subito. I controlli restano fermi e conservano Onda, Scia, Scatto e Impulso Soft. Sostituisci subito il messaggio con i dati disponibili, anche durante l’ingresso. Movimento ridotto e colori forzati interrompono il gesto senza riprenderlo.
