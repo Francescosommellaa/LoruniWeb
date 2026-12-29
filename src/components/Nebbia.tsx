@@ -81,7 +81,8 @@ function install() {
     if (active === watching) return
     watching = active
     if (active) {
-      changes.observe(root, { childList: true, subtree: true })
+      // Toggling native details can hide a range without firing selectionchange.
+      changes.observe(root, { childList: true, subtree: true, attributeFilter: ['open'] })
       window.addEventListener('scroll', paint, { ...options, capture: true })
       window.addEventListener('resize', paint, options)
       document.fonts.addEventListener('loadingdone', paint, options)

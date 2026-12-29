@@ -19,6 +19,8 @@
   border: var(--rule);
   border-radius: var(--edge);
 }
+/* The demo counter is announced but visually clipped. */
+.button-guide .example-frame output { user-select: none; }
 .example-frame > details {
   margin: 0;
   background: var(--veil);

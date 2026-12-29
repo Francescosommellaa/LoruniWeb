@@ -58,7 +58,7 @@ export function Code({ title, code }: { title: string, code: string }) {
           confirmed={result === 'copied'} onClick={copy} aria-label={'Copia codice · ' + title} />
       </div>
       <span className="code-lines" aria-hidden="true">{code.split('\n').map((_, i) => i + 1).join('\n')}</span>
-      <pre tabIndex={0} role="region" aria-label={'src/Esempio.tsx · ' + title}>
+      <pre className="brace" tabIndex={0} role="region" aria-label={'src/Esempio.tsx · ' + title}>
         <code data-language="tsx">{highlight(code)}</code>
       </pre>
     </div>

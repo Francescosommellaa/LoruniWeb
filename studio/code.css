@@ -64,6 +64,7 @@
 }
 .code-actions > span { display: none; }
 .studio-code .copy-feedback {
+  user-select: none;
   position: absolute;
   width: 1px;
   height: 1px;
