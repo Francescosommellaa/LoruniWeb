@@ -31,6 +31,8 @@ Nello Studio il suggerimento segue il nome dell’icona anche quando cambia dura
 
 29 dicembre 2026 · Il testo è leggibile da subito. All’ingresso solo il simbolo di Error si assesta dal 91% in 210 ms con `ease-in-out`. Movimento ridotto e colori forzati lo fermano alla misura finale, senza replay. Riprova usa l’Onda e lo shaker di Button. Il collegamento usa Scia. Il riferimento segue apertura, inversione e chiusura di Collapse Small.
 
+Nella variante Card di Error il simbolo esegue lo stesso gesto. Titolo e descrizione restano fermi, senza ritardi. La superficie non reagisce al puntatore. Il Button facoltativo conserva l’Onda, il focus e lo shaker durante la riprova.
+
 ## Continuità delle interazioni
 
 Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progettazione identifica l’origine del gesto, l’elemento che si muove e il punto di arrivo. Verifica anche il percorso inverso e le interruzioni. Le durate citate sono quelle dello Studio e si possono calibrare sul contesto.
