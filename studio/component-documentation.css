@@ -1,11 +1,10 @@
 .components.component-documentation {
   --section-space: var(--dimensions-spacing-32);
   margin-block: var(--dimensions-spacing-16) var(--section-space);
-  border-bottom: var(--rule);
 }
+.component-documentation > .loruni-separatore { border-color: var(--line); }
 .component-documentation .lead { max-width: none; margin-bottom: var(--section-space); }
 .component-documentation > section {
-  border-top: var(--rule);
   padding-block: var(--section-space);
 }
 .component-documentation h2[id] {

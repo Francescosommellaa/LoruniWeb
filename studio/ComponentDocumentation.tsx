@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+import { Separatore } from '../src/components/Separatore'
 import { practices, type ComponentPage, type Practice } from './component-guide'
 import { PageDirections } from './navigation-link/PageDirections'
 import { ComponentExample } from './ComponentExample'
@@ -27,10 +29,14 @@ function Guide({ current }: { current: ComponentPage }) {
       <h1 id="titolo">{current.title}</h1>
       <p className="lead">{description}</p>
       {examples.map(({ id, title, description, code, demo }) => (
-        <ComponentExample key={id} id={sectionId(id)} title={title} description={description} code={code}>
-          {demo}
-        </ComponentExample>
+        <Fragment key={id}>
+          <Separatore />
+          <ComponentExample id={sectionId(id)} title={title} description={description} code={code}>
+            {demo}
+          </ComponentExample>
+        </Fragment>
       ))}
+      <Separatore />
       <section className="documentation-practices" aria-labelledby={sectionId(practices.id)}>
         <h2 id={sectionId(practices.id)} tabIndex={-1}>{practices.title}</h2>
         <Rules items={rules} />
@@ -39,6 +45,7 @@ function Guide({ current }: { current: ComponentPage }) {
           <Rules items={comparison.items} />
         </>}
       </section>
+      <Separatore />
     </article>
   )
 }

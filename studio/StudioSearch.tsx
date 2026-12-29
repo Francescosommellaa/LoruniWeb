@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Search } from 'lucide-react'
 import { NavigationLink } from '../src/components/NavigationLink'
+import { Separatore } from '../src/components/Separatore'
 import './search.css'
 
 type Group = { title: string, pages: { title: string, href: string }[] }
@@ -85,6 +86,7 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
           }} />
         <button type="button" aria-label="Chiudi ricerca" onClick={() => panel.current!.close()}><kbd>Esc</kbd></button>
       </div>
+      <Separatore />
       <div className="search-results brace" ref={results} onClick={event => {
         const link = event.target instanceof Element && event.target.closest('a')
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return

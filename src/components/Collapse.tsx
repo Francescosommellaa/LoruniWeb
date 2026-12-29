@@ -2,6 +2,7 @@ import { createContext, useContext, useId, useLayoutEffect, useRef, useState, ty
 import type { LucideIcon } from 'lucide-react'
 import { useChevron } from './use-chevron'
 import { Chevron } from './Chevron'
+import { Separatore } from './Separatore'
 import './Collapse.css'
 
 type Selection<T> = {
@@ -76,6 +77,7 @@ export function CollapseItem({ value, title, icon: Icon, disabled, children, 'ar
   }, [expanded])
 
   return <div className="collapse-item">
+    {!group.small && <Separatore />}
     <button ref={trigger} id={id} type="button" className="collapse-trigger"
       data-control-height={group.small ? 'compact' : 'default'}
       aria-expanded={expanded} aria-controls={id + '-panel'} aria-describedby={description}
@@ -86,6 +88,7 @@ export function CollapseItem({ value, title, icon: Icon, disabled, children, 'ar
       <Chevron direction={direction} />
     </button>
     <CollapsePanel ref={panel} id={id + '-panel'} aria-labelledby={id} expanded={expanded}>{children}</CollapsePanel>
+    {!group.small && <Separatore />}
   </div>
 }
 
