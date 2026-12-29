@@ -6,7 +6,7 @@
 
 ## Tema dello Studio
 
-29 dicembre 2026 · Su richiesta del titolare, un solo Switch «Fondo scuro» nella testata, accanto a Studio, cambia l’intera interfaccia. All’apertura il fondo è chiaro. La scelta vale per la navigazione corrente. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Confronta Disponibile e Disabled insieme, prima in un tema e poi nell’altro. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni, illustrazioni e superficie del Banner mantengono i colori che illustrano.
+29 dicembre 2026 · Su richiesta del titolare, un solo Switch «Fondo scuro» nella testata, accanto a Studio, cambia l’intera interfaccia. Al primo accesso segui il tema del sistema e i suoi cambiamenti. Dal primo uso dello Switch ricorda la scelta nello stesso browser anche dopo la ricarica, fino al prossimo cambio manuale o alla cancellazione dei dati locali. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Confronta Disponibile e Disabled insieme, prima in un tema e poi nell’altro. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni, illustrazioni e superficie del Banner mantengono i colori che illustrano.
 
 Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per il sito. Il contratto riguarda la base grafica della home corrente, delle informative, del consenso e di `/logo/`. Contenuti e pubblicazione restano separati.
 

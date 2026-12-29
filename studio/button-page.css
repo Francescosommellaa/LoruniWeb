@@ -8,6 +8,9 @@
 .button-page-title { justify-content: space-between; }
 .button-guide .lead { margin-bottom: var(--dimensions-spacing-12); }
 .button-guide h2[id] { scroll-margin-block-start: var(--dimensions-spacing-96); }
+@media (max-width: 40rem) {
+  .button-guide h2[id] { scroll-margin-block-start: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-24)); }
+}
 .button-guide h2:focus-visible { outline-offset: var(--dimensions-spacing-4); }
 .button-page-title .components-link { margin: 0; }
 .button-guide .lead { max-width: none; }

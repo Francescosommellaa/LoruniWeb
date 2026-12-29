@@ -393,7 +393,7 @@ export function Studio() {
           {section === 'Fondamenti' ? <Foundations topic={topic} /> : <Page />}
           {component && <ComponentNavigation current={component} />}
         </main>
-        <PageScroll background={theme.surface} />
+        <PageScroll background={theme.surface} route={hash} />
       </div>
     </StudioSurface>
   )

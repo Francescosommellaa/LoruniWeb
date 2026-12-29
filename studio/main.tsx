@@ -1,7 +1,10 @@
+import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { Studio } from './Studio'
 import { Nebbia } from '../src/components/Nebbia'
 import { ImpulsoSoft } from '../src/components/ImpulsoSoft'
 import './studio.css'
 
-createRoot(document.getElementById('root')!).render(<><Studio /><Nebbia /><ImpulsoSoft /></>)
+// Apply the saved surface before the entry module releases the first paint.
+const root = createRoot(document.getElementById('root')!)
+flushSync(() => root.render(<><Studio /><Nebbia /><ImpulsoSoft /></>))

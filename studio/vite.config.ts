@@ -25,6 +25,10 @@ export default defineConfig({
     react(),
     {
       name: 'studio-shared-assets',
+      // The bundled module replaces the original script tag and drops blocking.
+      transformIndexHtml(html) {
+        return html.replace('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin')
+      },
       generateBundle() {
         this.emitFile({ type: 'asset', fileName: '_headers', source: headers })
         for (const fileName of [

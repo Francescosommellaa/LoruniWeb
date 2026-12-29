@@ -6,6 +6,10 @@ Apri Cerca dalla barra o con Ctrl + K (⌘ K su Mac). Digita parte del titolo e 
 
 ## Tema globale
 
+29 dicembre 2026 · Segui il sistema finché la persona non sceglie un tema. Solo a quel gesto salva `light` o `dark` in `localStorage` con chiave `loruni.studio.theme` per ricordare la preferenza richiesta. Il valore resta nel profilo del browser sul dominio Studio, senza invii, copie sul server o cronologia. Lo switch successivo lo sovrascrive. Cancellando i dati del sito si torna al sistema. Se lo spazio locale è bloccato, la scelta vale nella pagina aperta.
+
+Verifica preferenza, fluidità e visibilità della testata al ricaricamento con `node scripts/check-theme-preference.mjs <percorso-playwright>`, `node scripts/check-theme-motion.mjs <percorso-playwright>` e `node scripts/check-studio-reload.mjs <percorso-playwright>`.
+
 29 dicembre 2026 · Per tutte le prove sui due fondi usa «Fondo scuro» accanto al menu Studio. Verifica gli stessi esempi in sequenza, incluse le coppie Disponibile e Disabled. Dopo la build esegui `node scripts/check-studio-theme.mjs <percorso-playwright>` per tema, navigazione, interruzioni e stato dei campi.
 
 Il 26 dicembre 2026 il Founder ha autorizzato lo Studio pubblico su [loruni-design-studio.pages.dev](https://loruni-design-studio.pages.dev). Questa configurazione sostituisce la proposta iniziale di Workers Static Assets. Al controllo del 26 dicembre 2026 anche `studio.loruni.it` è collegato a questo progetto e risponde senza autenticazione.
