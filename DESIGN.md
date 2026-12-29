@@ -98,6 +98,8 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 Su indicazione del titolare, lato e allineamento sono automatici. Prova prima sopra, poi sotto e ai lati. Mantieni liberi gli altri pulsanti e orienta la punta verso il comando. Se tutti i lati sono occupati, cerca spazio sopra il gruppo. Al limite superiore dello schermo, se manca anche quello spazio, cerca sotto il gruppo. Ricalcola la posizione durante lo scorrimento e al ridimensionamento.
 
+Nello Studio i comandi con sola icona mostrano il proprio nome con Tooltip. Lo stesso componente sostituisce i suggerimenti nativi di tema, Feedback, Breadcrumbs e punti di stato isolati. Conserva il nome accessibile anche a suggerimento chiuso. Se la pagina fornisce già una descrizione esplicita, mostra solo quella. I comandi Disabled restano senza risposta al passaggio e al tocco.
+
 ## Toast
 
 29 dicembre 2026 · [Toast](src/components/Toast.tsx) conferma un esito senza interrompere la pagina. Segui gli [usi di Geist](https://vercel.com/geist/toast) con il materiale Fluttuante Menu di Loruni, testo Body M e un solo messaggio in basso a destra. Su schermi stretti lascia andare a capo testo e azione. Conferma, avviso ed errore abbinano il testo a un segno distinto nei colori semantici di stato. Usa Link per un riferimento, Button per un’azione facoltativa e Action Button per chiudere. Mantieni nella pagina le istruzioni indispensabili.

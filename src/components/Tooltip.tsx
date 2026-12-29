@@ -1,4 +1,6 @@
-import { cloneElement, useId, useLayoutEffect, useRef, type HTMLAttributes, type ReactElement, type ReactNode } from 'react'
+import { cloneElement, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactElement, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { ControlHints, type ControlHintProps } from './control-hints'
 import { CircleAlert, CircleCheck, TriangleAlert } from 'lucide-react'
 import '../styles/materials.css'
 import './Tooltip.css'
@@ -22,7 +24,7 @@ function position(box: DOMRect, tip: HTMLElement) {
   const gap = parseFloat(getComputedStyle(tip).paddingInlineStart)
   const x = Math.max(gap, Math.min(box.left + (box.width - w) / 2, vw - w - gap))
   const y = Math.max(gap, Math.min(box.top + (box.height - h) / 2, vh - h - gap))
-  const buttons = document.querySelectorAll('button, [role="button"], input:is([type="button"], [type="submit"], [type="reset"]), a[href]')
+  const buttons = document.querySelectorAll('button, [role="button"], input:is([type="button"], [type="submit"], [type="reset"], [type="radio"]), a[href]')
   const obstacles = Array.from(buttons)
     .filter(node => node.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
     .map(node => node.getBoundingClientRect())
@@ -67,8 +69,12 @@ function position(box: DOMRect, tip: HTMLElement) {
   tip.style.setProperty('--tip-point', point + 'px')
 }
 
-function bindTooltip(tip: HTMLElement, delay: number) {
-  const anchor = tip.parentElement!
+function bindTooltip(tip: HTMLElement, delay: number, anchor = tip.parentElement!) {
+  const automatic = anchor !== tip.parentElement
+  const control = anchor instanceof HTMLLabelElement ? anchor.control : anchor
+  const unavailable = () => !control || control.matches(':disabled, [aria-disabled="true"]:not([aria-busy], [data-confirmed])') ||
+    !!anchor.closest('[inert], [hidden]') || !anchor.checkVisibility({ visibilityProperty: true }) ||
+    (automatic && anchor.hasAttribute('aria-keyshortcuts') && !!anchor.innerText.trim())
   let timer: number | undefined
   let focused = false
   let hovered = false
@@ -82,19 +88,23 @@ function bindTooltip(tip: HTMLElement, delay: number) {
 
   function show() {
     window.clearTimeout(timer)
-    if (tip.matches(':popover-open')) return
+    if (tip.matches(':popover-open') || unavailable()) return
     document.querySelector<HTMLElement>('.loruni-tooltip:popover-open')?.hidePopover()
     const reversing = tip.getAnimations().some(a => a instanceof CSSTransition && a.transitionProperty === 'opacity')
     if (!reversing) tip.setAttribute('data-measuring', '')
     tip.showPopover()
     const update = () => {
       const box = anchor.getBoundingClientRect()
-      if (box.bottom <= 0 || box.top >= innerHeight || box.right <= 0 || box.left >= innerWidth) close()
+      if (unavailable() || box.bottom <= 0 || box.top >= innerHeight || box.right <= 0 || box.left >= innerWidth) close()
       else position(box, tip)
     }
     const observer = new ResizeObserver(update)
     observer.observe(anchor)
     observer.observe(tip)
+    const state = new MutationObserver(update)
+    state.observe(anchor, { attributes: true, attributeFilter: ['disabled', 'aria-disabled', 'aria-expanded'], subtree: anchor instanceof HTMLLabelElement })
+    // Refit changing labels (e.g. password visibility) before the next paint.
+    state.observe(tip, { characterData: true, childList: true, subtree: true })
     const events = new AbortController()
     const { signal } = events
     tip.addEventListener('beforetoggle', () => {
@@ -102,6 +112,7 @@ function bindTooltip(tip: HTMLElement, delay: number) {
       touched = false
       tip.removeAttribute('data-shown')
       observer.disconnect()
+      state.disconnect()
       events.abort()
     }, { once: true })
     update()
@@ -114,11 +125,12 @@ function bindTooltip(tip: HTMLElement, delay: number) {
     window.addEventListener('resize', update, { signal })
     document.addEventListener('scroll', update, { capture: true, signal })
     document.addEventListener('pointerdown', event => {
-      if (!anchor.contains(event.target as Node)) close()
+      if (!anchor.contains(event.target as Node) && !tip.contains(event.target as Node)) close()
     }, { capture: true, signal })
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !event.isComposing) {
-        event.preventDefault()
+        // A hint must not consume the Escape of a dialog, menu or notification.
+        if (!automatic) event.preventDefault()
         close()
       }
     }, { capture: true, signal })
@@ -126,22 +138,42 @@ function bindTooltip(tip: HTMLElement, delay: number) {
 
   const events = new AbortController()
   const { signal } = events
-  anchor.addEventListener('pointerenter', event => {
+  function schedule() {
+    window.clearTimeout(timer)
+    if (delay <= 0) return show()
+    const active = document.activeElement
+    timer = window.setTimeout(() => {
+      if (document.activeElement === active || !document.activeElement?.matches(':focus-visible')) show()
+    }, delay)
+  }
+  function enter(event: PointerEvent) {
     if (event.pointerType === 'touch' || !matchMedia('(any-hover: hover)').matches) return
     hovered = true
     window.clearTimeout(timer)
     if (tip.matches(':popover-open')) return
-    if (delay > 0) timer = window.setTimeout(show, delay)
-    else show()
-  }, { signal })
-  anchor.addEventListener('pointerleave', event => {
+    // Scrolling with Tab can put a different icon beneath a stationary pointer.
+    if (document.activeElement?.matches(':focus-visible') && document.querySelector('.loruni-tooltip:popover-open')) {
+      anchor.addEventListener('pointermove', schedule, { once: true, signal })
+    } else schedule()
+  }
+  function leave(event: PointerEvent) {
     if (event.pointerType === 'touch') return
     hovered = false
+    anchor.removeEventListener('pointermove', schedule)
     window.clearTimeout(timer)
     if (!focused && !touched) timer = window.setTimeout(close, 100)
-  }, { signal })
+  }
+  anchor.addEventListener('pointerenter', enter, { signal })
+  anchor.addEventListener('pointerleave', leave, { signal })
+  if (automatic) {
+    tip.addEventListener('pointerenter', enter, { signal })
+    tip.addEventListener('pointerleave', leave, { signal })
+    anchor.addEventListener('click', () => {
+      if (anchor.hasAttribute('aria-haspopup') || anchor.hasAttribute('aria-expanded')) close()
+    }, { signal })
+  }
   anchor.addEventListener('pointerup', event => {
-    if (event.pointerType === 'touch' && !tip.contains(event.target as Node)) {
+    if (event.pointerType === 'touch' && !tip.contains(event.target as Node) && !unavailable()) {
       if (touched) close()
       else {
         touched = true
@@ -150,8 +182,16 @@ function bindTooltip(tip: HTMLElement, delay: number) {
     }
   }, { signal })
   anchor.addEventListener('focusin', event => {
+    // A closing popup restores focus before its trigger collapses.
+    const panel = anchor.getAttribute('aria-controls')
+    if (automatic && panel && event.relatedTarget instanceof Node &&
+      document.getElementById(panel)?.contains(event.relatedTarget)) return
     focused = (event.target as Element).matches(':focus-visible')
-    if (focused) show()
+    // The browser can restore focus from within hidePopover(). Finish that
+    // operation before opening a hint, without waiting for the next frame.
+    if (focused) queueMicrotask(() => {
+      if (focused && !signal.aborted) show()
+    })
   }, { signal })
   anchor.addEventListener('focusout', () => {
     focused = false
@@ -163,25 +203,50 @@ function bindTooltip(tip: HTMLElement, delay: number) {
   }
 }
 
-export function Tooltip({ trigger, children, delay = 150,
-  arrow = true, textAlign = 'center', variant }: TooltipProps) {
-  const id = useId()
+type PanelProps = Omit<TooltipProps, 'trigger'> & { id: string, anchor?: HTMLElement }
+
+function TooltipPanel({ id, anchor, children, delay = 150, arrow = true, textAlign = 'center', variant }: PanelProps) {
   const panel = useRef<HTMLSpanElement>(null)
   const Icon = variant && icons[variant]
+  useLayoutEffect(() => bindTooltip(panel.current!, delay, anchor), [delay, anchor])
+  // Portal events travel up the React tree. They belong to the hint alone,
+  // including when a calendar or another popover contains the trigger.
+  return <span ref={panel} id={id} role="tooltip" popover="manual" className="loruni-tooltip material-tooltip"
+    onBeforeToggle={event => event.stopPropagation()} onToggle={event => event.stopPropagation()}
+    data-arrow={arrow || undefined} data-variant={variant} style={{ textAlign }}>
+    {Icon && <Icon aria-hidden="true" />}
+    <span>{children}</span>
+  </span>
+}
 
-  useLayoutEffect(() => bindTooltip(panel.current!, delay), [delay])
+// Keep the control in its original flex/grid slot and outside the tooltip.
+// The visible text repeats the accessible name, so don't announce it twice.
+export function ControlTooltip({ trigger, children }: ControlHintProps) {
+  const id = useId()
+  const ref = useRef<HTMLElement>(null)
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null)
+  useImperativeHandle(trigger.props.ref, () => ref.current!, [])
+  useLayoutEffect(() => { setAnchor(ref.current) }, [])
+  return <>
+    {cloneElement(trigger, { title: undefined, ref })}
+    {anchor && createPortal(
+      <TooltipPanel id={id} anchor={anchor}>{children}</TooltipPanel>,
+      anchor.closest('dialog') ?? document.body,
+    )}
+  </>
+}
 
+export function Tooltip({ trigger, ...props }: TooltipProps) {
+  const id = useId()
   return (
     <span className="tooltip-anchor">
-      {cloneElement(trigger, {
-        'aria-describedby': [trigger.props['aria-describedby'], id].filter(Boolean).join(' '),
-        title: '',
-      })}
-      <span ref={panel} id={id} role="tooltip" popover="manual" className="loruni-tooltip material-tooltip"
-        data-arrow={arrow || undefined} data-variant={variant} style={{ textAlign }}>
-        {Icon && <Icon aria-hidden="true" />}
-        <span>{children}</span>
-      </span>
+      <ControlHints value={null}>
+        {cloneElement(trigger, {
+          'aria-describedby': [trigger.props['aria-describedby'], id].filter(Boolean).join(' '),
+          title: undefined,
+        })}
+      </ControlHints>
+      <TooltipPanel id={id} {...props} />
     </span>
   )
 }
