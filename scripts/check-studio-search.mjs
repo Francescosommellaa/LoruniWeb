@@ -26,10 +26,11 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 93)
+      assert.equal(await links.count(), 96)
       assert.deepEqual(await panel.locator('a[href^="#componenti/misura"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/misura', ...['base', 'valore', 'scala', 'intervalli',
-          'secondario', 'archi', 'attesa', 'guida'].map(id => '#componenti/misura/' + id)])
+          'secondario', 'archi', 'attesa', 'spicchio', 'spicchio-dimensioni', 'spicchio-colori',
+          'guida'].map(id => '#componenti/misura/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/feedback"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/feedback', ...['base', 'in-linea', 'select', 'metadati',
           'icone', 'guida'].map(id => '#componenti/feedback/' + id)])

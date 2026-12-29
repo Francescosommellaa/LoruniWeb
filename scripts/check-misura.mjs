@@ -3,7 +3,9 @@ import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { preview } from 'vite'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createServer, preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
 import { codeToggle, expectCode } from './studio-code-panel.mjs'
 
@@ -11,7 +13,75 @@ const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwrig
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4496, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
 const url = 'http://127.0.0.1:4496/#componenti'
-const ids = ['base', 'valore', 'scala', 'intervalli', 'secondario', 'archi', 'attesa']
+const ids = ['base', 'valore', 'scala', 'intervalli', 'secondario', 'archi', 'attesa',
+  'spicchio', 'spicchio-dimensioni', 'spicchio-colori']
+
+async function checkPieInputs() {
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  try {
+    const { Misura } = await vite.ssrLoadModule('/src/components/Misura.tsx')
+    for (const [value, expected] of [[-2, 0], [101, 100], [NaN, 0], [Infinity, 0], [-Infinity, 0], [12.5, 12.5]]) {
+      const html = renderToStaticMarkup(createElement(Misura, {
+        variant: 'pie', value, size: 32, width: 24, height: 16, 'aria-label': 'Scorta',
+      }))
+      assert.match(html, /role="img"/)
+      assert.ok(html.includes('aria-label="Scorta · ' + expected + '%"'))
+      assert.ok(html.includes('--misura-value:' + expected))
+      assert.ok(html.includes('width:24px') && html.includes('height:16px'))
+    }
+  } finally {
+    await vite.close()
+  }
+}
+
+async function checkPie(page, blocks) {
+  const samples = blocks.locator('.misura-pie')
+  assert.equal(await samples.count(), 13)
+  const pies = index => blocks.nth(index).locator('.misura-pie')
+  assert.deepEqual(await pies(7).evaluateAll(nodes => nodes.map(n => n.parentElement.innerText.trim())),
+    ['0%', '25%', '50%', '75%', '100%'])
+  assert.deepEqual(await pies(8).evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().width)), [13, 16, 24, 32])
+  assert.deepEqual(await pies(9).evaluateAll(nodes => nodes.map(n => getComputedStyle(n).color ===
+    getComputedStyle(n.parentElement).color)), [true, false, false, false])
+  assert.equal(await pies(9).evaluateAll(nodes => new Set(nodes.map(n => getComputedStyle(n).color)).size), 4)
+  for (const icon of await samples.all()) {
+    await icon.scrollIntoViewIfNeeded()
+    assert.ok(await icon.evaluate(n => {
+      const bounds = n.getBoundingClientRect()
+      return bounds.width === bounds.height && bounds.left >= 0 && bounds.right <= innerWidth &&
+        n.checkVisibility({ opacityProperty: true }) && n.getAttribute('aria-hidden') === 'true' &&
+        n.parentElement.innerText.includes('%') && [...n.querySelectorAll('circle')].length === 2 &&
+        [...n.querySelectorAll('circle')].every(c => getComputedStyle(c).stroke === getComputedStyle(n).color)
+    }))
+  }
+  // Sample the painted sector in each quadrant, starting at the top right.
+  assert.deepEqual(await pies(7).evaluateAll(nodes => nodes.map(n => {
+    const sector = n.querySelector('circle:last-child')
+    const inverse = sector.getCTM().inverse()
+    return [[10, 6], [10, 10], [6, 10], [6, 6]].map(([x, y]) =>
+      Number(sector.isPointInStroke(new DOMPoint(x, y).matrixTransform(inverse)))).join('')
+  })), ['0000', '1000', '1100', '1110', '1111'])
+  const input = blocks.nth(8).getByRole('slider')
+  const length = () => pies(8).first().evaluate(n => parseFloat(getComputedStyle(n.lastElementChild).strokeDasharray))
+  assert.equal(await length(), 50)
+  await input.press('End')
+  await page.waitForFunction(() => {
+    const icon = document.querySelector('[aria-labelledby="componenti/misura/spicchio-dimensioni"] .misura-pie')
+    const value = parseFloat(getComputedStyle(icon.lastElementChild).strokeDasharray)
+    return value > 55 && value < 99
+  })
+  await input.press('Home')
+  assert.ok(await length() > 0)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  assert.equal(await length(), 0)
+  await input.press('End')
+  assert.equal(await length(), 100)
+  await input.press('Home')
+  for (let i = 0; i < 5; i++) await input.press('PageUp')
+  assert.equal(await length(), 50)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  assert.equal(await samples.evaluateAll(nodes => nodes.flatMap(n => n.getAnimations({ subtree: true })).length), 0)
+}
 
 function compile(sources) {
   const files = []
@@ -58,7 +128,7 @@ async function check(width, height) {
   }))
   const slider = blocks.first().getByRole('slider')
   const active = () => rings(0).last().evaluate(n => parseFloat(getComputedStyle(n.querySelector('.misura-fill')).strokeDasharray))
-  const busy = blocks.last().getByRole('button', { name: 'Mostra risultato' })
+  const busy = blocks.nth(6).getByRole('button', { name: 'Mostra risultato' })
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     await page.evaluate(() => document.fonts.ready)
@@ -112,12 +182,13 @@ async function check(width, height) {
     for (let i = 0; i < 5; i++) await slider.press('PageUp')
     assert.deepEqual(await values(0), Array(4).fill('50'))
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await blocks.last().getByRole('button', { name: 'Ricalcola' }).press('Space')
+    await blocks.nth(6).getByRole('button', { name: 'Ricalcola' }).press('Space')
     assert.ok(await rings(6).last().evaluate(n => n.getAnimations({ subtree: true }).some(a => a.playState === 'running')))
     await page.emulateMedia({ forcedColors: 'active' })
     assert.equal(await rings(6).last().evaluate(n => n.getAnimations({ subtree: true }).length), 0)
     await page.emulateMedia({ forcedColors: 'none' })
     assert.equal(await rings(6).last().evaluate(n => n.getAnimations({ subtree: true }).length), 0)
+    await checkPie(page, blocks)
     const sources = []
     for (const block of await blocks.all()) {
       const toggle = codeToggle(block)
@@ -140,10 +211,11 @@ async function check(width, height) {
   await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
   assert.deepEqual(errors, [])
   await page.close()
-  console.log(width, 'px · Misura, sette esempi, temi, movimento e codice OK')
+  console.log(width, 'px · Misura, dieci esempi, temi, movimento e codice OK')
 }
 
 try {
+  await checkPieInputs()
   for (const size of [[1440, 960], [390, 844], [320, 740]]) await check(...size)
 } finally {
   await browser.close()
