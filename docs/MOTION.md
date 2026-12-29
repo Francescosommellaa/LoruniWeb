@@ -174,6 +174,8 @@ Nello Studio la spunta conferma la registrazione di una prova locale o la copia 
 
 ### Action Button
 
+29 dicembre 2026 · Per i passi numerici riusa la pressione e l’assestamento elastico di Number Input, anche nei comandi autonomi. Al passaggio si estende il tratto verticale del più o quello orizzontale del meno. Al rilascio il più sale, il meno scende e il segno torna al centro. Un solo gesto per pressione prolungata, senza muovere il pulsante. In movimento ridotto il valore cambia senza spostamenti né rimbalzi.
+
 29 dicembre 2026 · L’occhio aperto invita a mostrare la password. Quando il testo diventa visibile le palpebre si incontrano, la pupilla si ritira e compaiono le ciglia. Il gesto inverso riapre lo stesso occhio. Usa il ritmo condiviso di 210 ms con `ease-in-out` e conserva il fotogramma nelle inversioni. Il tipo del campo e il nome accessibile cambiano subito. Con movimento ridotto applica lo stato finale senza replay.
 
 29 dicembre 2026 · Chevron condivide con Collapse il disegno originale e il gesto. Anticipo di 18° in 140 ms soltanto all’ingresso del mouse, rotazione di 90° o 180° in 170 ms. La superficie autonoma resta quella di Button. Niente secondo bersaglio nel titolo di Collapse. Nei comandi incorporati rispetta le dimensioni del contenitore e i colori neutri di Breadcrumbs.

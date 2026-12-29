@@ -16,6 +16,8 @@ import { Esempio as Close } from './action-button/Close'
 import closeCode from './action-button/Close.tsx?raw'
 import { Esempio as Password } from './action-button/Password'
 import passwordCode from './action-button/Password.tsx?raw'
+import { Esempio as Counter } from './action-button/Counter'
+import counterCode from './action-button/Counter.tsx?raw'
 import { Esempio as Chevron } from './action-button/Chevron'
 import chevronCode from './action-button/Chevron.tsx?raw'
 import { Esempio as Scroll } from './action-button/Scroll'
@@ -76,6 +78,11 @@ export const actionButtonGuide: ComponentGuide = {
       ...sample(<Password />, passwordCode),
     },
     {
+      id: 'contatore', title: 'Aumenta e diminuisci',
+      description: 'Scegli da 1 a 8 bicchieri. Tieni premuto il più o il meno per cambiare il numero più velocemente.',
+      ...sample(<Counter />, counterCode),
+    },
+    {
       id: 'chevron', title: 'Chevron',
       description: 'Apri e richiudi gli ingredienti di Luna.',
       ...sample(<Chevron />, chevronCode),
@@ -109,6 +116,7 @@ export const actionButtonGuide: ComponentGuide = {
     { label: 'Direzione', text: <>Indica la zona da scorrere con <code>aria-controls</code>. Usa <code>page</code> e <code>onPageChange</code> per scorrere una pagina alla volta, <code>step</code> per i pixel o <code>onStep</code> per un gesto personalizzato. Per cambiare pagina usa NavigationLink.</> },
     { label: 'X', text: <>Usa <code>close</code> con <code>onClose</code> per chiudere un avviso e <code>remove</code> con <code>onRemove</code> per togliere un elemento. Indica cosa chiudi o rimuovi nel nome accessibile e restituisci il focus a un comando disponibile.</> },
     { label: 'Password', text: <>Usa <code>visible</code> per il tipo del campo e per l’occhio. Il nome del comando segue la visibilità. Con <code>TextInput</code> di tipo <code>password</code> il pulsante è già incluso.</> },
+    { label: 'Quantità', text: <>Usa <code>increment</code> e <code>decrement</code> per passare +1 o −1 a <code>onStep</code>. Ai limiti disattiva solo il verso che li supererebbe. Con <code>repeatOnHold</code> puoi tenere premuto il pulsante o la barra spaziatrice. In Number Input i comandi sono già inclusi.</> },
     { label: 'Tastiera', text: 'Tab raggiunge i comandi disponibili. Invio e Spazio li attivano. Nel menu a tre puntini usa le frecce per spostarti ed Esc per tornare al pulsante.' },
   ],
 }

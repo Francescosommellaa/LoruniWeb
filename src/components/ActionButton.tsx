@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
-import { ArrowUp, ChevronLeft, ChevronRight, Copy } from 'lucide-react'
+import { ArrowUp, ChevronLeft, ChevronRight, Copy, Minus, Plus } from 'lucide-react'
 import { Button, ButtonBody, type ButtonProps } from './Button'
 import { scrollToStep } from './action-scroll'
 import { useChevron } from './use-chevron'
+import { useNumberStep } from './use-number-step'
 import { Chevron, type ChevronDirection } from './Chevron'
 import { prepareSelect, positionSelect } from './select-position'
 import '../styles/floating-menu.css'
@@ -29,6 +30,11 @@ type Surface = Common & Pick<ButtonProps,
   'variant' | 'size' | 'rounded' | 'loading' | 'aria-disabled' | 'aria-describedby'> & { embedded?: false }
 type ChevronProps = Disclosure & { action: 'chevron', direction?: ChevronDirection } &
   (Surface | (Common & { embedded: true }))
+type StepProps = ({ action: 'increment' } | { action: 'decrement' }) & {
+  'aria-controls': string
+  onStep: (direction: -1 | 1) => void
+  repeatOnHold?: boolean
+} & (Surface | (Common & { embedded: true }))
 type PasswordProps = {
   action: 'password'
   'aria-controls': string
@@ -43,7 +49,7 @@ type Embedded = Common & { embedded: true } & (
   | ({ action: 'dots', onKeyDown: ButtonProps['onKeyDown'] } & Disclosure)
   | { action: 'left' | 'right', 'aria-controls': string, onStep: (direction: -1 | 1) => void }
 )
-export type ActionButtonProps = (Action & Surface) | ChevronProps | CrossProps | PasswordProps | Embedded
+export type ActionButtonProps = (Action & Surface) | ChevronProps | CrossProps | PasswordProps | StepProps | Embedded
 
 function Glyph({ action }: { action: Action['action'] }) {
   if (action === 'back-to-top') return <ArrowUp />
@@ -90,8 +96,30 @@ export function ActionButton(props: ActionButtonProps) {
   if (!props['aria-label'].trim()) throw Error('ActionButton richiede un nome accessibile')
   if (props.action === 'close' || props.action === 'remove') return <CrossAction {...props} />
   if (props.action === 'chevron') return <ChevronAction {...props} />
+  if (props.action === 'increment' || props.action === 'decrement') return <StepAction {...props} />
   if (props.embedded) return <EmbeddedAction {...props} />
   return props.action === 'dots' ? <DotsMenu {...props} /> : <ActionControl {...props} />
+}
+
+function StepAction(props: StepProps) {
+  const { action, ref, disabled, onStep, repeatOnHold = false } = props
+  const blocked = disabled || (!props.embedded && (props.loading || String(props['aria-disabled']) === 'true'))
+  const up = action === 'increment'
+  const { icon: indicator, handlers } = useNumberStep(() => onStep(up ? 1 : -1), blocked, repeatOnHold)
+  const control = {
+    ...handlers, ref, disabled,
+    className: 'action-button action-step action-' + action + (props.embedded ? ' number-step' : ' elastic-choice'),
+    'aria-label': props['aria-label'], 'aria-controls': props['aria-controls'],
+  }
+  const Icon = up ? Plus : Minus
+  const icon = <span ref={indicator} className="elastic-indicator" aria-hidden="true"><Icon /></span>
+  if (props.embedded) return <button type="button" {...control}
+    onMouseDown={event => event.preventDefault()}>{icon}</button>
+  return <ButtonBody input={{
+    ...control, icon, iconPosition: 'only', size: props.size, variant: props.variant,
+    rounded: props.rounded, loading: props.loading, 'aria-disabled': props['aria-disabled'],
+    'aria-describedby': props['aria-describedby'],
+  }} feedback={status => <Feedback icon={status} />} />
 }
 
 function PasswordAction(props: PasswordProps) {

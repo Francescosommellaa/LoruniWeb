@@ -225,6 +225,8 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 
 ## Action Button
 
+29 dicembre 2026 · Per aumentare o diminuire una quantità usa `action="increment"` e `action="decrement"`. Indica la quantità nel nome accessibile e collega il valore con `aria-controls`. Il pulsante passa +1 o −1 a `onStep`. La quantità, il passo effettivo e i limiti restano nel controllo che gestisce il valore. Blocca solo la direzione non disponibile. La ripetizione su pressione prolungata è facoltativa.
+
 29 dicembre 2026 · Il titolare richiede un solo occhio animato per mostrare e nascondere la password. Usa `action="password"`, collega il campo con `aria-controls` e passa `visible` e `onVisibilityChange`. Il componente assegna il nome dell’azione disponibile, «Mostra password» oppure «Nascondi password». Riceve solo lo stato di visibilità, mai il contenuto. In Text Input lo stesso pulsante è incorporato nel campo.
 
 29 dicembre 2026 · Il titolare richiede anche il chevron autonomo di Collapse. Con `action="chevron"` usa `direction="right"` per passare da destra a basso e `direction="down"` per passare da basso ad alto. Entrambi i gesti sono disponibili in ogni taglia e variante. Collega `aria-controls`, `expanded` e `onExpandedChange` al contenuto. Collapse conserva la propria intestazione e un solo bersaglio.
@@ -267,7 +269,7 @@ Il 28 dicembre 2026 il titolare ha segnalato un falso focus alla pressione sui c
 
 ## Number Input
 
-28 dicembre 2026 · Il titolare ha scelto Superficie con comandi discreti a destra e Contatore con comandi ampi ai lati. Entrambi usano Field, Text Input Superficie e le sue taglie Small, Medium e Large. In Contatore riserva almeno Touch ai comandi e centra il numero. Conserva l’area di presa durante il movimento. Ogni pulsante ha il proprio focus e stato. Blocca solo il passo che oltrepasserebbe un limite.
+28 dicembre 2026 · Il titolare ha scelto Superficie con comandi discreti a destra e Contatore con comandi ampi ai lati. Entrambi usano Field, Text Input Superficie e le sue taglie Small, Medium e Large. In Contatore riserva almeno Touch ai comandi e centra il numero. Entrambe le modalità usano gli Action Button incorporati per i due passi. Conserva l’area di presa durante il movimento. Ogni pulsante ha il proprio focus e stato. Blocca solo il passo che oltrepasserebbe un limite.
 
 Lo stesso editor conserva anche il segno e la virgola provvisori. Invio o uscita confermano una bozza valida. Escape torna all’ultima conferma. Nessuna correzione automatica. Il passo vale per i comandi e le frecce verticali. Il modulo riceve solo il valore confermato senza simboli e con punto decimale. Il vuoto è distinto da zero. Gli importi usano unità intere alla precisione della valuta, le percentuali seguono i punti dello Slider. Vedi [la prova in Studio](docs/STUDIO.md#number-input).
 
