@@ -1,0 +1,47 @@
+@import '../styles/link-colors.css';
+
+.loruni-show-more {
+  --collapse-inset: 0px;
+  --collapse-space: var(--dimensions-spacing-8);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.show-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dimensions-spacing-4);
+}
+.show-more-row > .loruni-separatore {
+  flex: 1;
+  align-self: center;
+}
+.show-more-row > button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-4);
+  min-height: var(--dimensions-control-height-compact);
+  padding: 0 var(--dimensions-spacing-8);
+  border: 0;
+  background: transparent;
+  color: var(--link-rest);
+  font: var(--font-ui-label-s);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.show-more-row .floating-chevron {
+  flex: none;
+  width: var(--dimensions-icon-s);
+  height: var(--dimensions-icon-s);
+}
+@media (any-pointer: coarse) {
+  .show-more-row > button {
+    --control-radius: var(--radius-touch);
+    min-height: var(--dimensions-control-height-touch);
+  }
+}
+@media (hover: hover) {
+  .show-more-row > button:hover { color: var(--link-action); }
+}
+.show-more-row > button:active { color: var(--link-action); }

@@ -24,6 +24,7 @@ import { toastGuide } from './ToastPage'
 import { tooltipGuide } from './TooltipPage'
 import { BannerPage } from './BannerPage'
 import { collapseGuide } from './CollapsePage'
+import { showMoreGuide } from './ShowMorePage'
 import { misuraGuide } from './MisuraPage'
 import { grigliaGuide } from './GrigliaPage'
 import { foglioGuide } from './FoglioPage'
@@ -185,6 +186,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/banner', title: 'Banner', page: BannerPage },
   { href: '#componenti/tooltip', title: 'Tooltip', guide: tooltipGuide },
   { href: '#componenti/collapse', title: 'Collapse', guide: collapseGuide },
+  { href: '#componenti/mostra-altro', title: 'Mostra altro', guide: showMoreGuide },
   { href: '#componenti/misura', title: 'Misura', guide: misuraGuide },
   { href: '#componenti/griglia', title: 'Griglia', guide: grigliaGuide },
   { href: '#componenti/separatore', title: 'Separatore', guide: separatoreGuide },

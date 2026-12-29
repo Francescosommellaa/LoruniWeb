@@ -56,6 +56,10 @@ La griglia segue l’altezza intrinseca anche se cambia una sezione interna. Dur
 
 29 dicembre 2026 · #141. Medium indica destra da chiuso e basso da aperto. Small conserva basso e alto. Come in Switch, al passaggio del mouse il chevron anticipa il gesto di 18° verso la prossima posizione in 140 ms con `ease-in-out`. In uscita e in pressione annulla l’anticipo. Mantieni fermi titolo, icona iniziale e centro della freccia. Nessun anticipo su touch, con movimento ridotto o se disabilitato.
 
+### Mostra altro
+
+29 dicembre 2026 · [ShowMore](../src/components/ShowMore.tsx) riusa il pannello e il gesto di [Collapse](#collapse). La continuazione si apre sopra il comando, che scende con il testo e risale alla chiusura. Il chevron passa da basso ad alto e viceversa. Mantieni l’anticipo solo sul mouse, l’inversione dal fotogramma corrente e il risultato immediato con movimento ridotto. Nessuna onda di riempimento.
+
 ### Impulso Soft
 
 Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distanza. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
