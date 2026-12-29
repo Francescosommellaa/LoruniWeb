@@ -54,7 +54,7 @@ async function check(width, height) {
   const blocks = page.locator('.avatar-guide .component-example')
   await blocks.first().waitFor()
   assert.deepEqual(await blocks.locator('h2').evaluateAll(nodes => nodes.map(n => n.id)),
-    ['componenti/avatar/foto', 'componenti/avatar/iniziali'])
+    ['componenti/avatar/foto', 'componenti/avatar/iniziali', 'componenti/avatar/recensione', 'componenti/avatar/valutazione'])
   const portrait = blocks.first().locator('.loruni-avatar')
   const photo = portrait.locator('img')
   const action = blocks.first().getByRole('button', { name: /^(Mostra|Nascondi) foto$/ })
@@ -75,9 +75,47 @@ async function check(width, height) {
     assert.equal(await photo.evaluate(img => getComputedStyle(img).objectFit), 'cover')
     assert.equal(await blocks.first().getByRole('img').count(), 0)
     assert.ok(await visible(blocks.first().getByText('Elena Mori', { exact: true })))
-    const standalone = blocks.last().getByRole('img')
+    const standalone = blocks.nth(1).getByRole('img')
     assert.deepEqual(await standalone.evaluateAll(nodes => nodes.map(n => [n.getAttribute('aria-label'), n.innerText])),
       [['Luca', 'L'], ['Èlia De Rosa', 'ÈR']])
+    const review = blocks.nth(2).locator('.example-row')
+    const summary = blocks.nth(3).locator('.example-row')
+    assert.ok(await visible(blocks.nth(2).getByText(/di fantasia/)))
+    assert.ok(await visible(blocks.nth(3).getByText(/dati fittizi/)))
+    assert.ok(await visible(review.getByText('Elena Mori', { exact: true })))
+    assert.ok(await visible(review.locator('blockquote')))
+    assert.match(await review.locator('blockquote').innerText(), /cocktail fresco e poco dolce.*basilico e lime/)
+    assert.ok(await visible(summary.getByText('5,0', { exact: true })))
+    assert.ok(await visible(summary.getByText('375 persone hanno valutato Loruni', { exact: true })))
+    for (const [sample, count] of [[review, 1], [summary, 4]]) {
+      const rating = sample.getByRole('img')
+      assert.equal(await rating.getAttribute('aria-label'), '5 stelle su 5')
+      const stars = rating.locator('svg')
+      assert.equal(await stars.count(), 5)
+      for (const star of await stars.all()) {
+        assert.ok(await visible(star))
+        assert.ok(await star.evaluate(n => n.getBoundingClientRect().width > 0 && getComputedStyle(n).fill !== 'none'))
+      }
+      const faces = sample.locator('.loruni-avatar img')
+      assert.equal(await faces.count(), count)
+      const sources = new Set()
+      let previous
+      for (const face of await faces.all()) {
+        await face.evaluate(async img => {
+          await img.decode()
+          await Promise.all(img.getAnimations().map(a => a.finished))
+        })
+        assert.ok(await visible(face))
+        sources.add(await face.evaluate(img => img.src))
+        const box = await face.boundingBox()
+        if (previous) {
+          assert.equal(box.y, previous.y)
+          assert.ok(box.x > previous.x + previous.width / 2 && box.x < previous.x + previous.width)
+        }
+        previous = box
+      }
+      assert.equal(sources.size, count)
+    }
     for (const mark of await blocks.locator('.loruni-avatar').all()) {
       assert.ok(await visible(mark))
       assert.ok(await mark.evaluate(n => {
