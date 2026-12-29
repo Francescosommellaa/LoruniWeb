@@ -38,7 +38,8 @@ async function check(width, height) {
   await visit('')
   const entries = page.locator('article a[href^="#componenti/"]')
   const routes = await entries.evaluateAll(nodes => nodes.map(a => a.hash.split('/').pop()))
-  assert.equal(new Set(routes).size, 24)
+  assert.equal(new Set(routes).size, 25)
+  assert.ok(routes.includes('misura'))
   assert.ok(routes.includes('feedback'))
   if (!touch) {
     const arrow = entries.first().locator('svg')
