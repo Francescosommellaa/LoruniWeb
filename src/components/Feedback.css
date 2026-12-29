@@ -77,9 +77,13 @@
   background: var(--colori-semantici-ui-action-primary);
 }
 .feedback-ratings input:checked + span { color: var(--colori-semantici-ui-text-inverse); }
-.feedback-ratings input:disabled { cursor: not-allowed; }
+.feedback-question:has(.feedback-ratings input:disabled) { color: var(--disabled-label); }
+.feedback-ratings label:has(input:disabled) { cursor: not-allowed; }
+.feedback-ratings input:disabled + span { animation: none; transition: none; }
+.feedback-ratings input:disabled:checked { background: var(--disabled-deep); }
+.feedback-ratings input:disabled:checked + span { color: var(--disabled-on-deep); }
 @media (prefers-reduced-motion: no-preference) {
-  .feedback-ratings input { transition: background-color var(--elastic-hover-duration) ease-in-out; }
+  .feedback-ratings input:enabled { transition: background-color var(--elastic-hover-duration) ease-in-out; }
   .feedback-ratings input:enabled:active + span { animation: none; scale: var(--elastic-press); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -88,4 +92,6 @@
 @media (forced-colors: active) {
   .feedback-ratings input:checked { border: var(--dimensions-border-strong) solid Highlight; }
   .feedback-ratings input:checked + span { color: Highlight; }
+  .feedback-ratings input:disabled:checked { border-color: GrayText; }
+  .feedback-ratings input:disabled:checked + span { color: GrayText; }
 }

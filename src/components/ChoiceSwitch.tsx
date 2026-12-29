@@ -1,5 +1,6 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
+import { FieldsetDisabled } from './control-contract'
 import { rebound, type ChoiceSize } from './elastic-choice'
 import { snapSwitch, stillMoving } from './switch-motion'
 import { ControlHint } from './ControlHint'
@@ -21,7 +22,7 @@ export function ChoiceSwitch<T extends string>({
   'aria-label': title, options, value, onValueChange, size = 'default', surface = 'light', disabled,
 }: ChoiceSwitchProps<T>) {
   const name = useId()
-  const locked = disabled || options.every(option => option.disabled)
+  const locked = useContext(FieldsetDisabled) || disabled || options.every(option => option.disabled)
   const thumb = useRef<HTMLSpanElement>(null)
   const position = options.findIndex(option => option.value === value) / 2
   const previous = useRef(position)

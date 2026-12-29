@@ -12,6 +12,7 @@ export type VideoProps = {
   poster: string
   label: string
   loop?: boolean
+  surface?: 'light' | 'dark'
 } & (
   | { controls?: true, children?: never }
   | { controls: false, children: (playback: Playback) => ReactNode }
@@ -46,7 +47,7 @@ export function Video(props: VideoProps) {
   return <Player key={props.src} {...props} />
 }
 
-function Player({ src, poster, label, loop = true, children: Controls }: VideoProps) {
+function Player({ src, poster, label, loop = true, surface = 'light', children: Controls }: VideoProps) {
   const panel = useRef<HTMLDivElement>(null)
   const media = useRef<HTMLVideoElement>(null)
   const animated = useSyncExternalStore(subscribe, () => motionAllowed, () => false)
@@ -56,6 +57,7 @@ function Player({ src, poster, label, loop = true, children: Controls }: VideoPr
   const [ended, setEnded] = useState(false)
   const [failed, setFailed] = useState(!local(src))
   const [fullscreen, setFullscreen] = useState(false)
+  const controlsSurface = fullscreen ? 'dark' : surface
   const [expandable, setExpandable] = useState(() => typeof document !== 'undefined' && document.fullscreenEnabled)
 
   useEffect(() => {
@@ -107,12 +109,12 @@ function Player({ src, poster, label, loop = true, children: Controls }: VideoPr
       }}
       onTimeUpdate={event => setElapsed(event.currentTarget.currentTime)} />
     {failed ? <span role="status">Video non disponibile.</span> : Controls ? <Controls action={action} toggle={toggle} /> :
-      <div className="video-controls">
+      <div className="video-controls" data-surface={controlsSurface}>
         <Button rounded iconPosition="only" aria-label={action} onClick={toggle}
           icon={<span className="video-symbol" data-playing={playing} data-ended={ended}>
             <Play /><Pause /><RotateCcw />
           </span>} />
-        <Slider label="Posizione nel video" size="compact" showValue={false} min={0} step={0.1}
+        <Slider label="Posizione nel video" surface={controlsSurface} size="compact" showValue={false} min={0} step={0.1}
           max={duration || 1} disabled={!duration} value={elapsed} formatValue={clock} onValueChange={seek} />
         <span className="video-time">{clock(elapsed)}{duration > 0 && <span> / {clock(duration)}</span>}</span>
         {expandable && <Button rounded variant="ghost" iconPosition="only" onClick={toggleScreen}

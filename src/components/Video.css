@@ -46,6 +46,7 @@
   height: 1px;
   overflow: hidden;
 }
+.video-controls:has(input:disabled) .video-time { color: var(--disabled-label); }
 .video-time {
   font: var(--font-ui-label-s);
   font-variant-numeric: tabular-nums;
