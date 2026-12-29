@@ -26,7 +26,10 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 182)
+      assert.equal(await links.count(), 191)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/fieldset"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/fieldset', ...['base', 'disabled', 'senza-piede',
+          'senza-titolo', 'gruppi', 'errore', 'avviso', 'guida'].map(id => '#componenti/fieldset/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/mostra-altro"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/mostra-altro', ...['base', 'aperto', 'senza-bordo',
           'guida'].map(id => '#componenti/mostra-altro/' + id)])
