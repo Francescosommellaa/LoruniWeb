@@ -26,7 +26,7 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 270)
+      assert.equal(await links.count(), 275)
       assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-confirmation-input"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/destructive-confirmation-input', ...['base', 'errore',
           'disabled', 'guida'].map(id => '#componenti/destructive-confirmation-input/' + id)])
@@ -48,6 +48,9 @@ try {
       assert.deepEqual(await panel.locator('a[href^="#componenti/choicebox"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/choicebox', ...['singola', 'multipla', 'opzione', 'gruppo',
           'guida'].map(id => '#componenti/choicebox/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/video"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/video', ...['base', 'senza-ripetizione', 'senza-controlli',
+          'guida'].map(id => '#componenti/video/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/avatar"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/avatar', ...['foto', 'iniziali',
           'recensione', 'valutazione', 'guida'].map(id => '#componenti/avatar/' + id)])
