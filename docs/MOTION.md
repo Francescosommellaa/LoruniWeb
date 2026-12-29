@@ -36,6 +36,8 @@ Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src
 
 ### Feedback
 
+29 dicembre 2026 · Il fumetto di Feedback indica un commento. Tienilo fermo prima e dopo l’etichetta, anche al passaggio, alla pressione e al rilascio. Conserva l’Onda del pulsante e lo spostamento delle frecce direzionali di Button.
+
 29 dicembre 2026 · Il pannello di Feedback riusa Sospesa, con l’origine sul bordo del pulsante e i campi che compaiono dopo la superficie. Inverti il gesto dalla posizione visibile. Esc chiude un livello alla volta, prima Select e poi il pannello. Il giudizio applica il rimbalzo di Elastica alla sola espressione scelta, lasciando fermi il bersaglio e la domanda. In movimento ridotto conserva il segno di selezione senza rimbalzo né riapertura animata.
 
 ### Collapse

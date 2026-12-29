@@ -1,11 +1,10 @@
 import { Feedback, type FeedbackProps } from '../src/components/Feedback'
 import { Cursor } from '../src/components/cursor/Cursor'
-import { createLoruniIcon } from '../src/icons'
-import message from '../src/icons/actions/message-circle-circle-color.svg?no-inline'
+import { Esempio as Icons } from './feedback/Icons'
+import iconsCode from './feedback/Icons.tsx?raw'
 import type { ComponentGuide } from './component-guide'
 import { StudioSurface } from './theme'
 
-const Message = createLoruniIcon(message)
 const topics = [
   { value: 'content', label: 'Contenuti' },
   { value: 'navigation', label: 'Navigazione' },
@@ -13,22 +12,14 @@ const topics = [
 ]
 const metadata = { page: 'carta', section: 'analcolici' }
 
-type SampleProps = Omit<FeedbackProps, 'onSubmit' | 'surface'>
+type SampleProps = Pick<FeedbackProps, 'inline' | 'prompt' | 'topics' | 'metadata'>
 
 function sample(props: SampleProps) {
-  const icon = props.prefixIcon || props.suffixIcon
-  const imports = icon ? `
-import { createLoruniIcon } from './icons'
-import message from './icons/actions/message-circle-circle-color.svg?no-inline'
-
-const Message = createLoruniIcon(message)` : ''
   const attributes = [
     props.inline && 'inline',
     props.prompt && `prompt="${props.prompt}"`,
     props.topics && 'topics={topics}',
     props.metadata && 'metadata={metadata}',
-    props.prefixIcon && 'prefixIcon={<Message />}',
-    props.suffixIcon && 'suffixIcon={<Message />}',
   ].filter(Boolean).join(' ')
   return {
     demo: <Cursor enabled buttonStates className="example-row">
@@ -36,7 +27,7 @@ const Message = createLoruniIcon(message)` : ''
         <Feedback {...props} surface={surface} onSubmit={() => {}} />
       }</StudioSurface.Consumer>
     </Cursor>,
-    code: `import { Feedback, type FeedbackValue } from './components/Feedback'${imports}${
+    code: `import { Feedback, type FeedbackValue } from './components/Feedback'${
       props.topics ? '\n\nconst topics = ' + JSON.stringify(props.topics, null, 2) : ''
     }${props.metadata ? '\n\nconst metadata = ' + JSON.stringify(props.metadata, null, 2) : ''}
 
@@ -74,8 +65,15 @@ export const feedbackGuide: ComponentGuide = {
       description: 'Il commento riguarda la sezione Analcolici della carta. Il codice mostra come associare queste informazioni senza chiederle a chi scrive.',
       ...sample({ metadata }),
     },
-    { id: 'prefisso', title: 'Con prefisso', ...sample({ prefixIcon: <Message /> }) },
-    { id: 'suffisso', title: 'Con suffisso', ...sample({ suffixIcon: <Message /> }) },
+    {
+      id: 'icone', title: 'Prefisso e suffisso',
+      demo: <Cursor enabled buttonStates className="example-row">
+        <StudioSurface.Consumer>{surface =>
+          <Icons surface={surface} onSubmit={() => {}} />
+        }</StudioSurface.Consumer>
+      </Cursor>,
+      code: iconsCode.replace('../../src/components/', './components/').trim(),
+    },
   ],
   practices: [
     { label: 'Quando usarlo', text: 'Chiedi un parere dopo un’attività conclusa. Per le richieste di assistenza indica un canale dedicato.' },

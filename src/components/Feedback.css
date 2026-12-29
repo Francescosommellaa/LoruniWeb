@@ -1,3 +1,5 @@
+.feedback-trigger .button-glyph { --icon-shift: 0px; }
+
 .feedback-inline, .feedback-panel {
   box-sizing: border-box;
   width: min(100%, 26rem);

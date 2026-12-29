@@ -300,7 +300,9 @@ export function Studio() {
       else finish()
     }
     document.title = title + ' · Loruni Studio'
-    const target = hash === '#componenti/button/stati' ? '#componenti/button/varianti' : hash
+    const target = hash === '#componenti/button/stati' ? '#componenti/button/varianti'
+      : hash === '#componenti/feedback/prefisso' || hash === '#componenti/feedback/suffisso'
+        ? '#componenti/feedback/icone' : hash
     const heading = subsection && document.getElementById(target.slice(1))
     if (heading) {
       previous.current = hash

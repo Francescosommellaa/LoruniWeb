@@ -112,7 +112,7 @@ export function Feedback({
   if (inline) return <div className="feedback-inline material-base" data-surface={surface}>{form}</div>
 
   return <>
-    <Button ref={trigger} variant="outline" aria-haspopup="dialog" aria-expanded={open} aria-controls={id}
+    <Button ref={trigger} className="feedback-trigger" variant="outline" aria-haspopup="dialog" aria-expanded={open} aria-controls={id}
       popoverTarget={id} prefixIcon={prefixIcon} suffixIcon={suffixIcon}>{label}</Button>
     <div ref={panel} id={id} popover="auto" role="dialog" aria-label={label} data-surface={surface}
       className="feedback-panel floating-menu material-menu brace" inert={!open}

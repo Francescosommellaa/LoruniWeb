@@ -188,9 +188,11 @@ Dopo `pnpm studio:deploy` (sola verifica locale) esegui `node scripts/check-file
 
 ## Feedback
 
+Le sei varianti occupano cinque esempi. In «Prefisso e suffisso» affianca i due comandi con MessageSquareText e un unico modulo copiabile. La ricerca usa `#componenti/feedback/icone`. Anche i collegamenti precedenti `prefisso` e `suffisso` raggiungono lo stesso titolo.
+
 29 dicembre 2026 · In `#componenti/feedback` prova le sei varianti richieste da [Geist](https://vercel.com/geist/feedback) nel template di Button. Lo Studio permette di provarle anche su schermi stretti. La demo non trasmette né persiste commenti. I metadati di esempio identificano solo la sezione della carta.
 
-Dopo la build esegui `node scripts/check-feedback.mjs <percorso-playwright>` sui due temi a 1440, 390 e 320 px. Controlla le quattro espressioni, il commento, il tema del commento con Select, la chiusura con Esc e il ritorno del focus, le icone ufficiali e il codice copiabile.
+Dopo la build esegui `node scripts/check-feedback.mjs <percorso-playwright>` sui due temi a 1440, 390 e 320 px. Controlla le quattro espressioni, il commento, l’argomento con Select, la chiusura con Esc e il ritorno del focus, la posizione dei fumetti e il codice copiabile.
 
 ## Confine pubblico
 
