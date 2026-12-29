@@ -14,6 +14,17 @@
 .action-cross[data-cancel] circle { stroke-dashoffset: 0; opacity: 1; }
 .action-cross[data-cancel] path:nth-child(2) { transform: scale(0); opacity: 0; }
 .action-cross[data-cancel] path:first-child { transform: scale(1.17); }
+/* The lids meet on the same curve. Keep the stroke intact as the upper lid crosses the centre. */
+.action-eye path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--glyph, var(--icon)) / 12);
+}
+.action-eye :is(g, circle) { transform-origin: 12px 12px; transition: none; }
+.action-eye .eye-lashes { transform: translateY(3px) scaleY(.25); opacity: 0; }
+.action-eye[data-revealed] .eye-upper { transform: translateY(-2px) scaleY(-.6); }
+.action-eye[data-revealed] .eye-lower { transform: translateY(-2px) scaleY(.6); }
+.action-eye[data-revealed] circle { transform: translateY(2px) scale(.5, 0); opacity: 0; }
+.action-eye[data-revealed] .eye-lashes { transform: none; opacity: 1; }
 .action-left .button-glyph svg { transform: scaleX(-1); }
 .action-status {
   position: absolute;
@@ -57,6 +68,9 @@
 /* Keep the end state under a stationary pointer when motion is restored. */
 .action-cross, .action-cross circle { transition: none; }
 @media (hover: hover) and (pointer: fine) {
+  .action-password:enabled:not([aria-disabled], :active):hover .action-eye:not([data-revealed]) circle {
+    transform: translateY(0) scale(1.14);
+  }
   .action-dots[aria-expanded="false"]:enabled:not([aria-disabled]):hover .button-glyph path:nth-child(2) {
     transform: translateY(-3px) scaleX(.04);
   }
@@ -64,6 +78,9 @@
 }
 .action-button:enabled:not([aria-disabled]):is(:active, [data-wave="contact"]) .action-cross { scale: .82; }
 @media (prefers-reduced-motion: no-preference) {
+  .action-password:enabled:not([aria-disabled]) .action-eye :is(g, circle) {
+    transition: transform var(--icon-motion, 210ms ease-in-out), opacity var(--icon-motion, 210ms ease-in-out);
+  }
   .action-button:enabled:not([aria-disabled]) .action-cross {
     transition: rotate var(--icon-motion, 210ms ease-in-out), scale 140ms ease-in-out;
   }

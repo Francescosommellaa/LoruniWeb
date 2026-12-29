@@ -264,7 +264,7 @@ export function Motion() {
       </div>
       <p>Passa dal pulsante al campo con Tab e torna con Maiusc + Tab. In 220 ms l’impulso si dissolve. Resta il contorno Vermilion di 2 px, a 2 px dal bordo. Con il movimento ridotto appare solo il contorno.</p>
       <h2>Action Button</h2>
-      <p>Apri il menu e richiudilo a metà gesto. Le linee tornano dalla posizione raggiunta. Nel menu delle azioni e in Breadcrumbs il punto centrale si solleva al passaggio del mouse. Quando apri il menu, i punti esterni formano una X. La X di chiusura ruota al passaggio del mouse e si restringe alla pressione. Il chevron anticipa la rotazione al passaggio del mouse, come in Collapse. Le frecce si allungano nella direzione del passo. Quando la copia riesce, i due fogli lasciano spazio alla spunta per 900 ms.</p>
+      <p>Apri il menu e richiudilo a metà gesto. Le linee tornano dalla posizione raggiunta. Nel menu delle azioni e in Breadcrumbs il punto centrale si solleva al passaggio del mouse. Quando apri il menu, i punti esterni formano una X. La X di chiusura ruota al passaggio del mouse e si restringe alla pressione. Quando mostri la password, le palpebre si chiudono e la pupilla si ritira. Nascondila a metà gesto per invertire il movimento. Il chevron anticipa la rotazione al passaggio del mouse, come in Collapse. Le frecce si allungano nella direzione del passo. Quando la copia riesce, i due fogli lasciano spazio alla spunta per 900 ms.</p>
       <NebbiaStudy />
       <h2>Un gesto per ogni anteprima</h2>
       <p>Ogni gesto accelera e rallenta gradualmente. Il bianco guida i colori e rimane in primo piano anche quando gli altri cerchi si fermano. Le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>

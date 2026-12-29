@@ -14,6 +14,8 @@ import { Esempio as DotsMenu } from './action-button/DotsMenu'
 import dotsMenuCode from './action-button/DotsMenu.tsx?raw'
 import { Esempio as Close } from './action-button/Close'
 import closeCode from './action-button/Close.tsx?raw'
+import { Esempio as Password } from './action-button/Password'
+import passwordCode from './action-button/Password.tsx?raw'
 import { Esempio as Chevron } from './action-button/Chevron'
 import chevronCode from './action-button/Chevron.tsx?raw'
 import { Esempio as Scroll } from './action-button/Scroll'
@@ -69,6 +71,11 @@ export const actionButtonGuide: ComponentGuide = {
       ...sample(<Close />, closeCode),
     },
     {
+      id: 'password', title: 'Mostra password',
+      description: 'Premi l’occhio per leggere la password di esempio. Premilo di nuovo per nasconderla.',
+      ...sample(<Password />, passwordCode),
+    },
+    {
       id: 'chevron', title: 'Chevron',
       description: 'Apri e richiudi gli ingredienti di Luna.',
       ...sample(<Chevron />, chevronCode),
@@ -101,6 +108,7 @@ export const actionButtonGuide: ComponentGuide = {
     { label: 'Chevron', text: <>Scegli <code>direction="right"</code> per ruotare verso il basso o <code>direction="down"</code> per ruotare verso l’alto. Entrambe le direzioni funzionano in ogni taglia. Se usi Collapse, il titolo include già il chevron.</> },
     { label: 'Direzione', text: <>Indica la zona da scorrere con <code>aria-controls</code>. Usa <code>page</code> e <code>onPageChange</code> per scorrere una pagina alla volta, <code>step</code> per i pixel o <code>onStep</code> per un gesto personalizzato. Per cambiare pagina usa NavigationLink.</> },
     { label: 'X', text: <>Usa <code>close</code> con <code>onClose</code> per chiudere un avviso e <code>remove</code> con <code>onRemove</code> per togliere un elemento. Indica cosa chiudi o rimuovi nel nome accessibile e restituisci il focus a un comando disponibile.</> },
+    { label: 'Password', text: <>Usa <code>visible</code> per il tipo del campo e per l’occhio. Il nome del comando segue la visibilità. Con <code>TextInput</code> di tipo <code>password</code> il pulsante è già incluso.</> },
     { label: 'Tastiera', text: 'Tab raggiunge i comandi disponibili. Invio e Spazio li attivano. Nel menu a tre puntini usa le frecce per spostarti ed Esc per tornare al pulsante.' },
   ],
 }
