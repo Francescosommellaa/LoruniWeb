@@ -42,8 +42,8 @@ html:has(.studio-search[open]) { overflow: hidden; }
 .search-bar {
   flex: none;
   padding: var(--dimensions-spacing-8) var(--dimensions-spacing-8) var(--dimensions-spacing-8) var(--dimensions-spacing-16);
-  border-bottom: var(--rule);
 }
+.studio-search > .loruni-separatore { border-color: var(--line); }
 .search-bar input {
   flex: 1;
   min-width: 0;

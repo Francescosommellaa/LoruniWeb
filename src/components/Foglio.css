@@ -54,18 +54,17 @@
 }
 html:has(.loruni-foglio:modal) { overflow: hidden; }
 
-.foglio-heading, .foglio-body {
+.foglio-heading, .foglio-body, .loruni-foglio > .loruni-separatore {
   box-sizing: border-box;
   width: min(100%, 48rem);
   margin-inline: auto;
-  padding: var(--pad);
 }
+.foglio-heading, .foglio-body { padding: var(--pad); }
 .foglio-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--dimensions-spacing-16);
-  border-bottom: var(--dimensions-border-default) solid var(--material-stroke);
 }
 .foglio-heading h2 { margin: 0; font: var(--font-brand-heading-s); }
 .foglio-body {

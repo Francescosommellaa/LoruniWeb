@@ -37,9 +37,21 @@ async function check(width, height) {
     assert.equal(await article.locator('.button-load, .button-load-icon').count(), 0)
     assert.equal(await article.locator('.button-disabled button:disabled:visible').count(), 4)
     assert.equal(await article.locator('.component-example button:disabled:not(.button-disabled button)').count(), 0)
+    const dividers = article.locator(':scope > .loruni-separatore')
+    assert.equal(await dividers.count(), 10)
+    assert.ok(await dividers.evaluateAll(lines => lines.every(line => {
+      const rect = line.getBoundingClientRect()
+      const article = line.parentElement
+      const next = line.nextElementSibling
+      return line.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+        rect.height === 1 && rect.width === article.getBoundingClientRect().width &&
+        (next ? next.matches('section') && rect.bottom === next.getBoundingClientRect().top
+          : rect.bottom === article.getBoundingClientRect().bottom)
+    })))
     const spacing = await blocks.evaluateAll(sections => sections.map(section => {
       const css = getComputedStyle(section)
-      return [css.borderTopWidth, css.borderTopStyle, css.borderTopColor, css.paddingTop, css.paddingBottom]
+      const rule = getComputedStyle(section.previousElementSibling)
+      return [rule.borderTopWidth, rule.borderTopStyle, rule.borderTopColor, css.paddingTop, css.paddingBottom]
     }))
     const [line, style, color, top, bottom] = spacing[0]
     assert.equal(line, '1px')
@@ -47,7 +59,11 @@ async function check(width, height) {
     assert.notEqual(color, await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor))
     assert.ok(parseFloat(top) > 0 && top === bottom)
     for (const item of spacing) assert.deepEqual(item, spacing[0])
-    assert.equal(await article.evaluate(el => getComputedStyle(el).borderBottom), [line, style, color].join(' '))
+    assert.equal(await dividers.last().evaluate(el => getComputedStyle(el).borderTop), [line, style, color].join(' '))
+    assert.equal(color, await article.locator('.example-frame').first().evaluate(el => getComputedStyle(el).borderTopColor))
+    assert.ok(await article.locator(':scope > section').evaluateAll(nodes =>
+      [nodes[0].parentElement, ...nodes].every(n => getComputedStyle(n).borderTopWidth === '0px' &&
+        getComputedStyle(n).borderBottomWidth === '0px')))
     const nav = page.locator('article + nav.component-pages')
     assert.ok(await nav.isVisible())
     assert.equal(await nav.locator('a').count(), 1)

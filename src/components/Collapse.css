@@ -9,11 +9,10 @@
   min-width: 0;
 }
 [data-surface="dark"] .loruni-collapse { --collapse-line: var(--colori-base-neutral-800); }
-.loruni-collapse[data-size="medium"] > .collapse-item:not(:only-child) {
-  border-top: var(--dimensions-border-default) solid var(--collapse-line);
-}
-.loruni-collapse[data-size="medium"] > .collapse-item:last-child:not(:only-child) {
-  border-bottom: var(--dimensions-border-default) solid var(--collapse-line);
+.collapse-item > .loruni-separatore { border-color: var(--collapse-line); }
+.collapse-item:only-child > .loruni-separatore,
+.collapse-item:not(:last-child) > .loruni-separatore:last-child {
+  display: none;
 }
 .loruni-collapse[data-size="small"] {
   --collapse-inset: var(--dimensions-spacing-8);

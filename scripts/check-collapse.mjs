@@ -197,9 +197,24 @@ async function check(width, height, theme) {
   assert.ok(await guide.locator('.loruni-collapse:has(> .collapse-item:only-child)').evaluateAll(nodes =>
     nodes.length >= 9 && nodes.every(n => [n, n.firstElementChild].every(el =>
       getComputedStyle(el).borderTopWidth === '0px' && getComputedStyle(el).borderBottomWidth === '0px'))))
-  assert.deepEqual(await demo('multiple').locator('.collapse-item').evaluateAll(nodes =>
-    nodes.map(n => [getComputedStyle(n).borderTopWidth, getComputedStyle(n).borderBottomWidth])),
-    [['1px', '0px'], ['1px', '1px']])
+  assert.equal(await guide.locator('.collapse-item:only-child > .loruni-separatore:visible, ' +
+    '.loruni-collapse[data-size=small] > .collapse-item > .loruni-separatore:visible').count(), 0)
+  const items = demo('multiple').locator('.collapse-item')
+  assert.ok(await items.evaluateAll(nodes => nodes.every(n =>
+    getComputedStyle(n).borderTopWidth === '0px' && getComputedStyle(n).borderBottomWidth === '0px')))
+  assert.deepEqual(await items.evaluateAll(nodes => nodes.map(n => {
+    const row = n.getBoundingClientRect()
+    const lines = [...n.querySelectorAll(':scope > .loruni-separatore')].filter(el => el.getClientRects().length)
+    return lines.map(el => {
+      const rect = el.getBoundingClientRect()
+      const css = getComputedStyle(el)
+      const edge = rect.top === row.top ? 'top' : rect.bottom === row.bottom ? 'bottom' : 'inside'
+      const visible = el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+        rect.height === 1 && rect.width === row.width && css.borderTopStyle === 'solid' &&
+        css.borderTopColor === getComputedStyle(el.closest('.example-frame')).borderTopColor
+      return visible ? edge + ' ' + css.borderTopWidth : 'invalid'
+    })
+  })), [['top 1px'], ['top 1px', 'bottom 1px']])
   assert.deepEqual(await sizes.locator('.loruni-button').evaluateAll(nodes => nodes.map(n => n.offsetHeight)),
     width === 1440 ? [40, 40] : [48, 48])
   const expanded = el => triggers(el).evaluateAll(nodes => nodes.map(n => n.ariaExpanded === 'true'))
