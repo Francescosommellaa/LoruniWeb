@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Search } from 'lucide-react'
+import { ActionButton } from '../src/components/ActionButton'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Separatore } from '../src/components/Separatore'
 import './search.css'
@@ -24,6 +25,11 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
       return words.every(word => text.includes(word))
     }),
   })).filter(group => group.pages.length)
+
+  function filter(value: string) {
+    setQuery(value)
+    results.current!.scrollTop = 0
+  }
 
   function open() {
     if (!panel.current!.open) setQuery('')
@@ -79,11 +85,15 @@ export function StudioSearch({ groups }: { groups: Group[] }) {
       }}>
       <div className="search-bar">
         <Search aria-hidden="true" />
-        <input ref={field} type="search" autoComplete="off" placeholder="Cerca nello Studio…"
-          aria-label="Cerca nello Studio" value={query ?? ''} onChange={event => {
-            setQuery(event.target.value)
-            results.current!.scrollTop = 0
-          }} />
+        <div className="search-field">
+          <input ref={field} type="search" autoComplete="off" placeholder="Cerca nello Studio…"
+            aria-label="Cerca nello Studio" value={query ?? ''} onChange={event => filter(event.target.value)} />
+          <ActionButton action="remove" embedded className="text-input-clear" aria-label="Cancella ricerca"
+            disabled={!query} onRemove={() => {
+              filter('')
+              field.current!.focus()
+            }} />
+        </div>
         <button type="button" aria-label="Chiudi ricerca" onClick={() => panel.current!.close()}><kbd>Esc</kbd></button>
       </div>
       <Separatore />

@@ -1,8 +1,6 @@
-import { useCallback, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Minus, Plus } from 'lucide-react'
+import { useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ActionButton } from './ActionButton'
 import { Field } from './Field'
-import { rebound } from './elastic-choice'
 import { numberModel, type NumberOptions, type NumberValue } from './number-model'
 import type { TextInputProps } from './TextInput'
 import './TextInput.css'
@@ -24,75 +22,6 @@ export type NumberInputProps = NumberOptions & Pick<TextInputProps,
 }
 
 type Direction = -1 | 1
-const holdDelay = 450
-const holdInterval = 110
-
-function StepButton({ label, direction, disabled, repeat, advance }: {
-  label: string
-  direction: Direction
-  disabled: boolean
-  repeat: boolean
-  advance: () => void
-}) {
-  const icon = useRef<HTMLSpanElement>(null)
-  const timer = useRef<number>(undefined)
-  const repeated = useRef(false)
-  const latest = useRef(advance)
-  useLayoutEffect(() => { latest.current = advance })
-
-  const stop = useCallback(function stop() {
-    window.removeEventListener('blur', stop)
-    window.clearTimeout(timer.current)
-    if (icon.current) delete icon.current.dataset.press
-  }, [])
-
-  useLayoutEffect(() => stop, [disabled, repeat, stop])
-
-  function press() {
-    stop()
-    window.addEventListener('blur', stop)
-    repeated.current = false
-    const target = icon.current!
-    delete target.dataset.bounce
-    target.dataset.press = ''
-    if (!repeat) return
-    function tick() {
-      if (!target.hasAttribute('data-press') || target.closest(':disabled')) return stop()
-      repeated.current = true
-      timer.current = window.setTimeout(tick, holdInterval)
-      latest.current()
-    }
-    timer.current = window.setTimeout(tick, holdDelay)
-  }
-
-  function release() {
-    if (!icon.current?.hasAttribute('data-press')) return
-    rebound(icon.current)
-    stop()
-  }
-
-  const Icon = direction > 0 ? Plus : Minus
-  return <button type="button" className="number-step" disabled={disabled}
-    aria-label={(direction > 0 ? 'Aumenta ' : 'Diminuisci ') + label}
-    onMouseDown={event => event.preventDefault()}
-    onPointerDown={event => { if (event.isPrimary && event.button === 0 && !disabled) press() }}
-    onPointerUp={release} onPointerCancel={stop} onPointerLeave={stop} onLostPointerCapture={stop}
-    onBlur={stop}
-    onContextMenu={event => { if (!disabled && repeat) event.preventDefault() }}
-    onKeyDown={event => {
-      if (event.key !== ' ' && event.key !== 'Enter') return
-      if (event.repeat) event.preventDefault()
-      else if (event.key === ' ') press()
-      else repeated.current = false
-    }}
-    onKeyUp={event => { if (event.key === ' ') release() }}
-    onClick={() => {
-      if (!repeated.current) advance()
-      repeated.current = false
-    }}>
-    <span ref={icon} className="elastic-indicator" aria-hidden="true"><Icon /></span>
-  </button>
-}
 
 export function NumberInput({
   mode = 'superficie', label, id, name, surface, size = 'large', required, disabled, readOnly,
@@ -208,9 +137,10 @@ export function NumberInput({
     animation.finished.then(clear, clear)
   }
 
-  function button(direction: Direction) {
-    return showControls && <StepButton label={label} direction={direction} repeat={repeatOnHold}
-      disabled={locked || model.shift(parsed, direction) === undefined} advance={() => advance(direction)} />
+  function button(direction: Direction, controls: string) {
+    return showControls && <ActionButton action={direction > 0 ? 'increment' : 'decrement'} embedded
+      aria-label={(direction > 0 ? 'Aumenta ' : 'Diminuisci ') + label} aria-controls={controls}
+      disabled={locked || model.shift(parsed, direction) === undefined} repeatOnHold={repeatOnHold} onStep={advance} />
   }
 
   return <div className="number-input" data-full={fullWidth || undefined}>
@@ -218,7 +148,7 @@ export function NumberInput({
       validation={showError ? { state: 'error', message } : { state: 'neutral' }}>
       {control => <>
         <div className="number-row elastic-choice" data-mode={mode}>
-          {counter && button(-1)}
+          {counter && button(-1, control.id)}
           <div className="text-input number-editor" data-size={size}>
             <input {...control} ref={input} type="text" role="spinbutton" autoComplete="off"
               inputMode={model.places ? 'decimal' : 'numeric'} readOnly={readOnly}
@@ -246,11 +176,11 @@ export function NumberInput({
               {clearable && !locked && text && <ActionButton action="remove" embedded className="text-input-clear"
                 aria-label={'Cancella ' + label}
                 onRemove={() => { input.current!.focus(); edit('') }} />}
-              {!counter && button(-1)}
-              {!counter && button(1)}
+              {!counter && button(-1, control.id)}
+              {!counter && button(1, control.id)}
             </div>
           </div>
-          {counter && button(1)}
+          {counter && button(1, control.id)}
         </div>
         {name && !disabled && !message && (confirmed === null || model.valid(confirmed)) &&
           <input type="hidden" name={name} value={model.serialize(confirmed)} />}
