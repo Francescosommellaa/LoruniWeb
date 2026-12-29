@@ -58,7 +58,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 37 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Skeleton, Shaker, Status Dot, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 38 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, include Filtri dopo MultiSelect e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Skeleton, Shaker, Status Dot, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Cerca, Calendario, Orologio, Comando personalizzato, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -195,6 +195,14 @@ Con `node scripts/check-disabled-pointer.mjs <percorso-playwright>` controlla su
 In Ingredienti passa da 250 a 300 a zero scelte. Verifica contatore e altezza, scorri fino all’ultima voce e controlla che solo la lista usi Brace. In Distillati cambia pagina tra due scelte e ritrovale entrambe in Selezionate. Nessun servizio esterno.
 
 Dopo `pnpm studio:deploy` (sola build e controlli locali) esegui `node scripts/check-multiselect.mjs <percorso-playwright>` con Chrome. Fondi chiaro e scuro, 1440 × 940, 390 × 844 e 320 × 740, tocco simulato sui due stretti e movimento ridotto a 320. Verifica anche una voce intera e i comandi a 568 × 320, la presa della scrollbar con Chrome a barre visibili e il cambio di preferenza durante una riapertura. Ripeti le verifiche di Combobox, Select, Text Input e Brace indicate sopra. Completa con tastiera virtuale, tocco fisico e lettore di schermo su dispositivo reale.
+
+## Filtri
+
+29 dicembre 2026 · Apri `#componenti/filtri` tra MultiSelect e Date Picker. I sei esempi nel template di Button condividono il sorgente TSX con «Mostra codice». In «Filtrare la carta» combina Agrumato e Senza alcol per ottenere Alba. Cambia gusto in Erbaceo e verifica il messaggio senza risultati. Azzera per riottenere tutti e tre i cocktail. Le selezioni restano nella singola demo.
+
+Esegui `node scripts/check-filters.mjs <percorso-playwright>` dopo la build. Controlla ricerca, ritorno tra i livelli, modifica, rimozione, suggerimenti, contesto fisso, criteri permanenti, sì o no, interruzione del movimento, copia e compilazione degli esempi. Verifica anche le otto destinazioni con `check-studio-search.mjs`.
+
+Nella prima demo a 390 × 844 porta «Aggiungi filtro» al centro dello schermo, scegli Base e digita «rum». Riduci l’altezza a 350 px. Il menu deve restare aperto con testo e focus nel campo e Rum visibile e selezionabile.
 
 ## Date Picker
 

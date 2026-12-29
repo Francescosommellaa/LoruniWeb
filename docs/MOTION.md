@@ -44,6 +44,10 @@ Le opzioni, le didascalie, i contenuti dei picker e le barre dei comandi di Mult
 
 Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src/styles/floating-menu.css`. Conservare i tempi di apertura, rientro, comparsa delle voci e rotazione del chevron. Misurare il menu ancora inattivo prima del primo fotogramma. Quando si apre verso l’alto invertire l’origine verticale. Quando è più largo del controllo allineare entrambi i bordi al campo all’inizio e alla fine del gesto. Una riapertura durante il rientro riparte dallo stato visibile. La chiusura esclude subito le voci dall’interazione. Verificare anche la riduzione del movimento a menu aperto.
 
+### Filtri
+
+29 dicembre 2026 · [Filters](../src/components/Filters.tsx) usa Sospesa per aprire e ritirare il pannello, anche verso l’alto. I due livelli condividono superficie e campo. Per accogliere il ritorno, il campo lascia spazio alla freccia in 170 ms e ripercorre lo stesso tratto al rientro. Le voci entrano da Spacing 4 nella direzione del percorso. La conferma è immediata. Il nuovo filtro sale di Spacing 4 in 210 ms con dissolvenza di 145 ms. Alla rimozione il focus passa subito ad Aggiungi filtro. Con movimento ridotto interrompi le transizioni in corso senza ripeterle al ripristino.
+
 ### Fieldset
 
 29 dicembre 2026 · La superficie resta ferma. Checkbox gestisce la risposta elastica e Button l’Onda e la conferma. Comunica subito errore e avviso. Il template di Button gestisce ingresso e apertura del codice. Conserva valori e stato dei pannelli durante il cambio di tema e interrompi il movimento alla richiesta di riduzione.
