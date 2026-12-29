@@ -2,7 +2,6 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
 import { NavigationLink } from '../src/components/NavigationLink'
-import { ControlChoice } from './ControlChoice'
 import { DisabledComparison } from './DisabledComparison'
 import { ComponentsLink } from './ComponentsLink'
 import { pixels } from './token-values'
@@ -19,12 +18,7 @@ const states = {
 }
 const icons = { none: 'Nessuna', start: 'Iniziale', end: 'Finale', only: 'Solo icona' }
 const widths = { auto: 'Automatica', full: 'Completa' }
-const usage = {
-  primary: 'Dai risalto all’azione principale. Usala una sola volta per gruppo.',
-  secondary: 'Offri un’alternativa accanto all’azione principale, come «Indietro».',
-  outline: 'Distingui un comando dal fondo quando più azioni hanno lo stesso peso.',
-  ghost: 'Riduci il peso visivo dei comandi ripetuti, per esempio in una barra degli strumenti.',
-}
+const surfaces = { light: 'Chiaro', dark: 'Scuro' }
 
 type State = keyof typeof states
 const keys = <T extends string>(options: Record<T, string>) => Object.keys(options) as T[]
@@ -86,6 +80,8 @@ function useActivations() {
 }
 
 function Playground() {
+  const group = useId()
+  const [surface, setSurface] = useState<keyof typeof surfaces>('light')
   const [variant, setVariant] = useState<ButtonVariant>('primary')
   const [size, setSize] = useState<ButtonSize>('medium')
   const [state, setState] = useState<State>('default')
@@ -94,6 +90,7 @@ function Playground() {
   const { count, example, dismiss, resetCount } = useActivations()
 
   function reset() {
+    setSurface('light')
     setVariant('primary')
     setSize('medium')
     setState('default')
@@ -105,8 +102,19 @@ function Playground() {
 
   return (
     <section className="button-lab" aria-label="Configuratore">
-      <div className="button-preview">
-        <h2>Anteprima</h2>
+      <div className={'button-preview' + (surface === 'dark' ? ' dark-controls' : '')} data-surface={surface}>
+        <div className="button-preview-header">
+          <h2>Anteprima</h2>
+          <div role="radiogroup" aria-label="Fondo dell’anteprima">
+            {keys(surfaces).map(key => (
+              <label key={key}>
+                <input type="radio" name={group} value={key} checked={surface === key}
+                  onChange={() => setSurface(key)} />
+                {surfaces[key]}
+              </label>
+            ))}
+          </div>
+        </div>
         {/* A new configuration must not inherit the previous palette or an unfinished gesture. */}
         <Button
           key={[variant, size, state, icon, width].join('/')}
@@ -122,7 +130,7 @@ function Playground() {
       </div>
       <div className="button-settings" onChangeCapture={dismiss}>
         <div>
-          <h2>Proprietà</h2>
+          <h2>Configurazione</h2>
           <Button size="small" variant="ghost" icon={<RotateCcw />} onClick={reset}>Ripristina</Button>
         </div>
         <Choice label="Variante" options={variants} value={variant} change={setVariant} />
@@ -141,19 +149,20 @@ function Comparison() {
   return (
     <>
       <h2>Dimensioni</h2>
-      <p>Su schermi touch l’altezza minima è di {pixels('--dimensions-control-height-touch')} per tutte le taglie.</p>
       <div className="button-sizes">
         {keys(sizes).map(size => (
           <div key={size}>
             <Button size={size} icon={<ArrowRight />} iconPosition="end" {...example(sizes[size], 'count')}>Continua</Button>
-            <span>{sizes[size]} · {pixels('--dimensions-control-height-' + heights[size])}</span>
+            <span>{sizes[size]} · <span className="button-base-height">{pixels('--dimensions-control-height-' + heights[size])}</span>
+              <span className="button-touch-height">{pixels('--dimensions-control-height-touch')} su touch</span>
+            </span>
           </div>
         ))}
       </div>
       <NavigationLink className="button-size-reference" href="#fondamenti/dimensioni" scia="underlined">Dimensioni dei controlli nei Fondamenti</NavigationLink>
       <h2>Varianti e stati</h2>
-      <p>Hover, pressione e focus sono mostrati anche a riposo. Prova i pulsanti con il puntatore oppure usa Tab e poi Invio o Spazio.</p>
-      <output className="button-result">{last ? last + ' · Prove registrate ' + count : 'Nessun esempio attivato'}</output>
+      <p>Confronta Default, Hover, Active, Focus visible e Disabled anche a riposo. Loading mostra lo shaker.</p>
+      <output className="button-result">{last ? last + ' · Prove registrate ' + count : 'Prove registrate · 0'}</output>
       <div className="button-states">
         {keys(variants).map(variant => (
           <section key={variant} aria-label={variants[variant]}>
@@ -173,6 +182,44 @@ function Comparison() {
   )
 }
 
+function ButtonReference() {
+  return (
+    <>
+      <h2>Quale controllo usare</h2>
+      <p><strong>Button</strong> esegue un comando. Usa <strong>NavigationLink</strong> per spostarti nello Studio e <strong>Link</strong> per un riferimento nel testo o una destinazione esterna.</p>
+      <details>
+        <summary>Scelta della variante</summary>
+        <dl>
+          <div><dt>Primary</dt><dd>L’azione principale, una sola per gruppo.</dd></div>
+          <div><dt>Secondary</dt><dd>Un’alternativa all’azione principale, come «Indietro».</dd></div>
+          <div><dt>Outline</dt><dd>Il bordo distingue dal fondo più comandi di pari importanza.</dd></div>
+          <div><dt>Ghost</dt><dd>Per comandi ripetuti in una barra degli strumenti.</dd></div>
+        </dl>
+      </details>
+      <details>
+        <summary>Proprietà di Button</summary>
+        <dl>
+          <div><dt>Contenuto</dt><dd>Usa un verbo per <code>children</code>. Affianca un’icona decorativa con <code>icon</code> e <code>iconPosition</code> (<code>start</code> di default o <code>end</code>). Con <code>only</code> ometti il testo e indica l’azione con <code>aria-label</code>, per esempio «Foto successiva».</dd></div>
+          <div><dt>Aspetto</dt><dd><code>variant</code> accetta <code>primary</code> (predefinita), <code>secondary</code>, <code>outline</code> o <code>ghost</code>. Il fondo appartiene all’anteprima.</dd></div>
+          <div><dt>Misure</dt><dd><code>size</code> associa <code>small</code>, <code>medium</code> (predefinita) e <code>large</code> a Compact, Default e Touch ({keys(sizes).map(size => pixels('--dimensions-control-height-' + heights[size])).join(', ')}). Su touch tutte le taglie partono da {pixels('--dimensions-control-height-touch')}.</dd></div>
+          <div><dt>Larghezza</dt><dd>Automatica tra più comandi e quadrata per la sola icona. Attiva <code>fullWidth</code> per un comando isolato in una colonna stretta.</dd></div>
+          <div><dt>Azione</dt><dd>Il pulsante nativo usa <code>type="button"</code> e accetta <code>onClick</code>. In un modulo puoi scegliere <code>submit</code> o <code>reset</code>. Non annidare controlli, neppure nell’icona.</dd></div>
+          <div><dt>Disponibilità</dt><dd><code>disabled</code> esclude il comando da Tab. Spiegane il motivo. Con <code>aria-disabled</code> il pulsante resta raggiungibile ma ignora l’attivazione.</dd></div>
+          <div><dt>Caricamento</dt><dd><code>loading</code> mostra lo shaker e blocca altri invii, conservando nome, dimensioni e focus.</dd></div>
+          <div><dt>Conferma</dt><dd>Attiva <code>confirmed</code> solo dopo un esito positivo. La spunta blocca nuove attivazioni finché il chiamante la rimuove. Qui dura 900 ms. Per aprire un menu basta il risultato visibile.</dd></div>
+        </dl>
+      </details>
+      <details>
+        <summary>Interazione e navigazione</summary>
+        <p>Usa Tab per dare il focus e Invio o Spazio per attivare il pulsante. Al passaggio l’onda parte dal centro e il comando resta fermo. Con movimento ridotto restano il colore e la conferma statica.</p>
+        <p>Active dura quanto la pressione. Solo Button ha Loading e Confirmed. Anche tornare indietro nella cronologia è un comando.</p>
+        <p>Per le destinazioni usa un <code>href</code> reale. Link offre <code>inline</code> e <code>underlined</code>, con Visited gestito dal browser. NavigationLink offre <code>surface</code>, <code>size</code> e <code>fullWidth</code>. Current identifica la posizione in un menu o indice, anche dopo la pressione.</p>
+        <p>In Disabled entrambi conservano il nome e perdono la destinazione. Mantieni i ruoli nativi e le ancore dedicate al marchio e al salto al contenuto.</p>
+      </details>
+    </>
+  )
+}
+
 export function ButtonPage() {
   const article = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
@@ -187,10 +234,9 @@ export function ButtonPage() {
   }, [])
 
   return (
-    <article className="components component-guide" ref={article}>
+    <article className="components component-guide button-guide" ref={article}>
       <ComponentsLink />
       <h1 id="titolo">Button</h1>
-      <p className="lead">Passa sul pulsante, tieni premuto e rilascia. Con la tastiera usa la barra spaziatrice.</p>
       <Playground />
       <Comparison />
       <DisabledComparison>
@@ -199,20 +245,7 @@ export function ButtonPage() {
             {variants[variant]}
           </Button>)}
       </DisabledComparison>
-      <h2>Quando usarli</h2>
-      <dl>
-        {keys(variants).map(key => <div key={key}><dt>{variants[key]}</dt><dd>{usage[key]}</dd></div>)}
-      </dl>
-      <h2>Testo e interazione</h2>
-      <ul>
-        <li>Il pulsante resta fermo al passaggio. L’onda si espande dal centro.</li>
-        <li>Inizia con un verbo che descrive il risultato. Per la sola icona assegna un nome accessibile, come «Foto successiva».</li>
-        <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
-        <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu basta il risultato visibile.</li>
-        <li>Finché la spunta è visibile, il pulsante ignora altri clic, tocchi e invii da tastiera. In questa anteprima torna disponibile dopo 900 ms.</li>
-        <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra uno shaker e blocca un secondo invio.</li>
-      </ul>
-      <ControlChoice />
+      <ButtonReference />
     </article>
   )
 }
