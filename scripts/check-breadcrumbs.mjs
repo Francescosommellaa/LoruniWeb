@@ -1,4 +1,6 @@
 import { simulate } from './demo-actions.mjs'
+import { checkDisabledText, checkGrayText } from './disabled-reference.mjs'
+import { setTheme } from './studio-theme.mjs'
 // Run after pnpm studio:deploy with the local Playwright path.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -54,7 +56,18 @@ async function check(width, height) {
   assert.equal(await demo.locator('.lucide-chevron-right[aria-hidden=true]:visible').count(), 2)
   assert.equal(await current.innerText(), 'Aurora')
   assert.ok(await current.evaluate(el => el.tabIndex < 0 && !el.closest('a,button') &&
-    getComputedStyle(el).color === 'rgb(109, 109, 111)' && !el.getAnimations({ subtree: true }).length))
+    !el.getAnimations({ subtree: true }).length))
+  const icon = trails.locator('[aria-current=page] svg').first()
+  for (const theme of ['light', 'dark']) {
+    await setTheme(page, theme)
+    await checkDisabledText(current, link, theme)
+    await checkDisabledText(icon, home.locator('svg'), theme)
+  }
+  await page.emulateMedia({ forcedColors: 'active' })
+  await checkGrayText(current)
+  await checkGrayText(icon)
+  await page.emulateMedia({ forcedColors: 'none' })
+  await setTheme(page, 'light')
   assert.equal(await trails.locator(':is(a,button) :is(a,button,input,[tabindex])').count(), 0)
   assert.ok(await trails.evaluateAll(nodes => nodes.length >= 4 && nodes.every(nav =>
     nav.scrollWidth <= nav.clientWidth && nav.querySelectorAll('[aria-current=page]').length === 1 &&

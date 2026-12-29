@@ -39,9 +39,11 @@ export const disabledInk = theme => theme === 'light' || theme === 'chiaro' ? [1
 export async function checkDisabledText(off, on, theme) {
   const muted = await paint(off)
   const active = await paint(on)
-  assert.deepEqual(muted.ink, disabledInk(theme), 'Disabled · ' + await off.innerText())
-  assert.ok(ratio(active.ink, active.fill) >= 4.5, 'Disponibile · ' + await on.innerText())
-  assert.ok(ratio(active.ink, muted.ink) >= 3, 'Differenza · ' + await off.innerText())
+  const describe = el => el instanceof SVGElement ? el.localName : el.innerText
+  const label = await off.evaluate(describe)
+  assert.deepEqual(muted.ink, disabledInk(theme), 'Disabled · ' + label)
+  assert.ok(ratio(active.ink, active.fill) >= 4.5, 'Disponibile · ' + await on.evaluate(describe))
+  assert.ok(ratio(active.ink, muted.ink) >= 3, 'Differenza · ' + label)
 }
 
 export async function checkGrayText(labels) {
