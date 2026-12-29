@@ -420,7 +420,7 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 
 ## Switch Scatto
 
-28 dicembre 2026 · Scelta del titolare. `Switch` usa un input checkbox con `role="switch"` e un’etichetta Field. In Off il cursore chiaro sta a sinistra e il tratto è orizzontale. In On il cursore sta a destra e il tratto è verticale. Dal 29 dicembre 2026, su richiesta del titolare, in tema scuro la capsula disponibile è scura da spenta e chiara da accesa. In tema chiaro resta chiara da spenta e scura da accesa. Conserva entrambe le indicazioni anche con i colori Disabled e di sistema. Impulso Soft segue il profilo Full della capsula.
+28 dicembre 2026 · Scelta del titolare. `Switch` usa un input checkbox con `role="switch"` e un’etichetta Field. In Off il cursore chiaro sta a sinistra e il tratto è orizzontale. In On il cursore sta a destra e il tratto è verticale. Dal 29 dicembre 2026, su richiesta del titolare, in tema scuro la capsula disponibile è scura da spenta e chiara da accesa. In tema chiaro resta chiara da spenta e scura da accesa. Per le barre chiare di entrambi i temi, anche a tre scelte, usa a riposo il grigio del campione del titolare (#D8D8D9, Surface Subtle al 90% con Brand Dominant). Conserva l’ombra Low originale. Conserva entrambe le indicazioni anche con i colori Disabled e di sistema. Impulso Soft segue il profilo Full della capsula.
 
 | size | Capsula | Cursore | Area minima con mouse |
 | --- | ---: | ---: | ---: |
@@ -430,7 +430,7 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 | large | 56 × 32 px | 24 px | 56 px |
 
 - Dimensioni alla base di 16 px. Centra il cursore sulla semicirconferenza di arrivo. La riga cliccabile ha un minimo Touch sui puntatori grossolani. `labelPosition` posiziona il testo prima (`start`) o dopo (`end`, predefinito) la capsula. `surface` sceglie light o dark.
-- Disabled, variante B approvata il 28 dicembre 2026. Fondo, bordo e tratto hanno lo stesso colore. Sul chiaro usa i neutri condivisi della traccia (400 per il fondo, 800 per il cursore) con etichetta 600. Sullo scuro usa la coppia inversa della traccia (miscela 800/600 e 400/300), con etichetta 500. Il rapporto tra il fondo bloccato e ciascuno dei due stati disponibili deve raggiungere almeno 1,60 sul chiaro e 2,30 sullo scuro. Almeno 4,5 per etichetta, cursore e tratto. Niente ombra o risposta alla pressione.
+- Disabled, variante B approvata il 28 dicembre 2026. Fondo, bordo e tratto hanno lo stesso colore. Dal 29 dicembre 2026 sul chiaro usa per Switch la miscela di neutri 400/500 (#A9A9AB) per il fondo e 800/950 (#3B3B3E) per il cursore, con etichetta 600. Quando è bloccata solo una parte delle opzioni usa #5D5D5F sulle relative icone della barra chiara. Sullo scuro usa la coppia inversa della traccia (miscela 800/600 e 400/300), con etichetta 500. Il rapporto tra il fondo bloccato e ciascuno dei due stati disponibili deve raggiungere almeno 1,60 sul chiaro e 2,30 sullo scuro. Almeno 4,5 per etichetta, cursore e tratto. Niente ombra o risposta alla pressione.
 - Usa `checked` con `onCheckedChange(boolean)` oppure `defaultChecked`. Il chiamante ripristina il valore controllato al reset. Tab porta il focus e Spazio cambia la scelta. Dal 29 dicembre 2026 la capsula di default è senza testo visibile. Assegna un nome stabile con `aria-label`. Passa `label` per mostrare esplicitamente il testo. `description` si aggiunge ad aria-describedby.
 - `id`, `name`, `value`, `form`, `disabled`, `required`, ref ed eventi raggiungono il controllo nativo. Solo On abilitato entra nel modulo. Due soli valori, senza stato parziale, di errore o di caricamento dedicato.
 
@@ -461,7 +461,7 @@ Usa `value` con `onValueChange` oppure `defaultValue`. `onValueCommit` conferma 
 
 `value`, `defaultValue`, `onValueChange` e `onValueCommit` usano una coppia di numeri. Il modulo contiene due valori con lo stesso `name`, leggibili con `FormData.getAll`. Ogni estremo ha nome accessibile, limiti aggiornati, descrizione e valore formattato. Il primo usa `id`, il secondo aggiunge `-max`.
 
-Per **entrambi gli slider** in Disabled usa la palette dello Switch. La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, attenua testo e valore. Niente ombre o risposta alla pressione. Confronta nel primo gruppo di esempi a parità di posizione su entrambi i fondi.
+Per **entrambi gli slider** in Disabled conserva la palette condivisa del 28 dicembre (neutri 400 e 800 sul chiaro, coppia inversa sullo scuro). La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, attenua testo e valore. Niente ombre o risposta alla pressione. Confronta nel primo gruppo di esempi a parità di posizione su entrambi i fondi.
 
 ## File Upload
 

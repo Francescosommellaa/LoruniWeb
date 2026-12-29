@@ -14,15 +14,20 @@
 
 .loruni-switch {
   --switch-hover-angle: 18deg;
-  --choice-fill: var(--colori-semantici-ui-surface-subtle);
+  --switch-light: color-mix(in srgb, var(--colori-semantici-ui-surface-subtle) 90%, var(--colori-semantici-brand-dominant));
+  --choice-fill: var(--switch-light);
   --choice-ink: var(--colori-semantici-brand-dominant);
   --choice-easing: var(--elastic-easing);
   --choice-width: calc(var(--area) + var(--dimensions-spacing-4));
   --switch-inset: calc(var(--dimensions-spacing-2) + var(--dimensions-border-default));
 }
+.loruni-switch [data-surface="light"] {
+  --disabled-track: color-mix(in srgb, var(--colori-base-neutral-400) 51%, var(--colori-base-neutral-500));
+  --disabled-mark: color-mix(in srgb, var(--colori-base-neutral-800) 75%, var(--colori-base-neutral-950));
+}
 .loruni-switch .loruni-field[data-surface="dark"] {
   --choice-fill: var(--colori-semantici-brand-dominant);
-  --choice-ink: var(--colori-semantici-ui-surface-subtle);
+  --choice-ink: var(--switch-light);
   --switch-hover-mix: var(--choice-fill);
 }
 .loruni-switch[data-size="compact"] { --side: var(--dimensions-icon-m); }
