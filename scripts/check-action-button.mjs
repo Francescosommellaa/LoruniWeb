@@ -99,9 +99,9 @@ async function check(width, height) {
   const demo = id => section(id).locator('.action-demo')
   const buttons = id => demo(id).locator('.loruni-button[data-icon-only]')
   const hit = el => touch ? el.tap() : el.click()
-  assert.equal(await article.locator('.component-example').count(), 9)
+  assert.equal(await article.locator('.component-example').count(), 10)
   assert.equal(await section('back-to-top').locator('.back-to-top').count(), 1)
-  assert.equal(await article.locator('.example-frame > .loruni-collapse .collapse-trigger .floating-chevron:visible').count(), 9)
+  assert.equal(await article.locator('.example-frame > .loruni-collapse .collapse-trigger .floating-chevron:visible').count(), 10)
   assert.equal(await article.locator('.action-collapse').count(), 0)
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
