@@ -51,7 +51,7 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 - Preferisci disabled nativo, fuori da Tab e dai dati del modulo. Per aria-disabled impedisci l’azione anche da tastiera e conserva il focus visibile quando previsto. Nessuna risposta a passaggio, pressione, trascinamento, ripetizione o rilascio, anche al cambio di stato durante il gesto. Conserva Cursor Disabled, il fallback nativo e i colori di sistema in colori forzati.
 - Read-only conserva focus, selezione e copia. Loading comunica l’attesa e mantiene il comportamento di focus del componente. Conferma, errore, selezione e stato vuoto restano distinguibili. Preserva stile, animazioni e interazioni degli stati disponibili.
 
-29 dicembre 2026 · #143. Per le azioni disabilitate il titolare ha scelto di privilegiare la distinzione dal comando disponibile. Verifica le tinte esatte al posto del minimo di 4,5 a 1 sul fondo per questi soli stati di Button, Link, NavigationLink e Collapse e per le singole icone bloccate dello [Switch a tre scelte](#switch-scatto). Applica la regola del fondo locale anche nei componenti che li includono, come Banner.
+29 dicembre 2026 · #143. Per le azioni disabilitate il titolare ha scelto di privilegiare la distinzione dal comando disponibile. Verifica le tinte esatte al posto del minimo di 4,5 a 1 sul fondo per questi soli stati di Button, Link, NavigationLink e Collapse e per le singole icone bloccate dello [Switch a tre scelte](#switch-scatto). Dal 29 dicembre la stessa eccezione vale per i testi disabilitati di [Fieldset](#fieldset). Applica la regola del fondo locale anche nei componenti che li includono, come Banner.
 
 - Azioni trasparenti · Usa [Link Disabled](#link) su testo, icone, eventuale linea e bordo Outline. Mantieni almeno 3 a 1 fra testo disponibile e disabilitato. Verifica la trasparenza e l’assenza del bordo su Ghost.
 - Azioni piene · Primary usa Vermilion 100 sul fondo e una miscela sRGB di Earth 200 al 40% e Neutral 400 al 60% per testo e icone. Secondary usa Neutral 400 sul fondo e Neutral 500 al 75% con Neutral 600 al 25% per testo e icone. Mantieni almeno 1,25 a 1 tra i riempimenti disponibili e attenuati.
@@ -130,7 +130,7 @@ Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per
 
 ## Scroller
 
-29 dicembre 2026 · Usa [Scroller](src/components/Scroller.tsx) per elementi dello stesso livello. Indica il contenuto con `aria-label`. Scegli `direction="horizontal"` per una fila, `vertical` per una colonna o `free` per contenuti estesi su entrambi gli assi. Limita l’altezza con `maxHeight`. Le sfumature segnalano solo i lati con altro contenuto. Su un asse solo, `buttons` affianca due Action Button Outline alla lista. Ogni passo raggiunge l’inizio di un figlio diretto o il limite disponibile.
+29 dicembre 2026 · Usa [Scroller](src/components/Scroller.tsx) per elementi dello stesso livello. Indica il contenuto con `aria-label`. Scegli `direction="horizontal"` per una fila, `vertical` per una colonna o `free` per contenuti estesi su entrambi gli assi. Limita l’altezza con `maxHeight`. Usa Brace sulla regione scorrevole e passa il fondo con `surface`. Le sfumature segnalano solo i lati con altro contenuto e lasciano visibile la presa. Su un asse solo, `buttons` affianca due Action Button Outline alla lista. Ogni passo raggiunge l’inizio di un figlio diretto o il limite disponibile.
 
 ## Separatore
 
@@ -301,9 +301,11 @@ Il titolare ha chiesto un comando minimale. Centra Label S e Chevron S tra due S
 
 ## Fieldset
 
+29 dicembre 2026 · #220. Il titolare estende [Link Disabled](#link) ai testi di Fieldset. Usa `--link-disabled` sul fondo locale per legenda, descrizione, nota, etichette e suggerimenti disabilitati. Verifica Border Subtle (#BDBDBE) su chiaro, Text Secondary (#454548) su scuro e GrayText in colori forzati. Per questi testi bloccati vale la tinta esatta in luogo del minimo di 4,5 a 1 sul fondo. Mantieni almeno 3 a 1 fra legenda disponibile e disabilitata. Conserva segni, riempimenti, messaggi di stato e tinte di Primary e Secondary. Un’opzione disabilitata da sola non attenua il gruppo.
+
 29 dicembre 2026 · [Fieldset](src/components/Fieldset.tsx) raccoglie controlli correlati su Materiale Medium. Usa una legenda visibile o un nome accessibile se il contesto identifica già il gruppo. Descrizione, messaggio e nota sono associati al gruppo. Errore e avviso combinano testo, icona e colore di stato. Mostra il piè di pagina solo con una nota o azioni. Permetti al testo e ai comandi di andare a capo.
 
-Usa disabled nativo per escludere dal modulo i controlli del gruppo. Mantieni leggibili i valori senza veli. Passa disabled anche ai comandi con animazioni proprie. Per una singola opzione indisponibile lascia attivo il resto del gruppo.
+Usa disabled nativo per escludere dal modulo i controlli del gruppo. Mantieni i valori senza veli. Button, Link e NavigationLink ereditano il blocco anche nelle note e nei gruppi annidati. I link perdono la destinazione fino alla riattivazione. Per una singola opzione indisponibile lascia attivo il resto del gruppo.
 
 ## Field e Text Input
 

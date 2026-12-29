@@ -50,6 +50,8 @@ Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src
 
 ### Fieldset
 
+29 dicembre 2026 · Nel gruppo disabilitato anche i Link, i NavigationLink e i Button interni interrompono Scia, Onda e movimento delle icone come con disabled esplicito. Mantieni a riposo la sottolineatura permanente. Lascia i controlli disponibili fuori dal gruppo invariati.
+
 29 dicembre 2026 · La superficie resta ferma. Checkbox gestisce la risposta elastica e Button l’Onda e la conferma. Comunica subito errore e avviso. Il template di Button gestisce ingresso e apertura del codice. Conserva valori e stato dei pannelli durante il cambio di tema e interrompi il movimento alla richiesta di riduzione.
 
 ### Feedback
@@ -126,7 +128,7 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 ### Scroller
 
-29 dicembre 2026 · Lascia nativi tocco, tastiera e scorrimento. Solo nella fila orizzontale, la rotella verso il basso va a destra e verso l’alto va a sinistra. Lascia scorrere la pagina ai limiti e quando la fila entra per intero. Conserva zoom e gesti orizzontali. Usa il passo di Action Button per le frecce anche in verticale. Un nuovo comando sostituisce la destinazione. Al passaggio a movimento ridotto raggiungi subito l’ultima destinazione senza ripetere il gesto.
+29 dicembre 2026 · Lascia nativi tocco, tastiera e scorrimento. Solo nella fila orizzontale, la rotella verso il basso va a destra e verso l’alto va a sinistra. Lascia scorrere la pagina ai limiti e quando la fila entra per intero. Conserva zoom e gesti orizzontali. Solo per gli scatti della rotella convertiti da Scroller accompagna la corsa per 180 ms. Somma gli scatti concordi e inverti dalla posizione visibile. Interrompi al tocco, alla presa di Brace o con la tastiera. Con movimento ridotto applica subito la destinazione. Usa il passo di Action Button per le frecce anche in verticale. Un nuovo comando sostituisce la destinazione. Al passaggio a movimento ridotto raggiungi subito l’ultima destinazione senza ripetere il gesto.
 
 ### Separatore
 

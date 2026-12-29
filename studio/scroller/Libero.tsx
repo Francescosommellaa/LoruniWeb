@@ -2,9 +2,9 @@ import { Scroller } from '../../src/components/Scroller'
 
 type Foto = { src: string, nome: string, nota: string }
 
-export function Esempio({ foto }: { foto: Foto[] }) {
+export function Esempio({ foto, surface }: { foto: Foto[], surface: 'light' | 'dark' }) {
   return (
-    <Scroller direction="free" aria-label="Dettagli dei cocktail" maxHeight="16rem">
+    <Scroller surface={surface} direction="free" aria-label="Dettagli dei cocktail" maxHeight="16rem">
       <div style={{
         display: 'grid', gridTemplateColumns: 'repeat(3, 20rem)', gap: 'var(--dimensions-spacing-8)',
       }}>
