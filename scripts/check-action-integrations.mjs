@@ -10,6 +10,29 @@ const server = process.argv[3] ? null : await preview({
 const base = process.argv[3] || 'http://127.0.0.1:4599/'
 const browser = await chromium.launch({ channel: 'chrome' })
 
+async function checkSearchPress() {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
+  await page.goto(base + '#componenti/button')
+  const search = page.locator('header .search-trigger')
+  const lens = search.locator('svg')
+  const scale = () => lens.evaluate(async el => {
+    await Promise.all(el.getAnimations().map(a => a.finished))
+    return parseFloat(getComputedStyle(el).scale)
+  })
+  await search.hover()
+  assert.ok(await scale() > 1)
+  const box = await search.boundingBox()
+  await page.mouse.down()
+  assert.ok(await scale() < 1, 'La pressione deve prevalere sul passaggio del mouse')
+  assert.deepEqual(await search.boundingBox(), box)
+  await page.mouse.up()
+  await page.getByRole('searchbox').waitFor()
+  assert.ok(await scale() > 1)
+  await page.keyboard.press('Escape')
+  assert.ok(await search.evaluate(el => el === document.activeElement))
+  await page.close()
+}
+
 async function check(width, height) {
   const touch = width < 700
   const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
@@ -107,6 +130,7 @@ async function check(width, height) {
 }
 
 try {
+  await checkSearchPress()
   for (const size of [[1440, 960], [390, 844], [320, 740]]) await check(...size)
 } finally {
   await browser.close()

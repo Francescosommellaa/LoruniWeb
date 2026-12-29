@@ -79,7 +79,7 @@
 /* Keep the end state under a stationary pointer when motion is restored. */
 .action-cross, .action-cross circle { transition: none; }
 @media (hover: hover) and (pointer: fine) {
-  .action-dialog[aria-expanded="false"]:enabled:not([aria-disabled]):hover {
+  .action-dialog[aria-expanded="false"]:enabled:not([aria-disabled], :active, [data-wave="contact"]):hover {
     .lucide-clock path { transform: rotate(30deg); }
     .lucide-calendar-days { translate: 0 -1px; }
     .lucide-search { scale: 1.08; }
