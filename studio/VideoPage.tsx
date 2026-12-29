@@ -2,6 +2,7 @@ import { Button } from '../src/components/Button'
 import { Video } from '../src/components/Video'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { ComponentGuide } from './component-guide'
+import { StudioSurface } from './theme'
 import film from './vermilion.mp4'
 import cover from './vermilion.webp'
 
@@ -14,15 +15,18 @@ function example(id: string, title: string, description: string, mode: 'loop' | 
   return {
     id, title, description,
     demo: <Cursor enabled buttonStates className="example-row">
-      {external ? <Video {...clip} controls={false}>
-        {({ action, toggle }) => <Button onClick={toggle}>{action}</Button>}
-      </Video> : <Video {...clip} loop={mode === 'loop'} />}
+      <StudioSurface.Consumer>{surface => external
+        ? <Video {...clip} surface={surface} controls={false}>
+          {({ action, toggle }) => <Button onClick={toggle}>{action}</Button>}
+        </Video>
+        : <Video {...clip} surface={surface} loop={mode === 'loop'} />}
+      </StudioSurface.Consumer>
     </Cursor>,
     code: `${external ? "import { Button } from './components/Button'\n" : ''}import { Video } from './components/Video'
 
-export function Esempio({ src, poster }: { src: string, poster: string }) {
+export function Esempio({ src, poster, surface }: { src: string, poster: string, surface?: 'light' | 'dark' }) {
   return (
-    <Video src={src} poster={poster}${options}
+    <Video src={src} poster={poster} surface={surface}${options}
       label="${label}"${external ? `>
       {({ action, toggle }) => <Button onClick={toggle}>{action}</Button>}
     </Video>` : ' />'}

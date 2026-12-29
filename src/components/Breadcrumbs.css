@@ -2,7 +2,6 @@
   --crumb-icon: var(--dimensions-icon-m);
   --crumb-gap: var(--dimensions-spacing-8);
   --crumb-link: var(--colori-semantici-ui-text-secondary);
-  --crumb-current: var(--colori-semantici-ui-text-muted);
   --crumb-separator: var(--colori-semantici-ui-text-muted);
   --crumb-hover: color-mix(in srgb, var(--crumb-link), var(--crumb-pressed));
   --crumb-pressed: var(--colori-semantici-ui-text-primary);
@@ -20,7 +19,6 @@
 }
 :is([data-surface="dark"], [data-dark="true"]) .breadcrumbs {
   --crumb-link: var(--colori-base-neutral-300);
-  --crumb-current: color-mix(in srgb, var(--colori-base-neutral-500) 80%, var(--colori-base-neutral-600));
   --crumb-separator: var(--colori-base-neutral-500);
   --crumb-pressed: var(--colori-semantici-ui-text-inverse);
 }
@@ -71,7 +69,7 @@
   font: inherit;
 }
 .breadcrumbs [aria-current] {
-  color: var(--crumb-current);
+  color: var(--disabled-label);
   cursor: not-allowed;
   @media (forced-colors: active) { color: GrayText; }
 }
