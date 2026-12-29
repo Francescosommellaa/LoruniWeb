@@ -94,6 +94,10 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Il raggio di Link resta Radius M anche con il contorno Impulso Soft.
 
+### Breadcrumbs Essenziale
+
+29 dicembre 2026 · Il percorso, i tre punti e i link dei livelli intermedi cambiano soltanto colore con il ritmo condiviso `--icon-motion` ed ease-in-out, anche al ritorno. Il focus visibile conserva Impulso Soft con la sola eccezione cromatica approvata per Breadcrumbs. Usa lo stesso neutro della pressione per contorno e impulso. Il livello corrente resta fermo. Nessuna linea, onda o animazione del menu. In movimento ridotto e colori forzati interrompi la transizione.
+
 ### NavigationLink
 
 29 dicembre 2026 · Sui percorsi Ghost aggancia al primo fotogramma dell’Onda le transizioni di fondo, fronte e freccia ancora in attesa. Il browser può altrimenti rimandare l’avvio al fotogramma successivo, specie a freddo. `button-liquid.ts` usa il tempo del documento al `transitionrun` del fronte solo durante il passaggio. CSS mantiene durata, ritardo, curva e inversione. Non riavviare transizioni già partite o in pausa. L’ingresso della scheda rimane indipendente.

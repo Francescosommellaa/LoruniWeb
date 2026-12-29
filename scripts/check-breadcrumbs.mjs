@@ -54,11 +54,11 @@ async function check(width, height) {
     nav.scrollWidth <= nav.clientWidth && nav.querySelectorAll('[aria-current=page]').length === 1 &&
     [...nav.querySelectorAll('a')].every(a => a.matches('.loruni-link[href]')))))
   const rest = await appearance(link)
-  assert.deepEqual(rest.slice(0, 6), ['rgb(179, 68, 31)', 'rgba(0, 0, 0, 0)', 'none', 'none', 'none', 'none'])
+  assert.deepEqual(rest.slice(0, 6), ['rgb(69, 69, 72)', 'rgba(0, 0, 0, 0)', 'none', 'none', 'none', 'none'])
   if (!touch) {
     await link.hover()
     assert.equal(await link.evaluate(a => getComputedStyle(a).transitionTimingFunction), 'ease-in-out')
-    assert.deepEqual(await appearance(link), ['rgb(87, 59, 33)', ...rest.slice(1)])
+    assert.deepEqual(await appearance(link), ['color(srgb 0.192157 0.192157 0.205882)', ...rest.slice(1)])
     await page.mouse.down()
     assert.deepEqual(await appearance(link), ['rgb(29, 29, 33)', ...rest.slice(1)])
     await page.mouse.move(0, 0)
@@ -72,6 +72,7 @@ async function check(width, height) {
   await home.focus()
   await page.keyboard.press('Tab')
   assert.ok(await link.evaluate(a => a.matches(':focus-visible') && getComputedStyle(a).outlineWidth === '2px'))
+  assert.equal(await link.evaluate(a => getComputedStyle(a).outlineColor), 'rgb(29, 29, 33)')
   await page.keyboard.press('Tab')
   assert.ok(await demo.evaluate(el => !el.contains(document.activeElement)))
   const label = page.getByRole('textbox', { name: 'Pagina corrente' })

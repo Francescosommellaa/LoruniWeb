@@ -108,6 +108,14 @@ Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento 
 
 Da disponibile il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Il focus visibile segue il contenuto, mentre l’area touch del link autonomo rimane ampia. Nel testo eredita la tipografia e sottolinea sempre il testo. Nei link autonomi la linea a riposo è facoltativa. Le icone iniziali o finali restano fuori dal tratto. Per una nuova scheda usa noopener e comunica l’apertura alle tecnologie assistive. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
 
+## Breadcrumbs · Essenziale
+
+29 dicembre 2026 · Il percorso è una lista ordinata in una navigazione con nome. Ogni livello precedente usa Link con destinazione nativa. L’ultimo è testo statico con `aria-current="page"` e l’inchiostro Disabled del fondo, icona inclusa. Non ha destinazione né focus. Il separatore fisso ChevronRight è decorativo.
+
+Taglie small, medium e large sulla scala Label e Icon dei comandi. Conserva il nome completo anche con la sola icona e quando la riga tronca il testo. Con `collapse` attivo, `maxItems` conta i livelli visibili (almeno due, tre per impostazione iniziale). Preserva radice e coda. Fra le due, il comando con i tre punti apre i livelli intermedi in ordine, sotto il percorso e sullo stesso fondo. Con la compressione disattivata mantieni ogni livello e consenti più righe.
+
+Su richiesta del titolare, solo in Breadcrumbs usa esclusivamente neutri anche per link, icone, tre punti e Impulso Soft. Su chiaro usa Neutral 800 a riposo, la miscela uniforme fra 800 e 950 al passaggio e Neutral 950 in pressione e per il focus. Su scuro usa rispettivamente 300, la miscela fra 300 e 50 e 50. Current conserva Disabled. Escludi Scia, movimento delle icone e variazioni legate alle visite. Vedi [Movimento](docs/MOTION.md#breadcrumbs-essenziale) e la [prova in Studio](docs/STUDIO.md).
+
 ## NavigationLink
 
 28 dicembre 2026 · Il titolare distingue menu e ritorni dai collegamenti di contenuto. Usa NavigationLink per la struttura di navigazione, compresi gli indici, le schede e le loro frecce. Mostra la posizione corrente con aria-current e l’indicatore del menu, senza Scia, spunta o colore di visita. Componenti, Torna al sito e i collegamenti Precedente e Successivo in fondo alle schede usano la stessa superficie Ghost. La freccia precede il nome a sinistra per il ritorno e lo segue a destra per l’avanzamento. Nelle schede mantieni l’etichetta di direzione sopra il nome, nella stessa area cliccabile. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone. Marchi, salti di accessibilità e riferimenti nei paragrafi mantengono le proprie ancore native.
