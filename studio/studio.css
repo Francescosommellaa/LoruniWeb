@@ -35,6 +35,8 @@ svg { width: var(--dimensions-icon-m); height: var(--dimensions-icon-m); stroke-
 a, summary, button { touch-action: manipulation; }
 :is(a, summary, button):focus-visible { outline: var(--dimensions-border-strong) solid var(--action); outline-offset: var(--dimensions-spacing-4); }
 main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-spacing-24); }
+/* Container queries use the current rem, including text-only enlargement. */
+#root { container: studio / inline-size; }
 .studio-shell { width: min(90%, 80rem); margin-inline: auto; }
 .skip { position: absolute; z-index: 3; top: var(--dimensions-spacing-8); background: var(--paper); padding: var(--dimensions-spacing-12); }
 .skip:not(:focus) { transform: translateY(-150%); }
@@ -111,6 +113,7 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
 .indicator {
   pointer-events: none;
   position: absolute;
+  grid-column: var(--section-track) / span 1;
   inset: auto 0 var(--dimensions-spacing-4);
   transition: none;
   transform-origin: left center;
@@ -560,12 +563,13 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   .indicator.moving {
     transition-property: --section-slide;
     --travel: var(--section-slide);
-    /* A new viewport can lay out before the resize event cancels the old slide. */
+    /* A new viewport or text size can lay out before the old slide is cancelled. */
     @supports (opacity: sign(1px)) {
       --width-change: abs(100vw - var(--slide-viewport));
-      --travel: min(var(--section-slide), max(0, sign(.5px - var(--width-change))));
+      --type-change: abs(1rem - var(--slide-rem));
+      --travel: min(var(--section-slide), max(0, sign(.5px - var(--width-change))), max(0, sign(.01px - var(--type-change))));
     }
-    transform: translateX(calc(var(--travel) * var(--slide-x)))
+    transform: translate(calc(var(--travel) * var(--slide-x)), calc(var(--travel) * var(--slide-y)))
       scaleX(calc(1 + var(--travel) * var(--slide-scale)));
   }
   .vertical-selection {
@@ -713,10 +717,20 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   nav:where(.section-nav) { gap: var(--dimensions-spacing-20); }
   .hero h1 { font: var(--font-brand-display-m); }
 }
-@media (40rem < width <= 41rem) {
+@container studio (width <= 50rem) {
+  header nav:where(.section-nav) { gap: var(--dimensions-spacing-20); }
+}
+@container studio (40rem < width <= 41rem) {
   header nav:where(.section-nav) { gap: var(--dimensions-spacing-12); }
 }
-@media (max-width: 40rem) {
+@container studio (width <= 40rem) {
+  .studio-shell { width: calc(100% - var(--dimensions-spacing-32)); }
+  header { --header-inset: var(--dimensions-spacing-4); flex-direction: column; }
+  header nav:where(.section-nav) { width: min(100%, 23rem); justify-content: space-between; gap: var(--dimensions-spacing-4); }
+  .identity img { width: 4.75rem; }
+  .component-documentation h2[id] {
+    scroll-margin-block-start: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-24));
+  }
   #destinations {
     position-area: none;
     transform-origin: top right;
@@ -731,11 +745,47 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
       margin: var(--dimensions-spacing-8) 0 0;
     }
   }
-  .studio-shell { width: calc(100% - var(--dimensions-spacing-32)); }
+}
+@container studio (width < 20rem) {
+  .studio-shell {
+    --bar-row: max(48px, 1.75rem);
+    --bar-rows: 3;
+  }
+  header { --dimensions-control-height-touch: var(--bar-row); }
+  header .identity {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    row-gap: 0;
+  }
+  header .identity img { width: min(3.75rem, 24vw); }
+  header .identity .switcher { grid-column: 2 / 4; justify-self: end; margin: 0; }
+  header .identity > :has(> .choice-switch) { grid-column: 1 / 3; }
+  header .identity .choice-switch { --side: min(48px, 1.75rem); }
+  header .search-trigger { padding-inline: var(--dimensions-spacing-4); }
+  #destinations {
+    position-area: none;
+    inset: var(--menu-top) 0 auto;
+    margin: 0 auto;
+    width: min(12rem, 94vw);
+  }
+  .scroll-header ~ main :focus-visible, main .component-documentation h2[id] {
+    scroll-margin-block-start: calc(var(--bar-rows) * var(--bar-row) + var(--dimensions-spacing-16));
+  }
+}
+@container studio (width < 17.5rem) {
+  .studio-shell { --bar-rows: 5; }
+  header nav.section-nav {
+    grid-auto-flow: row;
+    grid-template-columns: max-content;
+    justify-content: center;
+    gap: 0;
+  }
+  header .section-nav a { justify-content: center; }
+  header .indicator { grid-area: var(--section-track) / 1 / span 1 / span 1; }
+}
+@media (max-width: 40rem) {
   .index-group { grid-template-columns: minmax(0, 1fr); }
-  header { --header-inset: var(--dimensions-spacing-4); flex-direction: column; }
   nav:where(.section-nav) { width: min(100%, 23rem); justify-content: space-between; gap: var(--dimensions-spacing-4); }
-  .identity img { width: 4.75rem; }
   .hero { display: flex; align-items: end; padding: 13rem var(--gap) var(--dimensions-spacing-32); text-align: center; }
   .hero-copy { max-width: none; width: 100%; }
   .hero img { width: 4rem; top: 7rem; left: 50%; }

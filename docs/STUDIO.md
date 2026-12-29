@@ -22,6 +22,12 @@ Seleziona il codice e chiudi il pannello con Spazio. Il velo di Nebbia deve spar
 
 Verifica dopo la build con `node scripts/check-component-documentation.mjs <percorso-playwright>` per Button e `node scripts/check-component-pages.mjs <percorso-playwright>` per il catalogo. Per ogni migrazione verifica anche le demo, le ancore, l’apertura con Invio e Spazio, la copia esatta e negata, la compilazione degli esempi e i due temi a 1440, 390 e 320 px.
 
+## Testata e ingrandimento del testo
+
+29 dicembre 2026 · La testata usa la larghezza disponibile in rapporto al carattere radice. Quando manca spazio, Cerca mantiene la lente e il nome accessibile, la navigazione passa sotto i comandi e, alle misure più strette, dispone le tre voci in verticale. La linea segue la sezione corrente anche al cambio di direzione. La ricerca deve portare il focus al titolo senza coprirlo.
+
+Dopo la build esegui `node scripts/check-studio-header.mjs <percorso-playwright>`. Su Button e Choicebox verifica l’ingrandimento del solo testo dal 100% al 200% e il ritorno, entrambi i temi, l’apertura del menu, la ricerca, la navigazione e il selettore del tema. Aggiungi l’URL dello Studio con la barra finale per la verifica pubblica. Usa anche `check-section-nav.mjs` per il ridimensionamento durante il movimento e `check-studio-reload.mjs` per scorrimento e ricarica.
+
 ## Cerca
 
 Verifica la lente anche quando la larghezza nasconde l’etichetta. Dopo la build esegui `node scripts/check-action-integrations.mjs <percorso-playwright>` per provare apertura, cancellazione e ritorno del focus, i due comandi di Split Button in Solo icona e i pulsanti dei campi modificabili di data e ora. Controlla entrambe le superfici.
