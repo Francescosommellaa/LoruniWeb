@@ -7,7 +7,7 @@ import { ThemeSwitch } from '../src/components/ThemeSwitch'
 import { StudioSurface, useStudioTheme } from '../studio/theme'
 import { ArrowDown, ArrowLeft, ArrowRight, House } from 'lucide-react'
 import { NavigationLink } from '../src/components/NavigationLink'
-import { DisabledComparison } from '../studio/DisabledComparison'
+import { DisabledComparison } from './DisabledComparison'
 
 const destinations = [
   ['Button', '#componenti/button'],
