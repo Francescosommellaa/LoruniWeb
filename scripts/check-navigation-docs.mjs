@@ -142,7 +142,21 @@ async function check(width, height) {
   await page.goBack()
   await page.waitForURL(url + '/disabled')
   await page.reload()
-  await guide.locator('h2[id="componenti/navigation-link/disabled"]:focus').waitFor()
+  const restored = guide.locator('h2[id="componenti/navigation-link/disabled"]:focus')
+  async function checkRestoration() {
+    await page.waitForURL(url + '/disabled')
+    await restored.waitFor()
+    // PageScroll restores the focused fragment on the first frame after fonts load.
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await new Promise(resolve => requestAnimationFrame(resolve))
+    })
+    assert.ok(await restored.evaluate(heading => {
+      const rect = heading.getBoundingClientRect()
+      return rect.top >= 0 && rect.bottom <= innerHeight
+    }), 'Disabilitato visibile e con focus al ritorno')
+  }
+  await checkRestoration()
   await checkCurrent()
   for (const [index, title] of ['Precedente', 'Successivo'].entries()) {
     const link = directions.nth(index)
@@ -168,6 +182,7 @@ async function check(width, height) {
     await page.mouse.move(0, 0)
     await page.goBack()
     await guide.waitFor()
+    await checkRestoration()
     await checkCurrent()
   }
   await bar.locator('[href="#componenti"]').click()
