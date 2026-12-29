@@ -126,7 +126,7 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 ### Scroller
 
-29 dicembre 2026 · Lascia nativi tocco, tastiera e scorrimento. Solo nella fila orizzontale, la rotella verso il basso va a destra e verso l’alto va a sinistra. Lascia scorrere la pagina ai limiti e quando la fila entra per intero. Conserva zoom e gesti orizzontali. Usa il passo di Action Button per le frecce anche in verticale. Un nuovo comando sostituisce la destinazione. Al passaggio a movimento ridotto raggiungi subito l’ultima destinazione senza ripetere il gesto.
+29 dicembre 2026 · Lascia nativi tocco, tastiera e scorrimento. Solo nella fila orizzontale, la rotella verso il basso va a destra e verso l’alto va a sinistra. Lascia scorrere la pagina ai limiti e quando la fila entra per intero. Conserva zoom e gesti orizzontali. Solo per gli scatti della rotella convertiti da Scroller accompagna la corsa per 180 ms. Somma gli scatti concordi e inverti dalla posizione visibile. Interrompi al tocco, alla presa di Brace o con la tastiera. Con movimento ridotto applica subito la destinazione. Usa il passo di Action Button per le frecce anche in verticale. Un nuovo comando sostituisce la destinazione. Al passaggio a movimento ridotto raggiungi subito l’ultima destinazione senza ripetere il gesto.
 
 ### Separatore
 

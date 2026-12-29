@@ -1,4 +1,5 @@
 import { Cursor } from '../src/components/cursor/Cursor'
+import { StudioSurface } from './theme'
 import type { ComponentGuide } from './component-guide'
 import { Esempio as Verticale } from './scroller/Verticale'
 import VerticaleCode from './scroller/Verticale.tsx?raw'
@@ -29,7 +30,9 @@ const foto = [
 
 function sample(Example: typeof Verticale, source: string) {
   return {
-    demo: <Cursor enabled buttonStates style={{ padding: 'var(--gap)' }}><Example foto={foto} /></Cursor>,
+    demo: <Cursor enabled buttonStates style={{ padding: 'var(--gap)' }}>
+      <StudioSurface.Consumer>{surface => <Example foto={foto} surface={surface} />}</StudioSurface.Consumer>
+    </Cursor>,
     code: source.replace('../../src/components/', './components/').trim(),
   }
 }

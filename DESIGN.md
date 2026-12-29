@@ -130,7 +130,7 @@ Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per
 
 ## Scroller
 
-29 dicembre 2026 · Usa [Scroller](src/components/Scroller.tsx) per elementi dello stesso livello. Indica il contenuto con `aria-label`. Scegli `direction="horizontal"` per una fila, `vertical` per una colonna o `free` per contenuti estesi su entrambi gli assi. Limita l’altezza con `maxHeight`. Le sfumature segnalano solo i lati con altro contenuto. Su un asse solo, `buttons` affianca due Action Button Outline alla lista. Ogni passo raggiunge l’inizio di un figlio diretto o il limite disponibile.
+29 dicembre 2026 · Usa [Scroller](src/components/Scroller.tsx) per elementi dello stesso livello. Indica il contenuto con `aria-label`. Scegli `direction="horizontal"` per una fila, `vertical` per una colonna o `free` per contenuti estesi su entrambi gli assi. Limita l’altezza con `maxHeight`. Usa Brace sulla regione scorrevole e passa il fondo con `surface`. Le sfumature segnalano solo i lati con altro contenuto e lasciano visibile la presa. Su un asse solo, `buttons` affianca due Action Button Outline alla lista. Ogni passo raggiunge l’inizio di un figlio diretto o il limite disponibile.
 
 ## Separatore
 
