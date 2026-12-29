@@ -1,0 +1,21 @@
+.loruni-button.loading-label {
+  --gap-button: var(--dimensions-spacing-8);
+}
+
+.loading-label[aria-busy="true"] .button-content {
+  opacity: 1;
+}
+
+.loading-label[aria-busy="true"] .button-content::before {
+  content: "";
+  width: var(--glyph);
+  flex: none;
+}
+
+.loading-label[aria-busy="true"] .button-glyph {
+  display: none;
+}
+
+.loading-label .button-shaker {
+  justify-self: start;
+}

@@ -1,10 +1,15 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
-import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { Button, type ButtonSize } from '../src/components/Button'
 import { NavigationLink } from '../src/components/NavigationLink'
+import { RadioButton, RadioGroup } from '../src/components/RadioButton'
 import { Cursor } from '../src/components/cursor/Cursor'
+import { ComponentExample } from './ComponentExample'
 import { ComponentsLink } from './ComponentsLink'
 import { pixels } from './token-values'
+import roundedCss from './button-examples/rounded.css?raw'
+import prefixSuffixCss from './button-examples/prefix-suffix.css?raw'
+import loadingLabelCss from './button-examples/loading-label.css?raw'
 import './button-page.css'
 
 const variants = {
@@ -16,34 +21,11 @@ const states = {
   default: 'Default', hover: 'Hover', active: 'Active', focus: 'Focus visible',
   disabled: 'Disabled', loading: 'Loading',
 }
-const icons = { none: 'Nessuna', start: 'Iniziale', end: 'Finale', only: 'Solo icona' }
-const widths = { auto: 'Automatica', full: 'Completa' }
-const surfaces = { light: 'Chiaro', dark: 'Scuro' }
 
-type State = keyof typeof states
-type Surface = keyof typeof surfaces
 const keys = <T extends string>(options: Record<T, string>) => Object.keys(options) as T[]
+const snippet = (lines: string[]) => ['<>', ...lines.map(line => '  ' + line), '</>'].join('\n')
 
-function Choice<T extends string>({ label, options, value, change }: {
-  label: string, options: Record<T, string>, value: T, change: (key: T) => void
-}) {
-  const id = useId()
-  return (
-    <div className="button-choice">
-      <label htmlFor={id}>{label}</label>
-      <select id={id} value={value} onChange={event => change(event.target.value as T)}>
-        {keys(options).map(key => <option key={key} value={key}>{options[key]}</option>)}
-      </select>
-      <ChevronDown aria-hidden="true" />
-    </div>
-  )
-}
-
-function stateProps(state: State) {
-  return { 'data-sample': state, disabled: state === 'disabled', loading: state === 'loading' }
-}
-
-function useActivations() {
+function useExamples() {
   const [count, setCount] = useState(0)
   const [last, setLast] = useState('')
   const [confirmed, setConfirmed] = useState<string[]>([])
@@ -54,20 +36,13 @@ function useActivations() {
     return () => pending.forEach(timer => window.clearTimeout(timer))
   }, [])
 
-  function dismiss() {
-    timers.current.forEach(timer => window.clearTimeout(timer))
-    timers.current.clear()
-    setConfirmed([])
-  }
-
-  function example(name: string, feedback: 'count' | 'confirm') {
+  function example(name: string) {
     return {
       confirmed: confirmed.includes(name),
       onClick() {
         if (timers.current.has(name)) return
         setCount(n => n + 1)
         setLast(name)
-        if (feedback === 'count') return
         setConfirmed(names => [...names, name])
         timers.current.set(name, window.setTimeout(() => {
           timers.current.delete(name)
@@ -77,106 +52,68 @@ function useActivations() {
     }
   }
 
-  return { count, last, example, dismiss, resetCount: () => setCount(0) }
+  return { example, status: <output>{last && last + ' · '}Prove registrate · {count}</output> }
 }
 
-function SurfaceChoice({ label, surface, change }: {
-  label: string, surface: Surface, change: (key: Surface) => void
-}) {
-  const group = useId()
+function Sizes() {
+  const [result, setResult] = useState({ size: '', count: 0 })
   return (
-    <div role="radiogroup" aria-label={label}>
-      {keys(surfaces).map(key => (
-        <label key={key}>
-          <input type="radio" name={group} value={key} checked={surface === key}
-            onChange={() => change(key)} />
-          {surfaces[key]}
-        </label>
-      ))}
-    </div>
-  )
-}
-
-function Playground() {
-  const [surface, setSurface] = useState<Surface>('light')
-  const [variant, setVariant] = useState<ButtonVariant>('primary')
-  const [size, setSize] = useState<ButtonSize>('medium')
-  const [state, setState] = useState<State>('default')
-  const [icon, setIcon] = useState<keyof typeof icons>('end')
-  const [width, setWidth] = useState<keyof typeof widths>('auto')
-  const { count, example, dismiss, resetCount } = useActivations()
-
-  function reset() {
-    setSurface('light')
-    setVariant('primary')
-    setSize('medium')
-    setState('default')
-    setIcon('end')
-    setWidth('auto')
-    dismiss()
-    resetCount()
-  }
-
-  return (
-    <section className="button-lab" aria-label="Configuratore">
-      <div className={'button-preview' + (surface === 'dark' ? ' dark-controls' : '')} data-surface={surface}>
-        <div className="button-preview-header">
-          <h2>Anteprima</h2>
-          <SurfaceChoice label="Fondo dell’anteprima" surface={surface} change={setSurface} />
-        </div>
-        {/* A new configuration must not inherit the previous palette or an unfinished gesture. */}
-        <Button
-          key={[variant, size, state, icon, width].join('/')}
-          variant={variant} size={size} fullWidth={width === 'full'}
-          {...stateProps(state)}
-          {...(icon === 'only'
-            ? { iconPosition: icon, icon: <ArrowRight />, 'aria-label': 'Continua' }
-            : { children: 'Continua', iconPosition: icon === 'none' ? undefined : icon,
-                icon: icon === 'none' ? undefined : <ArrowRight /> })}
-          {...example('Continua', 'confirm')}
-        />
-        <output>Passaggi completati · {count}</output>
-      </div>
-      <div className="button-settings" onChangeCapture={dismiss}>
-        <div>
-          <h2>Configurazione</h2>
-          <Button size="small" variant="ghost" icon={<RotateCcw />} onClick={reset}>Ripristina</Button>
-        </div>
-        <Choice label="Variante" options={variants} value={variant} change={setVariant} />
-        <Choice label="Dimensione" options={sizes} value={size} change={setSize} />
-        <Choice label="Stato" options={states} value={state} change={setState} />
-        <Choice label="Icona" options={icons} value={icon} change={setIcon} />
-        <Choice label="Larghezza" options={widths} value={width} change={setWidth} />
-      </div>
-    </section>
-  )
-}
-
-function Comparison() {
-  const [surface, setSurface] = useState<Surface>('light')
-  const { count, last, example } = useActivations()
-
-  return (
-    <>
-      <h2>Dimensioni</h2>
+    <ComponentExample title="Dimensioni" description="Medium è la dimensione predefinita."
+      code={snippet(keys(sizes).map(size => `<Button size="${size}">Continua</Button>`))}>
       <div className="button-sizes">
         {keys(sizes).map(size => (
           <div key={size}>
-            <Button size={size} icon={<ArrowRight />} iconPosition="end" {...example(sizes[size], 'count')}>Continua</Button>
+            <Button size={size} onClick={() => setResult(r => ({ size: sizes[size], count: r.count + 1 }))}>Continua</Button>
             <span>{sizes[size]} · <span className="button-base-height">{pixels('--dimensions-control-height-' + heights[size])}</span>
               <span className="button-touch-height">{pixels('--dimensions-control-height-touch')} su touch</span>
             </span>
           </div>
         ))}
+        <output className="button-result">{result.size} · Prove registrate · {result.count}</output>
       </div>
-      <NavigationLink className="button-size-reference" href="#fondamenti/dimensioni" scia="underlined">Dimensioni dei controlli nei Fondamenti</NavigationLink>
-      <div className="button-preview-header button-matrix-header">
-        <h2 id="button-states-title">Varianti e stati</h2>
-        <SurfaceChoice label="Fondo di varianti e stati" surface={surface} change={setSurface} />
+    </ComponentExample>
+  )
+}
+
+function Types() {
+  const { example, status } = useExamples()
+  return (
+    <ComponentExample title="Varianti e dimensioni"
+      code={snippet(keys(sizes).flatMap(size => keys(variants).map(variant =>
+        `<Button variant="${variant}" size="${size}" icon={<ArrowRight />} iconPosition="end">Continua</Button>`)))}>
+      <div className="button-types">
+        {keys(sizes).map(size => (
+          <div key={size} role="group" aria-label={sizes[size]}>
+            <span className="button-type-size" aria-hidden="true">{sizes[size]}</span>
+            {keys(variants).map(variant => (
+              <Button key={variant} variant={variant} size={size} icon={<ArrowRight />} iconPosition="end"
+                aria-label={'Continua · ' + variants[variant] + ' ' + sizes[size]}
+                {...example(variants[variant] + ' · ' + sizes[size])}>Continua</Button>
+            ))}
+          </div>
+        ))}
+        {status}
       </div>
-      <p>Confronta Default, Hover, Active, Focus visible e Disabled anche a riposo. Loading mostra lo shaker.</p>
-      <output className="button-result">{last ? last + ' · Prove registrate ' + count : 'Prove registrate · 0'}</output>
-      <Cursor enabled className="button-states" data-surface={surface} role="group" aria-labelledby="button-states-title">
+    </ComponentExample>
+  )
+}
+
+function States() {
+  const [surface, setSurface] = useState<'light' | 'dark'>('light')
+  const { example, status } = useExamples()
+  return (
+    <ComponentExample title="Varianti e stati"
+      description="Confronta Focus visible e Disabled sui due fondi."
+      actions={
+        <RadioGroup label="Fondo di varianti e stati" orientation="horizontal" value={surface}
+          onValueChange={value => setSurface(value === 'dark' ? 'dark' : 'light')}>
+          <RadioButton label="Chiaro" value="light" />
+          <RadioButton label="Scuro" value="dark" />
+        </RadioGroup>
+      }
+      code={snippet(keys(variants).flatMap(variant => ['', ' disabled', ' loading'].map(state =>
+        `<Button variant="${variant}"${state} icon={<ArrowRight />} iconPosition="end">Prova</Button>`)))}>
+      <Cursor enabled className="button-states" data-surface={surface}>
         {keys(variants).map(variant => (
           <section key={variant} aria-label={variants[variant]}>
             <h3>{variants[variant]}</h3>
@@ -186,14 +123,148 @@ function Comparison() {
                 <span>{states[state]}</span>
                 {/* Static Active canvases sample the surface ink only on mount. */}
                 <Button key={state === 'active' && (variant === 'outline' || variant === 'ghost') ? surface : state}
-                  variant={variant} icon={<ArrowRight />} iconPosition="end" {...stateProps(state)}
+                  variant={variant} icon={<ArrowRight />} iconPosition="end" data-sample={state}
+                  disabled={state === 'disabled'} loading={state === 'loading'}
                   aria-label={'Prova ' + variants[variant] + ' ' + states[state]}
-                  {...example(variants[variant] + ' · ' + states[state], 'confirm')}>Prova</Button>
+                  {...example(variants[variant] + ' · ' + states[state])}>Prova</Button>
               </div>
             ))}
           </section>
         ))}
+        {status}
       </Cursor>
+    </ComponentExample>
+  )
+}
+
+function Icons() {
+  const { example, status } = useExamples()
+  const shapes = ['Standard', 'Rounded'] as const
+  return (
+    <ComponentExample title="Solo icona" description="Indica l’azione con aria-label."
+      css={roundedCss}
+      code={snippet(shapes.flatMap(shape => keys(sizes).map(size =>
+        `<Button size="${size}"${shape === 'Rounded' ? ' className="rounded"' : ''} icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />`)))}>
+      <div className="example-row button-icons">
+        {shapes.map(shape => (
+          <div key={shape} role="group" aria-label={shape}>
+            {keys(sizes).map(size => (
+              <Button key={size} size={size} className={shape === 'Rounded' ? 'rounded' : undefined}
+                icon={<ArrowRight />} iconPosition="only" aria-label="Continua"
+                {...example(shape + ' · ' + sizes[size])} />
+            ))}
+          </div>
+        ))}
+        {status}
+      </div>
+    </ComponentExample>
+  )
+}
+
+function PrefixSuffix() {
+  const { example, status } = useExamples()
+  return (
+    <ComponentExample title="Prefix and suffix" css={prefixSuffixCss}
+      code={snippet([
+        '<Button icon={<ArrowLeft />}>Indietro</Button>',
+        '<Button icon={<ArrowRight />} iconPosition="end">Continua</Button>',
+        '<Button className="prefix-suffix" icon={<><ArrowLeft /><ArrowRight /></>}>Scambia</Button>',
+      ])}>
+      <div className="example-row button-prefix-suffix">
+        <Button icon={<ArrowLeft />} {...example('Icona iniziale')}>Indietro</Button>
+        <Button icon={<ArrowRight />} iconPosition="end" {...example('Icona finale')}>Continua</Button>
+        <Button className="prefix-suffix" icon={<><ArrowLeft /><ArrowRight /></>} {...example('Due icone')}>Scambia</Button>
+        {status}
+      </div>
+    </ComponentExample>
+  )
+}
+
+function Rounded() {
+  const { example, status } = useExamples()
+  return (
+    <ComponentExample title="Rounded" css={roundedCss}
+      code={snippet(keys(sizes).map(size =>
+        `<Button className="rounded" variant="outline" size="${size}">Continua</Button>`))}>
+      <div className="example-row button-rounded">
+        {keys(sizes).map(size => (
+          <Button key={size} className="rounded" variant="outline" size={size} {...example(sizes[size])}>Continua</Button>
+        ))}
+        {status}
+      </div>
+    </ComponentExample>
+  )
+}
+
+function Wide() {
+  const { example, status } = useExamples()
+  return (
+    <ComponentExample title="Larghezza completa"
+      code={snippet([
+        '<Button fullWidth icon={<ArrowRight />} iconPosition="end">Continua</Button>',
+        '<Button fullWidth icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />',
+      ])}>
+      <div className="button-wide">
+        <Button fullWidth icon={<ArrowRight />} iconPosition="end" {...example('Continua')}>Continua</Button>
+        <Button fullWidth icon={<ArrowRight />} iconPosition="only" aria-label="Continua" {...example('Solo icona')} />
+        {status}
+      </div>
+    </ComponentExample>
+  )
+}
+
+function LoadingButton({ size, onComplete }: { size: ButtonSize, onComplete: () => void }) {
+  const [busy, setBusy] = useState(false)
+  const complete = useEffectEvent(onComplete)
+  useEffect(() => {
+    if (!busy) return
+    const timer = window.setTimeout(() => {
+      setBusy(false)
+      complete()
+    }, 2000)
+    return () => window.clearTimeout(timer)
+  }, [busy])
+  return <Button className="loading-label" size={size} loading={busy} icon={<ArrowRight />}
+    iconPosition="end" onClick={() => setBusy(true)}>Continua</Button>
+}
+
+function Loading() {
+  const [completed, setCompleted] = useState(0)
+  return (
+    <ComponentExample title="Loading" description="Premi un pulsante con la freccia per provare il caricamento." css={loadingLabelCss}
+      code={snippet(keys(sizes).map(size =>
+        `<Button className="loading-label" variant="secondary" size="${size}" loading>Continua</Button>`))}>
+      <div className="example-row button-loading-text">
+        {keys(sizes).map(size => (
+          <Button key={size} className="loading-label" variant="secondary" size={size} loading>Continua</Button>
+        ))}
+      </div>
+      <div className="example-row button-load">
+        {keys(sizes).map(size => <LoadingButton key={size} size={size} onComplete={() => setCompleted(n => n + 1)} />)}
+        <output>Azioni completate · {completed}</output>
+      </div>
+    </ComponentExample>
+  )
+}
+
+function DisabledExamples() {
+  return (
+    <>
+      <ComponentExample title="Disabled"
+        code={snippet(keys(sizes).map(size => `<Button size="${size}" disabled>Continua</Button>`))}>
+        <Cursor enabled className="example-row button-disabled-sizes">
+          {keys(sizes).map(size => <Button key={size} size={size} disabled>Continua</Button>)}
+        </Cursor>
+      </ComponentExample>
+      <ComponentExample title="Disabled variants"
+        code={snippet(keys(variants).map(variant =>
+          `<Button variant="${variant}" disabled>${variants[variant]}</Button>`))}>
+        <Cursor enabled className="example-row button-disabled-variants">
+          {keys(variants).map(variant => (
+            <Button key={variant} variant={variant} disabled>{variants[variant]}</Button>
+          ))}
+        </Cursor>
+      </ComponentExample>
     </>
   )
 }
@@ -202,7 +273,7 @@ function ButtonReference() {
   return (
     <>
       <h2>Quale controllo usare</h2>
-      <p><strong>Button</strong> esegue un comando. Usa <strong>NavigationLink</strong> per spostarti nello Studio e <strong>Link</strong> per un riferimento nel testo o una destinazione esterna.</p>
+      <p>Usa <strong>NavigationLink</strong> per spostarti nello Studio e <strong>Link</strong> per un riferimento nel testo o una destinazione esterna.</p>
       <details>
         <summary>Scelta della variante</summary>
         <dl>
@@ -216,7 +287,7 @@ function ButtonReference() {
         <summary>Proprietà di Button</summary>
         <dl>
           <div><dt>Contenuto</dt><dd>Usa un verbo per <code>children</code>. Affianca un’icona decorativa con <code>icon</code> e <code>iconPosition</code> (<code>start</code> di default o <code>end</code>). Con <code>only</code> ometti il testo e indica l’azione con <code>aria-label</code>, per esempio «Foto successiva».</dd></div>
-          <div><dt>Aspetto</dt><dd><code>variant</code> accetta <code>primary</code> (predefinita), <code>secondary</code>, <code>outline</code> o <code>ghost</code>. Il fondo appartiene all’anteprima.</dd></div>
+          <div><dt>Aspetto</dt><dd><code>variant</code> accetta <code>primary</code> (predefinita), <code>secondary</code>, <code>outline</code> o <code>ghost</code>. Il fondo appartiene al contenitore.</dd></div>
           <div><dt>Misure</dt><dd><code>size</code> associa <code>small</code>, <code>medium</code> (predefinita) e <code>large</code> a Compact, Default e Touch ({keys(sizes).map(size => pixels('--dimensions-control-height-' + heights[size])).join(', ')}). Su touch tutte le taglie partono da {pixels('--dimensions-control-height-touch')}.</dd></div>
           <div><dt>Larghezza</dt><dd>Automatica tra più comandi e quadrata per la sola icona. Attiva <code>fullWidth</code> per un comando isolato in una colonna stretta.</dd></div>
           <div><dt>Azione</dt><dd>Il pulsante nativo usa <code>type="button"</code> e accetta <code>onClick</code>. In un modulo puoi scegliere <code>submit</code> o <code>reset</code>. Non annidare controlli, neppure nell’icona.</dd></div>
@@ -251,10 +322,21 @@ export function ButtonPage() {
 
   return (
     <article className="components component-guide button-guide" ref={article}>
-      <ComponentsLink />
-      <h1 id="titolo">Button</h1>
-      <Playground />
-      <Comparison />
+      <div className="button-page-title">
+        <h1 id="titolo">Button</h1>
+        <ComponentsLink />
+      </div>
+      <p className="lead">Esegue un’azione, come salvare una modifica o aprire un menu.</p>
+      <Sizes />
+      <NavigationLink className="button-size-reference" href="#fondamenti/dimensioni" scia="underlined">Dimensioni dei controlli nei Fondamenti</NavigationLink>
+      <Types />
+      <Icons />
+      <PrefixSuffix />
+      <Rounded />
+      <Loading />
+      <DisabledExamples />
+      <Wide />
+      <States />
       <ButtonReference />
     </article>
   )

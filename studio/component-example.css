@@ -1,0 +1,54 @@
+.component-example { margin-block: var(--dimensions-spacing-40); }
+.example-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-8);
+}
+.example-heading h2 { margin: 0; }
+.example-heading + p { margin-top: var(--dimensions-spacing-8); }
+.example-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-16);
+  padding: var(--gap);
+}
+.example-frame {
+  margin-top: var(--dimensions-spacing-16);
+  border: var(--rule);
+  border-radius: var(--edge);
+}
+.example-frame > details {
+  margin: 0;
+  background: var(--veil);
+  border-radius: 0 0 var(--radius-card-inner) var(--radius-card-inner);
+}
+.example-frame summary {
+  width: 100%;
+  color: var(--secondary);
+  border-radius: inherit;
+  padding-inline: var(--gap);
+}
+.example-frame summary:hover, .example-frame details[open] summary { color: var(--action); }
+.example-language {
+  padding: 0 var(--gap) var(--dimensions-spacing-8);
+  font: var(--font-ui-label-m);
+  color: var(--secondary);
+}
+.example-frame pre {
+  margin: 0;
+  padding: 0 var(--gap) var(--dimensions-spacing-20);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.example-frame pre code {
+  margin: 0;
+  color: var(--ink);
+  font: var(--font-ui-body-s);
+  font-family: ui-monospace, monospace;
+}
+@media (max-width: 40rem) {
+  .component-example { margin-block: var(--dimensions-spacing-32); }
+}

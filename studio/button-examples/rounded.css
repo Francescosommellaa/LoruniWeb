@@ -1,0 +1,7 @@
+.loruni-button.rounded[data-size] {
+  --control-radius: var(--dimensions-radius-full);
+}
+
+.loruni-button.rounded:not([data-icon-only]):enabled {
+  box-shadow: var(--effect-shadow-low);
+}
