@@ -1,4 +1,5 @@
 import { setTheme } from './studio-theme.mjs'
+import { codePanel, codeToggle, expectCode } from './studio-code-panel.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -55,7 +56,7 @@ async function check(width, height) {
   assert.deepEqual(await headings.allInnerTexts(), ['Dimensioni', 'Varianti', 'Solo icona', 'Prefisso e suffisso',
     'Larghezza completa', 'Menu verticale', 'Menu orizzontale', 'Precedente e successivo', 'Disabilitato', 'Buone pratiche'])
   assert.equal(await guide.locator('.components-link, [data-sample], .disabled-pair, .scia').count(), 0)
-  assert.equal(await guide.locator('details[open]').count(), 0)
+  assert.equal(await guide.locator(codePanel).locator('.collapse-trigger[aria-expanded=false]').count(), 9)
   const examples = guide.locator('.component-example')
   assert.equal(await examples.count(), 9)
   const bar = guide.locator('.navigation-horizontal nav')
@@ -91,10 +92,12 @@ async function check(width, height) {
         assert.ok(await link.evaluate(a => a.checkVisibility({ opacityProperty: true }) &&
           a.getBoundingClientRect().left >= 0 && a.getBoundingClientRect().right <= innerWidth))
       }
-      const summary = example.locator('summary')
-      assert.equal(await summary.innerText(), 'Mostra codice')
-      const toggle = () => touch ? summary.tap() : summary.press(theme === 'light' ? 'Enter' : 'Space')
+      const trigger = codeToggle(example)
+      assert.equal(await trigger.innerText(), 'Mostra codice')
+      await expectCode(trigger, false)
+      const toggle = () => touch ? trigger.tap() : trigger.press(theme === 'light' ? 'Enter' : 'Space')
       await toggle()
+      await expectCode(trigger, true)
       const code = await example.locator('pre code').innerText()
       assert.match(code, /<NavigationLink /)
       if (i === 1 || i === 8) {
@@ -121,7 +124,7 @@ async function check(width, height) {
       }
       if (i === 4) assert.match(code, / fullWidth/)
       await page.evaluate(() => { window.written = null })
-      const copy = example.locator('details button')
+      const copy = example.locator('.studio-code button')
       await copy.click()
       await copy.locator('.lucide-check').waitFor()
       assert.equal(await page.evaluate(() => window.written), code)
@@ -129,6 +132,7 @@ async function check(width, height) {
       else assert.equal(code, modules[i])
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       await toggle()
+      await expectCode(trigger, false)
     }
   }
   if (width === 1440) compile(modules)
@@ -190,8 +194,10 @@ async function check(width, height) {
   await page.goBack()
   await guide.waitFor()
   await page.evaluate(() => { window.deny = true })
-  await examples.first().locator('summary').press('Space')
-  await examples.first().locator('details button').click()
+  const first = codeToggle(examples.first())
+  await first.press('Space')
+  await expectCode(first, true)
+  await examples.first().locator('.studio-code button').click()
   await examples.first().getByText(/copia manualmente/i).waitFor()
   assert.deepEqual(errors, [])
   await page.close()
