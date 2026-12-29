@@ -5,6 +5,9 @@
   initial-value: 0px;
 }
 
+html:has(dialog[data-page-scrollbar]:modal) { overflow: hidden; }
+html:has(dialog[data-page-scrollbar="stable"]:modal) { scrollbar-gutter: stable; }
+
 .brace-window { overflow: auto; }
 .brace-window > div { display: flow-root; }
 

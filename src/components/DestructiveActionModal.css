@@ -8,8 +8,8 @@
   inline-size: min(30rem, 100% - 2 * var(--inset));
   max-inline-size: none;
   max-block-size: calc(100dvh - 2 * var(--inset));
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
+  flex-direction: column;
   overflow-wrap: anywhere;
   padding: 0;
   font: var(--font-ui-body-m);
@@ -19,6 +19,7 @@
     display 180ms allow-discrete, overlay 180ms allow-discrete;
 }
 .destructive-action-modal[open] {
+  display: flex;
   opacity: 1;
   transform: none;
   transition-duration: 270ms;
@@ -40,7 +41,11 @@
   }
   .destructive-action-modal[open]::backdrop { opacity: 0; }
 }
-html:has(.destructive-action-modal:modal) { overflow: hidden; }
+.destructive-scroll {
+  --brace-corner: var(--dimensions-radius-xl);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
 
 .destructive-body {
   display: grid;
@@ -75,6 +80,9 @@ html:has(.destructive-action-modal:modal) { overflow: hidden; }
   flex: none;
   width: var(--dimensions-icon-s);
   height: 1lh;
+}
+@media (hover: hover) {
+  .destructive-body, .destructive-warning { padding-right: calc(var(--pad) - var(--brace-gutter, 0px)); }
 }
 .destructive-action-modal[data-surface="dark"] .destructive-warning {
   color: var(--tint);
