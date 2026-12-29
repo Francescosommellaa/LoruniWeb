@@ -62,12 +62,16 @@ try {
   for (const route of ['checkbox', 'radio-button', 'switch', 'number-input', 'date-picker', 'time-picker',
     'file-upload', 'button', 'slider', 'range-slider']) {
     await page.goto('http://127.0.0.1:4287/#componenti/' + route)
-    await page.locator('.disabled-comparison').waitFor()
+    await page.locator(route === 'button' ? '.button-states' : '.disabled-comparison').waitFor()
     await page.evaluate(() => document.fonts.ready)
     await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
     for (const theme of ['light', 'dark']) {
-      const area = page.locator('.disabled-pair[data-surface=' + theme + '] [data-example=disabled]')
+      if (route === 'button') await page.getByRole('radiogroup', { name: 'Fondo di varianti e stati' })
+        .getByRole('radio', { name: theme === 'light' ? 'Chiaro' : 'Scuro' }).check()
+      const root = route === 'button' ? '.button-states' : '.disabled-pair'
+      const area = page.locator(root + '[data-surface=' + theme + '] [data-example=disabled]')
       const targets = area.locator('label:visible, button:visible, .range-hit, .slider-axis > input')
+      if (route === 'button') assert.equal(await targets.count(), 4)
       assert.ok(await targets.count() > 0, route)
       for (const target of await targets.all()) {
         const control = await target.evaluateHandle(el => el.control || el.querySelector('input') || el)

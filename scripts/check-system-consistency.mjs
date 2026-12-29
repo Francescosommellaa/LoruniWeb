@@ -97,8 +97,10 @@ async function check(width, height) {
       }
       if (touch) continue
       if (route === 'button' && surface === 'dark') {
+        await page.getByRole('radiogroup', { name: 'Fondo di varianti e stati' })
+          .getByRole('radio', { name: 'Scuro' }).check()
         for (const variant of ['ghost', 'outline']) {
-          const key = page.locator('.disabled-pair[data-surface=dark] [data-example=available] [data-variant=' + variant + ']')
+          const key = page.locator('.button-states[data-surface=dark] [data-example=available] [data-variant=' + variant + ']')
           const ink = () => key.evaluate(el => getComputedStyle(el).color)
           const rest = await ink()
           await key.hover()

@@ -18,7 +18,10 @@ const comparisons = {
 async function compare(page, route, touch, palette) {
   const selector = 'input:not([type=hidden], [type=file]), textarea, .select-trigger, .loruni-button'
   for (const theme of ['light', 'dark']) {
-    const pair = page.locator('.disabled-pair[data-surface=' + theme + ']')
+    if (route === 'button') await page.getByRole('radiogroup', { name: 'Fondo di varianti e stati' })
+      .getByRole('radio', { name: theme === 'light' ? 'Chiaro' : 'Scuro' }).check()
+    const root = route === 'button' ? '.button-states' : '.disabled-pair'
+    const pair = page.locator(root + '[data-surface=' + theme + ']')
     const on = pair.locator('[data-example=available]')
     const off = pair.locator('[data-example=disabled]')
     const controls = off.locator(selector)
@@ -26,7 +29,15 @@ async function compare(page, route, touch, palette) {
     assert.equal(await controls.count(), comparisons[route], name)
     const content = el => [el.innerText, ...Array.from(el.querySelectorAll('input, textarea'),
       n => [n.value, n.checked, n.indeterminate, n.placeholder])]
-    assert.deepEqual(await off.evaluate(content), await on.evaluate(content), name)
+    const compareContent = async () => {
+      if (route !== 'button') return assert.deepEqual(await off.evaluate(content), await on.evaluate(content), name)
+      const read = nodes => nodes.map(n => [n.dataset.variant, n.innerText, n.dataset.size, n.querySelectorAll('svg').length])
+      const available = await on.locator(selector).evaluateAll(read)
+      assert.deepEqual(available.map(item => item[0]), ['primary', 'secondary', 'outline', 'ghost'])
+      assert.ok(available.every(item => item[3] === 1), name)
+      assert.deepEqual(await controls.evaluateAll(read), available, name)
+    }
+    await compareContent()
     assert.equal(await off.locator('svg').count(), await on.locator('svg').count(), name)
     const snapshot = el => Array.from(el.querySelectorAll('*'), n => {
       const css = getComputedStyle(n)
@@ -64,18 +75,20 @@ async function compare(page, route, touch, palette) {
       assert.ok(!await field.evaluate(el => el.matches(':focus')), name)
       const box = await field.boundingBox()
       const x = box.x + box.width / 2, y = box.y + box.height / 2
-      const before = await off.evaluate(snapshot)
+      const groups = route === 'button' ? await off.all() : [off]
+      const appearance = () => Promise.all(groups.map(group => group.evaluate(snapshot)))
+      const before = await appearance()
       if (touch) await page.touchscreen.tap(x, y)
       else {
         await page.mouse.move(x, y)
         await page.mouse.down()
         await page.waitForTimeout(170)
-        assert.deepEqual(await off.evaluate(snapshot), before, name)
+        assert.deepEqual(await appearance(), before, name)
         await page.mouse.up()
         await page.mouse.move(1, 1)
       }
-      assert.deepEqual(await off.evaluate(snapshot), before, name)
-      assert.equal(await off.evaluate(el => el.getAnimations({ subtree: true }).length), 0, name)
+      assert.deepEqual(await appearance(), before, name)
+      for (const group of groups) assert.equal(await group.evaluate(el => el.getAnimations({ subtree: true }).length), 0, name)
     }
     for (const part of await off.locator('.field-label, legend, .textarea-count, .slider-value').all()) {
       const { ink, fill } = await paint(part)
@@ -88,7 +101,7 @@ async function compare(page, route, touch, palette) {
     for (const step of await off.locator('.number-editor .number-step .elastic-indicator').all()) {
       assert.equal(await step.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)')
     }
-    assert.deepEqual(await off.evaluate(content), await on.evaluate(content), name)
+    await compareContent()
     assert.equal(await page.locator(':popover-open').count(), 0, name)
   }
   console.log(route, '· confronto su chiaro e scuro', page.viewportSize().width)
