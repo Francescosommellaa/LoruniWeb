@@ -43,6 +43,7 @@ import { DatePickerPage } from './DatePickerPage'
 import { TimePickerPage } from './TimePickerPage'
 import { CheckboxPage } from './CheckboxPage'
 import { RadioButtonPage } from './RadioButtonPage'
+import { choiceboxGuide } from './ChoiceboxPage'
 import { switchGuide } from './SwitchPage'
 import { SliderPage } from './SliderPage'
 import { FileUploadPage } from './FileUploadPage'
@@ -230,6 +231,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/time-picker', title: 'Time Picker', page: TimePickerPage },
       { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
       { href: '#componenti/radio-button', title: 'Radio Button', page: RadioButtonPage },
+      { href: '#componenti/choicebox', title: 'Choicebox', guide: choiceboxGuide },
       { href: '#componenti/slider', title: 'Slider', page: SliderPage },
       { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
       { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },

@@ -94,6 +94,10 @@ Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabl
 
 28 dicembre 2026 · Il cerchio usa la stessa pressione e lo stesso rimbalzo della [Checkbox](#checkbox-elastica). Solo la nuova scelta rimbalza. Mentre il nucleo precedente si contrae, il nuovo si espande elasticamente fino a metà diametro. Un cambio rapido interrompe il rimbalzo uscente e inverte la transizione dei nuclei dal valore visibile. Etichette, righe e descrizioni rimangono ferme. Nessun rimbalzo su montaggio, riconferma, disabilitazione o ripristino del movimento.
 
+### Choicebox
+
+29 dicembre 2026 · La scheda rimane ferma. La pressione in qualunque punto raggiunge l’indicatore ufficiale di Checkbox o Radio Button, con lo stesso rimbalzo e Impulso Soft sull’input. Fondo e bordo seguono il gesto in 140 ms con `ease-in-out` e si invertono dal colore visibile. Nessun movimento sulle scelte disabilitate. Con movimento ridotto mostra subito il risultato e annulla anche le transizioni in corso, senza ripeterle al ripristino.
+
 ### Switch Scatto
 
 28 dicembre 2026 · La capsula resta ferma. In pressione solo il cursore si comprime al 91% e al rilascio rimbalza come nello Slider Superficie. Una nuova pressione interrompe il rimbalzo. In hover il tratto ruota attorno al proprio centro in 140 ms con ease-in-out, da 0° a 18° in Off e da 90° a 72° in On. Il centro del tratto e il cursore restano fermi su entrambi gli assi. In uscita o alla pressione il tratto recupera l’orientamento di riposo.

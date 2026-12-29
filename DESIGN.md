@@ -456,6 +456,14 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 - Il gruppo accetta `value` con `onValueChange` oppure `defaultValue`. Al reset il chiamante ripristina il valore controllato. Usa un `name` distinto per ogni gruppo del modulo. Fuori dai moduli puoi ometterlo e usare il nome generato. `form` associa anche un modulo esterno.
 - `label` identifica il gruppo, `description` lo descrive. `size` parte da default, `orientation` da vertical. Horizontal torna a capo quando manca spazio. `surface` sceglie light o dark. `disabled` blocca il gruppo. `required` richiede una scelta disponibile, `invalid` blocca la conferma, `errorMessage` spiega l’errore una sola volta sul gruppo. Per riservare lo spazio del messaggio anche nei gruppi facoltativi passa `errorMessage` fin dal primo render.
 
+## Choicebox
+
+29 dicembre 2026 · Usa [Choicebox](src/components/Choicebox.tsx) per confrontare poche opzioni quando la descrizione cambia la scelta. Se basta il nome usa Radio Button o Checkbox. Il riferimento [Geist](https://vercel.com/geist/choicebox) riguarda la funzione. In Loruni ogni scheda ha Radius Card, Spacing 16, Label M e Body S. Il titolo, il testo e lo spazio interno attivano lo stesso input. Tieni fuori link e pulsanti.
+
+- Assegna un nome al gruppo con `label`. Ogni elemento di `options` richiede un `value` univoco, `label` e `description`. Usa `name` distinti tra gruppi nello stesso modulo. `surface` segue il fondo locale.
+- La scelta singola usa RadioGroup e una stringa. Con `multiple` usa Checkbox e un elenco di stringhe. Imposta `defaultValue` per il valore iniziale o gestisci `value` e `onValueChange` insieme. In modalità controllata il chiamante gestisce anche il reset.
+- `disabled` vale per il gruppo o per la singola opzione. Spiega il motivo vicino alle scelte. Conserva selezione e geometria. Le opzioni bloccate restano fuori da Tab e dai dati del modulo. Il segno nativo distingue la selezione anche senza il colore del bordo.
+
 ## Switch Scatto
 
 28 dicembre 2026 · Scelta del titolare. `Switch` usa un input checkbox con `role="switch"` e un’etichetta Field. In Off il cursore chiaro sta a sinistra e il tratto è orizzontale. In On il cursore sta a destra e il tratto è verticale. 29 dicembre 2026 · #208. A riposo lo Switch spento e la capsula a tre scelte riprendono il fondo del sito in testata e negli esempi. Usa Surface Default (#FAFAFA) sul chiaro e Brand Dominant (#1D1D21) sullo scuro. Il binario acceso usa #1D1D21 sul chiaro e #D8D8D9 sullo scuro. Mantieni l’ombra Low salvo il caso bianco su bianco descritto sotto. Conserva entrambe le indicazioni anche con i colori Disabled e di sistema. Impulso Soft segue il profilo Full della capsula.
