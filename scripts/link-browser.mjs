@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
-export const earth = [72, 52, 33]
+export const earth = [131, 104, 76]
 export const earthOnDark = [161, 140, 120]
 export const vermilion = [239, 141, 117]
 

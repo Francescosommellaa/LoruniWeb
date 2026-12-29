@@ -138,7 +138,7 @@ async function inspect() {
         count('.link-guide .component-example details:not([open])', 5)
         count('.link-guide :is([data-sample], .components-link, [href^="#fondamenti"], input)', 0)
       }
-      for (const [slug, n] of [['link', 5], ['navigation-link', 10], ['banner', 2]]) {
+      for (const [slug, n] of [['link', 2], ['navigation-link', 10], ['banner', 2]]) {
         if (location.hash !== '#componenti/' + slug) continue
         const toggle = document.querySelector('header input[role=switch]')
         const surfaces = toggle.checked ? ['dark', 'light'] : ['light', 'dark']
@@ -153,6 +153,8 @@ async function inspect() {
           }
           if (slug === 'link') {
             count('.link-disabled ' + disabled, n)
+            count('.link-disabled :is(svg, [data-inline])', 0)
+            count('.link-disabled .scia[data-underlined]', 1)
             count('.link-guide .component-example a.loruni-link[href]', 6)
             continue
           }

@@ -59,6 +59,10 @@ async function check(width, height) {
   const states = page.locator('.link-states a')
   await examples.first().waitFor()
   assert.deepEqual((await paint(examples.first())).ink, themes[0].rest)
+  const lightVisit = await paint(states.last())
+  assert.ok(ratio(lightVisit.ink, themes[0].rest) >= 3, 'Visita distinguibile dal testo normale su chiaro')
+  assert.ok(ratio(lightVisit.ink, lightVisit.fill) >= 4.5)
+  assert.deepEqual(lightVisit.ink, earth)
   for (const { dark, rest, action, disabled } of themes) {
     await setTheme(page, dark ? 'dark' : 'light')
     for (const start of [false, true]) {
@@ -130,6 +134,18 @@ async function check(width, height) {
       await page.mouse.up()
       await stroke(link, visited, true)
     }
+  }
+  // Both variant destinations were visited above. Check real pixels after returning to the guide.
+  await page.goto(guide)
+  await setTheme(page, 'light')
+  await page.mouse.move(0, 0)
+  const variants = page.locator('.link-variants a')
+  await variants.first().waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  assert.equal(await variants.count(), 2)
+  for (const [i, variant] of (await variants.all()).entries()) {
+    assert.ok(await inkPixels(variant, earth) > 0)
+    await stroke(variant, earth, i === 1)
   }
   assert.deepEqual(errors, [])
   console.log(width, 'Link · colori, linee, icone, entrambi i fondi e cronologia OK')

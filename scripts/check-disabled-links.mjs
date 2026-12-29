@@ -80,10 +80,13 @@ try {
       if (slug === 'link') {
         const links = page.locator('.link-disabled a')
         await links.first().waitFor()
-        assert.equal(await links.count(), n)
+        const variants = page.locator('.link-variants a')
+        assert.equal(await links.count(), 2)
+        assert.equal(await variants.count(), 2)
         for (const theme of ['light', 'dark']) {
           await setTheme(page, theme)
-          for (const off of await links.all()) {
+          for (const [i, off] of (await links.all()).entries()) {
+            assert.deepEqual(await off.evaluate(shape), await variants.nth(i).evaluate(shape))
             assert.ok(await off.isDisabled())
             assert.deepEqual((await paint(off)).ink, theme === 'light' ? [189, 189, 190] : [69, 69, 72])
             await exercise(page, off, touch)

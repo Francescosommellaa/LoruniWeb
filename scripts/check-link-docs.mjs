@@ -60,7 +60,7 @@ async function check(width, height) {
   const modules = []
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
-    for (const [i, count] of [2, 2, 1, 1, 5].entries()) {
+    for (const [i, count] of [2, 2, 1, 1, 2].entries()) {
       const example = examples.nth(i)
       const links = example.locator('a.loruni-link')
       assert.equal(await links.count(), count)
@@ -77,10 +77,12 @@ async function check(width, height) {
       const code = await example.locator('pre code').innerText()
       assert.equal(code.match(/<Link /g)?.length, count)
       for (const link of await links.all()) assert.ok(code.includes(await link.innerText()))
-      if (i === 0) {
+      if (i === 0 || i === 4) {
         assert.equal(await links.locator('svg').count(), 0)
         assert.equal(await links.locator('.scia[data-underlined]').count(), 1)
-        assert.doesNotMatch(code, /icon=/)
+        assert.deepEqual(await links.allInnerTexts(), ['Font CSS', 'Dimensioni CSS'])
+        assert.doesNotMatch(code, /icon=| inline|target=|lucide-react/)
+        assert.equal(code.match(/ underlined/g)?.length, 1)
       }
       if (i === 1) {
         for (const [index, item] of (await links.all()).entries()) {
