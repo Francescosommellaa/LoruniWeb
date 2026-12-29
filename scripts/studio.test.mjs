@@ -8,6 +8,7 @@ const files = root => readdirSync(root, { recursive: true, withFileTypes: true }
 
 const portraits = new Map(['elena', 'marco', 'sara', 'andrea'].map(name =>
   [name, readFileSync('studio/avatar/avatar-' + name + '.webp')]))
+const film = { mp4: readFileSync('studio/vermilion.mp4'), webp: readFileSync('studio/vermilion.webp') }
 
 function checkCursors(root) {
   const cursors = new Set(['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled', 'loading'])
@@ -36,6 +37,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   assert.match(headers, /frame-ancestors 'none'/)
   checkCursors('dist-studio')
   const photos = new Set(['spritz', 'negroni', 'salvia', 'martini', 'espresso', 'ciliegia'])
+  const missingFilm = new Set(Object.keys(film))
   const missingPortraits = new Set(portraits.keys())
   let bookmark = false
   for (const file of files('dist-studio')) {
@@ -57,6 +59,12 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
       assert.ok(readFileSync(file).equals(portraits.get(portrait[1])), path)
       continue
     }
+    const video = /^assets\/vermilion-[\w-]+\.(mp4|webp)$/.exec(path)
+    if (video) {
+      assert.ok(missingFilm.delete(video[1]), 'Asset Video duplicato ' + path)
+      assert.ok(readFileSync(file).equals(film[video[1]]), path)
+      continue
+    }
     const photo = /^assets\/scroller-([a-z]+)-[\w-]+\.webp$/.exec(path)
     if (photo) {
       assert.ok(photos.delete(photo[1]), 'Foto estranea o duplicata ' + path)
@@ -69,6 +77,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
     }
   }
   assert.deepEqual([...photos], [], 'Mancano foto di Scroller')
+  assert.deepEqual([...missingFilm], [], 'Mancano asset di Video')
   assert.ok(bookmark, 'Manca il segnalibro di Empty State')
   assert.deepEqual([...missingPortraits], [], 'Mancano ritratti di Avatar')
   for (const asset of ['design-system.css', 'favicon.ico', 'favicon-dark.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
@@ -81,6 +90,11 @@ test('la distribuzione del sito non contiene pagine, link o codice dello Studio'
   checkCursors('dist')
   for (const file of files('dist')) {
     assert.doesNotMatch(file, /studio/i)
+    assert.doesNotMatch(file, /vermilion.*\.(mp4|webp)$/i)
+    if (/\.(mp4|webp)$/i.test(file)) {
+      const content = readFileSync(file)
+      assert.ok(!content.equals(film.mp4) && !content.equals(film.webp), file)
+    }
     assert.doesNotMatch(file, /scroller-.*\.webp$/i)
     assert.doesNotMatch(file, /avatar-(?:elena|marco|sara|andrea).*\.webp$/i)
     if (/\.webp$/i.test(file)) {
