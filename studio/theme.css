@@ -89,23 +89,25 @@
   ::view-transition-old(root), ::view-transition-group(vapor) { display: none; animation: none; }
 }
 
-:root[data-surface="dark"] .index-entry:not([aria-current]) {
+:root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a) {
   color: var(--ink);
   background-color: var(--paper);
 }
-:root[data-surface="dark"] .index-entry:not([aria-current]):is(:hover, :focus-visible) {
+:root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a):is(:hover, :focus-visible) {
   color: var(--action);
   background-color: var(--veil);
 }
-:root[data-surface="dark"] .index-entry:not([aria-current]):active {
+:root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a):active {
   color: var(--ink);
   background-color: var(--line);
 }
 
-:root[data-surface="dark"] :is(.reader, .navigation-preview) nav a[aria-current]:hover {
+:root[data-surface="dark"] :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:hover,
+:root[data-surface="dark"] .vertical-menu:has(a[aria-current]:hover) .vertical-selection {
   background: var(--colori-semantici-brand-surface);
 }
-:root[data-surface="dark"] :is(.reader, .navigation-preview) nav a[aria-current]:active {
+:root[data-surface="dark"] :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:active,
+:root[data-surface="dark"] .vertical-menu:has(a[aria-current]:active) .vertical-selection {
   background: var(--colori-base-vermilion-100);
 }
 :root[data-surface="dark"] :is(.switcher button, summary):active { background: var(--line); }

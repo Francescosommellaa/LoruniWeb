@@ -280,7 +280,8 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
   display: grid;
   gap: var(--dimensions-spacing-4);
 }
-:is(.reader, .navigation-preview) nav [aria-current] { background: var(--ink); color: var(--paper); }
+:is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) [aria-current],
+.vertical-menu .vertical-selection { background: var(--ink); color: var(--paper); }
 article { max-width: 56rem; }
 .components-link { margin-bottom: var(--dimensions-spacing-8); }
 .components { margin: var(--dimensions-spacing-48) auto; }
@@ -529,14 +530,25 @@ summary {
 @media (hover: hover) {
   .switcher button:hover, summary:hover { background: var(--veil); }
   nav:where(.section-nav) a:where([href]):hover, .gallery a:where([href]):hover { color: var(--action); }
-  :is(.reader, .navigation-preview) nav a[aria-current]:hover { background: var(--colori-base-neutral-800); }
+  :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:hover,
+  .vertical-menu:has(a[aria-current]:hover) .vertical-selection { background: var(--colori-base-neutral-800); }
   .hero-link:where([href]):hover { background: var(--colori-base-vermilion-100); }
 }
-:is(.reader, .navigation-preview) nav a[aria-current]:active { background: var(--colori-base-earth-800); }
+:is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:active,
+.vertical-menu:has(a[aria-current]:active) .vertical-selection { background: var(--colori-base-earth-800); }
 .switcher button:active, #destinations a:active, summary:active { background: var(--colori-semantici-ui-surface-subtle); }
 nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active { color: var(--colori-base-earth-600); }
 @media (prefers-reduced-motion: no-preference) {
-  .indicator.moving { transition: transform 400ms ease-in-out; }
+  .indicator.moving, .vertical-selection {
+    --selection-duration: 400ms;
+    transition-duration: var(--selection-duration);
+    transition-timing-function: ease-in-out;
+  }
+  .indicator.moving { transition-property: transform; }
+  .vertical-selection {
+    transition-property: clip-path, background-color;
+    transition-duration: var(--selection-duration), 180ms;
+  }
   article, .hero, .gallery, .index-title { animation: enter 210ms ease-in-out; }
   .hero::after {
     /* Reveal the light by moving the veil, keeping the large blur static. */
@@ -600,7 +612,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .indicator.moving, a svg, .hero-link { transition: none; }
+  .indicator.moving, .vertical-selection, a svg, .hero-link { transition: none; }
 }
 @keyframes sweep {
   from { transform: scaleX(1.32); }
