@@ -187,7 +187,13 @@ async function check(width, height) {
     assert.ok(ratio(muted.ink, muted.fill) >= 4.5, 'Switch · icona bloccata')
     assert.notDeepEqual(muted.ink, (await paint(available)).ink)
     assert.deepEqual(muted.fill, (await paint(available)).fill)
-    const reference = tracks[surface]
+    const pale = [216, 216, 217]
+    const deep = [29, 29, 33]
+    if (surface === 'chiaro') assert.deepEqual(muted.ink, [93, 93, 95])
+    assert.deepEqual(muted.fill, surface === 'chiaro' ? pale : deep)
+    const reference = surface === 'chiaro'
+      ? { ...tracks.chiaro, fill: [169, 169, 171], disk: [59, 59, 62] }
+      : tracks.scuro
     for (const name of ['Suono di conferma', 'Vibrazione al tocco']) {
       const field = toggle('disabled', name)
       const track = field.locator('..')
@@ -204,7 +210,10 @@ async function check(width, height) {
         scale: await track.evaluate(el => el.getBoundingClientRect().width / el.offsetWidth),
       })
       const state = await sample()
-      const background = ratio(state.fill, (await paint(toggle('available', name))).fill)
+      const enabled = toggle('available', name)
+      const normal = (await paint(enabled)).fill
+      assert.deepEqual(normal, await enabled.isChecked() === (surface === 'scuro') ? pale : deep)
+      const background = ratio(state.fill, normal)
       const mark = ratio(state.disk, state.line)
       console.log(width, name, surface, 'fondo', background.toFixed(2), 'tratto', mark.toFixed(2))
       assert.ok(background >= reference.minimum, name + ' · fondo ' + surface)
