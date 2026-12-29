@@ -26,7 +26,11 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 96)
+      assert.equal(await links.count(), 110)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/griglia"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/griglia', ...['guide', 'base', 'unite', 'responsive',
+          'unite-responsive', 'colonne', 'righe', 'sovrapposte', 'ritaglio', 'croci', 'tratteggio',
+          'pagina', 'guida'].map(id => '#componenti/griglia/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/misura"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/misura', ...['base', 'valore', 'scala', 'intervalli',
           'secondario', 'archi', 'attesa', 'spicchio', 'spicchio-dimensioni', 'spicchio-colori',
