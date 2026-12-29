@@ -158,8 +158,7 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
   )
 }
 
-type IndexEntry = { href: string, title: string, warm?: string }
-type ComponentPage = IndexEntry & { page: ComponentType }
+type ComponentPage = { href: string, title: string, warm?: string, page: ComponentType }
 const componentGroups: { title: string, pages: ComponentPage[] }[] = [
   {
     title: 'Azioni e navigazione',
@@ -198,14 +197,6 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
   },
 ]
 const componentPages = componentGroups.flatMap(group => group.pages)
-const indexGroups: { title: string, pages: IndexEntry[] }[] = [
-  ...componentGroups,
-  {
-    title: 'Fondamenti correlati',
-    pages: topics.filter(topic => ['raggi', 'ombre', 'dimensioni'].includes(topic.id))
-      .map(({ id, title }) => ({ href: link(id), title })),
-  },
-]
 
 function ComponentNavigation({ current }: { current: ComponentPage }) {
   const index = componentPages.indexOf(current)
@@ -236,7 +227,7 @@ function Components() {
     <article className="components">
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
-      {indexGroups.map(group => (
+      {componentGroups.map(group => (
         <section className="index-group" key={group.title}>
           <h2>{group.title}</h2>
           {group.pages.map(({ href, title, warm }) => (
