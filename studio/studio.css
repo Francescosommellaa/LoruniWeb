@@ -39,7 +39,7 @@ main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-
 .skip { position: absolute; z-index: 3; top: var(--dimensions-spacing-8); background: var(--paper); padding: var(--dimensions-spacing-12); }
 .skip:not(:focus) { transform: translateY(-150%); }
 
-header, .identity, nav:where(.section-nav), nav:where(.section-nav) a, .gallery a > span, .hero-link, .next {
+header, .identity, nav:where(.section-nav) a, .gallery a > span, .hero-link, .next {
   display: flex;
   align-items: center;
 }
@@ -88,18 +88,31 @@ header {
     justify-self: start;
   }
 }
-nav:where(.section-nav) { position: relative; gap: var(--dimensions-spacing-32); }
+nav:where(.section-nav) {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  align-items: center;
+  gap: var(--dimensions-spacing-32);
+}
 nav:where(.section-nav) a {
   min-height: var(--dimensions-control-height-touch);
   font: var(--font-ui-label-m);
   color: var(--secondary);
 }
 nav:where(.section-nav) a[aria-current] { color: var(--ink); }
+@property --section-slide {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+.indicator.moving { --section-slide: 0; }
 .indicator {
   pointer-events: none;
   position: absolute;
-  inset: auto auto var(--dimensions-spacing-4) 0;
-  width: 1px;
+  inset: auto 0 var(--dimensions-spacing-4);
+  transition: none;
   transform-origin: left center;
   height: var(--dimensions-border-strong);
   background: var(--accent);
@@ -544,7 +557,17 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
     transition-duration: var(--selection-duration);
     transition-timing-function: ease-in-out;
   }
-  .indicator.moving { transition-property: transform; }
+  .indicator.moving {
+    transition-property: --section-slide;
+    --travel: var(--section-slide);
+    /* A new viewport can lay out before the resize event cancels the old slide. */
+    @supports (opacity: sign(1px)) {
+      --width-change: abs(100vw - var(--slide-viewport));
+      --travel: min(var(--section-slide), max(0, sign(.5px - var(--width-change))));
+    }
+    transform: translateX(calc(var(--travel) * var(--slide-x)))
+      scaleX(calc(1 + var(--travel) * var(--slide-scale)));
+  }
   .vertical-selection {
     transition-property: clip-path, background-color;
     transition-duration: var(--selection-duration), 180ms;
@@ -689,6 +712,9 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   .reader nav a { justify-content: center; text-align: center; padding-inline: var(--dimensions-spacing-4); }
   nav:where(.section-nav) { gap: var(--dimensions-spacing-20); }
   .hero h1 { font: var(--font-brand-display-m); }
+}
+@media (40rem < width <= 41rem) {
+  header nav:where(.section-nav) { gap: var(--dimensions-spacing-12); }
 }
 @media (max-width: 40rem) {
   #destinations {
