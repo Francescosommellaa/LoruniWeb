@@ -68,6 +68,8 @@ Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabl
 
 ### Checkbox Elastica
 
+29 dicembre 2026 · Per Checkbox e Radio Button usa gli eventi di pressione e rilascio del puntatore o della barra spaziatrice. Su touch lo stato nativo di pressione può restare attivo dopo il rilascio. Il rimbalzo appartiene a un solo gesto. Se la preferenza di movimento lo annulla, solo una nuova azione può avviarne un altro, anche se la preferenza cambia due volte nello stesso fotogramma.
+
 28 dicembre 2026 · L’etichetta e l’area di attivazione restano ferme. Durante la pressione il quadrato si comprime al 91%. Al cambio visibile in entrambe le direzioni riparte dalla scala corrente, raggiunge il 76%, supera la misura al 111% e si assesta al 100% in 340 ms. La spunta e il trattino compaiono dentro il quadrato. Una nuova pressione interrompe il rimbalzo. Impulso Soft rimane sull’input nativo. Nessun rimbalzo al montaggio o al ripristino delle preferenze. Con movimento ridotto mostra subito il risultato.
 
 ### Radio Button Nucleo Elastico
@@ -83,6 +85,8 @@ La corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms
 29 dicembre 2026 · Nel selettore del tema usa lo stesso Scatto su tre centri equidistanti. Il disco percorre uno o due intervalli in 340 ms. Al passaggio l’icona anticipa di 18° e torna diritta in pressione e in uscita. Solo il disco si comprime e rimbalza. Anche se il fondo non cambia, sposta il disco sulla nuova scelta. Avvia il fumo solo se cambia il colore effettivo.
 
 ### Slider Superficie
+
+29 dicembre 2026 · Al ripristino del modulo riallinea subito il cursore, il riempimento, il valore visibile e quello annunciato. Verifica il valore nativo prima del fotogramma successivo. Se il modulo annulla il ripristino, conserva il valore corrente.
 
 28 dicembre 2026 · Al passaggio schiarisci lievemente il riempimento. Comprimi il cursore al 91% in pressione, allargalo durante il trascinamento e riusa il rimbalzo della Checkbox al rilascio. Una nuova pressione interrompe l’assestamento. Posizione, lunghezza del riempimento e valore cambiano insieme senza transizioni, anche invertendo direzione. Impulso Soft resta sul controllo nativo. Con movimento ridotto annulla la deformazione e il rimbalzo senza ripeterli al ripristino.
 

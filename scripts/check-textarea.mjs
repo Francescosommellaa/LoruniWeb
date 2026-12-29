@@ -55,11 +55,23 @@ try {
       assert.equal(await css(text, 'lineHeight'), '24px')
       surfaces.add(await css(text, 'backgroundColor'))
       assert.match(await description(text), /10.*0 \/ 500/)
+      // The catalog link can leave the pointer over Messaggio after navigation.
+      if (!touch) await page.mouse.move(0, 0)
+      const hovered = () => text.evaluate(el => el.matches(':hover'))
+      if (!touch) assert.equal(await hovered(), false)
       const rest = await css(text, 'borderColor')
       if (!touch) {
         await text.hover()
+        assert.equal(await hovered(), true)
         assert.notEqual(await css(text, 'borderColor'), rest)
         assert.equal(await text.evaluate(el => getComputedStyle(el).getPropertyValue('--gesture').trim()), 'text')
+        const hover = await css(text, 'borderColor')
+        await page.mouse.move(0, 0)
+        assert.equal(await hovered(), false)
+        assert.equal(await css(text, 'borderColor'), rest)
+        await text.hover()
+        assert.equal(await hovered(), true)
+        assert.equal(await css(text, 'borderColor'), hover)
       }
       await activate(area.locator('label').filter({ hasText: 'Messaggio' }))
       assert.ok(await focused(text))

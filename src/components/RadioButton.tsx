@@ -4,7 +4,7 @@ import {
 } from 'react'
 import { CircleAlert } from 'lucide-react'
 import { Field, type FieldProps } from './Field'
-import { rebound, type ChoiceSize } from './elastic-choice'
+import { choicePress, rebound, type ChoiceSize } from './elastic-choice'
 import './RadioButton.css'
 
 type OptionText = Pick<FieldProps, 'label'> & { description?: string }
@@ -128,7 +128,7 @@ export function RadioButton({
     previous.current = checked
   }, [checked])
 
-  return <div className="elastic-choice loruni-radio" data-size={group.size}>
+  return <div className="elastic-choice loruni-radio" data-size={group.size} {...choicePress}>
     <Field inline id={id} label={label} surface={group.surface} disabled={group.disabled || disabled}
       helperText={description} aria-describedby={describedBy}>
       {control => <span className="elastic-indicator radio-circle">

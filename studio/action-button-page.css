@@ -7,6 +7,14 @@
 }
 .action-demo .action-bar output { text-align: center; }
 .action-demo .action-bar > button { flex: none; }
+.action-demo .action-drinks {
+  width: min(28rem, 94vw);
+  gap: var(--dimensions-spacing-16);
+  padding: var(--dimensions-spacing-16);
+}
+.action-drinks .action-bar { align-items: end; }
+.action-drinks .loruni-field { flex: 1; min-width: 0; }
+.action-demo .action-bar.loruni-field { font: inherit; }
 .action-demo .action-bar [role="region"] { min-width: 0; }
 .action-demo .collapse-content { padding-block: var(--dimensions-spacing-16) 0; }
 .action-demo .action-choices { flex-wrap: wrap; justify-content: start; }

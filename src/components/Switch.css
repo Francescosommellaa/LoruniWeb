@@ -101,6 +101,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .switch-track[data-bounce] {
     animation: switch-snap var(--elastic-duration) var(--elastic-easing);
+    &[data-bounce="running"] { animation-iteration-count: 0; }
   }
   .switch-thumb > span { transition: --switch-anticipation var(--elastic-hover-duration) var(--elastic-easing); }
   .field-label:hover .switch-track[data-anticipate] input:enabled + .switch-thumb > span {

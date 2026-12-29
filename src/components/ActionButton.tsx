@@ -248,7 +248,7 @@ function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
   const notify = action === 'copy' ? props.onCopyResult : undefined
   const reset = useEffectEvent(() => notify?.(undefined))
   const expanded = 'expanded' in props ? props.expanded : undefined
-  const controls = 'aria-controls' in props ? props['aria-controls'] : undefined
+  const controls = 'aria-controls' in props && (action !== 'dialog' || expanded) ? props['aria-controls'] : undefined
   const confirmed = action === 'copy' && result === 'copied'
   const top = props.action === 'back-to-top' ? props : undefined
 
