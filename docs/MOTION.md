@@ -164,6 +164,8 @@ Nello Studio la spunta conferma la registrazione di una prova locale o la copia 
 
 ### Action Button
 
+29 dicembre 2026 · L’occhio aperto invita a mostrare la password. Quando il testo diventa visibile le palpebre si incontrano, la pupilla si ritira e compaiono le ciglia. Il gesto inverso riapre lo stesso occhio. Usa il ritmo condiviso di 210 ms con `ease-in-out` e conserva il fotogramma nelle inversioni. Il tipo del campo e il nome accessibile cambiano subito. Con movimento ridotto applica lo stato finale senza replay.
+
 29 dicembre 2026 · Chevron condivide con Collapse il disegno originale e il gesto. Anticipo di 18° in 140 ms soltanto all’ingresso del mouse, rotazione di 90° o 180° in 170 ms. La superficie autonoma resta quella di Button. Niente secondo bersaglio nel titolo di Collapse. Nei comandi incorporati rispetta le dimensioni del contenitore e i colori neutri di Breadcrumbs.
 
 29 dicembre 2026 · Mantieni fermi il bersaglio e il centro del disegno. Le due linee esterne del menu formano la croce mentre quella centrale si accorcia. Collapse mantiene il proprio chevron. La copia raccoglie i fogli e disegna la spunta solo al successo, poi restituisce i fogli. La freccia si estende nella propria direzione e rientra alla pressione. Conserva il fotogramma corrente nelle inversioni. Con movimento ridotto mostra direttamente il risultato, senza ripartenza al ripristino.

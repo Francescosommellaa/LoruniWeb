@@ -29,6 +29,12 @@ type Surface = Common & Pick<ButtonProps,
   'variant' | 'size' | 'rounded' | 'loading' | 'aria-disabled' | 'aria-describedby'> & { embedded?: false }
 type ChevronProps = Disclosure & { action: 'chevron', direction?: ChevronDirection } &
   (Surface | (Common & { embedded: true }))
+type PasswordProps = {
+  action: 'password'
+  'aria-controls': string
+  visible: boolean
+  onVisibilityChange: (visible: boolean) => void
+} & (Omit<Surface, 'aria-label'> | (Pick<Common, 'ref' | 'disabled'> & { embedded: true }))
 type CrossProps =
   | (Surface & { action: 'close', onClose: () => void })
   | (Surface & { action: 'remove', onRemove: () => void, onCancel?: () => void })
@@ -37,7 +43,7 @@ type Embedded = Common & { embedded: true } & (
   | ({ action: 'dots', onKeyDown: ButtonProps['onKeyDown'] } & Disclosure)
   | { action: 'left' | 'right', 'aria-controls': string, onStep: (direction: -1 | 1) => void }
 )
-export type ActionButtonProps = (Action & Surface) | ChevronProps | CrossProps | Embedded
+export type ActionButtonProps = (Action & Surface) | ChevronProps | CrossProps | PasswordProps | Embedded
 
 function Glyph({ action }: { action: Action['action'] }) {
   if (action === 'back-to-top') return <ArrowUp />
@@ -80,11 +86,36 @@ function Feedback({ icon }: { icon?: ReactElement }) {
 }
 
 export function ActionButton(props: ActionButtonProps) {
+  if (props.action === 'password') return <PasswordAction {...props} />
   if (!props['aria-label'].trim()) throw Error('ActionButton richiede un nome accessibile')
   if (props.action === 'close' || props.action === 'remove') return <CrossAction {...props} />
   if (props.action === 'chevron') return <ChevronAction {...props} />
   if (props.embedded) return <EmbeddedAction {...props} />
   return props.action === 'dots' ? <DotsMenu {...props} /> : <ActionControl {...props} />
+}
+
+function PasswordAction(props: PasswordProps) {
+  const { visible, onVisibilityChange, disabled, ref } = props
+  const control = {
+    ref, disabled, className: 'action-button action-password',
+    'aria-controls': props['aria-controls'],
+    'aria-label': visible ? 'Nascondi password' : 'Mostra password',
+    onClick: () => onVisibilityChange(!visible),
+  }
+  const icon = <svg className="action-eye" data-revealed={visible || undefined} aria-hidden="true"
+    viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <g className="eye-upper"><path d="M2 12C6 3 18 3 22 12" /></g>
+    <g className="eye-lower"><path d="M2 12C6 21 18 21 22 12" /></g>
+    <circle cx="12" cy="12" r="3" />
+    <g className="eye-lashes"><path d="M5 12.4 3.3 14.6M9.5 13.9 9 17M14.5 13.9 15 17M19 12.4 20.7 14.6" /></g>
+  </svg>
+  if (props.embedded) return <button type="button" {...control}
+    onMouseDown={event => event.preventDefault()}>{icon}</button>
+  return <ButtonBody input={{
+    ...control, icon, iconPosition: 'only', size: props.size, variant: props.variant,
+    rounded: props.rounded, loading: props.loading, 'aria-disabled': props['aria-disabled'],
+    'aria-describedby': props['aria-describedby'],
+  }} feedback={status => <Feedback icon={status} />} />
 }
 
 function CrossAction(props: CrossProps) {
