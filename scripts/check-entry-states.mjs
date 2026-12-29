@@ -10,7 +10,7 @@ const studio = await serve('studio', 4390)
 const site = await serve('.', 4391)
 const groups = {
   'Azioni e navigazione': ['Button', 'Link', 'NavigationLink', 'Breadcrumbs', 'Action Button', 'Split Button', 'Switch'],
-  'Campi di input': ['Text Input', 'Number Input', 'Textarea', 'Select', 'Combobox', 'MultiSelect', 'Filtri',
+  'Campi di input': ['Text Input', 'Label', 'Number Input', 'Textarea', 'Select', 'Combobox', 'MultiSelect', 'Filtri',
     'Date Picker', 'Time Picker', 'Checkbox', 'Radio Button', 'Choicebox', 'Slider', 'RangeSlider', 'File Upload', 'Feedback', 'Fieldset'],
   'Elementi visivi ed effetti': ['Toast', 'Banner', 'Tooltip', 'Collapse', 'Mostra altro', 'Misura', 'Griglia', 'Scroller', 'Separatore', 'Foglio', 'Skeleton', 'Shaker', 'Badge', 'Status Dot', 'Avatar', 'Brace', 'Cursor & Smoke Effect'],
 }
@@ -79,8 +79,8 @@ async function check(width, height) {
     const section = page.locator('article section').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
     assert.deepEqual(await section.getByRole('link').allInnerTexts(), names)
   }
-  assert.equal(await page.locator('article a').count(), 41)
-  assert.ok(await entries.evaluateAll(nodes => new Set(nodes.map(a => a.hash)).size === 41 && nodes.every(a => {
+  assert.equal(await page.locator('article a').count(), 42)
+  assert.ok(await entries.evaluateAll(nodes => new Set(nodes.map(a => a.hash)).size === 42 && nodes.every(a => {
     const rect = a.getBoundingClientRect()
     const icon = a.querySelector('svg')
     return a.hash.startsWith('#componenti/') && a.checkVisibility({ opacityProperty: true }) && icon.checkVisibility({ opacityProperty: true }) &&
