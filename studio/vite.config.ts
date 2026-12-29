@@ -14,7 +14,19 @@ export default defineConfig({
   envPrefix: [],
   appType: 'mpa',
   publicDir: shared,
-  build: { outDir: '../dist-studio', emptyOutDir: true, copyPublicDir: false },
+  build: {
+    outDir: '../dist-studio', emptyOutDir: true, copyPublicDir: false,
+    // Pages can serve adjacent deployments during rollout. Both must resolve
+    // the same two entry URLs. Studio sends private, no-store on every response.
+    rolldownOptions: {
+      output: {
+        entryFileNames: 'assets/[name]-studio.js',
+        assetFileNames: asset => asset.names.includes('index.css')
+          ? 'assets/index-studio.css'
+          : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
   preview: {
     headers: Object.fromEntries(headers.trim().split('\n').slice(1).map(line => {
       const separator = line.indexOf(':')
