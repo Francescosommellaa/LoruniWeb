@@ -22,14 +22,14 @@ type Surface = { surface: 'light' | 'dark' }
 function GroupExample({ surface }: Surface) {
   const [values, setValues] = useState(initial)
   const [attempted, setAttempted] = useState(false)
-  const [result, setResult] = useState('')
+  const [confirmed, setConfirmed] = useState(false)
   const master = useRef<HTMLInputElement>(null)
   const count = available.filter(item => values.includes(item.value)).length
   const all = count > 0 && count === available.length
   const error = attempted && !count
   const message = 'guarnizioni-' + surface
 
-  return <form className="select-example" onChange={() => setResult('')}
+  return <form className="select-example" onChange={() => setConfirmed(false)}
     onInvalid={event => {
       event.preventDefault()
       setAttempted(true)
@@ -39,13 +39,12 @@ function GroupExample({ surface }: Surface) {
       event.preventDefault()
       setAttempted(true)
       if (!count) return master.current?.focus()
-      const data = new FormData(event.currentTarget).getAll('guarnizione')
-      setResult(garnishes.filter(item => data.includes(item.value)).map(item => item.label).join(', '))
+      setConfirmed(true)
     }}
     onReset={() => {
       setValues(initial)
       setAttempted(false)
-      setResult('')
+      setConfirmed(false)
     }}>
     <fieldset className="loruni-field" data-surface={surface} data-validation={error ? 'error' : undefined}
       aria-invalid={error || undefined} aria-describedby={error ? message : undefined}>
@@ -68,10 +67,9 @@ function GroupExample({ surface }: Surface) {
       description="La conferma è obbligatoria anche quando scegli tutto."
       required name="conferma" value="si" errorMessage="Conferma le guarnizioni prima di proseguire." />
     <div className="select-actions">
-      <Button type="submit" size="small">Verifica</Button>
+      <Button type="submit" size="small" confirmed={confirmed}>Verifica</Button>
       <Button type="reset" variant="secondary" size="small">Ripristina</Button>
     </div>
-    <output aria-label="Guarnizioni nel modulo">{result}</output>
   </form>
 }
 

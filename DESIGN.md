@@ -302,7 +302,7 @@ Mantieni Primary e Secondary nelle tre taglie di Button, il minimo touch e i rag
 
 ## Action Button
 
-29 dicembre 2026 · Nella scheda di Action Button presenta Cerca, Calendario, Orologio e Comando personalizzato in quattro esempi autonomi con codice. Cerca filtra i cocktail di esempio. Calendario e Orologio riusano i pannelli di Date Picker e Time Picker. La scelta aggiorna il valore accanto al pulsante, Esc conserva quello precedente. Il comando Duplica mostra il nome della copia e lascia intatti gli appunti.
+29 dicembre 2026 · Nella scheda di Action Button presenta Cerca, Calendario, Orologio e Comando personalizzato in quattro esempi autonomi con codice. Cerca filtra i cocktail di esempio. Calendario e Orologio riusano i pannelli di Date Picker e Time Picker. La scelta aggiorna il valore annunciato, Esc conserva quello precedente. Duplica annuncia il nome della copia e lascia intatti gli appunti. Come in Button, evita risultati di prova accanto al comando. Mantieni visibile il valore tra i due comandi di quantità.
 
 29 dicembre 2026 · Usa `action="dialog"` per aprire un pannello con un’icona. In Date Picker e Time Picker il campo conserva il focus alla pressione, nei controlli di sola selezione l’icona resta parte dell’unico comando con testo. In Cerca la lente, l’etichetta e la scorciatoia appartengono allo stesso pulsante anche quando resta visibile solo la lente. In Split Button il chevron usa il menu condiviso. Con `iconOnly` l’azione principale passa a `action="command"` l’icona e la funzione da eseguire. Una simulazione di copia non scrive negli appunti.
 

@@ -10,7 +10,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [cocktail, scegli] = useState('')
   const [bozza, modifica] = useState('')
 
-  return <>
+  return (
     <Modal surface={surface} trigger="Cerca nella carta" title="Scegli un cocktail" initialFocus={campo}
       onOpen={() => modifica(cocktail)}
       actions={chiudi => <>
@@ -20,6 +20,5 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
       <Combobox ref={campo} label="Cocktail" surface={surface} options={opzioni}
         value={bozza} onValueChange={modifica} />
     </Modal>
-    <output>{cocktail || 'Nessuna scelta'}</output>
-  </>
+  )
 }

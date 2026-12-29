@@ -1,20 +1,20 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Button } from '../../src/components/Button'
 import { Modal } from '../../src/components/Modal'
 
 export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
-  const [cocktail, scegli] = useState('Alba')
-  const [prossimo, proponi] = useState('Luna')
+  const scelta = useRef('Alba')
+  const [cocktail, mostra] = useState('Alba')
+  const prossimo = cocktail === 'Alba' ? 'Luna' : 'Alba'
 
-  return <>
+  return (
     <Modal surface={surface} trigger="Cambia cocktail" title="Cambia cocktail"
-      onOpen={() => proponi(cocktail === 'Alba' ? 'Luna' : 'Alba')}
+      onOpen={() => mostra(scelta.current)}
       actions={chiudi => <>
         <Button variant="outline" onClick={chiudi}>Annulla</Button>
-        <Button onClick={() => { scegli(prossimo); chiudi() }}>{'Scegli ' + prossimo}</Button>
+        <Button onClick={() => { scelta.current = prossimo; chiudi() }}>{'Scegli ' + prossimo}</Button>
       </>}>
-      <p>{prossimo} sarà il nuovo cocktail della degustazione. Potrai cambiare di nuovo la scelta.</p>
+      <p>Vuoi sostituire <strong>{cocktail}</strong> con {prossimo} nella degustazione?</p>
     </Modal>
-    <output>{cocktail}</output>
-  </>
+  )
 }

@@ -18,6 +18,14 @@
   --round: var(--dimensions-radius-full);
 }
 * { box-sizing: border-box; }
+.sr-only, .button-guide .example-frame output {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -346,6 +354,7 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
 }
 .page-directions [rel="next"] { justify-items: end; }
 strong, code, small { display: block; font: var(--font-ui-label-m); }
+.modal-body p strong { display: inline; font: var(--font-ui-label-l); }
 code, small { color: var(--secondary); font: var(--font-ui-body-s); font-variant-numeric: tabular-nums; }
 code { user-select: all; }
 details { margin-top: var(--dimensions-spacing-8); }

@@ -5,7 +5,7 @@
   justify-content: space-between;
   gap: var(--dimensions-spacing-12);
 }
-.action-demo .action-bar output { text-align: center; }
+.action-demo .action-bar output[id] { text-align: center; }
 .action-demo .action-bar > button { flex: none; }
 .action-demo .action-drinks {
   width: min(28rem, 94vw);

@@ -7,7 +7,7 @@ export function Esempio() {
   const id = useId()
   const trigger = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
-  const [title, setTitle] = useState('Carta serale')
+  const [title, setTitle] = useState('')
   function close() {
     setOpen(false)
     trigger.current?.focus({ preventScroll: true })
@@ -19,12 +19,12 @@ export function Esempio() {
     <div className="action-bar">
       <ActionButton action="menu" variant="outline" ref={trigger} aria-label="Menu della carta"
         aria-controls={id} expanded={open} onExpandedChange={setOpen} />
-      <output>{title}</output>
     </div>
     <CollapsePanel id={id} expanded={open} aria-label="Sezioni della carta">
       <div className="action-choices">
         {['Aperitivi', 'Analcolici', 'Dopo cena'].map(name =>
-          <Button key={name} variant="secondary" onClick={() => { setTitle(name); close() }}>{name}</Button>
+          <Button key={name} variant={title === name ? 'primary' : 'secondary'} aria-pressed={title === name}
+            onClick={() => { setTitle(name); close() }}>{name}</Button>
         )}
       </div>
     </CollapsePanel>

@@ -30,14 +30,14 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
       setResult('')
     }}>
       <DatePicker id={title + '-event'} surface={surface} label="Data dell’evento" name="data" required clearable
-        description="Digita 29022024 oppure apri il calendario. Verifica mostra il valore del modulo."
+        description="Digita 29022024 oppure apri il calendario. La spunta conferma la data."
         value={value} onValueChange={next => { setValue(next); setResult('') }}
         open={open} onOpenChange={setOpen} />
       <div className="select-actions">
         <Button type="submit" size="small" confirmed={!!result}>Verifica</Button>
         <Button type="reset" variant="secondary" size="small">Ripristina</Button>
       </div>
-      <output aria-label="Valore del modulo">{result}</output>
+      <output className="sr-only" aria-label="Valore del modulo">{result}</output>
     </form>
     <DatePicker surface={surface} label="Data archiviata" defaultValue="2024-02-29" disabled />
     <DatePicker {...availability} surface={surface} size="compact" label="Disponibilità" fullWidth={false}

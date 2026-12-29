@@ -7,7 +7,7 @@ export function Esempio() {
   const { bar, trigger, panel } = useExamplePicker('della serata', '19:30')
 
   return <div {...bar} className="action-bar">
-    <output>{panel.selected}</output>
+    <output className="sr-only">{panel.selected}</output>
     <ActionButton action="dialog" variant="outline" icon={<Clock />}
       aria-label="Scegli l’orario" {...trigger} />
     <TimeGrid {...panel} showNow />

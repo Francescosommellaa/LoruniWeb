@@ -9,7 +9,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
     <Button variant="outline" aria-haspopup="dialog" onClick={() => impostaStato('aperta')}>
       Elimina bozza
     </Button>
-    <output>{stato === 'completata' ? 'Bozza eliminata.' : ''}</output>
+    <output className="sr-only">{stato === 'completata' ? 'Bozza eliminata.' : ''}</output>
     <DestructiveActionModal surface={surface} open={stato === 'aperta' || stato === 'errore'}
       title="Elimina bozza" verificationPhrase="Tramonto"
       description="Perderai le modifiche alla bozza Tramonto. La versione pubblicata resterà nella carta."

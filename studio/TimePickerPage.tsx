@@ -25,14 +25,14 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
       setResult('')
     }}>
       <TimePicker id={title + '-event'} surface={surface} label="Inizio serata" name="orario" required clearable
-        description="Digita 2037 o apri l’orologio. Verifica mostra l’orario ricevuto dal modulo."
+        description="Digita 2037 o apri l’orologio. La spunta conferma l’orario."
         value={value} onValueChange={next => { setValue(next); setResult('') }}
         open={open} onOpenChange={next => { setOpen(next); if (next) setResult('') }} />
       <div className="select-actions">
         <Button type="submit" size="small" confirmed={!!result}>Verifica</Button>
         <Button type="reset" variant="secondary" size="small">Ripristina</Button>
       </div>
-      <output aria-label="Valore del modulo">{result}</output>
+      <output className="sr-only" aria-label="Valore del modulo">{result}</output>
     </form>
     <TimePicker surface={surface} label="Orario archiviato" defaultValue="20:37" disabled />
     <TimePicker surface={surface} size="compact" label="Turno notturno" fullWidth={false}

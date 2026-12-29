@@ -9,7 +9,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const { bar, trigger, panel } = useExamplePicker('della serata', today)
 
   return <div {...bar} className="action-bar loruni-field" data-surface={surface}>
-    <output>{displayDate(panel.selected)}</output>
+    <output className="sr-only">{displayDate(panel.selected)}</output>
     <ActionButton action="dialog" variant="outline" icon={<CalendarDays />}
       aria-label="Scegli la data" {...trigger} />
     <DateCalendar {...panel} initial={panel.selected} today={today} surface={surface}
