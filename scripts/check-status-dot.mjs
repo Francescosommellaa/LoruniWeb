@@ -5,7 +5,7 @@ import { unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { preview } from 'vite'
-import { setTheme } from './studio-theme.mjs'
+import { freshExample, setTheme } from './studio-theme.mjs'
 import { codeToggle, expectCode } from './studio-code-panel.mjs'
 
 const require = createRequire(import.meta.url)
@@ -63,6 +63,9 @@ async function check(width, height) {
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     await page.evaluate(() => document.fonts.ready)
+    // Only the page entrance translates the article. Its descendants pulse continuously.
+    await page.locator('article.status-dot-guide').evaluate(el =>
+      Promise.all(el.getAnimations().map(animation => animation.finished)))
     assert.deepEqual(await dots.evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-label'))), states)
     assert.deepEqual(await labels.allInnerTexts(), states)
     assert.equal(await blocks.nth(1).getByRole('img').count(), 0)
@@ -76,12 +79,25 @@ async function check(width, height) {
     })))
     assert.equal(new Set(await dots.evaluateAll(nodes => nodes.map(n =>
       getComputedStyle(n.querySelector('.status-dot-mark')).color))).size, 6)
+    // A media interruption persists until a new state or mount, even across a theme change.
+    if (theme === 'dark') await freshExample(page)
     assert.equal(await output.innerText(), 'In coda')
+    const continuous = () => marks.evaluateAll(nodes => nodes.map(node => {
+      const waves = node.getAnimations({ subtree: true })
+      const wave = waves[0]
+      return waves.length === 1 && wave.playState === 'running' &&
+        wave.effect.getComputedTiming().endTime === Infinity &&
+        wave.effect.getTiming().duration === 1120 &&
+        wave.effect.target.offsetWidth === 8 && wave.effect.target.offsetHeight === 8
+    }))
+    assert.deepEqual(await continuous(), Array(13).fill(true))
+    await page.waitForTimeout(3300)
+    assert.deepEqual(await continuous(), Array(13).fill(true))
     await advance()
     assert.equal(await output.innerText(), 'In corso')
     assert.ok(await output.evaluate(el => {
       const [wave] = el.getAnimations({ subtree: true })
-      if (!wave || !Number.isFinite(wave.effect.getComputedTiming().endTime)) return false
+      if (!wave || wave.effect.getComputedTiming().endTime !== Infinity) return false
       wave.pause()
       const poses = [0.2, 0.6].map(t => {
         wave.currentTime = wave.effect.getTiming().duration * t
@@ -95,15 +111,16 @@ async function check(width, height) {
     assert.equal(await pulses(), 0)
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     assert.equal(await pulses(), 0)
+    assert.ok(await marks.evaluateAll(nodes => nodes.every(node => !node.getAnimations({ subtree: true }).length)))
     await advance()
     assert.equal(await output.innerText(), 'Pronto')
-    assert.equal(await pulses(), 0)
+    assert.equal(await pulses(), 1)
     await advance()
     assert.equal(await pulses(), 1)
     await advance()
     await advance()
     assert.equal(await output.innerText(), 'Pronto')
-    assert.equal(await pulses(), 0)
+    assert.equal(await pulses(), 1)
     await page.emulateMedia({ forcedColors: 'active' })
     await advance()
     assert.equal(await output.innerText(), 'In coda')
