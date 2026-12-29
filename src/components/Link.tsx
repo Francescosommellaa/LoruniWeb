@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useContext, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { anchorAttributes, type ContentAnchorProps } from './control-contract'
+import { anchorAttributes, FieldsetDisabled, type ContentAnchorProps } from './control-contract'
 import { Scia, SciaContent } from './Scia'
 import './Link.css'
 
@@ -49,11 +49,12 @@ function InlineText({ children }: { children: string }) {
 
 export function Link(props: LinkProps) {
   const { children, icon: Icon, iconPosition = 'end', inline, underlined, className = '', ...anchor } = props
-  const attributes = anchorAttributes('Link', props, children, anchor)
+  const disabled = useContext(FieldsetDisabled) || props.disabled
+  const attributes = anchorAttributes('Link', props, children, { ...anchor, disabled })
   if (!children.trim()) throw new Error('Link richiede un testo')
   const icon = Icon && <Icon aria-hidden="true" />
   return (
-    <a key={props.disabled ? 'disabled' : 'available'} {...attributes} data-inline={inline || undefined}
+    <a key={disabled ? 'disabled' : 'available'} {...attributes} data-inline={inline || undefined}
       className={['loruni-link', 'scia-anchor', className].filter(Boolean).join(' ')}>
       <SciaContent icon={icon} position={iconPosition} inline={inline}>
         {inline ? <InlineText>{children}</InlineText> : <Scia underlined={underlined}>{children}</Scia>}

@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
+import { useContext, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { Shaker } from './Shaker'
 import { ControlHint } from './ControlHint'
 import { ControlSurface, type ControlContent, type ControlSize, type ControlVariant } from './ControlSurface'
-import { checkControl, type CommandProps } from './control-contract'
+import { checkControl, FieldsetDisabled, type CommandProps } from './control-contract'
 
 export type ButtonVariant = ControlVariant
 export type ButtonSize = ControlSize
@@ -36,11 +36,12 @@ export function ButtonBody({ input, feedback }: {
 }) {
   checkControl('Button', input)
   const {
-    variant = 'primary', size = 'medium', fullWidth, loading, disabled, confirmed,
+    variant = 'primary', size = 'medium', fullWidth, loading, disabled: ownDisabled, confirmed,
     icon, iconPosition = 'start', prefixIcon, suffixIcon, rounded, showLabelWhileLoading,
     children, className, type = 'button',
     onClick, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, 'aria-disabled': unavailable, ...props
   } = input
+  const disabled = useContext(FieldsetDisabled) || ownDisabled
   if ((prefixIcon || suffixIcon) && (icon || input.iconPosition || !children?.trim())) {
     throw Error('Button richiede testo e icone separate da icon e iconPosition')
   }

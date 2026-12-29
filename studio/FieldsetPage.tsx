@@ -40,7 +40,8 @@ export const fieldsetGuide: ComponentGuide = {
   ],
   practices: [
     { label: 'Nome del gruppo', text: <>Usa <code>legend</code> per la domanda comune. Se il contesto è già chiaro, assegna un nome con <code>aria-label</code>. Ogni campo conserva la sua etichetta.</> },
-    { label: 'Disponibilità', text: <>Con <code>disabled</code> i controlli nativi escono dalla sequenza di tabulazione e dai dati del modulo. Se manca una sola opzione, disabilita quella e spiegane il motivo.</> },
+    { label: 'Disponibilità', text: <>Con <code>disabled</code> i controlli nativi escono dalla sequenza di tabulazione e dai dati del modulo. Button, Link e NavigationLink ereditano il blocco. Se manca una sola opzione, disabilita quella e spiegane il motivo.</> },
+    { label: 'Colore', text: <>Per i testi disabilitati usa <code>--link-disabled</code> come in Link. Conserva la spunta, i colori dei pulsanti pieni e la geometria del gruppo. Evita di ridurre l’opacità dell’intera scheda.</> },
     { label: 'Messaggi', text: 'Indica nel gruppo come correggere una combinazione di scelte. Se basta cambiare un solo campo, metti il messaggio accanto a quel campo.' },
     { label: 'Azioni', text: 'Usa il piè di pagina per i comandi che riguardano tutto il gruppo. Se le scelte hanno effetto immediato, puoi ometterlo.' },
   ],

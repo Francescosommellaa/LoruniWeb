@@ -50,6 +50,8 @@ Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src
 
 ### Fieldset
 
+29 dicembre 2026 · Nel gruppo disabilitato anche i Link, i NavigationLink e i Button interni interrompono Scia, Onda e movimento delle icone come con disabled esplicito. Mantieni a riposo la sottolineatura permanente. Lascia i controlli disponibili fuori dal gruppo invariati.
+
 29 dicembre 2026 · La superficie resta ferma. Checkbox gestisce la risposta elastica e Button l’Onda e la conferma. Comunica subito errore e avviso. Il template di Button gestisce ingresso e apertura del codice. Conserva valori e stato dei pannelli durante il cambio di tema e interrompi il movimento alla richiesta di riduzione.
 
 ### Feedback
