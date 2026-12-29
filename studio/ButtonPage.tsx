@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
 import { NavigationLink } from '../src/components/NavigationLink'
-import { DisabledComparison } from './DisabledComparison'
+import { Cursor } from '../src/components/cursor/Cursor'
 import { ComponentsLink } from './ComponentsLink'
 import { pixels } from './token-values'
 import './button-page.css'
@@ -21,6 +21,7 @@ const widths = { auto: 'Automatica', full: 'Completa' }
 const surfaces = { light: 'Chiaro', dark: 'Scuro' }
 
 type State = keyof typeof states
+type Surface = keyof typeof surfaces
 const keys = <T extends string>(options: Record<T, string>) => Object.keys(options) as T[]
 
 function Choice<T extends string>({ label, options, value, change }: {
@@ -79,9 +80,25 @@ function useActivations() {
   return { count, last, example, dismiss, resetCount: () => setCount(0) }
 }
 
-function Playground() {
+function SurfaceChoice({ label, surface, change }: {
+  label: string, surface: Surface, change: (key: Surface) => void
+}) {
   const group = useId()
-  const [surface, setSurface] = useState<keyof typeof surfaces>('light')
+  return (
+    <div role="radiogroup" aria-label={label}>
+      {keys(surfaces).map(key => (
+        <label key={key}>
+          <input type="radio" name={group} value={key} checked={surface === key}
+            onChange={() => change(key)} />
+          {surfaces[key]}
+        </label>
+      ))}
+    </div>
+  )
+}
+
+function Playground() {
+  const [surface, setSurface] = useState<Surface>('light')
   const [variant, setVariant] = useState<ButtonVariant>('primary')
   const [size, setSize] = useState<ButtonSize>('medium')
   const [state, setState] = useState<State>('default')
@@ -105,15 +122,7 @@ function Playground() {
       <div className={'button-preview' + (surface === 'dark' ? ' dark-controls' : '')} data-surface={surface}>
         <div className="button-preview-header">
           <h2>Anteprima</h2>
-          <div role="radiogroup" aria-label="Fondo dell’anteprima">
-            {keys(surfaces).map(key => (
-              <label key={key}>
-                <input type="radio" name={group} value={key} checked={surface === key}
-                  onChange={() => setSurface(key)} />
-                {surfaces[key]}
-              </label>
-            ))}
-          </div>
+          <SurfaceChoice label="Fondo dell’anteprima" surface={surface} change={setSurface} />
         </div>
         {/* A new configuration must not inherit the previous palette or an unfinished gesture. */}
         <Button
@@ -144,6 +153,7 @@ function Playground() {
 }
 
 function Comparison() {
+  const [surface, setSurface] = useState<Surface>('light')
   const { count, last, example } = useActivations()
 
   return (
@@ -160,24 +170,30 @@ function Comparison() {
         ))}
       </div>
       <NavigationLink className="button-size-reference" href="#fondamenti/dimensioni" scia="underlined">Dimensioni dei controlli nei Fondamenti</NavigationLink>
-      <h2>Varianti e stati</h2>
+      <div className="button-preview-header button-matrix-header">
+        <h2 id="button-states-title">Varianti e stati</h2>
+        <SurfaceChoice label="Fondo di varianti e stati" surface={surface} change={setSurface} />
+      </div>
       <p>Confronta Default, Hover, Active, Focus visible e Disabled anche a riposo. Loading mostra lo shaker.</p>
       <output className="button-result">{last ? last + ' · Prove registrate ' + count : 'Prove registrate · 0'}</output>
-      <div className="button-states">
+      <Cursor enabled className="button-states" data-surface={surface} role="group" aria-labelledby="button-states-title">
         {keys(variants).map(variant => (
           <section key={variant} aria-label={variants[variant]}>
             <h3>{variants[variant]}</h3>
             {keys(states).map(state => (
-              <div key={state}>
+              <div key={state} className={surface === 'dark' ? 'dark-controls' : undefined}
+                data-example={state === 'default' ? 'available' : state === 'disabled' ? 'disabled' : undefined}>
                 <span>{states[state]}</span>
-                <Button variant={variant} {...stateProps(state)}
+                {/* Static Active canvases sample the surface ink only on mount. */}
+                <Button key={state === 'active' && (variant === 'outline' || variant === 'ghost') ? surface : state}
+                  variant={variant} icon={<ArrowRight />} iconPosition="end" {...stateProps(state)}
                   aria-label={'Prova ' + variants[variant] + ' ' + states[state]}
                   {...example(variants[variant] + ' · ' + states[state], 'confirm')}>Prova</Button>
               </div>
             ))}
           </section>
         ))}
-      </div>
+      </Cursor>
     </>
   )
 }
@@ -239,12 +255,6 @@ export function ButtonPage() {
       <h1 id="titolo">Button</h1>
       <Playground />
       <Comparison />
-      <DisabledComparison>
-        {({ disabled }) => keys(variants).map(variant =>
-          <Button key={variant} variant={variant} disabled={disabled} icon={<ArrowRight />} iconPosition="end">
-            {variants[variant]}
-          </Button>)}
-      </DisabledComparison>
       <ButtonReference />
     </article>
   )
