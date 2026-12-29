@@ -73,9 +73,14 @@ try {
       const area = route === 'switch'
         ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=disabled]')
         : page.locator(root + '[data-surface=' + theme + '] [data-example=disabled]')
-      const targets = area.locator('label:visible, button:visible, .range-hit, .slider-axis > input')
+      const targets = area.locator(route === 'switch' ? 'label:visible:has(input:disabled)'
+        : 'label:visible, button:visible, .range-hit, .slider-axis > input')
       if (route === 'button') assert.equal(await targets.count(), 4)
-      if (route === 'switch') assert.equal(await targets.count(), 2)
+      if (route === 'switch') {
+        assert.equal(await targets.count(), 3)
+        assert.equal(await targets.getByRole('switch').count(), 2)
+        assert.equal(await targets.getByRole('radio').count(), 1)
+      }
       assert.ok(await targets.count() > 0, route)
       for (const target of await targets.all()) {
         const control = await target.evaluateHandle(el => el.control || el.querySelector('input') || el)

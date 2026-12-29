@@ -43,6 +43,7 @@ async function check(width, height, surface) {
   await form.goto(origin)
   await form.locator('form').waitFor()
   await form.evaluate(() => document.fonts.ready)
+  await page.bringToFront()
   await page.goto('http://127.0.0.1:4393/#componenti/switch')
   await setTheme(page, surface)
   const demo = form.getByRole('region', { name: 'Fondo ' + surface })
@@ -122,7 +123,7 @@ async function check(width, height, surface) {
   assert.ok(!await normal.isChecked())
   const blocked = []
   for (const area of [demo, live]) {
-    const fields = area.locator('input:disabled')
+    const fields = area.getByRole('switch', { disabled: true })
     assert.deepEqual(await fields.evaluateAll(nodes => nodes.map(n => n.checked).sort()), [false, true])
     blocked.push(...await fields.all())
   }
@@ -134,6 +135,27 @@ async function check(width, height, surface) {
     else await node.page().mouse.click(x + w / 2, y + h / 2)
     assert.deepEqual(await appearance(node), state)
     assert.ok(!await node.evaluate(el => el.matches(':focus')))
+  }
+  await form.bringToFront()
+  for (const [name, count] of [['Due bloccate', 2], ['Blocco completo', 3]]) {
+    const group = demo.getByRole('radiogroup', { name })
+    assert.equal(await group.getByRole('radio', { disabled: true }).count(), count)
+    const middle = group.getByRole('radio', { name: 'Centro' })
+    if (count === 2) {
+      await middle.press('ArrowRight')
+      await middle.press('ArrowLeft')
+    }
+    for (const radio of await group.getByRole('radio', { disabled: true }).all()) {
+      await radio.scrollIntoViewIfNeeded()
+      const box = await radio.boundingBox()
+      const x = box.x + box.width / 2
+      const y = box.y + box.height / 2
+      if (touch) await form.touchscreen.tap(x, y)
+      else await form.mouse.click(x, y)
+      assert.ok(await middle.isChecked())
+      assert.ok(!await radio.evaluate(el => el.matches(':focus')))
+      assert.equal(await group.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
+    }
   }
   const options = demo.locator('form input:enabled')
   const managed = options.first()
@@ -150,6 +172,7 @@ async function check(width, height, surface) {
   await finish(demo.locator('form'))
   assert.deepEqual(await values(), [['suoni', 'si']])
   assert.deepEqual(await appearance(managed), [3, 23, 3, 8, 2, true])
+  await page.bringToFront()
   await first.focus()
   await page.keyboard.press('Tab')
   assert.deepEqual(await normal.evaluate(el => {

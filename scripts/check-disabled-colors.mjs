@@ -30,7 +30,7 @@ async function compare(page, route, touch, palette, withIcon = false) {
       ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=available]')
       : (reference ?? pair).locator('[data-example=available]')
     const off = route === 'switch'
-      ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=disabled]')
+      ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=disabled] > .switch-stack')
       : (reference ?? disabled).locator('[data-example=disabled]')
     const controls = off.locator(selector)
     const name = route + ' ' + theme
@@ -180,6 +180,13 @@ async function check(width, height) {
     await setTheme(page, surface)
     const toggle = (group, name) => page.locator('.switch-guide [data-example=' + group + ']')
       .getByRole('switch', { name, exact: true })
+    const partial = page.locator('.switch-guide [data-example=disabled]').getByRole('radiogroup')
+    const blocked = partial.locator('input:disabled + svg')
+    const available = partial.locator('input:enabled:not(:checked) + svg')
+    const muted = await paint(blocked)
+    assert.ok(ratio(muted.ink, muted.fill) >= 4.5, 'Switch · icona bloccata')
+    assert.notDeepEqual(muted.ink, (await paint(available)).ink)
+    assert.deepEqual(muted.fill, (await paint(available)).fill)
     const reference = tracks[surface]
     for (const name of ['Suono di conferma', 'Vibrazione al tocco']) {
       const field = toggle('disabled', name)

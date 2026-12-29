@@ -56,6 +56,27 @@ async function check(width, height) {
     const disabled = blocks.nth(4)
     assert.equal(await disabled.getByRole('switch').count(), 2)
     assert.equal(await disabled.getByRole('switch', { disabled: true }).count(), 2)
+    const partial = disabled.getByRole('radiogroup')
+    assert.equal(await partial.count(), 1)
+    const choices = partial.getByRole('radio')
+    assert.deepEqual(await choices.evaluateAll(nodes => nodes.map(n => [n.disabled, n.checked])),
+      [[false, true], [true, false], [false, false]])
+    await partial.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const blocked = await choices.nth(1).boundingBox()
+    const x = blocked.x + blocked.width / 2
+    const y = blocked.y + blocked.height / 2
+    if (touch) await page.touchscreen.tap(x, y)
+    else await page.mouse.click(x, y)
+    assert.ok(await choices.first().isChecked())
+    assert.equal(await partial.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
+    await choices.first().press('ArrowRight')
+    assert.ok(await choices.last().isChecked())
+    await choices.last().press('ArrowLeft')
+    assert.ok(await choices.first().isChecked())
+    await hit(choices.last())
+    assert.ok(await choices.last().isChecked())
+    await hit(choices.first())
+    assert.ok(await choices.first().isChecked())
     const sizes = blocks.nth(2)
     assert.equal(await sizes.getByRole('switch').count(), 8)
     for (const name of ['Compact', 'Default', 'Touch', 'Large']) {
