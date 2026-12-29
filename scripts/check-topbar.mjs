@@ -54,6 +54,23 @@ try {
       await header.locator('img').evaluate(img => img.decode())
       assert.deepEqual(await header.evaluate(inspect), [], width + ' · ' + theme)
     }
+    const search = header.getByRole('button', { name: 'Cerca', exact: true })
+    const dialog = page.getByRole('dialog', { name: 'Cerca nello Studio' })
+    await search.press('Enter')
+    await dialog.getByRole('searchbox').fill('Button')
+    // Reopen in the same task, before the queued native close event reaches React.
+    const reopened = await dialog.evaluate(async el => {
+      const closed = new Promise(resolve => el.addEventListener('close', resolve, { once: true }))
+      el.close()
+      document.activeElement.click()
+      await closed
+      return el.open
+    })
+    assert.ok(reopened, 'La seconda attivazione di Cerca deve riaprire subito la modale')
+    assert.equal(await dialog.getByRole('searchbox').inputValue(), '')
+    assert.ok(await dialog.getByRole('searchbox').evaluate(el => el === document.activeElement))
+    await page.keyboard.press('Escape')
+    assert.ok(await search.evaluate(el => el === document.activeElement))
     console.log(width, '· Topbar, sezioni centrate, icone e bersagli nei due temi OK')
     await page.close()
   }
