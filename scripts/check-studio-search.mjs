@@ -26,7 +26,10 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 122)
+      assert.equal(await links.count(), 128)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/skeleton"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/skeleton', ...['dimensioni', 'contenuto', 'forme', 'statico',
+          'guida'].map(id => '#componenti/skeleton/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/foglio"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/foglio', ...['dettaglio', 'filtri', 'nota',
           'guida'].map(id => '#componenti/foglio/' + id)])

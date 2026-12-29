@@ -54,7 +54,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 28 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e Action Button. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Banner, Collapse, Misura, Griglia, Separatore, Foglio, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 29 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e Action Button. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Banner, Collapse, Misura, Griglia, Separatore, Foglio, Skeleton, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -81,6 +81,10 @@ In Dimensioni varia il numero di bicchieri da entrambi gli esempi. Le dosi cambi
 In Disabilitato mostra solo sezioni bloccate, senza confronto affiancato. Per la prova del contrasto confronta i titoli con quelli della stessa taglia in Dimensioni. Controlla i due grigi di Link su titolo, icona e freccia. Passaggio, pressione e tocco non devono muovere né aprire una sezione bloccata.
 
 Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-playwright>` sui due fondi a 1440, 390 e 320 px. Controlla modalità singola e multipla, dimensioni, disabilitazione, focus, inversioni e movimento ridotto. Modifica la guarnizione, apri la tabella e richiudi la scheda. Alla riapertura verifica il campo e la tabella. Prova la copia da tastiera e il messaggio in caso di rifiuto. Per il catalogo esegui anche `check-entry-states.mjs`, `check-system-consistency.mjs`, `check-studio-search.mjs` e `check-component-pages.mjs` con lo stesso percorso.
+
+## Skeleton
+
+29 dicembre 2026 · In `#componenti/skeleton` dopo Foglio, prova «In caricamento» nelle quattro demo del template di Button. Le misure fisse riuniscono larghezza, altezza e contenuto in arrivo di [Geist Skeleton](https://vercel.com/geist/skeleton). Le capsule seguono il testo, i gradienti mostrano i tre profili e l’elenco resta statico. L’estensione di un pixel per il bordo dei pulsanti non serve sulle sagome prive di bordo. Cerca include la pagina, i quattro esempi e Buone pratiche. Dopo la build esegui `node scripts/check-skeleton.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px nei due temi per ingombri, focus, movimento ridotto e codice copiabile.
 
 ## Foglio
 

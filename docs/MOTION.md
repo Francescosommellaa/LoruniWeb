@@ -82,6 +82,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · Usa il ritmo condiviso di 210 ms con `ease-in-out` per ingresso, uscita e intensità della luce. Il centro segue il puntatore sulla superficie. In uscita conserva l’ultima posizione e sfuma la luce. Testo, icona e comandi restano fermi. La chiusura esclude subito i controlli, dissolve il contenuto e libera lo spazio senza deformarlo. Una riapertura inverte il gesto in corso. In movimento ridotto rimuovi la luce e applica subito la visibilità finale, anche durante il gesto.
 
+### Skeleton
+
+29 dicembre 2026 · All’inizio dell’attesa un riflesso attraversa una sola volta la sagoma da sinistra a destra in 1260 ms, sei intervalli da 210 ms con una sola curva `ease-in-out`. Solo CSS muove la trasformazione dello pseudo-elemento. Il contenuto compare subito, anche a metà corsa. Una nuova attesa riparte dal bordo. Con `animated={false}`, movimento ridotto o colori forzati resta il profilo fermo. Il ripristino della preferenza non riavvia il passaggio.
+
 ### Foglio
 
 29 dicembre 2026 · La superficie scorre dal bordo scelto in 270 ms e rientra in 180 ms, con lo stesso ease-in-out di Sospesa. Solo il CSS del dialogo controlla la trasformazione. Inverti dalla posizione visibile e restituisci subito il focus alla chiusura. In movimento ridotto e colori forzati passa allo stato finale senza replay.

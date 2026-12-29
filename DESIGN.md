@@ -98,6 +98,10 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
+## Skeleton
+
+29 dicembre 2026 · Riserva lo spazio di un contenuto asincrono solo se ne conosci la struttura. Usa `width` e `height` per dati ancora assenti, oppure `loading` per conservare la misura di un contenuto già montato. Il fondo usa il tratto dei Materiali. `rounded` segue Radius M, `pill` Full e `squared` None. Le sagome sono decorative e inerti. Lascia i comandi all’esterno, segnala l’attesa sul gruppo e sostituisci le sagome anche in caso di errore o risultato vuoto. Per azioni già avviate resta valido lo shaker di Button.
+
 ## Foglio
 
 29 dicembre 2026 · Per mantenere un riferimento visibile accanto alla pagina, usa Foglio con un titolo e un pulsante di apertura. Materiale Modal con Spacing 12 dal bordo, a destra per impostazione iniziale. La variante `edge` aderisce al bordo con angoli retti. Il clic esterno mantiene aperto il foglio. Chiudi con Action Button o Esc e torna al comando iniziale. Sotto 48 rem il dialogo diventa modale per evitare il focus dietro la superficie. Per i contenuti nel flusso preferisci Collapse. Escludi conferme distruttive.
