@@ -27,7 +27,8 @@ try {
     const entries = page.locator('main a[href^="#componenti/"]')
     await entries.first().waitFor()
     const routes = await entries.evaluateAll(nodes => nodes.map(a => a.hash))
-    assert.equal(routes.length, 26)
+    assert.equal(routes.length, 27)
+    assert.ok(routes.includes('#componenti/separatore'))
     assert.ok(routes.includes('#componenti/griglia'))
     assert.ok(routes.includes('#componenti/misura'))
     assert.ok(routes.includes('#componenti/feedback'))
@@ -40,6 +41,9 @@ try {
         await Promise.all(document.querySelector('main article').getAnimations().map(a => a.finished))
       })
       const links = page.locator('main article a[href]:not(.components-link):visible')
+      if (route === '#componenti/separatore') {
+        assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.hash)), ['#cocktail', '#analcolici'])
+      }
       if (await links.count()) covered.push(route)
       for (const link of await links.all()) {
         await simulate(link, a => touch ? a.tap() : a.click())
@@ -54,9 +58,9 @@ try {
       assert.equal(page.url(), base + route)
       assert.deepEqual(errors, [])
     }
-    assert.deepEqual(covered, ['link', 'navigation-link', 'breadcrumbs', 'banner', 'cursor'].map(s => '#componenti/' + s))
+    assert.deepEqual(covered, ['link', 'navigation-link', 'breadcrumbs', 'banner', 'separatore', 'cursor'].map(s => '#componenti/' + s))
     await page.close()
-    console.log(width, '26 schede, attivazioni locali senza navigazione o richieste esterne OK')
+    console.log(width, '27 schede, attivazioni locali senza navigazione o richieste esterne OK')
   }
 } finally {
   await browser.close()
