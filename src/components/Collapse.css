@@ -1,3 +1,5 @@
+@import '../styles/link-colors.css';
+
 .loruni-collapse {
   --collapse-inset: 0;
   --collapse-space: var(--dimensions-spacing-24);
@@ -53,7 +55,7 @@
 .collapse-trigger > svg { flex: none; width: var(--collapse-icon); height: var(--collapse-icon); }
 .collapse-trigger[aria-expanded="true"] > .floating-chevron { transform: rotate(90deg); }
 .collapse-trigger[data-control-height="compact"][aria-expanded="true"] > .floating-chevron { transform: rotate(180deg); }
-.collapse-trigger:disabled { cursor: not-allowed; color: var(--disabled-label); }
+.collapse-trigger:disabled { cursor: not-allowed; color: var(--link-disabled); }
 @media (any-pointer: coarse) {
   .collapse-trigger[data-control-height="compact"] {
     --collapse-height: var(--dimensions-control-height-touch);

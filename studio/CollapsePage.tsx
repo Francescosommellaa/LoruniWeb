@@ -49,7 +49,7 @@ export const collapseGuide: ComponentGuide = {
     },
     {
       id: 'disabled', title: 'Disabilitato',
-      description: 'Nel primo gruppo è indisponibile solo il turno. Nel secondo sono bloccate entrambe le sezioni.',
+      description: 'Confronta Orari nelle due condizioni. Nei gruppi compatti è bloccato prima il solo turno, poi anche la sala.',
       ...sample(<Disabled />, disabledCode),
     },
     {
