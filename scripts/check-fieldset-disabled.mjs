@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer, preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
 import { assertDisabledAction, paint, ratio } from './disabled-contrast.mjs'
+import { checkGrayText } from './disabled-reference.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const url = process.argv[3] || 'http://127.0.0.1:4667/'
@@ -14,9 +15,10 @@ const server = process.argv[3] ? null : await preview({
 const browser = await chromium.launch({ channel: 'chrome' })
 const failures = []
 
-async function check(width, height) {
-  const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 700,
-    reducedMotion: width === 320 ? 'reduce' : 'no-preference' })
+async function check(width, height, renderNote) {
+  const options = { viewport: { width, height }, hasTouch: width < 700,
+    reducedMotion: width === 320 ? 'reduce' : 'no-preference' }
+  const page = await browser.newPage(options)
   page.on('pageerror', error => failures.push(error.message))
   await page.goto(url + '#componenti/fieldset')
   const groups = page.locator('.fieldset-guide .example-row fieldset')
@@ -24,6 +26,8 @@ async function check(width, height) {
   const off = groups.nth(1)
   const partial = groups.nth(2)
   await off.waitFor()
+  const lab = await browser.newPage(options)
+  const styles = await page.evaluate(() => Array.from(document.styleSheets, s => s.href).filter(Boolean))
   const shape = el => [el.innerText, el.offsetWidth, el.offsetHeight,
     ...Array.from(el.querySelectorAll('input'), n => [n.name, n.checked, n.offsetWidth, n.offsetHeight])]
   for (const theme of ['light', 'dark']) {
@@ -34,11 +38,24 @@ async function check(width, height) {
       const actual = (await paint(item)).ink
       if (String(actual) !== String(target)) failures.push([width, theme, name, actual])
     }
-    for (const selector of ['legend', '.fieldset-description', '.fieldset-note', '.field-label']) {
+    for (const group of [on, off]) assert.equal(await group.locator('.fieldset-note').count(), 0)
+    for (const selector of ['legend', '.fieldset-description', '.field-label']) {
       const labels = off.locator(selector)
       assert.equal(await labels.count(), selector === '.field-label' ? 2 : 1)
       for (const label of await labels.all()) await ink(label, selector)
     }
+    // The public save examples have no side note. Exercise the optional slot in isolation.
+    await lab.setContent('<!doctype html><html data-surface="' + theme + '"><body>' + renderNote(theme) + '</body></html>')
+    for (const url of styles) await lab.addStyleTag({ url })
+    await lab.evaluate(() => document.fonts.ready)
+    const note = lab.locator('fieldset:disabled .fieldset-note')
+    assert.equal(await note.count(), 1)
+    assert.equal(await note.innerText(), 'Solo in questa anteprima.')
+    assert.ok(await note.evaluate(n => n.checkVisibility({ opacityProperty: true, visibilityProperty: true })))
+    await ink(note, 'nota')
+    await lab.emulateMedia({ forcedColors: 'active' })
+    await checkGrayText(note)
+    await lab.emulateMedia({ forcedColors: 'none' })
     for (const selector of ['.field-label', '.field-hint']) await ink(partial.locator(selector).last(), 'parziale ' + selector)
     const available = (await paint(on.locator('legend'))).ink
     assert.ok(ratio(available, target) >= 3)
@@ -51,6 +68,7 @@ async function check(width, height) {
     }
     console.log(width, theme, 'legenda', (await paint(off.locator('legend'))).ink, 'atteso', target)
   }
+  await lab.close()
   await page.emulateMedia({ forcedColors: 'active' })
   const forced = await off.evaluate(el => {
     const sample = document.createElement('span')
@@ -91,14 +109,18 @@ async function nestedControls() {
     assert.match(active, /href="#note"/)
     assert.match(active, /href="#menu"/)
     assert.match(active, /button-wave/)
+    return surface => renderToStaticMarkup(element(Fieldset, {
+      legend: 'Carta dei cocktail', surface, disabled: true, note: 'Solo in questa anteprima.',
+      actions: element(Button, { variant: 'primary' }, 'Salva'),
+    }))
   } finally {
     await vite.close()
   }
 }
 
 try {
-  for (const size of [[1440, 960], [390, 844], [320, 740]]) await check(...size)
-  if (server) await nestedControls()
+  const renderNote = await nestedControls()
+  for (const size of [[1440, 960], [390, 844], [320, 740]]) await check(...size, renderNote)
   assert.deepEqual(failures, [])
 } finally {
   await browser.close()
