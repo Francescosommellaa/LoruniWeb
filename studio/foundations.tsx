@@ -7,6 +7,7 @@ import { Link } from '../src/components/Link'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
 import { pixels, value } from './token-values'
+import { Code } from './Code'
 import '../src/styles/materials.css'
 
 // Keep the order and names of the shared stylesheet. Resolve aliases only for the displayed values.
@@ -18,12 +19,24 @@ const group = (prefix: string) => names.filter(name => name.startsWith('--' + pr
 const css = (name: string) => 'var(' + name + ')'
 const label = (name: string, prefix: string) => name.slice(prefix.length + 3).replaceAll('-', ' ')
 
+function cssBlock(properties: string[]) {
+  const declarations = properties.map(name => {
+    const raw = tokens!.getPropertyValue(name).trim()
+    const formatted = name.startsWith('--gradient-')
+      ? raw.replace('(', '(\n    ').replaceAll(', ', ',\n    ').replace(/\)$/, '\n  )')
+      : raw
+    return '  ' + name + ': ' + formatted + ';'
+  })
+  return [':root {', ...declarations, '}'].join('\n')
+}
+
 function Swatches({ prefix, title }: { prefix: string, title: string }) {
+  const colors = group(prefix)
   return (
     <section>
       <h2>{title}</h2>
       <div className="swatches">
-        {group(prefix).map(name => (
+        {colors.map(name => (
           <div key={name}>
             <div className="chip" style={{ backgroundColor: css(name) }} />
             <strong>{label(name, prefix)}</strong>
@@ -33,12 +46,7 @@ function Swatches({ prefix, title }: { prefix: string, title: string }) {
       </div>
       <details>
         <summary>Variabili CSS</summary>
-        {group(prefix).map(name => (
-          <div className="variable" key={name}>
-            <code>{name}</code>
-            <code>{tokens?.getPropertyValue(name)}</code>
-          </div>
-        ))}
+        <Code language="css" title={title} code={cssBlock(colors)} />
       </details>
     </section>
   )
@@ -92,15 +100,20 @@ export function Typography() {
   )
 }
 
+const gradientTitle = (name: string) => label(name, 'gradient-gradients').replace('linear', 'Lineare').replace('radial', 'Radiale')
+
 export function Gradients() {
   return (
     <>
       {group('gradient-gradients').map(name => (
         <section key={name}>
-          <h2>{label(name, 'gradient-gradients').replace('linear', 'Lineare').replace('radial', 'Radiale')}</h2>
+          <h2>{gradientTitle(name)}</h2>
           <div className="gradient" style={{backgroundImage: css(name)}} />
           <code>{name}</code>
-          <details><summary>Composizione CSS</summary><code>{value(name)}</code></details>
+          <details>
+            <summary>Composizione CSS</summary>
+            <Code language="css" title={gradientTitle(name)} code={cssBlock([name])} />
+          </details>
         </section>
       ))}
     </>

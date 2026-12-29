@@ -30,7 +30,27 @@ function highlight(source: string) {
   return parts
 }
 
-export function Code({ title, code }: { title: string, code: string }) {
+function highlightCss(source: string) {
+  const tokens = /(:root|--[\w-]+|#[\da-f]+|[\d.]+(?:deg|%)?|[\w-]+(?=\())/gi
+  return source.split(/(  --[\w-]+:[^;]+;)/g).map((block, i) => {
+    const parts = block.split(tokens)
+    const content = parts.map((part, index) => {
+      if (index % 2 === 0) return part
+      let kind = 'function'
+      if (part === ':root') kind = 'keyword'
+      else if (part.startsWith('--')) kind = parts[index + 1].startsWith(':') ? 'prop' : 'tag'
+      else if (part.startsWith('#')) kind = 'string'
+      else if (/^\d/.test(part)) kind = 'value'
+      return <span key={index} data-syntax={kind}>{part}</span>
+    })
+    return i % 2 ? <span key={i} className="variable">{content}</span> : content
+  })
+}
+
+type CodeProps = { title: string, code: string, language?: 'tsx' | 'css' }
+
+export function Code({ title, code, language = 'tsx' }: CodeProps) {
+  const file = language === 'css' ? 'design-system.css' : 'src/Esempio.tsx'
   const [result, setResult] = useState<'copied' | 'manual'>()
   useEffect(() => {
     if (!result) return
@@ -53,13 +73,13 @@ export function Code({ title, code }: { title: string, code: string }) {
         {result === 'manual' ? 'Copia manualmente il codice qui sotto.' : result === 'copied' ? 'Codice copiato' : ''}
       </div>
       <div className="code-actions">
-        <span>src/Esempio.tsx</span>
+        <span>{file}</span>
         <Button size="small" variant="outline" icon={<Copy />} iconPosition="only"
           confirmed={result === 'copied'} onClick={copy} aria-label={'Copia codice · ' + title} />
       </div>
       <span className="code-lines" aria-hidden="true">{code.split('\n').map((_, i) => i + 1).join('\n')}</span>
-      <pre className="brace" tabIndex={0} role="region" aria-label={'src/Esempio.tsx · ' + title}>
-        <code data-language="tsx">{highlight(code)}</code>
+      <pre className="brace" tabIndex={0} role="region" aria-label={file + ' · ' + title}>
+        <code data-language={language}>{language === 'css' ? highlightCss(code) : highlight(code)}</code>
       </pre>
     </div>
   )
