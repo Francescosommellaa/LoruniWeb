@@ -12,12 +12,12 @@ export const buttonGuide: ComponentGuide = {
   examples: [
     {
       id: 'dimensioni', title: 'Dimensioni',
-      description: 'Medium è la misura predefinita.',
+      description: 'La misura media è quella predefinita.',
       demo: preview(<Sizes />),
       code: snippet(keys(sizes).map(size => `<Button size="${size}">Continua</Button>`)),
     },
     {
-      id: 'varianti', title: 'Varianti e dimensioni',
+      id: 'varianti', title: 'Varianti',
       demo: preview(<Types />),
       description: 'Premi un pulsante per provare la conferma. Usa Tab per vedere il focus.',
       code: variantsCode,
@@ -27,29 +27,29 @@ export const buttonGuide: ComponentGuide = {
       description: 'Indica l’azione con aria-label.',
       demo: preview(<Icons />),
       code: snippet(shapes.flatMap(shape => keys(sizes).map(size =>
-        `<Button size="${size}"${shape === 'Rounded' ? ' rounded' : ''} icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />`))),
+        `<Button size="${size}"${shape === 'Arrotondato' ? ' rounded' : ''} icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />`))),
     },
     {
-      id: 'icone', title: 'Prefix e Suffix',
+      id: 'icone', title: 'Prefisso e suffisso',
       demo: preview(<PrefixSuffix />),
       code: snippet([
-        '<Button prefixIcon={<ArrowLeft />}>Indietro</Button>',
-        '<Button suffixIcon={<ArrowRight />}>Continua</Button>',
+        ...keys(sizes).map(size => `<Button size="${size}" prefixIcon={<ArrowLeft />}>Indietro</Button>`),
+        ...keys(sizes).map(size => `<Button size="${size}" suffixIcon={<ArrowRight />}>Continua</Button>`),
       ]),
     },
     {
-      id: 'rounded', title: 'Rounded',
+      id: 'rounded', title: 'Angoli arrotondati',
       demo: preview(<Rounded />),
       code: snippet(keys(sizes).map(size =>
         `<Button rounded variant="outline" size="${size}">Continua</Button>`)),
     },
     {
-      id: 'disabled', title: 'Disabled',
+      id: 'disabled', title: 'Disabilitato',
       demo: preview(<Disabled />),
       code: disabledCode,
     },
     {
-      id: 'loading', title: 'Loading',
+      id: 'loading', title: 'Caricamento',
       demo: preview(<Loading />),
       code: loadingCode,
     },

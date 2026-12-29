@@ -259,6 +259,10 @@
     translate: var(--icon-shift, 0px) 0;
     transition: translate var(--icon-motion);
   }
+  .loruni-button[data-prefix-icon]:is(:not(:disabled, [aria-disabled]), [data-confirmed]) .button-glyph:first-child {
+    translate: calc(-1 * var(--icon-shift, 0px)) 0;
+    transition: translate var(--icon-motion);
+  }
   .control-surface[data-confirmed] > svg {
     animation: button-settle 320ms ease-in-out;
   }

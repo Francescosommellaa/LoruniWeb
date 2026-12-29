@@ -20,7 +20,7 @@ export type ComponentGuide = {
 export type ComponentPage = { href: string, title: string, warm?: string } &
   ({ guide: ComponentGuide } | { page: ComponentType })
 
-export const practices = { id: 'guida', title: 'Best practices' }
+export const practices = { id: 'guida', title: 'Buone pratiche' }
 
 export function guideSections(current: ComponentPage) {
   if (!('guide' in current)) return []

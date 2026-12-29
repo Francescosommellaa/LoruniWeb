@@ -1,8 +1,8 @@
 export const variants = {
-  primary: 'Primary', secondary: 'Secondary', outline: 'Outline', ghost: 'Ghost',
+  primary: 'Principale', secondary: 'Secondario', outline: 'Con bordo', ghost: 'Senza sfondo',
 }
-export const sizes = { small: 'Small', medium: 'Medium', large: 'Large' }
-export const shapes = ['Standard', 'Rounded'] as const
+export const sizes = { small: 'Piccolo', medium: 'Medio', large: 'Grande' }
+export const shapes = ['Standard', 'Arrotondato'] as const
 
 export const keys = <T extends string>(options: Record<T, string>) => Object.keys(options) as T[]
 
@@ -27,18 +27,13 @@ export function snippet(lines: string[]) {
   ].join('\n')
 }
 
-export const disabledCode = `import { ArrowRight } from 'lucide-react'
-${buttonImport}
+export const disabledCode = `${buttonImport}
 
 export function Esempio() {
-  const sizes = ['small', 'medium', 'large'] as const
-  const variants = ['primary', 'secondary', 'outline', 'ghost'] as const
   return (
     <>
-      {sizes.map(size => <Button key={size} size={size} disabled>Continua</Button>)}
-      {variants.map(variant => (
-        <Button key={variant} variant={variant} disabled suffixIcon={<ArrowRight />}>Continua</Button>
-      ))}
+${keys(variants).map(variant =>
+  `      <Button variant="${variant}" disabled aria-label="Continua · ${variants[variant]}">Continua</Button>`).join('\n')}
     </>
   )
 }`
@@ -47,17 +42,16 @@ export const loadingCode = `import { ArrowRight } from 'lucide-react'
 ${buttonImport}
 
 export function Esempio() {
-  const variants = ['primary', 'secondary', 'outline', 'ghost'] as const
   const sizes = ['small', 'medium', 'large'] as const
   return (
     <>
       {sizes.map(size => (
-        <Button key={size} size={size} variant="secondary" loading showLabelWhileLoading>
+        <Button key={size} size={size} variant="primary" loading showLabelWhileLoading>
           Continua
         </Button>
       ))}
-      {variants.map(variant => (
-        <Button key={variant} variant={variant} loading icon={<ArrowRight />}
+      {sizes.map(size => (
+        <Button key={size} size={size} variant="primary" loading icon={<ArrowRight />}
           iconPosition="only" aria-label="Continua" />
       ))}
     </>

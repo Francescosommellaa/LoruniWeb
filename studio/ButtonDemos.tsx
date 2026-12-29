@@ -87,7 +87,7 @@ export function Icons() {
       {shapes.map(shape => (
         <div key={shape} role="group" aria-label={shape}>
           {keys(sizes).map(size => (
-            <Button key={size} size={size} rounded={shape === 'Rounded'}
+            <Button key={size} size={size} rounded={shape === 'Arrotondato'}
               icon={<ArrowRight />} iconPosition="only" aria-label="Continua"
               {...example(shape + ' · ' + sizes[size])} />
           ))}
@@ -101,9 +101,19 @@ export function Icons() {
 export function PrefixSuffix() {
   const { example, status } = useExamples()
   return (
-    <div className="example-row button-prefix-suffix">
-      <Button prefixIcon={<ArrowLeft />} {...example('Icona iniziale')}>Indietro</Button>
-      <Button suffixIcon={<ArrowRight />} {...example('Icona finale')}>Continua</Button>
+    <div className="button-prefix-suffix">
+      <div role="group" aria-label="Prefisso">
+        {keys(sizes).map(size => (
+          <Button key={size} size={size} prefixIcon={<ArrowLeft />}
+            {...example('Prefisso · ' + sizes[size])}>Indietro</Button>
+        ))}
+      </div>
+      <div role="group" aria-label="Suffisso">
+        {keys(sizes).map(size => (
+          <Button key={size} size={size} suffixIcon={<ArrowRight />}
+            {...example('Suffisso · ' + sizes[size])}>Continua</Button>
+        ))}
+      </div>
       {status}
     </div>
   )
@@ -136,22 +146,11 @@ export function Disabled() {
   const surface = useSurface()
   return (
     <div className="button-disabled" data-surface={surface}>
-      <div className="button-disabled-sizes">
-        {keys(sizes).map(size => (
-          <div key={size}>
-            <span>{sizes[size]}</span>
-            <Button size={size} disabled>Continua</Button>
-          </div>
-        ))}
-      </div>
-      <div className="button-disabled-variants">
-        {keys(variants).map(variant => (
-          <div key={variant} data-example="disabled">
-            <span>{variants[variant]}</span>
-            <Button variant={variant} disabled suffixIcon={<ArrowRight />}>Continua</Button>
-          </div>
-        ))}
-      </div>
+      {keys(variants).map(variant => (
+        <div key={variant} data-example="disabled">
+          <Button variant={variant} disabled aria-label={'Continua · ' + variants[variant]}>Continua</Button>
+        </div>
+      ))}
     </div>
   )
 }
@@ -163,16 +162,16 @@ export function Loading() {
         <h3>Con testo</h3>
         <div className="button-loading-text">
           {keys(sizes).map(size => (
-            <Button key={size} showLabelWhileLoading variant="secondary" size={size} loading>Continua</Button>
+            <Button key={size} showLabelWhileLoading variant="primary" size={size} loading>Continua</Button>
           ))}
         </div>
       </div>
       <div>
         <h3>Solo icona</h3>
         <div className="button-loading-icon">
-          {keys(variants).map(variant => (
-            <Button key={variant} variant={variant} loading icon={<ArrowRight />} iconPosition="only"
-              aria-label={'Continua · ' + variants[variant]} />
+          {keys(sizes).map(size => (
+            <Button key={size} size={size} variant="primary" loading icon={<ArrowRight />} iconPosition="only"
+              aria-label={'Continua · ' + sizes[size]} />
           ))}
         </div>
       </div>

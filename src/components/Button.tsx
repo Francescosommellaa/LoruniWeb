@@ -84,6 +84,7 @@ export function Button(input: ButtonProps) {
       className={['loruni-button', 'control-surface', className].filter(Boolean).join(' ')}
       data-variant={variant}
       data-size={size}
+      data-prefix-icon={prefixIcon && !withLabel ? true : undefined}
       data-rounded={rounded || undefined}
       data-loading-label={showLabelWhileLoading || undefined}
       data-full={fullWidth || undefined}
