@@ -2,7 +2,7 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { TriangleAlert } from 'lucide-react'
 import { Button } from './Button'
-import { TextInput } from './TextInput'
+import { DestructiveConfirmationInput } from './DestructiveConfirmationInput'
 import '../styles/materials.css'
 import './DestructiveActionModal.css'
 
@@ -69,17 +69,9 @@ export function DestructiveActionModal({
             <h2 id={id + '-title'}>{title}</h2>
             <p id={id + '-description'}>{description}</p>
           </div>
-          <div translate="no" className="notranslate">
-            <TextInput ref={field} surface={surface} label={'Per confermare, scrivi «' + verificationPhrase + '»'}
-              value={entry?.value ?? ''}
-              onChange={event => setEntry({ title, phrase: verificationPhrase, value: event.currentTarget.value })}
-              readOnly={loading} autoComplete="off" autoCapitalize="none" autoCorrect="off"
-              spellCheck={false} lang="zxx" dir="ltr"
-              onKeyDown={event => {
-                if (event.key === 'Enter' && (event.repeat || event.nativeEvent.isComposing)) event.preventDefault()
-              }}
-              validation={error ? { state: 'error', message: error } : undefined} />
-          </div>
+          <DestructiveConfirmationInput ref={field} surface={surface} verificationPhrase={verificationPhrase}
+            value={entry?.value ?? ''} readOnly={loading} error={error}
+            onChange={event => setEntry({ title, phrase: verificationPhrase, value: event.currentTarget.value })} />
           <div className="destructive-actions">
             <Button variant="secondary" disabled={loading} onClick={dismiss}>{cancelLabel}</Button>
             <Button type="submit" disabled={!matches && !loading} loading={loading}>{title}</Button>

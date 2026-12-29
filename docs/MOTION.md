@@ -144,6 +144,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitrasparente del bordo dei Materiali solo lungo le scie, senza scurire o schiarire tutta la sagoma. Conserva la densità originale del cambio tema.
 
+### Destructive Confirmation Input
+
+29 dicembre 2026 · Mantieni il focus di Text Input con Impulso Soft e la selezione con Nebbia. Il confronto aggiorna subito il comando. L’errore noto conserva la propria altezza alla correzione. Nella demo Button gestisce l’Onda. La modale conserva ingresso e ritorno. Il campo non aggiunge animazioni e rispetta la riduzione del movimento anche durante la modifica.
+
 ### Destructive Action Modal
 
 29 dicembre 2026 · La modale sale di Spacing 12 mentre appare. Usa il ritmo di Sospesa e Foglio, 270 ms in ingresso e 180 ms al ritorno con `ease-in-out`. Il fondo sfuma nello stesso intervallo. Inverti dalla posizione visibile e lascia al dialogo nativo il focus immediato. Text Input conserva Impulso Soft. Button gestisce Onda, Disabled e Shaker durante l’attesa. Movimento ridotto e colori forzati arrestano la transizione anche sullo sfondo, senza replay.
