@@ -11,6 +11,7 @@ type Example = {
 export type Practice = { label: string, text: ReactNode }
 
 export type ComponentGuide = {
+  codeDisclosure?: 'collapse'
   description: string
   examples: [Example, ...Example[]]
   practices: [Practice, ...Practice[]]

@@ -186,6 +186,17 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 - Il 28 dicembre 2026 il titolare ha confermato il blocco del singolo comando mentre mostra la spunta. Conserva nome e focus. Riattiva il comando quando termina la conferma, che nello Studio dura 900 ms. I comandi senza conferma restano ripetibili.
 - In Loading il titolare ha scelto uno shaker da cocktail. Occupa lo stesso spazio dell’icona della taglia corrente e usa il colore del testo. Resta decorativo e il pulsante conserva il proprio nome.
 
+## Collapse
+
+29 dicembre 2026 · [Collapse](src/components/Collapse.tsx) apre dettagli nel flusso della pagina. Usa un solo `CollapseItem` oppure più sezioni con valori univoci e stabili. Lascia fuori dal pannello le informazioni indispensabili.
+
+- `mode="default"` accetta una stringa oppure `null` per chiudere tutto. `mode="multiple"` accetta un elenco di stringhe, anche vuoto. Senza valore iniziale tutte le sezioni sono chiuse. Usa `defaultValue` per inizializzare lo stato locale, oppure `value` e `onValueChange` per controllarlo dall’esterno.
+- `size="medium"` usa Default e Spacing 16. `small` usa Compact e Spacing 8. Su puntatore grossolano entrambi i titoli raggiungono il minimo Touch. La taglia riguarda il titolo e le spaziature, i componenti figli conservano la propria geometria.
+- `title` è testo e `icon` un’icona Lucide decorativa. Tutta la riga è un pulsante nativo con Impulso Soft, `aria-expanded` e `aria-controls`. Invio e Spazio alternano lo stato. `disabled` sul gruppo o sulla sezione disabilita i rispettivi titoli. Non inserire azioni nel pulsante.
+- Inserisci il contenuto in `children`. Ogni Collapse annidato gestisce il proprio stato. Il pannello chiuso rimane montato e inerte. La chiusura conserva i valori dei campi, che continuano a far parte dell’eventuale modulo. Se il focus è nel pannello alla chiusura, torna al titolo disponibile.
+
+Vedi [movimento](docs/MOTION.md#collapse) e [prove nello Studio](docs/STUDIO.md#collapse).
+
 ## Field e Text Input
 
 Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
