@@ -33,12 +33,14 @@ async function check(width, height) {
   const touch = width < 700
   const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
   page.setDefaultTimeout(5000)
+  await page.clock.install()
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.on('request', r => { if (new URL(r.url()).origin !== new URL(base).origin) errors.push(r.url()) })
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: {
     async writeText(text) {
+      window.copyAttempts = (window.copyAttempts ?? 0) + 1
       if (window.deny) throw Error('denied')
       window.copied = text
     },
@@ -122,16 +124,30 @@ async function check(width, height) {
       await expectCode(trigger, true)
       const code = await block.locator('pre code').innerText()
       assert.match(code, /<Avatar\b/)
-      await block.getByRole('button', { name: /^Copia codice/ }).press('Enter')
+      const copy = block.getByRole('button', { name: /^Copia codice/ })
+      await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)))
+      await copy.press('Enter')
       assert.equal(await page.evaluate(() => window.copied), code)
+      const attempts = await page.evaluate(() => window.copyAttempts)
+      assert.equal(await copy.getAttribute('aria-disabled'), 'true')
+      await page.clock.runFor(899)
+      assert.equal(await copy.getAttribute('aria-disabled'), 'true')
+      await copy.press('Enter')
+      assert.equal(await page.evaluate(() => window.copyAttempts), attempts)
+      await page.clock.runFor(1)
+      await copy.and(page.locator(':not([aria-disabled="true"]):not([data-confirmed])')).waitFor()
+      assert.ok(await copy.isEnabled())
+      await page.clock.resume()
       if (width === 1440 && theme === 'light') compile(code)
       await trigger.press('Space')
       await expectCode(trigger, false)
     }
   }
-  await page.evaluate(() => { window.deny = true })
   await codeToggle(blocks.first()).press('Enter')
-  await blocks.first().getByRole('button', { name: /^Copia codice/ }).press('Enter')
+  const copy = blocks.first().getByRole('button', { name: /^Copia codice/ })
+  assert.ok(await copy.isEnabled())
+  await page.evaluate(() => { window.deny = true })
+  await copy.press('Enter')
   await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
   // A local file with invalid image data must leave the initials readable.
   const source = await photo.evaluate(el => el.src)
