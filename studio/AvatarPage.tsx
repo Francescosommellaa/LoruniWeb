@@ -4,7 +4,7 @@ import { Esempio as Foto } from './avatar/Foto'
 import fotoCode from './avatar/Foto.tsx?raw'
 import { Esempio as Iniziali } from './avatar/Iniziali'
 import inizialiCode from './avatar/Iniziali.tsx?raw'
-import ciliegia from './scroller/scroller-ciliegia.webp'
+import ritratto from './avatar/avatar-elena.webp'
 
 const snippet = (source: string) => source.replaceAll('../../src/components/', './components/').trim()
 
@@ -14,7 +14,7 @@ export const avatarGuide: ComponentGuide = {
     {
       id: 'foto', title: 'Foto',
       description: 'Nascondi la foto per vedere le iniziali al suo posto.',
-      demo: <Cursor enabled buttonStates><div className="example-row"><Foto foto={ciliegia} /></div></Cursor>,
+      demo: <Cursor enabled buttonStates><div className="example-row"><Foto foto={ritratto} /></div></Cursor>,
       code: snippet(fotoCode),
     },
     {
