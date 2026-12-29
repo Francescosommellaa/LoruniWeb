@@ -4,14 +4,14 @@ import { TextInput } from '../../src/components/TextInput'
 
 export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   return (
-    <Collapse size="small" defaultValue="scheda">
+    <Collapse defaultValue="scheda">
       <CollapseItem value="scheda" title="Scheda della bevanda">
         <div className="recipe-card">
           <Brand variant="icon" tone={surface === 'dark' ? 'paper' : 'ink'} />
           <form onSubmit={event => event.preventDefault()}>
             <TextInput label="Guarnizione" surface={surface} defaultValue="Menta" />
           </form>
-          <Collapse>
+          <Collapse size="small">
             <CollapseItem value="ricetta" title="Quantità per bicchiere">
               <table>
                 <thead><tr><th>Ingrediente</th><th>Dose</th></tr></thead>

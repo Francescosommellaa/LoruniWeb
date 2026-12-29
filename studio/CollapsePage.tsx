@@ -39,17 +39,17 @@ export const collapseGuide: ComponentGuide = {
     },
     {
       id: 'dimensioni', title: 'Dimensioni',
-      description: 'Cambia il numero di dosi. Il pulsante mantiene la stessa misura in entrambe le sezioni.',
+      description: 'Cambia le dosi per uno, due, tre o quattro bicchieri. La ricetta si aggiorna in entrambe le taglie.',
       ...sample(<Sizes />, sizesCode),
     },
     {
-      id: 'stati', title: 'Stati e controllo esterno',
-      description: 'Passa sul titolo, tieni premuto e rilascia. Inverti il movimento durante l’apertura o la chiusura. Prova anche Tab, Invio e Spazio.',
-      ...sample(<Controlled />, controlledCode),
+      id: 'stati', title: 'Controllo esterno',
+      description: 'Apri tutte le zone del locale o una alla volta. Le attività completate restano spuntate anche quando richiudi le sezioni.',
+      ...sample(<StudioSurface.Consumer>{surface => <Controlled surface={surface} />}</StudioSurface.Consumer>, controlledCode),
     },
     {
       id: 'disabled', title: 'Disabilitato',
-      description: 'Confronta Orari nelle due condizioni. Nei gruppi compatti è bloccato prima il solo turno, poi anche la sala.',
+      description: 'Puoi disabilitare una singola sezione o un intero gruppo.',
       ...sample(<Disabled />, disabledCode),
     },
     {

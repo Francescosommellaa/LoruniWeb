@@ -4,6 +4,33 @@
   gap: var(--gap);
   padding: var(--gap);
 }
+.collapse-demo .dose-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: var(--dimensions-spacing-32);
+}
+.dose-comparison dl {
+  display: grid;
+  gap: var(--dimensions-spacing-8);
+  margin: 0 0 var(--dimensions-spacing-20);
+}
+.dose-comparison dl > div, .dose-actions, .checklist-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+}
+.dose-comparison dt, .dose-actions > span, .checklist-actions output {
+  color: var(--secondary);
+}
+.dose-comparison dd {
+  margin: 0;
+  font: var(--font-ui-label-l);
+  font-variant-numeric: tabular-nums;
+}
+.dose-actions, .checklist-actions { flex-wrap: wrap; }
+.dose-actions > span, .checklist-actions output { font: var(--font-ui-body-s); }
 .collapse-demo .recipe-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

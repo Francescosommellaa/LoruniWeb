@@ -1,18 +1,32 @@
 import { useState } from 'react'
-import { Leaf } from 'lucide-react'
 import { Collapse, CollapseItem } from '../../src/components/Collapse'
 import { Button } from '../../src/components/Button'
+import { Checkbox } from '../../src/components/Checkbox'
 
-export function Esempio() {
-  const [value, setValue] = useState<string | null>(null)
+const sezioni = [
+  { titolo: 'Banco', attività: ['Riempire il portaghiaccio', 'Preparare le guarnizioni'] },
+  { titolo: 'Sala', attività: ['Apparecchiare i tavoli', 'Disporre i menu'] },
+  { titolo: 'Terrazza', attività: ['Sistemare le sedie', 'Accendere le luci'] },
+]
+
+export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
+  const [aperte, aggiorna] = useState<readonly string[]>([])
+  const tutte = aperte.length === sezioni.length
   return (
-    <Collapse value={value} onValueChange={setValue}>
-      <CollapseItem value="menta" title="Guarnizione" icon={Leaf}>
-        <p>Adagia un ciuffo di menta sul ghiaccio.</p>
-        <Button size="small" variant="ghost" onClick={() => setValue(null)}>
-          Chiudi
+    <>
+      <div className="checklist-actions">
+        <output>{aperte.length} di {sezioni.length} aperte</output>
+        <Button variant="outline" onClick={() => aggiorna(tutte ? [] : sezioni.map(s => s.titolo))}>
+          {tutte ? 'Chiudi tutto' : 'Apri tutto'}
         </Button>
-      </CollapseItem>
-    </Collapse>
+      </div>
+      <Collapse mode="multiple" value={aperte} onValueChange={aggiorna}>
+        {sezioni.map(({ titolo, attività }) => (
+          <CollapseItem key={titolo} value={titolo} title={titolo}>
+            {attività.map(voce => <Checkbox key={voce} label={voce} surface={surface} />)}
+          </CollapseItem>
+        ))}
+      </Collapse>
+    </>
   )
 }
