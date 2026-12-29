@@ -64,6 +64,12 @@ Il 28 dicembre 2026 il titolare ha scelto Impulso Soft per il focus di sito e St
 
 Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `src/components/ImpulsoSoft.css` segue `:focus-visible` e mantiene il feedback nei campi modificabili. `ImpulsoSoft` si monta una volta per applicazione. Non richiede una classe sui singoli controlli. Vedi [Movimento](docs/MOTION.md#impulso-soft) per durata, interruzione e alternative accessibili.
 
+## Banner · Immersiva
+
+29 dicembre 2026 · Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Linear 2, testo inverso e Radius Card. Mantieni la zona delle azioni sul fondo scuro ad alto contrasto. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta i comandi su una riga propria quando manca spazio.
+
+Solo i comandi ricevono il gesto. Usa Button per un’azione e Link per una destinazione, anche in Disabled. La chiusura è un Button indipendente. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
+
 ## Brace
 
 Il 28 dicembre 2026 il titolare ha scelto Brace per le barre di scorrimento. Il cursore arrotondato usa Brand Accent (Vermilion 500). La parte di traccia percorsa riprende lo stesso colore attenuato e quella ancora da percorrere resta neutra. L’intensità dipende dal fondo. Nella pagina e nelle regioni interne la barra verticale arriva al bordo destro, quella orizzontale al bordo inferiore. Presa, indicatore e traccia hanno lo stesso spessore, 3 px a riposo e 6 px al passaggio del puntatore. Nelle cornici arrotondate la barra occupa solo la parte rettilinea.

@@ -11,6 +11,7 @@ import { NavigationLinkPage } from './NavigationLinkPage'
 import { BreadcrumbsPage } from './BreadcrumbsPage'
 import { BackToTopPage } from './BackToTopPage'
 import { ButtonPage } from './ButtonPage'
+import { BannerPage } from './BannerPage'
 import { TextInputPage } from './TextInputPage'
 import { NumberInputPage } from './NumberInputPage'
 import { SelectPage } from './SelectPage'
@@ -193,6 +194,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
   {
     title: 'Elementi visivi ed effetti',
     pages: [
+      { href: '#componenti/banner', title: 'Banner', page: BannerPage },
       { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
       { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
     ],

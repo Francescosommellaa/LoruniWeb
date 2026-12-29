@@ -1,0 +1,104 @@
+.loruni-banner {
+  display: grid;
+  grid-template-rows: 1fr;
+  min-inline-size: 0;
+  transition: none;
+}
+.banner-clip { min-block-size: 0; overflow: clip; }
+.banner-face {
+  --banner-padding: var(--dimensions-spacing-24);
+  --banner-gap: var(--dimensions-spacing-16);
+  --banner-icon: var(--dimensions-icon-l);
+  --banner-title: var(--font-ui-heading-m);
+  --banner-body: var(--font-ui-body-m);
+  --banner-shade: var(--colori-semantici-brand-dominant);
+  --banner-veil: color-mix(in srgb, var(--banner-shade), transparent);
+  --nebbia-surface: dark;
+  --visited-ink: var(--colori-base-vermilion-300);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--banner-gap);
+  padding: var(--banner-padding);
+  border-radius: var(--radius-card);
+  color: var(--colori-semantici-ui-text-inverse);
+  background: linear-gradient(to right, color-mix(in srgb, var(--banner-veil), transparent), var(--banner-veil)),
+    var(--gradient-gradients-linear-2) var(--banner-shade);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+.banner-face[data-size="small"] {
+  --banner-padding: var(--dimensions-spacing-16);
+  --banner-gap: var(--dimensions-spacing-12);
+  --banner-icon: var(--dimensions-icon-m);
+  --banner-title: var(--font-ui-heading-s);
+  --banner-body: var(--font-ui-body-s);
+}
+.banner-face[data-size="large"] {
+  --banner-padding: var(--dimensions-spacing-32);
+  --banner-gap: var(--dimensions-spacing-20);
+  --banner-icon: var(--dimensions-icon-xl);
+  --banner-title: var(--font-ui-heading-l);
+  --banner-body: var(--font-ui-body-l);
+}
+.banner-message {
+  flex: 1 1 calc(var(--dimensions-spacing-96) * 3);
+  min-inline-size: 0;
+  display: flex;
+  gap: var(--banner-gap);
+}
+.banner-icon { width: var(--banner-icon); height: var(--banner-icon); flex: none; }
+.banner-copy { display: grid; gap: var(--dimensions-spacing-4); min-inline-size: 0; }
+.banner-title { font: var(--banner-title); }
+.banner-description { font: var(--banner-body); }
+.banner-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-8);
+  margin-inline-start: auto;
+  align-items: center;
+  justify-content: flex-end;
+  max-inline-size: 100%;
+  font: var(--font-ui-label-m);
+}
+/* Blend into the gradient while keeping the control area on the official dark ground. */
+.banner-actions::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background: var(--banner-shade);
+  box-shadow: 0 0 0 calc(var(--banner-gap) * 3) var(--banner-shade);
+  filter: blur(var(--banner-gap));
+}
+.banner-face::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: none;
+  background: radial-gradient(circle calc(var(--dimensions-spacing-96) * 2) at var(--banner-x) var(--banner-y),
+    color-mix(in srgb, var(--colori-base-vermilion-500), transparent), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loruni-banner {
+    transition: opacity var(--icon-motion), grid-template-rows var(--icon-motion);
+  }
+  .loruni-banner[inert] { opacity: 0; grid-template-rows: 0fr; }
+  @starting-style {
+    .loruni-banner { opacity: 0; grid-template-rows: 0fr; }
+  }
+  @media (any-hover: hover) and (forced-colors: none) {
+    .banner-face::before { transition: opacity var(--icon-motion); }
+    .banner-face[data-lit]::before { opacity: 1; }
+  }
+}
+@media (forced-colors: active) {
+  .banner-face { border: var(--dimensions-border-default) solid CanvasText; }
+}

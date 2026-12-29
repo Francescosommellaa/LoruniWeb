@@ -60,6 +60,10 @@ La corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms
 
 Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Impulso Soft segue il singolo estremo. Mantieni fermo il secondo valore durante una corsa e nel ritorno. Quando i due coincidono, la direzione del nuovo gesto sceglie quale separare. Con Disabled entrambi restano fermi.
 
+### Banner Immersiva
+
+29 dicembre 2026 · Usa il ritmo condiviso di 210 ms con `ease-in-out` per ingresso, uscita e intensità della luce. Il centro segue il puntatore sulla superficie. In uscita conserva l’ultima posizione e sfuma la luce. Testo, icona e comandi restano fermi. La chiusura esclude subito i controlli, dissolve il contenuto e libera lo spazio senza deformarlo. Una riapertura inverte il gesto in corso. In movimento ridotto rimuovi la luce e applica subito la visibilità finale, anche durante il gesto.
+
 ### Brace
 
 Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Presa nativa, indicatore e scia, sia neutra sia percorsa, passano insieme da 3 a 6 px (un quarto e metà di Spacing 12). Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.

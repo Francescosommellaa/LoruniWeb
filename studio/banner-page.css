@@ -1,0 +1,13 @@
+.banner-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-12);
+  margin-block: var(--dimensions-spacing-16) var(--gap);
+}
+.banner-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--dimensions-spacing-96) * 2)), 1fr));
+  gap: var(--dimensions-spacing-16);
+}
+.banner-fields > * { min-inline-size: 0; }

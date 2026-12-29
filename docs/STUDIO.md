@@ -20,7 +20,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato un indice riservato alle 21 schede dei componenti, divise in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Ombre e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato un indice riservato alle 22 schede dei componenti, divise in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Banner, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Ombre e Dimensioni apri Fondamenti dal menu principale.
 
 In fondo a ogni scheda segui l’ordine dell’indice Componenti anche al cambio di gruppo. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso NavigationLink. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
 
@@ -31,6 +31,10 @@ Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano 
 Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwright>` per confrontare i due collegamenti con Componenti. Verifica l’onda, lo spostamento delle frecce e il ritorno allo stato iniziale.
 
 Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
+
+## Banner Immersiva
+
+Apri `#componenti/banner`. Modifica titolo, descrizione, icona, taglia e azione. Prova il comando e il collegamento ai gradienti anche in Disabled. Confronta la chiusura con il cambio esterno di visibilità osservando il conteggio di `onDismiss`. Dopo la build esegui `node scripts/check-banner.mjs <percorso-playwright>`.
 
 ## Number Input
 
