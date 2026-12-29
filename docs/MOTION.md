@@ -84,7 +84,7 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 ### Skeleton
 
-29 dicembre 2026 · All’inizio dell’attesa un riflesso attraversa una sola volta la sagoma da sinistra a destra in 1260 ms, sei intervalli da 210 ms con una sola curva `ease-in-out`. Solo CSS muove la trasformazione dello pseudo-elemento. Il contenuto compare subito, anche a metà corsa. Una nuova attesa riparte dal bordo. Con `animated={false}`, movimento ridotto o colori forzati resta il profilo fermo. Il ripristino della preferenza non riavvia il passaggio.
+29 dicembre 2026 · Su richiesta del titolare, il fumo del cambio tema continua a muoversi dentro la sagoma per tutta l’attesa. La trama resta fissa nel suo livello. CSS la sposta e dilata con il ritmo delle correnti di Button, 3700 ms con `ease-in-out`. Inizio e fine coincidono. Il contenuto sostituisce subito il fumo anche a metà ciclo. Con `animated={false}`, movimento ridotto o colori forzati resta la sagoma ferma. Dopo un’interruzione attendi un nuovo caricamento prima di ripartire. Verifica più cicli e l’arresto con `scripts/check-skeleton-smoke.mjs`.
 
 ### Foglio
 
