@@ -2,9 +2,11 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
-import { preview } from 'vite'
+import { build, preview } from 'vite'
 import { inspectCatalog } from './disabled-catalog.mjs'
+import { inspectInteractions } from './disabled-interactions.mjs'
 import { assertDisabledAction, ratio } from './disabled-contrast.mjs'
 import { disabledInk } from './disabled-reference.mjs'
 
@@ -19,13 +21,30 @@ const routes = [...registry.matchAll(/\bhref:\s*['"](#componenti\/[\w-]+)['"]/g)
 assert.ok(routes.length > 0 && new Set(routes).size === routes.length, 'Registro componenti vuoto o duplicato')
 
 const html = readFileSync('dist-studio/index.html', 'utf8')
-const probe = '(' + inspectCatalog + ')(' + ratio + ', ' + disabledInk + ')'
+const probe = '(' + inspectCatalog + ')(' + ratio + ', ' + disabledInk + ', ' + inspectInteractions + ')'
+const { output } = await build({
+  configFile: false, publicDir: false, logLevel: 'error',
+  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  build: { write: false, rollupOptions: {
+    input: fileURLToPath(new URL('./embedded-reference.tsx', import.meta.url)), output: { format: 'iife' },
+  } },
+})
+const embedded = output.find(chunk => chunk.type === 'chunk').code
 const server = await preview({
   root: 'studio', logLevel: 'error', preview: { host: '127.0.0.1', port: 0 },
   plugins: [{
     name: 'local-disabled-catalog',
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
+        if (req.url === '/disabled-reference.js') {
+          return res.writeHead(200, { 'Content-Type': 'text/javascript' }).end(embedded)
+        }
+        const reference = /^\/disabled-reference\/(light|dark)$/.exec(req.url)
+        if (reference) {
+          return res.writeHead(200, { 'Content-Type': 'text/html' }).end(html
+            .replace('<html ', '<html data-surface="' + reference[1] + '" ')
+            .replace(/src="\/assets\/index-[^"]+\.js"/, 'src="/disabled-reference.js"'))
+        }
         if (req.url === '/catalog.js') {
           return res.writeHead(200, { 'Content-Type': 'text/javascript' }).end(probe)
         }
@@ -61,6 +80,15 @@ async function check(width, height, forced) {
     const rows = report.rows.filter(row => row.theme === theme)
     assert.deepEqual(rows.map(row => row.route).sort(), routes, name + ' · ' + theme)
     assert.ok(rows.some(row => row.demos > 0 && row.controls > 0), 'Nessuna demo Disabled verificata')
+    const paths = report.interactions.filter(row => row.theme === theme)
+    assert.deepEqual(paths.map(row => row.route).sort(), routes, name + ' · percorsi dopo il gesto')
+    for (const route of ['select', 'combobox', 'multiselect', 'date-picker', 'time-picker', 'feedback', 'modal',
+      'destructive-action-modal', 'destructive-confirmation-input', 'fieldset', 'progress-bar', 'number-input',
+      'action-button', 'scroller', 'banner', 'breadcrumbs', 'file-upload']) {
+      assert.ok(paths.some(row => row.route === '#componenti/' + route && row.states > 0), name + ' · ' + route)
+    }
+    console.log('Interazioni', name, theme, '·', paths.reduce((n, r) => n + r.opened, 0), 'aperture,',
+      paths.reduce((n, r) => n + r.states, 0), 'verifiche Disabled dopo il gesto')
     console.log('Disabled', name, theme, '·', rows.length, 'schede,',
       rows.filter(row => row.controls).length, 'con stati bloccati,', rows.reduce((n, row) => n + row.demos, 0), 'demo dedicate')
   }

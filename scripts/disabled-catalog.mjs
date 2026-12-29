@@ -1,7 +1,8 @@
 // Runs only inside the local Chrome probe, with the same contrast math as the focused tests.
-export async function inspectCatalog(ratio, disabledInk) {
+export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
   const forced = matchMedia('(forced-colors: active)').matches
   const report = { size: innerWidth + 'x' + innerHeight, forced, rows: [], actions: [], errors: [] }
+  report.interactions = []
   const save = () => { parent.document.body.dataset.catalog = encodeURIComponent(JSON.stringify(report)) }
   const fail = message => {
     report.errors.push([report.at || location.hash, message].join(' · '))
@@ -283,6 +284,9 @@ export async function inspectCatalog(ratio, disabledInk) {
     }
     ensure(document.documentElement.scrollWidth <= innerWidth, 'Overflow orizzontale')
     report.rows.push({ route, theme, demos: demos.length, controls })
+    report.interactions.push(await inspectInteractions(article, route, theme, {
+      all, blocked, checkActivation, css, ensure, fill, forced, inspect, muted, name, ratio, rgb, visible,
+    }))
     location.hash = '#componenti'
     await wait(catalog)
   }
