@@ -299,6 +299,12 @@ Vedi [movimento](docs/MOTION.md#collapse) e [prove nello Studio](docs/STUDIO.md#
 
 Il titolare ha chiesto un comando minimale. Centra Label S e Chevron S tra due Separatori decorativi. Con `borderless` ometti le linee. Niente cornice o fondo. Conserva pulsante nativo, altezza Compact o Touch, Impulso Soft, `aria-expanded` e `aria-controls`. Invio e Spazio alternano lo stato. All’apertura porta il focus all’inizio della continuazione, alla chiusura sul comando. Il pannello chiuso resta montato e inerte.
 
+## Fieldset
+
+29 dicembre 2026 · [Fieldset](src/components/Fieldset.tsx) raccoglie controlli correlati su Materiale Medium. Usa una legenda visibile o un nome accessibile se il contesto identifica già il gruppo. Descrizione, messaggio e nota sono associati al gruppo. Errore e avviso combinano testo, icona e colore di stato. Mostra il piè di pagina solo con una nota o azioni. Permetti al testo e ai comandi di andare a capo.
+
+Usa disabled nativo per escludere dal modulo i controlli del gruppo. Mantieni leggibili i valori senza veli. Passa disabled anche ai comandi con animazioni proprie. Per una singola opzione indisponibile lascia attivo il resto del gruppo.
+
 ## Field e Text Input
 
 Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
