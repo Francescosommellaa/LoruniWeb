@@ -420,7 +420,7 @@ Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUD
 
 ## Switch Scatto
 
-28 dicembre 2026 · Scelta del titolare. `Switch` usa un input checkbox con `role="switch"` e un’etichetta Field. In Off il cursore chiaro sta a sinistra e il tratto è orizzontale. In On il cursore sta a destra, il tratto è verticale e il fondo è scuro. Conserva entrambe le indicazioni anche con i colori Disabled e di sistema. Impulso Soft segue il profilo Full della capsula.
+28 dicembre 2026 · Scelta del titolare. `Switch` usa un input checkbox con `role="switch"` e un’etichetta Field. In Off il cursore chiaro sta a sinistra e il tratto è orizzontale. In On il cursore sta a destra e il tratto è verticale. Dal 29 dicembre 2026, su richiesta del titolare, in tema scuro la capsula disponibile è scura da spenta e chiara da accesa. In tema chiaro resta chiara da spenta e scura da accesa. Conserva entrambe le indicazioni anche con i colori Disabled e di sistema. Impulso Soft segue il profilo Full della capsula.
 
 | size | Capsula | Cursore | Area minima con mouse |
 | --- | ---: | ---: | ---: |

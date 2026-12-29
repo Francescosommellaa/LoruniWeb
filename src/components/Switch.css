@@ -20,6 +20,11 @@
   --choice-width: calc(var(--area) + var(--dimensions-spacing-4));
   --switch-inset: calc(var(--dimensions-spacing-2) + var(--dimensions-border-default));
 }
+.loruni-switch .loruni-field[data-surface="dark"] {
+  --choice-fill: var(--colori-semantici-brand-dominant);
+  --choice-ink: var(--colori-semantici-ui-surface-subtle);
+  --switch-hover-mix: var(--choice-fill);
+}
 .loruni-switch[data-size="compact"] { --side: var(--dimensions-icon-m); }
 .loruni-switch[data-size="default"] { --side: var(--dimensions-icon-l); }
 .loruni-switch[data-size="touch"] {
@@ -54,12 +59,12 @@
   background: var(--choice-ink);
   border-color: var(--choice-ink);
 }
-.loruni-switch [data-surface="dark"] input:enabled:checked {
+.loruni-switch .loruni-field[data-surface="dark"] input:enabled:not(:checked) {
   border-color: var(--colori-semantici-ui-border-control);
 }
 @media (hover: hover) {
   .loruni-switch .field-label:hover input:enabled:checked {
-    background: color-mix(in srgb, var(--choice-ink) 90%, var(--colori-semantici-ui-text-inverse));
+    background: color-mix(in srgb, var(--choice-ink) 90%, var(--switch-hover-mix, var(--colori-semantici-ui-text-inverse)));
   }
 }
 .switch-track .switch-thumb {
@@ -83,7 +88,7 @@
   background: var(--colori-semantici-ui-border-control);
   rotate: calc(90deg * var(--switch-position) + var(--switch-anticipation));
 }
-.switch-track input:checked + .switch-thumb > span { background: var(--choice-ink); }
+.switch-track input:checked + .switch-thumb > span { background: var(--colori-semantici-brand-dominant); }
 @media (forced-colors: none) {
   .loruni-switch .switch-track input:disabled {
     background: var(--disabled-track);
