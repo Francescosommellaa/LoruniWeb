@@ -42,6 +42,7 @@ import { emptyStateGuide } from './EmptyStatePage'
 import { scrollerGuide } from './ScrollerPage'
 import { separatoreGuide } from './SeparatorePage'
 import { TextInputPage } from './TextInputPage'
+import { labelGuide } from './LabelPage'
 import { NumberInputPage } from './NumberInputPage'
 import { SelectPage } from './SelectPage'
 import { MultiSelectPage } from './MultiSelectPage'
@@ -235,6 +236,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
     title: 'Campi di input',
     pages: [
       { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
+      { href: '#componenti/label', title: 'Label', guide: labelGuide },
       { href: '#componenti/number-input', title: 'Number Input', page: NumberInputPage },
       { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
       { href: '#componenti/select', title: 'Select', page: SelectPage },

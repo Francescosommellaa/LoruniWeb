@@ -1,0 +1,4 @@
+/* Consecutive taps can select a line instead of focusing the associated control. */
+@media (pointer: coarse) {
+  .loruni-label { user-select: none; }
+}

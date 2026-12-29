@@ -349,6 +349,16 @@ Il titolare ha chiesto un comando minimale. Centra Label S e Chevron S tra due S
 
 Usa disabled nativo per escludere dal modulo i controlli del gruppo. Mantieni i valori senza veli. Button, Link e NavigationLink ereditano il blocco anche nelle note e nei gruppi annidati. I link perdono la destinazione fino alla riattivazione. Per una singola opzione indisponibile lascia attivo il resto del gruppo.
 
+## Label
+
+29 dicembre 2026 · [Label](src/components/Label.tsx) usa lo stile Label M di Loruni e il colore del contesto. Conserva la grafia del testo, comprese sigle e unità di misura. [Geist](https://vercel.com/geist/label) è il riferimento funzionale.
+
+Collega `htmlFor` all’`id` univoco di un controllo nativo. Senza destinazione mostra solo il testo. Nei campi con etichetta sopra il controllo, `Field` usa Label e gestisce asterisco, disponibilità e descrizioni. Mantieni le etichette integrate dei controlli di scelta. Evita un secondo nome o una seconda tappa di Tab.
+
+Su puntatore grossolano evita che tocchi ravvicinati selezionino il testo dell’etichetta associata e impediscano il focus. Conserva la selezione nativa nel campo, sul testo isolato e con puntatore preciso.
+
+29 dicembre 2026 · Per la sola scheda Label il titolare ha richiesto un unico campo in «Campo disabilitato». Usa Text Input con `disabled` nativo, `--disabled-label`, riempimento e valore di Field. Verifica le regole [Disabled](#disabled) rispetto al campo attivo precedente. Il confronto resta nella prova.
+
 ## Field e Text Input
 
 Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
