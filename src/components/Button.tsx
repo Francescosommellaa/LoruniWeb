@@ -1,16 +1,12 @@
-import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type ReactElement, type Ref } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
-import { buttonLiquid } from './button-liquid'
-import './Button.css'
+import { ControlSurface, type ControlContent, type ControlSize, type ControlVariant } from './ControlSurface'
+import { checkControl, type CommandProps } from './control-contract'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
-export type ButtonSize = 'small' | 'medium' | 'large'
+export type ButtonVariant = ControlVariant
+export type ButtonSize = ControlSize
 
-type Content =
-  | { children: string, icon?: ReactElement, iconPosition?: 'start' | 'end' }
-  | { children?: never, icon: ReactElement, iconPosition: 'only', 'aria-label': string }
-
-export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'aria-busy'> & Content & {
+export type ButtonProps = Omit<CommandProps, 'children'> & ControlContent & {
   variant?: ButtonVariant
   size?: ButtonSize
   fullWidth?: boolean
@@ -19,50 +15,21 @@ export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'ar
   confirmed?: boolean
 }
 
-function ButtonFace({ icon, iconPosition, children, wave, surface }: {
-  icon?: ReactElement
-  iconPosition?: Content['iconPosition']
-  children?: string
-  wave: boolean
-  surface?: Ref<HTMLSpanElement>
-}) {
-  const glyph = icon && <span className="button-glyph" aria-hidden="true">{icon}</span>
-  return <>
-    {wave && <span className="button-wave" ref={surface} aria-hidden="true">
-      <canvas width="1" height="1" ref={buttonLiquid} />
-    </span>}
-    <span className="button-content">
-      {iconPosition !== 'end' && glyph}
-      {iconPosition !== 'only' && <span className="button-label">{children}</span>}
-      {iconPosition === 'end' && glyph}
-    </span>
-  </>
-}
-
-// Keep native fragment navigation, including keyboard activation and history.
-export function ButtonAnchor({ icon, iconPosition, children, className, variant, ...props }: Content & {
-  href: `#${string}`
-  className: string
-  variant: 'primary' | 'secondary'
-}) {
-  return <a {...props} className={'loruni-button ' + className} data-size="large"
-    data-variant={variant} data-icon-only={iconPosition === 'only' || undefined}>
-    <ButtonFace icon={icon} iconPosition={iconPosition} wave>{children}</ButtonFace>
-  </a>
-}
-
-export function Button({
-  variant = 'primary', size = 'medium', fullWidth, loading, disabled, confirmed,
-  icon, iconPosition = 'start', children, className, type = 'button',
-  onClick, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, 'aria-disabled': unavailable, ...props
-}: ButtonProps) {
+export function Button(input: ButtonProps) {
+  checkControl('Button', input)
+  const {
+    variant = 'primary', size = 'medium', fullWidth, loading, disabled, confirmed,
+    icon, iconPosition = 'start', children, className, type = 'button',
+    onClick, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, 'aria-disabled': unavailable, ...props
+  } = input
   const blocked = loading || unavailable === true || unavailable === 'true'
   const [phase, setPhase] = useState<'contact' | 'release' | 'return'>()
   const surface = useRef<HTMLSpanElement>(null)
   const suppressedPress = useRef(false)
-  const wave = variant !== 'link' && !blocked && !disabled
+  const wave = !blocked && !disabled
   const showCheck = confirmed && !blocked && !disabled
-  const locked = blocked || showCheck
+  const locked = disabled || blocked || showCheck
+  if (!wave && phase) setPhase(undefined)
   const only = iconPosition === 'only'
 
   // Arm the return for asynchronous success too. The caller decides when
@@ -90,7 +57,7 @@ export function Button({
       title={only ? props['aria-label'] : undefined}
       {...props}
       type={type}
-      className={className ? 'loruni-button ' + className : 'loruni-button'}
+      className={['loruni-button', 'control-surface', className].filter(Boolean).join(' ')}
       data-variant={variant}
       data-size={size}
       data-full={fullWidth || undefined}
@@ -98,7 +65,7 @@ export function Button({
       data-confirmed={showCheck || undefined}
       data-wave={wave ? gesture : undefined}
       disabled={disabled}
-      aria-disabled={locked || undefined}
+      aria-disabled={(!disabled && locked) || undefined}
       aria-busy={loading || undefined}
       aria-description={loading ? 'Caricamento in corso' : showCheck ? 'Azione completata' : props['aria-description']}
       onPointerDown={event => {
@@ -123,13 +90,12 @@ export function Button({
         onPointerCancel?.(event)
       }}
       onKeyDown={event => {
-        if (event.key === ' ' || event.key === 'Enter') {
-          if (locked || event.repeat) {
-            event.preventDefault()
-            return
-          }
-          setPhase(undefined)
+        const activates = event.key === ' ' || event.key === 'Enter'
+        if (locked || (activates && event.repeat)) {
+          if (activates) event.preventDefault()
+          return
         }
+        if (activates) setPhase(undefined)
         onKeyDown?.(event)
       }}
       onClick={event => {
@@ -142,7 +108,9 @@ export function Button({
         onClick?.(event)
       }}
     >
-      <ButtonFace icon={icon} iconPosition={iconPosition} wave={wave} surface={surface}>{children}</ButtonFace>
+      <ControlSurface icon={icon} iconPosition={iconPosition} wave={wave} surface={surface}>
+        {only ? undefined : <span className="button-label">{children}</span>}
+      </ControlSurface>
       {loading && (
         <svg className="button-shaker" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

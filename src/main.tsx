@@ -1,7 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { MotionProvider } from './components/MotionProvider'
+import { SiteNebbia } from './components/SiteNebbia'
+import { ImpulsoSoft } from './components/ImpulsoSoft'
 import './index.css'
+import './components/Brace.css'
 import 'vanilla-cookieconsent/dist/cookieconsent.css'
 import './styles/cookie-consent.css'
 import { initializeCookieConsent } from './lib/cookie-consent'
@@ -18,6 +21,8 @@ void initializeCookieConsent()
 const application = (
   <StrictMode>
     <MotionProvider>
+      <SiteNebbia />
+      <ImpulsoSoft />
       {legalDocument?.id === 'privacy' ? <PrivacyPolicy /> : legalDocument?.id === 'cookies' ? <CookiePolicy /> : <Home />}
     </MotionProvider>
   </StrictMode>

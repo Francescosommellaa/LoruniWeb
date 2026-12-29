@@ -1,0 +1,90 @@
+@property --scia-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.scia {
+  position: relative;
+  display: inline-block;
+  --scia-progress: var(--scia-target, 0);
+  /* Explicitly cancel an in-flight transition on a live preference change. */
+  transition: none;
+}
+.scia[data-underlined] { --scia-rest: var(--scia-ink, currentColor); }
+.scia::after, .scia::before {
+  position: absolute;
+  pointer-events: none;
+  bottom: 0;
+}
+/* A single track, including on links with a permanent underline. */
+.scia::after {
+  content: "";
+  transition: none;
+  inset-inline: 0;
+  height: var(--dimensions-border-default);
+  background: linear-gradient(to right, var(--scia-ink, currentColor) 50%, var(--scia-rest, transparent) 50%);
+  /* Let the seam clear both edges even when the text spans fractional pixels. */
+  background-size: calc(200% + var(--dimensions-spacing-4)) 100%;
+  background-repeat: no-repeat;
+  background-position-x: calc((1 - var(--scia-progress)) * 100%);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .scia { transition: --scia-progress 320ms ease-in-out; }
+  /* The same reversible progress drives the leading edge and its fading trail. */
+  .scia::before {
+    content: "";
+    right: calc((1 - var(--scia-progress)) * 100%);
+    width: min(var(--dimensions-spacing-24), calc(var(--scia-progress) * 100%));
+    height: var(--dimensions-spacing-4);
+    transform: translateY(35%);
+    background: linear-gradient(to right, transparent, var(--scia-ink, currentColor));
+    filter: blur(var(--dimensions-spacing-2));
+    opacity: calc(.3 * clamp(0, min(var(--scia-progress) * 4, (1 - var(--scia-progress)) * 4), 1));
+  }
+}
+@media (forced-colors: active) {
+  .scia::after { background: currentColor; }
+}
+
+:where(.scia-anchor) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  position: relative;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.scia-anchor { border-radius: var(--dimensions-radius-m); text-decoration: none; }
+/* Leave room for the hit area outside the focus ring. The paired Scia
+   study has its own full-height surfaces and outer corners. */
+.scia-anchor:not([data-inline], .scia-study a, p a) {
+  min-height: auto;
+  margin-block: max(0px, calc((var(--dimensions-control-height-touch) - 1lh) / 2));
+}
+.scia-anchor .link-hit {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  translate: 0 -50%;
+  height: max(100%, var(--dimensions-control-height-touch));
+}
+.scia-anchor[aria-disabled="true"] {
+  --scia-ink: currentColor;
+  --scia-target: 0;
+  .scia { transition: none; }
+  .scia::before { content: none; }
+}
+.scia-anchor { --scia-ink: var(--link-ink, currentColor); }
+.scia-anchor:where([href]):is(:focus-visible, [data-sample="focus"], [data-sample="hover"], [data-sample="active"], :active) {
+  --scia-target: 1;
+}
+@media (hover: hover) {
+  .scia-anchor:where([href]):hover { --scia-target: 1; }
+}
+.scia-anchor:where([href]):is(:active, [data-sample="active"]) .scia::after {
+  height: var(--dimensions-border-strong);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .scia-anchor:where([href]) .scia::after { transition: height 170ms ease-in-out; }
+}

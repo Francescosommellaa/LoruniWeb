@@ -1,0 +1,41 @@
+.checkbox-square input { border-radius: var(--radius-indicator); }
+.checkbox-square input:is(:checked, :indeterminate) {
+  background: var(--colori-semantici-brand-dominant);
+}
+.checkbox-square svg {
+  grid-area: 1 / 1;
+  place-self: center;
+  width: 80%;
+  height: 80%;
+  color: var(--colori-semantici-ui-text-inverse);
+  stroke-width: 3;
+  opacity: 0;
+  scale: .6;
+}
+.checkbox-square input:checked:not(:indeterminate) + svg,
+.checkbox-square input:indeterminate ~ svg:last-child {
+  opacity: 1;
+  scale: 1;
+}
+@media (hover: hover) {
+  .loruni-checkbox .field-label:hover input:enabled:is(:checked, :indeterminate) {
+    background: var(--colori-semantici-ui-text-secondary);
+  }
+}
+@media (forced-colors: none) {
+  .loruni-checkbox .checkbox-square input:disabled:is(:checked, :indeterminate) {
+    background: var(--disabled-deep);
+  }
+  .checkbox-square input:disabled ~ svg { color: var(--disabled-on-deep); }
+}
+.loruni-checkbox .checkbox-square input[aria-invalid="true"] {
+  border: var(--dimensions-border-strong) solid var(--field-error);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .checkbox-square input:enabled ~ svg { transition: opacity 120ms ease-out, scale 180ms ease-out; }
+}
+@media (forced-colors: active) {
+  .checkbox-square svg { color: CanvasText; }
+  .checkbox-square input:disabled ~ svg { color: GrayText; }
+}

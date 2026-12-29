@@ -21,19 +21,303 @@ La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CS
 
 Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `className="type-brand-editorial-m"` (Instrument Serif corsivo). Gli stili `font` riusano i campi `typography`. Le grandezze scalabili sono in rem su base 16. Layout, ritaglio delle fotografie, velature di contrasto e movimento rimangono responsabilità del componente. Per i fondi usa ad esempio `background-image: var(--gradient-gradients-linear-1)`. Il radiale usa il centro CSS predefinito perché l’export non dà centro o assi e CSS non prevede una rotazione radiale.
 
+### Confronto tra famiglie
+
+29 dicembre 2026 · A parità di funzione, taglia e fondo, confronta anche gli stati intermedi. Le [20 schede verificate](docs/DESIGN-SYSTEM-AUDIT.md) comprendono controlli nativi, superfici composte e scene. La [grammatica del movimento](docs/MOTION.md#famiglie-di-movimento) distingue ciò che può muoversi dall’area che riceve il gesto.
+
+- Azioni e percorsi con superficie condividono la geometria di `ControlSurface`. Mantieni separati [Button, Link e NavigationLink](#comandi-riferimenti-e-percorsi). Nel confronto su scuro Ghost, Outline e i percorsi trasparenti con dimensione o sola icona disponibili conservano l’inchiostro chiaro anche quando l’Onda lascia intravedere il fondo. Per questi controlli usa Neutral 800 al passaggio ed Earth 800 per il feedback di pressione. Conserva il taglio dell’Onda dove previsto. Solo Outline mostra il bordo. Non applicare questi colori al Disabled, alle voci di menu senza superficie o alle superfici piene.
+- Nei campi a riga singola `Field.css` associa altezza e icona. A 32, 40, 48 e 56 px corrispondono icone da 16, 20, 24 e 24 px. Misura Spacing 12 dal **bordo interno** all’icona iniziale o al testo senza icona. Lascia Spacing 8 fra icona iniziale e testo. Il valore usa Body M, l’etichetta Label M e le indicazioni Body S. Il simbolo di apertura ha il centro a mezza altezza dal bordo finale anche quando l’intera superficie apre il menu. Conserva indipendente il comando Cancella.
+- Quando il messaggio è già noto, riserva anche le righe che occuperà a capo. Checkbox usa `validation={{ state: 'neutral', reserve: feedback }}` in Field. Nel gruppo la stessa regola di RadioGroup conserva l’ingombro dell’avviso. Mostra e associa ciascun messaggio solo in presenza del relativo errore. Per testo variabile resta il minimo di una riga, con crescita libera. Non aggiungere spazio alle scelte semplici.
+- Confronta il profilo e l’ombra sul livello che li disegna. La superficie Sospesa usa High, il cursore mobile di Switch e degli slider Low. Per il focus conserva il contorno indipendente dall’ombra. Su fondo scuro il menu può restare chiaro. Il calendario di Date Picker segue il campo per decisione specifica.
+
+### Disabled
+
+28 dicembre 2026 · Il titolare ha scelto l’attenuazione selettiva. La regola sostituisce il fondo pieno obbligatorio. In Studio mostra per ogni controllo la stessa configurazione iniziale disponibile e Disabled su chiaro e scuro, con lo stesso testo, valore, scelta, icone e dimensioni. Includi combinazioni parziali, estremi e comandi interni. Dal 29 dicembre 2026 la regola include ogni variante di Link e NavigationLink.
+
+- Usa i ruoli di `src/styles/disabled.css` derivati dai token Figma. Attenua etichetta, suggerimenti, valori, contatori, icone e bordi esistenti. Riduci il contrasto dei riempimenti che già esistono, togli il rilievo delle ombre. Conserva segni, selezioni, posizioni, geometria e contenuti. Niente sfondi dedicati, opacità d’insieme, lucchetti, simboli aggiunti, veli, trame o sfocature.
+- Ghost e Outline restano trasparenti, solo Outline conserva il bordo. I comandi interni trasparenti e le voci nei menu flottanti mantengono il fondo sottostante. Se è indisponibile una sola azione, come un passo al limite, attenua solo quel comando. Mantieni le azioni ancora ammesse.
+- Preferisci disabled nativo, fuori da Tab e dai dati del modulo. Per aria-disabled impedisci l’azione anche da tastiera e conserva il focus visibile quando previsto. Nessuna risposta a passaggio, pressione, trascinamento, ripetizione o rilascio, anche al cambio di stato durante il gesto. Conserva Cursor Disabled, il fallback nativo e i colori di sistema in colori forzati.
+- Read-only conserva focus, selezione e copia. Loading comunica l’attesa e mantiene il comportamento di focus del componente. Conferma, errore, selezione e stato vuoto restano distinguibili. Preserva stile, animazioni e interazioni degli stati disponibili.
+
+Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Almeno 4,5 a 1 per testo e segni sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le azioni trasparenti verifica l’assenza di riempimento e almeno 3 a 1 tra i due inchiostri. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch e slider valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
+
+## Geometria
+
+28 dicembre 2026 · La taglia geometrica segue il token di altezza del controllo. La tabella usa la base di 16 px. Per nuovi controlli rettangolari usa `data-control-height` con il nome del livello in minuscolo. La regola condivisa in `src/styles/geometry.css` applica il raggio senza imporre dimensioni.
+
+| Control Height | Altezza | Radius | Raggio |
+| --- | ---: | --- | ---: |
+| Compact | 32 px | M | 8 px |
+| Default | 40 px | L | 12 px |
+| Touch | 48 px | L | 12 px |
+| Large | 56 px | XL | 16 px |
+
+Button, NavigationLink e TextInput traducono Small, Medium e Large in Compact, Default e Touch. Quando il controllo passa al minimo touch passa anche al suo raggio. TextInput conserva la propria altezza. Textarea resta Touch durante la crescita. Il testo su più righe e le etichette delle direzioni non cambiano livello.
+
+Per profili paralleli somma al raggio interno il padding e l’eventuale bordo esterno. Partendo dall’esterno sottrai la stessa distanza, fino a zero. Il selettore Studio/Sito web mantiene XL all’esterno, Spacing 8 e M all’interno. Una maschera a filo eredita il raggio. Una maschera dentro il bordo sottrae lo spessore. Nei gruppi arrotonda solo gli angoli esposti. Mantieni liberi i contorni di focus.
+
+Una scheda usa XL e allinea il profilo della copertina a quello del focus anche quando passa a L su mobile. Contenuti indipendenti, testo, indicatori, cerchi, capsule e barre native conservano la propria geometria. Verifica le taglie, le maschere e le eccezioni con `node scripts/check-geometry.mjs <percorso-playwright>` dopo le due build.
+
+## Impulso Soft
+
+Il 28 dicembre 2026 il titolare ha scelto Impulso Soft per il focus di sito e Studio. Contorno continuo Brand Accent (Vermilion 500) di Border Strong, distante Spacing 2 dal controllo. Il contorno segue i raggi del componente. Mantieni liberi almeno 4 px attorno al controllo per non tagliare il segno.
+
+Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `src/components/ImpulsoSoft.css` segue `:focus-visible` e mantiene il feedback nei campi modificabili. `ImpulsoSoft` si monta una volta per applicazione. Non richiede una classe sui singoli controlli. Vedi [Movimento](docs/MOTION.md#impulso-soft) per durata, interruzione e alternative accessibili.
+
+## Brace
+
+Il 28 dicembre 2026 il titolare ha scelto Brace per le barre di scorrimento. Il cursore arrotondato usa Brand Accent (Vermilion 500). La parte di traccia percorsa riprende lo stesso colore attenuato e quella ancora da percorrere resta neutra. L’intensità dipende dal fondo. Nella pagina e nelle regioni interne la barra verticale arriva al bordo destro, quella orizzontale al bordo inferiore. Presa, indicatore e traccia hanno lo stesso spessore, 3 px a riposo e 6 px al passaggio del puntatore. Nelle cornici arrotondate la barra occupa solo la parte rettilinea.
+
+Il sito e lo Studio condividono `src/components/Brace.css`. Per una regione interna usa `<Brace label="…" surface="dark">…</Brace>` da `src/components/Brace.tsx` e assegna alla regione un’altezza massima adatta al contenuto. Usa un nome che descriva il contenuto. Il fondo predefinito è chiaro. La classe `brace` permette di mantenere il markup delle aree già accessibili, come le tabelle scorrevoli. [Movimento](docs/MOTION.md#brace) descrive il gesto e le alternative native.
+
+## Nebbia
+
+Il 28 dicembre 2026 il titolare ha scelto Nebbia per la selezione del testo nel sito e nello Studio. Il velo semitrasparente usa Brand Accent (Vermilion 500) ed è più intenso su fondo scuro. I bordi sono morbidi anche a riposo. I caratteri restano nitidi. La selezione, le maniglie touch e la copia appartengono al browser. Vedi [Movimento](docs/MOTION.md#nebbia).
+
+Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo di 0,75 px. L’opacità stabile è del 20% su chiaro e del 28% su scuro. Mantieni una sola intensità anche tra righe ravvicinate e frammenti contigui. In Brace limita il colore all’area interna visibile, compresi gli angoli. Mantieni liberi bordo e barra di scorrimento.
+
+## Comandi, riferimenti e percorsi
+
+28 dicembre 2026 · La funzione decide il componente. Default, Hover, Active (pressione) e Focus visible valgono per tutti. L’icona non cambia il ruolo e non può contenere un altro controllo.
+
+| Scelta | Esempio | Proprietà distintive | Stati esclusivi |
+| --- | --- | --- | --- |
+| Button, comando su `button` | Apri menu, cambia foto, conferma, torna indietro nella cronologia | `variant`, `size`, `fullWidth`, `disabled`, `loading`, `confirmed` | Disabled, Loading, Confirmed |
+| Link, riferimento su `a` | Consulta l’informativa, scrivi al locale | `href`, `disabled`, `inline`, `underlined` | Visited secondo il browser |
+| NavigationLink, percorso su `a` | Menu, indice, Esplora i cocktail, Successivo | `href`, `disabled`, `surface`, `size`, `fullWidth`, posizione di menu | Current solo nel gruppo che indica la posizione |
+
+Nessun Button Link, ruolo sostitutivo, destinazione fittizia o comando su un’ancora. Non intercettare l’attivazione per navigare. Per le eccezioni native e le prove vedi [audit dei controlli](docs/CONTROLS-AUDIT.md).
+
+## Link già visitati
+
+Il 28 dicembre 2026 il titolare ha scelto :visited nativo. Per i contenuti usa solo il colore Earth 700 su chiaro o Vermilion 300 su scuro. Mantieni icone, sottolineature, ingombro ed effetti. Il browser decide in base alla cronologia. Un indirizzo aperto dal menu può risultare visitato anche nel testo. Menu, ritorni, pagina corrente, marchi, salti di accessibilità, telefono ed email mantengono il proprio aspetto. Nessuna spunta o descrizione aggiunta dall’app.
+
+## Scia
+
+Il 28 dicembre 2026 il titolare ha scelto Scia per i link e ha eliminato il rialzo al passaggio da tutti i pulsanti e collegamenti. L’area attiva e il testo restano fermi. Le icone conservano i propri gesti.
+
+Inserisci `<Scia>Testo</Scia>` dentro l’ancora, lasciando fuori le icone. Il tratto usa il colore del testo a riposo e Border Default. Se il colore cambia al passaggio, indica quello di partenza con `--scia-ink`. Per i link già sottolineati usa `underlined` per conservare il segno a riposo sullo stesso tratto. Mantieni gli indicatori di navigazione e le sottolineature native nei paragrafi delle informative.
+
+## Link
+
+Il 28 dicembre 2026 il titolare ha separato Link da Button. Per un collegamento di contenuto usa Link. Link e NavigationLink richiedono una destinazione valida. Quando disponibili rendono un’ancora con href. Lascia al browser Invio, menu contestuale, copia dell’indirizzo, apertura in un’altra scheda e cronologia. Non annidare controlli interattivi incompatibili, neppure nelle icone. Niente ruoli simulati o azioni al posto di una destinazione.
+
+29 dicembre 2026 · Su richiesta del titolare entrambe le primitive accettano `disabled` booleano. Secondo [ARIA in HTML del W3C](https://www.w3.org/TR/html-aria/#el-a), in Disabled rendi `<a role="link" aria-disabled="true">` senza `href`, attributo HTML `disabled`, destinazione alternativa o attributi di apertura. Conserva il nome accessibile, ometti l’annuncio di nuova scheda. Il componente gestisce ruolo e stato. Escludi Tab, attivazione, prefetch al passaggio, Current e Visited. Ferma subito Scia, onda e movimento delle icone. Mantieni eventuali linee a riposo nello stesso inchiostro attenuato del testo. Le superfici seguono ControlSurface. Alla riattivazione ripristina la navigazione nativa. Verifica i confronti in Studio con `node scripts/check-disabled-links.mjs <percorso-playwright>`.
+
+29 dicembre 2026 · Il titolare conferma il colore terracotta del Link disponibile su chiaro. Solo per questa coppia accetta 1,08 a 1 tra Earth 200 (`#b3441f`) e il neutro Disabled (`#6d6d6f`) su `#fafafa`. Verifica i colori esatti e almeno 4,5 a 1 sul fondo in entrambi gli stati. Mantieni le soglie condivise per tutti gli altri confronti.
+
+Da disponibile il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Il focus visibile segue il contenuto, mentre l’area touch del link autonomo rimane ampia. Nel testo eredita la tipografia e sottolinea sempre il testo. Nei link autonomi la linea a riposo è facoltativa. Le icone iniziali o finali restano fuori dal tratto. Per una nuova scheda usa noopener e comunica l’apertura alle tecnologie assistive. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
+
+## NavigationLink
+
+28 dicembre 2026 · Il titolare distingue menu e ritorni dai collegamenti di contenuto. Usa NavigationLink per la struttura di navigazione, compresi gli indici, le schede e le loro frecce. Mostra la posizione corrente con aria-current e l’indicatore del menu, senza Scia, spunta o colore di visita. Componenti, Torna al sito e i collegamenti Precedente e Successivo in fondo alle schede usano la stessa superficie Ghost. La freccia precede il nome a sinistra per il ritorno e lo segue a destra per l’avanzamento. Nelle schede mantieni l’etichetta di direzione sopra il nome, nella stessa area cliccabile. Contattaci, Esplora i cocktail e Torna in alto conservano le superfici esistenti, l’onda e le icone. Marchi, salti di accessibilità e riferimenti nei paragrafi mantengono le proprie ancore native.
+
+Eccezione approvata il 28 dicembre 2026. «Scorri» e «Scegli il tuo gusto» guidano fra sezioni con NavigationLink e conservano Scia, icone, area attiva e linea a riposo esistenti, senza Visited. CTA, ritorni e direzioni non acquisiscono Current per coincidenza di indirizzo.
+
+La [scheda tecnica di NavigationLink](docs/NAVIGATION-LINK.md) descrive taglie, larghezza, icone e nomi accessibili. Il percorso determina l’unica voce con `aria-current="page"` in ciascun menu. Hover, pressione e focus mantengono leggibile la posizione. «Torna a Fondamenti» indica una destinazione. «Torna indietro» nella cronologia richiede Button.
+
+## BackToTop
+
+28 dicembre 2026 · Usa `BackToTop` per «Torna in alto». Passa `href="#inizio"` per un percorso nativo con NavigationLink, oppure `onReturn` per un comando Button che conserva l’indirizzo. Il contenitore gestisce scorrimento, focus e interruzioni. Comunica con `atBottom` quando mostrare il controllo e con `background` il fondo chiaro o scuro. Mantieni fissa l’area attiva durante la trasformazione della linea in cerchio.
+
+Vedi [Movimento](docs/MOTION.md#scorrimento-della-home-e-dello-studio) e la scheda Studio `#componenti/back-to-top`. Dopo le due build esegui `node scripts/check-back-to-top.mjs <percorso-playwright>` e `node scripts/check-page-scroll.mjs <percorso-playwright>`.
+
 ## Button
 
 Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il 28 dicembre 2026 il titolare ne ha richiesto l’adozione nella landing. Usare Button per menu, galleria e gusti. Conservare le ancore per navigare, il comando delle preferenze e i pulsanti del consenso. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.
 
-- Nella landing `ButtonAnchor` condivide aspetto e onda con `Button`. Contattaci, Esplora i cocktail e Torna in alto restano ancore native, con focus e cronologia del browser.
-- Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px, raggio M. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
-- Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro, Ghost un fondo trasparente e Link testo Earth sottolineato. Link attiva un comando. Per navigare usare un collegamento. Danger è esclusa.
-- Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. Gli altri pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
+- Solo azioni su `<button>`. Per le destinazioni usa Link o NavigationLink. Nessun controllo interattivo dentro il pulsante.
+- Small, Medium e Large usano rispettivamente compact, default e touch (32, 40 e 48 px alla base di 16 px), Label e icona S, M e L. Minimo touch 48 px. Il raggio segue la tabella Geometria. La sola icona richiede un nome accessibile e occupa un quadrato in larghezza automatica.
+- Su superfici chiare Primary usa Action Primary, Secondary un fondo neutro chiaro, Outline un bordo neutro e Ghost un fondo trasparente. Danger è esclusa.
+- Su Primary e Secondary il riempimento arriva fino al perimetro anche al passaggio e alla pressione. Nessun filo di colore diverso. Conserva Impulso Soft per il focus visibile e il bordo della variante Outline.
+- Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. I pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
 - Il 27 dicembre 2026 il titolare ha chiesto un’onda organica sfumata dal centro ai bordi. In pressione riemerge il colore della variante prima del passaggio, compresa la trasparenza. Durante la tenuta l’onda si muove sul posto al 60% della larghezza e al rilascio completa l’espansione. Normale e disabilitato restano invariati.
-- Nella stessa sessione il titolare ha chiesto un movimento meno regolare, con il liquido che si ripiega su se stesso. In Active il contenuto resta centrato nelle cinque varianti. La matrice e il configuratore mostrano un fotogramma della pressione a riposo.
+- Nella stessa sessione il titolare ha chiesto un movimento meno regolare, con il liquido che si ripiega su se stesso. In Active il contenuto resta centrato nelle quattro varianti. La matrice e il configuratore mostrano un fotogramma della pressione a riposo.
 - Focus visibile da tastiera. Disabled è nativo. Loading mantiene nome, ingombro e focus e blocca nuove attivazioni. Il tipo predefinito è button. Usa `confirmed` solo dopo un esito positivo noto all’interfaccia. Il clic da solo non dimostra l’esito di un’operazione.
 - Il 28 dicembre 2026 il titolare ha confermato il blocco del singolo comando mentre mostra la spunta. Conserva nome e focus. Riattiva il comando quando termina la conferma, che nello Studio dura 900 ms. I comandi senza conferma restano ripetibili.
 - In Loading il titolare ha scelto uno shaker da cocktail. Occupa lo stesso spazio dell’icona della taglia corrente e usa il colore del testo. Resta decorativo e il pulsante conserva il proprio nome.
+
+## Field e Text Input
+
+Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’etichetta visibile al controllo, collega istruzioni e messaggi anche in presenza di descrizioni esterne e propaga obbligatorietà e disponibilità. Il controllo conserva il proprio elemento nativo. Per i campi con esito variabile passa `validation={{ state: 'neutral' }}` fin dal primo render per riservare una riga. Lascia crescere i messaggi lunghi senza troncarli.
+
+- `TextInput` supporta text, email, password, tel, url e search. Arimo Body M, raggio per altezza, Spacing 12 ai lati. Small, Medium e Large usano Control Height compact, default e touch. Large è il valore iniziale per i moduli pubblici. Su chiaro usa Surface Subtle, su scuro un neutro appena più chiaro di Brand Dominant. Il bordo è trasparente a riposo e neutro al passaggio.
+- Il contenuto e il completamento automatico non certificano la validità. Mostra Error o Success solo con un messaggio e un esito esplicito. Mantieni l’esito leggibile anche al passaggio e al focus. La sola lettura permette selezione e copia. Disabled esclude le azioni. Clear è facoltativo e disponibile solo con testo modificabile. Mostra e nascondi agiscono sullo stesso input password.
+- Usa Impulso Soft sull’intera superficie nativa, Cursor Text nelle aree Cursor e la tinta condivisa di Nebbia nei browser compatibili. Il browser gestisce selezione, compilazione e colori forzati. Nessun movimento aggiuntivo. Le prove dello Studio restano locali alla pagina, senza invio, persistenza o modulo sulla landing.
+
+Il 28 dicembre 2026 il titolare ha segnalato un falso focus alla pressione sui campi disabilitati. Mantieni bordo e stato di riposo anche tenendo premuto. Nelle aree Cursor il gesto Disabled resta sulla superficie, sull’etichetta associata e sui comandi disabilitati. Evita il gesto Press anche su aria-disabled. Mantieni focus e gesto nativi per i controlli disponibili e i fallback previsti.
+
+## Number Input
+
+28 dicembre 2026 · Il titolare ha scelto Superficie con comandi discreti a destra e Contatore con comandi ampi ai lati. Entrambi usano Field, Text Input Superficie e le sue taglie Small, Medium e Large. In Contatore riserva almeno Touch ai comandi e centra il numero. Conserva l’area di presa durante il movimento. Ogni pulsante ha il proprio focus e stato. Blocca solo il passo che oltrepasserebbe un limite.
+
+Lo stesso editor conserva anche il segno e la virgola provvisori. Invio o uscita confermano una bozza valida. Escape torna all’ultima conferma. Nessuna correzione automatica. Il passo vale per i comandi e le frecce verticali. Il modulo riceve solo il valore confermato senza simboli e con punto decimale. Il vuoto è distinto da zero. Gli importi usano unità intere alla precisione della valuta, le percentuali seguono i punti dello Slider. Vedi [la prova in Studio](docs/STUDIO.md#number-input).
+
+## Textarea
+
+Il 28 dicembre 2026 il titolare ha approvato **Elastica**. Usa un `textarea` nativo dentro `Field`, con i colori e gli stati di Superficie, Arimo Body M (16/24 px), Radius L costante, 12 px ai lati e 10 px sopra e sotto. Nessuna azione, icona aggiuntiva o animazione di altezza.
+
+- Parti da 3 righe e cresci fino a 8, configurabili con `minRows` e `maxRows`. Conta anche le righe a capo per larghezza. Oltre il limite scorri dentro il campo. Alla cancellazione torna verso il minimo. Conserva valore, selezione e focus anche al cambio di larghezza. Escludi il ridimensionamento manuale.
+- `showCount` mostra sotto il campo a destra la lunghezza nativa e, se presente, `maxLength`. `minLength` e `maxLength` sono facoltativi. Il conteggio non assegna un esito. Riusa la validazione di Field anche con focus, sola lettura e testo precompilato.
+- Mantieni Impulso Soft, Cursor Text, selezione nativa con tinta Nebbia e classe Brace sulla zona scorrevole dove supportata. Lascia al browser compilazione automatica, gesti e colori forzati.
+
+## Select
+
+28 dicembre 2026 · Il titolare ha scelto **Sospesa**. Usa Select per scelte singole e circoscritte, come ruolo e aliquota IVA. Il controllo non è editabile. Una lettera sposta il focus per iniziale senza filtrare l’elenco. Usa Field e Superficie con le quattro altezze geometriche. Condividi con Studio/Sito web la superficie flottante, l’ombra High, il passaggio, la spunta, i raggi concentrici e il movimento reversibile. Riserva i link alla navigazione. Nessun campo di ricerca, testo libero o selezione multipla.
+
+Il valore confermato conserva colore Action Primary e spunta senza riempimento permanente. Passaggio, pressione e focus da tastiera sono indipendenti. Apertura, errore e valore possono coesistere. Nessuna variazione di ingombro durante il gesto. Il menu si adatta allo spazio e scorre al proprio interno. La demo rimane locale allo Studio.
+
+| Proprietà | Uso |
+| --- | --- |
+| `label`, `id`, `description`, `aria-describedby` | Etichetta visibile obbligatoria. Field genera l’identificativo se manca e associa istruzioni interne, esterne ed esito. |
+| `options` | Elenco di voci con `value` stringa univoca non vuota, `label`, `icon` decorativa e `disabled` facoltativi. Per un gruppo usa `{ label, options }`. Un solo livello. |
+| `value`, `defaultValue`, `onValueChange` | Usa il valore controllato oppure quello iniziale. Il cambio comunica soltanto una scelta confermata o la stringa vuota. Il valore deve corrispondere a una voce disponibile. |
+| `placeholder`, `icon`, `clearable` | Suggerimento a campo vuoto, icona iniziale decorativa e comando di cancellazione facoltativo. Il comando restituisce il focus al campo. |
+| `size`, `fullWidth`, `surface` | `compact`, `default`, `touch` (predefinita) o `large`. Di base occupa la larghezza disponibile. Fondo `light` o `dark`. |
+| `name`, `form`, `autoComplete`, `required`, `disabled` | Un select nativo nascosto partecipa al modulo e alla validazione. Il reset ripristina defaultValue. In modalità controllata il chiamante gestisce il reset. Disabled esclude il campo dal modulo. |
+| `invalid`, `errorMessage` | Esito esplicito o obbligatorietà non soddisfatta alla verifica. Il messaggio spiega come correggere il valore. Passa invalid anche quando è falso per riservare la riga. |
+| `loading`, `emptyMessage` | Annuncia il caricamento ed esclude le scelte finché dura. Con elenco vuoto mostra il messaggio senza voci fittizie. |
+| `ref`, `autoFocus`, `onFocus`, `onBlur` | Riguardano il controllo visibile. Il focus resta sul pulsante con ruolo combobox di sola selezione. La listbox usa aria-activedescendant sul controllo e aria-selected sulle opzioni. |
+
+Default mostra la superficie neutra. Hover e Active cambiano il bordo, Focus conserva Impulso Soft, Open ruota il chevron. Filled e Invalid restano leggibili anche a menu aperto. Disabled blocca scelta e cancellazione. Loading ed Empty mantengono consultabile il messaggio. Nella lista Default e Selected hanno fondo neutro. Hover e Active variano il fondo anche in Selected + Hover e Selected + Active. Il focus da tastiera contorna la voce esplorata. Le voci Disabled non ricevono il focus.
+
+Invio e Spazio aprono o confermano. Frecce, Home, Fine e iniziale spostano il riferimento attivo senza cambiare valore. Tab prosegue, Esc e il clic esterno chiudono. La scelta confermata chiude il menu. Per le prove vedi [Studio](docs/STUDIO.md#select).
+
+## Combobox
+
+28 dicembre 2026 · Il titolare ha scelto **Assistita**. Usa Combobox per cercare un prodotto, un ingrediente o un fornitore in un catalogo ampio. Il campo editabile offre ricerca, filtraggio dinamico e completamento predittivo. Field e l’input nativo di Superficie conservano il focus. La lista usa opzioni, spunta, geometria e movimento di Select Sospesa. Solo la lista scorre con Brace. Il completamento è testo secondario in linea, senza animazione. Il tratto corrispondente nella voce ha maggior peso tipografico.
+
+| Proprietà | Uso |
+| --- | --- |
+| `label`, `id`, `description`, `aria-describedby`, `placeholder`, `icon`, `size`, `surface`, `fullWidth` | Lente di ricerca predefinita, sostituibile con `icon`. Usa un invito specifico come «Cerca un prodotto». Senza `placeholder` compare «Cerca nell’elenco». Touch predefinita. Il nome accessibile viene dall’etichetta visibile. |
+| `value`, `defaultValue`, `onValueChange`, `clearable` | Valore confermato come Select. Solo una voce abilitata può essere scelta. Cancella azzera anche la ricerca. |
+| `inputValue`, `onInputValueChange`, `autoComplete` | Testo modificabile controllato oppure interno. Il suggerimento facoltativo (attivo di base) deriva da un prefisso di etichetta abilitata, con cursore in fondo, senza selezione o composizione. Destra completa e attiva quella voce senza selezionarla. Invio la conferma subito. Una modifica azzera la voce attiva. Con `loadOptions` il completamento mantiene i risultati già caricati fino alla prossima modifica. |
+| `options`, `filter` | Voci e gruppi come Select, con `keywords` opzionali. Ignora accenti e maiuscole, privilegia i prefissi, mantiene i gruppi. Un predicato (voce, ricerca) sostituisce il filtro. Con false si usa l’ordine ricevuto. |
+| `loadOptions`, `loading`, `emptyMessage`, `noResultsMessage` | Ricerca asincrona facoltativa (testo, AbortSignal) con risultati già filtrati. Solo l’ultima risposta può apparire. Passa in options le scelte iniziali. Distingui elenco vuoto, ricerca senza esito e caricamento. |
+| `open`, `onOpenChange` | Apertura controllata o interna. Le frecce verticali attivano una voce. Invio la conferma. Nessuna prima scelta automatica. Escape, Tab, uscita e clic esterno scartano la ricerca e ripristinano l’etichetta confermata. Tab prosegue nell’ordine naturale. |
+| `name`, `form`, `required`, `invalid`, `errorMessage`, `disabled` | Solo la scelta confermata partecipa al modulo. Il testo da solo non soddisfa required. Il reset ripristina i dati iniziali, il chiamante ripristina le proprietà controllate. Disabled esclude il campo. |
+| `ref`, `autoFocus`, `onFocus`, `onBlur` | Riguardano l’input. aria-activedescendant indica la voce attiva. aria-selected indica la scelta. Lo stato accessibile comunica completamento, selezione ed esito della ricerca. |
+
+Prova [Assistita nello Studio](docs/STUDIO.md#combobox). Testo libero, selezione multipla, azioni e destinazioni restano fuori dal componente.
+
+## MultiSelect
+
+28 dicembre 2026 · Il titolare ha approvato **Assistita** per più scelte. Campo Superficie, Field, completamento e opzioni di Combobox, geometria e movimento di Select Sospesa. Un contatore resta a destra della ricerca senza aumentare l’altezza. Niente chip. Solo la lista scorre con Brace. Filtri e azioni sono pulsanti esterni alla listbox multiselezione.
+
+| Proprietà | Uso |
+| --- | --- |
+| `value`, `defaultValue`, `onValueChange` | Array di identificativi stringa. Ordine di selezione, un solo valore per chiave. Il chiamante aggiorna il valore controllato. |
+| `options`, `filter`, `inputValue`, `onInputValueChange`, `autoComplete` | Voci, gruppi, ricerca e suggerimento come Combobox. La pagina corrente arriva in options. Con filter falso il chiamante filtra Tutte e scarta risposte superate. Selezionate cerca localmente anche tra le scelte delle pagine precedenti. Fornire le etichette iniziali, altrimenti fino al primo caricamento appare la chiave. |
+| `showSelectedFilter`, `selectAll`, `clearable` | Di base mostra Tutte e Selezionate. Abilita separatamente aggiunta e cancellazione collettiva. Seleziona risultati comprende tutte le voci abilitate della pagina filtrata, incluse quelle fuori schermo. Deseleziona tutte azzera la selezione globale, anche fuori pagina e filtro. Mai risultati parziali. |
+| `minSelected`, `maxSelected` | Limiti interi inclusivi (di base zero e nessun massimo). Al minimo non rimuovere altre voci. Con minimo positivo non azzerare. Al massimo lascia rimovibili le voci scelte. Una voce disabilitata è bloccata. Non troncare valori forniti dal chiamante. |
+| `label`, `placeholder`, `icon`, `size`, `fullWidth`, `surface`, `description`, `errorMessage`, `emptyMessage`, `noResultsMessage` | Come Combobox. Distingui elenco vuoto, nessuna scelta e ricerca senza risultati. |
+| `open`, `onOpenChange`, `loading`, `disabled` | Il menu resta aperto dopo ogni modifica e la ricerca torna vuota. In caricamento conserva i valori ed escludi azioni sui risultati in arrivo. Disabled esclude interazioni e invio. |
+| `name`, `form`, `required`, `invalid` | Solo le chiavi confermate entrano nel modulo con nome ripetuto. Required richiede almeno una scelta alla verifica. Il reset ripristina i dati iniziali, a carico del chiamante se controllati. |
+
+28 dicembre 2026 · Il titolare ha approvato la visualizzazione delle sole azioni collettive eseguibili. Nascondi l’aggiunta senza nuove voci, durante il caricamento o se il blocco supera il massimo. Nascondi l’azzeramento senza scelte, con minimo positivo o con scelte bloccate. Se mancano entrambe, togli anche la riga. Spiega in chiaro il limite, quante voci sono disponibili o come rimuoverle. La spiegazione resta testo e non chiude il menu.
+
+Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le scelte abilitate. Tab raggiunge i comandi e prosegue fuori dal campo. Esc e uscita chiudono senza perdere scelte. Vedi [prove nello Studio](docs/STUDIO.md#multiselect).
+
+## Date Picker
+
+28 dicembre 2026 · Il titolare ha approvato **Navigatore Assistito** per una singola data civile. Usa Field e Superficie con le quattro altezze di Select. Il pulsante calendario apre la superficie Sospesa con ombra High, raggi concentrici e Brace se manca spazio. Mantieni sei settimane da lunedì e lo stesso ingombro per dodici mesi e dodici anni. Le frecce cambiano mese, anno o decennio secondo la griglia. Mese e anno spostano soltanto il riferimento.
+
+28 dicembre 2026 · Il titolare ha approvato la sola selezione per **Disponibilità**. Con `selectionOnly` tutta la superficie è un comando come in Select. Clic, tocco, Invio, Spazio e ↓ aprono il calendario. Escludi digitazione, incolla e tastiera virtuale. I limiti valgono anche per la selezione. Negli altri esempi resta la digitazione assistita. **Data con limiti** permette di provare la scrittura con gli stessi giorni disponibili ed esclusi.
+
+Il calendario segue `surface` anche sul fondo scuro. Applica la stessa palette a giorni, mesi, anni, comandi e Brace. Su scuro usa inchiostro chiaro, selezione Vermilion chiara e testo Disabled attenuato sul fondo uniforme. Preserva i rapporti di contrasto Disabled, gli ingombri, le ombre e il movimento. Questa scelta riguarda solo il calendario di Date Picker.
+
+- `value`, `defaultValue` e `onValueChange` usano `YYYY-MM-DD` gregoriano, anni 0001–9999, o stringa vuota. Nessuna conversione di fuso. `locale` localizza i nomi, di base italiani. Il campo usa sempre GG/MM/AAAA. Accetta anche otto cifre e incolla ISO. Non aggiustare numeri impossibili, troncare cifre o sostituire date fuori dai limiti.
+- `minDate` e `maxDate` includono gli estremi. `isDateDisabled` riceve la data civile. Un mese o anno senza giorni disponibili è disabilitato. `defaultMonth` (YYYY-MM o data intera) indica il punto di partenza a campo vuoto, altrimenti parti dalla selezione o da oggi. `open` e `onOpenChange` controllano il menu. `showToday` e `showOutsideDays` sono attivi di base. `clearable` aggiunge i comandi Cancella.
+- `label`, `id`, `description`, `placeholder`, `fullWidth`, `surface` e `size` seguono i campi condivisi. `required` richiede la data. `invalid` ed `errorMessage` segnalano l'esito esterno. Il controllo visibile convalida la bozza. Solo il valore coerente e confermato partecipa al modulo con `name`. Il reset torna a defaultValue. Il chiamante ripristina le proprietà controllate.
+- Invio e uscita dal campo confermano il testo valido. Esc ripristina la conferma precedente. La scelta del giorno o Oggi conferma subito. Il contorno Action Primary identifica la scelta, la sottolineatura il periodo corrente, Impulso Soft il focus. Mantieni separati Hover, Active e selezione. Nei tre livelli applica la [regola Disabled](#disabled) del menu anche alla pressione, senza fascia di fondo. Il campo disabilitato conserva segni e geometria, senza focus o dati nel modulo.
+
+Vedi [prove in Studio](docs/STUDIO.md#date-picker).
+
+## Time Picker
+
+28 dicembre 2026 · **Navigatore Assistito** per un solo orario di 24 ore. `TimePicker` e [Date Picker](#date-picker) usano lo stesso campo `PickerField`, il posizionamento di Select, la gestione del focus di `usePickerMenu` e le superfici di `Picker.css`. Le tre griglie occupano lo stesso spazio. Tieni il fondo uniforme sulle celle [Disabled](#disabled), anche durante la pressione. Il bordo identifica la scelta confermata. Cursore da tastiera e bozza sono indipendenti.
+
+- `value`, `defaultValue` e `onValueChange` usano `HH:mm` da 00:00 a 23:59 o la stringa vuota. Nessuna data associata. Scrivi quattro cifre o incolla l’orario formattato. Invio e uscita dal campo confermano solo un testo valido. Esc annulla la bozza. `clearable` aggiunge Cancella.
+- `minTime` e `maxTime` includono gli estremi. Quando l’inizio supera la fine, solo `allowOvernight` consente di attraversare mezzanotte. Per esempio dalle 22:15 alle 02:30 sono ammessi gli orari dalle 22:15 in poi e fino alle 02:30 incluse. Due estremi uguali indicano un solo minuto.
+- `minuteStep` è un intero da 1 a 60, di base 1, con incrementi dal minuto 00 di ogni ora. `isTimeDisabled` esclude altri orari. Limiti malformati e incrementi non validi impediscono la scelta. `showNow`, attivo di base, mostra Adesso. Leggi l’orologio locale e disabilita il comando se il minuto corrente non è ammesso. Non arrotondare.
+- `open` e `onOpenChange` controllano il menu. Ore presenta 24 celle. Scegliere 20 scrive la bozza 20: e apre sei gruppi. 30–39 porta a dieci orari da 20:30 a 20:39. Solo il minuto finale conferma e chiude. Disabilita ore e gruppi senza minuti ammessi. I comandi superiori consentono di tornare sui propri passi.
+- `label`, `placeholder`, `description`, `size`, `fullWidth`, `surface` e `id` seguono Date Picker. `required` richiede un valore. `invalid` ed `errorMessage` indicano un errore esterno. `disabled` esclude il controllo dal modulo. Una bozza incompleta, non ammessa o diversa dalla conferma blocca l’invio e non espone il vecchio valore con `name`. Il reset ripristina defaultValue. Il chiamante ripristina i valori controllati.
+
+Vedi [prove in Studio](docs/STUDIO.md#time-picker).
+
+## Checkbox Elastica
+
+28 dicembre 2026 · Scelta del titolare. L’indicatore quadrato ha un raggio dedicato di 6 px alla base di 16 px. L’export Figma passa da S a M. In `geometry.css` il token condiviso `--radius-indicator` sottrae Border Strong a Radius M. Il bordo interno e Impulso Soft seguono il profilo. Le aree interattive usano Control Height, con minimo Touch su puntatori grossolani.
+
+| size | Quadrato | Area minima con mouse |
+| --- | ---: | ---: |
+| compact | Icon S · 16 px | 32 px |
+| default (iniziale) | Icon M · 20 px | 40 px |
+| touch | Icon L · 24 px | 48 px |
+| large | Icon L · 24 px | 56 px |
+
+- Usa `label` per il nome visibile. L’intera riga attiva l’input nativo. Il quadrato resta allineato alla prima riga del testo. `surface` sceglie light o dark. Fondo neutro a riposo, scuro con segno chiaro quando selezionato o parziale.
+- Scegli `checked` con `onCheckedChange(boolean)` oppure `defaultChecked`. `indeterminate` controlla la proprietà nativa e il trattino. Il valore booleano determina invio e obbligatorietà. Il chiamante aggiorna le proprietà controllate anche al reset.
+- `name`, `value`, `form`, `required`, `disabled`, `ref`, attributi ARIA ed eventi raggiungono l’input. Field associa `description` ed `errorMessage`. `invalid` blocca la validazione nativa anche con la casella spuntata.
+- Per la selezione collettiva conta solo le opzioni abilitate. A zero scelte lascia vuoto, con parte delle scelte mostra il trattino, con tutte mostra la spunta. A lista utile vuota disabilita il comando. Conserva le opzioni bloccate. Valida il gruppo sul fieldset, separatamente da ciascun required.
+
+Vedi [movimento](docs/MOTION.md#checkbox-elastica) e [prova in Studio](docs/STUDIO.md#checkbox).
+
+## Radio Button Nucleo Elastico
+
+28 dicembre 2026 · Scelta del titolare. `RadioGroup` raccoglie opzioni `RadioButton` con valori stringa distinti. Un solo valore selezionato. Il browser gestisce Tab, frecce e Spazio attraverso input radio con lo stesso nome. Una seconda pressione sulla scelta corrente la conserva. Le voci disabilitate sono escluse dalla navigazione e dai dati del modulo.
+
+- Il diametro e l’area interattiva seguono la [scala di Checkbox](#checkbox-elastica). Usa Radius Full. Su entrambi i fondi conserva la superficie neutra chiara, il bordo scuro e il nucleo scuro di metà diametro. Per Disabled attenua il riempimento chiaro, il bordo e il nucleo con i token condivisi. Impulso Soft segue il cerchio. Vedi [movimento](docs/MOTION.md#radio-button-nucleo-elastico).
+- Ogni opzione ha `value`, `label`, `description`, `disabled`, `id`, attributi ARIA, eventi e ref dell’input. Il testo può andare a capo. La scelta e l’obbligatorietà appartengono al gruppo.
+- Il gruppo accetta `value` con `onValueChange` oppure `defaultValue`. Al reset il chiamante ripristina il valore controllato. Usa un `name` distinto per ogni gruppo del modulo. Fuori dai moduli puoi ometterlo e usare il nome generato. `form` associa anche un modulo esterno.
+- `label` identifica il gruppo, `description` lo descrive. `size` parte da default, `orientation` da vertical. Horizontal torna a capo quando manca spazio. `surface` sceglie light o dark. `disabled` blocca il gruppo. `required` richiede una scelta disponibile, `invalid` blocca la conferma, `errorMessage` spiega l’errore una sola volta sul gruppo. Per riservare lo spazio del messaggio anche nei gruppi facoltativi passa `errorMessage` fin dal primo render.
+
+## Switch Scatto
+
+28 dicembre 2026 · Scelta del titolare. `Switch` usa un input checkbox con `role="switch"` e un’etichetta Field. In Off il cursore chiaro sta a sinistra e il tratto è orizzontale. In On il cursore sta a destra, il tratto è verticale e il fondo è scuro. Conserva entrambe le indicazioni anche con i colori Disabled e di sistema. Impulso Soft segue il profilo Full della capsula.
+
+| size | Capsula | Cursore | Area minima con mouse |
+| --- | ---: | ---: | ---: |
+| compact | 36 × 20 px | 14 px | 32 px |
+| default | 44 × 24 px | 18 px | 40 px |
+| touch | 48 × 28 px | 22 px | 48 px |
+| large | 56 × 32 px | 24 px | 56 px |
+
+- Dimensioni alla base di 16 px. Centra il cursore sulla semicirconferenza di arrivo. La riga cliccabile ha un minimo Touch sui puntatori grossolani. `labelPosition` posiziona il testo prima (`start`) o dopo (`end`, predefinito) la capsula. `surface` sceglie light o dark.
+- Disabled, variante B approvata il 28 dicembre 2026. Fondo, bordo e tratto hanno lo stesso colore. Sul chiaro usa i neutri condivisi della traccia (400 per il fondo, 800 per il cursore) con etichetta 600. Sullo scuro usa la coppia inversa della traccia (miscela 800/600 e 400/300), con etichetta 500. Il rapporto tra il fondo bloccato e ciascuno dei due stati disponibili deve raggiungere almeno 1,60 sul chiaro e 2,30 sullo scuro. Almeno 4,5 per etichetta, cursore e tratto. Niente ombra o risposta alla pressione.
+- Usa `checked` con `onCheckedChange(boolean)` oppure `defaultChecked`. Il chiamante ripristina il valore controllato al reset. Tab porta il focus e Spazio cambia la scelta. `label` è il nome stabile, `description` si aggiunge ad aria-describedby.
+- `id`, `name`, `value`, `form`, `disabled`, `required`, ref ed eventi raggiungono il controllo nativo. Solo On abilitato entra nel modulo. Due soli valori, senza stato parziale, di errore o di caricamento dedicato.
+
+Vedi [movimento](docs/MOTION.md#switch-scatto) e [prova in Studio](docs/STUDIO.md#switch).
+
+## Slider Superficie
+
+28 dicembre 2026 · Scelta del titolare. Un solo valore su un input range nativo. Il riempimento scuro termina sotto il cursore chiaro. Traccia, riempimento e cursore condividono il centro alle due estremità e usano Radius Full. Impulso Soft segue l’area interattiva. Su fondo chiaro e scuro mantieni il bordo distinguibile, la scala di Field e i colori Disabled condivisi.
+
+| Misura | Traccia | Area minima |
+| --- | --- | --- |
+| Compact | 16 px | 32 px |
+| Default | 20 px | 40 px |
+| Touch | 24 px | 48 px |
+| Large | 32 px | 56 px |
+
+Con puntatore grossolano riserva almeno Touch. Mantieni indipendenti passo e tacche. Le cifre di ogni tacca e limite restano su una sola riga, compresi 100 e 10 a destra. Riserva lo spazio per il valore e i decimali in modo che la lunghezza della traccia resti costante.
+
+Usa `value` con `onValueChange` oppure `defaultValue`. `onValueCommit` conferma la modifica al termine del gesto o della sequenza di tasti. Il formato visivo e quello annunciato possono includere un’unità. Il valore nel modulo resta numerico. Vedi [movimento](docs/MOTION.md#slider-superficie) e [prova](docs/STUDIO.md#slider).
+
+## RangeSlider Superficie
+
+28 dicembre 2026 · Richiesta del titolare. Due cursori sulla stessa traccia di Slider, con il riempimento fra i centri e la stessa [risposta elastica](docs/MOTION.md#slider-superficie). Il punto più vicino alla pressione determina quale estremo muovere. Minimo e massimo conservano l’ordine e possono coincidere. Da quel punto trascina a sinistra per abbassare il minimo o a destra per alzare il massimo. Con Tab raggiungi prima il minimo e poi il massimo. Home ed End si fermano ai limiti del singolo estremo.
+
+`value`, `defaultValue`, `onValueChange` e `onValueCommit` usano una coppia di numeri. Il modulo contiene due valori con lo stesso `name`, leggibili con `FormData.getAll`. Ogni estremo ha nome accessibile, limiti aggiornati, descrizione e valore formattato. Il primo usa `id`, il secondo aggiunge `-max`.
+
+Per **entrambi gli slider** in Disabled usa la palette dello Switch. La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, attenua testo e valore. Niente ombre o risposta alla pressione. Confronta nel primo gruppo di esempi a parità di posizione su entrambi i fondi.
+
+## File Upload
+
+28 dicembre 2026 · Il titolare ha approvato **Superficie** (campo e lista), **Deposito** (rilascio esteso) e **Raccolta** (griglia) solo come simulazione in Studio con contratto di sicurezza. Riusa Field, le superfici di Select, Button, Impulso Soft, il rimbalzo elastico e Brace sui due fondi. Disabled accanto all’esempio disponibile. Al limite mantieni la rimozione. Il deposito ha sempre un’alternativa da tastiera.
+
+I file locali restano Selezionati, senza invio, anteprima, progresso o approvazione. Solo i campioni dichiarati possono mostrare gli stati successivi. La fine del trasferimento porta a Verifica. Solo dopo esito positivo si vede l’anteprima di esempio. Nessun PDF reale senza CDR. Vedi [contratto e condizioni per la produzione](docs/FILE-UPLOAD.md).
 
 ## Logo
 

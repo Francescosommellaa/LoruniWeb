@@ -1,0 +1,77 @@
+.picker-field { min-width: 0; }
+.picker-field .floating-toggle { --menu-width: calc(5 * var(--dimensions-control-height-touch)); }
+.picker-menu.select-menu {
+  --gap: var(--dimensions-spacing-8);
+  --cell-height: var(--dimensions-control-height-default);
+  --menu-limit: 100dvh;
+  width: calc(7 * var(--dimensions-control-height-touch) + 2 * var(--gap));
+}
+.picker-menu .select-items.floating-caption {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+.picker-menu button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--cell-height);
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: var(--dimensions-radius-m);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.date-nav, .picker-grid [role="row"], .picker-actions { display: grid; align-items: center; }
+.date-nav { grid-template-columns: var(--cell-height) minmax(0, 1fr) calc(2 * var(--cell-height)) var(--cell-height); }
+.date-month, .date-week { text-transform: capitalize; }
+.picker-grid {
+  display: grid;
+  height: calc(6 * var(--cell-height) + var(--dimensions-control-height-compact));
+  grid-template-rows: repeat(4, 1fr);
+}
+.picker-grid [role="row"] { grid-template-columns: repeat(3, minmax(0, 1fr)); height: 100%; }
+.picker-grid[data-view="days"] { grid-template-rows: var(--dimensions-control-height-compact) repeat(6, var(--cell-height)); }
+.picker-grid[data-view="days"] [role="row"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.picker-grid [role="gridcell"], .picker-grid button { height: 100%; }
+.date-week { text-align: center; font: var(--font-ui-body-s); color: var(--colori-semantici-ui-text-secondary); }
+.picker-actions { grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: var(--gap); }
+.picker-menu [data-outside] { color: var(--colori-semantici-ui-text-muted); }
+.picker-menu [aria-selected="true"] button, .picker-menu [aria-pressed="true"] {
+  color: var(--colori-semantici-ui-action-primary);
+  font-weight: var(--typography-ui-heading-m-font-weight);
+  border: var(--dimensions-border-strong) solid currentColor;
+}
+.picker-menu [aria-current] button { text-decoration: underline; text-underline-offset: var(--dimensions-spacing-4); }
+@media (hover: hover) {
+  .picker-menu button:enabled:hover { background: var(--colori-semantici-ui-background-canvas); }
+}
+.picker-menu button:enabled:active { background: var(--colori-semantici-ui-surface-subtle); }
+.picker-menu button:disabled { color: var(--disabled-option-ink); cursor: not-allowed; }
+@media (forced-colors: none) {
+  .date-calendar[data-surface="dark"] {
+    color-scheme: dark;
+    background: var(--colori-semantici-brand-dominant);
+    color: var(--colori-semantici-ui-text-inverse);
+    outline: var(--dimensions-border-default) solid var(--colori-base-neutral-800);
+    outline-offset: calc(-1 * var(--dimensions-border-default));
+  }
+  .date-calendar[data-surface="dark"] .date-week { color: var(--colori-semantici-brand-surface); }
+  .date-calendar[data-surface="dark"] [data-outside]:enabled { color: var(--colori-base-neutral-400); }
+  .date-calendar[data-surface="dark"] :is([aria-selected="true"] button, button[aria-pressed="true"]):enabled {
+    color: var(--colori-base-vermilion-200);
+  }
+  @media (hover: hover) {
+    .date-calendar[data-surface="dark"] button:enabled:hover { background: var(--field-fill); }
+  }
+  .date-calendar[data-surface="dark"] button:enabled:active { background: var(--colori-base-neutral-800); }
+}
+@media (forced-colors: active) {
+  .picker-menu button:disabled { color: GrayText; }
+  .picker-menu [aria-selected="true"] button { border-color: Highlight; }
+}

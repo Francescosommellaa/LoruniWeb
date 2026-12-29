@@ -1,0 +1,18 @@
+.scroll-header {
+  top: 0;
+  z-index: 3;
+  transition: none;
+}
+/* Leave room for the returning header when tabbing backwards. */
+.scroll-header ~ main :focus-visible { scroll-margin-top: 10rem; }
+[data-descending] .scroll-header:not(:has(:focus-visible, :popover-open, .bar-toggle[aria-expanded=true])) {
+  translate: 0 -100%;
+}
+
+.page-end {
+  padding-bottom: max(var(--dimensions-spacing-8), env(safe-area-inset-bottom));
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-header { transition: translate 300ms ease-in-out, background-color 240ms ease-in-out; }
+}

@@ -18,27 +18,169 @@ Entrambi usano la radice della repository privata `Francescosommellaa/LoruniWeb`
 
 Pages completa la cronologia Git se necessario, esegue `node scripts/contract-check.mjs web --delivery`, quindi `pnpm studio:deploy` e `test -f dist-studio/index.html`. Un errore blocca la distribuzione. Solo Pages carica la directory Studio. Dopo il push confrontare SHA del ramo, deploy canonico e asset serviti senza credenziali. In caso di errore correggere su `loruni-dev`. Per un ripristino remoto usare solo una versione già verificata per uso pubblico e autorizzata.
 
+## Navigazione tra componenti
+
+Il 29 dicembre 2026 il titolare ha approvato l’indice per responsabilità. Azioni e navigazione raccoglie Button, Link, NavigationLink e BackToTop. Campi di input inizia con Text Input e include i controlli di scelta, regolazione e caricamento. Elementi visivi ed effetti raccoglie Brace e Cursor & Smoke Effect. Fondamenti correlati rimanda a Raggi e bordi, Ombre e Dimensioni, fuori dalla sequenza delle schede.
+
+In fondo a ogni scheda segui l’ordine dell’indice Componenti anche al cambio di gruppo. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso NavigationLink. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
+
+Separa le voci con spaziature e titoli, senza divisori. Conserva i bordi dei controlli e delle anteprime. Per le righe di navigazione usa il minimo Touch con Radius L. Distingui passaggio, pressione e focus da tastiera senza spostare testo e icone a riposo. Mantieni riconoscibile la pagina corrente.
+
+Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano lo stesso Ghost di Componenti. La direzione rimane visibile sopra il nome della destinazione e si può cliccare anche sull’etichetta. In Button il riferimento a Dimensioni dei controlli nei Fondamenti si trova accanto agli esempi di dimensione.
+
+Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwright>` per confrontare i due collegamenti con Componenti. Verifica l’onda, lo spostamento delle frecce e il ritorno allo stato iniziale.
+
+Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
+
+## Number Input
+
+28 dicembre 2026 · Apri `#componenti/number-input`. Prova Superficie e Contatore sui due fondi. Prezzo è controllato e Bicchieri usa il valore iniziale. Verifica legge il modulo in memoria. Ripristina riporta anche l’ultima conferma al valore iniziale. La scheda non effettua invii.
+
+- `src/components/NumberInput.tsx` accetta `value` oppure `defaultValue` di tipo `number | null`. Il vuoto è `null`. In modalità controllata riporta il valore di `onValueChange` in `value`. Le bozze complete entro i limiti e il vuoto aggiornano la scelta. Il testo incompleto o errato resta nell’editor. Escape ripristina anche il dato controllato. `onValueCommit` segnala la conferma con Invio, all’uscita o a ogni passo eseguito. Un campo obbligatorio vuoto blocca il modulo.
+- `name` identifica un solo valore confermato, senza separatori di gruppo o unità. Con una bozza valida resta il dato precedente fino alla conferma. Una bozza pendente impedisce l’invio nativo. Un errore esclude il dato. Il vuoto facoltativo confermato produce una stringa vuota e lo zero produce `0`. `readOnly` permette la copia e conserva il dato nel modulo. `disabled` lo esclude.
+- `number-model.ts` usa il formato locale di `Intl.NumberFormat`. Il formato iniziale è `decimal`, con locale `it-IT` e passo 1. `percent` usa punti percentuali, per esempio 12,5 per 12,5%. `currency` usa unità maggiori, EUR salvo diversa indicazione. Le cifre decimali ammesse derivano da `precision`, in sua assenza dalla valuta o dal passo. Con euro il passo 0,01 vale un centesimo. Il passo deve essere positivo e rappresentabile, come i limiti, alla precisione scelta. La digitazione non deve essere multipla del passo.
+- Per sommare, il modello ricava le unità intere dalle cifre decimali. Rifiuta cifre eccedenti, gruppi irregolari, interi oltre il limite sicuro e perdite di cifre nel ritorno a `number`. Copia e incolla seguono il locale. All’ingresso nel campo il numero è modificabile senza gruppi e simboli. Su schermi stretti un importo che non entra per intero è riportato anche sotto il campo.
+- `mode` accetta `superficie` o `contatore`. `size` accetta `small`, `medium` o `large` (iniziale). Su touch le aree attive arrivano almeno a Touch. `repeatOnHold` è disattivato salvo richiesta. La ripetizione del pulsante termina al limite, al rilascio, all’uscita del puntatore o all’annullamento.
+
+Esegui `node --test scripts/number-input.test.mjs`, poi `pnpm studio:deploy` e `node scripts/check-number-input.mjs <percorso-playwright>`. Chrome a 1440 × 940, 390 × 844 e 320 × 740, entrambi i fondi, tocco simulato sui due stretti. Verifica anche il cambio di preferenza durante l’assestamento e l’interruzione della pressione. Completa con tastiera virtuale, tocco reale e lettore di schermo.
+
+## Select
+
+Con il mouse passa sulle voci, sulle icone e sulla spunta. Verifica Hover e Press di Cursor e il cursore Disabled su Responsabile. In Fascia oraria trascina la presa di Brace fino in fondo e risali. La presa si allarga verso l’interno senza spostare le opzioni. Esegui `node scripts/check-select-pointer.mjs <percorso-playwright>` con le barre native visibili. Il comando controlla anche i pixel di indicatore e traccia sui due fondi. Aggiungi l’URL con barra finale per verificare lo Studio pubblicato.
+
+Apri `#componenti/select` dopo Textarea. Confronta Sospesa su entrambi i fondi. Usa Select per un elenco breve e definito. In Ruolo premi S per spostarti su Sala. Il campo non è editabile e la lista rimane completa. Controlla anche Aliquota IVA. Prova Verifica senza Ruolo, scegli una voce, riapri e passa dalla voce selezionata a una diversa. Controlla la spunta durante la pressione, annulla con Esc, cancella e ripristina. Cambia il turno per risolvere l’errore. Alterna caricamento e opzioni di Sede. In Fascia oraria prova una voce lunga, poi apri vicino al margine inferiore e cambia la dimensione della finestra.
+
+Dopo `pnpm studio:deploy` esegui `node scripts/check-select.mjs <percorso-playwright>` con Chrome. Per la versione pubblicata aggiungi l’URL dello Studio con barra finale. A 1440, 390 e 320 px il controllo confronta superficie, ombra e selezione con Studio/Sito web, verifica gruppi, tastiera, modulo, scroll e riduzione del movimento. A 390 px verifica anche i fotogrammi iniziale e finale di un menu più largo del campo. Il tocco è emulato. Prova separatamente lettore di schermo e dispositivo fisico.
+
+## Combobox
+
+Apri `#componenti/combobox` dopo Select. Usa Combobox per cercare in cataloghi ampi. Controlla la lente predefinita, il placeholder «Cerca un prodotto» e l’icona personalizzata in Vino. In Prodotto prova «am», seleziona il testo e sposta il cursore. La lista si filtra mentre scrivi. Solo in fondo → accetta il completamento predittivo e attiva Americano. Controlla il contorno, l’assenza di spunta e il valore del modulo ancora vuoto. Premi subito Invio e riapri per controllare colore e spunta. Ripeti modificando il testo dopo →. Invio da solo deve lasciare la scelta precedente. «ne» trova Negroni disabilitato e Spritz tramite «bollicine». «neg» lascia la sola voce disabilitata. Esc, Tab e clic esterno ripristinano l’ultima scelta. Prova anche cancellazione e reset.
+
+Su entrambi i fondi controlla Fornitore senza completamento, Vino con filtro iniziale e Ingredienti con «cafe». La voce Café precede Sciroppo al café. Scorri Ingredienti con Brace e prova il cambio di direzione del menu. In Distillato sostituisci «g» con «ru» prima della risposta. Deve restare solo Rum. Scrivi «gi», attendi Gin, premi → e subito Invio. La selezione deve riuscire senza attendere una nuova richiesta. La simulazione è locale, senza connessioni.
+
+Dopo `pnpm studio:deploy` (build e controlli locali) esegui `node scripts/check-combobox.mjs <percorso-playwright>` con Chrome. Verifica i due fondi a 1440 × 940, 390 × 844 e 320 × 740, anche con tocco emulato e movimento ridotto. Una seconda finestra Chrome con scrollbar visibili controlla spessore, stabilità e trascinamento. Ripeti `check-select.mjs`, `check-text-input.mjs` e `check-brace.mjs` con lo stesso argomento per le primitive comuni. Il test di composizione usa eventi sintetici. Prova separatamente IME di sistema, lettore di schermo e tocco fisico.
+
+## MultiSelect
+
+Apri `#componenti/multiselect` dopo Combobox. In Cocktail verifica il campo vuoto, cerca «am», completa con Destra e scegli con ↓ e Invio. Cerca «bollicine» e aggiungi i risultati. Al massimo di due controlla che si possano rimuovere le scelte. Cerca anche in Selezionate e prova la cancellazione globale con un filtro senza risultati. In Bicchieri il minimo è uno. Prova il reset e verifica che FormData.getAll('cocktail') contenga solo le chiavi confermate.
+
+In Cocktail, con quattro risultati e massimo due, verifica il messaggio senza pulsanti collettivi. Filtra per «am» per ottenere l’azione disponibile. In Bicchieri seleziona tutte e tre le voci e rimuovile una alla volta fino al minimo. La cancellazione totale resta assente. Premi due volte il testo informativo e controlla che il focus resti sul campo e il menu aperto.
+
+Con `node scripts/check-disabled-pointer.mjs <percorso-playwright>` controlla su entrambi i fondi che pressione e rilascio sui campi disabilitati, sulle etichette e sulle frecce mantengano il gesto Disabled senza modificare il bordo o spostare il focus sul campo. La prova include il pulsante indisponibile nella scheda Cursor.
+
+In Ingredienti passa da 250 a 300 a zero scelte. Verifica contatore e altezza, scorri fino all’ultima voce e controlla che solo la lista usi Brace. In Distillati cambia pagina tra due scelte e ritrovale entrambe in Selezionate. Nessun servizio esterno.
+
+Dopo `pnpm studio:deploy` (sola build e controlli locali) esegui `node scripts/check-multiselect.mjs <percorso-playwright>` con Chrome. Fondi chiaro e scuro, 1440 × 940, 390 × 844 e 320 × 740, tocco simulato sui due stretti e movimento ridotto a 320. Verifica anche una voce intera e i comandi a 568 × 320, la presa della scrollbar con Chrome a barre visibili e il cambio di preferenza durante una riapertura. Ripeti le verifiche di Combobox, Select, Text Input e Brace indicate sopra. Completa con tastiera virtuale, tocco fisico e lettore di schermo su dispositivo reale.
+
+## Date Picker
+
+In `#componenti/date-picker` confronta Data dell’evento e Data archiviata sui due fondi. Prova le quattro altezze e la larghezza ridotta. Digita 29022024, conferma con Invio e verifica che il modulo mostri 2024-02-29. Sostituisci l’anno con 2023, prova Verifica e ripristina con Esc. Una bozza incoerente deve bloccare anche requestSubmit e non lasciare la vecchia data in FormData.
+
+Apri con ↓ o il pulsante calendario. Verifica le frecce, Home e Fine, Pagina su e giù e il salto annuale con Maiusc nei giorni. Apri mese e anno direttamente, cambia decennio, torna alla data senza spostare la selezione. In Disponibilità prova le due date estreme e il 14 febbraio escluso. In Prima apertura controlla i nomi inglesi e l’assenza dei giorni esterni. Prova Oggi, Cancella, Ripristina e la chiusura esterna.
+
+In Disponibilità prova anche l’apertura dal testo e dall’icona con clic e tocco, Invio e Spazio. La superficie non accetta digitazione o incolla. Ripeti la scrittura in Data con limiti. Verifica che il calendario segua il fondo in tutte le griglie senza modificare Time Picker. Usa `node scripts/check-date-selection.mjs <percorso-playwright>` dopo la build, aggiungendo eventualmente l’URL dello Studio con barra finale.
+
+`pnpm check` include `scripts/date-picker.test.mjs`. Dopo la build locale dello Studio esegui `node scripts/check-date-picker.mjs <percorso-playwright>` con Chrome. Verifica entrambi i fondi a 1440 × 960, 390 × 844, 320 × 640 e 568 × 320, fusi diversi, tocco simulato, movimento ridotto, inversione della chiusura, colori forzati e contrasto Disabled. Controlla separatamente la tastiera virtuale, il tocco fisico e la lettura delle date con un lettore di schermo.
+
+## Time Picker
+
+In `#componenti/time-picker` prova i due fondi, le quattro taglie e la larghezza compatta. In Inizio serata digita 2037 e premi Invio. Verifica deve mostrare 20:37. Sostituisci i minuti con 60, prova l’invio e premi Esc nel campo. La bozza non può lasciare in FormData l’orario precedente. Prova anche Cancella, Adesso e Ripristina.
+
+Apri con ↓. Usa frecce, Home e Fine per la riga, Pagina su e giù per gli estremi disponibili. Invio o Spazio scelgono la cella. Passa da Ore a Gruppi e Minuti, poi torna indietro dai comandi superiori. Il focus si sposta indipendentemente dal bordo di selezione. In Turno notturno confronta 23:45 e 00:45. Il gruppo 10–19 delle 00 è bloccato perché 00:15 è escluso e il passo è 15. In Aperitivo controlla il passo di cinque minuti e Adesso senza arrotondamenti.
+
+`pnpm check` include `scripts/time-picker.test.mjs`. Dopo la build locale esegui `node scripts/check-time-picker.mjs <percorso-playwright>` e la prova originale di [Date Picker](#date-picker) per le primitive condivise. Chrome su chiaro e scuro a 1440 × 960, 390 × 844, 320 × 640 e 568 × 320. Verifica il tocco emulato, la riapertura durante la chiusura, il cambio di preferenza del movimento, i colori forzati, il contrasto Disabled e lo scorrimento Brace. Completa con tastiera virtuale, tocco e lettore di schermo su dispositivo reale.
+
+## Checkbox
+
+In `#componenti/checkbox` confronta le quattro misure e i due fondi. Prova Tab e Spazio, il clic sul testo lungo e l’inversione rapida. In Guarnizioni, Menta è selezionata e Arancia libera. Limone resta selezionato e disabilitato. Verifica senza scelte e senza conferma per distinguere i due messaggi, correggi una scelta alla volta e ripristina. I dati del modulo rimangono nella pagina.
+
+Dopo la build esegui `node scripts/check-checkbox.mjs <percorso-playwright>` a 1440, 390 e 320 px. Controlla quadrato, etichetta, focus, stato parziale, cambio della preferenza di movimento, validazione, FormData e reset.
+
+## Radio Button
+
+In `#componenti/radio-button` prova i due fondi. Da Ghiaccio verifica il gruppo vuoto, seleziona con Spazio e salta Tritato con le frecce. Ripeti la scelta e controlla che il modulo contenga un solo valore. In Formato usa le frecce orizzontali. In Bicchiere correggi la scelta controllata, poi ripristina il modulo. Guarnizione è disabilitato.
+
+Dopo la build esegui `node scripts/check-radio.mjs <percorso-playwright>` e la prova invariata `node scripts/check-checkbox.mjs <percorso-playwright>`. A 1440, 390 e 320 px controlla dimensioni, nucleo, sincronizzazione, tastiera, form, colori forzati e preferenza di movimento.
+
+## Switch
+
+In `#componenti/switch` prova le quattro misure su entrambi i fondi. Passa sulla riga in Off e On, poi esci. Il tratto ruota di 18° verso la prossima posizione e rientra. Controlla che il suo centro e il cursore restino fermi. Premi sul testo e sulla capsula. Solo il cursore si comprime e rimbalza come nello Slider. Inverti la direzione prima dell’arrivo e confronta i tratti orizzontale e verticale. Usa Tab e Spazio. In Preferenze verifica che solo gli interruttori attivi e disponibili entrino nel modulo. Ripristina riporta Avvisi su Off e Suoni su On. La prova è locale.
+
+Dopo la build esegui `node scripts/check-switch.mjs <percorso-playwright>` a 1440, 390 e 320 px. Controlla l’inversione durante la corsa, il cambio della preferenza di movimento, il focus, i colori forzati e i valori del modulo. Ripeti le verifiche di Checkbox e Radio Button. Con `node scripts/check-disabled-colors.mjs <percorso-playwright>` confronta entrambi gli stati bloccati con quelli disponibili. Verifica le [soglie dello Switch](../DESIGN.md#switch-scatto), i neutri di bordo, fondo, cursore, tratto ed etichetta e l’assenza di variazioni durante la pressione.
+
+## Slider
+
+In `#componenti/slider` confronta le quattro tracce e i due fondi. Prova pressione, trascinamento con inversione e rilascio. In Intensità confronta il dato corrente con l’ultima conferma anche tenendo una freccia premuta. Temperatura va da −10 a 10 °C a passi di 0,1. Verifica esclude Volume. Ripristina riporta i due valori iniziali. Luce ambiente è continua, senza numero a lato.
+
+Dopo la build esegui `node scripts/check-slider.mjs <percorso-playwright>` in Chrome a 1440, 390 e 320 px sui due fondi. La prova confronta le coordinate durante il gesto, le unità, il focus, gli estremi, i valori del modulo e la riduzione del movimento. Il tocco è emulato. Completa sul dispositivo con lettore di schermo e tocco fisico.
+
+## RangeSlider
+
+Apri `#componenti/range-slider` dopo Slider. Confronta Default e Non disponibile nei due esempi. In Intensità tieni premuta una freccia, confronta l’ultima conferma e rilascia. Muovi entrambi gli estremi, portali a coincidere e separali. Prova la coppia negativa e decimale in Temperatura. Verifica e Ripristina agiscono solo nel modulo locale. Volume è escluso.
+
+Dopo la build esegui `node scripts/check-range-slider.mjs <percorso-playwright>` e ripeti `check-slider.mjs`, `check-disabled-colors.mjs` e `check-switch.mjs`. Chrome su chiaro e scuro a 1440, 390 e 320 px controlla posizione, inversione, coincidenza, focus, form, movimento ridotto e colori forzati. Tocco emulato. Completa con tocco fisico e lettore di schermo su dispositivo.
+
+## File Upload
+
+Il 28 dicembre 2026 il titolare ha autorizzato la simulazione e il [contratto di sicurezza](FILE-UPLOAD.md). In `#componenti/file-upload` confronta Superficie, Deposito e Raccolta su entrambi i fondi. Prova Controlla a vuoto, aggiungi due immagini e rimuovine una. Trascina un file fuori e dentro Deposito. In Raccolta completa Aurora, riprova Alba e annulla. Verifica che il PDF rifiutato non si possa aprire né ritentare.
+
+Dopo `pnpm studio:deploy` (sola verifica locale) esegui `node scripts/check-file-upload.mjs <percorso-playwright>` con Chrome. Prova i due fondi a 1440 × 940, 390 × 844 e 320 × 740, tocco emulato e movimento ridotto a 320. Il test di policy è incluso in `pnpm check`. Verifica separatamente dispositivo fisico e lettore di schermo. Nessun test client certifica il server.
+
 ## Confine pubblico
 
 Nella barra di navigazione il selettore Studio offre due collegamenti. Studio torna a `#panoramica` e Sito web apre `https://loruni.it/` nella stessa scheda. Solo le risorse interne dello Studio si precaricano al passaggio o al focus. La navigazione verso il sito avviene alla scelta esplicita, senza parametri né referrer.
 
 `studio/main.tsx` avvia `studio/Studio.tsx`, che gestisce `#panoramica`, `#fondamenti` e `#componenti`. Ogni fondamento ha un indirizzo diretto, ad esempio `#fondamenti/raggi`. I campioni in `studio/foundations.tsx` leggono le variabili e gli alias dal CSS condiviso indicato in [DESIGN.md](../DESIGN.md). La composizione della copertina, i tempi di movimento e gli esempi d’uso sono scelte dello Studio.
 
+In `#componenti/brace` prova le barre native nelle gallerie del marchio su fondo chiaro e scuro. Trascina fino a metà, esci lateralmente tenendo premuto e raggiungi il fondo. Le immagini devono restare allineate e la traccia percorsa deve seguire l’indicatore anche al ritorno. Controlla Tab, frecce, Pagina su e Pagina giù, rotella e tocco. Dopo entrambe le build esegui `node scripts/check-brace.mjs <percorso-playwright>`. Chrome deve mostrare le barre native. La prova misura i pixel della barra a riposo, a metà transizione e durante la presa. Aggiungendo l’URL dello Studio si verifica la versione pubblicata insieme alla home locale. Controlla l’ultimo pixel a destra sulla pagina e nelle gallerie e quello in basso nella tabella della Cookie Policy. Verifica che presa, indicatore e scia passino da 3 a 6 px. Entra dal terzo pixel, raggiungi il sesto a barra espansa e trascina. Controlla che al ritorno i contenuti restino fermi e che il quarto pixel non riattivi la barra. Nelle gallerie e nella tabella controlla che gli angoli restino liberi anche a metà corsa e a fondo pagina.
+
+In `#componenti/text-input` prova i sei tipi sui due fondi con dati di fantasia. Dopo la build esegui `node scripts/check-text-input.mjs <percorso-playwright>` in Chrome per verificare misure, stati, selezione, comandi e tastiera a 1440, 390 e 320 px. Esegui anche `node scripts/check-text-input-autofill.mjs <percorso-playwright>` per il riempimento nativo con dati sintetici. Entrambe le prove accettano l’URL dello Studio come ultimo argomento. Verifica separatamente su dispositivo le tastiere, le maniglie e i suggerimenti del browser.
+
+In `#componenti/textarea` prova Elastica sui due fondi. Aggiungi e cancella righe in Messaggio, incolla un elenco in Ingredienti e riduci la larghezza con una selezione attiva. Dopo la build esegui `node scripts/check-textarea.mjs <percorso-playwright>` a 1440, 390 e 320 px e `node scripts/check-textarea-autofill.mjs <percorso-playwright>` per il riempimento nativo su più righe. Per ripetere sullo Studio pubblicato aggiungi il suo URL con la barra finale. Prova anche lo scorrimento della ricetta in sola lettura.
+
+Apri le schede da Componenti e torna all’indice dalla freccia. Il ritorno e le voci dell’indice sono link con una sola icona, anche dopo la visita. Ripristina e Cambia scena sono comandi locali.
+
+Le tre schede condividono «Quale controllo usare» in `ControlChoice.tsx`. Vedi [criteri di scelta](../DESIGN.md#comandi-riferimenti-e-percorsi) e [audit e limiti](CONTROLS-AUDIT.md). `pnpm check` verifica anche contratti TypeScript, alias, composizione e rendering. Dopo le due build, `pnpm controls:dom` usa Chrome di sistema (o `CHROME_BIN`) su loopback, senza installazioni. Quality esegue anche questo controllo. Pages mantiene il comando di build senza dipendere da Chrome.
+
+In `#componenti/navigation-link` confronta la pagina corrente con le altre destinazioni nei due menu e nei quattro stati. Le [prove di NavigationLink](NAVIGATION-LINK.md#prova) coprono anche taglie, superfici, cronologia, ritorni Ghost e separazione dalle visite nel footer.
+
+In `#componenti/link` prova le tre anteprime con Tab, Invio, il menu contestuale e il primo tocco. Sposta le icone e attiva la linea a riposo, poi confronta il paragrafo su più righe. Esegui `node scripts/check-link-content.mjs <percorso-playwright>` per verificare geometria, area touch e testo. Torna indietro per controllare la visita e confronta i cinque stati. Dopo le due build esegui `node scripts/check-link.mjs <percorso-playwright>` per navigazione, superfici, Scia, Impulso Soft e controlli annidati. `pnpm check` include l’audit JSX con casi negativi in `scripts/link.test.mjs`.
+
 In `#componenti/button` la preview e i confronti importano lo stesso Button. Gli stati visivi fissati per confronto non spostano il focus. Le attivazioni aggiornano solo la pagina corrente. Dopo la build eseguire `node scripts/check-button.mjs <percorso-playwright>` con Chrome installato. Aggiungere `https://studio.loruni.it/` come ultimo argomento per ripetere sul deploy.
 
-Per il movimento, la conferma e la sottolineatura di Link eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` e `node scripts/check-button-surface.mjs <percorso-playwright>` con la stessa opzione per il deploy. `node scripts/check-button-wave.mjs <percorso-playwright>` confronta il centro e i bordi nei fotogrammi di passaggio, tenuta e rilascio.
+Su Primary e Secondary osserva il perimetro mentre passi sul pulsante e tieni premuto. Il colore dell’onda deve arrivare fino al bordo. Verifica gli stessi stati nei campioni e confrontali con Outline. Usa `node scripts/check-button-edge.mjs <percorso-playwright>` per misurare i quattro lati e controlla con Tab che il focus resti visibile.
 
-`node scripts/check-button-active.mjs <percorso-playwright>` confronta il movimento interno durante la tenuta, gli Active delle cinque varianti e la pressione reale anche con movimento ridotto. Accetta lo stesso URL opzionale.
+In `#fondamenti/movimento` prova Scia sui due link, su chiaro e su scuro. Confronta il tratto con il colore del testo prima del passaggio. Il bagliore deve restare lieve e svanire all’arrivo. Dopo entrambe le build esegui `node scripts/check-scia.mjs <percorso-playwright>` in locale. Verifica i pixel della linea e della sfocatura, il ritorno, le inversioni, il focus, il primo tocco e la posizione delle copertine e dei controlli della landing.
+
+Apri il primo link e usa Indietro, poi apri il secondo con Invio e torna indietro. Nei browser che registrano le visite cambia solo il colore. Dopo le due build esegui `node scripts/check-visited-links.mjs <percorso-playwright>` per verificare i pixel su chiaro e scuro, la home e le informative in profili Chrome temporanei. Puoi aggiungere l’indirizzo dello Studio come ultimo argomento.
+
+In Movimento, sotto Scia, prova Impulso Soft con Tab e Maiusc + Tab. Il pulsante porta al campo di prova, modificabile anche con il tocco. Controlla il contorno a riposo, il passaggio rapido tra i due fondi, la scomparsa della sfumatura e il cambio delle preferenze durante l’impulso. Dopo entrambe le build esegui `node scripts/check-impulso-soft.mjs <percorso-playwright>`. Aggiungi l’URL dello Studio per ripetere sull’anteprima pubblicata mantenendo la home e il pannello cookie in locale.
+
+Nella stessa pagina prova **Nebbia** sui due paragrafi. In **Campione tipografico** scegli Arimo a 14 o 18 px oppure Instrument Serif a 24, 32 (corsivo) o 40 px. Trascina su più righe, torna oltre la prima parola e rilascia. Controlla che il fronte svanisca senza aloni e che il colore resti uniforme tra le righe. Estendi la selezione con Maiusc e le frecce. Scorri fino a nasconderla e torna indietro. Verifica che il velo segua il testo e sparisca al cambio di pagina. In home prova separatamente il trascinamento su testo e sfondo.
+
+Dopo entrambe le build esegui `node scripts/check-nebbia-type.mjs <percorso-playwright>` per verificare il titolo della home e i pixel del velo sui due fondi a 1440, 390 e 320 px. Come ultimo argomento puoi aggiungere l’indirizzo dello Studio.
+
+In `#componenti/brace` seleziona il nome di una variante del marchio su ciascun fondo. Scorri la didascalia oltre il bordo, poi torna indietro. Il colore deve rimanere dentro il riquadro anche quando si vede solo parte della riga. Ripeti in orizzontale sulla tabella della Cookie Policy. `node scripts/check-nebbia-brace.mjs <percorso-playwright>` confronta i pixel esterni e il testo selezionato al rilascio, all’uscita e al rientro. Puoi aggiungere l’indirizzo dello Studio come ultimo argomento.
+
+Dopo entrambe le build esegui `node scripts/check-nebbia.mjs <percorso-playwright>`. Aggiungi l’URL dello Studio per ripetere su Pages mantenendo locale la prova della home. Lo script copia una frase pubblica dell’anteprima e la incolla in una scheda vuota. Se la pressione prolungata non seleziona neppure un paragrafo HTML di controllo, segnala il gesto come non verificato e controlla separatamente resa e scorrimento. Su dispositivo fisico verifica anche le maniglie e il menu di copia.
+
+Per la posizione nelle quattro varianti, la conferma e l’assenza di sottolineatura eseguire anche `node scripts/check-button-motion.mjs <percorso-playwright>` e `node scripts/check-button-surface.mjs <percorso-playwright>` con la stessa opzione per il deploy. `node scripts/check-button-wave.mjs <percorso-playwright>` confronta il centro e i bordi nei fotogrammi di passaggio, tenuta e rilascio.
+
+`node scripts/check-button-active.mjs <percorso-playwright>` confronta il movimento interno durante la tenuta, gli Active delle quattro varianti e la pressione reale anche con movimento ridotto. Accetta lo stesso URL opzionale.
 
 Durante i 900 ms della spunta lo stesso pulsante ignora ulteriori attivazioni, anche da tastiera. Verificare anche `check-button-smoke.mjs`, `check-button-hover.mjs` e `check-button-return.mjs` con gli stessi argomenti. La conferma è locale. Per un modulo reale bloccare l’azione durante la richiesta con `loading` e gestire limiti di frequenza e invii duplicati sul server.
 
 In `#componenti/cursor` le illustrazioni SVG Tramonto ed Eclissi e i fondi Chiaro e Scuro servono a provare [Vortice](MOTION.md#cursor-e-smokeeffect-nello-studio). Trascinare sulla scena con il tasto principale premuto o con un dito. Il passaggio libero e i pulsanti non generano fumo. Le frecce sono Button reali. Su touch la scena accetta il disegno a un dito e lo zoom a due dita. Le regolazioni e la riga di campioni separati sono state rimosse su richiesta del titolare. Su Chiaro il fumo è grigio neutro, su Scuro è bianco.
 
-Per ripetere la prova usare `Cursor` come superficie o un contenitore posizionato e ritagliato per il solo `SmokeEffect`. Inserire il canvas dopo l’immagine, prima delle etichette. Per controllare la permanenza, il bianco, la trasparenza e lo stop del fumo usare `node scripts/check-cursor-smoke.mjs <percorso-playwright>` su Scuro. Dal 28 dicembre 2026 i nove SVG del cursore sono condivisi con la landing. Eseguire anche `node scripts/check-cursor-lens.mjs <percorso-playwright>` per verificare la rifrazione su Eclissi al semplice passaggio, senza fumo. Eseguire `node scripts/check-cursor.mjs <percorso-playwright>` dopo la build, poi ripetere aggiungendo `https://studio.loruni.it/`. Il confronto dei pixel in Chrome include il ripristino dell’immagine a riposo. Controllare anche visivamente le correnti e il contrasto sui quattro fondi.
+Per ripetere la prova usare `Cursor` come superficie o un contenitore posizionato e ritagliato per il solo `SmokeEffect`. Inserire il canvas dopo l’immagine, prima delle etichette. Per controllare la permanenza, il bianco, la trasparenza e lo stop del fumo usare `node scripts/check-cursor-smoke.mjs <percorso-playwright>` su Scuro. Dal 28 dicembre 2026 i nove SVG del cursore sono condivisi con la landing. Eseguire anche `node scripts/check-cursor-lens.mjs <percorso-playwright>` per verificare su Eclissi i pixel invariati al passaggio, l’assenza di lente e i gesti del puntatore nativo. Eseguire `node scripts/check-cursor.mjs <percorso-playwright>` dopo la build, poi ripetere aggiungendo `https://studio.loruni.it/`. Il confronto dei pixel in Chrome include il ripristino dell’immagine a riposo. Controllare anche visivamente le correnti e il contrasto sui quattro fondi.
+
+In `#componenti/text-input` verifica anche il puntatore di sistema con suggerimenti aperti. In una finestra di Chrome per Windows a scala 100%, 1440 × 940, usa un profilo temporaneo con un indirizzo di prova. Su entrambi i fondi passa su Nome, fai clic e lascia il mouse nel campo. Verifica che il menu nativo sia visibile sotto il campo. Sposta il mouse di 2 px nel campo, poi chiudi il menu con Esc. Prima, durante e dopo, Windows deve mostrare lo stesso Text di 24 × 24 px con centro (12, 12). Controlla l’immagine con `GetCursorInfo` e `GetIconInfo`. Il solo CSS calcolato e la compilazione diretta del campo non dimostrano quale cursore mostri il browser col menu aperto.
+
+Verifica anche l’uscita dal campo. Prima del clic registra l’immagine di Rest nel margine interno del riquadro, 10 px a sinistra di Nome a metà altezza. Passa su Nome, fai clic e, con i suggerimenti aperti, torna sullo stesso margine e rientra in Nome. Verifica che il menu rimanga aperto e che le immagini di Rest e Text coincidano con quelle registrate a menu chiuso. Dopo Esc verifica ancora Rest sul margine. Entrambi i cursori devono risultare visibili, distinti e centrati a (12, 12). Ripeti su chiaro e scuro. Il cursore di sistema fuori dalle anteprime e sopra il menu nativo è previsto.
 
 Per la galleria eseguire `node scripts/check-cursor-previews.mjs <percorso-playwright>` con lo stesso URL opzionale. Controllare anche i passaggi rapidi fra riquadri e la corrispondenza tra ogni simbolo e il gesto.
 
-Su Eclissi Chrome può produrre leggere differenze cromatiche anche a scena immobile. Il 28 dicembre 2026 il titolare ha approvato una tolleranza massima di 2 livelli su 255 per canale RGB solo nel confronto a riposo e in movimento ridotto di `check-cursor.mjs`. Alpha del fumo nullo a riposo, nodi rimossi in movimento ridotto e confronto identico su Chiaro e Scuro.
+Su Eclissi Chrome può produrre leggere differenze cromatiche anche a scena immobile. Il 28 dicembre 2026 il titolare ha approvato una tolleranza massima di 2 livelli su 255 per canale RGB solo su Eclissi a riposo e in movimento ridotto in `check-cursor.mjs` e al passaggio in `check-cursor-lens.mjs`. Ogni valore alpha deve coincidere. Verifica anche che la precedente rifrazione fallisca e che la lente sia assente. Alpha del fumo nullo a riposo, nodi rimossi in movimento ridotto e confronto identico su Chiaro e Scuro.
 
 Per la diagnosi a freddo eseguire `node scripts/measure-cursor.mjs <percorso-playwright>` con lo stesso URL opzionale. Cinque avvii distinti di Chrome a 1440 × 960, movimento libero dopo 500 ms e 75 posizioni con pause di 15 ms. Registrare tutti i risultati, inclusi i picchi. Gli intervalli fra callback di animazione dipendono anche da GPU e frequenza del display. La prova non misura la latenza fisica del puntatore. Per il primo gesto controllare anche la pagina appena visibile, prima del termine dell’ingresso.
 

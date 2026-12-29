@@ -1,0 +1,7 @@
+.radio-examples > :is(.radio-group, form):not(:last-child) {
+  padding-bottom: var(--dimensions-spacing-20);
+}
+.radio-examples output {
+  min-height: 1lh;
+  font: var(--font-ui-label-m);
+}

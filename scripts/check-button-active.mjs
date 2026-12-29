@@ -65,7 +65,7 @@ try {
   }
   for (const motion of ['no-preference', 'reduce']) {
     await page.emulateMedia({ reducedMotion: motion })
-    for (const variant of ['primary', 'secondary', 'outline', 'ghost', 'link']) {
+    for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       await page.mouse.move(0, 0)
       await choose('Variante', variant)
       await choose('Stato', 'active')
@@ -83,7 +83,7 @@ try {
       await page.mouse.up()
     }
   }
-  console.log('Correnti e cinque Active OK', url)
+  console.log('Correnti e quattro Active OK', url)
 } finally {
   await browser.close()
   await server?.close()

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { Brand } from '../../components/Brand'
+import { ArrowLeft } from 'lucide-react'
+import { NavigationLink } from '../../components/NavigationLink'
 import { SiteFooter } from '../../components/SiteFooter'
 import { preparePage } from '../../lib/prepare-page'
 import { legalConfig, legalPagesAreComplete, type LegalDocument } from '../../lib/legal-config'
@@ -23,7 +25,7 @@ export function LegalLayout({ document, sections }: { document: LegalDocument; s
         <a className="brand-home" href="/" aria-label="Loruni — pagina iniziale">
           <Brand variant="wordmark" decorative className="header-brand" />
         </a>
-        <a className="legal-home" href="/">Torna al sito</a>
+        <NavigationLink className="legal-home" href="/" surface="ghost" icon={ArrowLeft} iconPosition="start">Torna al sito</NavigationLink>
       </header>
       <main id="main" className="legal-main" tabIndex={-1}>
         <div className="legal-heading">
@@ -41,7 +43,7 @@ export function LegalLayout({ document, sections }: { document: LegalDocument; s
         <div className="legal-grid">
           <nav className="legal-toc" aria-label={`Indice ${document.title}`}>
             <p>In questa pagina</p>
-            <ol>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
+            <ol>{sections.map(section => <li key={section.id}><NavigationLink className="index-entry" matchLocation href={`#${section.id}`}>{section.title}</NavigationLink></li>)}</ol>
           </nav>
           <article className="legal-body" aria-label={document.title} onMouseOver={preparePage} onFocus={preparePage}>
             {sections.map((section, index) => (

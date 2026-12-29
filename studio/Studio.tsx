@@ -1,10 +1,31 @@
-import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore, type ComponentType } from 'react'
 import { preload } from 'react-dom'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
+import { PageScroll } from '../src/components/PageScroll'
+import { NavigationLink } from '../src/components/NavigationLink'
 import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
+import { LinkPage } from './LinkPage'
+import { NavigationLinkPage } from './NavigationLinkPage'
+import { BackToTopPage } from './BackToTopPage'
 import { ButtonPage } from './ButtonPage'
+import { TextInputPage } from './TextInputPage'
+import { NumberInputPage } from './NumberInputPage'
+import { SelectPage } from './SelectPage'
+import { MultiSelectPage } from './MultiSelectPage'
+import { DatePickerPage } from './DatePickerPage'
+import { TimePickerPage } from './TimePickerPage'
+import { CheckboxPage } from './CheckboxPage'
+import { RadioButtonPage } from './RadioButtonPage'
+import { SwitchPage } from './SwitchPage'
+import { SliderPage } from './SliderPage'
+import { FileUploadPage } from './FileUploadPage'
+import { RangeSliderPage } from './RangeSliderPage'
+import { ComboboxPage } from './ComboboxPage'
+import '../src/styles/floating-menu.css'
+import { TextareaPage } from './TextareaPage'
+import { BracePage } from './BracePage'
 import { CursorPage } from './CursorPage'
 
 const topics = [
@@ -100,16 +121,16 @@ function Overview() {
         <div className="hero-copy">
           <h1 id="titolo">Design <em>System</em></h1>
           <p>La guida all’identità visiva di Loruni, dai colori del marchio ai dettagli dell’interfaccia.</p>
-          <a className="action" href="#fondamenti">Esplora i fondamenti <ArrowRight /></a>
+          <NavigationLink className="hero-link" href="#fondamenti" icon={ArrowRight}>Esplora i fondamenti</NavigationLink>
         </div>
       </div>
       <h2 className="index-title">Fondamenti</h2>
       <div className="gallery">
         {topics.map(({ id, title }) => (
-          <a href={link(id)} key={id} {...prepare(id)}>
+          <NavigationLink href={link(id)} key={id} {...prepare(id)}>
             <Cover id={id} />
             <span>{title}<ArrowUpRight /></span>
-          </a>
+          </NavigationLink>
         ))}
       </div>
     </>
@@ -122,18 +143,91 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
     <div className="reader">
       <nav aria-label="Fondamenti">
         {topics.map(item => (
-          <a key={item.id} href={link(item.id)} {...prepare(item.id)} aria-current={item === topic ? 'page' : undefined}>
+          <NavigationLink className="index-entry" key={item.id} href={link(item.id)} {...prepare(item.id)} aria-current={item === topic ? 'page' : undefined}>
             {item.title}
-          </a>
+          </NavigationLink>
         ))}
       </nav>
       <article key={topic.id}>
         <h1 id="titolo">{topic.title}</h1>
         <p className="lead">{topic.intro}</p>
         <topic.content />
-        <a className="next" href={link(next.id)} {...prepare(next.id)}>{next.title} <ArrowRight /></a>
+        <NavigationLink className="index-entry next" href={link(next.id)} {...prepare(next.id)} icon={ArrowRight}>{next.title}</NavigationLink>
       </article>
     </div>
+  )
+}
+
+type IndexEntry = { href: string, title: string, warm?: string }
+type ComponentPage = IndexEntry & { page: ComponentType }
+const componentGroups: { title: string, pages: ComponentPage[] }[] = [
+  {
+    title: 'Azioni e navigazione',
+    pages: [
+      { href: '#componenti/button', title: 'Button', page: ButtonPage },
+      { href: '#componenti/link', title: 'Link', page: LinkPage },
+      { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
+      { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
+    ],
+  },
+  {
+    title: 'Campi di input',
+    pages: [
+      { href: '#componenti/text-input', title: 'Text Input', page: TextInputPage },
+      { href: '#componenti/number-input', title: 'Number Input', page: NumberInputPage },
+      { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
+      { href: '#componenti/select', title: 'Select', page: SelectPage },
+      { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },
+      { href: '#componenti/multiselect', title: 'MultiSelect', page: MultiSelectPage },
+      { href: '#componenti/date-picker', title: 'Date Picker', page: DatePickerPage },
+      { href: '#componenti/time-picker', title: 'Time Picker', page: TimePickerPage },
+      { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
+      { href: '#componenti/radio-button', title: 'Radio Button', page: RadioButtonPage },
+      { href: '#componenti/switch', title: 'Switch', page: SwitchPage },
+      { href: '#componenti/slider', title: 'Slider', page: SliderPage },
+      { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
+      { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },
+    ],
+  },
+  {
+    title: 'Elementi visivi ed effetti',
+    pages: [
+      { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
+      { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
+    ],
+  },
+]
+const componentPages = componentGroups.flatMap(group => group.pages)
+const indexGroups: { title: string, pages: IndexEntry[] }[] = [
+  ...componentGroups,
+  {
+    title: 'Fondamenti correlati',
+    pages: topics.filter(topic => ['raggi', 'ombre', 'dimensioni'].includes(topic.id))
+      .map(({ id, title }) => ({ href: link(id), title })),
+  },
+]
+
+function ComponentNavigation({ current }: { current: ComponentPage }) {
+  const index = componentPages.indexOf(current)
+  const previous = componentPages[index - 1]
+  const next = componentPages[index + 1]
+  return (
+    <nav className="component-pages" aria-label="Sfoglia i componenti">
+      {previous && (
+        <div>
+          <small id="previous-component">Precedente</small>
+          <NavigationLink rel="prev" surface="ghost" aria-describedby="previous-component" href={previous.href} icon={ArrowLeft} iconPosition="start"
+            {...(previous.warm && prepare(previous.warm))}>{previous.title}</NavigationLink>
+        </div>
+      )}
+      {next && (
+        <div>
+          <small id="next-component">Successivo</small>
+          <NavigationLink rel="next" surface="ghost" aria-describedby="next-component" href={next.href} icon={ArrowRight}
+            {...(next.warm && prepare(next.warm))}>{next.title}</NavigationLink>
+        </div>
+      )}
+    </nav>
   )
 }
 
@@ -142,12 +236,15 @@ function Components() {
     <article className="components">
       <h1 id="titolo">Componenti</h1>
       <p className="lead">Prova i controlli dell’interfaccia e confronta le loro varianti.</p>
-      <a className="next" href="#componenti/button">Button <ArrowRight /></a>
-      <a className="next" href="#componenti/cursor" {...prepare('cursor')}>Cursor &amp; Smoke Effect <ArrowRight /></a>
-      <h2>Fondamenti correlati</h2>
-      {topics.filter(topic => ['dimensioni', 'raggi', 'ombre'].includes(topic.id)).map(({ id, title }) =>
-        <a className="next" key={id} href={link(id)}>{title} <ArrowRight /></a>
-      )}
+      {indexGroups.map(group => (
+        <section className="index-group" key={group.title}>
+          <h2>{group.title}</h2>
+          {group.pages.map(({ href, title, warm }) => (
+            <NavigationLink key={href} className="index-entry next" href={href} icon={ArrowRight}
+              {...(warm && prepare(warm))}>{title}</NavigationLink>
+          ))}
+        </section>
+      ))}
     </article>
   )
 }
@@ -157,18 +254,19 @@ function SiteSwitcher() {
   return (
     <div className="identity">
       <a href="#panoramica" {...prepare('panoramica')}><Brand variant="wordmark" /></a>
-      <div className="switcher" onBlur={event => {
+      <div className="switcher floating-toggle" onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           menu.current?.hidePopover()
         }
       }}>
-        <button type="button" popoverTarget="destinations">Studio <ChevronDown aria-hidden="true" /></button>
-        <div id="destinations" popover="auto" ref={menu}>
-          <a href="#panoramica" aria-current="true" {...prepare('panoramica')}
-            onClick={() => menu.current?.hidePopover()}>
+        <button className="floating-trigger" type="button" popoverTarget="destinations">Studio <ChevronDown className="floating-chevron" aria-hidden="true" /></button>
+        <div className="floating-menu" id="destinations" popover="auto" ref={menu} onClick={event => {
+          if (event.target instanceof Element && event.target.closest('a[href]')) menu.current?.hidePopover()
+        }}>
+          <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
             Studio <Check aria-hidden="true" />
-          </a>
-          <a href="https://loruni.it/" rel="noreferrer">Sito web <ArrowUpRight aria-hidden="true" /></a>
+          </NavigationLink>
+          <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
         </div>
       </div>
     </div>
@@ -183,7 +281,9 @@ function SectionNav({ section }: { section: string }) {
   useLayoutEffect(() => {
     const bar = nav.current!
     const line = indicator.current!
-    const active = bar.querySelector('a[aria-current]')!
+    const active = bar.querySelector('a[aria-current]')
+    line.hidden = !active
+    if (!active) return
     const align = (animate: boolean) => {
       const { left, width } = active.getBoundingClientRect()
       const position = `translateX(${left - bar.getBoundingClientRect().left}px) scaleX(${width})`
@@ -207,9 +307,9 @@ function SectionNav({ section }: { section: string }) {
   return (
     <nav ref={nav} aria-label="Design System">
       {sections.map(item => (
-        <a key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>
+        <NavigationLink key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>
           {item}
-        </a>
+        </NavigationLink>
       ))}
       <span className="indicator" aria-hidden="true" ref={indicator} />
     </nav>
@@ -227,9 +327,11 @@ export function Studio() {
   const [page, slug] = hash.slice(1).split('/')
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topic = topics.find(item => item.id === slug) ?? topics[0]
-  const buttonPage = hash === '#componenti/button'
-  const cursorPage = hash === '#componenti/cursor'
-  const title = cursorPage ? 'Cursor & Smoke Effect · Componenti' : buttonPage ? 'Button · Componenti' : section === 'Fondamenti' ? topic.title + ' · Fondamenti' : section === 'Panoramica' ? 'Design System' : section
+  const component = componentPages.find(item => item.href === hash)
+  const Page = component?.page ?? (section === 'Componenti' ? Components : Overview)
+  const title = component ? component.title + ' · Componenti'
+    : section === 'Fondamenti' ? topic.title + ' · Fondamenti'
+    : section === 'Panoramica' ? 'Design System' : section
 
   useLayoutEffect(() => {
     document.title = title + ' · Loruni Studio'
@@ -246,14 +348,15 @@ export function Studio() {
         event.preventDefault()
         document.querySelector('main')?.focus()
       }}>Vai al contenuto</a>
-      <header>
+      <header className="scroll-header">
         <SiteSwitcher />
         <SectionNav section={section} />
       </header>
       <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
-        {section === 'Fondamenti' ? <Foundations topic={topic} /> :
-          buttonPage ? <ButtonPage /> : cursorPage ? <CursorPage /> : section === 'Componenti' ? <Components /> : <Overview />}
+        {section === 'Fondamenti' ? <Foundations topic={topic} /> : <Page />}
+        {component && <ComponentNavigation current={component} />}
       </main>
+      <PageScroll />
     </div>
   )
 }

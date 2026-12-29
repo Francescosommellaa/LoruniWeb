@@ -1,4 +1,6 @@
 @import 'tailwindcss' source('./');
+@import './styles/geometry.css';
+@import './styles/disabled.css';
 
 :root {
   font: var(--font-ui-body-m);
@@ -14,12 +16,22 @@
 }
 
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 20rem; }
+html:has(.loruni-bar) {
+  --brace-paper: var(--colori-semantici-brand-dominant);
+  --brace-neutral: var(--colori-base-neutral-800);
+  --brace-strength: 44%;
+}
+/* A narrow viewport can reserve part of its 20rem for the native gutter. */
+body { margin: 0; min-width: min(20rem, 100%); }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
 a { color: inherit; text-underline-offset: 0.25em; }
 button:enabled { cursor: pointer; }
-::selection { background: var(--colori-semantici-ui-action-primary); color: var(--colori-semantici-ui-text-inverse); }
+.loruni-bar, .site-footer {
+  --nebbia-surface: dark;
+  --visited-ink: var(--colori-base-vermilion-300);
+}
+.loruni-bar #cocktail { --nebbia-surface: light; }
 :focus-visible { outline: var(--dimensions-border-strong) solid currentColor; outline-offset: var(--dimensions-spacing-4); }
 .skip-link {
   position: fixed;
@@ -50,7 +62,13 @@ button:enabled { cursor: pointer; }
 }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dimensions-spacing-4) var(--dimensions-spacing-24); }
 .brand-home, .footer-links :is(button, a) { min-height: var(--dimensions-control-height-touch); }
-.footer-links :is(button, a) { text-decoration: underline; text-underline-offset: 0.25em; }
+.footer-links .cookie-preferences {
+  --inset: var(--dimensions-spacing-0);
+  border: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 
 @media (max-width: 760px) {
   .site-header { padding-block: var(--dimensions-spacing-20); }

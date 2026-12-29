@@ -1,0 +1,30 @@
+.text-input.loruni-select input:enabled:is(:active, [aria-expanded="true"]) {
+  border-color: var(--field-status, var(--colori-semantici-ui-border-control));
+}
+.combobox-completion {
+  position: absolute;
+  inset: 0;
+  border: var(--dimensions-border-default) solid transparent;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+}
+.combobox-completion > span {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.combobox-completion > span > :first-child { visibility: hidden; }
+.combobox-suggestion { color: var(--field-secondary); }
+.loruni-field[data-surface="dark"] .combobox-suggestion { color: var(--colori-base-neutral-400); }
+.text-input.loruni-select button:disabled {
+  visibility: visible;
+  color: var(--field-muted);
+}
+.combobox-menu strong {
+  display: inline;
+  font: inherit;
+  font-weight: var(--typography-ui-heading-m-font-weight);
+}

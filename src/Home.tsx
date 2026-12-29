@@ -1,10 +1,13 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
-import { Button, ButtonAnchor } from './components/Button'
+import { Button } from './components/Button'
+import { Link } from './components/Link'
+import { NavigationLink } from './components/NavigationLink'
 import { Cursor } from './components/cursor/Cursor'
 import { SmokeEffect } from './components/cursor/SmokeEffect'
 import { SiteFooter } from './components/SiteFooter'
+import { PageScroll } from './components/PageScroll'
 import { useReducedMotionPreference } from './components/MotionProvider'
 import { gsap, useGSAP } from './lib/gsap'
 import { motionTokens } from './lib/motion-tokens'
@@ -59,7 +62,7 @@ function Navigation() {
   }, [target])
   return (
     <header
-      className="bar-header"
+      className="bar-header scroll-header"
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
       }}
@@ -87,19 +90,21 @@ function Navigation() {
       />
       <nav
         id="bar-nav" aria-label="Navigazione principale" data-open={open}
-        onClick={() => setOpen(false)}
+        onClick={event => {
+          if (event.target instanceof Element && event.target.closest('a[href]')) setOpen(false)
+        }}
         onMouseOver={event => {
-          if (event.target instanceof HTMLAnchorElement && !event.target.matches('.bar-contact')) setTarget(event.target)
+          if (event.target instanceof HTMLAnchorElement && event.target.matches('[href]:not(.bar-contact)')) setTarget(event.target)
           else if (event.target !== event.currentTarget) setTarget(null)
         }}
         onMouseLeave={() => setTarget(null)}
         onFocus={event => setTarget(event.target.matches('.bar-contact') ? null : event.target as HTMLAnchorElement)}
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setTarget(null) }}
       >
-        <a href="#bar">Il bar</a>
-        <a href="#cocktail">I cocktail</a>
-        <ButtonAnchor className="bar-contact" href="#contatti" variant="secondary"
-          icon={<ArrowUpRight />} iconPosition="end">Contattaci</ButtonAnchor>
+        <NavigationLink matchLocation href="#bar">Il bar</NavigationLink>
+        <NavigationLink matchLocation href="#cocktail">I cocktail</NavigationLink>
+        <NavigationLink matchLocation className="bar-contact" href="#contatti" surface="secondary"
+          icon={ArrowUpRight} iconPosition="end">Contattaci</NavigationLink>
         <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
       </nav>
     </header>
@@ -148,7 +153,7 @@ function Cocktails() {
   const [active, setActive] = useState<number | null>(1)
 
   return (
-    <section id="cocktail" aria-labelledby="cocktail-title">
+    <section id="cocktail" data-surface="light" aria-labelledby="cocktail-title">
       <div className="bar-tastes">
         <p className="bar-label">I cocktail</p>
         <h2 id="cocktail-title">Di cosa hai <em>voglia?</em></h2>
@@ -206,7 +211,7 @@ export default function Home() {
   }, { scope: root, dependencies: [reduced], revertOnUpdate: true })
 
   return (
-    <Cursor className="loruni-bar" ref={root} id="inizio" enabled={!reduced}>
+    <Cursor className="loruni-bar" data-surface="dark" ref={root} id="inizio" enabled={!reduced}>
       <a className="skip-link" href="#main">Vai al contenuto</a>
       <div className="bar-opening">
         <Navigation />
@@ -220,12 +225,12 @@ export default function Home() {
                 <em data-enter>Serate leggere<span>.</span></em>
               </h1>
               <div data-enter>
-                <ButtonAnchor className="bar-cta" href="#cocktail" variant="primary"
-                  icon={<ArrowDownRight />} iconPosition="end">Esplora i cocktail</ButtonAnchor>
+                <NavigationLink className="bar-cta" href="#cocktail" surface="primary"
+                  icon={ArrowDownRight} iconPosition="end">Esplora i cocktail</NavigationLink>
               </div>
             </div>
             <div className="bar-bottom">
-              <a className="bar-scroll" href="#bar"><ArrowDown /> Scorri</a>
+              <NavigationLink scia="plain" className="bar-scroll" href="#bar" icon={ArrowDown} iconPosition="start">Scorri</NavigationLink>
               <Gallery />
             </div>
           </div>
@@ -239,7 +244,7 @@ export default function Home() {
                 Ci piace misurare un cocktail al millilitro e perdere il conto delle ore a chiacchierare.
                 Che tu sappia già cosa bere o abbia solo voglia di sederti, da Loruni c’è posto per te.
               </p>
-              <a className="bar-link" href="#cocktail">Scegli il tuo gusto <ArrowDown /></a>
+              <NavigationLink scia="underlined" className="bar-link" href="#cocktail" icon={ArrowDown}>Scegli il tuo gusto</NavigationLink>
             </div>
           </section>
           <Cocktails />
@@ -247,15 +252,12 @@ export default function Home() {
             <SmokeEffect />
             <Brand tone="paper" variant="icon" decorative />
             <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
-            <a className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`}>
-              {legalConfig.controller.privacyEmail} <ArrowUpRight />
-            </a>
-            <ButtonAnchor className="bar-top" href="#inizio" aria-label="Torna in alto"
-              variant="secondary" icon={<ArrowUp />} iconPosition="only" />
+            <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={ArrowUpRight}>{legalConfig.controller.privacyEmail}</Link>
           </section>
         </main>
       </div>
       <SiteFooter note="Cocktail bar · For unique drinks" />
+      <PageScroll home />
     </Cursor>
   )
 }

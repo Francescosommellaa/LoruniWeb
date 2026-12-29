@@ -73,6 +73,8 @@ export function buttonLiquid(canvas: HTMLCanvasElement | null) {
     if (!animations.some(a => a.playState === 'running' || a instanceof CSSTransition)) cancelFrame(update)
     const front = Number(style.getPropertyValue('--button-front'))
     const cut = Number(style.getPropertyValue('--button-cut'))
+    // At transitionrun the canvas can still be blank, before the first mask.
+    if (!mask && !cut && !front) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     if (!cut && !front) {
@@ -100,7 +102,21 @@ export function buttonLiquid(canvas: HTMLCanvasElement | null) {
     ctx.fillStyle = style.color
     ctx.fillRect(0, 0, width, height)
   }
-  const start = () => {
+  const start = (event: Event) => {
+    // On a cold hover Chrome can keep the whole group pending until a later
+    // compositor frame. Anchor only new transitions to the wave's first frame.
+    if (event instanceof TransitionEvent && event.propertyName === '--button-front') {
+      const link = canvas.closest('.navigation-link[data-variant="ghost"]:hover')
+      const now = document.timeline.currentTime
+      if (link && now !== null) {
+        for (const motion of link.getAnimations({ subtree: true })) {
+          if (motion instanceof CSSTransition && motion.pending && motion.startTime === null &&
+              motion.playState === 'running' && ['--button-front', 'background-color', 'translate'].includes(motion.transitionProperty)) {
+            motion.startTime = now
+          }
+        }
+      }
+    }
     update()
     frame.update(update, true)
   }

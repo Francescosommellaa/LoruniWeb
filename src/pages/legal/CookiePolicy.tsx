@@ -1,5 +1,5 @@
 import { cookieInventory, legalAudit, legalConfig, legalDocuments, legalSources } from '../../lib/legal-config'
-import { showCookiePreferences } from '../../lib/cookie-consent'
+import { CookiePreferences } from '../../components/CookiePreferences'
 import { Confirmation, LegalLayout, type LegalSection } from './LegalLayout'
 
 const sections: LegalSection[] = [
@@ -30,18 +30,20 @@ const sections: LegalSection[] = [
     id: 'inventario', title: 'Inventario e stato di verifica', content: <>
       <p>Il primo audit ha osservato solo il cookie tecnico. Dopo la pubblicazione GTM versione2 sono stati verificati anche i due cookie GA4 elencati, esclusivamente dopo consenso Statistiche. Il codice non integra strumenti statistici del fornitore di hosting.</p>
       <p>Su schermi stretti puoi scorrere la tabella orizzontalmente per leggere tutte le colonne.</p>
-      <div className="legal-table-scroll" role="region" aria-label="Inventario cookie, scorrimento orizzontale" tabIndex={0}>
-        <table className="legal-table">
-          <caption>Cookie verificati e potenziali · audit dell’8 novembre 2026</caption>
-          <thead><tr>{['Nome e fornitore', 'Finalità e categoria', 'Durata', 'Provenienza e consenso', 'Verifica'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
-          <tbody>{cookieInventory.map(cookie => <tr key={cookie.name}>
-            <th scope="row"><code>{cookie.name}</code><span>{cookie.provider}</span></th>
-            <td>{cookie.purpose}<strong>{cookie.category}</strong></td>
-            <td>{cookie.duration}</td>
-            <td>{cookie.origin}<span>{cookie.consent}</span></td>
-            <td>{cookie.status}</td>
-          </tr>)}</tbody>
-        </table>
+      <div className="legal-table-scroll brace" role="region" aria-label="Inventario cookie, scorrimento orizzontale" tabIndex={0}>
+        <div className="brace-horizontal-content">
+          <table className="legal-table">
+            <caption>Cookie verificati e potenziali · audit dell’8 novembre 2026</caption>
+            <thead><tr>{['Nome e fornitore', 'Finalità e categoria', 'Durata', 'Provenienza e consenso', 'Verifica'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+            <tbody>{cookieInventory.map(cookie => <tr key={cookie.name}>
+              <th scope="row"><code>{cookie.name}</code><span>{cookie.provider}</span></th>
+              <td>{cookie.purpose}<strong>{cookie.category}</strong></td>
+              <td>{cookie.duration}</td>
+              <td>{cookie.origin}<span>{cookie.consent}</span></td>
+              <td>{cookie.status}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
       </div>
       <Confirmation value={legalConfig.confirmations.analyticsCookieLifetime} missing="nome completo, scadenza e rinnovo effettivi dei cookie GA4 nella configurazione pubblicata e nei browser utilizzati" />
       <p>Le scadenze predefinite descritte da Google sono modificabili e soggette ai limiti dei browser: non vengono attribuite automaticamente a loruni.it. Consulta la <a href={legalSources.googleCookies}>documentazione ufficiale dei cookie GA4</a>.</p>
@@ -63,7 +65,7 @@ const sections: LegalSection[] = [
     id: 'scelta', title: 'Come esprimere e modificare la scelta', content: <>
       <p>“Rifiuta tutti” mantiene solo i necessari; “Accetta tutti” abilita tutte le categorie; “Personalizza” consente scelte separate. Nessuna categoria facoltativa è preselezionata. Leggere una pagina, seguire un link o scorrere non equivale ad accettare.</p>
       <p>Puoi aprire il pannello da ogni footer. Sulle informative il banner non si apre automaticamente, così puoi leggerle senza interruzioni: questa scelta di visualizzazione non concede alcun consenso.</p>
-      <button type="button" className="legal-preferences" onClick={showCookiePreferences} aria-haspopup="dialog">Apri le preferenze cookie</button>
+      <CookiePreferences />
     </>,
   },
   {

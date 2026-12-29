@@ -22,21 +22,34 @@ assert.ok(!matchesEclipse([10, 10, 10, 255], [10, 10, 10, 254]))
 // CSS cursors aren't DOM overlays and aren't present in page screenshots.
 // Check the browser's hotspot and inspect the actual decoded artwork at that point.
 async function checkCursor(target, state, fallback) {
-  const css = await target.evaluate(el => getComputedStyle(el).cursor)
-  const match = /^url\("([^"]+\/cursor-(rest|hover|press)-[\w-]+\.svg)"\) 16 16, (auto|pointer)$/.exec(css)
+  const { gesture, first, css, elapsed } = await target.evaluate(async el => {
+    const style = getComputedStyle(el)
+    const gesture = style.getPropertyValue('--gesture').trim()
+    const first = style.cursor
+    const start = performance.now()
+    while (style.cursor.includes('12 12, url(') && performance.now() - start < 200) {
+      await new Promise(requestAnimationFrame)
+    }
+    return { gesture, first, css: style.cursor, elapsed: performance.now() - start }
+  })
+  assert.equal(gesture, state === 'hover' ? 'button' : state)
+  assert.ok(first.endsWith(') 12 12, ' + fallback) && first.includes('/cursor-' + state + '-'), first)
+  assert.equal(first.split('url(').length - 1, first.split(') 12 12,').length - 1, first)
+  assert.ok(elapsed <= 200, elapsed)
+  const match = /^url\("([^"]+\/cursor-(rest|hover|press)-[\w-]+\.svg)"\) 12 12, (auto|pointer)$/.exec(css)
   assert.equal(match?.[2], state, css)
   assert.equal(match[3], fallback)
   const { size, center, ring } = await target.evaluate(async (_, src) => {
     const image = new Image()
     image.src = src
     await image.decode()
-    const ctx = new OffscreenCanvas(32, 32).getContext('2d')
+    const ctx = new OffscreenCanvas(24, 24).getContext('2d')
     ctx.drawImage(image, 0, 0)
-    const alpha = x => ctx.getImageData(x, 16, 1, 1).data[3]
-    return { size: [image.naturalWidth, image.naturalHeight], center: alpha(16),
-      ring: Array.from({ length: 16 }, (_, x) => alpha(x)).findIndex(a => a > 80) }
+    const alpha = x => ctx.getImageData(x, 12, 1, 1).data[3]
+    return { size: [image.naturalWidth, image.naturalHeight], center: alpha(12),
+      ring: Array.from({ length: 12 }, (_, x) => alpha(x)).findIndex(a => a > 80) }
   }, match[1])
-  assert.deepEqual(size, [32, 32])
+  assert.deepEqual(size, [24, 24])
   assert.ok(center > 240 && ring >= 0)
   return ring
 }
@@ -63,7 +76,9 @@ try {
     if (!touch) await checkCursor(stage, 'rest', 'auto')
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(380)
-    assert.equal(await page.locator('input[type=range], .smoke-settings, .gesture-samples').count(), 0)
+    assert.equal(await page.locator('.smoke-lab input[type=range], .smoke-settings, .gesture-samples').count(), 0)
+    assert.equal(await page.locator('input[type=range]').count(), 1)
+    assert.ok(await page.locator('[data-preview="drag"] input[type=range]').isVisible())
     assert.equal(await page.getByRole('button', { name: 'Originale' }).count(), 0)
     assert.equal(await page.locator('[data-preview]').count(), 9)
     for (const name of ['Tramonto', 'Eclissi', 'Chiaro', 'Scuro']) {

@@ -1,4 +1,9 @@
+import { useRef, useState } from 'react'
 import { Brand } from '../src/components/Brand'
+import { Button } from '../src/components/Button'
+import { TextInput } from '../src/components/TextInput'
+import { Link } from '../src/components/Link'
+import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
 import { pixels, value } from './token-values'
 
@@ -107,7 +112,7 @@ export function Scale({ kind }: { kind: 'spacing' | 'radius' | 'control-height' 
       {group(prefix).map(name => (
         <div key={name}>
           <code>{name}</code>
-          <i aria-hidden="true" style={{
+          <i aria-hidden="true" data-control-height={kind === 'control-height' ? label(name, prefix) : undefined} style={{
             width: kind === 'spacing' || kind === 'icon' ? css(name) : undefined,
             height: kind === 'control-height' || kind === 'border' ? css(name) : undefined,
             borderRadius: kind === 'radius' ? css(name) : undefined,
@@ -131,6 +136,9 @@ export function Radii() {
         </div>
       </div>
       <p>La regola vale per profili paralleli. Se lo spazio è pari o superiore al raggio, l’angolo interno diventa retto. Per cerchi e capsule usa Full.</p>
+      <h2>Controlli rettangolari</h2>
+      <p>Usa 8 px per Compact, 12 px per Default e Touch, 16 px per Large. Il Button Large usa l’altezza Touch di 48 px. Il raggio resta di 12 px anche quando un campo di testo cresce su più righe.</p>
+      <p>Il quadrato della Checkbox usa un raggio di 6 px. Il token --radius-indicator sottrae Border Strong (2 px) a Radius M (8 px).</p>
       <h2>Raggi</h2>
       <Scale kind="radius" />
       <h2>Bordi</h2>
@@ -153,16 +161,68 @@ export function Shadows() {
   )
 }
 
+const nebbiaSamples = ['ui-body-l', 'ui-body-s', 'brand-heading-s', 'brand-editorial-m', 'brand-heading-l']
+
+function NebbiaStudy() {
+  const [sample, setSample] = useState(nebbiaSamples[0])
+  return (
+    <>
+      <h2>Nebbia</h2>
+      <p>Trascina su più righe e cambia direzione. La sfumatura segue il gesto e svanisce al rilascio. Confronta il velo sulle due superfici cambiando carattere e dimensione.</p>
+      <label className="nebbia-type">
+        Campione tipografico
+        <select value={sample} onChange={event => setSample(event.target.value)}>
+          {nebbiaSamples.map(name => {
+            const token = '--typography-' + name
+            const family = value(token + '-font-family').replaceAll("'", '')
+            const style = value(token + '-font-style') === 'italic' ? ' corsivo' : ''
+            return <option key={name} value={name}>{family}{style} · {pixels(token + '-font-size')}</option>
+          })}
+        </select>
+      </label>
+      <div className="nebbia-study" key={sample} style={{ font: css('--font-' + sample) }}>
+        <p>Entra la luce del pomeriggio. Sul bancone, la scorza di un’arancia si arriccia accanto al bicchiere.</p>
+        <p>Scende la sera. Un cubetto di ghiaccio si incrina e il suono si perde tra le voci del locale.</p>
+      </div>
+      <p>Su touch tieni premuta una parola, poi sposta le maniglie. Puoi copiare il testo come di consueto.</p>
+    </>
+  )
+}
+
 export function Motion() {
+  const field = useRef<HTMLInputElement>(null)
   return (
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
+      <h2>Scia</h2>
+      <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea riprende il colore del link a riposo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
+      <div className="scia-study">
+        <Link href="#fondamenti/colori" icon={ArrowRight}>Colori del marchio</Link>
+        <Link href="#componenti/button" icon={ArrowRight}>Varianti di Button</Link>
+      </div>
+      <p>Apri un link e torna indietro. Il colore dipende dalla cronologia.</p>
+      <h2>Impulso Soft</h2>
+      <div className="impulso-study">
+        <div>
+          <Button variant="primary" icon={<ArrowRight />} iconPosition="end" onClick={() => field.current?.focus()}>Vai al campo</Button>
+        </div>
+        <div data-surface="dark">
+          <TextInput ref={field} label="Nota di degustazione" surface="dark"
+            autoComplete="off" spellCheck={false} placeholder="Es. scorza di cedro" />
+        </div>
+      </div>
+      <p>Passa dal pulsante al campo con Tab e torna con Maiusc + Tab. In 220 ms l’impulso si dissolve. Resta il contorno Vermilion di 2 px, a 2 px dal bordo. Con il movimento ridotto appare solo il contorno.</p>
+      <NebbiaStudy />
       <h2>Un gesto per ogni anteprima</h2>
       <p>Ogni gesto accelera e rallenta gradualmente. Il bianco guida i colori e rimane in primo piano anche quando gli altri cerchi si fermano. Le lettere si incontrano sulla linea di base e un punto Vermilion si espande nel gradiente.</p>
       <p>Un blocco si divide per mostrare gli spazi. Dal quadrato più grande si aprono a ventaglio quelli più piccoli. La luce segue i bordi dal basso lungo la curva. Le ombre separano due superfici.</p>
       <p>Una scia accompagna il movimento. Una fascia di luce rivela il marchio senza deformarlo. Le etichette restano ferme.</p>
       <h2>Una linea che segue la scelta</h2>
       <p>La linea sotto la sezione attiva scorre verso la nuova voce e si adatta alla sua larghezza. Se cambi direzione, riparte dal punto che ha raggiunto.</p>
+      <h2>Scorrimento e ritorno in alto</h2>
+      <p>Sul sito e nello Studio la barra di navigazione si nasconde quando scendi e ricompare appena risali. Se apri il menu o raggiungi una voce con Tab, la barra resta visibile.</p>
+      <p>Scorri fino in fondo a questa pagina. Sul bordo inferiore si apre una linea. Passaci sopra o raggiungila con Tab per trasformarla in un cerchio con una freccia. Su touch trovi già il cerchio.</p>
+      <p>Attiva la freccia per tornare in alto. La risalita parte piano, accelera e rallenta prima di fermarsi. Puoi interromperla in qualsiasi momento. Con il movimento ridotto arrivi subito in cima.</p>
       <h2>Il menu nasce dal pulsante</h2>
       <p>Apri Studio nella barra in alto. Il menu parte dal bordo del pulsante, si allarga per accogliere le voci e si richiude nello stesso punto.</p>
       <h2>Cambio di pagina</h2>

@@ -1,0 +1,54 @@
+.floating-toggle { --menu-width: calc(4 * var(--dimensions-control-height-touch)); }
+.floating-trigger, .floating-menu :is(a, [role="option"]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  padding: 0 var(--dimensions-spacing-12);
+  min-height: var(--dimensions-control-height-touch);
+  border-radius: var(--dimensions-radius-m);
+}
+.floating-menu {
+  border: none;
+  border-radius: var(--dimensions-radius-xl);
+  padding: var(--dimensions-spacing-8);
+  background: var(--colori-semantici-ui-surface-default);
+  color: var(--colori-semantici-ui-text-primary);
+  font: var(--font-ui-label-m);
+  box-shadow: var(--effect-shadow-high);
+}
+.floating-menu :is(a[aria-current], [aria-selected="true"]) { color: var(--colori-semantici-ui-action-primary); }
+.floating-toggle:has(:popover-open) .floating-chevron { transform: rotate(180deg); }
+@media (hover: hover) {
+  .floating-menu :is(a, [role="option"]):not([aria-disabled="true"]):hover {
+    background: var(--colori-semantici-ui-background-canvas);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Start at the trigger edge. Keep the text hidden while the surface unfolds. */
+  .floating-menu {
+    --folded: translateY(var(--fold-offset, calc(-1 * var(--dimensions-spacing-8)))) scale(var(--trigger-ratio), .06);
+    transform: var(--folded);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 180ms ease-in-out, opacity 80ms ease-in-out 100ms,
+      display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+  .floating-menu:popover-open {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    --menu-opening: transform 270ms ease-in-out;
+    transition: var(--menu-opening);
+  }
+  .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 0; transition: opacity 85ms ease-in-out; }
+  .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }
+  @starting-style {
+    .floating-menu:popover-open { transform: var(--folded); }
+    .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 0; }
+  }
+  .floating-chevron { transition: transform 170ms ease-in-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-menu, .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools), .floating-chevron { transition: none; }
+}

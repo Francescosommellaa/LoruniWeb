@@ -1,5 +1,18 @@
 # Ownership del movimento
 
+## Famiglie di movimento
+
+29 dicembre 2026 · I riferimenti descrivono i gesti già presenti nel Design System. Si applicano alla proprietà animata. Nello stesso Button convivono l’Onda organica, la direzione dell’icona e il focus funzionale. L’attivazione resta immediata. Non attendere l’ultimo fotogramma per aggiornare il valore, seguire un indirizzo o escludere un comando.
+
+| Famiglia | Gesto e riferimento | Ritorno e interruzione |
+| --- | --- | --- |
+| Organica | Onda dal centro, fronte in 560 ms e rientro in 320 ms con `ease-in-out`. In tenuta il taglio si ferma al 60% della larghezza. SmokeEffect lascia una traccia di 850 ms solo durante il trascinamento. Nebbia segue l’estremo mobile della selezione. | Riparti dal fronte visibile. Al rilascio il fumo già emesso si dissipa e il margine di Nebbia sfuma in 180 ms. La selezione rimane nitida. |
+| Elastica | `elastic-choice.css` fissa la pressione al 91% in 90 ms e l’assestamento in 340 ms, con minimo 76% al 20% e picco 111% al 58%. | Comprimi solo l’indicatore attivo. Lascia fermi etichetta e bersaglio. Radio contrae il nucleo uscente. Switch limita il superamento entro il bordo. I valori degli slider seguono la presa senza interpolazione. |
+| Spaziale | Le frecce orizzontali equivalenti di comandi, link dimostrativi, ritorni e indici usano Spacing 4 e `--icon-motion` (210 ms, `ease-in-out`). Sospesa si apre in 270 ms, si richiude in 180 ms. BackToTop raccoglie la linea in 360 ms. | La direzione dipende dal percorso. L’icona torna una sola volta e il testo resta fermo. Inverti dal punto visibile. Conserva il movimento diagonale delle copertine e i gesti specifici della home. |
+| Funzionale | Impulso Soft mostra subito il contorno e dissolve l’impulso in 220 ms. Scia accompagna il testo in 320 ms, il suo spessore cambia in 170 ms. Brace espande la presa in 210 ms. Cursor mantiene immediati il centro e il gesto. | Lascia al browser focus, selezione, posizione del puntatore e scorrimento. Al cambio di stato conserva il segno necessario alla lettura. Un’interruzione non deve accodare un secondo gesto. |
+
+Con movimento ridotto applica lo stato finale anche alle transizioni già avviate. Dichiarare `transition: none` alla base evita che la proprietà predefinita `all` conservi una transizione in corso. Controlla separatamente pseudo-elementi, riempimenti, segni e icone. Al ripristino nessun replay. Per la prova su entrambi i fondi vedi [audit trasversale](DESIGN-SYSTEM-AUDIT.md).
+
 ## Continuità delle interazioni
 
 Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progettazione identifica l’origine del gesto, l’elemento che si muove e il punto di arrivo. Verifica anche il percorso inverso e le interruzioni. Le durate citate sono quelle dello Studio e si possono calibrare sul contesto.
@@ -11,9 +24,85 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 - **Cambio pagina.** Mostra subito il contenuto e accompagna l’ingresso con uno spostamento breve (210 ms nello Studio). Anticipa al passaggio e al focus solo le risorse interne mancanti, senza duplicare richieste o contattare il sito esterno. Controlla la rete prima e dopo l’attivazione.
 - **Movimento ridotto.** Mantieni il risultato finale e il focus anche al cambio di preferenza durante l’effetto. Verifica che la pagina rimanga utilizzabile senza animazioni.
 
+### Select Sospesa
+
+Le opzioni, le didascalie, i contenuti dei picker e le barre dei comandi di MultiSelect seguono lo stesso ingresso di 145 ms dopo 65 ms, con uscita in 85 ms. La superficie e la freccia restano indipendenti. Il chevron ruota in 170 ms. Mantieni i comandi fuori dalla listbox e verifica anche la chiusura prima che il testo sia del tutto opaco.
+
+Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src/styles/floating-menu.css`. Conservare i tempi di apertura, rientro, comparsa delle voci e rotazione del chevron. Misurare il menu ancora inattivo prima del primo fotogramma. Quando si apre verso l’alto invertire l’origine verticale. Quando è più largo del controllo allineare entrambi i bordi al campo all’inizio e alla fine del gesto. Una riapertura durante il rientro riparte dallo stato visibile. La chiusura esclude subito le voci dall’interazione. Verificare anche la riduzione del movimento a menu aperto.
+
+### Impulso Soft
+
+Al focus visibile mostra subito il contorno Vermilion di 2 px con 2 px di distanza. Un unico impulso leggero e sfumato si espande verso l’esterno e si dissolve in 220 ms. Alla fine rimane il contorno nitido. Non muovere o scalare il controllo e preserva le sue ombre, i gesti e le animazioni. I campioni statici mostrano il risultato finale.
+
+Al cambio di focus interrompi il vecchio impulso. Se il controllo diventa Disabled durante il gesto, interrompi anche impulso, pressione e rimbalzo. Un comando aria-disabled ancora raggiungibile da tastiera mantiene il contorno visibile senza impulso. Se si attiva la riduzione del movimento o la modalità a colori forzati, annulla subito l’impulso. In colori forzati usa il contorno di sistema Highlight. Al ripristino delle preferenze attendi un nuovo focus. Mantieni la selezione nativa del testo nei campi.
+
+### Number Input
+
+28 dicembre 2026 · Usa Impulso Soft sull’elemento nativo. Al passaggio evidenzia il singolo comando. In pressione comprimi il suo contenuto al 91% e riusa l’assestamento elastico al rilascio. Una pressione prolungata produce un solo gesto. Accompagna il nuovo numero con un breve spostamento verticale nella direzione del passo, senza dissolvenze o ritardi. Durante la digitazione mantieni ferma la riga. Con movimento ridotto interrompi subito gli effetti e non riprenderli al ritorno.
+
+### Checkbox Elastica
+
+28 dicembre 2026 · L’etichetta e l’area di attivazione restano ferme. Durante la pressione il quadrato si comprime al 91%. Al cambio visibile in entrambe le direzioni riparte dalla scala corrente, raggiunge il 76%, supera la misura al 111% e si assesta al 100% in 340 ms. La spunta e il trattino compaiono dentro il quadrato. Una nuova pressione interrompe il rimbalzo. Impulso Soft rimane sull’input nativo. Nessun rimbalzo al montaggio o al ripristino delle preferenze. Con movimento ridotto mostra subito il risultato.
+
+### Radio Button Nucleo Elastico
+
+28 dicembre 2026 · Il cerchio usa la stessa pressione e lo stesso rimbalzo della [Checkbox](#checkbox-elastica). Solo la nuova scelta rimbalza. Mentre il nucleo precedente si contrae, il nuovo si espande elasticamente fino a metà diametro. Un cambio rapido interrompe il rimbalzo uscente e inverte la transizione dei nuclei dal valore visibile. Etichette, righe e descrizioni rimangono ferme. Nessun rimbalzo su montaggio, riconferma, disabilitazione o ripristino del movimento.
+
+### Switch Scatto
+
+28 dicembre 2026 · La capsula resta ferma. In pressione solo il cursore si comprime al 91% e al rilascio rimbalza come nello Slider Superficie. Una nuova pressione interrompe il rimbalzo. In hover il tratto ruota attorno al proprio centro in 140 ms con ease-in-out, da 0° a 18° in Off e da 90° a 72° in On. Il centro del tratto e il cursore restano fermi su entrambi gli assi. In uscita o alla pressione il tratto recupera l’orientamento di riposo.
+
+La corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms raggiungono il picco al 58% del tempo e rientrano insieme con ease-in-out. Al picco il cursore si espande al 111%. Limita la corsa oltre il punto di arrivo allo spazio rimasto tra il cerchio ingrandito e il bordo interno della capsula. Alla rapida inversione riparti dalla posizione visibile e proporziona il superamento alla corsa rimasta. Etichetta e descrizione restano ferme. Con movimento ridotto mostra subito posizione e orientamento finali anche cambiando preferenza durante lo scatto. Nessun replay al ripristino.
+
+### Slider Superficie
+
+28 dicembre 2026 · Al passaggio schiarisci lievemente il riempimento. Comprimi il cursore al 91% in pressione, allargalo durante il trascinamento e riusa il rimbalzo della Checkbox al rilascio. Una nuova pressione interrompe l’assestamento. Posizione, lunghezza del riempimento e valore cambiano insieme senza transizioni, anche invertendo direzione. Impulso Soft resta sul controllo nativo. Con movimento ridotto annulla la deformazione e il rimbalzo senza ripeterli al ripristino.
+
+Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Impulso Soft segue il singolo estremo. Mantieni fermo il secondo valore durante una corsa e nel ritorno. Quando i due coincidono, la direzione del nuovo gesto sceglie quale separare. Con Disabled entrambi restano fermi.
+
+### Brace
+
+Il 28 dicembre 2026 il titolare ha richiesto il progresso sulla traccia e una presa più evidente durante il gesto. Il browser gestisce posizione, lunghezza dell’indicatore e trascinamento. Presa nativa, indicatore e scia, sia neutra sia percorsa, passano insieme da 3 a 6 px (un quarto e metà di Spacing 12). Al passaggio e al ritorno usa una transizione breve e reversibile. Mantieni la presa anche se il puntatore esce durante il trascinamento. Con movimento ridotto il cambio è immediato.
+
+Sulla pagina e nelle regioni interne, traccia e indicatore arrivano fino al bordo destro per lo scorrimento verticale e al bordo inferiore per quello orizzontale. La barra si allarga verso sinistra o verso l’alto e torna a riposo mantenendo fermo il bordo esterno. Compensa la variazione nello spazio interno dei contenuti. Il quarto pixel dal bordo non attiva la barra a riposo. Dopo l’espansione anche il sesto pixel consente il trascinamento. Nelle cornici arrotondate riserva a ogni estremità il raggio interno prima di calcolare la corsa. Sulla pagina usa la corsa intera. Arrotonda le due estremità esterne della traccia con Radius Full. La parte percorsa e quella neutra mantengono il profilo semicircolare anche durante il cambio di spessore.
+
+L’indicatore arrotondato poggia direttamente sulla traccia. Mantieni entrambe le giunzioni continue, senza bordi del colore di fondo tra le parti, anche durante il trascinamento.
+
+Non intercettare rotella, tasti o tocco. Non aggiungere inerzia, ritardi o animazioni di posizione. In colori forzati usa la barra di sistema. Se il browser espone solo i colori della barra, mantieni i colori di indicatore e traccia. Le barre a scomparsa seguono le preferenze del dispositivo.
+
+### Nebbia
+
+In una regione Brace ritaglia per ogni riga sia il velo sia il fronte sfumato. Segui lo scorrimento verticale e orizzontale anche durante il trascinamento. Conserva la selezione nativa quando il testo esce dal riquadro e ridisegna il velo al rientro. Il testo selezionato fuori dal riquadro mantiene il proprio velo indipendente.
+
+Il 28 dicembre 2026 il titolare ha richiesto la selezione nativa con un velo Vermilion più leggero. Unire i frammenti contigui sulla stessa riga e contenere il velo entro l’interlinea, anche nei titoli in Instrument Serif. Applicare la sfocatura solo al colore, lasciando nitidi i caratteri.
+
+Durante il trascinamento sfumare soltanto il lato esterno dell’estremo mobile, anche quando supera il punto di partenza. Al rilascio o annullamento dissolvere la sfumatura in 180 ms. Rimane il solo velo stabile, identico alla selezione da tastiera. Quando la selezione si chiude, togliere il velo.
+
+Non cambiare la selezione, il focus, gli appunti o i gesti del browser. Un trascinamento iniziato sul testo non avvia il fumo. Lo sfondo conserva il gesto esistente. Con la tastiera o il movimento ridotto mostrare il velo stabile. Lasciare la selezione di sistema in colori forzati e quella nativa nei campi di modifica. Provare anche scorrimento, ridimensionamento e cambio della preferenza durante il gesto.
+
+### Scia
+
+Quando il browser riconosce una visita, cambia solo il colore a riposo. Il contorno di Impulso Soft segue il contenuto e conserva raggio M e tempi condivisi. Non aggiungere segni alla linea di Scia o alle icone. Il semplice passaggio, il focus e la preparazione delle risorse non segnano il link. Verifica sui due fondi in Movimento con mouse, tastiera e touch.
+
+Il 28 dicembre 2026 il titolare ha precisato che la sottolineatura usa il colore del link a riposo e un bagliore più discreto. Al passaggio o al focus visibile il tratto avanza da sinistra a destra. Una breve sfocatura accompagna il fronte, si dissolve prima dell’arrivo e lascia una linea nitida. All’uscita il tratto rientra verso sinistra. Se il gesto si inverte, proseguire dalla posizione visibile. Non sfocare testo e icone.
+
+Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambia in corsa. Conservare il contorno del focus e la navigazione al primo tocco. In Panoramica tenere ferme le copertine mentre si muovono i soggetti interni. Nei menu conservare gli indicatori condivisi.
+
+### Link nello Studio
+
+29 dicembre 2026 · Con Disabled su Link e NavigationLink ferma anche i gesti in corso. Mantieni solo il tratto a riposo quando previsto. Sopprimi il movimento delle icone, Impulso Soft e l’onda. Al ritorno disponibile valgono i tempi abituali.
+
+28 dicembre 2026. La linea di Scia appartiene al testo di Link. Al passaggio avanza, al focus visibile si accompagna a Impulso Soft e durante la pressione passa a Border Strong. Se il testo è già sottolineato si usa la stessa linea. Le superfici della home mantengono l’onda. Non intercettare l’attivazione per completare un gesto. Il raggio di Link resta Radius M anche con il contorno Impulso Soft.
+
+### NavigationLink
+
+29 dicembre 2026 · Sui percorsi Ghost aggancia al primo fotogramma dell’Onda le transizioni di fondo, fronte e freccia ancora in attesa. Il browser può altrimenti rimandare l’avvio al fotogramma successivo, specie a freddo. `button-liquid.ts` usa il tempo del documento al `transitionrun` del fronte solo durante il passaggio. CSS mantiene durata, ritardo, curva e inversione. Non riavviare transizioni già partite o in pausa. L’ingresso della scheda rimane indipendente.
+
+28 dicembre 2026. Per tornare all’indice o al sito usa la superficie Ghost con onda e freccia verso sinistra. Precedente e Successivo nelle schede usano lo stesso Ghost di Componenti. L’onda copre anche l’etichetta di direzione. La freccia si muove una sola volta verso l’esterno, a sinistra per Precedente e a destra per Successivo. Nelle altre righe di navigazione il fondo sfuma e la freccia accompagna la direzione. La barra mantiene il suo indicatore mobile e i menu distinguono la posizione corrente. Nessuna traccia di visita. Solo «Scorri» e «Scegli il tuo gusto» mantengono Scia sul testo con lo stesso gesto e la stessa linea a riposo della landing (deroga del titolare del 28 dicembre 2026). Lascia il testo fermo, consenti l’inversione del gesto e arresta le transizioni con movimento ridotto.
+
 ### Button nello Studio
 
-Il passaggio solleva il comando e accompagna l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Il testo e le icone restano nitidi. Solo Link ha una linea, sotto il testo. Un passaggio di luce attraversa la sottolineatura stessa, senza aggiungere un secondo tratto.
+Al passaggio il comando resta fermo e si muove l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Su Primary e Secondary l’onda copre anche il bordo trasparente durante il passaggio e la pressione. Il testo e le icone restano nitidi. Button non ha sottolineatura.
 
 Nel collaudo del 27 dicembre 2026 il titolare ha chiesto le stesse correnti della tenuta anche al passaggio. Il fronte accelera e rallenta con `ease-in-out` in entrambi i versi. L’uscita ripercorre le pieghe verso il centro, anche quando si inverte il gesto a metà. A espansione completa il colore resta uniforme e fermo.
 
@@ -21,7 +110,7 @@ Lo stesso giorno il titolare ha precisato che il passaggio deve evocare il fumo 
 
 Il 27 dicembre 2026 il titolare ha precisato che la pressione fa riemergere il fondo a riposo, anche se trasparente. Se il gesto continua, l’espansione si ferma al 60% della larghezza e il profilo oscilla solo per la durata della pressione. Al rilascio prosegue fino ai bordi. Il clic breve completa lo stesso gesto e non ritarda l’azione. L’uscita anticipata annulla la conferma. L’area attiva deve includere il punto di partenza del gesto.
 
-In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e direzioni differenti, senza ripartire insieme. Il movimento si ferma al rilascio o all’annullamento. I campioni Active sono fermi finché non vengono premuti. Per tutte le varianti verificare che la pressione riporti il controllo sulla superficie mantenendo centrati testo e icona. Link conserva una sola sottolineatura.
+In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e direzioni differenti, senza ripartire insieme. Il movimento si ferma al rilascio o all’annullamento. I campioni Active sono fermi finché non vengono premuti. Per tutte le varianti verificare che la posizione resti identica a riposo, al passaggio e alla pressione mantenendo centrati testo e icona.
 
 Il 28 dicembre 2026 il titolare ha precisato la sequenza dopo un esito confermato. L’onda del clic raggiunge i bordi e il fondo resta nel colore di riposo finché la spunta è visibile. Ignorare le attivazioni successive senza riavviare la conferma. Solo quando riappare il contenuto, se il puntatore è ancora sul pulsante, far riaffiorare l’hover dal centro senza uno stacco uniforme. Se il puntatore è uscito o il gesto era un tocco senza hover, lasciare il fondo a riposo.
 
@@ -33,27 +122,35 @@ Nello Studio la spunta conferma il completamento del passaggio simulato in antep
 
 Il 28 dicembre 2026, dopo il confronto fra tre prove, il titolare ha chiesto di concentrarsi su una sola. Nello Studio resta Vortice. La successiva adozione nella landing è descritta sotto.
 
-Il browser muove Cursor dal primo gesto. Il centro degli SVG di 32 px resta sul punto del mouse (16, 16). L’anello si apre sul comando e si stringe alla pressione. Lasciare sempre disponibile il puntatore di sistema fin dal caricamento delle immagini. Non nasconderlo e non sostituirlo con un elemento aggiornato da JavaScript.
+Il browser muove Cursor dal primo gesto. Il 28 dicembre 2026 il titolare ha rimosso la lente su sito e Studio e uniformato tutti e nove gli SVG a 24 × 24 px con centro attivo (12, 12). Conservare il segno centrale di ciascun gesto. L’anello si apre sul comando e si stringe alla pressione. Con i suggerimenti di compilazione automatica aperti, passando dal campo al fondo dell’anteprima si deve vedere Rest e al rientro Text. Il menu nativo resta sotto il controllo del browser. Lasciare sempre disponibile il puntatore di sistema fin dal caricamento delle immagini. Non nasconderlo e non sostituirlo con un elemento aggiornato da JavaScript.
 
-Il 28 dicembre 2026 il titolare ha richiesto una lente ottica dentro il cerchio. Deve piegare le linee della superficie e reagire al gesto anche con il fumo a zero. Il puntatore resta nativo. Riconoscere il controllo sotto il mouse anche quando si attraversano i suoi figli. Campo di testo, immagine, card, collegamento, pulsante, trascinamento e comando indisponibile richiedono segnali distinti. Preservare selezione, inserimento, focus, annullamento e azione originale. Fermare la lente all’uscita e quando si passa alla tastiera.
+Il 28 dicembre 2026 il titolare ha chiesto continuità fra i gesti. Interpolare il raggio e incrociare opacità e scala dei segni con la stessa curva `ease-in-out`. Il browser continua a gestire la posizione. In caso di interruzione ripartire dal fotogramma visibile e abbandonare la destinazione precedente. Se il browser ritarda un fotogramma, limita l’avanzamento della dissolvenza a partire dall’ultima immagine decodificata. Anello e segni devono attraversare insieme lo stato intermedio. Il gesto, il centro e il fallback sono immediati. Tornare allo stesso SVG originale entro 200 ms. Verificare anche i passaggi intermedi con `node scripts/check-cursor-transition.mjs <percorso-playwright>`.
+
+Al passaggio mantenere i pixel sottostanti invariati, senza filtri di rifrazione. Riconoscere il controllo sotto il mouse anche quando si attraversano i suoi figli. Campo di testo, immagine, card, collegamento, pulsante, trascinamento e comando indisponibile richiedono segnali distinti. Preservare selezione, inserimento, focus, annullamento e azione originale.
 
 Il 28 dicembre 2026 il titolare ha richiesto fumo semitrasparente che resti sulla traiettoria del mouse. SmokeEffect funziona anche con il puntatore di sistema. Solo il movimento genera fumo. Densità, dispersione e turbolenza variano con la velocità e la direzione. Ogni tratto sale di 26 px, si espande fino al 30% e conserva la dissolvenza cubica di Vortice (850 ms). Lasciare visibile la superficie anche dopo più passaggi. All’uscita interrompere l’emissione e lasciare dissipare la scia. Motion si ferma al termine. Testi, icone, focus e onda mantengono il comportamento di Button.
 
-Il 28 dicembre 2026, dopo la prova del fumo, il titolare ne ha confermato l’aspetto e ha limitato l’emissione al trascinamento con tasto principale premuto o dito sulla scena. Il solo passaggio, una pressione ferma e i comandi non generano fumo. Al rilascio o annullamento si esaurisce la scia esistente. Su touch mantenere il puntatore di sistema, lo zoom a due dita e lo scorrimento fuori dalla scena. Sul desktop alleggerire l’anello e ridurre i simboli mantenendo differenze fra gesti e rifrazione.
+Il 28 dicembre 2026, dopo la prova del fumo, il titolare ne ha confermato l’aspetto e ha limitato l’emissione al trascinamento con tasto principale premuto o dito sulla scena. Il solo passaggio, una pressione ferma e i comandi non generano fumo. Al rilascio o annullamento si esaurisce la scia esistente. Su touch mantenere il puntatore di sistema, lo zoom a due dita e lo scorrimento fuori dalla scena. Sul desktop conservare l’anello leggero e i simboli distinti fra gesti.
 
-Su richiesta del titolare del 28 dicembre 2026, mostrare nella pagina tutti i nove stati con brevi anteprime animate. Usare gli stessi SVG del cursore nativo ingranditi, associati a esempi visivi del gesto. Riprodurre una scena per volta su passaggio, attivazione da tastiera o tocco. Al termine ripristinare il fotogramma illustrativo. In movimento ridotto mostrare solo quel fotogramma.
-
-Il 28 dicembre 2026 il titolare ha chiesto di rendere chiaro il gesto già da fermo. Mostrare insieme il bersaglio, il segno e una frase che ne spiega il significato. Testo, immagine, card e comando indisponibile riprendono le curve dei segni di link e trascinamento. In `CursorPreviews.tsx` ogni esempio dichiara il soggetto e il gesto iniziale. `PreviewScene` condivide traiettoria, cambio di simbolo e ritorno. Confrontare passaggio e pressione sullo stesso pulsante. Nel trascinamento muovere il cursore insieme al pomello. Dopo la build verificare anche con `node scripts/check-cursor-frames.mjs <percorso-playwright>`.
+Il 28 dicembre 2026 il titolare ha sostituito i replay illustrativi con nove prove reali in `CursorPreviews.tsx`. Mantenere il bersaglio e la didascalia visibili. Usare il vero Cursor al passaggio, durante la pressione e al rilascio. Il campo accetta testo, il cursore di regolazione si trascina, la card e il link aprono le rispettive schede. Il comando indisponibile rimane disabilitato. Nessun puntatore aggiuntivo o riproduzione automatica. Con tastiera, touch, colori forzati e movimento ridotto i controlli mantengono le azioni native. Dopo la build verificare con `node scripts/check-cursor-frames.mjs <percorso-playwright>` e `node scripts/check-cursor-previews.mjs <percorso-playwright>`.
 
 Con movimento ridotto o colori forzati escludere entrambi gli effetti. Verificare anche la variazione della preferenza durante il gesto, le inversioni e il rilascio fuori dal comando. La scena deve restare navigabile.
 
 Il 28 dicembre 2026 il titolare ha rimosso le regolazioni, il confronto e i campioni separati. Alla scena seguono direttamente le nove anteprime. Conservare il fumo bianco sui fondi scuri e usare un grigio neutro leggero su Chiaro per rendere leggibile il gesto. Mantenere intensità 80%, sfocatura 3 px, diffusione 100% e dissolvenza 850 ms.
 
+### Scorrimento della home e dello Studio
+
+28 dicembre 2026 · Regola richiesta dal titolare e descritta in Fondamenti → Movimento. La testata esce verso l’alto in discesa e ricompare appena si risale. In cima, con menu aperto o focus da tastiera nella barra, tienila visibile. Ignora i piccoli rimbalzi del bordo. Lascia libero lo scorrimento manuale e mantieni la barra di scorrimento del sistema.
+
+Al fondo una linea centrata si apre sul bordo inferiore. Al passaggio o al focus si raccoglie in un cerchio con la freccia verso l’alto. Mantieni ferma l’area attiva e inverti il gesto all’uscita. Senza hover mostra il cerchio per il primo tocco. Il ritorno accelera e rallenta gradualmente, si può interrompere e arriva subito con movimento ridotto, anche al cambio di preferenza. La home conserva l’ancora nativa e lo Studio conserva la scheda. Il cambio di scheda resta immediato.
+
+Dopo entrambe le build esegui `node scripts/check-page-scroll.mjs <percorso-playwright>`. Verifica anche le inversioni rapide, la leggibilità della barra sui fondi diversi e le altre schede dello Studio.
+
 ### Home e pagine del sito
 
-Il 28 dicembre 2026 il titolare ha richiesto Cursor, SmokeEffect e Button sulla landing. Usare la lente con puntatore fine e fumo al trascinamento nelle sezioni della home, grigio sul fondo chiaro. Escludere l’avvio della scia dai comandi, garantire scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati fermano lente e fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
+Il 28 dicembre 2026 il titolare ha richiesto Cursor, SmokeEffect e Button sulla landing. Usare Cursor senza lente con puntatore fine e fumo al trascinamento nelle sezioni della home, grigio sul fondo chiaro. Escludere l’avvio della scia dai comandi, garantire scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati ripristinano il puntatore di sistema e fermano il fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
 
-La testata della home scorre insieme alla pagina. La linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
+Nella testata della home la linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
 
 La galleria mantiene fissi i livelli delle fotografie e muove insieme foto e avanzamento. Nei gusti, il segno più si apre in un meno mentre la descrizione si distende e la foto ritrova il fuoco. Verificare anche più cambi rapidi e la chiusura dell'ultima scelta. In modalità ridotta si passa subito allo stato finale.
 

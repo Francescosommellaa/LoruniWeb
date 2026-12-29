@@ -1,0 +1,124 @@
+.loruni-select:not([data-full]) {
+  width: min(100%, var(--menu-width));
+}
+.loruni-select button {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  height: var(--height);
+  color: inherit;
+  border-radius: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.select-trigger {
+  width: 100%;
+  gap: var(--gap);
+  padding: 0 var(--inset);
+  border: var(--field-border) solid var(--field-status, transparent);
+  background: var(--field-fill);
+  font: var(--font-ui-body-m);
+  text-align: start;
+}
+/* Centre the indicator on the same axis as a separate square opening button. */
+.select-trigger[role="combobox"] {
+  padding-inline-end: calc((var(--height) - var(--icon)) / 2 - var(--field-border));
+}
+.select-value {
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--field-ink);
+}
+.select-value[data-placeholder] { color: color-mix(in srgb, var(--field-muted), var(--field-secondary)); }
+.loruni-select:has(.select-clear) .select-value { margin-inline-end: var(--height); }
+.select-clear {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: calc((var(--height) + var(--icon)) / 2 + var(--gap));
+  width: var(--height);
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+.loruni-select svg { display: block; width: var(--icon); height: var(--icon); flex: none; }
+@media (hover: hover) {
+  .loruni-select:hover .select-trigger:enabled:where(:not([aria-disabled="true"])) { border-color: var(--field-status, var(--field-hover)); }
+  .loruni-select .select-clear:hover { color: var(--field-ink); }
+}
+.loruni-select .select-trigger:enabled:where(:not([aria-disabled="true"])):is(:active, [aria-expanded="true"]) {
+  border-color: var(--field-status, var(--colori-semantici-ui-border-control));
+}
+.loruni-select button:disabled { cursor: not-allowed; }
+.select-trigger:disabled, .select-trigger:disabled .select-value { color: var(--field-muted); }
+.select-info {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+  overflow: hidden;
+}
+.select-menu {
+  --icon: var(--dimensions-icon-s);
+  --trigger-ratio: 1;
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  width: max-content;
+  --menu-limit: calc(8 * var(--dimensions-control-height-touch) + 2 * var(--gap));
+  max-height: min(var(--available, 100dvh), var(--menu-limit));
+  overflow: auto;
+  overscroll-behavior: contain;
+  color-scheme: light;
+  overflow-wrap: anywhere;
+}
+.select-menu[data-above] { --fold-offset: var(--gap); }
+.select-menu.brace { --brace-corner: var(--dimensions-radius-xl); }
+/* Cover the padding with the content so only the native rail expands Brace.
+   The rail takes space from the inset, keeping both edges of each row fixed. */
+.select-menu.brace[data-scrollable] { padding-right: 0; }
+.select-menu.brace[data-scrollable] > .select-items {
+  margin: calc(-1 * var(--gap)) 0 calc(-1 * var(--gap)) calc(-1 * var(--gap));
+  padding: var(--gap) max(0px, var(--gap) - var(--brace-gutter, 0px)) var(--gap) var(--gap);
+}
+@supports selector(::-webkit-scrollbar) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .select-menu.brace[data-scrollable]:popover-open {
+      transition: var(--menu-opening), var(--brace-transition);
+    }
+  }
+}
+.select-menu .floating-caption {
+  padding: var(--gap) var(--inset);
+  font: var(--font-ui-body-s);
+  color: var(--colori-semantici-ui-text-secondary);
+}
+.select-menu [role="option"] {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.select-menu .select-label { flex: 1; min-width: 0; }
+.select-menu [aria-selected="false"]::after { content: ""; flex: 0 0 var(--icon); }
+.select-menu [role="option"][aria-disabled="true"] {
+  color: var(--disabled-option-ink);
+}
+:where(.select-menu) [role="option"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.select-menu [role="option"]:not([aria-disabled]):active {
+  background: var(--colori-semantici-ui-surface-subtle);
+}
+.select-menu [data-current] {
+  outline: var(--dimensions-border-strong) solid var(--colori-semantici-brand-accent);
+  outline-offset: calc(-1 * var(--dimensions-border-strong));
+}
+@media (forced-colors: active) {
+  .select-trigger { border-color: ButtonText; }
+  .select-menu { outline: var(--dimensions-border-default) solid CanvasText; }
+  .select-menu [data-current] { outline-color: Highlight; }
+  .select-menu [role="option"][aria-disabled="true"], .select-trigger:disabled .select-value { color: GrayText; }
+}

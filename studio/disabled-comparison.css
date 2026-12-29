@@ -1,0 +1,37 @@
+.disabled-comparison, .disabled-pair, .disabled-pair [data-example] {
+  display: grid;
+  gap: var(--dimensions-spacing-16);
+  min-width: 0;
+}
+.disabled-comparison {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 36rem), 1fr));
+}
+.disabled-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  border: var(--rule);
+  border-radius: var(--edge);
+  padding: var(--dimensions-spacing-16);
+}
+.disabled-pair [data-example] > a { justify-self: start; }
+.disabled-pair [data-example] > p { margin: 0; color: inherit; max-width: 24ch; }
+@media (any-pointer: coarse) {
+  .disabled-pair .navigation-link { min-inline-size: var(--dimensions-control-height-touch); }
+}
+.disabled-pair .navigation-link.scia-anchor {
+  min-height: var(--dimensions-control-height-touch);
+  margin-block: 0;
+}
+.disabled-pair > div { min-width: 0; }
+.disabled-pair h3 {
+  margin: 0 0 var(--dimensions-spacing-16);
+  font: var(--font-ui-heading-s);
+}
+.disabled-pair[data-surface="dark"] {
+  --nebbia-surface: dark;
+  --visited-ink: var(--colori-base-vermilion-300);
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.disabled-pair [data-example] > .loruni-button { justify-self: start; }

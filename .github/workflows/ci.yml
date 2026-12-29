@@ -33,3 +33,5 @@ jobs:
             pnpm contract:check --delivery
           fi
       - run: pnpm check
+      - run: pnpm studio:compile && pnpm studio:verify
+      - run: pnpm controls:dom

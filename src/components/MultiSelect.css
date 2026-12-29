@@ -1,0 +1,32 @@
+.multiselect {
+  --gap: var(--dimensions-spacing-8);
+  --inset: var(--dimensions-spacing-12);
+  position: relative;
+  min-width: 0;
+}
+.multiselect .text-input:has(.multiselect-count) { --end: calc(5ch + var(--gap)); }
+.multiselect-count {
+  font: var(--font-ui-label-m);
+  font-variant-numeric: tabular-nums;
+  color: var(--field-ink);
+}
+.multiselect:has(input:disabled) .multiselect-count { color: var(--field-muted); }
+.multiselect-menu {
+  overflow: hidden;
+}
+.multiselect-panel {
+  display: flex;
+  max-height: calc(min(var(--available, 100dvh), var(--menu-limit)) - 2 * var(--gap));
+  flex-direction: column;
+  gap: var(--gap);
+}
+.multiselect-panel > .floating-caption { contain: inline-size; text-wrap: pretty; }
+.multiselect-menu .brace-window { position: relative; overscroll-behavior: contain; }
+.multiselect-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  flex: none;
+}
+.multiselect-tools button { flex: auto; }

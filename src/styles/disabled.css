@@ -1,0 +1,53 @@
+:root {
+  /* Existing light and dark surfaces converge toward the middle of the scale.
+     Keep enough contrast for text and selected marks inside each surface. */
+  --disabled-pale: color-mix(in srgb, var(--colori-semantici-ui-surface-subtle) 60%, var(--colori-base-neutral-500));
+  --disabled-deep: color-mix(in srgb, var(--colori-semantici-brand-dominant) 67%, var(--colori-base-neutral-500));
+  --disabled-on-pale: color-mix(in srgb, var(--colori-base-neutral-800) 75%, var(--colori-base-neutral-600));
+  --disabled-on-deep: var(--colori-base-neutral-400);
+  --disabled-primary: color-mix(in srgb, var(--colori-semantici-ui-action-primary) 30%, var(--colori-semantici-ui-surface-default));
+}
+:root, [data-surface="light"] {
+  --disabled-label: var(--colori-base-neutral-600);
+  --disabled-edge: var(--colori-base-neutral-500);
+  --disabled-action-ink: var(--disabled-label);
+  --field-inactive: var(--disabled-pale);
+  --disabled-ink: var(--disabled-on-pale);
+  --disabled-track: var(--colori-base-neutral-400);
+  --disabled-mark: var(--colori-base-neutral-800);
+}
+[data-surface="dark"], [data-dark="true"] {
+  --disabled-label: var(--colori-base-neutral-500);
+  --disabled-edge: color-mix(in srgb, var(--colori-base-neutral-600) 55%, var(--colori-base-neutral-800));
+  --disabled-action-ink: color-mix(in srgb, var(--colori-base-neutral-500) 80%, var(--colori-base-neutral-600));
+  --field-inactive: var(--disabled-deep);
+  --disabled-ink: var(--disabled-on-deep);
+  --disabled-track: color-mix(in srgb, var(--colori-base-neutral-800) 55%, var(--colori-base-neutral-600));
+  --disabled-mark: color-mix(in srgb, var(--colori-base-neutral-400) 45%, var(--colori-base-neutral-300));
+}
+
+/* Content and navigation without a painted ControlSurface share the action ink. */
+:is(.loruni-link, .navigation-link)[aria-disabled="true"]:not([data-variant]) {
+  color: var(--disabled-action-ink);
+  border-color: transparent;
+  box-shadow: none;
+  transition: none;
+}
+:where(.loruni-link, .navigation-link)[aria-disabled="true"] { cursor: not-allowed; }
+
+/* A floating list can be light even when the trigger is dark. */
+.select-menu {
+  --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-500) 60%, var(--colori-base-neutral-600));
+}
+.date-calendar[data-surface="dark"] {
+  --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-600) 75%, var(--colori-base-neutral-500));
+}
+
+@media (forced-colors: active) {
+  :root, [data-surface], [data-dark="true"] {
+    --disabled-label: GrayText;
+    --disabled-edge: GrayText;
+    --disabled-ink: GrayText;
+    --disabled-action-ink: GrayText;
+  }
+}

@@ -1,0 +1,80 @@
+.loruni-field {
+  --field-ink: var(--colori-semantici-ui-text-primary);
+  --field-secondary: var(--colori-semantici-ui-text-secondary);
+  --field-muted: var(--colori-semantici-ui-text-muted);
+  --field-fill: var(--colori-semantici-ui-surface-subtle);
+  --field-hover: var(--colori-semantici-ui-border-subtle);
+  --field-error: var(--colori-semantici-ui-status-error-foreground);
+  --field-success: var(--colori-semantici-ui-status-success-foreground);
+  color-scheme: light;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dimensions-spacing-8);
+  min-width: 0;
+  color: var(--field-ink);
+  font: var(--font-ui-body-s);
+  overflow-wrap: anywhere;
+}
+.loruni-field[data-surface="dark"] {
+  --field-ink: var(--colori-semantici-ui-text-inverse);
+  --field-secondary: var(--colori-semantici-brand-surface);
+  --field-muted: var(--colori-semantici-ui-border-subtle);
+  --field-fill: color-mix(in srgb, var(--colori-semantici-brand-dominant), var(--colori-semantici-ui-text-secondary));
+  --field-hover: var(--colori-semantici-ui-border-control);
+  --field-error: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 75%, var(--colori-semantici-ui-status-error-foreground));
+  --field-success: color-mix(in srgb, var(--colori-semantici-ui-status-success-background) 75%, var(--colori-semantici-ui-status-success-foreground));
+  color-scheme: dark;
+}
+.loruni-field[data-validation="error"] { --field-status: var(--field-error); }
+.loruni-field[data-validation="success"] { --field-status: var(--field-success); }
+/* A disabled step or a single radio must not mute the rest of the group. */
+.loruni-field:is(:disabled, :not(.radio-group):has(:is(input, textarea, .select-trigger):disabled)) {
+  --field-muted: var(--disabled-label);
+  --field-secondary: var(--disabled-label);
+}
+.loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label {
+  color: var(--disabled-label);
+  cursor: not-allowed;
+}
+.loruni-field :is(.text-input:has(input:disabled), .select-trigger:disabled, .loruni-textarea:disabled,
+    .loruni-select:not([aria-busy]) > .select-trigger[aria-disabled="true"]) {
+  --field-fill: var(--field-inactive);
+  --field-ink: var(--disabled-ink);
+  --field-muted: var(--disabled-ink);
+  --field-secondary: var(--disabled-ink);
+  --field-hover: var(--disabled-edge);
+}
+/* The absolute adornments and the in-flow content share the same inner edge. */
+.text-input, .loruni-select {
+  --height: var(--dimensions-control-height-touch);
+  --icon: var(--dimensions-icon-l);
+  --inset: var(--dimensions-spacing-12);
+  --gap: var(--dimensions-spacing-8);
+  --field-border: var(--dimensions-border-default);
+  position: relative;
+  min-width: 0;
+  color: var(--field-secondary);
+}
+.text-input[data-size="small"], .loruni-select[data-control-height="compact"] {
+  --height: var(--dimensions-control-height-compact);
+  --icon: var(--dimensions-icon-s);
+}
+.text-input[data-size="medium"], .loruni-select[data-control-height="default"] {
+  --height: var(--dimensions-control-height-default);
+  --icon: var(--dimensions-icon-m);
+}
+.loruni-select[data-control-height="large"] { --height: var(--dimensions-control-height-large); }
+.field-label { font: var(--font-ui-label-m); }
+.field-hint { color: var(--field-secondary); }
+.field-status {
+  min-height: 1lh;
+  display: flex;
+  gap: var(--dimensions-spacing-4);
+  color: var(--field-status);
+}
+.field-status[aria-hidden="true"] { visibility: hidden; }
+.field-status svg {
+  flex: none;
+  width: var(--dimensions-icon-s);
+  height: 1lh;
+}

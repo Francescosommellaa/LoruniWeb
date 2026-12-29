@@ -1,0 +1,31 @@
+.switch-sizes {
+  --column: var(--dimensions-control-height-large);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--column);
+  gap: var(--dimensions-spacing-16);
+}
+.switch-sizes .loruni-switch[data-label-position] .field-label {
+  grid-template-columns: minmax(0, 1fr) var(--column);
+}
+.switch-sizes .switch-track { justify-self: center; }
+.switch-sizes > :last-child .loruni-switch[data-label-position] .field-label {
+  grid-template-columns: var(--column);
+}
+.switch-sizes > :last-child .field-label > span:last-child {
+  position: absolute;
+  clip-path: inset(50%);
+  width: var(--dimensions-border-default);
+  height: var(--dimensions-border-default);
+  overflow: hidden;
+}
+.switch-examples form {
+  padding-top: var(--dimensions-spacing-20);
+}
+.switch-examples h3 {
+  margin: 0;
+  font: var(--font-ui-label-l);
+}
+.switch-examples output {
+  min-height: 1lh;
+  font: var(--font-ui-label-m);
+}

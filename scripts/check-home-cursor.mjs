@@ -27,7 +27,8 @@ try {
     assert.equal(await home.locator('main button.loruni-button').count(), 5)
     assert.equal(await home.locator('.bar-toggle.loruni-button').count(), 1)
     assert.equal(await fields.count(), 4)
-    assert.equal(await lens.count(), touch ? 0 : 1)
+    assert.equal(await lens.count(), 0)
+    assert.equal(await home.locator('.cursor-optics, feDisplacementMap').count(), 0)
     assert.ok(await gallery.isVisible())
     const smoke = () => fields.first().evaluate(canvas => canvas.getContext('2d')
       .getImageData(0, 0, canvas.width, canvas.height).data.some((v, i) => i % 4 === 3 && v > 0))
@@ -50,7 +51,7 @@ try {
     } else {
       const cursor = locator => locator.evaluate(el => getComputedStyle(el).cursor)
       await page.mouse.move(1100, 300)
-      assert.match(await cursor(home), /cursor-rest-.*16 16/)
+      assert.match(await cursor(home), /cursor-rest-.*12 12/)
       await page.mouse.move(1250, 360, { steps: 6 })
       assert.ok(!await smoke())
       await page.mouse.down()

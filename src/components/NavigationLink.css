@@ -1,0 +1,69 @@
+:where(.navigation-link:not(.scia-anchor)) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+:where(.navigation-link:not(.control-surface, .scia-anchor)) {
+  min-height: var(--dimensions-control-height-touch);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  transition: none;
+}
+.navigation-link:not(.control-surface)[data-full] { inline-size: 100%; }
+.navigation-link.control-surface[data-full] {
+  padding-block: min(var(--dimensions-spacing-8), calc((var(--height) - 1lh) / 2 - var(--dimensions-border-default)));
+}
+/* Explicit sizes use the shared control scale even without a painted surface. */
+.navigation-link.control-surface:not([data-variant]) {
+  --shade: none;
+  --hover: var(--colori-semantici-ui-background-canvas);
+  --pressed: var(--colori-semantici-ui-surface-subtle);
+  color: inherit;
+}
+/* The section bar and the reader already supply their own persistent marker. */
+.navigation-link[aria-current="page"]:not(:where(.reader nav a, nav:has(> .indicator) a, .navigation-preview nav a)) {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: auto 0 var(--dimensions-spacing-2);
+    margin-inline: auto;
+    width: var(--dimensions-spacing-16);
+    height: var(--dimensions-border-strong);
+    background: currentColor;
+    border-radius: var(--dimensions-radius-full);
+    @media (forced-colors: active) { background: Highlight; }
+  }
+}
+.index-entry {
+  padding: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+  color: var(--colori-semantici-ui-text-primary);
+  background-color: var(--colori-semantici-ui-surface-default);
+  font: var(--font-ui-label-m);
+}
+.index-entry:focus-visible {
+  outline-color: var(--colori-semantici-ui-action-primary);
+  outline-offset: var(--dimensions-spacing-2);
+}
+@media (hover: hover) {
+  .index-entry:where([href]):hover {
+    background-color: var(--colori-semantici-ui-background-canvas);
+    color: var(--colori-semantici-ui-action-primary);
+  }
+}
+.index-entry:where([href]):active {
+  background-color: var(--colori-semantici-ui-surface-subtle);
+  color: var(--colori-semantici-ui-text-primary);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :where(.navigation-link:not(.control-surface, .scia-anchor)) { transition: background-color 180ms ease-in-out, color 180ms ease-in-out; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (hover: hover) {
+  .navigation-link:where([href])[data-variant="ghost"] .button-glyph:first-child:not(:only-child) {
+    translate: calc(-1 * var(--icon-shift, 0px)) 0;
+    transition: translate var(--icon-motion);
+  }
+}

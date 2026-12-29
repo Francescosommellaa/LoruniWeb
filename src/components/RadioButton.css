@@ -1,0 +1,54 @@
+.radio-group {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.radio-group legend {
+  font: var(--font-ui-label-l);
+  padding: 0 0 var(--dimensions-spacing-8);
+  max-width: 100%;
+}
+.radio-group:disabled legend { color: var(--field-muted); }
+.radio-options {
+  display: flex;
+  flex-direction: column;
+  column-gap: var(--dimensions-spacing-24);
+}
+.radio-group[aria-orientation="horizontal"] .radio-options {
+  flex-flow: row wrap;
+}
+.loruni-radio {
+  --choice-fill: var(--colori-semantici-ui-surface-subtle);
+  --choice-ink: var(--colori-semantici-brand-dominant);
+}
+.radio-circle input, .radio-core { border-radius: var(--dimensions-radius-full); }
+.loruni-radio .radio-circle input {
+  border-color: var(--choice-ink);
+}
+.radio-core {
+  grid-area: 1 / 1;
+  place-self: center;
+  width: 50%;
+  aspect-ratio: 1;
+  background: var(--choice-ink);
+  scale: 0;
+}
+.radio-circle input:checked + .radio-core { scale: 1; }
+.loruni-radio .radio-circle { --field-inactive: var(--disabled-pale); }
+.radio-circle input:disabled + .radio-core { background: var(--disabled-on-pale); }
+.radio-group[aria-invalid="true"] legend { color: var(--field-error); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .radio-circle input:enabled + .radio-core {
+    transition: scale 180ms ease-out;
+  }
+  .radio-circle input:enabled:checked + .radio-core {
+    transition-duration: var(--elastic-duration);
+    transition-timing-function: linear(0, .2 20%, 1.1 58%, 1.04 76%, 1);
+  }
+}
+@media (forced-colors: active) {
+  .loruni-radio .radio-circle input { border-color: CanvasText; }
+  .radio-core { forced-color-adjust: none; background: CanvasText; }
+  .radio-circle input:disabled + .radio-core { background: GrayText; }
+}

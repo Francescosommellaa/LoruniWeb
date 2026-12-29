@@ -1,0 +1,134 @@
+// Exercise production bundles with the system Chrome. Only the local preview serves the probe.
+import assert from 'node:assert/strict'
+import { execFile } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { promisify } from 'node:util'
+import { preview } from 'vite'
+
+const chrome = process.env.CHROME_BIN || ({
+  win32: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+})[process.platform] || 'google-chrome'
+
+function inspect() {
+  const parent = 'a,button,summary,[role=button],[role=link]'
+  const child = parent + ',input,select,textarea,details,label,iframe,[controls],[tabindex],[contenteditable],[role=switch],[role=checkbox],[role=menuitem]'
+  const disabled = 'a:is(.loruni-link,.navigation-link)[role=link][aria-disabled=true]' +
+    ':not([href],[disabled],[tabindex],[accesskey],[autofocus],[contenteditable],[draggable],[target],[rel],[ping],[download],[aria-current],[data-sample],[data-wave])'
+  const invalid = [
+    ':is(' + parent + ') :is(' + child + ')', 'button[href]', 'button[role]',
+    'a:not([href],' + disabled + ')', 'a:is([role],[aria-disabled]):not(' + disabled + ')',
+    '.loruni-button:not(button)', '.loruni-button[aria-current]', '.loruni-link:not(a)',
+    '.loruni-link[aria-current]', '.navigation-link:not(a)', '.navigation-link.loruni-link',
+    'a:is([disabled],[aria-busy],[aria-pressed],[data-confirmed],[data-visited])',
+    '.navigation-link[data-sample=visited]', '.navigation-link:not(.bar-scroll,#bar .bar-link,.navigation-guide .disabled-pair .scia-anchor) .scia',
+    '.navigation-link[aria-current]:not(#bar-nav a,.legal-toc a,header nav a,.reader nav a,#destinations a,.navigation-preview a,.navigation-states a)',
+  ].join(',')
+  const sample = document.createElement('button')
+  sample.innerHTML = '<span><input></span>'
+  const require = (ok, message) => { if (!ok) throw Error(message) }
+  const count = (selector, n) => require(document.querySelectorAll(selector).length === n, selector)
+  try {
+    require(sample.querySelector(invalid), 'sonda negativa annidamento')
+    for (const extra of ['href="/x"', 'tabindex="0"', 'target="_blank"', 'aria-current="page"', 'disabled']) {
+      const probe = document.createElement('div')
+      probe.innerHTML = '<a class="loruni-link" role="link" aria-disabled="true" ' + extra + '>Prova</a>'
+      require(probe.querySelector(invalid), 'sonda Disabled ' + extra)
+    }
+    const violation = document.querySelector(invalid)
+    require(!violation, violation?.outerHTML.slice(0, 100))
+    require(document.querySelector('main a[href]'), 'pagina vuota')
+    for (const a of document.links) {
+      const href = a.getAttribute('href').trim()
+      require(href && href !== '#' && ['http:', 'https:', 'mailto:', 'tel:'].includes(a.protocol), 'href')
+      if (a.target === '_blank') require(a.relList.contains('noopener') && !a.relList.contains('opener'), 'rel')
+    }
+    for (const menu of document.querySelectorAll('nav')) require(menu.querySelectorAll('[aria-current]').length <= 1, 'Current duplicato')
+    if (location.hash === '#cocktail' || location.hash === '#inizio') {
+      count('.bar-scroll.navigation-link[href="#bar"] .scia:not([data-underlined])', 1)
+      count('#bar .bar-link.navigation-link[href="#cocktail"] .scia[data-underlined]', 1)
+      for (const link of document.querySelectorAll('.bar-scroll, #bar .bar-link')) {
+        require(getComputedStyle(link).touchAction === 'auto', 'touch-action Scia')
+      }
+      count('.bar-cta.navigation-link[href="#cocktail"] canvas', 1)
+      count('#bar-nav [aria-current=page]', location.hash === '#cocktail' ? 1 : 0)
+      count('.bar-toggle[aria-expanded=false]', 1)
+      document.querySelector('.bar-toggle').click()
+      queueMicrotask(() => {
+        if (!document.querySelector('.bar-toggle[aria-expanded=true]')) document.body.dataset.controls = 'menu non aperto'
+      })
+    } else if (location.pathname.includes('policy')) {
+      const missing = location.pathname === '/cookie-policy' && location.hash === '#titolare'
+      count('.legal-toc a[aria-current=page]', missing ? 0 : 1)
+      if (!missing) count('.legal-toc a[aria-current=page][href="' + location.hash + '"]', 1)
+      count('.legal-body button.legal-preferences', 1)
+    } else {
+      count('header nav a[aria-current=page]', 1)
+      count('main article h1', 1)
+      if (['#componenti/link', '#componenti/navigation-link', '#componenti/button'].includes(location.hash)) {
+        const article = document.querySelector('article').innerText
+        require(article.includes('Focus visible e Disabled') && !article.includes('Solo qui puoi mostrare Disabled'), 'guida Disabled')
+      }
+      if (location.hash.startsWith('#componenti/')) {
+        require([...document.querySelectorAll('article h2')].some(h => h.innerText === 'Quale controllo usare' &&
+          h.offsetHeight > 0 && getComputedStyle(h).visibility === 'visible'), 'confronto assente')
+      }
+      if (location.hash === '#componenti/navigation-link') count('.navigation-preview nav [aria-current=page]', 2)
+      if (location.hash === '#componenti/link') count('.link-states a[data-sample=visited]', 1)
+      for (const [slug, n] of [['link', 5], ['navigation-link', 10]]) {
+        if (location.hash !== '#componenti/' + slug) continue
+        for (const surface of ['light', 'dark']) {
+          const pair = '.disabled-pair[data-surface=' + surface + '] '
+          count(pair + '[data-example=disabled] ' + disabled, n)
+          count(pair + '[data-example=available] a[href]', n)
+          if (slug === 'navigation-link') {
+            const strokes = [...document.querySelectorAll(pair + '.scia')]
+            require(strokes.length === 4 && strokes.every(s => s.textContent ===
+              (s.hasAttribute('data-underlined') ? 'Scegli il tuo gusto' : 'Scorri')), 'Scia fuori deroga')
+          }
+        }
+      }
+      if (location.hash === '#componenti/button') count('.button-states button[aria-busy=true]', 4)
+    }
+    document.body.dataset.controls = 'ok'
+  } catch (error) {
+    document.body.dataset.controls = error.message
+  }
+}
+
+async function verify(root, routes) {
+  const dir = root === '.' ? 'dist' : 'dist-studio'
+  const server = await preview({
+    root, logLevel: 'error', preview: { host: '127.0.0.1', port: 4293, strictPort: true },
+    plugins: [{
+      name: 'local-control-probe',
+      configurePreviewServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url === '/probe.js') {
+            res.writeHead(200, { 'Content-Type': 'text/javascript' }).end('setTimeout(' + inspect.toString() + ', 1000)')
+            return
+          }
+          if (!['/', '/privacy-policy', '/cookie-policy'].includes(req.url)) return next()
+          const page = req.url === '/' ? '/index' : req.url
+          const html = readFileSync(dir + page + '.html', 'utf8')
+          res.writeHead(200, { 'Content-Type': 'text/html' }).end(html.replace('</body>', '<script type="module" src="/probe.js"></script></body>'))
+        })
+      },
+    }],
+  })
+  try {
+    for (const route of routes) {
+      const { stdout } = await promisify(execFile)(chrome, ['--headless', '--disable-background-networking',
+        '--window-size=390,844', '--virtual-time-budget=2000', '--dump-dom', 'http://127.0.0.1:4293/' + route],
+      { timeout: 30000, maxBuffer: 8 * 1024 * 1024, windowsHide: true })
+      const result = /<body[^>]* data-controls="([^"]*)"/.exec(stdout)?.[1]
+      assert.equal(result, 'ok', route + ' ' + (result || 'sonda DOM non eseguita'))
+      console.log('DOM', route, 'OK')
+    }
+  } finally {
+    await server.close()
+  }
+}
+
+await verify('.', ['#cocktail', '#inizio', 'privacy-policy#titolare', 'cookie-policy#titolare', 'cookie-policy#gestore'])
+await verify('studio', ['#componenti/button', '#componenti/link', '#componenti/navigation-link', '#fondamenti/movimento'])

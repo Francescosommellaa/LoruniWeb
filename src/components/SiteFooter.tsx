@@ -1,19 +1,18 @@
 import { Brand } from './Brand'
-import { showCookiePreferences } from '../lib/cookie-consent'
+import { Link } from './Link'
+import { CookiePreferences } from './CookiePreferences'
 import { legalDocuments } from '../lib/legal-config'
 import { preparePage } from '../lib/prepare-page'
 
 export function SiteFooter({ note = 'Un nuovo inizio.' }: { note?: string }) {
   return (
-    <footer className="site-footer flex items-center justify-between">
+    <footer data-surface="dark" className="site-footer flex items-center justify-between">
       <Brand variant="wordmark" tone="paper" className="footer-brand" />
-      <nav className="footer-links" aria-label="Informazioni legali e consenso" onMouseOver={preparePage} onFocus={preparePage}>
+      <nav className="footer-links dark-controls" aria-label="Informazioni legali e consenso" onMouseOver={preparePage} onFocus={preparePage}>
         {legalDocuments.map(document => (
-          <a key={document.id} href={document.path}>{document.title}</a>
+          <Link key={document.id} href={document.path} underlined>{document.title}</Link>
         ))}
-        <button type="button" className="cookie-preferences" onClick={showCookiePreferences} aria-haspopup="dialog">
-          Preferenze cookie
-        </button>
+        <CookiePreferences footer />
       </nav>
       <span className="footer-note">{note}</span>
     </footer>

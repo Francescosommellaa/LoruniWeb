@@ -1,0 +1,39 @@
+import type { ReactElement, ReactNode } from 'react'
+import { Check } from 'lucide-react'
+
+export type SelectOption = {
+  value: string
+  label: string
+  icon?: ReactElement
+  disabled?: boolean
+}
+export type SelectGroup = { label: string, options: readonly SelectOption[] }
+
+export function SelectOptions({ options, selected, active, ids, choose, message, renderLabel }: {
+  options: readonly (SelectOption | SelectGroup)[]
+  selected?: SelectOption | ReadonlySet<string>
+  active?: SelectOption
+  ids: Map<SelectOption, string>
+  choose: (value: string) => void
+  message: string
+  renderLabel?: (label: string) => ReactNode
+}) {
+  function option(item: SelectOption) {
+    const checked = selected && !('value' in selected) ? selected.has(item.value) : selected?.value === item.value
+    return <div key={item.value} id={ids.get(item)} role="option" aria-selected={checked}
+      aria-label={renderLabel ? item.label : undefined}
+      aria-disabled={item.disabled || undefined} data-current={active === item || undefined}
+      onClick={() => { if (!item.disabled) choose(item.value) }}>
+      {item.icon && <span aria-hidden="true">{item.icon}</span>}
+      <span className="select-label">{renderLabel ? renderLabel(item.label) : item.label}</span>
+      {checked && <Check aria-hidden="true" />}
+    </div>
+  }
+
+  return message ? <div className="floating-caption" aria-hidden="true">{message}</div> :
+    options.map(item => 'options' in item ?
+      <div key={item.label} role="group" aria-label={item.label}>
+        <div className="floating-caption" aria-hidden="true">{item.label}</div>
+        {item.options.map(option)}
+      </div> : option(item))
+}

@@ -1,0 +1,49 @@
+/* Keep the pointer target stationary as the surface folds into a circle. */
+.back-to-top.control-surface[data-icon-only] {
+  --shade: none;
+  --control-radius: var(--dimensions-radius-full);
+  inline-size: calc(3 * var(--height));
+  background: transparent;
+  isolation: isolate;
+  pointer-events: none;
+}
+.back-to-top.control-surface[data-bottom][data-icon-only] { pointer-events: auto; }
+.back-to-top.control-surface::after {
+  transition: none;
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--dimensions-border-default));
+  margin-inline: auto;
+  width: var(--circle, var(--line-length, 0px));
+  height: var(--circle, var(--dimensions-spacing-4));
+  border-radius: var(--dimensions-radius-full);
+  background: var(--feedback, var(--fill));
+  z-index: -2;
+}
+.back-to-top[data-bottom] { --line-length: 100%; }
+.back-to-top.control-surface .button-wave {
+  width: var(--height);
+  margin-inline: auto;
+  clip-path: inset(calc(100% - var(--circle, 0px)) 0 0 round var(--dimensions-radius-full));
+}
+.back-to-top.control-surface:focus-visible,
+.back-to-top.control-surface[data-bottom]:is(:hover, :active) { --circle: var(--height); --arrow: 1; }
+@media (hover: none), (any-pointer: coarse) {
+  .back-to-top.control-surface[data-bottom] { --circle: var(--height); --arrow: 1; }
+}
+.back-to-top.control-surface .button-content {
+  opacity: var(--arrow, 0);
+  translate: 0 calc((1 - var(--arrow, 0)) * var(--dimensions-spacing-20));
+  scale: var(--arrow, 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top.control-surface::after { transition: width 360ms ease-in-out, height 360ms ease-in-out; }
+  .back-to-top.control-surface .button-wave { transition: clip-path 360ms ease-in-out; }
+  .back-to-top.control-surface .button-content {
+    transition: opacity 300ms ease-in-out, translate 360ms ease-in-out, scale 360ms ease-in-out;
+  }
+}
+@media (forced-colors: active) {
+  .back-to-top.control-surface::after { background: ButtonText; }
+  .back-to-top .button-content { color: ButtonFace; forced-color-adjust: none; }
+}

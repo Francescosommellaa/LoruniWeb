@@ -1,5 +1,5 @@
 /* Restore scroll immediately on reload, including after closing cookie preferences. */
-html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
+html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 
 .loruni-bar {
   background: var(--colori-semantici-brand-dominant);
@@ -8,7 +8,7 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 }
 
 .loruni-bar[data-cursor] { overflow: clip; }
-.loruni-bar svg:not(.cursor-optics, .loruni-button svg) {
+.loruni-bar svg:not(.control-surface svg) {
   flex: none;
   stroke-width: 1.5;
   width: var(--dimensions-icon-m);
@@ -18,14 +18,14 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .loruni-bar main section[id] { position: relative; scroll-margin-top: 0; }
 .loruni-bar main > :has(> .smoke-field) { touch-action: pan-y pinch-zoom; }
 .bar-intro { position: relative; align-self: flex-start; max-width: 100%; }
-.bar-photos, .loruni-bar .loruni-button { user-select: none; }
+.bar-photos, .loruni-bar .control-surface { user-select: none; }
 .loruni-bar #cocktail .bar-tastes { position: relative; z-index: 1; }
-.loruni-bar .loruni-button:focus-visible { outline-color: var(--colori-semantici-brand-light); }
-.loruni-bar #cocktail .loruni-button:focus-visible { outline-color: var(--colori-semantici-ui-action-primary); }
+.loruni-bar .control-surface:focus-visible { outline-color: var(--colori-semantici-brand-light); }
+.loruni-bar #cocktail .control-surface:focus-visible { outline-color: var(--colori-semantici-ui-action-primary); }
 .bar-opening { position: relative; }
 .bar-header,
 .bar-header nav,
-.bar-header a:not(.loruni-button),
+.bar-header a:not(.control-surface),
 .bar-gallery,
 .bar-count,
 .bar-scroll,
@@ -36,15 +36,18 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 }
 
 .bar-header {
-  --header-inset: clamp(var(--dimensions-spacing-20), 4vh, var(--dimensions-spacing-48));
-  position: absolute;
+  --header-inset: var(--dimensions-spacing-8);
+  position: fixed;
   inset: 0 0 auto;
   z-index: 2;
   justify-content: space-between;
   padding: var(--header-inset) var(--page-gutter);
 }
 
-.bar-header img { width: clamp(6.7rem, 9.5vw, 10.5rem); }
+.loruni-bar[data-scrolled] .bar-header {
+  background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 96%, transparent);
+}
+.bar-header img { width: clamp(6.7rem, 9.5vw, 7.5rem); }
 .bar-header nav { position: relative; gap: clamp(var(--dimensions-spacing-32), 3.2vw, var(--dimensions-spacing-64)); }
 .bar-header a { min-height: var(--dimensions-control-height-touch); font: var(--font-ui-label-l); }
 .bar-indicator {
@@ -156,7 +159,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   width: fit-content;
   min-height: var(--dimensions-control-height-touch);
   gap: var(--dimensions-spacing-20);
-  border-bottom: var(--dimensions-border-default) solid;
 }
 
 .loruni-bar #bar,
@@ -185,10 +187,9 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .bar-detail { position: relative; overflow: hidden; align-self: stretch; }
 .bar-detail img { position: absolute; inset: 0; height: 100%; object-position: 72% center; }
 .bar-detail img[aria-hidden=true] { opacity: 0; }
-.bar-profile { border-top: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-dominant) 25%, transparent); }
-.bar-profile:last-child { border-bottom: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-dominant) 25%, transparent); }
+.bar-profile + .bar-profile { margin-top: var(--dimensions-spacing-8); }
 .bar-profile h3 { font: var(--font-brand-heading-l); }
-.bar-profile .loruni-button[data-size] {
+.bar-profile .control-surface[data-size] {
   --gap-button: var(--dimensions-spacing-24);
   font: inherit;
   padding: var(--dimensions-spacing-20) 0;
@@ -224,7 +225,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
 .loruni-bar #contatti img { width: var(--dimensions-spacing-48); }
 .loruni-bar #contatti h2 { font: var(--font-brand-display-xl); }
 .loruni-bar #contatti .bar-link { font: var(--font-ui-heading-m); }
-.loruni-bar .bar-top { position: absolute; bottom: var(--dimensions-spacing-32); right: var(--page-gutter); }
 .loruni-bar .site-footer { background: var(--colori-semantici-brand-dominant); }
 .loruni-bar .footer-brand { width: 9rem; }
 
@@ -250,12 +250,12 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .bar-detail img[aria-hidden=true] { filter: blur(5px); transform: scale(1.04); }
   .bar-description { transition: grid-template-rows 360ms ease-in-out, padding-bottom 360ms ease-in-out, opacity 290ms ease-in-out; }
   .bar-profile svg path, .bar-track span { transition: transform 380ms ease-in-out; }
-  .bar-link svg, .bar-scroll svg, .bar-top svg, .bar-gallery svg {
+  .bar-link:where([href]) svg, .bar-scroll:where([href]) svg, .bar-top:where([href]) svg, .bar-gallery svg {
     transition: transform 320ms ease-in-out;
   }
-  #contatti .bar-link:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
-  #bar .bar-link:is(:hover, :focus-visible) svg, .bar-scroll:is(:hover, :focus-visible) svg { transform: translateY(3px); }
-  .bar-top:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
+  #contatti .bar-link:where([href]):is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+  #bar .bar-link:where([href]):is(:hover, :focus-visible) svg, .bar-scroll:where([href]):is(:hover, :focus-visible) svg { transform: translateY(3px); }
+  .bar-top:where([href]):is(:hover, :focus-visible) svg { transform: translateY(-3px); }
   .bar-gallery button:first-of-type:is(:hover, :focus-visible) svg { transform: translateX(-3px); }
   .bar-gallery button:last-of-type:is(:hover, :focus-visible) svg { transform: translateX(3px); }
 }
@@ -272,23 +272,25 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .bar-header .bar-toggle { display: grid; }
   .bar-header nav {
     position: absolute;
-    inset: calc(100% - var(--dimensions-spacing-8)) var(--page-gutter) auto;
+    inset: 100% var(--page-gutter) auto;
     background: var(--colori-semantici-brand-dominant);
     border: var(--dimensions-border-default) solid color-mix(in srgb, var(--colori-semantici-brand-light) 18%, transparent);
-    padding: var(--dimensions-spacing-16);
+    --menu-inset: var(--dimensions-spacing-16);
+    --menu-radius: calc(var(--radius-touch) + var(--menu-inset) + var(--dimensions-border-default));
+    padding: var(--menu-inset);
     gap: var(--dimensions-spacing-8);
     flex-direction: column;
-    border-radius: var(--dimensions-radius-xl);
+    border-radius: var(--menu-radius);
     box-shadow: var(--effect-shadow-high);
-    clip-path: inset(0 round var(--dimensions-radius-xl));
+    clip-path: inset(0 round var(--menu-radius));
   }
   .bar-indicator { display: none; }
   .bar-header nav[data-open=false] {
     visibility: hidden;
     pointer-events: none;
     interactivity: inert;
-    clip-path: inset(0 0 calc(100% - var(--dimensions-control-height-touch)) calc(100% - var(--dimensions-control-height-touch)) round var(--dimensions-spacing-24));
-    transform: translateY(calc(var(--dimensions-spacing-8) - var(--header-inset) - var(--dimensions-control-height-touch)));
+    clip-path: inset(0 0 calc(100% - var(--dimensions-control-height-touch)) calc(100% - var(--dimensions-control-height-touch)) round var(--dimensions-radius-2xl));
+    transform: translateY(calc(-1 * (var(--header-inset) + var(--dimensions-control-height-touch))));
   }
   @media (prefers-reduced-motion: no-preference) {
     .bar-header nav {
@@ -299,6 +301,9 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
     .bar-header nav[data-open=false] a { opacity: 0; transition-delay: 0s; }
   }
   .bar-header nav a { width: 100%; justify-content: center; }
+  .bar-header nav a:where([href]):not(.control-surface):is(:active, :focus-visible) {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
   .bar-hero {
     min-height: max(37rem, 100svh);
     justify-content: flex-end;
@@ -319,7 +324,6 @@ html:has(.loruni-bar):not(:has(.loruni-bar a:focus)) { scroll-behavior: auto; }
   .loruni-bar #bar { gap: var(--dimensions-spacing-40); }
   .bar-friends { aspect-ratio: 1.1; }
   .bar-detail { width: 100%; aspect-ratio: 1.2; }
-  .loruni-bar .bar-top { position: static; margin-top: var(--dimensions-spacing-16); }
   .loruni-bar .site-footer { flex-direction: column; gap: var(--dimensions-spacing-16); }
   .loruni-bar .footer-links { justify-content: center; }
 }

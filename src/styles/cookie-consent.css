@@ -4,8 +4,8 @@
   --cc-bg: var(--colori-semantici-ui-surface-default);
   --cc-primary-color: var(--colori-semantici-ui-text-primary);
   --cc-secondary-color: var(--colori-semantici-ui-text-secondary);
-  --cc-modal-border-radius: var(--dimensions-radius-xl);
-  --cc-btn-border-radius: var(--dimensions-radius-m);
+  --cc-modal-border-radius: var(--radius-card);
+  --cc-btn-border-radius: var(--radius-touch);
   --cc-modal-transition-duration: 160ms;
   --cc-btn-primary-bg: var(--colori-semantici-ui-text-primary);
   --cc-btn-primary-color: var(--colori-semantici-ui-surface-default);
@@ -44,8 +44,11 @@
 #cc-main .cm__btn, #cc-main .pm__btn { min-height: var(--dimensions-control-height-touch); padding-inline: var(--dimensions-spacing-12); font: var(--font-ui-label-m); }
 #cc-main .pm__title { font: var(--font-ui-heading-m); }
 #cc-main .pm__close-btn { min-width: var(--dimensions-control-height-touch); min-height: var(--dimensions-control-height-touch); }
-#cc-main :is(button, a):focus-visible { outline: var(--dimensions-border-strong) solid var(--colori-semantici-ui-text-primary); outline-offset: var(--dimensions-spacing-4); }
-#cc-main .section__toggle:focus-visible ~ .toggle__icon { outline: var(--dimensions-border-strong) solid var(--colori-semantici-ui-text-primary); outline-offset: var(--dimensions-spacing-4); }
+/* The focus indicator belongs to the visible switch, never the input behind it. */
+#cc-main .section__toggle:focus-visible { outline: none; }
+#cc-main .toggle__icon, #cc-main .pm__close-btn {
+  transition-property: background-color, border-color, color, box-shadow;
+}
 #cc-main .cm__footer a, #cc-main .pm__section-desc a { display: inline-block; min-height: var(--dimensions-spacing-24); padding-block: var(--dimensions-spacing-4); text-decoration: underline; }
 
 @media (max-width: 640px) {

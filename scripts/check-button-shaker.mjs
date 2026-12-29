@@ -18,8 +18,8 @@ try {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(420)
   const samples = page.locator('.button-states [aria-busy="true"]')
-  assert.equal(await samples.count(), 5)
-  assert.equal(await samples.locator('svg.button-shaker').count(), 5)
+  assert.equal(await samples.count(), 4)
+  assert.equal(await samples.locator('svg.button-shaker').count(), 4)
   for (const size of ['small', 'medium', 'large']) {
     await choose('Dimensione', size)
     await choose('Stato', 'default')
@@ -61,7 +61,7 @@ try {
   await choose('Stato', 'default')
   assert.equal(await button.locator('svg.button-shaker').count(), 0)
   assert.ok(await button.isEnabled())
-  console.log('Shaker, tre taglie, cinque varianti, blocco e movimento ridotto OK', url)
+  console.log('Shaker, tre taglie, quattro varianti, blocco e movimento ridotto OK', url)
 } finally {
   await browser.close()
   await server?.close()

@@ -8,7 +8,7 @@
     --gesture: image;
     cursor: var(--cursor-image), auto;
   }
-  [data-cursor] :is(button:enabled, [role="button"], summary, select, input[type="checkbox"], label[for], :where(label:has(input[type="checkbox"]))) {
+  [data-cursor] :is(button:enabled, [role="button"], [role="option"], summary, select, input[type="checkbox"], label[for], :where(label:has(input[type="checkbox"]))) {
     --gesture: button;
     cursor: var(--cursor-hover), pointer;
   }
@@ -22,33 +22,22 @@
     --gesture: drag;
     cursor: var(--cursor-drag), grab;
   }
-  [data-cursor] :is(button, a[href], [data-card]) :is(img, svg, [role="img"]) {
+  [data-cursor] :is(button, a[href], a[aria-disabled="true"], [data-card], [role="option"]) :is(img, svg, [role="img"]) {
     --gesture: inherit;
     cursor: inherit;
   }
   [data-cursor]:active, [data-cursor] [data-image]:active { --gesture: press; cursor: var(--cursor-press), auto; }
-  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, textarea, select, [draggable="true"]):active {
+  [data-cursor] [role="option"]:not([aria-disabled="true"]):active,
+  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, textarea, select, [draggable="true"]):active:where(:not(:disabled, [aria-disabled="true"])) {
     --gesture: press;
     cursor: var(--cursor-press), pointer;
   }
+  [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label,
+  [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label label,
+  [data-cursor] .loruni-field :is(button, input, textarea):disabled,
+  [data-cursor] .control-surface:is(:disabled, [aria-disabled="true"]):not([aria-busy], [data-confirmed]),
   [data-cursor] :is(:disabled, [aria-disabled="true"]):not(fieldset) {
     --gesture: disabled;
     cursor: var(--cursor-disabled), not-allowed;
   }
-}
-.cursor-optics, .cursor-lens { pointer-events: none; position: absolute; top: 0; left: 0; }
-.cursor-optics { width: 0; height: 0; }
-.cursor-lens {
-  --radius: 11px;
-  width: 32px;
-  height: 32px;
-  z-index: 4;
-  mask-image: radial-gradient(circle var(--radius), black 42%, transparent 100%);
-}
-.cursor-lens:not([data-gesture]) { opacity: .004; }
-.cursor-lens:is([data-gesture="rest"], [data-gesture="disabled"]) { --radius: 8px; }
-.cursor-lens[data-gesture="image"] { --radius: 9px; }
-.cursor-lens[data-gesture="press"] { --radius: 5px; }
-@media (prefers-reduced-motion: reduce), (any-pointer: coarse), (forced-colors: active) {
-  .cursor-lens { display: none; }
 }

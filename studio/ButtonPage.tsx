@@ -1,11 +1,15 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
+import { ArrowRight, ChevronDown, RotateCcw } from 'lucide-react'
 import { Button, type ButtonSize, type ButtonVariant } from '../src/components/Button'
+import { Link } from '../src/components/Link'
+import { ControlChoice } from './ControlChoice'
+import { DisabledComparison } from './DisabledComparison'
+import { ComponentsLink } from './ComponentsLink'
 import { pixels } from './token-values'
 import './button-page.css'
 
 const variants = {
-  primary: 'Primary', secondary: 'Secondary', outline: 'Outline', ghost: 'Ghost', link: 'Link',
+  primary: 'Primary', secondary: 'Secondary', outline: 'Outline', ghost: 'Ghost',
 }
 const sizes = { small: 'Small', medium: 'Medium', large: 'Large' }
 const heights = { small: 'compact', medium: 'default', large: 'touch' }
@@ -20,7 +24,6 @@ const usage = {
   secondary: 'Offri un’alternativa accanto all’azione principale, come «Indietro».',
   outline: 'Distingui un comando dal fondo quando più azioni hanno lo stesso peso.',
   ghost: 'Riduci il peso visivo dei comandi ripetuti, per esempio in una barra degli strumenti.',
-  link: 'Affianca un’azione al testo, come «Mostra altro». Per cambiare pagina usa un link.',
 }
 
 type State = keyof typeof states
@@ -147,6 +150,7 @@ function Comparison() {
           </div>
         ))}
       </div>
+      <Link className="button-size-reference" href="#fondamenti/dimensioni" underlined>Dimensioni dei controlli nei Fondamenti</Link>
       <h2>Varianti e stati</h2>
       <p>Hover, pressione e focus sono mostrati anche a riposo. Prova i pulsanti con il puntatore oppure usa Tab e poi Invio o Spazio.</p>
       <output className="button-result">{last ? last + ' · Prove registrate ' + count : 'Nessun esempio attivato'}</output>
@@ -183,25 +187,32 @@ export function ButtonPage() {
   }, [])
 
   return (
-    <article className="components button-page" ref={article}>
-      <a className="button-back" href="#componenti"><ArrowLeft /> Componenti</a>
+    <article className="components component-guide" ref={article}>
+      <ComponentsLink />
       <h1 id="titolo">Button</h1>
       <p className="lead">Passa sul pulsante, tieni premuto e rilascia. Con la tastiera usa la barra spaziatrice.</p>
       <Playground />
       <Comparison />
+      <DisabledComparison>
+        {({ disabled }) => keys(variants).map(variant =>
+          <Button key={variant} variant={variant} disabled={disabled} icon={<ArrowRight />} iconPosition="end">
+            {variants[variant]}
+          </Button>)}
+      </DisabledComparison>
       <h2>Quando usarli</h2>
       <dl>
         {keys(variants).map(key => <div key={key}><dt>{variants[key]}</dt><dd>{usage[key]}</dd></div>)}
       </dl>
       <h2>Testo e interazione</h2>
       <ul>
+        <li>Il pulsante resta fermo al passaggio. L’onda si espande dal centro.</li>
         <li>Inizia con un verbo che descrive il risultato. Per la sola icona assegna un nome accessibile, come «Foto successiva».</li>
         <li>Usa la larghezza automatica tra più comandi e quella completa per un’azione isolata in una colonna stretta.</li>
-        <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu o cambiare pagina basta il risultato visibile.</li>
+        <li>Mostra la spunta solo dopo un esito confermato, per esempio un salvataggio riuscito. Per aprire un menu basta il risultato visibile.</li>
         <li>Finché la spunta è visibile, il pulsante ignora altri clic, tocchi e invii da tastiera. In questa anteprima torna disponibile dopo 900 ms.</li>
         <li>Spiega perché un’azione è disabilitata. Durante il caricamento il pulsante mostra uno shaker e blocca un secondo invio.</li>
       </ul>
-      <a className="next" href="#fondamenti/dimensioni">Dimensioni dei controlli <ArrowRight /></a>
+      <ControlChoice />
     </article>
   )
 }

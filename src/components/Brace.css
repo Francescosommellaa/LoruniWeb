@@ -1,0 +1,82 @@
+/* Only the inset is animated. The engine owns both track pieces and the thumb. */
+@property --brace-inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.brace-window { overflow: auto; }
+.brace-window > div { display: flow-root; }
+
+:where(html, .brace) {
+  --brace-paper: var(--colori-semantici-ui-surface-default);
+  --brace-neutral: var(--colori-base-neutral-300);
+  --brace-strength: 32%;
+  --brace-progress: color-mix(in srgb, var(--colori-semantici-brand-accent) var(--brace-strength), var(--brace-paper));
+}
+.brace[data-surface="dark"] {
+  --brace-paper: var(--colori-semantici-brand-dominant);
+  --brace-neutral: var(--colori-base-neutral-800);
+  --brace-strength: 44%;
+}
+
+@media (forced-colors: none) {
+  @supports not selector(::-webkit-scrollbar) {
+    :where(html, .brace) {
+      scrollbar-color: var(--colori-semantici-brand-accent) var(--brace-neutral);
+      scrollbar-width: thin;
+    }
+  }
+  @supports selector(::-webkit-scrollbar) {
+    :where(html, .brace) {
+      --brace-expanded: calc(var(--dimensions-spacing-12) / 2);
+      --brace-inset: calc(var(--brace-expanded) / 4);
+      --brace-gutter: round(nearest, var(--brace-expanded) - 2 * var(--brace-inset), var(--dimensions-border-default));
+      --brace-space: calc(var(--brace-expanded) - var(--brace-gutter));
+      transition: none;
+    }
+    /* Chromium can paint the viewport scrollbar from body. Keep the
+       inherited inset through body and stop it at the content boundary. */
+    body > *, .brace > * { --brace-inset: initial; }
+    /* The spare space belongs to the content, so only the actual scrollbar
+       starts hover. Keep the sum constant as the native gutter grows. */
+    @media (hover: hover) {
+      body {
+        padding-right: clamp(0px, 100vw - 100%, var(--brace-space));
+        background-color: var(--brace-paper);
+      }
+      .brace-window > div { padding-right: var(--brace-space); }
+      .brace-horizontal-content { min-width: min-content; padding-bottom: var(--brace-space); }
+    }
+    :where(html, body, .brace)::-webkit-scrollbar {
+      width: var(--brace-gutter);
+      height: var(--brace-gutter);
+      background: var(--brace-paper);
+    }
+    /* Shorten the native track, including its drag range, at rounded ends. */
+    .brace::-webkit-scrollbar { background: transparent; }
+    .brace::-webkit-scrollbar-track:vertical { margin-block: var(--brace-corner, 0px); }
+    .brace::-webkit-scrollbar-track:horizontal { margin-inline: var(--brace-corner, 0px); }
+    :where(html, body, .brace)::-webkit-scrollbar-track-piece {
+      border-radius: var(--dimensions-radius-full);
+      background: var(--brace-neutral);
+    }
+    :where(html, body, .brace)::-webkit-scrollbar-track-piece:decrement { background-color: var(--brace-progress); }
+    :where(html, body, .brace)::-webkit-scrollbar-thumb {
+      min-height: var(--dimensions-control-height-compact);
+      min-width: var(--dimensions-control-height-compact);
+      border-radius: var(--dimensions-radius-full);
+      background: var(--colori-semantici-brand-accent);
+    }
+    /* Over the native gutter the scroller is hovered but its content is not. */
+    @media (hover: hover) {
+      :where(html, .brace):hover:not(:disabled, :has(> :hover)) { --brace-inset: 0px; }
+      @media (prefers-reduced-motion: no-preference) {
+        :where(html, .brace) {
+          --brace-transition: --brace-inset 210ms ease-in-out;
+          transition: var(--brace-transition);
+        }
+      }
+    }
+  }
+}

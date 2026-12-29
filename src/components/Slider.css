@@ -1,0 +1,200 @@
+.loruni-slider { min-width: 0; }
+.loruni-slider:not([data-full]) { width: min(100%, calc(4 * var(--dimensions-control-height-touch))); }
+.slider-row {
+  --rim: var(--dimensions-spacing-2);
+  --diameter: calc(var(--side) - 2 * var(--rim));
+  --rail: var(--colori-semantici-ui-surface-subtle);
+  --edge-color: var(--colori-semantici-ui-border-control);
+  --progress-ink: var(--colori-semantici-brand-dominant);
+  --disk: var(--colori-semantici-ui-surface-default);
+  --choice-easing: var(--elastic-easing);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--label-gap);
+  font-variant-numeric: tabular-nums;
+}
+.slider-row[data-size="large"] {
+  --side: var(--dimensions-icon-xl);
+  --rim: var(--dimensions-spacing-4);
+}
+@media (any-pointer: coarse) {
+  .slider-row:is([data-size="compact"], [data-size="default"]) { --area: var(--dimensions-control-height-touch); }
+}
+[data-surface="dark"] .slider-row { --edge-color: var(--colori-semantici-ui-border-subtle); }
+.slider-row:has(:disabled) {
+  --rail: var(--disabled-track);
+  --edge-color: var(--disabled-track);
+  --progress-ink: var(--disabled-mark);
+  --disk: var(--disabled-track);
+  color: var(--field-muted);
+  --field-secondary: var(--field-muted);
+}
+.slider-axis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--area);
+  align-items: center;
+}
+.slider-axis input, .slider-track, .slider-fill, .slider-thumb {
+  border-radius: var(--dimensions-radius-full);
+}
+.slider-axis input {
+  grid-area: 1 / 1;
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.slider-axis input:disabled { cursor: not-allowed; }
+/* Native and painted thumbs must have exactly the same travel. */
+.slider-axis input::-webkit-slider-thumb {
+  appearance: none;
+  background: transparent;
+  width: var(--side);
+  height: var(--area);
+}
+.slider-axis input::-moz-range-thumb {
+  background: transparent;
+  border: none;
+  width: var(--side);
+  height: var(--area);
+}
+.slider-axis input::-moz-range-track { background: transparent; }
+.slider-track {
+  grid-area: 1 / 1;
+  pointer-events: none;
+  height: var(--side);
+  box-sizing: border-box;
+  background: var(--rail);
+  box-shadow: inset 0 0 0 var(--dimensions-border-default) var(--edge-color);
+  padding: var(--rim);
+}
+.slider-fill {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  height: 100%;
+  width: calc(var(--diameter) + (100% - var(--diameter)) * var(--progress));
+  background: var(--progress-ink);
+}
+.slider-thumb {
+  --inset: var(--dimensions-spacing-2);
+  width: calc(var(--diameter) - 2 * var(--inset));
+  height: calc(var(--diameter) - 2 * var(--inset));
+  margin: 0 var(--inset);
+  background: var(--disk);
+  box-shadow: var(--effect-shadow-low);
+}
+.slider-value {
+  white-space: nowrap;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  align-self: start;
+  min-height: var(--area);
+  font: var(--font-ui-label-m);
+  font-variant-numeric: tabular-nums;
+}
+.slider-value > span { grid-area: 1 / 1; }
+.slider-reserve { visibility: hidden; }
+.slider-scale {
+  position: relative;
+  margin-inline: calc(var(--side) / 2);
+  color: var(--field-secondary);
+  height: calc(1lh + var(--dimensions-spacing-8));
+}
+.slider-scale > span {
+  position: absolute;
+  white-space: nowrap;
+  translate: -50%;
+  padding-top: var(--dimensions-spacing-8);
+}
+.slider-scale > span:dir(rtl) { translate: 50%; }
+.slider-mark::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--dimensions-border-strong);
+  height: var(--dimensions-spacing-4);
+  background: currentColor;
+  translate: -50%;
+}
+@media (hover: hover) {
+  .slider-axis input:enabled:hover + .slider-track .slider-fill,
+  .range-hit:has(:enabled):hover + .slider-track .slider-fill {
+    background: color-mix(in srgb, var(--progress-ink) 90%, var(--disk));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slider-axis input:enabled[data-press] + .slider-track .slider-thumb,
+  .range-hit:has(input:first-child[data-press]) + .slider-track .slider-thumb:first-child,
+  .range-hit:has(input:last-child[data-press]) + .slider-track .slider-thumb:last-child {
+    animation: none;
+    scale: var(--elastic-press);
+  }
+  .slider-axis input:enabled[data-press="dragging"] + .slider-track .slider-thumb,
+  .range-hit:has(input:first-child[data-press="dragging"]) + .slider-track .slider-thumb:first-child,
+  .range-hit:has(input:last-child[data-press="dragging"]) + .slider-track .slider-thumb:last-child {
+    scale: var(--elastic-peak) var(--elastic-press);
+  }
+}
+.slider-axis:has(input:disabled) :is(.slider-track, .slider-thumb) {
+  animation: none;
+  transition: none;
+  box-shadow: none;
+}
+@media (forced-colors: active) {
+  .slider-row, .slider-row:has(:disabled) {
+    --rail: Canvas;
+    --edge-color: CanvasText;
+    --progress-ink: CanvasText;
+    --disk: Canvas;
+  }
+  .slider-row:has(:disabled) { --progress-ink: GrayText; --edge-color: GrayText; }
+  .slider-track, .slider-mark::before { forced-color-adjust: none; }
+  .slider-mark::before { background: CanvasText; }
+}
+
+.range-hit {
+  grid-area: 1 / 1;
+  height: 100%;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.range-hit:has(input:disabled) { cursor: not-allowed; }
+.range-hit input {
+  position: absolute;
+  inset-block-start: calc((var(--area) - var(--side)) / 2);
+  inset-inline-start: calc((100% - var(--side)) * var(--position));
+  width: var(--side);
+  height: var(--side);
+  pointer-events: none;
+  z-index: 1;
+}
+.range-slider .slider-fill {
+  margin-inline-start: calc((100% - var(--diameter)) * var(--start));
+  position: relative;
+}
+.range-slider .slider-thumb {
+  position: absolute;
+  inset-block-start: var(--inset);
+}
+.range-slider .slider-thumb:first-child { inset-inline-start: 0; }
+.range-slider .slider-thumb:last-child { inset-inline-end: 0; }
+.range-hit:has(input:first-child:is(:focus, [data-press])) + .slider-track .slider-thumb:first-child {
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-cursor] .range-hit { --gesture: drag; cursor: var(--cursor-drag), grab; }
+  [data-cursor] .range-hit:active { --gesture: press; cursor: var(--cursor-press), pointer; }
+  [data-cursor] .range-hit:has(input:disabled) { --gesture: disabled; cursor: var(--cursor-disabled), not-allowed; }
+}

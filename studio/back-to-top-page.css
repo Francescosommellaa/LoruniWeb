@@ -1,0 +1,25 @@
+.return-study .brace {
+  height: 16rem;
+  text-align: center;
+  scroll-margin-top: 0;
+}
+.return-study .brace[data-surface="dark"] { --nebbia-surface: dark; }
+.return-study .back-to-top:focus-visible { scroll-margin-top: 0; }
+.return-path {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: auto 1fr auto;
+  height: 40rem;
+  padding-block: var(--dimensions-spacing-64) var(--dimensions-spacing-32);
+  gap: var(--dimensions-spacing-24);
+  font: var(--font-brand-editorial-l);
+}
+.return-path::before {
+  content: "";
+  grid-row: 2;
+  width: var(--dimensions-border-default);
+  background: linear-gradient(transparent, var(--accent) 25% 75%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .return-study .brace { scroll-behavior: smooth; }
+}
