@@ -26,13 +26,13 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 94)
+      assert.equal(await links.count(), 93)
       assert.deepEqual(await panel.locator('a[href^="#componenti/misura"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/misura', ...['base', 'valore', 'scala', 'intervalli',
           'secondario', 'archi', 'attesa', 'guida'].map(id => '#componenti/misura/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/feedback"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/feedback', ...['base', 'in-linea', 'select', 'metadati',
-          'prefisso', 'suffisso', 'guida'].map(id => '#componenti/feedback/' + id)])
+          'icone', 'guida'].map(id => '#componenti/feedback/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/action-button"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/action-button', ...['dimensioni', 'varianti', 'copia', 'menu',
           'dots-menu', 'chevron', 'scorrimento', 'back-to-top', 'attesa', 'disabled', 'guida'].map(id => '#componenti/action-button/' + id)])
