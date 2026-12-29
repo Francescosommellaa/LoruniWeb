@@ -87,7 +87,7 @@ export function Esempio() {
     },
     {
       id: 'disabled', title: 'Disabilitato',
-      description: 'Mantieni href nelle proprietà. Con disabled il link perde la destinazione e Tab salta la voce.',
+      description: 'Come in Link, disabled rimuove la destinazione e Tab salta la voce. Testo e icone senza riempimento seguono il fondo locale. Primary e Secondary mantengono le proprie tinte disabilitate.',
       ...example('disabled', <Disabled />, disabledCode),
     },
   ],

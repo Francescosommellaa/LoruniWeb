@@ -45,11 +45,14 @@ export const linkGuide: ComponentGuide = {
     },
     {
       id: 'disabled', title: 'Disabilitato',
-      description: 'Mantieni href nelle proprietà. Con disabled il componente rimuove la destinazione e Tab salta il link.',
+      description: <>Con <code>disabled</code> testo, icona e sottolineatura usano <code>--link-disabled</code>. Scegli la tinta in base al fondo su cui appare il link. Su chiaro usa Border Subtle (#BDBDBE), su scuro Text Secondary (#454548). In colori forzati usa GrayText.</>,
       ...example('disabled', <Disabled />, disabledCode),
     },
   ],
   practices: [
+    { label: 'Disabilitato', text: <>Mantieni <code>href</code> nelle proprietà. Il link conserva il nome e il ruolo, espone <code>aria-disabled="true"</code> e rimuove la destinazione dal documento. Tab salta il link. Passaggio e pressione non avviano animazioni, visite o aperture.</> },
+    { label: 'Aspetto', text: 'Mantieni la sottolineatura permanente, le dimensioni e il fondo trasparente. Non abbassare l’opacità del gruppo. Usa la stessa tinta per NavigationLink senza riempimento e per i testi disabilitati di Fieldset. Primary e Secondary conservano le proprie tinte disabilitate.' },
+    { label: 'Confronto', text: 'Confronta il link disponibile e quello disabilitato sullo stesso fondo. Tra i due colori del testo mantieni un contrasto di almeno 3 a 1. Per il testo disabilitato verifica la tinta esatta, anche quando il contrasto con il fondo scende sotto 4,5 a 1.' },
     { label: 'Destinazione', text: 'Scegli un testo comprensibile anche fuori contesto. Usa un URL, un frammento nel testo, mailto: o tel:.' },
     { label: 'Navigazione', text: 'Usa NavigationLink per i percorsi interni e Button per le azioni. Evita controlli annidati.' },
     { label: 'Tastiera', text: 'Verifica il focus con Tab e apri il link con Invio. Lascia al browser il menu contestuale e la gestione delle schede.' },

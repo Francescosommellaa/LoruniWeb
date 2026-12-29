@@ -264,6 +264,8 @@ Dopo `pnpm studio:deploy` (sola verifica locale) esegui `node scripts/check-file
 
 ## Fieldset
 
+29 dicembre 2026 · La regola pubblica è in [Link, Disabilitato](https://studio.loruni.it/#componenti/link/disabled). Confronta Preferenze e Disabilitato nei due temi. Contenuto, ingombro e scelte coincidono. In Senza azioni finali solo Zenzero candito e il relativo suggerimento assumono la tinta di Link Disabled. Verifica con `node scripts/check-fieldset-disabled.mjs <percorso-playwright>` dopo la build, anche per i collegamenti annidati.
+
 29 dicembre 2026 · Apri [Fieldset](../studio/FieldsetPage.tsx) dopo Feedback. I sette esempi nel template di Button riprendono le funzioni di [Geist](https://vercel.com/geist/fieldset) con i controlli Loruni. Prova a salvare le preferenze locali, confronta il gruppo disabilitato e la singola guarnizione esaurita, poi verifica il nome accessibile senza titolo e l’indipendenza dei due gruppi. Seleziona un aroma per risolvere l’errore. Ripristina la ricetta e annulla per tornare alla variante.
 
 Esegui `node scripts/check-fieldset.mjs <percorso-playwright>` dopo la build. Cerca comprende la pagina, i sette esempi e Buone pratiche.

@@ -66,13 +66,12 @@
   color: var(--colori-semantici-ui-status-error-background);
 }
 .loruni-fieldset:disabled {
-  --fieldset-secondary: var(--disabled-label);
-  color: var(--disabled-label);
+  --fieldset-secondary: var(--link-disabled);
+  color: var(--link-disabled);
   box-shadow: none;
 }
+/* Fields declare their own local surface, including individually disabled options. */
+.loruni-fieldset .loruni-field { --disabled-label: var(--link-disabled); }
 @media (max-width: 40rem) {
   .loruni-fieldset { --fieldset-pad: var(--dimensions-spacing-16); }
-}
-@media (forced-colors: active) {
-  .loruni-fieldset:disabled { --fieldset-secondary: GrayText; color: GrayText; }
 }
