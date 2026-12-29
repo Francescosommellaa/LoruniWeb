@@ -1,6 +1,5 @@
 import { practices, type ComponentPage, type Practice } from './component-guide'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { NavigationLink } from '../src/components/NavigationLink'
+import { PageDirections } from './navigation-link/PageDirections'
 import { ComponentExample } from './ComponentExample'
 import './component-documentation.css'
 
@@ -49,31 +48,8 @@ export function ComponentDocumentation({ current, catalog, prepare }: Props) {
   return (
     <>
       <Guide current={current} />
-      <ComponentNavigation current={current} catalog={catalog} prepare={prepare} />
+      <PageDirections className="component-pages" label="Sfoglia i componenti"
+        current={current.href} catalog={catalog} prepare={prepare} />
     </>
-  )
-}
-
-function ComponentNavigation({ current, catalog, prepare }: Props) {
-  const index = catalog.indexOf(current)
-  const previous = catalog[index - 1]
-  const next = catalog[index + 1]
-  return (
-    <nav className="component-pages" aria-label="Sfoglia i componenti">
-      {previous && (
-        <div>
-          <small id="previous-component">Precedente</small>
-          <NavigationLink rel="prev" surface="ghost" aria-describedby="previous-component" href={previous.href} icon={ArrowLeft} iconPosition="start"
-            {...(previous.warm && prepare(previous.warm))}>{previous.title}</NavigationLink>
-        </div>
-      )}
-      {next && (
-        <div>
-          <small id="next-component">Successivo</small>
-          <NavigationLink rel="next" surface="ghost" aria-describedby="next-component" href={next.href} icon={ArrowRight}
-            {...(next.warm && prepare(next.warm))}>{next.title}</NavigationLink>
-        </div>
-      )}
-    </nav>
   )
 }

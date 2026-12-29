@@ -9,7 +9,8 @@ import { NavigationLink } from '../src/components/NavigationLink'
 import { Colors, Typography, Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
 import { linkGuide } from './LinkPage'
-import { NavigationLinkPage } from './NavigationLinkPage'
+import { navigationGuide } from './NavigationLinkPage'
+import { SectionNav } from './navigation-link/SectionNav'
 import { BreadcrumbsPage } from './BreadcrumbsPage'
 import { BackToTopPage } from './BackToTopPage'
 import { StudioSearch } from './StudioSearch'
@@ -166,13 +167,20 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
   )
 }
 
+const visualPages: ComponentPage[] = [
+  { href: '#componenti/banner', title: 'Banner', page: BannerPage },
+  { href: '#componenti/collapse', title: 'Collapse', guide: collapseGuide },
+  { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
+  { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
+]
+
 const componentGroups: { title: string, pages: ComponentPage[] }[] = [
   {
     title: 'Azioni e navigazione',
     pages: [
       { href: '#componenti/button', title: 'Button', guide: buttonGuide },
       { href: '#componenti/link', title: 'Link', guide: linkGuide },
-      { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
+      { href: '#componenti/navigation-link', title: 'NavigationLink', guide: navigationGuide(sections, visualPages, prepare) },
       { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
       { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
     ],
@@ -196,15 +204,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },
     ],
   },
-  {
-    title: 'Elementi visivi ed effetti',
-    pages: [
-      { href: '#componenti/banner', title: 'Banner', page: BannerPage },
-      { href: '#componenti/collapse', title: 'Collapse', guide: collapseGuide },
-      { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
-      { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
-    ],
-  },
+  { title: 'Elementi visivi ed effetti', pages: visualPages },
 ]
 const componentPages = componentGroups.flatMap(group => group.pages)
 
@@ -256,49 +256,6 @@ function SiteSwitcher({ surface, dark, change }: ReturnType<typeof useStudioThem
       <Switch label="Fondo scuro" size="touch" surface={surface} checked={dark} onCheckedChange={change} />
       <StudioSearch groups={searchGroups} />
     </div>
-  )
-}
-
-function SectionNav({ section }: { section: string }) {
-  const nav = useRef<HTMLElement>(null)
-  const indicator = useRef<HTMLSpanElement>(null)
-  const target = useRef('')
-
-  useLayoutEffect(() => {
-    const bar = nav.current!
-    const line = indicator.current!
-    const active = bar.querySelector('a[aria-current]')
-    line.hidden = !active
-    if (!active) return
-    const align = (animate: boolean) => {
-      const { left, width } = active.getBoundingClientRect()
-      const position = `translateX(${left - bar.getBoundingClientRect().left}px) scaleX(${width})`
-      if (position === target.current) return
-      target.current = position
-      line.classList.toggle('moving', animate)
-      line.style.transform = position
-    }
-    // Animate navigation only. A font swap or reflow should track the label immediately.
-    align(Boolean(target.current))
-    // Start with the navigation event even if the previous page is still being composited.
-    for (const transition of line.getAnimations()) {
-      if (transition.pending) transition.startTime = performance.now()
-    }
-    const resize = new ResizeObserver(() => align(false))
-    resize.observe(bar)
-    bar.querySelectorAll('a').forEach(item => resize.observe(item))
-    return () => resize.disconnect()
-  }, [section])
-
-  return (
-    <nav ref={nav} aria-label="Design System">
-      {sections.map(item => (
-        <NavigationLink key={item} href={'#' + item.toLowerCase()} {...prepare(item.toLowerCase())} aria-current={section === item ? 'page' : undefined}>
-          {item}
-        </NavigationLink>
-      ))}
-      <span className="indicator" aria-hidden="true" ref={indicator} />
-    </nav>
   )
 }
 
@@ -366,7 +323,7 @@ export function Studio() {
         }}>Vai al contenuto</a>
         <header className="scroll-header">
           <SiteSwitcher {...theme} />
-          <SectionNav section={section} />
+          <SectionNav section={section} sections={sections} label="Design System" prepare={prepare} />
         </header>
         <main id="contenuto" tabIndex={-1} aria-labelledby="titolo">
           {section === 'Fondamenti' ? <Foundations topic={topic} />

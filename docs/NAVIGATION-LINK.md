@@ -30,9 +30,16 @@ identifica l’ambiente corrente con `true`, distinto dalla pagina.
 La posizione resta visibile a riposo, al passaggio, durante la pressione
 e al focus. La barra e l’indice mantengono gli indicatori propri. Sulle
 superfici un tratto fisso interno resta sopra l’onda, separato dal focus
-esterno. Niente spunte di conferma. «Scorri» e «Scegli il tuo gusto» usano `scia="plain"` e `scia="underlined"` rispettivamente. Il footer, il rimando di Button, Banner interno e le due anteprime Cursor conservano il trattamento Scia precedente. Nessun percorso assume il colore di visita.
+esterno. Niente spunte di conferma. «Scorri» e «Scegli il tuo gusto» usano `scia="plain"` e `scia="underlined"` rispettivamente. Il footer, Banner interno e le due anteprime Cursor conservano il trattamento Scia precedente. Nessun percorso assume il colore di visita.
 
 ## Prova
+
+29 dicembre 2026 · La scheda condivide il template di Button e Link. Esegui
+`node scripts/check-navigation-docs.mjs <percorso-playwright>` per il codice,
+le ancore, l’indicatore della barra e le diciture cliccabili delle direzioni.
+Mantieni le tre taglie separate dalle tre varianti a misura media. Ripeti
+solo le varianti senza icona in Disabilitato. La prova isolata mantiene
+il confronto completo dei menu, degli stati e delle dieci coppie.
 
 Dopo le due build locali esegui `node scripts/check-navigation-link.mjs <percorso-playwright>`
 e `node scripts/check-navigation-states.mjs <percorso-playwright>`. A 1440 × 960,
