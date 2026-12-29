@@ -31,6 +31,7 @@ import { grigliaGuide } from './GrigliaPage'
 import { foglioGuide } from './FoglioPage'
 import { badgeGuide } from './BadgePage'
 import { statusDotGuide } from './StatusDotPage'
+import { avatarGuide } from './AvatarPage'
 import { shakerGuide } from './ShakerPage'
 import { skeletonGuide } from './SkeletonPage'
 import { scrollerGuide } from './ScrollerPage'
@@ -202,6 +203,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/shaker', title: 'Shaker', guide: shakerGuide },
   { href: '#componenti/badge', title: 'Badge', guide: badgeGuide },
   { href: '#componenti/status-dot', title: 'Status Dot', guide: statusDotGuide },
+  { href: '#componenti/avatar', title: 'Avatar', guide: avatarGuide },
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
 ]
