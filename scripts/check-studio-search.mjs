@@ -26,7 +26,7 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 116)
+      assert.equal(await links.count(), 117)
       assert.deepEqual(await panel.locator('a[href^="#componenti/separatore"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/separatore', ...['orizzontale', 'verticale', 'scheda',
           'guida'].map(id => '#componenti/separatore/' + id)])
@@ -43,7 +43,7 @@ try {
           'icone', 'guida'].map(id => '#componenti/feedback/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/action-button"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/action-button', ...['dimensioni', 'varianti', 'copia', 'menu',
-          'dots-menu', 'chiudi', 'chevron', 'scorrimento', 'back-to-top', 'attesa', 'disabled', 'guida'].map(id => '#componenti/action-button/' + id)])
+          'dots-menu', 'chiudi', 'password', 'chevron', 'scorrimento', 'back-to-top', 'attesa', 'disabled', 'guida'].map(id => '#componenti/action-button/' + id)])
       assert.equal(await panel.locator('a[href="#componenti/back-to-top"]').count(), 0)
       assert.deepEqual(await panel.locator('a[href^="#componenti/navigation-link/"]').evaluateAll(nodes =>
         nodes.map(a => a.hash.split('/').pop())), ['dimensioni', 'varianti', 'icona', 'icone', 'larghezza',
