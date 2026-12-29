@@ -62,7 +62,7 @@ export function TextareaPage() {
       <dt>Field</dt>
       <dd>La label resta visibile quando il placeholder scompare. Field collega helperText e messaggi al controllo e indica l’obbligatorietà con required.</dd>
       <dt>Superficie</dt>
-      <dd>surface accetta light e dark. Come in Text Input, il testo è in Arimo a 16 px con interlinea di 24 px. Il raggio resta di 12 px anche quando il campo cresce. Lo spazio interno è di 12 px ai lati e 10 px sopra e sotto.</dd>
+      <dd>surface accetta light e dark. Come in Input, il testo è in Arimo a 16 px con interlinea di 24 px. Il raggio resta di 12 px anche quando il campo cresce. Lo spazio interno è di 12 px ai lati e 10 px sopra e sotto.</dd>
       <dt>Righe</dt>
       <dd>minRows e maxRows partono da 3 e 8. Ingredienti varia da 2 a 5. Anche il testo che va a capo quando restringi la finestra occupa una nuova riga.</dd>
       <dt>Caratteri</dt>

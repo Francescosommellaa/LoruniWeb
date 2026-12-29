@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Button } from '../../src/components/Button'
 import { Modal } from '../../src/components/Modal'
-import { TextInput } from '../../src/components/TextInput'
+import { Input } from '../../src/components/Input'
 
 export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const campo = useRef<HTMLInputElement>(null)
@@ -15,7 +15,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
         <Button variant="outline" onClick={chiudi}>Annulla</Button>
         <Button disabled={!bozza.trim()} onClick={() => { salva(bozza.trim()); chiudi() }}>Salva</Button>
       </>}>
-      <TextInput ref={campo} label="Nome della lista" surface={surface} autoComplete="off"
+      <Input ref={campo} label="Nome della lista" surface={surface} autoComplete="off"
         value={bozza} onChange={event => modifica(event.target.value)} />
     </Modal>
     <output>{nome}</output>
