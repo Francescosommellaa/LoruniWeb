@@ -48,30 +48,32 @@
   inline-size: 100%;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  padding: var(--dimensions-spacing-24) min(8%, var(--dimensions-spacing-24));
+  padding: var(--dimensions-spacing-32) min(8%, var(--dimensions-spacing-24));
   text-align: center;
   text-wrap: balance;
-  background-color: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 48%, var(--material-fill));
-  border-color: color-mix(in srgb, currentColor 24%, transparent);
 }
-[data-surface="dark"] .loruni-error[data-variant="card"] {
-  background-color: color-mix(in srgb, var(--colori-semantici-ui-status-error-foreground) 22%, var(--material-fill));
+.loruni-error[data-variant="card"] > svg {
+  --error-tint: color-mix(in srgb, currentColor 8%, var(--material-fill));
+  margin-block: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+  border-radius: var(--dimensions-radius-full);
+  background-color: var(--error-tint);
+  box-shadow: 0 0 0 var(--dimensions-spacing-8) var(--error-tint);
 }
-.loruni-error[data-variant="card"] > svg { margin-block: 0 var(--dimensions-spacing-4); }
 .loruni-error .error-title {
   margin: 0;
-  color: inherit;
+  color: var(--material-ink);
   font: var(--font-ui-heading-m);
 }
 .loruni-error > p {
-  max-inline-size: 44ch;
+  max-inline-size: 36ch;
   margin: 0;
-  color: var(--material-ink);
+  color: color-mix(in srgb, var(--material-ink) 72%, var(--material-fill));
+  font: var(--font-ui-body-s);
   text-wrap: balance;
 }
 .loruni-error .error-action {
   max-inline-size: 100%;
-  margin-block-start: var(--dimensions-spacing-8);
+  margin-block-start: var(--dimensions-spacing-12);
 }
 @media (forced-colors: active) {
   .loruni-error[data-variant="card"] { border-color: CanvasText; }

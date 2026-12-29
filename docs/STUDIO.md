@@ -67,7 +67,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 47 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, Label e Number Input, include Filtri dopo MultiSelect e Choicebox dopo Radio Button e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Error, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Modal, Foglio, Destructive Action Modal, Skeleton, Empty State, Shaker, Badge, Status Dot, Avatar, Video, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 48 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input, Label e Number Input, include Filtri dopo MultiSelect e Choicebox dopo Radio Button e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Error, Banner, Tooltip, Collapse, Mostra altro, Misura, Progress Bar, Griglia, Scroller, Separatore, Modal, Foglio, Destructive Action Modal, Skeleton, Empty State, Shaker, Badge, Status Dot, Avatar, Video, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Cerca, Calendario, Orologio, Comando personalizzato, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -195,7 +195,13 @@ La prova simula anche una tastiera che riduce la parte visibile a 300 px, confro
 
 ## Griglia
 
-29 dicembre 2026 · Apri `#componenti/griglia` dopo Misura. Le dodici varianti di [Grid](https://vercel.com/geist/grid) usano ComponentDocumentation come Button. Prova insieme il cambio di larghezza e il ritaglio delle guide. Le coppie occupano due righe sotto 40 rem e due colonne da 40 rem. A 64 rem la seconda coppia si sposta sulle ultime due colonne. In Cerca verifica la pagina, i dodici esempi e Buone pratiche. Dopo la build esegui `node scripts/check-griglia.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px.
+29 dicembre 2026 · Apri `#componenti/griglia` dopo Progress Bar. Le dodici varianti di [Grid](https://vercel.com/geist/grid) usano ComponentDocumentation come Button. Prova insieme il cambio di larghezza e il ritaglio delle guide. Le coppie occupano due righe sotto 40 rem e due colonne da 40 rem. A 64 rem la seconda coppia si sposta sulle ultime due colonne. In Cerca verifica la pagina, i dodici esempi e Buone pratiche. Dopo la build esegui `node scripts/check-griglia.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px.
+
+## Progress Bar
+
+29 dicembre 2026 · Apri `#componenti/progress-bar` tra Misura e Griglia. [ProgressBarPage](../studio/ProgressBarPage.tsx) segue il template di Button. I sette esempi riprendono gli usi di [Geist Progress](https://vercel.com/geist/progress) con colori, dimensioni e movimento Loruni. I moduli in `studio/progress-bar/` alimentano sia le demo sia il codice copiabile.
+
+Dopo la build esegui `node scripts/check-progress-bar.mjs <percorso-playwright>` a 1440, 390 e 320 px sui due temi. Prova gli estremi e le soglie dell’infusione, inverti a metà corsa, interrompi il movimento e avanza tra le fasi. Controlla il totale personalizzato, le dimensioni, la copia anche negata e la compilazione dei sette esempi.
 
 ## Misura
 
