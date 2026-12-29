@@ -27,7 +27,8 @@ function clearTransition() {
 export function useStudioTheme() {
   const [initial] = useState(savedTheme)
   const manual = useRef(initial !== null)
-  const [surface, setSurface] = useState(initial ?? systemTheme())
+  // Reading matches on a route render during resize can consume a pending change event.
+  const [surface, setSurface] = useState(() => initial ?? systemTheme())
   const [dark, setDark] = useState(surface === 'dark')
   const active = useRef<ViewTransition | null>(null)
 
