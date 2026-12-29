@@ -8,7 +8,7 @@ import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Colors, Typography, Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
 import { markVariants } from './marks'
-import { LinkPage } from './LinkPage'
+import { linkGuide } from './LinkPage'
 import { NavigationLinkPage } from './NavigationLinkPage'
 import { BreadcrumbsPage } from './BreadcrumbsPage'
 import { BackToTopPage } from './BackToTopPage'
@@ -170,7 +170,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
     title: 'Azioni e navigazione',
     pages: [
       { href: '#componenti/button', title: 'Button', guide: buttonGuide },
-      { href: '#componenti/link', title: 'Link', page: LinkPage },
+      { href: '#componenti/link', title: 'Link', guide: linkGuide },
       { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
       { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
       { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
