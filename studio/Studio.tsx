@@ -8,6 +8,7 @@ import { Colors, Typography, Gradients, Scale, Radii, Shadows, Motion, Marks } f
 import { markVariants } from './marks'
 import { LinkPage } from './LinkPage'
 import { NavigationLinkPage } from './NavigationLinkPage'
+import { BreadcrumbsPage } from './BreadcrumbsPage'
 import { BackToTopPage } from './BackToTopPage'
 import { ButtonPage } from './ButtonPage'
 import { TextInputPage } from './TextInputPage'
@@ -166,6 +167,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/button', title: 'Button', page: ButtonPage },
       { href: '#componenti/link', title: 'Link', page: LinkPage },
       { href: '#componenti/navigation-link', title: 'NavigationLink', page: NavigationLinkPage },
+      { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
       { href: '#componenti/back-to-top', title: 'BackToTop', page: BackToTopPage },
     ],
   },

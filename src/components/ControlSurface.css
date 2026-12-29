@@ -10,7 +10,7 @@
   initial-value: 0;
 }
 
-:where(.control-surface, .navigation-link, .loruni-link) {
+:where(.control-surface, .navigation-link, .loruni-link, .breadcrumbs) {
   --icon-motion: 210ms ease-in-out;
 }
 .control-surface {

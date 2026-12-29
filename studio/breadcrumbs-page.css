@@ -1,0 +1,37 @@
+.breadcrumb-lab {
+  padding: var(--dimensions-spacing-16);
+  border: var(--rule);
+  border-radius: var(--edge);
+}
+.breadcrumb-preview {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  padding-block: var(--dimensions-spacing-32);
+  margin-bottom: var(--gap);
+  margin-inline: calc(-1 * var(--dimensions-spacing-8));
+  background: var(--preview-grid);
+}
+.breadcrumb-preview .breadcrumbs {
+  max-inline-size: 100%;
+  background: var(--paper);
+}
+.breadcrumb-fields, .breadcrumb-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
+  gap: var(--gap);
+}
+.breadcrumb-fields {
+  --cell: calc(var(--dimensions-spacing-80) * 2);
+  align-items: start;
+}
+.breadcrumb-states { --cell: calc(var(--dimensions-spacing-80) * 4); }
+.breadcrumb-fields > *, .breadcrumb-states > * { min-width: 0; }
+.breadcrumb-states h3 {
+  font: var(--font-ui-label-m);
+  margin: 0 0 var(--dimensions-spacing-8);
+}
+.breadcrumb-states p {
+  margin-top: var(--dimensions-spacing-8);
+  font: var(--font-ui-body-s);
+}

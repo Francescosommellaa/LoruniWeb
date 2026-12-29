@@ -1,0 +1,109 @@
+.breadcrumbs {
+  --crumb-icon: var(--dimensions-icon-m);
+  --crumb-gap: var(--dimensions-spacing-8);
+  --crumb-link: var(--colori-semantici-ui-text-secondary);
+  --crumb-hover: color-mix(in srgb, var(--crumb-link), var(--crumb-pressed));
+  --crumb-pressed: var(--colori-semantici-ui-text-primary);
+  min-inline-size: 0;
+  font: var(--font-ui-label-m);
+}
+.breadcrumbs[data-size="small"] {
+  --crumb-icon: var(--dimensions-icon-s);
+  --crumb-gap: var(--dimensions-spacing-4);
+  font: var(--font-ui-label-s);
+}
+.breadcrumbs[data-size="large"] {
+  --crumb-icon: var(--dimensions-icon-l);
+  font: var(--font-ui-label-l);
+}
+:is([data-surface="dark"], [data-dark="true"]) .breadcrumbs {
+  --crumb-link: var(--colori-base-neutral-300);
+  --crumb-pressed: var(--colori-semantici-ui-text-inverse);
+}
+.breadcrumbs ol, .breadcrumbs ol > li, .breadcrumbs ol > li + li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+.breadcrumb-path {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--crumb-gap);
+}
+@media (any-pointer: coarse) {
+  .breadcrumbs[data-size] { --crumb-gap: var(--dimensions-spacing-4); }
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: var(--crumb-gap);
+  min-block-size: var(--dimensions-control-height-touch);
+}
+.breadcrumbs .breadcrumb-path > li {
+  flex: 1 1 0;
+  max-inline-size: max-content;
+  min-inline-size: min(100%, var(--dimensions-control-height-touch));
+}
+.breadcrumbs .breadcrumb-path > li + li {
+  min-inline-size: min(100%, calc(var(--dimensions-control-height-touch) + var(--crumb-gap) + var(--dimensions-icon-s)));
+}
+.breadcrumbs svg {
+  flex: none;
+  width: var(--crumb-icon);
+  height: var(--crumb-icon);
+}
+.breadcrumbs .breadcrumb-separator {
+  width: var(--dimensions-icon-s);
+  height: var(--dimensions-icon-s);
+  color: var(--disabled-label);
+}
+.breadcrumbs :is(.loruni-link, [aria-current], button) {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: var(--crumb-gap);
+  min-inline-size: 0;
+  font: inherit;
+}
+.breadcrumbs [aria-current] {
+  color: var(--disabled-action-ink);
+  cursor: not-allowed;
+}
+.breadcrumbs button {
+  background: none;
+  border: none;
+  border-radius: var(--dimensions-radius-m);
+  padding: 0;
+  cursor: pointer;
+}
+.breadcrumbs :is([data-icon-only], button) {
+  justify-content: center;
+  inline-size: var(--dimensions-control-height-touch);
+  min-block-size: var(--dimensions-control-height-touch);
+}
+.breadcrumbs .loruni-link[data-icon-only]:not([data-inline]) { margin-block: 0; }
+.breadcrumbs :is(.scia, [aria-current] > span) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: none;
+}
+.breadcrumbs [data-icon-only] > span:not(.link-hit) {
+  position: absolute;
+  clip-path: inset(50%);
+  max-width: 100%;
+}
+.breadcrumbs .scia::before, .breadcrumbs .scia::after { content: none; }
+.breadcrumbs :is(a.loruni-link, button) {
+  /* Impulso Soft reads this colour for both its ring and its fading edge. */
+  --colori-semantici-brand-accent: var(--crumb-pressed);
+  color: var(--crumb-link);
+}
+@media (hover: hover) {
+  .breadcrumbs :is(a.loruni-link, button):hover { color: var(--crumb-hover); }
+}
+.breadcrumbs :is(a.loruni-link, button):active { color: var(--crumb-pressed); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .breadcrumbs :is(a.loruni-link, button) { transition: color var(--icon-motion); }
+}
