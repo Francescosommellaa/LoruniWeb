@@ -68,6 +68,8 @@ Apri `#componenti/collapse` tra Banner e Brace. [CollapsePage](../studio/Collaps
 
 In Più sezioni aperte confronta le righe Medium con le sezioni singole in Dimensioni. Le linee delimitano solo il gruppo. «Mostra codice» mantiene la taglia Small nella cornice dell’esempio, senza linea aggiuntiva. Passa sul titolo da chiuso e da aperto per vedere l’anticipo della freccia nei due versi.
 
+In Disabilitato confronta la stessa voce disponibile e bloccata in Medium e Small. Controlla i due grigi di Link su titolo, icona e freccia. Passaggio, pressione e tocco non devono muovere né aprire una sezione bloccata.
+
 Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-playwright>` sui due fondi a 1440, 390 e 320 px. Controlla modalità singola e multipla, dimensioni, disabilitazione, focus, inversioni e movimento ridotto. Modifica la guarnizione, apri la tabella e richiudi la scheda. Alla riapertura verifica il campo e la tabella. Prova la copia da tastiera e il messaggio in caso di rifiuto. Per il catalogo esegui anche `check-entry-states.mjs`, `check-system-consistency.mjs`, `check-studio-search.mjs` e `check-component-pages.mjs` con lo stesso percorso.
 
 ## Banner Immersiva

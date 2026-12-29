@@ -5,6 +5,7 @@ import { writeFileSync, unlinkSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
+import { paint, ratio } from './disabled-contrast.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -199,6 +200,42 @@ async function check(width, height, theme) {
   const disabled = demo('disabled')
   assert.ok(await disabled.locator('button:disabled').count() >= 3)
   const before = await expanded(disabled)
+  const expectedInk = theme === 'light' ? [189, 189, 190] : [69, 69, 72]
+  for (const size of ['small', 'medium']) {
+    const rows = disabled.locator('.loruni-collapse[data-size=' + size + '] .collapse-trigger')
+    const available = rows.first()
+    const active = await paint(available)
+    assert.ok(await available.isEnabled() && ratio(active.ink, active.fill) >= 4.5)
+    const blocked = disabled.locator('.loruni-collapse[data-size=' + size + '] .collapse-trigger:disabled')
+    assert.ok(await blocked.count() > 0)
+    for (const row of await blocked.all()) {
+      const ink = await paint(row)
+      assert.deepEqual(ink.ink, expectedInk)
+      assert.deepEqual(ink.fill, active.fill)
+      assert.ok(ratio(ink.ink, active.ink) >= 3)
+      const parts = row.locator('span, svg')
+      assert.equal(await parts.count(), 3)
+      for (const part of await parts.all()) assert.deepEqual((await paint(part)).ink, expectedInk)
+      const appearance = () => row.evaluate(el => [el, ...el.children].map(node => {
+        const css = getComputedStyle(node)
+        return [css.color, css.backgroundColor, css.rotate, css.transform, css.opacity, node.getAnimations().length]
+      }))
+      const rest = await appearance()
+      await row.evaluate(n => n.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      const box = await row.boundingBox()
+      const x = box.x + box.width / 2
+      const y = box.y + box.height / 2
+      if (width === 1440) {
+        await page.mouse.move(x, y)
+        assert.deepEqual(await appearance(), rest)
+        await page.mouse.down()
+        assert.deepEqual(await appearance(), rest)
+        await page.mouse.up()
+        await page.mouse.move(0, 0)
+      } else await page.touchscreen.tap(x, y)
+      assert.deepEqual(await appearance(), rest)
+    }
+  }
   await disabled.locator('button:disabled').evaluateAll(nodes => nodes.forEach(el => el.click()))
   assert.deepEqual(await expanded(disabled), before)
 
