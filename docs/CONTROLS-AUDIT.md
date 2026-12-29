@@ -11,6 +11,10 @@ Sorgenti iniziali `7f3415b`, riallineate a `0c1181e` e `a65c2c3` includendo Sele
 - La validazione delle destinazioni era diversa sulle due ancore. Tipi, controllo a runtime e analisi statica condividono le regole in `control-contract.ts`. Sono ammessi riferimenti relativi, frammenti significativi, HTTP(S), mailto e tel. Una nuova scheda mantiene la destinazione nativa, esclude opener e viene annunciata.
 - Il primo audit JSX vedeva soprattutto i nomi espliciti. Rimane in esecuzione insieme alle nuove prove. Le tre schede usano un unico confronto in `studio/ControlChoice.tsx`.
 
+## Aggiornamento di Button
+
+29 dicembre 2026 · [#114](https://github.com/Francescosommellaa/LoruniWeb/issues/114). La [scheda Button](STUDIO.md) ha sostituito il configuratore e Ripristina dell’inventario precedente con otto esempi. Le ancore usano NavigationLink e i pulsanti di prova registrano azioni locali. Copia usa Button e conferma solo la scrittura riuscita. Forme, icone e caricamento con testo fanno parte di [Button](../DESIGN.md#button).
+
 ## Inventario per funzione
 
 29 dicembre 2026 · [#104](https://github.com/Francescosommellaa/LoruniWeb/issues/104), base `0eccda1`. I comandi per aprire il consenso appartengono al sito. Quelli dentro il pannello appartengono a CookieConsent. Le classi di pagina conservano gli ingombri, mentre Button e ControlSurface gestiscono pressione, Onda e ritorno. Il gruppo `dark-controls` applica i colori dei controlli trasparenti disponibili ai soli figli diretti. La griglia di Button, Link e NavigationLink in Studio usa un solo fondo `--preview-grid`.

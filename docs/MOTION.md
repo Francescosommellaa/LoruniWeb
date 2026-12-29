@@ -110,6 +110,8 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### Button nello Studio
 
+29 dicembre 2026 · Le otto anteprime usano le proprietà ufficiali. In Varianti e stati prova Confirmed per ciascuna variante. La registrazione locale precede la spunta di 900 ms. Conserva dimensioni, focus, nome e blocco delle attivazioni fino alla sua scomparsa. Con `showLabelWhileLoading` resta visibile il testo accanto allo shaker. La forma Rounded usa lo stesso ritaglio dell’Onda e lo stesso raggio della superficie.
+
 Al passaggio il comando resta fermo e si muove l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Su Primary e Secondary l’onda copre anche il bordo trasparente durante il passaggio e la pressione. Il testo e le icone restano nitidi. Button non ha sottolineatura.
 
 Nel collaudo del 27 dicembre 2026 il titolare ha chiesto le stesse correnti della tenuta anche al passaggio. Il fronte accelera e rallenta con `ease-in-out` in entrambi i versi. L’uscita ripercorre le pieghe verso il centro, anche quando si inverte il gesto a metà. A espansione completa il colore resta uniforme e fermo.
@@ -124,7 +126,7 @@ Il 28 dicembre 2026 il titolare ha precisato la sequenza dopo un esito confermat
 
 Durante Loading si muove soltanto lo shaker da cocktail. Due scosse diagonali con una lieve rotazione del polso, poi una pausa. Al termine del caricamento rimuovere lo shaker. Con movimento ridotto conservare la sagoma ferma anche al cambio di preferenza durante il gesto.
 
-Nello Studio la spunta conferma il completamento del passaggio simulato in anteprima o la registrazione di una prova nella matrice. Il semplice confronto delle taglie e il ripristino delle proprietà non mostrano spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
+Nello Studio la spunta conferma la registrazione di una prova locale o la copia riuscita del codice. Il semplice confronto delle taglie non mostra spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 
 ### Cursor e SmokeEffect nello Studio
 
@@ -134,7 +136,7 @@ Il browser muove Cursor dal primo gesto. Il 28 dicembre 2026 il titolare ha rimo
 
 Il 28 dicembre 2026 il titolare ha chiesto continuità fra i gesti. Interpolare il raggio e incrociare opacità e scala dei segni con la stessa curva `ease-in-out`. Il browser continua a gestire la posizione. In caso di interruzione ripartire dal fotogramma visibile e abbandonare la destinazione precedente. Se il browser ritarda un fotogramma, limita l’avanzamento della dissolvenza a partire dall’ultima immagine decodificata. Anello e segni devono attraversare insieme lo stato intermedio. Il gesto, il centro e il fallback sono immediati. Tornare allo stesso SVG originale entro 200 ms. Verificare anche i passaggi intermedi con `node scripts/check-cursor-transition.mjs <percorso-playwright>`.
 
-Il 29 dicembre 2026 il titolare ha approvato Loading come decimo Cursor ufficiale, per ora nelle sole dieci anteprime di Button. Usa una clessidra ferma nell’anello di 24 × 24 px, con centro attivo (12, 12) e fallback `progress`. Durante il caricamento `aria-busy` prevale sul blocco temporaneo `aria-disabled`. Conserva la barra per Disabled e torna a Hover a fine caricamento anche a mouse fermo. Escludi codice e documentazione. Mantieni i fallback nativi per touch, movimento ridotto e colori forzati. Verifica con `node scripts/check-button-cursor.mjs <percorso-playwright>`.
+Il 29 dicembre 2026 il titolare ha approvato Loading come decimo Cursor ufficiale, per ora nelle sole anteprime di Button. Usa una clessidra ferma nell’anello di 24 × 24 px, con centro attivo (12, 12) e fallback `progress`. Durante il caricamento `aria-busy` prevale sul blocco temporaneo `aria-disabled`. Conserva la barra per Disabled e torna a Hover a fine caricamento anche a mouse fermo. Escludi codice e documentazione. Mantieni i fallback nativi per touch, movimento ridotto e colori forzati. Verifica con `node scripts/check-button-cursor.mjs <percorso-playwright>`.
 
 Al passaggio mantenere i pixel sottostanti invariati, senza filtri di rifrazione. Riconoscere il controllo sotto il mouse anche quando si attraversano i suoi figli. Campo di testo, immagine, card, collegamento, pulsante, trascinamento e comando indisponibile richiedono segnali distinti. Preservare selezione, inserimento, focus, annullamento e azione originale.
 

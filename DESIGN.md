@@ -88,7 +88,7 @@ Per la rifinitura del 28 dicembre usa Radius M e ammorbidisci i bordi del velo d
 
 | Scelta | Esempio | Proprietà distintive | Stati esclusivi |
 | --- | --- | --- | --- |
-| Button, comando su `button` | Apri menu, cambia foto, conferma, torna indietro nella cronologia | `variant`, `size`, `fullWidth`, `disabled`, `loading`, `confirmed` | Disabled, Loading, Confirmed |
+| Button, comando su `button` | Apri menu, cambia foto, conferma, torna indietro nella cronologia | `variant`, `size`, `fullWidth`, `rounded`, `prefixIcon`, `suffixIcon`, `icon`, `iconPosition`, `disabled`, `loading`, `showLabelWhileLoading`, `confirmed` | Disabled, Loading, Confirmed |
 | Link, riferimento su `a` | Fonte esterna, citazione nel testo, email | `href`, `disabled`, `inline`, `underlined` | Visited secondo il browser |
 | NavigationLink, percorso su `a` | Menu, indice, Esplora i cocktail, Successivo | `href`, `disabled`, `surface`, `size`, `fullWidth`, posizione di menu | Current solo nel gruppo che indica la posizione |
 
@@ -148,6 +148,8 @@ Vedi [Movimento](docs/MOTION.md#scorrimento-della-home-e-dello-studio) e la sche
 
 ## Button
 
+29 dicembre 2026 · API ufficiale approvata. `rounded` applica Radius Full al testo e alla sola icona. `prefixIcon` e `suffixIcon` accettano icone decorative prima e dopo l’etichetta, anche insieme. In alternativa restano `icon` e `iconPosition` (`start`, `end`, `only`). Con `only` richiedi `aria-label`. Non combinare le due API. `loading` conserva lo shaker centrato. Con `showLabelWhileLoading` sul pulsante con testo riserva lo spazio anche a riposo e mostra lo shaker prima del testo durante il caricamento. `confirmed` resta controllato dal chiamante. Nessuna di queste estensioni appartiene a Link o NavigationLink.
+
 Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Studio. Il 28 dicembre 2026 il titolare ne ha richiesto l’adozione nella landing. Usare Button per menu, galleria e gusti. Conservare le ancore per navigare, il comando delle preferenze e i pulsanti del consenso. La sorgente condivisa è `src/components/Button.tsx` e richiede il CSS del Design System.
 
 - Solo azioni su `<button>`. Per le destinazioni usa Link o NavigationLink. Nessun controllo interattivo dentro il pulsante.
@@ -156,7 +158,7 @@ Il 26 dicembre 2026 il titolare ha autorizzato Button per il collaudo nello Stud
 - Su Primary e Secondary il riempimento arriva fino al perimetro anche al passaggio e alla pressione. Nessun filo di colore diverso. Conserva Impulso Soft per il focus visibile e il bordo della variante Outline.
 - Al collaudo del 26 dicembre il titolare ha riservato la linea animata a Link. I pulsanti cambiano colore senza linea. Restano il movimento dell’icona finale e la conferma solo dove l’azione ha un esito. Con movimento ridotto restano i cambi di colore e la conferma statica. Vedi [Movimento](docs/MOTION.md).
 - Il 27 dicembre 2026 il titolare ha chiesto un’onda organica sfumata dal centro ai bordi. In pressione riemerge il colore della variante prima del passaggio, compresa la trasparenza. Durante la tenuta l’onda si muove sul posto al 60% della larghezza e al rilascio completa l’espansione. Normale e disabilitato restano invariati.
-- Nella stessa sessione il titolare ha chiesto un movimento meno regolare, con il liquido che si ripiega su se stesso. In Active il contenuto resta centrato nelle quattro varianti. La matrice e il configuratore mostrano un fotogramma della pressione a riposo.
+- Nella stessa sessione il titolare ha chiesto un movimento meno regolare, con il liquido che si ripiega su se stesso. In Active il contenuto resta centrato nelle quattro varianti. La matrice mostra un fotogramma della pressione a riposo.
 - Focus visibile da tastiera. Disabled è nativo. Loading mantiene nome, ingombro e focus e blocca nuove attivazioni. Il tipo predefinito è button. Usa `confirmed` solo dopo un esito positivo noto all’interfaccia. Il clic da solo non dimostra l’esito di un’operazione.
 - Il 28 dicembre 2026 il titolare ha confermato il blocco del singolo comando mentre mostra la spunta. Conserva nome e focus. Riattiva il comando quando termina la conferma, che nello Studio dura 900 ms. I comandi senza conferma restano ripetibili.
 - In Loading il titolare ha scelto uno shaker da cocktail. Occupa lo stesso spazio dell’icona della taglia corrente e usa il colore del testo. Resta decorativo e il pulsante conserva il proprio nome.

@@ -322,7 +322,8 @@ export function Studio() {
   const [page, slug] = hash.slice(1).split('/')
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topic = topics.find(item => item.id === slug) ?? topics[0]
-  const component = componentPages.find(item => item.href === hash)
+  const buttonSection = hash.startsWith('#componenti/button/')
+  const component = componentPages.find(item => item.href === (buttonSection ? '#componenti/button' : hash))
   const Page = component?.page ?? (section === 'Componenti' ? Components : Overview)
   const title = component ? component.title + ' · Componenti'
     : section === 'Fondamenti' ? topic.title + ' · Fondamenti'
@@ -330,12 +331,17 @@ export function Studio() {
 
   useLayoutEffect(() => {
     document.title = title + ' · Loruni Studio'
-    if (previous.current !== hash) {
+    const heading = buttonSection && document.getElementById(hash.slice(1))
+    if (heading) {
+      previous.current = hash
+      heading.focus({ preventScroll: true })
+      heading.scrollIntoView({ block: 'start', behavior: 'instant' })
+    } else if (previous.current !== hash) {
       previous.current = hash
       document.querySelector('main')?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
     }
-  }, [hash, title])
+  }, [buttonSection, hash, title])
 
   return (
     <div className="studio-shell">

@@ -63,6 +63,8 @@
   padding: 0;
 }
 .control-surface[data-full] { inline-size: 100%; }
+.loruni-button[data-rounded][data-size] { --control-radius: var(--dimensions-radius-full); }
+.loruni-button[data-rounded]:enabled:not([data-icon-only], [aria-disabled]:not([data-confirmed])) { box-shadow: var(--effect-shadow-low); }
 .control-surface .button-content, .control-surface > svg { grid-area: 1 / 1; }
 .control-surface .button-content {
   display: flex;
@@ -160,6 +162,14 @@
 }
 .control-surface[data-confirmed] { cursor: default; }
 .control-surface:is([aria-busy], [data-confirmed]) .button-content { opacity: 0; }
+
+.loruni-button[data-loading-label] { --gap-button: var(--dimensions-spacing-8); }
+/* Reserve a shaker slot even when the resting label has no icon. */
+.loruni-button[data-loading-label] .button-label:only-child {
+  padding-inline: calc((var(--glyph) + var(--gap-button)) / 2);
+}
+.loruni-button[data-loading-label][aria-busy] .button-content { opacity: 1; }
+.loruni-button[data-loading-label][aria-busy] .button-glyph:last-child { visibility: hidden; }
 
 /* Cancel in-flight transitions when motion is reduced or the action becomes unavailable. */
 .control-surface, .control-surface .button-content, .control-surface .button-glyph,

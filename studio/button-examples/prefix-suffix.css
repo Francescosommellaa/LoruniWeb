@@ -1,7 +1,0 @@
-.prefix-suffix .button-glyph {
-  display: contents;
-}
-
-.prefix-suffix .button-glyph svg:last-child {
-  order: 1;
-}

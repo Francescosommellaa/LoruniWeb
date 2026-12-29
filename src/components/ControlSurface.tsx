@@ -9,8 +9,9 @@ export type ControlContent =
   | { children: string, icon?: ReactElement, iconPosition?: 'start' | 'end' }
   | { children?: never, icon: ReactElement, iconPosition: 'only', 'aria-label': string }
 
-export function ControlSurface({ icon, iconPosition, children, wave, surface }: {
+export function ControlSurface({ icon, iconPosition, suffixIcon, children, wave, surface }: {
   icon?: ReactElement
+  suffixIcon?: ReactElement
   iconPosition?: ControlContent['iconPosition']
   children?: ReactElement
   wave: boolean
@@ -25,6 +26,7 @@ export function ControlSurface({ icon, iconPosition, children, wave, surface }: 
       {iconPosition !== 'end' && glyph}
       {children}
       {iconPosition === 'end' && glyph}
+      {suffixIcon && <span className="button-glyph" aria-hidden="true">{suffixIcon}</span>}
     </span>
   </>
 }

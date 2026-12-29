@@ -32,7 +32,21 @@
   padding-inline: var(--gap);
 }
 .example-frame summary:hover, .example-frame details[open] summary { color: var(--action); }
-.example-language {
+.example-code-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-8);
+}
+.example-frame .copy-feedback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.example-code-actions, .example-frame [role="status"]:not(:empty, .copy-feedback) {
   padding: 0 var(--gap) var(--dimensions-spacing-8);
   font: var(--font-ui-label-m);
   color: var(--secondary);

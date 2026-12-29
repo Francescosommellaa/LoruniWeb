@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactElement } from 'react'
 import { Check } from 'lucide-react'
 import { ControlSurface, type ControlContent, type ControlSize, type ControlVariant } from './ControlSurface'
 import { checkControl, type CommandProps } from './control-contract'
@@ -6,7 +6,15 @@ import { checkControl, type CommandProps } from './control-contract'
 export type ButtonVariant = ControlVariant
 export type ButtonSize = ControlSize
 
-export type ButtonProps = Omit<CommandProps, 'children'> & ControlContent & {
+type ButtonContent =
+  | (ControlContent & { prefixIcon?: never, suffixIcon?: never })
+  | { children: string, prefixIcon?: ReactElement, suffixIcon?: ReactElement, icon?: never, iconPosition?: never }
+
+export type ButtonProps = Omit<CommandProps, 'children'> & ButtonContent & (
+  | { children: string, showLabelWhileLoading?: boolean }
+  | { children?: never, showLabelWhileLoading?: never }
+) & {
+  rounded?: boolean
   variant?: ButtonVariant
   size?: ButtonSize
   fullWidth?: boolean
@@ -19,9 +27,16 @@ export function Button(input: ButtonProps) {
   checkControl('Button', input)
   const {
     variant = 'primary', size = 'medium', fullWidth, loading, disabled, confirmed,
-    icon, iconPosition = 'start', children, className, type = 'button',
+    icon, iconPosition = 'start', prefixIcon, suffixIcon, rounded, showLabelWhileLoading,
+    children, className, type = 'button',
     onClick, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, 'aria-disabled': unavailable, ...props
   } = input
+  if ((prefixIcon || suffixIcon) && (icon || input.iconPosition || !children?.trim())) {
+    throw Error('Button richiede testo e icone separate da icon e iconPosition')
+  }
+  if (showLabelWhileLoading && (iconPosition === 'only' || !children?.trim())) {
+    throw Error('Button richiede testo per showLabelWhileLoading')
+  }
   const blocked = loading || unavailable === true || unavailable === 'true'
   const [phase, setPhase] = useState<'contact' | 'release' | 'return'>()
   const surface = useRef<HTMLSpanElement>(null)
@@ -52,6 +67,15 @@ export function Button(input: ButtonProps) {
     }
   }, [gesture, wave])
 
+  const shaker = loading ? (
+    <svg className="button-shaker" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 5V2.8a.8.8 0 0 1 .8-.8h4.4a.8.8 0 0 1 .8.8V5" />
+      <path d="M5.5 9.5C5.5 7 7.5 5 10 5h4c2.5 0 4.5 2 4.5 4.5H5.5Z" />
+      <path d="m6 9.5 2 11.4a1.3 1.3 0 0 0 1.3 1.1h5.4a1.3 1.3 0 0 0 1.3-1.1L18 9.5" />
+    </svg>
+  ) : undefined
+  const withLabel = loading && showLabelWhileLoading
   return (
     <button
       title={only ? props['aria-label'] : undefined}
@@ -60,6 +84,8 @@ export function Button(input: ButtonProps) {
       className={['loruni-button', 'control-surface', className].filter(Boolean).join(' ')}
       data-variant={variant}
       data-size={size}
+      data-rounded={rounded || undefined}
+      data-loading-label={showLabelWhileLoading || undefined}
       data-full={fullWidth || undefined}
       data-icon-only={only || undefined}
       data-confirmed={showCheck || undefined}
@@ -108,17 +134,12 @@ export function Button(input: ButtonProps) {
         onClick?.(event)
       }}
     >
-      <ControlSurface icon={icon} iconPosition={iconPosition} wave={wave} surface={surface}>
+      <ControlSurface wave={wave} surface={surface}
+        icon={withLabel ? shaker : prefixIcon ?? icon} iconPosition={withLabel ? 'start' : iconPosition}
+        suffixIcon={withLabel && !prefixIcon ? undefined : suffixIcon}>
         {only ? undefined : <span className="button-label">{children}</span>}
       </ControlSurface>
-      {loading && (
-        <svg className="button-shaker" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M9 5V2.8a.8.8 0 0 1 .8-.8h4.4a.8.8 0 0 1 .8.8V5" />
-          <path d="M5.5 9.5C5.5 7 7.5 5 10 5h4c2.5 0 4.5 2 4.5 4.5H5.5Z" />
-          <path d="m6 9.5 2 11.4a1.3 1.3 0 0 0 1.3 1.1h5.4a1.3 1.3 0 0 0 1.3-1.1L18 9.5" />
-        </svg>
-      )}
+      {!showLabelWhileLoading && shaker}
       {showCheck && <Check aria-hidden="true" />}
     </button>
   )
