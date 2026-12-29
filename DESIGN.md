@@ -18,6 +18,8 @@ Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per
 
 Il nome della famiglia cromatica è **Vermilion**. Mantieni questo nome anche nei testi in italiano.
 
+29 dicembre 2026 · Gerarchia confermata dal titolare. Neutral governa testo, superfici e componenti ordinari. Earth 500 è il colore di supporto. Riserva Vermilion 500 e le sue tonalità agli accenti necessari. Valuta il peso complessivo sulla pagina, con circa il 10% come limite indicativo. Anche una pagina senza Vermilion è coerente. Scegli i colori semantici per comunicare gli stati e preserva i segnali di focus e interazione approvati.
+
 La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CSS generato è caricato anche senza JavaScript. I percorsi diventano nomi CSS in minuscolo con trattini. Le variabili semantiche puntano alle primitive con `var()`. L’azione Danger è esclusa, i colori di stato rimangono disponibili.
 
 ```css
@@ -189,7 +191,7 @@ Su fondo scuro il riempimento del campo coincide con quello del dialogo. Usa il 
 
 29 dicembre 2026 · [ProgressBar](src/components/ProgressBar.tsx) mostra quanto lavoro è stato svolto. Dai un nome all’operazione con `label`. Senza `max` leggi una percentuale, con un totale esplicito leggi le unità svolte sul totale. Limita il valore tra zero e il massimo. Per valori non finiti usa zero, per totali non validi torna alla scala percentuale. Per un’attesa senza un totale noto usa Shaker.
 
-La traccia ha estremità Full e spessori Small, Medium e Large di Spacing 4, 8 e 12. Il riempimento usa Accent Primary su chiaro e Vermilion 300 su scuro. Scegli `tone` in base allo stato e spiega ogni cambio di significato anche nel testo. Con `stops` indica in ordine i nomi di fasi di pari durata. Mantieni leggibili la fase corrente e il valore anche a movimento ridotto.
+La traccia ha estremità Full e spessori Small, Medium e Large di Spacing 4, 8 e 12. Il riempimento predefinito segue il testo, Neutral 950 su chiaro e Neutral 50 su scuro. Per un richiamo secondario usa `tone="support"` con Brand Support, schiarito su scuro. Riserva `accent` a un’unica operazione che richieda particolare risalto. Scegli i toni di stato solo se il testo ne spiega il significato. Con `stops` indica in ordine i nomi di fasi di pari peso. Mantieni leggibili la fase corrente e il valore anche a movimento ridotto.
 
 ## Misura
 

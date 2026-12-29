@@ -1,5 +1,5 @@
 .loruni-progress {
-  --progress-ink: var(--colori-semantici-ui-accent-primary);
+  --progress-ink: currentColor;
   --progress-paper: var(--colori-semantici-ui-surface-default);
   display: grid;
   gap: var(--dimensions-spacing-8);
@@ -10,11 +10,15 @@
   overflow-wrap: anywhere;
 }
 .loruni-progress[data-surface="dark"] {
-  --progress-ink: var(--colori-base-vermilion-300);
   --progress-paper: var(--colori-semantici-brand-dominant);
   color: var(--colori-semantici-ui-text-inverse);
 }
-.loruni-progress[data-tone="neutral"] { --progress-ink: currentColor; }
+.loruni-progress[data-tone="support"] { --progress-ink: var(--colori-semantici-brand-support); }
+.loruni-progress[data-tone="support"][data-surface="dark"] {
+  --progress-ink: color-mix(in srgb, var(--colori-semantici-brand-support) 60%, var(--colori-semantici-brand-light));
+}
+.loruni-progress[data-tone="accent"] { --progress-ink: var(--colori-semantici-ui-accent-primary); }
+.loruni-progress[data-tone="accent"][data-surface="dark"] { --progress-ink: var(--colori-base-vermilion-300); }
 .loruni-progress[data-tone="info"] {
   --progress-ink: var(--colori-semantici-ui-status-info-foreground);
   --progress-tint: var(--colori-semantici-ui-status-info-background);
