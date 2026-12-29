@@ -242,7 +242,7 @@ export function Motion() {
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
       <h2>Cambio di tema</h2>
-      <p>Usa l’interruttore accanto a Studio. Un velo di fumo sfuma nel nuovo colore e lascia il testo a fuoco. Puoi invertire il gesto in qualsiasi momento.</p>
+      <p>Accanto a Studio scegli Sistema, Chiaro o Scuro. Il cerchio scatta tra le icone con lo stesso rimbalzo dello Switch. Quando cambia il fondo, un velo di fumo sfuma nel nuovo colore e lascia il testo a fuoco. Puoi invertire il gesto in qualsiasi momento.</p>
       <h2>Scia</h2>
       <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea segue il colore del testo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
       <div className="scia-study" {...demoActions}>

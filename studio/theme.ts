@@ -29,7 +29,7 @@ export function useStudioTheme() {
   const manual = useRef(initial !== null)
   // Reading matches on a route render during resize can consume a pending change event.
   const [surface, setSurface] = useState(() => initial ?? systemTheme())
-  const [dark, setDark] = useState(surface === 'dark')
+  const [preference, setPreference] = useState<Surface | 'system'>(initial ?? 'system')
   const active = useRef<ViewTransition | null>(null)
 
   // Install the palette before child layout effects measure the header.
@@ -52,7 +52,7 @@ export function useStudioTheme() {
       manual.current = preference !== null
       const next = preference ?? systemTheme()
       setSurface(next)
-      setDark(next === 'dark')
+      setPreference(preference ?? 'system')
     }
     function followSystem() {
       if (!manual.current) sync(null)
@@ -69,12 +69,13 @@ export function useStudioTheme() {
     }
   }, [])
 
-  function change(checked: boolean) {
-    setDark(checked)
-    const next = checked ? 'dark' : 'light'
-    manual.current = true
+  function change(value: Surface | 'system') {
+    setPreference(value)
+    const next = value === 'system' ? systemTheme() : value
+    manual.current = value !== 'system'
     try {
-      localStorage.setItem(themeKey, next)
+      if (value === 'system') localStorage.removeItem(themeKey)
+      else localStorage.setItem(themeKey, value)
     } catch {
       // Storage can be blocked even when the page itself is usable.
     }
@@ -120,5 +121,5 @@ export function useStudioTheme() {
       }
     })
   }
-  return { surface, dark, change }
+  return { surface, preference, change }
 }

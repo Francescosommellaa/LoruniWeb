@@ -1,21 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Field } from './Field'
-import { rebound, restartElastic } from './elastic-choice'
+import { rebound } from './elastic-choice'
+import { snapSwitch, stillMoving } from './switch-motion'
 import { useNativeToggle, type NativeToggleProps } from './useNativeToggle'
 import './Switch.css'
 
 export type SwitchProps = Omit<NativeToggleProps, 'aria-busy'> & {
   labelPosition?: 'start' | 'end'
-}
-
-// A second activation can land after the last frame but before finished
-// removes the attribute. Flush that stale rule so the next run starts.
-function stillMoving(part: HTMLElement) {
-  if (!part.hasAttribute('data-bounce')) return false
-  if (part.getAnimations().some(a => a instanceof CSSAnimation)) return true
-  delete part.dataset.bounce
-  part.getAnimations()
-  return false
 }
 
 export function Switch({
@@ -43,14 +34,7 @@ export function Switch({
       delete track.dataset.bounce
       delete disk.dataset.bounce
     } else if (previous.current !== selected) {
-      // The input has already toggled. Sample an interrupted snap before
-      // changing its endpoint, otherwise start at the previous resting side.
-      const from = stillMoving(track)
-        ? getComputedStyle(track).getPropertyValue('--switch-position')
-        : String(Number(previous.current))
-      track.style.setProperty('--switch-from', from)
-      track.style.setProperty('--switch-end', String(Number(selected)))
-      restartElastic(track, 'switch-snap')
+      snapSwitch(track, Number(previous.current), Number(selected))
     }
     previous.current = selected
   }, [input, selected, disabled])

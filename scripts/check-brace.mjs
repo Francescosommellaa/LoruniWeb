@@ -249,7 +249,7 @@ try {
   await page.waitForTimeout(350)
   assert.equal((await box(dark)).top, d.top + 80)
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.locator('header [role=switch]').focus()
+  await page.locator('header input[type=radio]:checked').focus()
   await setTheme(page, 'light')
   const l = await box(light)
   await page.mouse.move(l.x + l.width + l.gutter - 1, l.y + 20)

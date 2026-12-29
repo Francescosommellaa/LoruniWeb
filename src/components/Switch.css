@@ -50,7 +50,7 @@
 .switch-track input, .switch-thumb, .switch-thumb > span {
   border-radius: var(--dimensions-radius-full);
 }
-.switch-track input:enabled:checked {
+.switch-track > input:enabled:checked {
   background: var(--choice-ink);
   border-color: var(--choice-ink);
 }
@@ -76,7 +76,7 @@
   box-shadow: var(--effect-shadow-low);
   translate: calc(var(--travel) * var(--switch-position));
 }
-.switch-track:has(input:checked) { --switch-position: 1; }
+.switch-track:has(> input:checked) { --switch-position: 1; }
 .switch-thumb > span {
   width: var(--dimensions-spacing-8);
   height: var(--dimensions-border-strong);

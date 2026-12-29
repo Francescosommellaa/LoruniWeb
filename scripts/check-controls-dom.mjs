@@ -113,7 +113,9 @@ async function inspect() {
       count('.legal-body button.legal-preferences', 1)
     } else {
       count('header nav a[aria-current=page]', 1)
-      count('header input[role=switch]', 1)
+      count('header [role=radiogroup][aria-label="Tema"]', 1)
+      count('header [role=radiogroup] input[type=radio]', 3)
+      count('header [role=radiogroup] input[type=radio]:checked', 1)
       count('main article h1', 1)
       if (['#componenti/link', '#componenti/navigation-link', '#componenti/button'].includes(location.hash)) {
         const article = document.querySelector('article').innerText
@@ -141,13 +143,14 @@ async function inspect() {
       }
       for (const [slug, n] of [['link', 2], ['navigation-link', 3], ['banner', 2]]) {
         if (location.hash !== '#componenti/' + slug) continue
-        const toggle = document.querySelector('header input[role=switch]')
-        const surfaces = toggle.checked ? ['dark', 'light'] : ['light', 'dark']
+        const surfaces = document.documentElement.dataset.surface === 'dark' ? ['dark', 'light'] : ['light', 'dark']
         for (const surface of surfaces) {
-          if (toggle.checked !== (surface === 'dark')) {
-            toggle.click()
-            await new Promise(resolve => setTimeout(resolve, 750))
-          }
+          const toggle = document.querySelector('header input[type=radio][value=' + surface + ']')
+          // Pinning the current system color changes the radio immediately, without a palette transition.
+          const changing = document.documentElement.dataset.surface !== surface
+          if (!toggle.checked) toggle.click()
+          if (changing) await new Promise(resolve => setTimeout(resolve, 750))
+          require(toggle.checked && document.documentElement.dataset.surface === surface, surface)
           if (slug === 'banner') {
             count('.disabled-pair[data-surface=' + surface + '] .banner-actions a.navigation-link .scia[data-underlined]', n)
             continue

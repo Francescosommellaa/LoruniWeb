@@ -20,15 +20,16 @@
   --action: var(--colori-semantici-ui-action-primary);
 }
 :root[data-surface="dark"] .reader nav [aria-current] { --nebbia-surface: light; }
-.identity .loruni-switch { white-space: nowrap; }
-@media (max-width: 48rem) {
-  .identity .loruni-switch .field-label { grid-template-columns: var(--choice-width); }
-  .identity .loruni-switch .field-label > span:last-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    overflow: hidden;
+@media (max-width: 23rem), (40rem < width <= 44rem) {
+  header .identity img { width: 3.75rem; }
+  .identity .switcher button {
+    min-width: 0;
+    padding-inline: var(--dimensions-spacing-4);
+    gap: var(--dimensions-spacing-4);
+  }
+  .identity .theme-switch {
+    --side: calc(var(--dimensions-icon-l) + var(--dimensions-spacing-4));
+    --switch-inset: calc(var(--dimensions-spacing-2) + var(--dimensions-border-default));
   }
 }
 
@@ -48,6 +49,11 @@
     z-index: 4;
   }
   ::view-transition { pointer-events: none; }
+  /* Keep the moving disk live instead of crossfading a frozen copy of it. */
+  .identity .theme-switch { view-transition-name: theme-control; }
+  ::view-transition-group(theme-control) { z-index: 5; }
+  ::view-transition-old(theme-control) { display: none; }
+  ::view-transition-group(theme-control), ::view-transition-new(theme-control) { animation: none; }
   ::view-transition-group(vapor) {
     inset: 0;
     width: 100vw;

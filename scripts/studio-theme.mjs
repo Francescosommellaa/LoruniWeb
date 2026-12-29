@@ -4,13 +4,13 @@ import assert from 'node:assert/strict'
 export async function setTheme(page, label) {
   const dark = /^(dark|scuro|fondo scuro)$/i.test(label)
   assert.ok(dark || /^(light|chiaro|fondo chiaro)$/i.test(label))
-  const toggle = page.locator('header').getByRole('switch', { name: 'Fondo scuro' })
-  if (await toggle.isChecked() !== dark) await toggle.evaluate(input => input.click())
+  const toggle = page.locator('header').getByRole('radio', { name: dark ? 'Scuro' : 'Chiaro', exact: true })
+  if (!await toggle.isChecked()) await toggle.evaluate(input => input.click())
   await page.waitForFunction(value => document.documentElement.dataset.surface === value, dark ? 'dark' : 'light')
   await page.evaluate(async () => {
     await document.activeViewTransition?.finished
   })
-  assert.equal(await toggle.isChecked(), dark)
+  assert.equal(await toggle.isChecked(), true)
 }
 
 // A second independent example used to supply fresh values and an untouched pointer.

@@ -1,0 +1,80 @@
+.theme-switch {
+  flex: none;
+  display: grid;
+  align-items: center;
+  height: var(--dimensions-control-height-touch);
+}
+.theme-switch .switch-track {
+  --choice-width: calc(3 * var(--side));
+  --edge: var(--colori-semantici-ui-border-control);
+  --glyph: var(--colori-base-neutral-800);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--side));
+  grid-template-rows: var(--side);
+  align-items: center;
+  isolation: isolate;
+  width: var(--choice-width);
+  height: var(--side);
+  background: var(--choice-fill);
+  border-radius: var(--dimensions-radius-full);
+  box-shadow: inset 0 0 0 var(--dimensions-border-default) var(--edge);
+}
+.theme-switch .switch-track[data-surface="dark"] {
+  --choice-fill: var(--colori-semantici-brand-dominant);
+  --glyph: var(--colori-base-neutral-400);
+}
+.theme-switch .switch-track:has([value="light"]:checked) { --switch-position: .5; }
+.theme-switch .switch-track:has([value="dark"]:checked) { --switch-position: 1; }
+.theme-switch .switch-thumb { position: absolute; }
+.theme-switch label {
+  display: grid;
+  place-items: center;
+  height: var(--dimensions-control-height-touch);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.theme-switch input, .theme-switch svg {
+  grid-area: 1 / 1;
+  width: var(--side);
+  height: var(--side);
+}
+.theme-switch input {
+  appearance: none;
+  margin: 0;
+  cursor: inherit;
+}
+.theme-switch svg {
+  position: relative;
+  width: var(--dimensions-icon-s);
+  height: var(--dimensions-icon-s);
+  color: var(--glyph);
+  pointer-events: none;
+}
+.theme-switch :checked + svg { color: var(--choice-ink); stroke-width: 2.5; }
+/* Contrast follows the passing disk, including between two positions. */
+.theme-switch [data-surface="dark"] svg { mix-blend-mode: difference; }
+.theme-switch [data-surface="dark"] :checked + svg { color: var(--colori-semantici-ui-text-inverse); }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .theme-switch .switch-thumb[data-press] {
+    animation: none;
+    scale: var(--elastic-press);
+  }
+  .theme-switch svg { transition: rotate var(--elastic-hover-duration) var(--elastic-easing); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .theme-switch [data-anticipate] label:hover svg {
+    rotate: var(--switch-hover-angle);
+  }
+  .theme-switch [data-anticipate] label:hover:has(~ label :checked) svg {
+    rotate: calc(-1 * var(--switch-hover-angle));
+  }
+}
+@media (forced-colors: active) {
+  .theme-switch .switch-track { outline: var(--dimensions-border-default) solid CanvasText; }
+  .theme-switch .switch-track, .theme-switch .switch-thumb { animation: none; transition: none; }
+  .theme-switch .switch-thumb { background: CanvasText; box-shadow: none; }
+  .theme-switch .switch-track label svg { forced-color-adjust: none; mix-blend-mode: normal; color: CanvasText; }
+  .theme-switch .switch-track label :checked + svg { color: Canvas; }
+}
