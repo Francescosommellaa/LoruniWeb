@@ -94,19 +94,14 @@
   ::view-transition-old(root), ::view-transition-group(vapor) { display: none; animation: none; }
 }
 
-:root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a) {
-  color: var(--ink);
-  background-color: var(--paper);
+:root[data-surface="dark"] .index-entry {
+  --entry-ink: var(--ink);
+  --entry-paper: var(--paper);
+  --entry-hover: var(--veil);
+  --entry-pressed: var(--line);
 }
-:root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a):is(:hover, :focus-visible) {
-  background-color: var(--veil);
-}
-:root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a):hover:where(:not(:focus-visible)) {
-  color: var(--action);
-}
-:root[data-surface="dark"] .index-entry:is(:not([aria-current]), :where(.vertical-menu) a):active {
-  color: var(--ink);
-  background-color: var(--line);
+:root[data-surface="dark"] .index-entry:where([href]:not([aria-current], :active)):focus-visible {
+  background-color: var(--entry-hover);
 }
 
 :root[data-surface="dark"] :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:hover,
