@@ -1,3 +1,5 @@
+import { simulate } from './demo-actions.mjs'
+import { linkReference } from './link-reference.mjs'
 // Run after building the site and Studio, using the existing Chrome installation.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -111,7 +113,9 @@ try {
   await page.keyboard.press('Tab')
   await settle()
   assert.deepEqual(await frame(label), off)
-  await page.keyboard.press('Enter')
+  await simulate(links.last(), () => page.keyboard.press('Enter'))
+  await linkReference(page)
+  await links.last().press('Enter')
   await page.waitForURL(animationURL)
   await page.getByRole('heading', { name: 'W3C' }).waitFor()
   for (const width of [390, 320]) {
@@ -119,7 +123,10 @@ try {
     await localReferences(mobile)
     await mobile.goto(url + '#fondamenti/movimento')
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    await mobile.locator('.scia-study a').last().tap()
+    const last = mobile.locator('.scia-study a').last()
+    await simulate(last, a => a.tap())
+    await linkReference(mobile)
+    await last.tap()
     await mobile.waitForURL(animationURL)
     await mobile.getByRole('heading', { name: 'W3C' }).waitFor()
     await mobile.close()

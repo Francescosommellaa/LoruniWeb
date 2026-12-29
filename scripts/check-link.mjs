@@ -1,3 +1,4 @@
+import { simulate } from './demo-actions.mjs'
 import { linkReference } from './link-reference.mjs'
 import assert from 'node:assert/strict'
 import { animationURL, closeProfile, colorsURL, earth, freshPage, localReferences, nativeVisit } from './link-browser.mjs'
@@ -185,10 +186,10 @@ try {
     await link.waitFor()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(500)
-    assert.equal(await link.getAttribute('href'), colorsURL)
+    assert.equal(await link.getAttribute('href'), 'https://example.invalid/ricetta')
     assert.equal(await links.last().getAttribute('target'), '_blank')
     assert.ok((await links.last().getAttribute('rel')).split(/\s+/).includes('noopener'))
-    assert.ok(await page.getByRole('link', { name: /Animazioni CSS.*nuova scheda/i }).isVisible())
+    assert.ok(await page.getByRole('link', { name: /Catalogo.*nuova scheda/i }).isVisible())
     if (!touch) {
       await motion(page, link)
       await link.evaluate(el => el.addEventListener('contextmenu', event => {
@@ -207,15 +208,22 @@ try {
       await page.waitForTimeout(380)
       assert.equal(await link.evaluate(el => getComputedStyle(el).outlineWidth), '2px')
       assert.equal(await link.getAttribute('data-visited'), null)
-      await page.keyboard.press('Enter')
-    } else await link.tap()
+    }
+    const activate = a => touch ? a.tap() : a.press('Enter')
+    await simulate(link, activate)
+    await simulate(links.last(), a => touch ? a.tap() : a.click())
+    await simulate(page.locator('.link-copy a'), activate)
+    await linkReference(page)
+    const native = page.locator('.link-preview a').first()
+    assert.equal(await native.getAttribute('href'), colorsURL)
+    await activate(native)
     await page.waitForURL(colorsURL)
     await page.goBack()
-    await link.waitFor()
-    await nativeVisit(link, earth)
-    assert.equal(await link.evaluate(el => getComputedStyle(el, '::before').content), 'none')
-    assert.equal(await link.getAttribute('data-visited'), null)
-    assert.equal(await link.locator('svg').count(), 1)
+    await native.waitFor()
+    await nativeVisit(native, earth)
+    assert.equal(await native.evaluate(el => getComputedStyle(el, '::before').content), 'none')
+    assert.equal(await native.getAttribute('data-visited'), null)
+    assert.equal(await native.locator('svg').count(), 1)
     if (!touch) {
       const [opened] = await Promise.all([page.waitForEvent('popup'), links.last().click()])
       assert.notEqual(opened, page)
@@ -224,15 +232,15 @@ try {
       await opened.locator('h1:text-is("W3C")').waitFor()
       assert.equal(await opened.evaluate(() => window.opener === null), true)
       await opened.close()
-      assert.equal(page.url(), url + '#componenti/link')
+      assert.equal(page.url(), referenceURL)
     }
-    const inline = page.locator('.link-copy a')
+    const inline = page.locator('.link-guide p a')
     if (touch) await inline.tap()
     else await inline.press('Enter')
     await page.waitForURL('https://www.w3.org/TR/css-text-3/')
     await page.locator('h1:text-is("W3C")').waitFor()
     await page.goBack()
-    await page.waitForURL(url + '#componenti/link')
+    await page.waitForURL(referenceURL)
     await inline.waitFor()
     for (const route of ['button', 'text-input', 'brace', 'cursor']) {
       await page.goto(url + '#componenti/' + route)

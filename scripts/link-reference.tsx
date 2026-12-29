@@ -73,7 +73,20 @@ export function Reference() {
     <StudioSurface.Provider value={surface}>
       <div className="studio-shell">
         <header><Switch label="Fondo scuro" size="touch" surface={surface} checked={dark} onCheckedChange={change} /></header>
-        <main><Samples /></main>
+        <main>
+          <Samples />
+          <div className="scia-study">
+            <Link href="https://www.w3.org/TR/css-color-4/" rel="noreferrer" icon={ArrowRight}>Colori CSS</Link>
+            <Link data-surface={surface} href="https://www.w3.org/TR/css-animations-1/" rel="noreferrer" icon={ArrowRight}>Animazioni CSS</Link>
+          </div>
+          <div className="link-guide">
+            <div className="example-row native-variants">
+              <Link href="https://www.w3.org/TR/css-fonts-4/" rel="noreferrer">Font CSS</Link>
+              <Link href="https://www.w3.org/TR/css-sizing-3/" rel="noreferrer" underlined>Dimensioni CSS</Link>
+            </div>
+            <p><Link inline href="https://www.w3.org/TR/css-text-3/" rel="noreferrer">Regole del testo</Link></p>
+          </div>
+        </main>
       </div>
     </StudioSurface.Provider>
   )

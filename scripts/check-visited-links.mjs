@@ -1,3 +1,5 @@
+import { simulate } from './demo-actions.mjs'
+import { linkReference } from './link-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 // Run after building both sites. The optional final argument is the Studio origin.
 import assert from 'node:assert/strict'
@@ -47,6 +49,33 @@ try {
     await settle(page)
     const links = page.locator('.scia-study a')
     const first = links.first(), second = links.last()
+    const example = await state(first)
+    await simulate(first, a => mobile ? a.tap() : a.click())
+    await page.mouse.move(0, 0)
+    await settle(page)
+    assert.ok(await inkPixels(first, earth) > 0)
+    assert.equal(await inkPixels(second, earth), 0)
+    assert.deepEqual(await state(first), { ...example, color: (await state(first)).color })
+    await setTheme(page, 'dark')
+    assert.ok(await inkPixels(first, earthOnDark) > 0)
+    await simulate(second, a => a.press('Enter'))
+    await settle(page)
+    assert.ok(await inkPixels(second, earthOnDark) > 0)
+    await setTheme(page, 'light')
+    assert.ok(await inkPixels(second, earth) > 0)
+    assert.deepEqual(await links.allInnerTexts(), ['Carta serale', 'Ricette estive'])
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await page.locator('header nav a[href="#componenti"]').click()
+    await page.waitForURL('**/#componenti')
+    await page.goBack()
+    await page.waitForURL(url)
+    await settle(page)
+    assert.equal(await inkPixels(first, earth), 0)
+    assert.equal(await inkPixels(second, earth), 0)
+
+    // Use real navigation in isolation to exercise the browser's own :visited rendering.
+    await linkReference(page)
+    await settle(page)
     const light = await state(first)
     await setTheme(page, 'dark')
     const dark = await state(second)

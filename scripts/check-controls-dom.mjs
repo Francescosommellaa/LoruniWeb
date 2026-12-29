@@ -130,7 +130,7 @@ async function inspect() {
       }
       if (location.hash === '#componenti/navigation-link') {
         count('.navigation-preview nav [aria-current=page]', 1)
-        count('.navigation-horizontal nav a[aria-current=page][href="#componenti"]', 1)
+        count('.navigation-horizontal nav a[aria-current=page][href="#orari"]', 1)
         count('.navigation-link-guide ' + closedCode, 9)
         count('.navigation-link-guide :is([data-sample], .components-link, .scia, .disabled-pair)', 0)
         count('.navigation-directions a.navigation-link[data-variant=ghost]', 2)

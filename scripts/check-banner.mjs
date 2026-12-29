@@ -1,3 +1,4 @@
+import { simulate } from './demo-actions.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -183,8 +184,8 @@ async function check(width, height) {
   assertDisabledAction(await paint(action), 'secondary', 'dark')
   await choose('Azione', 'NavigationLink')
   await activate(page.getByText('Disabled', { exact: true }).first())
-  await activate(link)
-  await page.waitForURL('**/#fondamenti/gradienti')
+  assert.equal(await link.getAttribute('href'), '#programma')
+  await simulate(link, activate)
   assert.deepEqual(errors, [])
   console.log(width, 'px · Banner OK · contrasto NavigationLink Disabled', ratio(ink, backdrop).toFixed(2))
   await page.close()

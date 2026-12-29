@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+import { simulate } from './demo-actions.mjs'
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const server = process.argv[3] ? null : await preview({
+  root: 'studio', preview: { host: '127.0.0.1', port: 4491, strictPort: true }, logLevel: 'error',
+})
+const base = process.argv[3] || 'http://127.0.0.1:4491/'
+const browser = await chromium.launch({ channel: 'chrome' })
+
+try {
+  for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
+    const touch = width < 700
+    const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    page.context().on('page', () => errors.push('Nuova scheda'))
+    await page.context().route('**/*', route => {
+      const url = new URL(route.request().url())
+      if (url.origin === new URL(base).origin) return route.continue()
+      errors.push(url.origin)
+      return route.abort()
+    })
+    await page.goto(base + '#componenti')
+    const entries = page.locator('main a[href^="#componenti/"]')
+    await entries.first().waitFor()
+    const routes = await entries.evaluateAll(nodes => nodes.map(a => a.hash))
+    assert.equal(routes.length, 23)
+    const covered = []
+    for (const route of routes) {
+      await page.goto(base + route)
+      await page.locator('main article h1').waitFor()
+      await page.evaluate(async () => {
+        await document.fonts.ready
+        await Promise.all(document.querySelector('main article').getAnimations().map(a => a.finished))
+      })
+      const links = page.locator('main article a[href]:not(.components-link):visible')
+      if (await links.count()) covered.push(route)
+      for (const link of await links.all()) {
+        await simulate(link, a => touch ? a.tap() : a.click())
+        await simulate(link, a => a.press('Enter'))
+        if (!touch) {
+          await simulate(link, a => a.click({ modifiers: ['Control'] }))
+          await simulate(link, a => a.click({ modifiers: ['Shift'] }))
+          await simulate(link, a => a.click({ button: 'middle' }))
+        }
+        assert.match(await link.getAttribute('href'), /^(#(?!componenti|fondamenti|panoramica).+|https:\/\/example\.invalid\/.+)$/)
+      }
+      assert.equal(page.url(), base + route)
+      assert.deepEqual(errors, [])
+    }
+    assert.deepEqual(covered, ['link', 'navigation-link', 'breadcrumbs', 'banner', 'cursor'].map(s => '#componenti/' + s))
+    await page.close()
+    console.log(width, '23 schede, attivazioni locali senza navigazione o richieste esterne OK')
+  }
+} finally {
+  await browser.close()
+  await server?.close()
+}

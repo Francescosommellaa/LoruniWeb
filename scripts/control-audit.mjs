@@ -191,8 +191,8 @@ export function audit(files) {
             const underlined = literal('scia').includes('underlined')
             const reference = underlined && (file === 'src/components/SiteFooter.tsx' ||
               file === 'src/components/Banner.tsx')
-            const cursor = file === 'studio/CursorPreviews.tsx' && (underlined && literal('href').includes('#componenti/link') ||
-              literal('scia').includes('plain') && literal('href').includes('#componenti/button'))
+            const cursor = file === 'studio/CursorPreviews.tsx' && (underlined && literal('href').includes('#ricetta') ||
+              literal('scia').includes('plain') && literal('href').includes('#aurora'))
             if (!home && !reference && !cursor) report('Scia fuori deroga')
           }
         }

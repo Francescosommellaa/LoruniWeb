@@ -1,3 +1,4 @@
+import { simulate } from './demo-actions.mjs'
 import { navigationReference } from './navigation-reference.mjs'
 // After both builds. Reuse Chrome and an installed copy of Playwright.
 import assert from 'node:assert/strict'
@@ -61,8 +62,8 @@ try {
     async function checkMenus() {
       await guide.waitFor()
       assert.equal(await menus.count(), 2, 'menu verticale e orizzontale')
-      await current(menus.first(), route)
-      await current(menus.last(), '#componenti')
+      await current(menus.first(), '#orari')
+      await current(menus.last(), '#orari')
       await current(page.locator('header nav'), '#componenti')
     }
     await checkMenus()
@@ -145,6 +146,20 @@ try {
       assert.equal(await selected.evaluate(a => a.getAnimations({ subtree: true }).length), 0)
       await marked(selected)
     }
+    const native = page.locator('.native-navigation')
+    const originalURL = page.url()
+    const activate = a => touch ? a.tap() : a.click()
+    for (const hash of ['#fondamenti/gradienti', '#componenti/button', '#componenti/link', '#componenti', '#componenti/banner', '#componenti/brace', '#fondamenti/colori']) {
+      const item = native.locator('a[href="' + hash + '"]')
+      if (hash === '#fondamenti/colori') {
+        await activate(native.getByRole('button', { name: 'Livelli intermedi' }))
+        if (touch) await item.tap()
+        else await item.press('Enter')
+      } else await activate(item)
+      await page.waitForURL(new URL(hash, originalURL).href)
+      await page.goBack()
+      await page.waitForURL(originalURL)
+    }
     await page.goto(url)
     await checkMenus()
     if (!touch) {
@@ -155,13 +170,19 @@ try {
       assert.equal(await page.locator('body').getAttribute('data-native-menu'), 'true')
       assert.equal(page.url(), url)
     }
-    if (touch) await regular.first().tap()
-    else await regular.first().press('Enter')
-    await page.waitForSelector('h1:text-is("Button")')
+    const choose = a => touch ? a.tap() : a.press('Enter')
+    await simulate(regular.first(), choose)
+    await current(menus.first(), '#carta')
+    await current(menus.last(), '#orari')
+    await current(page.locator('header nav'), '#componenti')
+    await simulate(regular.last(), choose)
+    await checkMenus()
+    await choose(page.locator('.component-pages a[rel=prev]'))
+    await page.waitForSelector('h1:text-is("Link")')
     await page.goBack()
     await checkMenus()
     await page.goForward()
-    await page.waitForSelector('h1:text-is("Button")')
+    await page.waitForSelector('h1:text-is("Link")')
     await page.goBack()
     await checkMenus()
     await page.goto('http://127.0.0.1:4288/#bar')
