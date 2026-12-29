@@ -7,6 +7,7 @@ const files = root => readdirSync(root, { recursive: true, withFileTypes: true }
   .filter(entry => entry.isFile()).map(entry => join(entry.parentPath, entry.name))
 
 const portrait = readFileSync('studio/avatar/avatar-elena.webp')
+const film = { mp4: readFileSync('studio/vermilion.mp4'), webp: readFileSync('studio/vermilion.webp') }
 
 function checkCursors(root) {
   const cursors = new Set(['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled', 'loading'])
@@ -35,6 +36,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   assert.match(headers, /frame-ancestors 'none'/)
   checkCursors('dist-studio')
   const photos = new Set(['spritz', 'negroni', 'salvia', 'martini', 'espresso', 'ciliegia'])
+  const missingFilm = new Set(Object.keys(film))
   let hasPortrait = false
   for (const file of files('dist-studio')) {
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
@@ -49,6 +51,12 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
       hasPortrait = true
       continue
     }
+    const video = /^assets\/vermilion-[\w-]+\.(mp4|webp)$/.exec(path)
+    if (video) {
+      assert.ok(missingFilm.delete(video[1]), 'Asset Video duplicato ' + path)
+      assert.ok(readFileSync(file).equals(film[video[1]]), path)
+      continue
+    }
     const photo = /^assets\/scroller-([a-z]+)-[\w-]+\.webp$/.exec(path)
     if (photo) {
       assert.ok(photos.delete(photo[1]), 'Foto estranea o duplicata ' + path)
@@ -61,6 +69,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
     }
   }
   assert.deepEqual([...photos], [], 'Mancano foto di Scroller')
+  assert.deepEqual([...missingFilm], [], 'Mancano asset di Video')
   assert.ok(hasPortrait, 'Manca il ritratto di Avatar')
   for (const asset of ['design-system.css', 'favicon.ico', 'favicon-dark.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
     assert.ok(readFileSync('dist-studio/' + asset).equals(readFileSync('public/' + asset)), asset)
@@ -72,6 +81,11 @@ test('la distribuzione del sito non contiene pagine, link o codice dello Studio'
   checkCursors('dist')
   for (const file of files('dist')) {
     assert.doesNotMatch(file, /studio/i)
+    assert.doesNotMatch(file, /vermilion.*\.(mp4|webp)$/i)
+    if (/\.(mp4|webp)$/i.test(file)) {
+      const content = readFileSync(file)
+      assert.ok(!content.equals(film.mp4) && !content.equals(film.webp), file)
+    }
     assert.doesNotMatch(file, /scroller-.*\.webp$/i)
     assert.doesNotMatch(file, /avatar-elena.*\.webp$/i)
     if (/\.webp$/i.test(file)) assert.ok(!readFileSync(file).equals(portrait), file)
