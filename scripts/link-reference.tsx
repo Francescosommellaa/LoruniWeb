@@ -72,7 +72,8 @@ export function Reference() {
   return (
     <StudioSurface.Provider value={surface}>
       <div className="studio-shell">
-        <header><Switch label="Fondo scuro" size="touch" surface={surface} checked={dark} onCheckedChange={change} /></header>
+        {/* History must not restore a stale checkbox over the saved theme. */}
+        <header><Switch autoComplete="off" label="Fondo scuro" size="touch" surface={surface} checked={dark} onCheckedChange={change} /></header>
         <main>
           <Samples />
           <div className="scia-study">

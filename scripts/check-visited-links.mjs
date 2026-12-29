@@ -17,6 +17,12 @@ async function settle(page) {
   await page.waitForTimeout(500)
 }
 
+async function checkRestoredTheme(page, theme) {
+  assert.equal(await page.locator('html').getAttribute('data-surface'), theme)
+  const toggle = page.locator('header').getByRole('switch', { name: 'Fondo scuro' })
+  assert.equal(await toggle.isChecked(), theme === 'dark', 'Switch dopo Indietro · ' + theme)
+}
+
 const state = link => link.evaluate(el => ({
   color: getComputedStyle(el).color,
   description: el.getAttribute('aria-description'),
@@ -95,6 +101,7 @@ try {
     await page.waitForURL(colorsURL)
     await page.goBack()
     await settle(page)
+    await checkRestoredTheme(page, 'light')
     await setTheme(page, 'light')
     await visited(first, light, earth)
     await setTheme(page, 'dark')
@@ -105,6 +112,7 @@ try {
     await page.waitForURL(animationURL)
     await page.goBack()
     await settle(page)
+    await checkRestoredTheme(page, 'dark')
     await setTheme(page, 'light')
     await visited(first, light, earth)
     await setTheme(page, 'dark')
