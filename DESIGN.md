@@ -386,6 +386,16 @@ Prova [Assistita nello Studio](docs/STUDIO.md#combobox). Testo libero, selezione
 
 Destra completa solo il testo. Frecce verticali e Invio esplorano e alternano le scelte abilitate. Tab raggiunge i comandi e prosegue fuori dal campo. Esc e uscita chiudono senza perdere scelte. Vedi [prove nello Studio](docs/STUDIO.md#multiselect).
 
+## Filtri
+
+29 dicembre 2026 · [Filters](src/components/Filters.tsx) combina più criteri su un elenco. Per scegliere più valori dello stesso campo usa MultiSelect. «Aggiungi filtro» apre la ricerca dei criteri, poi quella dei valori. Per le opzioni usa nomi e chiavi univoci e valori non vuoti. La ricerca di Combobox ignora accenti e maiuscole. Il testo cercato rimane locale e non conferma una scelta.
+
+Un criterio attivo mostra nome e valore. Button riapre la scelta, Action Button rimuove il criterio. Le due superfici Secondary condividono la geometria di Split Button. La proposta `suggestion` ha bordo tratteggiato e segno più fino alla conferma. Un filtro `boolean` si alterna direttamente e vale `true` solo quando è attivo. «Azzera filtri» compare da due criteri rimovibili in poi.
+
+I criteri `readOnly` indicano con il lucchetto il contesto già applicato dalla pagina e non entrano nella selezione. I criteri `persistent` rimangono modificabili in testa. Un `defaultValue` valido sul singolo criterio rende la scelta obbligatoria. Senza valore iniziale, `emptyLabel` (di base «Tutti») permette di eliminare il vincolo conservando il comando.
+
+Passa `filters` e, per la barra controllata, `value` con `onValueChange`. Inizializza la pagina con gli stessi criteri permanenti. Per la barra autonoma usa `defaultValue`. La pagina applica i criteri e comunica anche l’assenza di risultati. Vedi [esempi e verifica](docs/STUDIO.md#filtri).
+
 ## Date Picker
 
 28 dicembre 2026 · Il titolare ha approvato **Navigatore Assistito** per una singola data civile. Usa Field e Superficie con le quattro altezze di Select. Il pulsante calendario apre la superficie Sospesa con ombra High, raggi concentrici e Brace se manca spazio. Mantieni sei settimane da lunedì e lo stesso ingombro per dodici mesi e dodici anni. Le frecce cambiano mese, anno o decennio secondo la griglia. Mese e anno spostano soltanto il riferimento.

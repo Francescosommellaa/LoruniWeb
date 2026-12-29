@@ -37,6 +37,7 @@ import { TextInputPage } from './TextInputPage'
 import { NumberInputPage } from './NumberInputPage'
 import { SelectPage } from './SelectPage'
 import { MultiSelectPage } from './MultiSelectPage'
+import { filtersGuide } from './FiltersPage'
 import { DatePickerPage } from './DatePickerPage'
 import { TimePickerPage } from './TimePickerPage'
 import { CheckboxPage } from './CheckboxPage'
@@ -223,6 +224,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/select', title: 'Select', page: SelectPage },
       { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },
       { href: '#componenti/multiselect', title: 'MultiSelect', page: MultiSelectPage },
+      { href: '#componenti/filtri', title: 'Filtri', guide: filtersGuide },
       { href: '#componenti/date-picker', title: 'Date Picker', page: DatePickerPage },
       { href: '#componenti/time-picker', title: 'Time Picker', page: TimePickerPage },
       { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
