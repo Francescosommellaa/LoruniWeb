@@ -114,7 +114,7 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### Button nello Studio
 
-29 dicembre 2026 · Le otto anteprime usano le proprietà ufficiali. In Varianti e stati prova Confirmed per ciascuna variante. La registrazione locale precede la spunta di 900 ms. Conserva dimensioni, focus, nome e blocco delle attivazioni fino alla sua scomparsa. Con `showLabelWhileLoading` resta visibile il testo accanto allo shaker. La forma Rounded usa lo stesso ritaglio dell’Onda e lo stesso raggio della superficie.
+29 dicembre 2026 · Le otto anteprime usano le proprietà ufficiali. In Varianti e dimensioni prova Confirmed per ciascuna variante. In Loading mostra solo gli shaker in corso, con testo o al posto della sola icona. Prova avvio e ripristino nelle tre taglie per entrambe le forme nel documento di test separato, senza alterare nome o ingombro. La registrazione locale precede la spunta di 900 ms. Conserva dimensioni, focus, nome e blocco delle attivazioni fino alla sua scomparsa. Con `showLabelWhileLoading` resta visibile il testo accanto allo shaker. La forma Rounded usa lo stesso ritaglio dell’Onda e lo stesso raggio della superficie.
 
 Al passaggio il comando resta fermo e si muove l’icona finale. Su Primary, Secondary, Outline e Ghost il colore si espande dal centro con un contorno irregolare e sfumato. Su Primary e Secondary l’onda copre anche il bordo trasparente durante il passaggio e la pressione. Il testo e le icone restano nitidi. Button non ha sottolineatura.
 

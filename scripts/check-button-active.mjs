@@ -1,3 +1,4 @@
+import { buttonReference } from './button-reference.mjs'
 // Use the same built Studio and Chrome as check-button-wave.mjs.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -61,12 +62,14 @@ try {
       underline: getComputedStyle(el.querySelector('.button-label'), '::after').height,
     }
   }
+  const reference = await buttonReference(page)
   for (const motion of ['no-preference', 'reduce']) {
     await page.emulateMedia({ reducedMotion: motion })
+    await reference.emulateMedia({ reducedMotion: motion })
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       await page.mouse.move(0, 0)
       const live = page.locator('.button-types [data-size=medium][data-variant=' + variant + ']')
-      const cell = page.locator('.button-states [data-variant="' + variant + '"][data-sample="active"]')
+      const cell = reference.locator('section [data-variant="' + variant + '"][data-sample="active"]')
       const fixed = await cell.evaluate(inspect)
       assert.ok(Math.abs(fixed.center) <= 0.5, variant + ' centrato')
       await cell.scrollIntoViewIfNeeded()

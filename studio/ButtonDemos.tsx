@@ -1,16 +1,12 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { Button, type ButtonSize } from '../src/components/Button'
+import { Button } from '../src/components/Button'
 import { keys, shapes, sizes, variants } from './button-code'
 import { useSurface } from './theme'
 import { pixels } from './token-values'
 import './button-page.css'
 
 const heights = { small: 'compact', medium: 'default', large: 'touch' }
-const states = {
-  default: 'Default', hover: 'Hover', active: 'Active', focus: 'Focus visible',
-  disabled: 'Disabled', loading: 'Loading', confirmed: 'Confirmed',
-}
 
 function useExamples() {
   const [count, setCount] = useState(0)
@@ -54,9 +50,6 @@ export function Sizes() {
           <Button size={size} onClick={() => setResult(r => ({ size: sizes[size], count: r.count + 1 }))}>Continua</Button>
         </div>
       ))}
-      <div className="button-disabled-sizes">
-        {keys(sizes).map(size => <Button key={size} size={size} disabled>Continua</Button>)}
-      </div>
       <output className="button-result">{result.size} · Prove registrate · {result.count}</output>
     </div>
   )
@@ -64,47 +57,23 @@ export function Sizes() {
 
 export function Types() {
   const { example, status } = useExamples()
+  const surface = useSurface()
   return (
-    <div className="button-types">
+    <div className="button-variants" data-surface={surface}>
       {keys(variants).map(variant => (
         <div key={variant} role="group" aria-label={variants[variant]}>
-          <h3>{variants[variant]}</h3>
-          {keys(sizes).map(size => (
-            <div key={size}>
-              <span>{sizes[size]}</span>
-              <Button size={size} variant={variant} suffixIcon={<ArrowRight />}
-                aria-label={'Continua · ' + variants[variant] + ' ' + sizes[size]}
-                {...example(variants[variant] + ' · ' + sizes[size])}>Continua</Button>
-            </div>
-          ))}
+          <div className="button-types">
+            <h3>{variants[variant]}</h3>
+            {keys(sizes).map(size => (
+              <div key={size} data-example={size === 'medium' ? 'available' : undefined}>
+                <span>{sizes[size]}</span>
+                <Button size={size} variant={variant} suffixIcon={<ArrowRight />}
+                  aria-label={'Continua · ' + variants[variant] + ' ' + sizes[size]}
+                  {...example(variants[variant] + ' · ' + sizes[size])}>Continua</Button>
+              </div>
+            ))}
+          </div>
         </div>
-      ))}
-      {status}
-    </div>
-  )
-}
-
-export function States() {
-  const surface = useSurface()
-  const { example, status } = useExamples()
-  return (
-    <div className="button-states" data-surface={surface}>
-      {keys(variants).map(variant => (
-        <section key={variant} aria-label={variants[variant]}>
-          <h3>{variants[variant]}</h3>
-          {keys(states).map(state => (
-            <div key={state} className={surface === 'dark' ? 'dark-controls' : undefined}
-              data-example={state === 'default' ? 'available' : state === 'disabled' ? 'disabled' : undefined}>
-              <span>{states[state]}</span>
-              {/* Static Active canvases sample the surface ink only on mount. */}
-              <Button key={state === 'active' && (variant === 'outline' || variant === 'ghost') ? surface : state}
-                variant={variant} suffixIcon={state === 'confirmed' ? undefined : <ArrowRight />} data-sample={state}
-                disabled={state === 'disabled'} loading={state === 'loading'}
-                aria-label={(state === 'confirmed' ? 'Salva ' : 'Prova ') + variants[variant] + ' ' + states[state]}
-                {...example(variants[variant] + ' · ' + states[state])}>{state === 'confirmed' ? 'Salva' : 'Prova'}</Button>
-            </div>
-          ))}
-        </section>
       ))}
       {status}
     </div>
@@ -135,7 +104,6 @@ export function PrefixSuffix() {
     <div className="example-row button-prefix-suffix">
       <Button prefixIcon={<ArrowLeft />} {...example('Icona iniziale')}>Indietro</Button>
       <Button suffixIcon={<ArrowRight />} {...example('Icona finale')}>Continua</Button>
-      <Button prefixIcon={<ArrowLeft />} suffixIcon={<ArrowRight />} {...example('Due icone')}>Scambia</Button>
       {status}
     </div>
   )
@@ -164,34 +132,50 @@ export function Wide() {
   )
 }
 
-function LoadingButton({ size, onComplete }: { size: ButtonSize, onComplete: () => void }) {
-  const [busy, setBusy] = useState(false)
-  const complete = useEffectEvent(onComplete)
-  useEffect(() => {
-    if (!busy) return
-    const timer = window.setTimeout(() => {
-      setBusy(false)
-      complete()
-    }, 2000)
-    return () => window.clearTimeout(timer)
-  }, [busy])
-  return <Button showLabelWhileLoading size={size} loading={busy} suffixIcon={<ArrowRight />}
-    onClick={() => setBusy(true)}>Continua</Button>
+export function Disabled() {
+  const surface = useSurface()
+  return (
+    <div className="button-disabled" data-surface={surface}>
+      <div className="button-disabled-sizes">
+        {keys(sizes).map(size => (
+          <div key={size}>
+            <span>{sizes[size]}</span>
+            <Button size={size} disabled>Continua</Button>
+          </div>
+        ))}
+      </div>
+      <div className="button-disabled-variants">
+        {keys(variants).map(variant => (
+          <div key={variant} data-example="disabled">
+            <span>{variants[variant]}</span>
+            <Button variant={variant} disabled suffixIcon={<ArrowRight />}>Continua</Button>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 export function Loading() {
-  const [completed, setCompleted] = useState(0)
   return (
-    <>
-      <div className="example-row button-loading-text">
-        {keys(sizes).map(size => (
-          <Button key={size} showLabelWhileLoading variant="secondary" size={size} loading>Continua</Button>
-        ))}
+    <div className="button-loading">
+      <div>
+        <h3>Con testo</h3>
+        <div className="button-loading-text">
+          {keys(sizes).map(size => (
+            <Button key={size} showLabelWhileLoading variant="secondary" size={size} loading>Continua</Button>
+          ))}
+        </div>
       </div>
-      <div className="example-row button-load">
-        {keys(sizes).map(size => <LoadingButton key={size} size={size} onComplete={() => setCompleted(n => n + 1)} />)}
-        <output>Azioni completate · {completed}</output>
+      <div>
+        <h3>Solo icona</h3>
+        <div className="button-loading-icon">
+          {keys(variants).map(variant => (
+            <Button key={variant} variant={variant} loading icon={<ArrowRight />} iconPosition="only"
+              aria-label={'Continua · ' + variants[variant]} />
+          ))}
+        </div>
       </div>
-    </>
+    </div>
   )
 }

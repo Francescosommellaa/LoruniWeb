@@ -20,10 +20,11 @@ async function compare(page, route, touch, palette) {
   const selector = 'input:not([type=hidden], [type=file]), textarea, .select-trigger, .loruni-button'
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
-    const root = route === 'button' ? '.button-states' : '.disabled-pair'
+    const root = route === 'button' ? '.button-variants' : '.disabled-pair'
     const pair = page.locator(root + '[data-surface=' + theme + ']')
     const on = pair.locator('[data-example=available]')
-    const off = pair.locator('[data-example=disabled]')
+    const off = (route === 'button' ? page.locator('.button-disabled[data-surface=' + theme + ']') : pair)
+      .locator('[data-example=disabled]')
     const controls = off.locator(selector)
     const name = route + ' ' + theme
     assert.equal(await controls.count(), comparisons[route], name)
@@ -124,8 +125,8 @@ async function check(width, height) {
 
   await visit('button')
   for (const variant of ['ghost', 'outline']) {
-    const sample = page.locator('.button-states [data-variant="' + variant + '"]')
-    await distinguish(sample.and(page.locator(':disabled')), sample.and(page.locator('[data-sample="default"]')), variant)
+    const sample = page.locator(':is(.button-disabled [data-example=disabled], .button-variants [data-example=available]) [data-variant="' + variant + '"]')
+    await distinguish(sample.and(page.locator(':disabled')), sample.and(page.locator('[data-example=available] button')), variant)
   }
   const palette = {}
   for (const route of Object.keys(comparisons)) {
@@ -287,7 +288,9 @@ async function check(width, height) {
   }
   await visit('button')
   for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
-    const state = name => page.locator('.button-states [data-variant="' + variant + '"][data-sample="' + name + '"]')
+    const state = name => page.locator((name === 'loading' ? '.button-loading-icon' :
+      name === 'default' ? '.button-variants [data-example=available]' : '.button-disabled [data-example=disabled]') +
+      ' [data-variant=' + variant + ']')
     const disabled = await distinguish(state('disabled'), state('default'), variant)
     assert.notDeepEqual(await paint(state('loading')), disabled)
   }

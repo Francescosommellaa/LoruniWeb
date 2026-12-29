@@ -41,7 +41,12 @@ try {
     const follow = link => touch ? link.tap() : link.click()
     await localReferences(page)
     await page.goto(url + '#componenti/button')
-    const expected = await page.locator('.button-states [data-variant=secondary][data-sample=focus]').evaluate(ring)
+    const focusSample = page.locator('.button-types [data-variant=secondary][data-size=medium]')
+    await focusSample.focus()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Shift+Tab')
+    assert.ok(await focusSample.evaluate(el => el.matches(':focus-visible')))
+    const expected = await focusSample.evaluate(ring)
     assert.equal(expected[0], '12px')
     const linkRing = ['8px', ...expected.slice(1)]
     await page.goto(url + '#componenti/link')

@@ -19,7 +19,7 @@ export function snippet(lines: string[]) {
     '  const registra = () => aggiorna(n => n + 1)',
     '  return (',
     '    <>',
-    ...lines.map(line => '      ' + (line.includes(' disabled') ? line : line.replace('<Button', '<Button onClick={registra}'))),
+    ...lines.map(line => '      ' + line.replace('<Button', '<Button onClick={registra}')),
     '      <output>Azioni registrate · {azioni}</output>',
     '    </>',
     '  )',
@@ -27,27 +27,27 @@ export function snippet(lines: string[]) {
   ].join('\n')
 }
 
-export const loadingCode = `import { useEffect, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+export const disabledCode = `import { ArrowRight } from 'lucide-react'
 ${buttonImport}
 
-function Caricamento({ size }: { size: 'small' | 'medium' | 'large' }) {
-  const [busy, setBusy] = useState(false)
-  useEffect(() => {
-    if (!busy) return
-    const timer = window.setTimeout(() => setBusy(false), 2000)
-    return () => window.clearTimeout(timer)
-  }, [busy])
-
+export function Esempio() {
+  const sizes = ['small', 'medium', 'large'] as const
+  const variants = ['primary', 'secondary', 'outline', 'ghost'] as const
   return (
-    <Button size={size} suffixIcon={<ArrowRight />} loading={busy}
-      showLabelWhileLoading onClick={() => setBusy(true)}>
-      Continua
-    </Button>
+    <>
+      {sizes.map(size => <Button key={size} size={size} disabled>Continua</Button>)}
+      {variants.map(variant => (
+        <Button key={variant} variant={variant} disabled suffixIcon={<ArrowRight />}>Continua</Button>
+      ))}
+    </>
   )
-}
+}`
+
+export const loadingCode = `import { ArrowRight } from 'lucide-react'
+${buttonImport}
 
 export function Esempio() {
+  const variants = ['primary', 'secondary', 'outline', 'ghost'] as const
   const sizes = ['small', 'medium', 'large'] as const
   return (
     <>
@@ -56,17 +56,20 @@ export function Esempio() {
           Continua
         </Button>
       ))}
-      {sizes.map(size => <Caricamento key={size} size={size} />)}
+      {variants.map(variant => (
+        <Button key={variant} variant={variant} loading icon={<ArrowRight />}
+          iconPosition="only" aria-label="Continua" />
+      ))}
     </>
   )
 }`
 
-export const statesCode = `import { useEffect, useState } from 'react'
+export const variantsCode = `import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 ${buttonImport}
-import type { ButtonVariant } from './components/Button'
+import type { ButtonSize, ButtonVariant } from './components/Button'
 
-function Azione({ variant }: { variant: ButtonVariant }) {
+function Azione({ variant, size }: { variant: ButtonVariant, size: ButtonSize }) {
   const [total, setTotal] = useState(0)
   const [confirmed, setConfirmed] = useState(false)
   useEffect(() => {
@@ -82,10 +85,8 @@ function Azione({ variant }: { variant: ButtonVariant }) {
 
   return (
     <div>
-      <Button variant={variant} suffixIcon={<ArrowRight />} onClick={registra}
-        confirmed={confirmed}>Registra</Button>
-      <Button variant={variant} disabled>Registra</Button>
-      <Button variant={variant} loading>Registra</Button>
+      <Button variant={variant} size={size} suffixIcon={<ArrowRight />}
+        onClick={registra} confirmed={confirmed}>Continua</Button>
       <output>Azioni registrate · {total}</output>
     </div>
   )
@@ -93,5 +94,10 @@ function Azione({ variant }: { variant: ButtonVariant }) {
 
 export function Esempio() {
   const variants = ['primary', 'secondary', 'outline', 'ghost'] as const
-  return <>{variants.map(variant => <Azione key={variant} variant={variant} />)}</>
+  const sizes = ['small', 'medium', 'large'] as const
+  return <>{variants.map(variant => (
+    <div key={variant}>
+      {sizes.map(size => <Azione key={size} variant={variant} size={size} />)}
+    </div>
+  ))}</>
 }`

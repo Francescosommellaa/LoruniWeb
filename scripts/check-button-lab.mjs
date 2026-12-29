@@ -1,3 +1,4 @@
+import { buttonReference } from './button-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 // After the Studio build, pass Playwright's path and optionally the published Studio URL.
 import assert from 'node:assert/strict'
@@ -29,19 +30,19 @@ async function check(width, height) {
   assert.equal(await examples.count(), 8)
   assert.deepEqual(await examples.locator('h2').allInnerTexts(), [
     'Dimensioni', 'Varianti e dimensioni', 'Solo icona', 'Prefix e Suffix', 'Rounded',
-    'Loading', 'Larghezza completa', 'Varianti e stati',
+    'Disabled', 'Loading', 'Larghezza completa',
   ])
   assert.equal(await examples.first().locator('h2').innerText(), 'Dimensioni')
   assert.equal(await guide.locator('.radio-group .loruni-radio input:visible').count(), 0)
   const color = el => getComputedStyle(el).backgroundColor
   const paper = await page.locator('body').evaluate(color)
   const ink = await page.locator('body').evaluate(el => getComputedStyle(el).color)
-  assert.equal(await page.locator('.button-states button').count(), 28)
+  assert.equal(await page.locator('.button-states').count(), 0)
   assert.equal(await page.getByRole('heading', { name: 'Disponibile e Disabled' }).count(), 0)
-  const matrix = page.locator('.button-states')
+  const matrix = page.locator('.button-variants')
   const switcher = page.locator('header').getByRole('switch', { name: 'Fondo scuro' })
   const result = matrix.locator('output')
-  const button = matrix.locator('[data-variant=primary][data-sample=default]')
+  const button = matrix.locator('[data-example=available] [data-variant=primary]')
   assert.ok(await switcher.isVisible())
   await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.waitForFunction(() => document.querySelector('header').getBoundingClientRect().top < -1)
@@ -68,27 +69,45 @@ async function check(width, height) {
       assert.ok(await button.locator('.lucide-check').isVisible())
       assert.match(await result.innerText(), /\b1\b/)
     }
-    assert.equal(await matrix.locator('button:visible').count(), 28)
-    assert.equal(await matrix.locator('button:disabled:visible').count(), 4)
-    assert.equal(await matrix.locator('button[data-sample=default]:enabled:visible').count(), 4)
+    assert.equal(await matrix.locator('button:visible').count(), 12)
+    assert.equal(await matrix.locator('button:disabled').count(), 0)
+    assert.equal(await page.locator('.button-disabled button:disabled:visible').count(), 7)
+    assert.equal(await matrix.locator('[data-example=available] button:enabled:visible').count(), 4)
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       const row = matrix.locator('button[data-variant=' + variant + ']')
-      assert.deepEqual(await row.evaluateAll(nodes => nodes.map(n => n.dataset.sample)),
-        ['default', 'hover', 'active', 'focus', 'disabled', 'loading', 'confirmed'])
+      assert.deepEqual(await row.evaluateAll(nodes => nodes.map(n => n.dataset.size)),
+        ['small', 'medium', 'large'])
+      assert.ok(await page.locator('.button-loading-icon [data-variant=' + variant + '] .button-shaker').isVisible())
       assert.ok(await row.evaluateAll(nodes => nodes.every(n => n.offsetWidth <= n.parentElement.clientWidth)))
-      const disabled = row.and(page.locator(':disabled'))
-      assert.equal(await disabled.getAttribute('data-sample'), 'disabled')
+      const disabled = page.locator('.button-disabled [data-example=disabled] [data-variant=' + variant + ']')
+      assert.equal(await disabled.getAttribute('data-size'), 'medium')
+      assert.ok(await disabled.isDisabled())
       const before = await result.innerText()
-      await disabled.evaluate(el => el.click())
+      assert.equal(await disabled.evaluate(el => {
+        let clicked = false
+        el.addEventListener('click', () => { clicked = true }, { once: true })
+        el.click()
+        return clicked
+      }), false)
       assert.equal(await result.innerText(), before)
     }
     assert.ok(await layout())
+    const reference = await buttonReference(page, surface)
+    assert.equal(await reference.locator('section button:visible').count(), 28)
+    for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
+      const row = reference.locator('section button[data-variant=' + variant + ']')
+      assert.deepEqual(await row.evaluateAll(nodes => nodes.map(n => n.dataset.sample)),
+        ['default', 'hover', 'active', 'focus', 'disabled', 'loading', 'confirmed'])
+      assert.ok(await row.evaluateAll(nodes => nodes.every(n => n.offsetWidth <= n.parentElement.clientWidth)))
+      assert.equal(await row.locator('.lucide-check').count(), 1)
+    }
+    await reference.close()
   }
   await page.locator('.button-sizes button').first().click()
   await button.locator('.lucide-check').waitFor({ state: 'detached', timeout: 1600 })
   await button.click()
   const recorded = await result.innerText()
-  assert.match(recorded, /Primary · Default/)
+  assert.match(recorded, /Primary · Medium/)
   await setTheme(page, 'light')
   assert.equal(await matrix.evaluate(color), paper)
   assert.equal(await result.innerText(), recorded)
