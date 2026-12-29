@@ -88,6 +88,8 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · Su richiesta del titolare, il fumo del cambio tema continua a muoversi dentro la sagoma per tutta l’attesa. La trama resta fissa nel suo livello. CSS la sposta e dilata con il ritmo delle correnti di Button, 3700 ms con `ease-in-out`. Inizio e fine coincidono. Il contenuto sostituisce subito il fumo anche a metà ciclo. Con `animated={false}`, movimento ridotto o colori forzati resta la sagoma ferma. Dopo un’interruzione attendi un nuovo caricamento prima di ripartire. Verifica più cicli e l’arresto con `scripts/check-skeleton-smoke.mjs`.
 
+Mantieni il fumo leggero come il riflesso precedente. Usa il colore semitrasparente del bordo dei Materiali per le sole creste della trama, senza scurire o schiarire tutta la sagoma. Conserva la densità originale del cambio tema.
+
 ### Foglio
 
 29 dicembre 2026 · La superficie scorre dal bordo scelto in 270 ms e rientra in 180 ms, con lo stesso ease-in-out di Sospesa. Solo il CSS del dialogo controlla la trasformazione. Inverti dalla posizione visibile e restituisci subito il focus alla chiusura. In movimento ridotto e colori forzati passa allo stato finale senza replay.

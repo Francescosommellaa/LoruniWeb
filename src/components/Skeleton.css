@@ -18,15 +18,15 @@
 
 .skeleton-smoke { display: none; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-skeleton[data-animated] > .skeleton-smoke {
+  .loruni-skeleton > .skeleton-smoke {
     display: block;
     position: absolute;
     inset: -50% -30%;
     width: 160%;
     height: 200%;
-    color: var(--material-ink);
-    opacity: .16;
-    animation: skeleton-smoke 3700ms ease-in-out infinite;
+    color: var(--material-stroke);
+    opacity: 0;
+    animation: skeleton-smoke 3700ms ease-in-out;
   }
   :is(.loruni-skeleton:nth-child(even), :nth-child(even) > .loruni-skeleton:only-child) > .skeleton-smoke {
     animation-delay: -1850ms;
@@ -37,7 +37,7 @@
 }
 /* Offset the rise from the horizontal turn so the smoke keeps drifting. */
 @keyframes skeleton-smoke {
-  0%, 100% { translate: -15% 0; transform: translateY(0) scale(1); }
+  0%, 100% { opacity: .93; translate: -15% 0; transform: translateY(0) scale(1); }
   24% { transform: translateY(-18%) scale(1.13); }
   48% { translate: 15% 0; }
   74% { transform: translateY(18%) scale(1.04); }

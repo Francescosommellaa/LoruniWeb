@@ -8,7 +8,7 @@ export function Vapor({ className, tinted = false }: { className: string, tinted
       viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
       <filter id={id} colorInterpolationFilters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency=".014 .036" numOctaves="4" seed="23" />
-        <feColorMatrix result="vapor" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 4 0 0 -1.6" />
+        <feColorMatrix result="vapor" values={`0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 4 0 0 ${tinted ? -2.3 : -1.6}`} />
         {tinted && <>
           <feFlood floodColor="currentColor" />
           <feComposite in2="vapor" operator="in" />
