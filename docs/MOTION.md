@@ -116,6 +116,10 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 
 29 dicembre 2026 · La superficie scorre dal bordo scelto in 270 ms e rientra in 180 ms, con lo stesso ease-in-out di Sospesa. Solo il CSS del dialogo controlla la trasformazione. Inverti dalla posizione visibile e restituisci subito il focus alla chiusura. In movimento ridotto e colori forzati passa allo stato finale senza replay.
 
+### Scroller
+
+29 dicembre 2026 · Lascia nativi tocco, tastiera e scorrimento. Solo nella fila orizzontale, la rotella verso il basso va a destra e verso l’alto va a sinistra. Lascia scorrere la pagina ai limiti e quando la fila entra per intero. Conserva zoom e gesti orizzontali. Usa il passo di Action Button per le frecce anche in verticale. Un nuovo comando sostituisce la destinazione. Al passaggio a movimento ridotto raggiungi subito l’ultima destinazione senza ripetere il gesto.
+
 ### Separatore
 
 29 dicembre 2026 · La linea resta ferma. Nella guida, NavigationLink gestisce il feedback Ghost e il template di Button gestisce ingresso e apertura del codice. Il cambio di tema e la riduzione del movimento seguono lo Studio senza transizioni aggiuntive.

@@ -31,6 +31,7 @@ import { foglioGuide } from './FoglioPage'
 import { statusDotGuide } from './StatusDotPage'
 import { shakerGuide } from './ShakerPage'
 import { skeletonGuide } from './SkeletonPage'
+import { scrollerGuide } from './ScrollerPage'
 import { separatoreGuide } from './SeparatorePage'
 import { TextInputPage } from './TextInputPage'
 import { NumberInputPage } from './NumberInputPage'
@@ -189,6 +190,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/mostra-altro', title: 'Mostra altro', guide: showMoreGuide },
   { href: '#componenti/misura', title: 'Misura', guide: misuraGuide },
   { href: '#componenti/griglia', title: 'Griglia', guide: grigliaGuide },
+  { href: '#componenti/scroller', title: 'Scroller', guide: scrollerGuide },
   { href: '#componenti/separatore', title: 'Separatore', guide: separatoreGuide },
   { href: '#componenti/foglio', title: 'Foglio', guide: foglioGuide },
   { href: '#componenti/skeleton', title: 'Skeleton', guide: skeletonGuide },

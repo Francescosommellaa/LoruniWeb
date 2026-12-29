@@ -26,7 +26,10 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
-      assert.equal(await links.count(), 182)
+      assert.equal(await links.count(), 189)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/scroller"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/scroller', ...['verticale', 'orizzontale', 'libero',
+          'verticale-pulsanti', 'orizzontale-pulsanti', 'guida'].map(id => '#componenti/scroller/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/mostra-altro"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/mostra-altro', ...['base', 'aperto', 'senza-bordo',
           'guida'].map(id => '#componenti/mostra-altro/' + id)])
