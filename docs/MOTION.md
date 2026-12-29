@@ -82,6 +82,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · Usa il ritmo condiviso di 210 ms con `ease-in-out` per ingresso, uscita e intensità della luce. Il centro segue il puntatore sulla superficie. In uscita conserva l’ultima posizione e sfuma la luce. Testo, icona e comandi restano fermi. La chiusura esclude subito i controlli, dissolve il contenuto e libera lo spazio senza deformarlo. Una riapertura inverte il gesto in corso. In movimento ridotto rimuovi la luce e applica subito la visibilità finale, anche durante il gesto.
 
+### Foglio
+
+29 dicembre 2026 · La superficie scorre dal bordo scelto in 270 ms e rientra in 180 ms, con lo stesso ease-in-out di Sospesa. Solo il CSS del dialogo controlla la trasformazione. Inverti dalla posizione visibile e restituisci subito il focus alla chiusura. In movimento ridotto e colori forzati passa allo stato finale senza replay.
+
 ### Separatore
 
 29 dicembre 2026 · La linea resta ferma. Nella guida, NavigationLink gestisce il feedback Ghost e il template di Button gestisce ingresso e apertura del codice. Il cambio di tema e la riduzione del movimento seguono lo Studio senza transizioni aggiuntive.
