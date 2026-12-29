@@ -10,6 +10,18 @@ const wrong = { href: '/note', children: 'Note', role: 'button' }
 const state = { href: '/note', children: 'Note', loading: true }
 ;<>
   <Button onClick={() => history.back()}>Indietro</Button>
+  <Button rounded prefixIcon={<svg />} suffixIcon={<svg />} loading showLabelWhileLoading>Prova</Button>
+  <Button rounded icon={<svg />} iconPosition="only" aria-label="Prova" />
+  {/* @ts-expect-error a single icon cannot be combined with two slots */}
+  <Button icon={<svg />} prefixIcon={<svg />}>Prova</Button>
+  {/* @ts-expect-error an icon alone has no loading label */}
+  <Button iconPosition="only" aria-label="Prova" icon={<svg />} showLabelWhileLoading />
+  {/* @ts-expect-error decorative icons require text */}
+  <Button suffixIcon={<svg />} />
+  {/* @ts-expect-error Rounded belongs to Button */}
+  <Link href="/note" rounded>Note</Link>
+  {/* @ts-expect-error Button slots do not alter navigation */}
+  <NavigationLink href="/note" prefixIcon={<svg />}>Note</NavigationLink>
   <Link disabled href="/note">Note</Link>
   <NavigationLink disabled href="/note" surface="ghost">Note</NavigationLink>
   {/* @ts-expect-error the disabled state owns the ARIA attribute */}

@@ -44,7 +44,8 @@ async function native(page) {
 try {
   const page = await open(1440)
   const frames = page.locator('.example-frame')
-  assert.equal(await frames.count(), 10)
+  assert.equal(await frames.count(), 8)
+  assert.equal(await frames.locator('button:not(details button):not([data-cursor] button)').count(), 0)
   assert.equal(await frames.locator('summary').evaluateAll(items => items.some(el => el.closest('[data-cursor]'))), false)
   const sample = page.locator('.button-loading-text button').first()
   await sample.hover()
@@ -56,7 +57,7 @@ try {
   assert.match(svg, /width="24" height="24" viewBox="4 4 24 24"/)
   assert.match(svg, /<path id="mark"/)
   for (const frame of await frames.all()) {
-    const buttons = frame.locator('button')
+    const buttons = frame.locator('[data-cursor] button')
     assert.ok(await buttons.evaluateAll(items => items.length && items.every(el => {
       const expected = el.ariaBusy === 'true' ? 'loading' : el.disabled ? 'disabled' : 'hover'
       return getComputedStyle(el).cursor.includes('/cursor-' + expected + '-')
@@ -106,7 +107,7 @@ try {
     await mobile.close()
   }
   assert.deepEqual(errors, [])
-  console.log('Button Cursor PASS · 10 anteprime, Chiaro/Scuro, mouse fermo, fallback e touch emulato')
+  console.log('Button Cursor PASS · 8 anteprime, Chiaro/Scuro, mouse fermo, fallback e touch emulato')
 } finally {
   await browser.close()
   await server?.close()

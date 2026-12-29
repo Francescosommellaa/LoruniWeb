@@ -25,17 +25,17 @@ async function check(width, height) {
   assert.equal(await guide.locator('.button-preview, .button-settings, select, [role=combobox]').count(), 0)
   assert.equal(await guide.getByText(/Configurazione|Ripristina|Anteprima/).count(), 0)
   const examples = guide.locator('.component-example')
-  assert.equal(await examples.count(), 10)
+  assert.equal(await examples.count(), 8)
   assert.deepEqual(await examples.locator('h2').allInnerTexts(), [
-    'Dimensioni', 'Varianti e dimensioni', 'Solo icona', 'Prefix and suffix', 'Rounded',
-    'Loading', 'Disabled', 'Disabled variants', 'Larghezza completa', 'Varianti e stati',
+    'Dimensioni', 'Varianti e dimensioni', 'Solo icona', 'Prefix e Suffix', 'Rounded',
+    'Loading', 'Larghezza completa', 'Varianti e stati',
   ])
   assert.equal(await examples.first().locator('h2').innerText(), 'Dimensioni')
   assert.equal(await guide.locator('.radio-group .loruni-radio input:visible').count(), 2)
   const color = el => getComputedStyle(el).backgroundColor
   const paper = await page.locator('body').evaluate(color)
   const ink = await page.locator('body').evaluate(el => getComputedStyle(el).color)
-  assert.equal(await page.locator('.button-states button').count(), 24)
+  assert.equal(await page.locator('.button-states button').count(), 28)
   assert.equal(await page.getByRole('heading', { name: 'Disponibile e Disabled' }).count(), 0)
   const matrix = page.locator('.button-states')
   const switcher = page.getByRole('radiogroup', { name: 'Fondo di varianti e stati' })
@@ -62,13 +62,13 @@ async function check(width, height) {
       assert.ok(await button.locator('.lucide-check').isVisible())
       assert.match(await result.innerText(), /\b1\b/)
     }
-    assert.equal(await matrix.locator('button:visible').count(), 24)
+    assert.equal(await matrix.locator('button:visible').count(), 28)
     assert.equal(await matrix.locator('button:disabled:visible').count(), 4)
     assert.equal(await matrix.locator('button[data-sample=default]:enabled:visible').count(), 4)
     for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
       const row = matrix.locator('button[data-variant=' + variant + ']')
       assert.deepEqual(await row.evaluateAll(nodes => nodes.map(n => n.dataset.sample)),
-        ['default', 'hover', 'active', 'focus', 'disabled', 'loading'])
+        ['default', 'hover', 'active', 'focus', 'disabled', 'loading', 'confirmed'])
       assert.ok(await row.evaluateAll(nodes => nodes.every(n => n.offsetWidth <= n.parentElement.clientWidth)))
       const disabled = row.and(page.locator(':disabled'))
       assert.equal(await disabled.getAttribute('data-sample'), 'disabled')
@@ -94,7 +94,7 @@ async function check(width, height) {
     assert.ok(await item.evaluate(el => el.open && el.offsetHeight > el.querySelector('summary').offsetHeight))
   }
   const text = await docs.allInnerTexts()
-  for (const prop of ['variant', 'size', 'fullWidth', 'iconPosition', 'disabled', 'loading', 'confirmed', 'aria-label']) {
+  for (const prop of ['variant', 'size', 'fullWidth', 'iconPosition', 'prefixIcon', 'suffixIcon', 'rounded', 'showLabelWhileLoading', 'disabled', 'loading', 'confirmed', 'aria-label']) {
     assert.ok(text.join(' ').includes(prop), prop)
   }
   assert.ok(await layout())
@@ -103,11 +103,9 @@ async function check(width, height) {
     const code = example.locator('pre code[data-language=tsx]')
     assert.ok(await code.isVisible())
     assert.match(await code.innerText(), /<Button\b/)
-    if (['Solo icona', 'Prefix and suffix', 'Rounded', 'Loading'].includes(await example.locator('h2').innerText())) {
-      const css = example.locator('pre code[data-language=css]')
-      assert.ok(await css.isVisible())
-      assert.match(await css.innerText(), /\.[\w-]+[^{}]*\{[^}]+\}/)
-    }
+    assert.equal(await example.locator('pre code[data-language=css]').count(), 0)
+    assert.match(await code.innerText(), /import \{ Button \} from '\.\/components\/Button'/)
+    assert.doesNotMatch(await code.innerText(), /className=|style=|\.css\b/)
     assert.equal(await example.locator('summary').innerText(), 'Mostra codice')
     await example.locator('summary').press('Enter')
     assert.ok(await code.isHidden())

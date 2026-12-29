@@ -1,0 +1,119 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+import { writeFileSync, unlinkSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+
+const require = createRequire(import.meta.url)
+const { chromium } = require(process.argv[2] || 'playwright')
+const server = process.argv[3] ? null : await preview({
+  root: 'studio', preview: { host: '127.0.0.1', port: 4384, strictPort: true }, logLevel: 'error',
+})
+const url = (process.argv[3] || 'http://127.0.0.1:4384/') + '#componenti/button'
+const browser = await chromium.launch({ channel: 'chrome' })
+
+function compile(modules) {
+  const files = []
+  try {
+    for (const code of modules) {
+      const file = 'src/example-' + randomUUID() + '.tsx'
+      writeFileSync(file, code, { flag: 'wx' })
+      files.push(file)
+    }
+    execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '--ignoreConfig', '--noEmit',
+      '--strict', '--skipLibCheck', '--target', 'es2023', '--module', 'esnext', '--moduleResolution',
+      'bundler', '--jsx', 'react-jsx', '--types', 'vite/client', ...files], { stdio: 'inherit' })
+  } finally {
+    for (const file of files) unlinkSync(file)
+  }
+}
+
+async function check(width) {
+  const touch = width < 700
+  const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: touch })
+  page.setDefaultTimeout(5000)
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  // Check exact writes and denial without touching the user's clipboard.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText(text) {
+      if (window.deny) return Promise.reject(new Error('denied'))
+      window.written = text
+      return Promise.resolve()
+    } } })
+  })
+  await page.goto(url)
+  const guide = page.locator('.button-guide')
+  await guide.waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const links = guide.locator('nav a[href^="#componenti/button/"]')
+  assert.equal(await links.count(), 9)
+  const examples = guide.locator('.component-example')
+  const modules = []
+  for (const item of await links.all()) {
+    const href = await item.getAttribute('href')
+    const heading = page.locator('h2[id="' + href.slice(1) + '"]')
+    await item.press('Enter')
+    await page.waitForURL(url.split('#')[0] + href)
+    await heading.and(page.locator(':focus')).waitFor()
+    assert.ok(await heading.evaluate(h => h.getBoundingClientRect().top >= 0 && h.getBoundingClientRect().bottom < innerHeight))
+  }
+  await page.goBack()
+  await page.waitForURL(url + '/stati')
+  await page.reload()
+  await guide.locator('h2:focus').waitFor()
+  assert.equal(await guide.locator('h2:focus').innerText(), 'Varianti e stati')
+  for (const label of ['Chiaro', 'Scuro']) {
+    await page.getByRole('radio', { name: label }).check()
+    for (const variant of ['primary', 'secondary', 'outline', 'ghost']) {
+      const button = guide.locator('.button-states [data-variant=' + variant + '][data-sample=confirmed]')
+      await button.scrollIntoViewIfNeeded()
+      const box = await button.boundingBox()
+      if (touch) await button.tap()
+      else await button.press('Enter')
+      assert.ok(await button.locator('.lucide-check').isVisible())
+      assert.equal(await button.getAttribute('aria-disabled'), 'true')
+      const count = await guide.locator('.button-states output').innerText()
+      await button.evaluate(el => el.click())
+      assert.equal(await guide.locator('.button-states output').innerText(), count)
+      assert.deepEqual(await button.boundingBox(), box)
+      await button.locator('.lucide-check').waitFor({ state: 'detached', timeout: 1600 })
+      assert.ok(await button.isEnabled())
+      if (!touch) assert.ok(await button.evaluate(el => el === document.activeElement))
+    }
+  }
+  for (const variant of ['Primary', 'Secondary', 'Outline', 'Ghost']) {
+    const label = guide.locator('.button-types').getByText(variant, { exact: true })
+    assert.ok(await label.first().isVisible())
+  }
+  for (const example of await examples.all()) {
+    await example.locator('summary').click()
+    const code = await example.locator('pre code').innerText()
+    assert.match(code, /export (default )?function /)
+    await page.evaluate(() => { window.written = null })
+    const copy = example.locator('details button')
+    await copy.click()
+    await copy.locator('.lucide-check').waitFor()
+    assert.equal(await page.evaluate(() => window.written), code)
+    modules.push(code)
+  }
+  assert.equal(modules.length, 8)
+  if (!touch) compile(modules)
+  await page.evaluate(() => { window.deny = true })
+  const copy = examples.first().locator('details button')
+  await copy.click()
+  await examples.first().getByText(/copia manualmente/i).waitFor()
+  assert.equal(await copy.locator('.lucide-check').count(), 0)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  assert.deepEqual(errors, [])
+  await page.close()
+  console.log(width, 'PASS · ancore, cronologia, Confirmed, varianti, copia e rifiuto')
+}
+
+try {
+  for (const width of [1440, 390, 320]) await check(width)
+} finally {
+  await browser.close()
+  await server?.close()
+}

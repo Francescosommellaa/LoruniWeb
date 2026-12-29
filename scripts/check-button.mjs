@@ -35,7 +35,7 @@ try {
     const count = page.locator('.button-types output')
     const layout = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
     assert.ok(await layout())
-    assert.equal(await page.locator('.button-states button').count(), 24)
+    assert.equal(await page.locator('.button-states button').count(), 28)
     assert.deepEqual(await page.locator('.button-states h3').allTextContents(), ['Primary', 'Secondary', 'Outline', 'Ghost'])
     assert.doesNotMatch(await page.locator('article').innerText(), /danger/i)
     assert.equal(await button.evaluate(el => el.type), 'button')
@@ -129,11 +129,14 @@ try {
         parseFloat(getComputedStyle(n).borderRadius) >= n.offsetHeight / 2))
     }
     const unavailable = page.locator('.button-disabled-sizes button')
-    const disabledVariants = page.locator('.button-disabled-variants button')
+    const disabledVariants = page.locator('.button-states [data-sample=disabled]')
     assert.deepEqual(await unavailable.evaluateAll(sampleSizes), sizes)
     assert.deepEqual(await disabledVariants.evaluateAll(nodes => nodes.map(n => n.dataset.variant)),
       ['primary', 'secondary', 'outline', 'ghost'])
-    assert.deepEqual(await disabledVariants.allInnerTexts(), ['Primary', 'Secondary', 'Outline', 'Ghost'])
+    assert.deepEqual(await disabledVariants.evaluateAll(items => items.map(b => {
+      const heading = b.closest('section').querySelector('h3')
+      return heading.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && heading.innerText
+    })), ['Primary', 'Secondary', 'Outline', 'Ghost'])
     for (const control of [...await unavailable.all(), ...await disabledVariants.all()]) {
       assert.ok(await control.isVisible())
       assert.ok(await control.evaluate(n => {
