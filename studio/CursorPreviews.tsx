@@ -61,7 +61,7 @@ export function CursorPreviews() {
         </div>
       </Example>
       <Example kind="disabled" label="Non disponibile" description="La barra indica che il comando è bloccato.">
-        <Button type="button" size="large" disabled>Esaurito</Button>
+        <Button type="button" variant="primary" size="large" disabled>Esaurito</Button>
       </Example>
     </Cursor>
   </section>

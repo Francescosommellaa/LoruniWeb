@@ -302,7 +302,7 @@ function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
       'aria-label': label, 'aria-controls': controls, 'aria-expanded': expanded,
       'aria-disabled': props['aria-disabled'], 'aria-describedby': props['aria-describedby'],
       size: size ?? (top ? 'large' : 'medium'),
-      variant: variant ?? (top?.background === 'dark' ? 'secondary' : 'primary'),
+      variant: variant ?? (top?.background === 'light' ? 'primary' : undefined),
       ref, rounded, disabled, loading, confirmed, onClick: activate,
     }} feedback={icon => <Feedback icon={icon} />} />
     {action === 'copy' && !notify && <span role="status" className={result === 'manual' ? undefined : 'action-status'}>

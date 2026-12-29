@@ -88,7 +88,7 @@
   inset: 0 auto auto 0;
   width: var(--griglia-stroke);
   height: var(--griglia-stroke);
-  color: var(--griglia-accent);
+  color: var(--griglia-ink);
 }
 .griglia-croci span:nth-child(even) { left: auto; right: 0; --x: var(--griglia-stroke); --dx: var(--arm); }
 .griglia-croci span:nth-child(n + 3) { top: auto; bottom: 0; --y: var(--griglia-stroke); --dy: var(--arm); }
@@ -136,6 +136,6 @@
   }
 }
 @media (forced-colors: active) {
-  .loruni-griglia { --griglia-line: CanvasText; --griglia-paper: Canvas; --griglia-accent: CanvasText; }
+  .loruni-griglia { --griglia-line: CanvasText; --griglia-paper: Canvas; --griglia-ink: CanvasText; --griglia-accent: CanvasText; }
   .griglia-linee, .griglia-croci { forced-color-adjust: none; }
 }

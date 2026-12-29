@@ -36,7 +36,7 @@ export function ButtonBody({ input, feedback }: {
 }) {
   checkControl('Button', input)
   const {
-    variant = 'primary', size = 'medium', fullWidth, loading, disabled: ownDisabled, confirmed,
+    variant = 'secondary', size = 'medium', fullWidth, loading, disabled: ownDisabled, confirmed,
     icon, iconPosition = 'start', prefixIcon, suffixIcon, rounded, showLabelWhileLoading,
     children, className, type = 'button',
     onClick, onPointerDown, onPointerUp, onPointerCancel, onKeyDown, 'aria-disabled': unavailable, ...props

@@ -58,7 +58,7 @@ export function Colors() {
     <>
       <Swatches title="Marchio" prefix="colori-semantici-brand" />
       <p>Usa Neutral per la base della pagina ed Earth 500 come supporto. Riserva Vermilion 500 agli accenti che servono davvero. Mantienili entro circa il 10% della pagina.</p>
-      <p>Per le azioni su fondo chiaro usa la tonalità più scura di Action Primary.</p>
+      <p>Se più comandi sono visibili insieme, parti da Secondary. Usa Primary per quello che deve emergere. Considera anche i gradienti e il tono caldo di Earth 200, usato da Action Primary.</p>
       <Swatches title="Interfaccia" prefix="colori-semantici-ui" />
       <h2>Stati</h2>
       <p>Abbina testo e fondo dello stesso stato. Rendi il significato esplicito anche a chi non distingue i colori.</p>

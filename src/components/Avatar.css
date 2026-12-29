@@ -8,13 +8,13 @@
   height: var(--dimensions-control-height-default);
   border-radius: var(--dimensions-radius-full);
   overflow: hidden;
-  color: var(--colori-base-earth-800);
-  background: var(--colori-base-vermilion-100);
+  color: var(--colori-semantici-ui-text-primary);
+  background: var(--colori-semantici-ui-surface-subtle);
   font: var(--font-ui-label-m);
 }
 [data-surface="dark"] .loruni-avatar {
-  color: var(--colori-base-vermilion-100);
-  background: var(--colori-base-earth-800);
+  color: var(--colori-semantici-ui-text-inverse);
+  background: var(--colori-base-neutral-800);
 }
 .loruni-avatar > img {
   position: absolute;

@@ -20,6 +20,10 @@ Il nome della famiglia cromatica è **Vermilion**. Mantieni questo nome anche ne
 
 29 dicembre 2026 · Gerarchia confermata dal titolare. Neutral governa testo, superfici e componenti ordinari. Earth 500 è il colore di supporto. Riserva Vermilion 500 e le sue tonalità agli accenti necessari. Valuta il peso complessivo sulla pagina, con circa il 10% come limite indicativo. Anche una pagina senza Vermilion è coerente. Scegli i colori semantici per comunicare gli stati e preserva i segnali di focus e interazione approvati.
 
+29 dicembre 2026 · Componi la pagina prima di decidere gli accenti. Una fila di azioni equivalenti, più selezioni o indicatori in attesa devono poter convivere senza contendersi l’attenzione. Valuta insieme anche Earth 200 (Action Primary), le tinte e i gradienti che visivamente richiamano Vermilion. Una piccola area colorata può bastare a confondere la gerarchia se si ripete in molti punti. Usa Neutral per le iniziali, i segni delle griglie e i bordi delle scelte selezionate a riposo.
+
+Verifica la Panoramica e la [pagina composta](scripts/page-colors.tsx) con `node scripts/check-page-colors.mjs <percorso-playwright>` dopo la build dello Studio. Su queste due pagine prive di fotografie confronta lo spazio occupato dai toni caldi e i ruoli dei singoli elementi, in chiaro e scuro. Il conteggio dei pixel è un riscontro per queste scene.
+
 La fonte è [design-tokens.tokens.json](design/design-tokens.tokens.json). Il CSS generato è caricato anche senza JavaScript. I percorsi diventano nomi CSS in minuscolo con trattini. Le variabili semantiche puntano alle primitive con `var()`. L’azione Danger è esclusa, i colori di stato rimangono disponibili.
 
 ```css
@@ -119,7 +123,7 @@ L’etichetta iniziale «Errore» può indicare la sezione o essere omessa quand
 
 ## Banner · Immersiva
 
-29 dicembre 2026 · Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Linear 2, testo inverso e Radius Card. Mantieni la zona delle azioni sul fondo scuro ad alto contrasto. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta i comandi su una riga propria quando manca spazio.
+29 dicembre 2026 · Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Linear 2 attenuato con Brand Dominant, testo inverso e Radius Card. Mantieni la zona delle azioni sul fondo scuro ad alto contrasto. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta i comandi su una riga propria quando manca spazio.
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
@@ -135,7 +139,7 @@ Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le cop
 
 ## Avatar
 
-29 dicembre 2026 · [Avatar](src/components/Avatar.tsx) identifica chi firma una recensione. Il cerchio usa Control Height Default (40 px), Radius Full e Label M. Per le iniziali usa Earth 800 su Vermilion 100 e inverti i colori sul fondo scuro. Ritaglia la foto al centro senza deformarla. Mantieni le iniziali del primo e dell’ultimo nome durante l’attesa e in caso di errore. Accanto al nome visibile usa `decorative`. Da solo, l’avatar ha il nome della persona. Nessuna azione sul cerchio.
+29 dicembre 2026 · [Avatar](src/components/Avatar.tsx) identifica chi firma una recensione. Il cerchio usa Control Height Default (40 px), Radius Full e Label M. Per le iniziali usa Neutral 950 su Neutral 200 in chiaro e Neutral 50 su Neutral 800 in scuro. Ritaglia la foto al centro senza deformarla. Mantieni le iniziali del primo e dell’ultimo nome durante l’attesa e in caso di errore. Accanto al nome visibile usa `decorative`. Da solo, l’avatar ha il nome della persona. Nessuna azione sul cerchio.
 
 ## Video
 
@@ -199,7 +203,7 @@ La traccia ha estremità Full e spessori Small, Medium e Large di Spacing 4, 8 e
 
 ## Misura
 
-29 dicembre 2026 · [Misura](src/components/Misura.tsx) rappresenta una percentuale su un cerchio di 20, 32, 64 o 128 px. Da 32 px `showValue` mostra il numero intero senza unità. Associa il nome visibile con `aria-labelledby`. Il valore accessibile conserva i decimali. Con `indeterminate` ometti il valore e affianca un messaggio di attesa.
+29 dicembre 2026 · [Misura](src/components/Misura.tsx) rappresenta una percentuale su un cerchio di 20, 32, 64 o 128 px. Da 32 px `showValue` mostra il numero intero senza unità. Associa il nome visibile con `aria-labelledby`. Il valore accessibile conserva i decimali. Con `indeterminate` ometti il valore, mantieni il tono neutro del testo salvo un colore esplicito e affianca un messaggio di attesa.
 
 Con `arc="primary"` lo spazio fra i tratti si ricava dalla parte residua. Con `arc="equal"` si divide fra le due parti. A 0 e 100 resta un solo anello chiuso. La scala di esempio usa Error sotto 33, Warning da 33 e Success da 66. Scegli `color` e `secondaryColor` in funzione del dato e della superficie. Spiega gli stati anche a parole. Vedi [demo e verifica](docs/STUDIO.md#misura).
 
@@ -288,6 +292,8 @@ La [scheda tecnica di NavigationLink](docs/NAVIGATION-LINK.md) descrive taglie, 
 Vedi [Movimento](docs/MOTION.md#scorrimento-della-home-e-dello-studio) e la sezione Studio `#componenti/action-button/back-to-top`. Il vecchio indirizzo apre la stessa sezione. Dopo le due build esegui `node scripts/check-back-to-top.mjs <percorso-playwright>` e `node scripts/check-page-scroll.mjs <percorso-playwright>`.
 
 ## Button
+
+29 dicembre 2026 · Su conferma del titolare, Button, ActionButton e SplitButton usano `secondary` quando ometti la variante. Scegli `variant="primary"` esplicitamente per l’azione principale della pagina o del dialogo aperto. Per più azioni secondarie usa anche Outline e Ghost. Mantieni le palette delle varianti, i preset su fondo dedicato e gli esempi di confronto esplicito.
 
 29 dicembre 2026 · Nello Studio mostra le tre taglie in Dimensioni e un solo pulsante medio per ciascuno dei quattro tipi in Varianti. In entrambi i gruppi ometti le didascalie e distingui le azioni con nomi accessibili. In Varianti usa solo il testo, senza freccia anche nel codice copiabile. Mantieni la spunta temporanea dopo la conferma. In Disabilitato mostra i quattro tipi in misura media, senza icone o didascalie e con nomi accessibili. In Caricamento usa solo Primary nelle tre taglie, con testo e con sola icona. Mostra prefisso e suffisso separatamente in ogni taglia. La pagina termina con Buone pratiche senza ripetere la matrice degli stati o il confronto tra controlli.
 

@@ -25,7 +25,7 @@ export const badgeGuide: ComponentGuide = {
   examples: [
     {
       id: 'varianti', title: 'Varianti',
-      description: 'Usa il neutro per una categoria e Vermilion per una novità. Gli altri colori indicano uno stato.',
+      description: 'Usa il neutro per le categorie. Dai risalto a una novità solo se deve emergere nella pagina. Gli altri colori indicano uno stato.',
       ...sample(Varianti, varianti),
     },
     {
@@ -56,7 +56,7 @@ export const badgeGuide: ComponentGuide = {
   ],
   practices: [
     { label: 'Testo', text: 'Scrivi una o due parole accanto alla voce che descrivono. Lo stato deve essere chiaro anche senza colore.' },
-    { label: 'Colore', text: <>Usa <code>neutral</code> o <code>accent</code> per le categorie. Per gli stati scegli <code>info</code>, <code>success</code>, <code>warning</code> o <code>error</code> con <code>variant</code>. Riserva <code>solid</code> al dettaglio più importante.</> },
+    { label: 'Colore', text: <>Usa <code>neutral</code> per le categorie. Riserva <code>accent</code> a un dettaglio che merita attenzione. Per gli stati scegli <code>info</code>, <code>success</code>, <code>warning</code> o <code>error</code> con <code>variant</code>. Riserva <code>solid</code> al dettaglio più importante.</> },
     { label: 'Misura', text: <>Adatta <code>size</code> al testo vicino. Le taglie sono <code>small</code>, <code>medium</code> e <code>large</code>.</> },
     { label: 'Icona', text: <>Con <code>icon</code> aggiungi un simbolo decorativo. Se è rotondo, attiva <code>circularIcon</code>.</> },
     { label: 'Interazione', text: 'Badge informa. Affida il percorso a NavigationLink, un comando a Button e una scelta tra più criteri a Filtri.' },

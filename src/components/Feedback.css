@@ -74,9 +74,9 @@
   .feedback-ratings input:enabled:not(:checked):hover { background: var(--material-stroke); }
 }
 .feedback-ratings input:checked {
-  background: var(--colori-semantici-ui-action-primary);
+  background: var(--material-ink);
 }
-.feedback-ratings input:checked + span { color: var(--colori-semantici-ui-text-inverse); }
+.feedback-ratings input:checked + span { color: var(--material-fill); }
 .feedback-question:has(.feedback-ratings input:disabled) { color: var(--disabled-label); }
 .feedback-ratings label:has(input:disabled) { cursor: not-allowed; }
 .feedback-ratings input:disabled + span { animation: none; transition: none; }

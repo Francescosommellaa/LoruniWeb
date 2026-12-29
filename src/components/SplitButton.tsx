@@ -17,7 +17,7 @@ export type SplitButtonProps = {
 
 export function SplitButton({
   label, onSelect, items, menuButtonLabel, menuAlignment = 'bottom-start',
-  size = 'medium', variant = 'primary', disabled, icon, iconOnly,
+  size = 'medium', variant = 'secondary', disabled, icon, iconOnly,
 }: SplitButtonProps) {
   const anchor = useRef<HTMLDivElement>(null)
   const commands = [{ label, onSelect }, ...items]

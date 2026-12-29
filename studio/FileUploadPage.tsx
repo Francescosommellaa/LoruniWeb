@@ -29,7 +29,7 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
         description="Fino a 2 immagini. JPEG, PNG o WebP da 10 MB al massimo ciascuna." />
       <div className="select-actions">
         <Button size="small" type="submit">Controlla</Button>
-        <Button size="small" variant="secondary" type="reset">Ripristina</Button>
+        <Button size="small" variant="outline" type="reset">Ripristina</Button>
       </div>
     </form>
     <FileUpload label="Non disponibile" surface={surface} profile="images" multiple disabled size="default" />

@@ -44,7 +44,7 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
       </RadioGroup>
       <div className="select-actions">
         <Button type="submit" size="small" confirmed={confirmed}>Verifica</Button>
-        <Button type="reset" variant="secondary" size="small">Ripristina</Button>
+        <Button type="reset" variant="outline" size="small">Ripristina</Button>
       </div>
     </form>
     <RadioGroup surface={surface} label="Guarnizione" size="large" disabled defaultValue="lime">

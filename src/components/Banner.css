@@ -12,7 +12,7 @@
   --banner-title: var(--font-ui-heading-m);
   --banner-body: var(--font-ui-body-m);
   --banner-shade: var(--colori-semantici-brand-dominant);
-  --banner-veil: color-mix(in srgb, var(--banner-shade), transparent);
+  --banner-veil: color-mix(in srgb, var(--banner-shade) 80%, transparent);
   --nebbia-surface: dark;
   display: flex;
   align-items: center;
@@ -21,7 +21,7 @@
   padding: var(--banner-padding);
   border-radius: var(--radius-card);
   color: var(--colori-semantici-ui-text-inverse);
-  background: linear-gradient(to right, color-mix(in srgb, var(--banner-veil), transparent), var(--banner-veil)),
+  background: linear-gradient(to right, color-mix(in srgb, var(--banner-shade) 62%, transparent), var(--banner-veil)),
     var(--gradient-gradients-linear-2) var(--banner-shade);
   position: relative;
   isolation: isolate;

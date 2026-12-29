@@ -32,7 +32,6 @@
   min-width: 0;
   padding-inline: var(--dimensions-spacing-12);
 }
-.filter-chip > .loruni-button:first-child .button-glyph { color: var(--colori-semantici-ui-action-primary); }
 
 .filter-menu {
   --gap: var(--dimensions-spacing-8);

@@ -6,7 +6,7 @@ export function Esempio() {
   return (
     <NavigationLink className="index-entry" href="#carta">
       Carta
-      <Badge size="small" variant="accent">Novità</Badge>
+      <Badge size="small">Novità</Badge>
       <ArrowRight size="var(--dimensions-icon-s)" aria-hidden="true" />
     </NavigationLink>
   )

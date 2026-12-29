@@ -58,4 +58,4 @@
 .component-guide dd, .component-guide ul { margin: 0; color: var(--secondary); }
 .component-guide ul { padding-inline-start: var(--dimensions-spacing-20); }
 .component-guide li + li { margin-top: var(--dimensions-spacing-8); }
-.component-guide li::marker { color: var(--action); }
+.component-guide li::marker { color: var(--secondary); }

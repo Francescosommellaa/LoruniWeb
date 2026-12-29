@@ -8,7 +8,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   return (
     <Fieldset legend="Carta dei cocktail" surface={surface}
       description="Scegli quali dettagli mostrare sotto il nome di ogni cocktail."
-      actions={<Button confirmed={salvato} onClick={() => salva(true)}>Salva</Button>}>
+      actions={<Button variant="primary" confirmed={salvato} onClick={() => salva(true)}>Salva</Button>}>
       <Checkbox label="Ingredienti" name="ingredienti" surface={surface} defaultChecked
         onCheckedChange={() => salva(false)} />
       <Checkbox label="Note di degustazione" name="note" surface={surface}

@@ -51,7 +51,7 @@ function Examples({ surface }: { surface: 'light' | 'dark' }) {
       <RangeSlider label="Volume" surface={surface} name="volume" defaultValue={[20, 60]} formatValue={percent} disabled />
       <div className="select-actions">
         <Button type="submit" size="small" confirmed={!!result}>Verifica</Button>
-        <Button type="reset" variant="secondary" size="small">Ripristina</Button>
+        <Button type="reset" variant="outline" size="small">Ripristina</Button>
       </div>
       <output className="sr-only">{result}</output>
     </form>

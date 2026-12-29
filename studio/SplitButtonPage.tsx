@@ -42,7 +42,7 @@ export const splitButtonGuide: ComponentGuide = {
     },
   ],
   practices: [
-    { label: 'Scelta', text: 'Usa Button per una sola azione e Split Button per aggiungere da una a quattro alternative correlate. Tieni separate le azioni distruttive.' },
+    { label: 'Scelta', text: 'Usa Button per una sola azione e Split Button per aggiungere da una a quattro alternative correlate. La variante predefinita è Secondary. Tieni separate le azioni distruttive.' },
     { label: 'Azione principale', text: <>Definisci <code>label</code> e <code>onSelect</code> una volta sola. Inserisci in <code>items</code> solo le alternative. La scelta lascia invariato il comando principale.</> },
     { label: 'Posizione', text: <>Il menu parte dal bordo sinistro. Vicino al margine destro usa <code>menuAlignment="bottom-end"</code>.</> },
     { label: 'Nomi accessibili', text: <>Con <code>iconOnly</code> il nome del pulsante resta <code>label</code>. Per la freccia indica quali opzioni apre in <code>menuButtonLabel</code>.</> },
