@@ -96,6 +96,8 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### NavigationLink
 
+29 dicembre 2026 · Sui percorsi Ghost aggancia al primo fotogramma dell’Onda le transizioni di fondo, fronte e freccia ancora in attesa. Il browser può altrimenti rimandare l’avvio al fotogramma successivo, specie a freddo. `button-liquid.ts` usa il tempo del documento al `transitionrun` del fronte solo durante il passaggio. CSS mantiene durata, ritardo, curva e inversione. Non riavviare transizioni già partite o in pausa. L’ingresso della scheda rimane indipendente.
+
 28 dicembre 2026. Per tornare all’indice o al sito usa la superficie Ghost con onda e freccia verso sinistra. Precedente e Successivo nelle schede usano lo stesso Ghost di Componenti. L’onda copre anche l’etichetta di direzione. La freccia si muove una sola volta verso l’esterno, a sinistra per Precedente e a destra per Successivo. Nelle altre righe di navigazione il fondo sfuma e la freccia accompagna la direzione. La barra mantiene il suo indicatore mobile e i menu distinguono la posizione corrente. Nessuna traccia di visita. Solo «Scorri» e «Scegli il tuo gusto» mantengono Scia sul testo con lo stesso gesto e la stessa linea a riposo della landing (deroga del titolare del 28 dicembre 2026). Lascia il testo fermo, consenti l’inversione del gesto e arresta le transizioni con movimento ridotto.
 
 ### Button nello Studio
