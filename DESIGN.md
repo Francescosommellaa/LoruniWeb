@@ -98,6 +98,8 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 Su indicazione del titolare, lato e allineamento sono automatici. Prova prima sopra, poi sotto e ai lati. Mantieni liberi gli altri pulsanti e orienta la punta verso il comando. Se tutti i lati sono occupati, cerca spazio sopra il gruppo. Al limite superiore dello schermo, se manca anche quello spazio, cerca sotto il gruppo. Ricalcola la posizione durante lo scorrimento e al ridimensionamento.
 
+Nello Studio i comandi con sola icona mostrano il proprio nome con Tooltip. Lo stesso componente sostituisce i suggerimenti nativi di tema, Feedback, Breadcrumbs e punti di stato isolati. Conserva il nome accessibile anche a suggerimento chiuso. Se la pagina fornisce già una descrizione esplicita, mostra solo quella. I comandi Disabled restano senza risposta al passaggio e al tocco.
+
 ## Toast
 
 29 dicembre 2026 · [Toast](src/components/Toast.tsx) conferma un esito senza interrompere la pagina. Segui gli [usi di Geist](https://vercel.com/geist/toast) con il materiale Fluttuante Menu di Loruni, testo Body M e un solo messaggio in basso a destra. Su schermi stretti lascia andare a capo testo e azione. Conferma, avviso ed errore abbinano il testo a un segno distinto nei colori semantici di stato. Usa Link per un riferimento, Button per un’azione facoltativa e Action Button per chiudere. Mantieni nella pagina le istruzioni indispensabili.
@@ -125,6 +127,10 @@ Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per
 ## Foglio
 
 29 dicembre 2026 · Per mantenere un riferimento visibile accanto alla pagina, usa Foglio con un titolo e un pulsante di apertura. Materiale Modal con Spacing 12 dal bordo, a destra per impostazione iniziale. La variante `edge` aderisce al bordo con angoli retti. Il clic esterno mantiene aperto il foglio. Chiudi con Action Button o Esc e torna al comando iniziale. Sotto 48 rem il dialogo diventa modale per evitare il focus dietro la superficie. Per i contenuti nel flusso preferisci Collapse. Escludi conferme distruttive.
+
+## Scroller
+
+29 dicembre 2026 · Usa [Scroller](src/components/Scroller.tsx) per elementi dello stesso livello. Indica il contenuto con `aria-label`. Scegli `direction="horizontal"` per una fila, `vertical` per una colonna o `free` per contenuti estesi su entrambi gli assi. Limita l’altezza con `maxHeight`. Le sfumature segnalano solo i lati con altro contenuto. Su un asse solo, `buttons` affianca due Action Button Outline alla lista. Ogni passo raggiunge l’inizio di un figlio diretto o il limite disponibile.
 
 ## Separatore
 

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { Shaker } from './Shaker'
+import { ControlHint } from './ControlHint'
 import { ControlSurface, type ControlContent, type ControlSize, type ControlVariant } from './ControlSurface'
 import { checkControl, type CommandProps } from './control-contract'
 
@@ -79,7 +80,7 @@ export function ButtonBody({ input, feedback }: {
   const shaker = loading ? <Shaker decorative className="button-shaker" size={size} /> : undefined
   const withLabel = loading && showLabelWhileLoading
   const status = showCheck ? <Check aria-hidden="true" /> : showLabelWhileLoading ? undefined : shaker
-  return (
+  const button = (
     <button
       title={only ? props['aria-label'] : undefined}
       {...props}
@@ -146,4 +147,5 @@ export function ButtonBody({ input, feedback }: {
       {feedback ? feedback(status) : status}
     </button>
   )
+  return only ? <ControlHint>{button}</ControlHint> : button
 }

@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
 import { ArrowUp, ChevronLeft, ChevronRight, Copy, Minus, Plus } from 'lucide-react'
 import { ButtonBody, type ButtonProps } from './Button'
+import { ControlHint } from './ControlHint'
 import { scrollToStep } from './action-scroll'
 import { useChevron } from './use-chevron'
 import { useNumberStep } from './use-number-step'
@@ -118,8 +119,8 @@ function StepAction(props: StepProps) {
   }
   const Icon = up ? Plus : Minus
   const icon = <span ref={indicator} className="elastic-indicator" aria-hidden="true"><Icon /></span>
-  if (props.embedded) return <button type="button" {...control}
-    onMouseDown={event => event.preventDefault()}>{icon}</button>
+  if (props.embedded) return <ControlHint><button type="button" {...control}
+    onMouseDown={event => event.preventDefault()}>{icon}</button></ControlHint>
   return <ButtonBody input={{
     ...control, icon, iconPosition: 'only', size: props.size, variant: props.variant,
     rounded: props.rounded, loading: props.loading, 'aria-disabled': props['aria-disabled'],
@@ -142,8 +143,8 @@ function PasswordAction(props: PasswordProps) {
     <circle cx="12" cy="12" r="3" />
     <g className="eye-lashes"><path d="M5 12.4 3.3 14.6M9.5 13.9 9 17M14.5 13.9 15 17M19 12.4 20.7 14.6" /></g>
   </svg>
-  if (props.embedded) return <button type="button" {...control}
-    onMouseDown={event => event.preventDefault()}>{icon}</button>
+  if (props.embedded) return <ControlHint><button type="button" {...control}
+    onMouseDown={event => event.preventDefault()}>{icon}</button></ControlHint>
   return <ButtonBody input={{
     ...control, icon, iconPosition: 'only', size: props.size, variant: props.variant,
     rounded: props.rounded, loading: props.loading, 'aria-disabled': props['aria-disabled'],
@@ -163,8 +164,8 @@ function CrossAction(props: CrossProps) {
     <path d="M18 6 6 18" />
     {action === 'remove' && !props.embedded && <circle cx="12" cy="12" r="10" pathLength="1" />}
   </svg>
-  if (props.embedded) return <button type="button" ref={ref} className={className + ' ' + props.className}
-    disabled={disabled} aria-label={label} onMouseDown={event => event.preventDefault()} onClick={onClick}>{icon}</button>
+  if (props.embedded) return <ControlHint><button type="button" ref={ref} className={className + ' ' + props.className}
+    disabled={disabled} aria-label={label} onMouseDown={event => event.preventDefault()} onClick={onClick}>{icon}</button></ControlHint>
   return <ButtonBody input={{
     ref, disabled, className, onClick, 'aria-label': label, icon, iconPosition: 'only',
     size: props.size, variant: props.variant, rounded: props.rounded, loading: props.loading,
@@ -193,8 +194,8 @@ function ChevronAction(props: ChevronProps) {
   }
   const icon = <Chevron direction={direction} />
   // The text field owns focus, colour and hit area, including its compact size.
-  if (props.embedded) return <button type="button" {...control} tabIndex={-1}
-    onMouseDown={event => event.preventDefault()}>{icon}</button>
+  if (props.embedded) return <ControlHint><button type="button" {...control} tabIndex={-1}
+    onMouseDown={event => event.preventDefault()}>{icon}</button></ControlHint>
   return <ButtonBody input={{
     ...control, icon, iconPosition: 'only', size: props.size, variant: props.variant,
     rounded: props.rounded, loading: props.loading, 'aria-disabled': props['aria-disabled'],
@@ -212,21 +213,21 @@ function EmbeddedAction(props: Embedded) {
     'aria-label': props['aria-label'],
     'aria-controls': action === 'dialog' && !props.expanded ? undefined : props['aria-controls'],
   }
-  if (action === 'dialog') return <button type="button" {...control}
+  if (action === 'dialog') return <ControlHint><button type="button" {...control}
     aria-haspopup="dialog" aria-expanded={props.expanded} aria-keyshortcuts={props.shortcut?.keys}
     onMouseDown={props.keepFieldFocus ? event => event.preventDefault() : undefined}
     onClick={() => props.onExpandedChange(!props.expanded)}>
     {props.icon}
     {props.shortcut && <><span>{props['aria-label']}</span><kbd>{props.shortcut.hint}</kbd></>}
-  </button>
-  if (action === 'dots') return <button type="button" {...control} aria-expanded={props.expanded}
+  </button></ControlHint>
+  if (action === 'dots') return <ControlHint><button type="button" {...control} aria-expanded={props.expanded}
     onKeyDown={props.onKeyDown} onClick={() => props.onExpandedChange(!props.expanded)}>
     <span className="button-glyph" aria-hidden="true"><Glyph action="dots" /></span>
-  </button>
+  </button></ControlHint>
   const Icon = action === 'left' ? ChevronLeft : ChevronRight
-  return <button type="button" {...control} onClick={() => props.onStep(action === 'left' ? -1 : 1)}>
+  return <ControlHint><button type="button" {...control} onClick={() => props.onStep(action === 'left' ? -1 : 1)}>
     <Icon aria-hidden="true" />
-  </button>
+  </button></ControlHint>
 }
 
 function DotsMenu({ action, items, ...common }: Extract<Action & Surface, { action: 'dots' }>) {

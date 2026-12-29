@@ -58,7 +58,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 36 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Separatore, Foglio, Skeleton, Shaker, Status Dot, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato Tooltip tra Banner e Collapse e Action Button al posto di BackToTop. L’indice raccoglie 37 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button, Split Button e Switch. Campi di input inizia con Text Input e termina con File Upload, Feedback e Fieldset. Elementi visivi ed effetti raccoglie Toast, Banner, Tooltip, Collapse, Mostra altro, Misura, Griglia, Scroller, Separatore, Foglio, Skeleton, Shaker, Status Dot, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Cerca, Calendario, Orologio, Comando personalizzato, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -94,6 +94,10 @@ Dopo la build esegui `node scripts/check-toast.mjs <percorso-playwright>`. Contr
 
 Dopo la build esegui `node scripts/check-tooltip.mjs <percorso-playwright>` e `node scripts/check-tooltip-space.mjs <percorso-playwright>` sui due temi a 1440, 768, 390 e 320 px. Passa dal controllo al testo, premi Esc e verifica il focus. Su touch il primo tocco attiva anche il comando. Tocca di nuovo o all’esterno per chiudere. La seconda prova verifica anche il ripiego sopra un gruppo di pulsanti.
 
+Lo Studio attiva [ControlHint](../src/components/ControlHint.tsx) nei componenti condivisi. Il suggerimento usa il nome del comando o il testo del precedente `title`. Anche Cerca lo mostra quando resta visibile la sola icona. I comandi Disabled restano inattivi. La landing conserva i propri attributi nativi.
+
+Esegui `node scripts/check-studio-tooltips.mjs <percorso-playwright>` alle stesse larghezze e nei due temi. Controlla il passaggio da Mostra password a Nascondi password, i quattro comandi Disabled di Action Button e il ritorno del focus alla chiusura di Cerca. Verifica anche i sei punti isolati in Status Dot, ciascuno con il nome del proprio stato e senza `title`.
+
 ## Collapse
 
 Apri `#componenti/collapse` tra Tooltip e Misura. [CollapsePage](../studio/CollapsePage.tsx) segue il template di Button. I sei esempi in `studio/collapse/` forniscono la demo e il modulo TSX a Code. La ricerca comprende la pagina, i sei esempi e Buone pratiche.
@@ -127,6 +131,10 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 ## Foglio
 
 29 dicembre 2026 · Apri `#componenti/foglio` dopo Separatore. Cerca include cinque destinazioni per Foglio, una per la pagina e quattro per dettaglio, filtri, nota e guida. In [Geist Sheet](https://vercel.com/geist/sheet) anche il bordo alto è disponibile. Qui coprirebbe la testata senza un caso distinto. Usa destra per il dettaglio, sinistra per affinare l’elenco, basso a filo per una nota breve. Nessuna voce dimostrativa descrive un’offerta commerciale. Esegui `node scripts/check-foglio.mjs <percorso-playwright>` a 1440, 768, 390 e 320 px nei due temi. Controlla il contenuto dell’output dei cocktail, la X, Esc, il ritorno del focus, la riduzione del movimento e il codice copiabile.
+
+## Scroller
+
+29 dicembre 2026 · [Scroller](../studio/ScrollerPage.tsx) segue il template Button tra Griglia e Separatore. Le cinque demo ricevono le stesse sei immagini WebP generate per lo Studio in `studio/scroller/`. Sono esempi, indipendenti dalla landing. Verifica caricamento, proporzioni e raggiungibilità con `node scripts/check-scroller-images.mjs <percorso-playwright>`. Verifica la rotella anche ai bordi e il cambio di movimento durante un passo con `node scripts/check-scroller.mjs <percorso-playwright>`.
 
 ## Separatore
 

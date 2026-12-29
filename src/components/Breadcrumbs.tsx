@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ChevronRight, type LucideIcon } from 'lucide-react'
 import { ActionButton } from './ActionButton'
+import { ControlHint } from './ControlHint'
 import type { ControlSize } from './ControlSurface'
 import { NavigationLink } from './NavigationLink'
 import { validDestination } from './control-contract'
@@ -24,10 +25,12 @@ export type BreadcrumbsProps = {
 
 function CurrentLevel({ label, icon: Icon, iconOnly }: BreadcrumbItem) {
   return (
-    <span aria-current="page" title={label} data-crumb-icon-only={iconOnly || undefined}>
-      {Icon && <Icon aria-hidden="true" />}
-      <span>{label}</span>
-    </span>
+    <ControlHint>
+      <span aria-current="page" title={label} data-crumb-icon-only={iconOnly || undefined}>
+        {Icon && <Icon aria-hidden="true" />}
+        <span>{label}</span>
+      </span>
+    </ControlHint>
   )
 }
 

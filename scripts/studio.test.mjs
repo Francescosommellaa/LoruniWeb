@@ -32,6 +32,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   assert.match(headers, /X-Robots-Tag: noindex/)
   assert.match(headers, /frame-ancestors 'none'/)
   checkCursors('dist-studio')
+  const photos = new Set(['spritz', 'negroni', 'salvia', 'martini', 'espresso', 'ciliegia'])
   for (const file of files('dist-studio')) {
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
     assert.doesNotMatch(path, /message-circle-circle-color/, 'Feedback usa il fumetto nel colore del testo')
@@ -39,11 +40,18 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
       assert.match(path, /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading)-[\w-]+\.svg$/)
       continue
     }
+    const photo = /^assets\/scroller-([a-z]+)-[\w-]+\.webp$/.exec(path)
+    if (photo) {
+      assert.ok(photos.delete(photo[1]), 'Foto estranea o duplicata ' + path)
+      assert.ok(readFileSync(file).equals(readFileSync('studio/scroller/scroller-' + photo[1] + '.webp')), path)
+      continue
+    }
     assert.match(path, /^(index\.html|_headers|assets\/[\w.-]+\.(js|css)|fonts\/[\w.-]+\.(css|txt|ttf)|brand\/[\w-]+\.svg|favicon(?:-dark)?\.ico|design-system\.css)$/)
     if (/\.(html|css|js)$/.test(file)) {
       assert.doesNotMatch(readFileSync(file, 'utf8'), /googletagmanager|dataLayer|cookie-preferences|loruni-bar|privacy-policy|cookie-policy|\/home\//i)
     }
   }
+  assert.deepEqual([...photos], [], 'Mancano foto di Scroller')
   for (const asset of ['design-system.css', 'favicon.ico', 'favicon-dark.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
     assert.ok(readFileSync('dist-studio/' + asset).equals(readFileSync('public/' + asset)), asset)
   }
@@ -54,6 +62,7 @@ test('la distribuzione del sito non contiene pagine, link o codice dello Studio'
   checkCursors('dist')
   for (const file of files('dist')) {
     assert.doesNotMatch(file, /studio/i)
+    assert.doesNotMatch(file, /scroller-.*\.webp$/i)
     if (/\.(html|css|js)$/.test(file)) {
       assert.doesNotMatch(readFileSync(file, 'utf8'), /Loruni Studio|studio\.loruni\.it|studio-shell|#fondamenti|#componenti/i)
     }

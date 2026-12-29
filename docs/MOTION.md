@@ -21,6 +21,8 @@ Con movimento ridotto applica lo stato finale anche alle transizioni già avviat
 
 29 dicembre 2026 · Al passaggio attendi 150 ms, oppure usa `delay={0}` per un riscontro immediato. Focus da tastiera e tocco aprono subito. La superficie si allontana dal comando di Spacing 4 in 270 ms e torna verso lo stesso bordo in 180 ms con dissolvenza. Il CSS governa opacità e trasformazione, anche in inversione. La posizione segue il controllo senza interpolare lo scorrimento. Con movimento ridotto o colori forzati passa allo stato finale senza replay.
 
+Nello Studio il suggerimento segue il nome dell’icona anche quando cambia durante l’azione. Ricalcola lo spazio per il nuovo testo senza riavviare l’ingresso. Durante la navigazione con Tab un puntatore fermo conserva il suggerimento del comando a fuoco. Alla chiusura di un pannello il ritorno del focus al comando di apertura lascia chiuso il suggerimento.
+
 ## Toast
 
 29 dicembre 2026 · La superficie sale dal margine inferiore con una dissolvenza in 270 ms e torna verso lo stesso bordo in 180 ms. Il CSS governa opacità e trasformazione, anche quando si inverte il gesto. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay. Il tempo di lettura si ferma con puntatore, focus o scheda nascosta. Mantieni i gesti propri di Link, Button e Action Button.
@@ -117,6 +119,10 @@ Mantieni la leggerezza approvata per il fumo di #181. Usa il colore semitraspare
 ### Foglio
 
 29 dicembre 2026 · La superficie scorre dal bordo scelto in 270 ms e rientra in 180 ms, con lo stesso ease-in-out di Sospesa. Solo il CSS del dialogo controlla la trasformazione. Inverti dalla posizione visibile e restituisci subito il focus alla chiusura. In movimento ridotto e colori forzati passa allo stato finale senza replay.
+
+### Scroller
+
+29 dicembre 2026 · Lascia nativi tocco, tastiera e scorrimento. Solo nella fila orizzontale, la rotella verso il basso va a destra e verso l’alto va a sinistra. Lascia scorrere la pagina ai limiti e quando la fila entra per intero. Conserva zoom e gesti orizzontali. Usa il passo di Action Button per le frecce anche in verticale. Un nuovo comando sostituisce la destinazione. Al passaggio a movimento ridotto raggiungi subito l’ultima destinazione senza ripetere il gesto.
 
 ### Separatore
 
