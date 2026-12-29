@@ -242,15 +242,12 @@ header nav a[aria-current] { color: var(--ink); }
 .raggi svg { width: 100%; height: 100%; }
 .raggi .stroke { stroke: var(--paper); stroke-width: .5; }
 .raggi .glow { opacity: 0; }
-.ombre i {
+.materiali i {
   width: 31%;
   aspect-ratio: 1.3;
-  background: var(--paper);
-  border-radius: var(--edge);
-  box-shadow: var(--effect-shadow-low);
   transform: translateY(-14%);
 }
-.ombre i:nth-child(2) { margin-left: -12%; transform: translateY(14%); box-shadow: var(--effect-shadow-high); }
+.materiali i + i { margin-left: -12%; transform: translateY(14%); }
 .dimensioni { gap: 4%; background: var(--colori-base-vermilion-100); }
 /* Offsets from each square's resting centre to the middle of the cover. */
 .dimensioni i { width: 5%; --offset: 30cqw; aspect-ratio: 1; background: var(--ink); border-radius: 25%; }
@@ -387,7 +384,7 @@ summary {
 .scale i { display: block; background: var(--action); height: var(--dimensions-spacing-16); }
 .radius i { height: var(--dimensions-spacing-48); }
 .icon i { height: auto; aspect-ratio: 1; }
-.geometry, .shadow-stage {
+.geometry {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -415,15 +412,35 @@ summary {
   color: var(--paper);
   border-radius: var(--edge);
 }
-.shadow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.shadow-stage { padding-block: var(--dimensions-spacing-64); }
-.shadow-stage span {
-  background: var(--paper);
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.material-grid figure { margin: 0; }
+.material-stage {
+  display: grid;
+  place-items: center;
+  height: 11rem;
   border-radius: var(--edge);
-  font: var(--font-ui-heading-s);
-  width: min(100%, 11rem);
+  background: var(--veil);
+  margin-bottom: var(--dimensions-spacing-16);
+}
+.material-stage span {
+  display: grid;
+  place-items: center;
+  width: 72%;
+  height: var(--dimensions-spacing-80);
+  padding-inline: var(--dimensions-spacing-4);
+  font: var(--font-ui-label-m);
   text-align: center;
-  padding-block: var(--dimensions-spacing-40);
+  text-wrap: balance;
+}
+.material-grid code { color: var(--ink); font: var(--font-ui-label-m); }
+.material-grid p { margin-top: var(--dimensions-spacing-8); font: var(--font-ui-body-s); }
+@media (max-width: 70rem) {
+  .material-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .material-stage span { max-width: 10rem; }
 }
 .marks > div { display: grid; place-items: center; min-height: 15rem; background: var(--veil); border-radius: var(--edge); }
 .marks img { width: min(78%, 16rem); }
@@ -571,8 +588,8 @@ header nav a:where([href]):active, .gallery a:where([href]):active { color: var(
     filter: blur(2px);
     animation: travel 405ms ease-in-out var(--delay);
   }
-  .gallery a:where([href]):hover .ombre i { --stack: 30.65%; animation: lift 420ms ease-in-out; }
-  .gallery a:where([href]):hover .ombre i + i { --stack: -30.65%; animation-delay: 35ms; animation-fill-mode: backwards; }
+  .gallery a:where([href]):hover .materiali i { --stack: 30.65%; animation: lift 420ms ease-in-out; }
+  .gallery a:where([href]):hover .materiali i + i { --stack: -30.65%; animation-delay: 35ms; animation-fill-mode: backwards; }
   .gallery a:where([href]):hover .marchio img { animation: reveal-mark 450ms ease-in-out; }
   .gallery a:where([href]):hover .marchio .art::before {
     content: "";
@@ -650,7 +667,6 @@ header nav a:where([href]):active, .gallery a:where([href]):active { color: var(
   .hero h1 { font: var(--font-brand-display-l); }
   .hero p { font: var(--font-ui-body-m); }
   .hero img { width: 14%; }
-  .shadow-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 50rem) {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -697,7 +713,7 @@ header nav a:where([href]):active, .gallery a:where([href]):active { color: var(
   .gallery { --edge: var(--dimensions-radius-l); gap: var(--dimensions-spacing-20) var(--dimensions-spacing-12); }
   .gallery a > span { font: var(--font-ui-label-m); }
   .cover { aspect-ratio: 1.4; }
-  .ombre i { border-radius: var(--dimensions-radius-m); }
+  .materiali i { border-radius: var(--dimensions-radius-m); }
   .scale > div { grid-template-columns: minmax(0,1fr) 5rem; gap: var(--dimensions-spacing-8); }
   .scale i { grid-row: 2; }
   .scale span { grid-area: 1 / 2; }

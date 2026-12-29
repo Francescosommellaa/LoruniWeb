@@ -180,7 +180,7 @@ Dopo la build eseguire `node scripts/check-home-motion.mjs <percorso-playwright>
 - In Tipografia le due famiglie convergono da direzioni opposte su una linea di base comune.
 - In Gradienti un punto centrale Vermilion si espande e rivela il radiale.
 - In Spaziature un blocco unico si separa in cinque barre. In Dimensioni il quadrato maggiore parte dal centro e libera gli altri nelle rispettive posizioni.
-- In Raggi e bordi le linee nascono dal basso e una sfumatura segue il loro tracciato, anche lungo le curve concentriche. In Ombre i piani sovrapposti si separano e acquistano profondità.
+- In Raggi e bordi le linee nascono dal basso e una sfumatura segue il loro tracciato, anche lungo le curve concentriche. In Materiali i piani sovrapposti si separano e acquistano profondità. I campioni in Fondamenti restano fermi per facilitare il confronto.
 - Movimento mantiene la scia rapida originale. In Marchio una fascia luminosa scopre il logotipo senza modificare l’SVG.
 
 ## Implementazione

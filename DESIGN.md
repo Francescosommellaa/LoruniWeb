@@ -49,6 +49,17 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Salvo [Link Disabled](#link), almeno 4,5 a 1 per testo e segni sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le azioni trasparenti verifica l’assenza di riempimento e almeno 3 a 1 tra i due inchiostri. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch e slider valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
 
+## Materiali
+
+29 dicembre 2026 · Il titolare ha scelto Materiali al posto di Ombre in Panoramica e Fondamenti. Come in [Geist](https://vercel.com/geist/materials), scegli il materiale in base alla posizione del contenuto. Importa `src/styles/materials.css` insieme al Design System. Una sola classe combina fondo, bordo, raggio e ombra. Mantieni sul componente semantica, focus, posizione e ordine di sovrapposizione.
+
+| Famiglia | Classi in ordine di profondità | Uso |
+| --- | --- | --- |
+| Superficie | `material-base`, `material-small`, `material-medium`, `material-large` | Contenuti nel flusso della pagina, dal solo bordo alla scheda in evidenza. |
+| Fluttuante | `material-tooltip`, `material-menu`, `material-modal`, `material-fullscreen` | Contenuti sopra la pagina, dal suggerimento al pannello a tutto schermo. |
+
+La scala Loruni mantiene Low per Medium e High per Menu sul fondo chiaro. Gli altri livelli compongono i neutri e i raggi Loruni senza cambiare l’export Figma. Sul fondo scuro aumenta il contrasto di fondo, profilo e ombra. I controlli esistenti conservano la propria geometria e i propri stati.
+
 ## Geometria
 
 28 dicembre 2026 · La taglia geometrica segue il token di altezza del controllo. La tabella usa la base di 16 px. Per nuovi controlli rettangolari usa `data-control-height` con il nome del livello in minuscolo. La regola condivisa in `src/styles/geometry.css` applica il raggio senza imporre dimensioni.
