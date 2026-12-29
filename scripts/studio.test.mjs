@@ -32,8 +32,16 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
   assert.match(headers, /X-Robots-Tag: noindex/)
   assert.match(headers, /frame-ancestors 'none'/)
   checkCursors('dist-studio')
+  let feedbackIcon = false
   for (const file of files('dist-studio')) {
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
+    if (/^assets\/message-circle-circle-color-[\w-]+\.svg$/.test(path)) {
+      assert.equal(feedbackIcon, false, 'Icona Feedback duplicata')
+      assert.ok(readFileSync(file).equals(readFileSync('src/icons/actions/message-circle-circle-color.svg')),
+        'Icona Feedback diversa dall’originale')
+      feedbackIcon = true
+      continue
+    }
     if (/^assets\/cursor-.*\.svg$/.test(path)) {
       assert.match(path, /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading)-[\w-]+\.svg$/)
       continue
@@ -43,6 +51,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
       assert.doesNotMatch(readFileSync(file, 'utf8'), /googletagmanager|dataLayer|cookie-preferences|loruni-bar|privacy-policy|cookie-policy|\/home\//i)
     }
   }
+  assert.ok(feedbackIcon, 'Icona Feedback mancante')
   for (const asset of ['design-system.css', 'favicon.ico', 'favicon-dark.ico', 'brand/wordmark-ink.svg', 'brand/wordmark-paper.svg', 'fonts/fonts.css']) {
     assert.ok(readFileSync('dist-studio/' + asset).equals(readFileSync('public/' + asset)), asset)
   }

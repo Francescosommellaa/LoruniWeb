@@ -27,7 +27,8 @@ try {
     const entries = page.locator('main a[href^="#componenti/"]')
     await entries.first().waitFor()
     const routes = await entries.evaluateAll(nodes => nodes.map(a => a.hash))
-    assert.equal(routes.length, 23)
+    assert.equal(routes.length, 24)
+    assert.ok(routes.includes('#componenti/feedback'))
     const covered = []
     for (const route of routes) {
       await page.goto(base + route)
@@ -53,7 +54,7 @@ try {
     }
     assert.deepEqual(covered, ['link', 'navigation-link', 'breadcrumbs', 'banner', 'cursor'].map(s => '#componenti/' + s))
     await page.close()
-    console.log(width, '23 schede, attivazioni locali senza navigazione o richieste esterne OK')
+    console.log(width, '24 schede, attivazioni locali senza navigazione o richieste esterne OK')
   }
 } finally {
   await browser.close()
