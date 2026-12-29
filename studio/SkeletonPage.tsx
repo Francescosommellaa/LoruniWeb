@@ -37,7 +37,7 @@ export const skeletonGuide: ComponentGuide = {
     },
     {
       title: 'Senza animazione',
-      description: 'In un elenco puoi tenere ferme le righe per evitare che più riflessi si muovano insieme.',
+      description: 'In un elenco puoi disattivare il fumo per tenere ferme tutte le righe.',
       ...sample('statico', Statico, statico),
     },
   ],
@@ -45,6 +45,6 @@ export const skeletonGuide: ComponentGuide = {
     { label: 'Quando usarlo', text: 'Usa Skeleton se conosci già la struttura della scheda. Se il caricamento fallisce o non ci sono risultati, spiega cosa è successo al posto delle sagome.' },
     { label: 'Ingombro', text: <>Usa <code>width</code> e <code>height</code> quando il contenuto manca. Se è già presente, imposta <code>loading</code> e lascia che sia il contenuto a dare la misura.</> },
     { label: 'Azioni', text: <>Per un pulsante già premuto usa <code>Button</code> con <code>loading</code>. Lo shaker segnala l’attesa e il comando conserva nome e focus.</> },
-    { label: 'Accessibilità', text: <>Imposta <code>aria-busy</code> sul gruppo e <code>aria-live="polite"</code> dove arriva il risultato. Lascia i comandi fuori dalle sagome. Con movimento ridotto il riflesso si ferma.</> },
+    { label: 'Accessibilità', text: <>Imposta <code>aria-busy</code> sul gruppo e <code>aria-live="polite"</code> dove arriva il risultato. Lascia i comandi fuori dalle sagome. Con movimento ridotto il fumo si ferma.</> },
   ],
 }

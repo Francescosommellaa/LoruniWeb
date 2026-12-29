@@ -84,7 +84,7 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 ### Skeleton
 
-29 dicembre 2026 · All’inizio dell’attesa un riflesso attraversa una sola volta la sagoma da sinistra a destra in 1260 ms, sei intervalli da 210 ms con una sola curva `ease-in-out`. Solo CSS muove la trasformazione dello pseudo-elemento. Il contenuto compare subito, anche a metà corsa. Una nuova attesa riparte dal bordo. Con `animated={false}`, movimento ridotto o colori forzati resta il profilo fermo. Il ripristino della preferenza non riavvia il passaggio.
+29 dicembre 2026 · Su richiesta del titolare, il fumo del cambio tema continua a muoversi dentro la sagoma per tutta l’attesa. La trama resta fissa nel suo livello. CSS la sposta e dilata con il ritmo delle correnti di Button, 3700 ms con `ease-in-out`. Inizio e fine coincidono. Il contenuto sostituisce subito il fumo anche a metà ciclo. Con `animated={false}`, movimento ridotto o colori forzati resta la sagoma ferma. Dopo un’interruzione attendi un nuovo caricamento prima di ripartire. Verifica più cicli e l’arresto con `scripts/check-skeleton-smoke.mjs`.
 
 ### Foglio
 
@@ -168,7 +168,7 @@ In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e 
 
 Il 28 dicembre 2026 il titolare ha precisato la sequenza dopo un esito confermato. L’onda del clic raggiunge i bordi e il fondo resta nel colore di riposo finché la spunta è visibile. Ignorare le attivazioni successive senza riavviare la conferma. Solo quando riappare il contenuto, se il puntatore è ancora sul pulsante, far riaffiorare l’hover dal centro senza uno stacco uniforme. Se il puntatore è uscito o il gesto era un tocco senza hover, lasciare il fondo a riposo.
 
-Durante Loading si muove soltanto lo shaker da cocktail. Due scosse diagonali con una lieve rotazione del polso, poi una pausa. Al termine del caricamento rimuovere lo shaker. Con movimento ridotto conservare la sagoma ferma anche al cambio di preferenza durante il gesto.
+29 dicembre 2026 · Durante Loading si muove soltanto lo shaker Parisienne. [Shaker.css](../src/components/Shaker.css) definisce un unico ciclo di 1400 ms per Shaker, Button e Action Button. Due scosse diagonali con una lieve rotazione del polso, poi una pausa. Al termine del caricamento rimuovere lo shaker. Con movimento ridotto conservare la sagoma ferma anche al cambio di preferenza durante il gesto.
 
 Nello Studio la spunta conferma la registrazione di una prova locale o la copia riuscita del codice. Il semplice confronto delle taglie non mostra spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 

@@ -12,23 +12,35 @@
   overflow: clip;
   background: var(--material-stroke);
 }
-.loruni-skeleton[inert]:empty { width: 100%; height: 1em; }
+.loruni-skeleton[inert]:has(> span:empty) { width: 100%; height: 1em; }
 .loruni-skeleton > span { border-radius: inherit; }
 .loruni-skeleton[inert] > span { opacity: 0; }
 
-.loruni-skeleton[data-animated]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 15%, var(--material-stroke), transparent 85%);
-  transform: translateX(100%);
-  transition: none;
-}
+.skeleton-smoke { display: none; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-skeleton[data-animated]::after {
-    transition: transform 1260ms ease-in-out;
-    @starting-style { transform: translateX(-100%); }
+  .loruni-skeleton[data-animated] > .skeleton-smoke {
+    display: block;
+    position: absolute;
+    inset: -50% -30%;
+    width: 160%;
+    height: 200%;
+    color: var(--material-ink);
+    opacity: .16;
+    animation: skeleton-smoke 3700ms ease-in-out infinite;
   }
+  :is(.loruni-skeleton:nth-child(even), :nth-child(even) > .loruni-skeleton:only-child) > .skeleton-smoke {
+    animation-delay: -1850ms;
+  }
+  :is(.loruni-skeleton:nth-child(3n), :nth-child(3n) > .loruni-skeleton:only-child) > .skeleton-smoke {
+    animation-delay: -925ms;
+  }
+}
+/* Offset the rise from the horizontal turn so the smoke keeps drifting. */
+@keyframes skeleton-smoke {
+  0%, 100% { translate: -15% 0; transform: translateY(0) scale(1); }
+  24% { transform: translateY(-18%) scale(1.13); }
+  48% { translate: 15% 0; }
+  74% { transform: translateY(18%) scale(1.04); }
 }
 @media (forced-colors: active) {
   .loruni-skeleton[inert] {

@@ -98,6 +98,10 @@ Usa elementi interattivi nativi e un nome accessibile. Lo stile condiviso di `sr
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
+## Shaker
+
+29 dicembre 2026 · [Shaker](src/components/Shaker.tsx) indica una breve attesa di durata incerta dopo un’azione. Usa le icone S, M, L e XL con `size` pari a `small`, `medium` (predefinita), `large` e `xl`. Riserva XL alla visualizzazione autonoma. Lo shaker Parisienne eredita il colore del testo. Usa `label` per descrivere l’operazione, oppure `decorative` se un messaggio di stato la annuncia già. In Button e Action Button usa `loading`, che mantiene le tre misure dei controlli, il nome, il focus e il blocco degli invii.
+
 ## Skeleton
 
 29 dicembre 2026 · Riserva lo spazio di un contenuto asincrono solo se ne conosci la struttura. Usa `width` e `height` per dati ancora assenti, oppure `loading` per conservare la misura di un contenuto già montato. Il fondo usa il tratto dei Materiali. `rounded` segue Radius M, `pill` Full e `squared` None. Le sagome sono decorative e inerti. Lascia i comandi all’esterno, segnala l’attesa sul gruppo e sostituisci le sagome anche in caso di errore o risultato vuoto. Per azioni già avviate resta valido lo shaker di Button.

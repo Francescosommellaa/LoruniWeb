@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
+import { Vapor } from '../src/components/Vapor'
 import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Colors, Typography, Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
@@ -24,6 +25,7 @@ import { collapseGuide } from './CollapsePage'
 import { misuraGuide } from './MisuraPage'
 import { grigliaGuide } from './GrigliaPage'
 import { foglioGuide } from './FoglioPage'
+import { shakerGuide } from './ShakerPage'
 import { skeletonGuide } from './SkeletonPage'
 import { separatoreGuide } from './SeparatorePage'
 import { TextInputPage } from './TextInputPage'
@@ -183,6 +185,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/separatore', title: 'Separatore', guide: separatoreGuide },
   { href: '#componenti/foglio', title: 'Foglio', guide: foglioGuide },
   { href: '#componenti/skeleton', title: 'Skeleton', guide: skeletonGuide },
+  { href: '#componenti/shaker', title: 'Shaker', guide: shakerGuide },
   { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
   { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
 ]
@@ -327,13 +330,7 @@ export function Studio() {
 
   return (
     <StudioSurface value={theme.surface}>
-      <svg className="theme-vapor" aria-hidden="true" width="320" height="180">
-        <filter id="studio-vapor" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency=".014 .036" numOctaves="4" seed="23" />
-          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 4 0 0 -1.6" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#studio-vapor)" />
-      </svg>
+      <Vapor className="theme-vapor" />
       <div className="studio-shell">
         <a className="skip" href="#contenuto" onClick={event => {
           event.preventDefault()
