@@ -115,6 +115,10 @@
   .studio-search[open] { animation: search-enter 210ms ease-in-out; }
   @keyframes search-enter { from { opacity: 0; transform: translateY(-8px); } }
 }
+/* Keep the identity row in view when the browser scrolls to the search button below it. */
+@container studio (width < 20rem) {
+  .search-trigger { scroll-margin-block-start: var(--bar-row); }
+}
 @container studio (width < 17.5rem) {
   .search-bar { padding: var(--dimensions-spacing-4); gap: var(--dimensions-spacing-4); }
   .search-bar > svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
