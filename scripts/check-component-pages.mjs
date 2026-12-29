@@ -21,8 +21,8 @@ async function check(width, height) {
   await entries.first().waitFor()
   const pages = await entries.evaluateAll(nodes => nodes.map(a => [a.hash, a.innerText.trim()]))
   const link = pages.findIndex(([hash]) => hash === '#componenti/link')
-  assert.deepEqual(pages.slice(link - 1, link + 5).map(item => item[1]),
-    ['Button', 'Link', 'NavigationLink', 'Breadcrumbs', 'Action Button', 'Text Input'])
+  assert.deepEqual(pages.slice(link - 1, link + 6).map(item => item[1]),
+    ['Button', 'Link', 'NavigationLink', 'Breadcrumbs', 'Action Button', 'Split Button', 'Text Input'])
   const nav = page.getByRole('navigation', { name: 'Sfoglia i componenti' })
   assert.equal(await nav.count(), 0)
   await entries.nth(link).click()

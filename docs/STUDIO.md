@@ -56,7 +56,7 @@ Pages completa la cronologia Git se necessario, esegue `node scripts/contract-ch
 
 ## Navigazione tra componenti
 
-Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 30 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs e Action Button. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Banner, Collapse, Misura, Griglia, Separatore, Foglio, Skeleton, Shaker, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
+Il 29 dicembre 2026 il titolare ha approvato l’aggiunta di Collapse dopo Banner e di Action Button al posto di BackToTop. L’indice raccoglie 31 schede in tre gruppi. Azioni e navigazione raccoglie Button, Link, NavigationLink, Breadcrumbs, Action Button e Split Button. Campi di input inizia con Text Input e termina con File Upload e Feedback. Elementi visivi ed effetti raccoglie Banner, Collapse, Misura, Griglia, Separatore, Foglio, Skeleton, Shaker, Brace e Cursor & Smoke Effect. Per consultare Raggi e bordi, Materiali e Dimensioni apri Fondamenti dal menu principale.
 
 In `#componenti/action-button` prova dimensioni, varianti, copia, menu, Dots Menu, Chiudi e rimuovi, Mostra password, Aumenta e diminuisci, Chevron, scorrimento, BackToTop, attesa e disabilitato. Esegui `node scripts/check-action-button.mjs <percorso-playwright>` e `node scripts/check-action-chevron.mjs <percorso-playwright>` dopo la build. Con `node scripts/check-action-cross.mjs <percorso-playwright>` verifica il gesto dei tre punti anche in Breadcrumbs, la rimozione e il ripristino di Luna e il ritorno del focus. Con `node scripts/check-action-eye.mjs <percorso-playwright>` controlla la password fittizia di sola lettura e l’occhio incorporato in Text Input. Con `node scripts/check-action-step.mjs <percorso-playwright>` controlla la coppia di passi in Action Button, Number Input e Livelli visibili di Breadcrumbs. Controlla anche l’inversione delle icone a metà corsa, il singolo esempio di Chevron con gli ingredienti di Luna e le dodici combinazioni nella sola prova locale, la copia negata e le azioni integrate nei campi, nel calendario, in Breadcrumbs e in Cursor.
 
@@ -71,6 +71,12 @@ Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano 
 Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwright>` per confrontare i due collegamenti con Componenti. Verifica l’onda, lo spostamento delle frecce e il ritorno allo stato iniziale.
 
 Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
+
+## Split Button
+
+29 dicembre 2026 · Apri `#componenti/split-button` dopo Action Button. Il template di Button mostra i quattro casi di [Geist](https://vercel.com/geist/split-button) con i controlli Loruni. Prova il comando principale, la prima voce identica, le alternative, i due allineamenti, la sola icona e il prefisso. Il risultato resta locale. La demo Copia pagina lascia intatti gli appunti. Cerca comprende anche le quattro sezioni e Buone pratiche.
+
+Dopo la build esegui `node scripts/check-split-button.mjs <percorso-playwright>` a 1440, 390 e 320 px sui due temi. Controlla la geometria a ingresso concluso, il ritorno del focus con Esc e dopo la scelta, la chiusura esterna, il movimento ridotto e il codice copiabile. Ripeti `check-action-button.mjs` per Dots Menu.
 
 ## Collapse
 

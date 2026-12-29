@@ -1,0 +1,28 @@
+.split-demo {
+  display: grid;
+  padding: var(--gap);
+  gap: var(--dimensions-spacing-16);
+  align-items: center;
+  justify-items: start;
+}
+.split-demo:is([data-example="base"], [data-example="prefisso"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+}
+.split-demo[data-example="allineamento"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.split-demo[data-example="allineamento"] .split-button ~ .split-button { margin-inline-start: auto; }
+.split-demo output {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  color: var(--muted);
+  font: var(--font-ui-body-s);
+}
+@media (max-width: 44rem) {
+  .split-demo:is([data-example="base"], [data-example="prefisso"]) {
+    grid-template-columns: 1fr;
+  }
+}
