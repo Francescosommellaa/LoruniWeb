@@ -142,10 +142,10 @@ Il 28 dicembre 2026 il titolare ha separato Link da Button. Dal 29 dicembre 2026
 | Default | Text Primary | Text Inverse |
 | Hover e Active | Action Primary | Brand Accent 80% e Text Inverse 20% |
 | Focus | Colore a riposo e Impulso Soft | Colore a riposo e Impulso Soft |
-| Visited | Earth 700 | Brand Support 60% e Text Inverse 40% |
+| Visited | Brand Support 80% e Text Inverse 20% | Brand Support 60% e Text Inverse 40% |
 | Disabled | Border Subtle (Neutral 400) | Text Secondary (Neutral 800) |
 
-La visita modifica il riposo, anche al focus. Hover e Active prevalgono sulla visita. Disabled prevale sempre. Conserva almeno 4,5 a 1 sul fondo per il testo disponibile. Solo per Link Disabled verifica invece i due neutri esatti e almeno 3 a 1 rispetto al colore Default sullo stesso fondo. Questa regola sostituisce la deroga terracotta. In colori forzati lascia al sistema le tinte di visita e disabilitazione.
+Dal 29 dicembre 2026 su chiaro mantieni almeno 3 a 1 tra il testo visitato e quello non visitato. La visita modifica il riposo, anche al focus. Hover e Active prevalgono sulla visita. Disabled prevale sempre. Conserva almeno 4,5 a 1 sul fondo per il testo disponibile. Solo per Link Disabled verifica invece i due neutri esatti e almeno 3 a 1 rispetto al colore Default sullo stesso fondo. Questa regola sostituisce la deroga terracotta. In colori forzati lascia al sistema le tinte di visita e disabilitazione.
 
 Da disponibile il testo mantiene Scia al passaggio, il tratto più spesso alla pressione, Impulso Soft al focus visibile e il colore di visita dove previsto. Il raggio del link di testo resta M. Il focus visibile segue il contenuto, mentre l’area touch del link autonomo rimane ampia. Nel testo eredita la tipografia e sottolinea sempre il testo. Nei link autonomi la linea a riposo è facoltativa. Le icone iniziali o finali restano fuori dal tratto. Per una nuova scheda usa noopener e comunica l’apertura alle tecnologie assistive. Nelle dimostrazioni su due fondi restano i raccordi esterni della superficie composta.
 

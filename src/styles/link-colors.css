@@ -2,7 +2,7 @@
 :root, [data-surface="light"] {
   --link-rest: var(--colori-semantici-ui-text-primary);
   --link-action: var(--colori-semantici-ui-action-primary);
-  --link-visited: var(--colori-base-earth-700);
+  --link-visited: color-mix(in srgb, var(--colori-semantici-brand-support) 80%, var(--colori-semantici-ui-text-inverse));
   --link-disabled: var(--colori-semantici-ui-border-subtle);
 }
 [data-surface="dark"], [data-dark="true"] {
