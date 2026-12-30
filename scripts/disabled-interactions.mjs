@@ -55,7 +55,7 @@ export async function inspectInteractions(article, route, theme, {
       if (forced) muted(el)
       else {
         const ink = rgb(style.color)
-        const expected = panel.matches('.date-calendar[data-surface=dark]') ? [119, 119, 121] : [133, 133, 135]
+        const expected = theme === 'dark' ? [119, 119, 121] : [133, 133, 135]
         ensure(String(ink) === String(expected), 'Tinta opzione · ' + label + ' · ' + ink)
         ensure(ratio(ink, fill(el)) >= 3.5 && ratio(ink, rgb(css(on).color)) >= 4 &&
           ratio(rgb(css(on).color), fill(on)) >= 4.5, 'Contrasto opzione · ' + label)

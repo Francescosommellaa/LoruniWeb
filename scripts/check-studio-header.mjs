@@ -76,6 +76,13 @@ async function check(width, height, theme) {
   const menu = page.locator('#destinations')
   await open(header.locator('.floating-trigger'))
   await menu.waitFor()
+  const site = menu.getByRole('link', { name: 'Sito web (nuova scheda)', exact: true })
+  assert.ok(await site.isVisible())
+  assert.ok(await site.locator('svg.lucide-arrow-up-right').isVisible())
+  assert.equal(await site.getAttribute('href'), 'https://loruni.it/')
+  assert.equal(await site.getAttribute('target'), '_blank')
+  assert.ok(await site.evaluate(a => a.relList.contains('noopener') && a.relList.contains('noreferrer') && !a.relList.contains('opener')))
+  assert.equal(await menu.locator('a[href="#panoramica"]').getAttribute('target'), null)
   assert.ok(await menu.evaluate(el => {
     const box = el.getBoundingClientRect()
     return box.x >= 0 && box.right <= innerWidth && box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth
@@ -96,6 +103,12 @@ async function check(width, height, theme) {
   for (const route of ['fondamenti', 'panoramica', 'componenti']) {
     await open(header.locator('a[href="#' + route + '"]').last())
     await header.locator('nav [aria-current="page"][href="#' + route + '"]').waitFor()
+    if (route === 'panoramica') {
+      const topics = page.locator('.gallery a')
+      await topics.first().waitFor()
+      assert.equal(await topics.locator('svg.lucide-arrow-right').count(), await topics.count())
+      assert.equal(await page.locator('.gallery a:is([target], :has(.lucide-arrow-up-right))').count(), 0)
+    }
     const active = header.locator('nav [aria-current="page"]')
     const line = await header.locator('.indicator').boundingBox()
     const box = await active.boundingBox()

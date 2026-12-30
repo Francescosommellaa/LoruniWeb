@@ -98,7 +98,7 @@ for (const theme of ['light', 'dark']) {
       const list = await panel.evaluate(bars)
       assert.equal(list.length, 1, JSON.stringify(list))
       assert.equal(list[0].thumb, accent)
-      assert.equal(list[0].track, track[menu ? 'light' : theme])
+      assert.equal(list[0].track, track[theme])
       assert.equal(list[0].width, (3 * zoom / 100) + 'px')
       assert.deepEqual(await box(), before)
       assert.ok(await panel.evaluate(el => el.getBoundingClientRect().bottom <= innerHeight))

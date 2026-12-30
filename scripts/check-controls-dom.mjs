@@ -55,6 +55,7 @@ async function inspect() {
       if (a.matches('.loruni-link') && a.origin === location.origin) {
         require(a.matches('p .loruni-link[data-inline]'), 'Link interno fuori testo')
       }
+      if (a.querySelector('.lucide-arrow-up-right')) require(a.target === '_blank', 'Freccia diagonale senza nuova scheda')
       if (a.target === '_blank') require(a.relList.contains('noopener') && !a.relList.contains('opener'), 'rel')
     }
     if (document.querySelector('.site-footer')) count('.footer-links a.navigation-link .scia[data-underlined]', 2)
@@ -89,11 +90,14 @@ async function inspect() {
       count('.button-loading-text button[aria-busy=true][aria-disabled=true]', 3)
     }
     if (location.hash === '#componenti/cursor') {
+      count('.preview-scene a[data-card][href="#aurora"]:not([target]) .lucide-arrow-right', 1)
       count('.preview-scene a.navigation-link .scia[data-underlined]', 1)
       count('.preview-scene a.navigation-link[data-card] .scia:not([data-underlined])', 1)
     }
     for (const menu of document.querySelectorAll('nav')) require(menu.querySelectorAll('[aria-current]').length <= 1, 'Current duplicato')
     if (location.hash === '#cocktail' || location.hash === '#inizio') {
+      count('#bar-nav a[href="#contatti"]:not([target]) .lucide-arrow-down', 1)
+      count('a.bar-link[href^="mailto:"]:not([target]) .lucide-mail', 1)
       count('.bar-scroll.navigation-link[href="#bar"] .scia:not([data-underlined])', 1)
       count('#bar .bar-link.navigation-link[href="#cocktail"] .scia[data-underlined]', 1)
       for (const link of document.querySelectorAll('.bar-scroll, #bar .bar-link')) {
