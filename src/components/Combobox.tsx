@@ -95,12 +95,14 @@ export function Combobox({
   const lookup = loadOptions && draft?.text === text ? draft.prefix ?? query : query
   const { results: matches, pending, failed } = useResults(options, lookup, filter, loadOptions, open)
   const candidate = draft && segment?.normalize?.(query)
-  const results = useMemo(() => candidate && !source.some(item => item.value === candidate)
-    ? [{ label: candidate, value: candidate }, ...matches] : matches, [candidate, matches, source])
+  // Keep the full custom value available in the menu even after confirmation.
+  const extra = draft ? candidate : custom
+  const results = useMemo(() => extra && !source.some(item => item.value === extra)
+    ? [{ label: extra, value: extra }, ...matches] : matches, [extra, matches, source])
   const busy = loading || pending
   const { items, enabled, ids, active, activeId, highlight, inputEvents, completion, suggestion, setComposing, setCursor } =
     useAssistedSearch({ results, busy, listId, open, query, autoComplete, editing: draft !== undefined,
-      text, choose, toggle, edit, restore, segment: !!segment, candidate })
+      text, choose, toggle, edit, restore, segment: !!segment && !segment.normalize, candidate })
   const selectedRow = items.find(item => item.value === selected?.value)
   const targetId = activeId ?? (selectedRow && ids.get(selectedRow))
   const message = busy ? 'Caricamento in corso…' : failed ? 'Caricamento non riuscito.' :

@@ -6,7 +6,7 @@ import './TextInput.css'
 import './Input.css'
 
 export type InputSegment = Pick<ComboboxProps,
-  'label' | 'name' | 'value' | 'defaultValue' | 'onValueChange' | 'options' | 'placeholder'> & {
+  'label' | 'name' | 'value' | 'defaultValue' | 'onValueChange' | 'options' | 'placeholder' | 'noResultsMessage'> & {
   side: 'start' | 'end'
   normalize?: (text: string) => string | undefined
 }
@@ -90,9 +90,11 @@ export function Input({
           }} />
         {prefix && <span id={control.id + '-prefix'} className="input-affix" data-side="prefix">{prefix}</span>}
         {suffix && <span id={control.id + '-suffix'} className="input-affix" data-side="suffix">{suffix}</span>}
-        {startIcon && <span className="text-input-start" aria-hidden="true">{startIcon}</span>}
+        {!prefix && segment?.side !== 'start' && startIcon &&
+          <span className="text-input-start" aria-hidden="true">{startIcon}</span>}
         <div className="text-input-end">
-          {endIcon && <span aria-hidden="true">{endIcon}</span>}
+          {!suffix && segment?.side !== 'end' && !password && !clearable && endIcon &&
+            <span aria-hidden="true">{endIcon}</span>}
           {clearable && <ActionButton action="remove" embedded className="text-input-clear" aria-label={'Cancella ' + label}
             disabled={disabled || readOnly} onRemove={clear} />}
           {password && <ActionButton action="password" embedded aria-controls={control.id}

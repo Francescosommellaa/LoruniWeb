@@ -27,12 +27,34 @@ export const phonePrefix: InputSegment = {
   })),
 }
 
-export const webExtension: InputSegment = {
-  side: 'end', label: 'Estensione', defaultValue: '.it', placeholder: '.it',
+// ASCII host names, without the protocol or a trailing root dot (RFC 1035, RFC 9911).
+const domainLimit = 253
+const label = String.raw`[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?`
+const namePattern = `${label}(?:\\.${label})*`
+const validName = new RegExp('^' + namePattern + '$')
+
+export const webExtension = {
+  side: 'end', label: 'Estensione', defaultValue: '.es', placeholder: '.es',
+  noResultsMessage: 'Usa da 2 a 63 lettere per la parte finale, ad esempio .studio.',
   options: ['.it', '.com', '.org', '.net', '.eu', '.io', '.co', '.co.uk', '.fr', '.de', '.es']
     .map(value => ({ label: value, value })),
   normalize(text) {
-    const suffix = text.trim().toLowerCase().replace(/^\./, '')
-    if (suffix.length <= 63 && /^(?:[a-z0-9-]+\.)*[a-z]{2,}$/.test(suffix)) return '.' + suffix
+    const suffix = text.trim().replace(/^\./, '')
+    // Reserve at least one character for the host and one for the separating dot.
+    if (suffix.length <= domainLimit - 2 && validName.test(suffix) &&
+      /(?:^|\.)[a-zA-Z]{2,63}$/.test(suffix)) return '.' + suffix.toLowerCase()
   },
+} satisfies InputSegment
+
+export function webDomain(extension = webExtension.defaultValue) {
+  const maxLength = domainLimit - extension.length
+  return {
+    prefix: 'https://', inputMode: 'url' as const, autoComplete: 'off', autoCapitalize: 'none', spellCheck: false,
+    maxLength, pattern: `(?=.{1,${maxLength}}$)${namePattern}`,
+  }
+}
+
+export function domainError(name: string, extension: string) {
+  if (name.length + extension.length > domainLimit) return 'Il dominio può contenere al massimo 253 caratteri, punti inclusi.'
+  if (name && !validName.test(name)) return 'Usa da 1 a 63 lettere o cifre per parte. I trattini sono ammessi solo all’interno.'
 }

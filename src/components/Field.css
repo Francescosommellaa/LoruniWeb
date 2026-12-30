@@ -51,9 +51,21 @@
   --inset: var(--dimensions-spacing-12);
   --gap: var(--dimensions-spacing-8);
   --field-border: var(--dimensions-border-default);
+  --divider: color-mix(in srgb, var(--field-hover) 65%, transparent);
   position: relative;
   min-width: 0;
   color: var(--field-secondary);
+}
+/* Attach the divider to the first action so it disappears with a hidden Clear. */
+.text-input-end > button:has(~ button) { position: relative; }
+.text-input-end > button:has(~ button)::after,
+.loruni-select .select-clear::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block: max(var(--gap), (var(--height) - var(--icon)) / 2);
+  border-inline-end: var(--field-border) solid var(--divider);
+  pointer-events: none;
 }
 .text-input[data-size="small"], .loruni-select[data-control-height="compact"] {
   --height: var(--dimensions-control-height-compact);

@@ -1,9 +1,6 @@
 .input-control[data-rounded][data-size],
 .input-split[data-rounded] .loruni-select { --control-radius: var(--dimensions-radius-full); }
 
-.input-control {
-  --divider: color-mix(in srgb, var(--field-hover) 65%, transparent);
-}
 .input-control .input-affix:only-of-type {
   max-inline-size: max(0px, 100% - var(--start) - var(--end) - var(--clear) - var(--reveal)
     - 2 * var(--inset) - var(--gap) - var(--dimensions-control-height-touch));
@@ -22,11 +19,16 @@
 .input-split {
   display: flex;
   min-inline-size: 0;
-  --picker: clamp(6.5rem, 26%, 9rem);
 }
-.input-split[data-side="end"] { --picker: clamp(6.5rem, 24%, 8rem); }
 .input-split > .input-control { flex: 1; }
-.input-split > .loruni-field { flex: 0 0 var(--picker); }
+.input-split > .loruni-field { flex: none; }
+/* Keep the full chevron target beside +355 or .co.uk, independently of row width. */
+.input-split .loruni-select {
+  inline-size: calc(var(--dimensions-spacing-48) + var(--height));
+}
+.input-split[data-side="end"] .loruni-select {
+  inline-size: calc(var(--dimensions-spacing-48) + var(--gap) + var(--height));
+}
 .input-split > .loruni-field > .field-label {
   position: absolute;
   inline-size: 1px;
@@ -36,6 +38,18 @@
 }
 .input-split .loruni-select input {
   padding-inline: var(--gap) calc(var(--height) - var(--dimensions-spacing-4));
+}
+.input-split[data-side="end"] .loruni-select input {
+  padding-inline-end: calc(var(--height) - var(--gap));
+}
+.input-split[data-side="end"] .input-affix[data-side="prefix"] {
+  color: var(--disabled-label);
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+[data-cursor] .input-split[data-side="end"] .input-affix[data-side="prefix"] {
+  --gesture: disabled;
+  cursor: var(--cursor-disabled), not-allowed;
 }
 .input-split .loruni-select { --field-status: initial; }
 .input-split .text-input:focus-within { z-index: 1; }

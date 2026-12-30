@@ -4,6 +4,7 @@
   align-items: end;
 }
 .input-guide .example-row > * { min-width: 0; }
+.input-guide .example-row:has(.input-split) { align-items: start; }
 .input-guide .example-row:has(.input-split),
 .input-guide .example-row > [data-example] {
   display: grid;
