@@ -14,9 +14,28 @@ const migrated = [
   'checkbox', 'radio-button', 'slider', 'range-slider', 'file-upload', 'banner', 'brace', 'cursor',
 ]
 
-function readingOrder(sections) {
+// The last examples in these guides describe states of the preceding variants.
+const lastStates = {
+  button: ['disabled', 'loading'],
+  'action-button': ['disabled', 'attesa'],
+  'split-button': ['disabled'],
+  switch: ['disabled'],
+  input: ['disabled', 'validazione', 'sola-lettura'],
+  'number-input': ['disabled', 'validazione', 'sola-lettura'],
+  'destructive-confirmation-input': ['disabled', 'errore'],
+  filtri: ['sola-lettura'],
+  fieldset: ['disabled', 'errore', 'avviso'],
+  collapse: ['disabled'],
+  misura: ['attesa'],
+  modal: ['disabilitate'],
+}
+
+function readingOrder(sections, slug) {
   const common = ['dimensioni', 'disabled', 'caricamento', 'validazione', 'sola-lettura', 'guida']
   if (sections.includes('dimensioni')) assert.equal(sections[0], 'dimensioni')
+  if (slug === 'progress-bar') assert.deepEqual(sections.slice(0, 2), ['larghezze', 'spessori'])
+  const states = lastStates[slug]
+  if (states) assert.deepEqual(sections.slice(-states.length - 1, -1), states, slug)
   assert.equal(sections.at(-1), 'guida')
   assert.deepEqual(sections.filter(id => common.includes(id)), common.filter(id => sections.includes(id)))
 }
@@ -94,8 +113,9 @@ async function check(width, height, theme) {
     assert.equal(await blocks.locator('button.collapse-trigger[aria-expanded=false]').filter({ hasText: /^Mostra codice$/ }).count(),
       await blocks.count(), route)
     const slug = route.split('/')[1]
+    readingOrder(ids.map(id => id.split('/').at(-1)), slug)
+    assert.deepEqual(destinations.filter(hash => hash.startsWith(route + '/')), ids.map(id => '#' + id), route)
     if (!migrated.includes(slug)) continue
-    readingOrder(ids.map(id => id.split('/').at(-1)))
     for (const id of ids) {
       await page.goto(base + '#' + id)
       await page.waitForFunction(id => document.activeElement?.id === id, id)

@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url)
 const { chromium } = require(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4596, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['base', 'tema', 'dimensioni', 'etichetta', 'disabled']
+const ids = ['dimensioni', 'base', 'tema', 'etichetta', 'disabled']
 
 function compile(sources) {
   const files = []
@@ -77,7 +77,7 @@ async function check(width, height) {
     assert.ok(await choices.last().isChecked())
     await hit(choices.first())
     assert.ok(await choices.first().isChecked())
-    const sizes = blocks.nth(2)
+    const sizes = blocks.nth(0)
     assert.equal(await sizes.getByRole('switch').count(), 8)
     for (const name of ['Compact', 'Default', 'Touch', 'Large']) {
       for (const suffix of ['', ', inizialmente On']) {
@@ -91,7 +91,7 @@ async function check(width, height) {
     }
     const header = page.locator('header input[type=radio]:checked')
     const before = await page.evaluate(() => Object.entries(localStorage))
-    const sample = blocks.nth(1).getByRole('radiogroup', { name: 'Tema' })
+    const sample = blocks.nth(2).getByRole('radiogroup', { name: 'Tema' })
     const radios = sample.getByRole('radio')
     assert.equal(await radios.count(), 3)
     for (const index of [1, 2, 0]) {

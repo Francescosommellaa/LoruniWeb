@@ -17,8 +17,8 @@ const server = process.argv[3] ? null : await preview({
 })
 const base = process.argv[3] || 'http://127.0.0.1:4912/'
 const browser = await chromium.launch({ channel: 'chrome' })
-const sections = ['dimensioni', 'contatore', 'affissi', 'disabled', 'valute', 'percentuali',
-  'arrotondati', 'validazione', 'sola-lettura', 'ricetta', 'magazzino', 'guida']
+const sections = ['dimensioni', 'contatore', 'affissi', 'valute', 'percentuali', 'arrotondati',
+  'ricetta', 'magazzino', 'disabled', 'validazione', 'sola-lettura', 'guida']
 
 function compile(examples) {
   const files = []
@@ -104,7 +104,7 @@ async function check(width, height) {
     const disabled = block('disabled').locator('[data-example=disabled]')
     assert.equal(await disabled.getByRole('spinbutton').count(), 2)
     assert.equal(await disabled.locator(':enabled').count(), 0)
-    await codeToggle(block('affissi')).focus()
+    await codeToggle(block('magazzino')).focus()
     await page.keyboard.press('Tab')
     assert.ok(await codeToggle(block('disabled')).evaluate(el => el.matches(':focus-visible')))
     for (const el of await disabled.locator('input, .input-affix, .number-step svg').all()) {

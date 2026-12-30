@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url)
 const { chromium } = require(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4587, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['base', 'allineamento', 'icona', 'prefisso']
+const ids = ['base', 'allineamento', 'icona', 'prefisso', 'disabled']
 
 function compile(sources) {
   const files = []
@@ -64,8 +64,42 @@ async function check(width, height) {
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     await page.evaluate(() => document.fonts.ready)
-    assert.deepEqual(await blocks.evaluateAll(nodes => nodes.map(n => n.querySelectorAll('.split-button').length)), [6, 2, 1, 6])
-    assert.equal(await actions.count(), 15)
+    assert.deepEqual(await blocks.evaluateAll(nodes => nodes.map(n => n.querySelectorAll('.split-button').length)), [6, 2, 1, 6, 2])
+    assert.equal(await actions.count(), 17)
+    assert.equal(await groups.locator(':scope > button:first-child:enabled').count(), 15)
+    const blocked = blocks.nth(4)
+    const controls = blocked.locator('.split-button > button')
+    assert.deepEqual(await controls.evaluateAll(nodes => nodes.map(b => [b.dataset.variant, b.disabled])),
+      [['primary', true], ['primary', true], ['secondary', true], ['secondary', true]])
+    const previous = codeToggle(blocks.nth(3))
+    await previous.focus()
+    await page.keyboard.press('Tab')
+    assert.ok(await focused(codeToggle(blocked)))
+    await page.keyboard.press('Shift+Tab')
+    assert.ok(await focused(previous))
+    for (const button of await controls.all()) {
+      await button.scrollIntoViewIfNeeded()
+      const box = await button.boundingBox()
+      const x = box.x + box.width / 2, y = box.y + box.height / 2
+      const state = () => button.evaluate(el => {
+        const css = getComputedStyle(el)
+        return [css.color, css.backgroundColor, css.transform, css.scale, el.getAttribute('aria-expanded')]
+      })
+      const before = await state()
+      if (touch) await page.touchscreen.tap(x, y)
+      else {
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        await page.waitForTimeout(170)
+        assert.deepEqual(await state(), before)
+        await page.mouse.up()
+        await page.mouse.move(1, 1)
+      }
+      assert.deepEqual(await state(), before)
+      assert.ok(!await focused(button))
+      assert.equal(await blocked.locator('.action-popup:popover-open').count(), 0)
+      assert.equal(await blocked.locator('output').textContent(), '')
+    }
     assert.equal(await blocks.nth(2).getByRole('button', { name: 'Copia pagina', exact: true }).count(), 1)
     assert.equal(await blocks.nth(3).locator('.split-button > button:first-child svg').count(), 6)
     assert.ok(await groups.evaluateAll((nodes, touch) => nodes.every(group => {
@@ -162,7 +196,7 @@ async function check(width, height) {
   await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
   assert.deepEqual(errors, [])
   await page.close()
-  console.log(width, 'px · SplitButton, 4 esempi, temi, movimento e codice OK')
+  console.log(width, 'px · SplitButton, 5 esempi, temi, movimento e codice OK')
 }
 
 try {

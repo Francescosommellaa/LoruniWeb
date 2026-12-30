@@ -15,7 +15,7 @@ const server = process.argv[3] ? null : await preview({
 })
 const base = process.argv[3] || 'http://127.0.0.1:4688/'
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['base', 'massimo', 'soglie', 'colori', 'fasi', 'larghezze', 'spessori']
+const ids = ['larghezze', 'spessori', 'base', 'massimo', 'soglie', 'colori', 'fasi']
 
 function compile(examples) {
   const files = []
@@ -80,7 +80,7 @@ async function check(width, height) {
   await blocks.first().waitFor()
   assert.deepEqual(await article.locator('h2').evaluateAll(nodes => nodes.map(n => n.id)),
     [...ids, 'guida'].map(id => 'componenti/progress-bar/' + id))
-  const [basic, total, dynamic, colors, phases, widths, sizes] = await blocks.all()
+  const [widths, sizes, basic, total, dynamic, colors, phases] = await blocks.all()
   const bars = block => block.getByRole('progressbar')
   const bar = bars(dynamic)
   const up = dynamic.getByRole('button', { name: /Aumenta/ })

@@ -64,16 +64,17 @@ async function check(width, height) {
   await page.evaluate(() => document.fonts.ready)
   await guide.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
   assert.deepEqual(await guide.locator('h2').evaluateAll(nodes => nodes.map(n => n.id)),
-    ['base', 'errore', 'disabled', 'guida'].map(id => path + '/' + id))
+    ['base', 'disabled', 'errore', 'guida'].map(id => path + '/' + id))
   const blocks = guide.locator('.component-example')
   const baseExample = blocks.first()
   const field = baseExample.getByRole('textbox', { name: 'Per confermare, scrivi il nome della ricetta «Luna-07»', exact: true })
   const action = baseExample.getByRole('button', { name: 'Elimina ricetta', exact: true })
   const output = baseExample.locator('output')
-  const errorExample = blocks.nth(1)
+  const errorExample = blocks.nth(2)
   const wrong = errorExample.getByRole('textbox', { name: 'Per confermare, scrivi il nome della bozza «Tramonto»', exact: true })
   const message = 'Il nome della bozza deve coincidere esattamente.'
-  const disabled = blocks.last().getByRole('textbox')
+  const disabledExample = blocks.nth(1)
+  const disabled = disabledExample.getByRole('textbox')
   const history = await page.evaluate(() => window.history.length)
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
@@ -136,10 +137,12 @@ async function check(width, height) {
     const snapshot = el => [el.value, el.disabled, el.labels[0].innerText]
     assert.equal(await disabled.count(), 1)
     assert.deepEqual(await disabled.evaluate(snapshot), ['Al', true, 'Per confermare, scrivi «Alba»'])
-    await codeToggle(errorExample).focus()
+    await codeToggle(blocks.first()).focus()
     await page.keyboard.press('Tab')
-    assert.ok(await focused(codeToggle(blocks.last())))
-    const label = blocks.last().locator('label')
+    assert.ok(await focused(codeToggle(disabledExample)))
+    await page.keyboard.press('Tab')
+    assert.ok(await focused(wrong))
+    const label = disabledExample.locator('label')
     for (const target of [label, disabled]) {
       await target.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
       const { x, y, width, height } = await target.boundingBox()

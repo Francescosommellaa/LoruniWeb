@@ -31,7 +31,7 @@ async function check(width, height) {
   assert.equal(await examples.count(), 8)
   assert.deepEqual(await examples.locator('h2').allInnerTexts(), [
     'Dimensioni', 'Varianti', 'Solo icona', 'Prefisso e suffisso', 'Angoli arrotondati',
-    'Disabilitato', 'Caricamento', 'Larghezza completa',
+    'Larghezza completa', 'Disabilitato', 'Caricamento',
   ])
   assert.equal(await examples.first().locator('h2').innerText(), 'Dimensioni')
   assert.equal(await guide.locator('.radio-group .loruni-radio input:visible').count(), 0)

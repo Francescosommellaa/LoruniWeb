@@ -16,7 +16,7 @@ const server = process.argv[3] ? null : await preview({
 })
 const base = process.argv[3] || 'http://127.0.0.1:4597/'
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['varianti', 'evidenza', 'dimensioni', 'icone', 'percorso', 'stato']
+const ids = ['dimensioni', 'varianti', 'evidenza', 'icone', 'percorso', 'stato']
 
 function compile(sources) {
   const files = []
@@ -101,12 +101,12 @@ async function check(width, height) {
     assert.ok(colors.every(c => c.visible && c.static && c.contrast >= 4.5), JSON.stringify(colors))
     fills.push(colors.map(c => c.fill))
     for (const index of [0, 1]) {
-      assert.deepEqual(await samples(index).allInnerTexts(),
+      assert.deepEqual(await samples(index + 1).allInnerTexts(),
         ['Classico', 'Novità', 'In arrivo', 'Disponibile', 'In esaurimento', 'Esaurito'])
-      assert.equal(new Set(fills.at(-1).slice(index * 6, index * 6 + 6)).size, 6)
+      assert.equal(new Set(fills.at(-1).slice(3 + index * 6, 3 + index * 6 + 6)).size, 6)
     }
-    assert.ok(fills.at(-1).slice(0, 6).every((fill, i) => fill !== fills.at(-1)[i + 6]))
-    assert.deepEqual(await samples(2).evaluateAll(nodes => nodes.map(el => el.offsetHeight)), [20, 24, 32])
+    assert.ok(fills.at(-1).slice(3, 9).every((fill, i) => fill !== fills.at(-1)[i + 9]))
+    assert.deepEqual(await samples(0).evaluateAll(nodes => nodes.map(el => el.offsetHeight)), [20, 24, 32])
     assert.deepEqual(await samples(3).evaluateAll(nodes => nodes.map(el => {
       const icon = el.querySelector('svg')
       const box = icon.getBoundingClientRect()
@@ -166,9 +166,9 @@ async function check(width, height) {
   }
   assert.notDeepEqual(fills[0], fills[1])
   await page.evaluate(() => { window.deny = true })
-  await codeToggle(blocks.first()).press('Enter')
-  await blocks.first().getByRole('button', { name: /^Copia codice/ }).press('Enter')
-  await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
+  await codeToggle(blocks.nth(1)).press('Enter')
+  await blocks.nth(1).getByRole('button', { name: /^Copia codice/ }).press('Enter')
+  await blocks.nth(1).getByText('Copia manualmente il codice qui sotto.').waitFor()
   assert.deepEqual(errors, [])
   await page.close()
   console.log(width, 'px · Badge, 6 esempi, temi, contrasto, movimento e codice OK')

@@ -46,8 +46,8 @@ async function check(width, height) {
   await page.goto(base + '#componenti/text-input')
   assert.equal(await page.locator('article h1').innerText(), 'Input')
   const article = page.locator('article.component-documentation.input-guide')
-  const sections = ['dimensioni', 'affissi', 'segmenti', 'disabled', 'ricerca', 'scorciatoia',
-    'validazione', 'etichetta', 'arrotondati', 'icone', 'password', 'sola-lettura', 'guida']
+  const sections = ['dimensioni', 'affissi', 'segmenti', 'ricerca', 'scorciatoia', 'etichetta',
+    'arrotondati', 'icone', 'password', 'disabled', 'validazione', 'sola-lettura', 'guida']
   assert.deepEqual(await article.locator('h2').evaluateAll(nodes => nodes.map(n => n.id)),
     sections.map(id => 'componenti/input/' + id))
   assert.equal(await article.locator('a[href="#componenti"]').count(), 0)

@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url)
 const { chromium } = require(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4662, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['base', 'disabled', 'senza-piede', 'senza-titolo', 'gruppi', 'errore', 'avviso']
+const ids = ['base', 'senza-piede', 'senza-titolo', 'gruppi', 'disabled', 'errore', 'avviso']
 
 function compile(sources) {
   const files = []
@@ -55,7 +55,7 @@ async function check(width, height) {
     ids.map(id => 'componenti/fieldset/' + id))
 const group = index => blocks.nth(index).locator('fieldset')
   const base = group(0)
-  const disabled = group(1)
+  const disabled = group(4)
   const activate = el => touch ? el.tap() : el.press('Space')
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
@@ -97,13 +97,13 @@ const group = index => blocks.nth(index).locator('fieldset')
     assert.equal(await base.getByText('Modifiche salvate.').count(), 0)
     assert.equal(await saved.count(), 0)
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    assert.equal(await group(2).locator('.fieldset-footer').count(), 0)
-    assert.equal(await group(3).locator('legend').count(), 0)
-    assert.equal(await blocks.nth(3).getByRole('group', { name: 'Filtri della carta' }).count(), 1)
-    assert.equal(await group(4).count(), 2)
-    const second = group(4).last().locator('input').first()
+    assert.equal(await group(1).locator('.fieldset-footer').count(), 0)
+    assert.equal(await group(2).locator('legend').count(), 0)
+    assert.equal(await blocks.nth(2).getByRole('group', { name: 'Filtri della carta' }).count(), 1)
+    assert.equal(await group(3).count(), 2)
+    const second = group(3).last().locator('input').first()
     const before = await second.isChecked()
-    await activate(group(4).first().locator('input').first())
+    await activate(group(3).first().locator('input').first())
     assert.equal(await second.isChecked(), before)
     const invalid = group(5)
     assert.equal(await invalid.getAttribute('aria-invalid'), 'true')

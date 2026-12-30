@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url)
 const { chromium } = require(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4657, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['base', 'scorrimento', 'singola', 'disabilitate', 'riquadro', 'focus', 'campo', 'mobile', 'combobox', 'toast']
+const ids = ['base', 'scorrimento', 'singola', 'riquadro', 'focus', 'campo', 'mobile', 'combobox', 'toast', 'disabilitate']
 
 function compile(sources) {
   const files = []
@@ -33,7 +33,7 @@ function compile(sources) {
 async function checkKeyboard() {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' })
   await page.goto('http://127.0.0.1:4657/#componenti/modal')
-  await page.locator('.modal-guide button[aria-haspopup=dialog]').nth(7).tap()
+  await page.locator('.modal-guide button[aria-haspopup=dialog]').nth(ids.indexOf('mobile')).tap()
   const panel = page.locator('.loruni-modal[open]')
   const field = panel.getByRole('textbox').last()
   await field.tap()
@@ -66,7 +66,7 @@ async function checkLayout(width, height) {
     await panel.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
   }
 
-  await open(7)
+  await open(ids.indexOf('mobile'))
   const fieldsVisible = await panel.locator('.text-input input').evaluateAll(fields =>
     fields.length === 2 && fields.every(field => {
       const css = getComputedStyle(field)
@@ -74,7 +74,7 @@ async function checkLayout(width, height) {
         (css.borderColor !== 'rgba(0, 0, 0, 0)' && parseFloat(css.borderWidth) > 0)
     }))
   await panel.getByRole('button', { name: 'Chiudi', exact: true }).click()
-  await open(9)
+  await open(ids.indexOf('toast'))
   await panel.getByText('Mostra notifica').click()
   const toast = panel.locator('.loruni-toast:popover-open')
   await toast.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
@@ -128,12 +128,13 @@ async function check(width, height) {
   const button = name => panel.getByRole('button', { name, exact: true })
   const locked = () => page.evaluate(() => getComputedStyle(document.documentElement).overflowY === 'hidden')
   const inside = () => panel.evaluate(el => el.contains(document.activeElement))
-  const titles = ['Cambia cocktail', 'Note di degustazione', 'Ghiaccio cristallino', 'Aggiungi alla lista',
-    'Scheda di Luna', 'Cambia bicchiere', 'Rinomina la lista', 'Modifica la ricetta', 'Scegli un cocktail', 'Prova la notifica']
+  const titles = ['Cambia cocktail', 'Note di degustazione', 'Ghiaccio cristallino', 'Scheda di Luna',
+    'Cambia bicchiere', 'Rinomina la lista', 'Modifica la ricetta', 'Scegli un cocktail', 'Prova la notifica', 'Aggiungi alla lista']
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     await page.evaluate(() => document.fonts.ready)
     for (const [i, title] of titles.entries()) {
+      const id = ids[i]
       const block = blocks.nth(i)
       const trigger = block.locator('button[aria-haspopup="dialog"]')
       const onlyTrigger = () => trigger.evaluate(el => el.parentElement.children.length === 1 &&
@@ -154,7 +155,7 @@ async function check(width, height) {
       assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= height)
       if (width < 768) assert.equal(box.y + box.height, height)
       else assert.ok(Math.abs(box.y + box.height / 2 - height / 2) <= 1)
-      if (i === 0) {
+      if (id === 'base') {
         await page.keyboard.press('Control+k')
         assert.equal(await page.locator(':modal').count(), 1)
         for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab']) {
@@ -168,7 +169,7 @@ async function check(width, height) {
         await activate(trigger)
         assert.equal(await panel.locator('.modal-body strong').innerText(), 'Luna')
         await activate(button('Scegli Alba'))
-      } else if (i === 1) {
+      } else if (id === 'scorrimento') {
         const heading = panel.getByRole('heading')
         const done = button('Fine')
         const start = await Promise.all([heading.boundingBox(), done.boundingBox()])
@@ -178,10 +179,10 @@ async function check(width, height) {
         }))
         assert.deepEqual(await Promise.all([heading.boundingBox(), done.boundingBox()]), start)
         await activate(done)
-      } else if (i === 2) {
+      } else if (id === 'singola') {
         assert.equal(await panel.locator('.modal-actions button').count(), 1)
         await activate(button('Ho capito'))
-      } else if (i === 3) {
+      } else if (id === 'disabilitate') {
         const save = button('Aggiungi')
         assert.ok(await save.isDisabled())
         const option = panel.getByRole('checkbox')
@@ -189,20 +190,20 @@ async function check(width, height) {
         else await option.press('Space')
         assert.ok(await save.isEnabled())
         await activate(save)
-      } else if (i === 4) {
+      } else if (id === 'riquadro') {
         assert.ok(await panel.locator('.material-base').isVisible())
         if (touch) await page.touchscreen.tap(8, 8)
         else await page.mouse.click(8, 8)
-      } else if (i === 5) {
+      } else if (id === 'focus') {
         assert.ok(await focused(button('Annulla')))
         await page.keyboard.press('Escape')
-      } else if (i === 6 || i === 7) {
+      } else if (id === 'campo' || id === 'mobile') {
         const input = panel.getByRole('textbox').first()
-        if (i === 6) assert.ok(await focused(input))
+        if (id === 'campo') assert.ok(await focused(input))
         else assert.equal(await panel.getByRole('textbox').count(), 2)
         await input.fill('Giardino')
         await activate(button('Salva'))
-      } else if (i === 8) {
+      } else if (id === 'combobox') {
         const field = panel.getByRole('combobox')
         assert.ok(await focused(field))
         assert.equal(await field.getAttribute('aria-expanded'), 'false')
@@ -235,8 +236,8 @@ async function check(width, height) {
       assert.equal(await page.evaluate(() => scrollY), y)
       await settle(page.locator('dialog.loruni-modal').nth(i))
       assert.ok(await onlyTrigger(), title)
-      if ([0, 3, 5, 6, 7, 8].includes(i)) {
-        if (i === 5) {
+      if (['base', 'disabilitate', 'focus', 'campo', 'mobile', 'combobox'].includes(id)) {
+        if (id === 'focus') {
           await activate(trigger)
           assert.equal(await panel.locator('.modal-body strong').innerText(), 'Calice')
           await activate(button('Usa Tumbler'))
@@ -246,18 +247,18 @@ async function check(width, height) {
         }
         await activate(trigger)
         await settle(panel)
-        const value = i === 8 ? panel.getByRole('combobox') : i === 6 || i === 7
+        const value = id === 'combobox' ? panel.getByRole('combobox') : id === 'campo' || id === 'mobile'
           ? panel.getByRole('textbox').first() : panel.locator('.modal-body strong')
         assert.ok(await value.evaluate(el => el.checkVisibility({ opacityProperty: true }) && el.offsetWidth > 0))
-        if (i === 0) assert.equal(await value.innerText(), 'Alba')
-        if (i === 3) assert.equal(await value.innerText(), 'Luna aggiunta')
-        if (i === 5) {
+        if (id === 'base') assert.equal(await value.innerText(), 'Alba')
+        if (id === 'disabilitate') assert.equal(await value.innerText(), 'Luna aggiunta')
+        if (id === 'focus') {
           assert.equal(await value.innerText(), 'Tumbler')
           await activate(button('Usa Calice'))
         } else {
-          if (i === 6 || i === 7) assert.equal(await value.inputValue(), 'Giardino')
-          if (i === 7) assert.equal(await panel.getByRole('textbox').last().inputValue(), 'Rosmarino')
-          if (i === 8) assert.equal(await value.inputValue(), 'Luna')
+          if (id === 'campo' || id === 'mobile') assert.equal(await value.inputValue(), 'Giardino')
+          if (id === 'mobile') assert.equal(await panel.getByRole('textbox').last().inputValue(), 'Rosmarino')
+          if (id === 'combobox') assert.equal(await value.inputValue(), 'Luna')
           await activate(button('Annulla'))
         }
         assert.equal(await panel.count(), 0)

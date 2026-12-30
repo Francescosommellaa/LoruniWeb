@@ -80,34 +80,34 @@ try {
       }
       assert.notEqual(rest, ink)
       await integrated()
-      assert.equal(await links.count(), 380)
+      assert.equal(await links.count(), 381)
+      assert.equal(await panel.locator('a[href="#componenti/split-button/disabled"]').innerText(), 'Disabilitato')
       const results = await links.evaluateAll(nodes => nodes.map(a => [a.hash, a.innerText]))
       checkSections(results)
       assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/select/disabled')),
         assert.AssertionError)
       assert.deepEqual(await panel.locator('a[href^="#componenti/number-input"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/number-input', ...['dimensioni', 'contatore', 'affissi', 'disabled',
-          'valute', 'percentuali', 'arrotondati', 'validazione', 'sola-lettura', 'ricetta', 'magazzino',
-          'guida'].map(id => '#componenti/number-input/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/number-input', ...['dimensioni', 'contatore', 'affissi', 'valute', 'percentuali', 'arrotondati',
+          'ricetta', 'magazzino', 'disabled', 'validazione', 'sola-lettura', 'guida'].map(id => '#componenti/number-input/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-confirmation-input"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/destructive-confirmation-input', ...['base', 'errore',
-          'disabled', 'guida'].map(id => '#componenti/destructive-confirmation-input/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/destructive-confirmation-input', ...['base', 'disabled', 'errore', 'guida'].map(id => '#componenti/destructive-confirmation-input/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/input"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/input', ...['dimensioni', 'affissi', 'segmenti', 'disabled', 'ricerca', 'scorciatoia',
-          'validazione', 'etichetta', 'arrotondati', 'icone', 'password', 'sola-lettura', 'guida'].map(id => '#componenti/input/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/input', ...['dimensioni', 'affissi', 'segmenti', 'ricerca', 'scorciatoia', 'etichetta',
+          'arrotondati', 'icone', 'password', 'disabled', 'validazione', 'sola-lettura',
+          'guida'].map(id => '#componenti/input/' + id)])
       assert.equal(await panel.locator('a[href="#componenti/text-input"]').count(), 0)
       assert.deepEqual(await panel.locator('a[href^="#componenti/label"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/label', ...['base', 'campo', 'grafia', 'disabled',
           'guida'].map(id => '#componenti/label/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/modal"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/modal', ...['base', 'scorrimento', 'singola', 'disabilitate',
-          'riquadro', 'focus', 'campo', 'mobile', 'combobox', 'toast', 'guida'].map(id => '#componenti/modal/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/modal', ...['base', 'scorrimento', 'singola', 'riquadro', 'focus', 'campo', 'mobile', 'combobox',
+          'toast', 'disabilitate', 'guida'].map(id => '#componenti/modal/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/empty-state"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/empty-state', ...['base', 'azione', 'risultati',
           'guida'].map(id => '#componenti/empty-state/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/error"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/error', ...['base', 'etichetta', 'senza-etichetta',
-          'dimensioni', 'card', 'card-azione', 'riferimento', 'guida'].map(id => '#componenti/error/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/error', ...['dimensioni', 'base', 'etichetta', 'senza-etichetta', 'card', 'card-azione',
+          'riferimento', 'guida'].map(id => '#componenti/error/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-action-modal"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/destructive-action-modal', ...['irreversibile', 'reversibile',
           'caricamento', 'errore', 'guida'].map(id => '#componenti/destructive-action-modal/' + id)])
@@ -121,11 +121,11 @@ try {
         nodes.map(a => a.hash)), ['#componenti/avatar', ...['foto', 'iniziali',
           'recensione', 'valutazione', 'guida'].map(id => '#componenti/avatar/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/filtri"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/filtri', ...['base', 'multipli', 'lista', 'suggerimenti', 'sola-lettura',
-          'permanenti', 'si-no', 'guida'].map(id => '#componenti/filtri/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/filtri', ...['base', 'multipli', 'lista', 'suggerimenti', 'permanenti', 'si-no', 'sola-lettura',
+          'guida'].map(id => '#componenti/filtri/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/fieldset"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/fieldset', ...['base', 'disabled', 'senza-piede',
-          'senza-titolo', 'gruppi', 'errore', 'avviso', 'guida'].map(id => '#componenti/fieldset/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/fieldset', ...['base', 'senza-piede', 'senza-titolo', 'gruppi', 'disabled', 'errore', 'avviso',
+          'guida'].map(id => '#componenti/fieldset/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/scroller"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/scroller', ...['verticale', 'orizzontale', 'libero',
           'verticale-pulsanti', 'orizzontale-pulsanti', 'guida'].map(id => '#componenti/scroller/' + id)])
@@ -133,8 +133,7 @@ try {
         nodes.map(a => a.hash)), ['#componenti/mostra-altro', ...['base', 'aperto', 'senza-bordo',
           'guida'].map(id => '#componenti/mostra-altro/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/badge"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/badge', ...['varianti', 'evidenza', 'dimensioni',
-          'icone', 'percorso', 'stato', 'guida'].map(id => '#componenti/badge/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/badge', ...['dimensioni', 'varianti', 'evidenza', 'icone', 'percorso', 'stato', 'guida'].map(id => '#componenti/badge/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/status-dot"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/status-dot', ...['base', 'etichetta', 'passaggi',
           'guida'].map(id => '#componenti/status-dot/' + id)])
@@ -146,14 +145,11 @@ try {
           'azione', 'annulla', 'successo', 'avviso', 'errore', 'guida'].map(id => '#componenti/toast/' + id)])
       assert.equal(await panel.locator('a[href="#componenti/switch/preferenze"]').count(), 0)
       assert.deepEqual(await panel.locator('a[href^="#componenti/switch"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/switch', ...['base', 'tema', 'dimensioni', 'etichetta',
-          'disabled', 'guida'].map(id => '#componenti/switch/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/switch', ...['dimensioni', 'base', 'tema', 'etichetta', 'disabled', 'guida'].map(id => '#componenti/switch/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/split-button"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/split-button', ...['base', 'allineamento', 'icona', 'prefisso',
-          'guida'].map(id => '#componenti/split-button/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/split-button', ...['base', 'allineamento', 'icona', 'prefisso', 'disabled', 'guida'].map(id => '#componenti/split-button/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/shaker"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/shaker', ...['base', 'dimensioni', 'colore', 'pulsante',
-          'guida'].map(id => '#componenti/shaker/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/shaker', ...['dimensioni', 'base', 'colore', 'pulsante', 'guida'].map(id => '#componenti/shaker/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/skeleton"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/skeleton', ...['dimensioni', 'contenuto', 'forme', 'statico',
           'guida'].map(id => '#componenti/skeleton/' + id)])
@@ -168,26 +164,23 @@ try {
           'unite-responsive', 'colonne', 'righe', 'sovrapposte', 'ritaglio', 'croci', 'tratteggio',
           'pagina', 'guida'].map(id => '#componenti/griglia/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/misura"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/misura', ...['base', 'valore', 'scala', 'intervalli',
-          'secondario', 'archi', 'attesa', 'spicchio', 'spicchio-dimensioni', 'spicchio-colori',
-          'guida'].map(id => '#componenti/misura/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/misura', ...['base', 'valore', 'scala', 'intervalli', 'secondario', 'archi', 'spicchio',
+          'spicchio-dimensioni', 'spicchio-colori', 'attesa', 'guida'].map(id => '#componenti/misura/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/progress-bar"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/progress-bar', ...['base', 'massimo', 'soglie', 'colori',
-          'fasi', 'larghezze', 'spessori', 'guida'].map(id => '#componenti/progress-bar/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/progress-bar', ...['larghezze', 'spessori', 'base', 'massimo', 'soglie', 'colori', 'fasi', 'guida'].map(id => '#componenti/progress-bar/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/feedback"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/feedback', ...['base', 'in-linea', 'select', 'metadati',
           'icone', 'guida'].map(id => '#componenti/feedback/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/action-button"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/action-button', ...['dimensioni', 'varianti', 'copia', 'menu',
-          'dots-menu', 'chiudi', 'password', 'contatore', 'cerca', 'calendario', 'orologio', 'comando',
-          'chevron', 'scorrimento', 'back-to-top', 'attesa', 'disabled', 'guida'].map(id => '#componenti/action-button/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/action-button', ...['dimensioni', 'varianti', 'copia', 'menu', 'dots-menu', 'chiudi', 'password',
+          'contatore', 'cerca', 'calendario', 'orologio', 'comando', 'chevron', 'scorrimento',
+          'back-to-top', 'disabled', 'attesa', 'guida'].map(id => '#componenti/action-button/' + id)])
       assert.equal(await panel.locator('a[href="#componenti/back-to-top"]').count(), 0)
       assert.deepEqual(await panel.locator('a[href^="#componenti/navigation-link/"]').evaluateAll(nodes =>
         nodes.map(a => a.hash.split('/').pop())), ['dimensioni', 'varianti', 'icona', 'icone', 'larghezza',
         'menu-verticale', 'menu-orizzontale', 'direzioni', 'disabled', 'guida'])
       assert.deepEqual(await panel.locator('a[href^="#componenti/collapse"]').evaluateAll(nodes =>
-        nodes.map(a => a.hash)), ['#componenti/collapse', ...['default', 'multiple', 'dimensioni',
-          'stati', 'disabled', 'contenuti', 'guida'].map(id => '#componenti/collapse/' + id)])
+        nodes.map(a => a.hash)), ['#componenti/collapse', ...['dimensioni', 'default', 'multiple', 'stati', 'contenuti', 'disabled', 'guida'].map(id => '#componenti/collapse/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/link/"]').evaluateAll(nodes =>
         nodes.map(a => a.hash.split('/').pop())), ['varianti', 'icone', 'testo', 'nuova-scheda', 'disabled', 'guida'])
       assert.equal(await panel.locator('a[href^="#componenti/button/"]').count(), 9)

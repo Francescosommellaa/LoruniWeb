@@ -22,7 +22,7 @@ async function check(width, height) {
     await setTheme(page, mode)
     const headings = await article.locator('h2').allInnerTexts()
     assert.deepEqual(headings, ['Dimensioni', 'Varianti', 'Solo icona', 'Prefisso e suffisso',
-      'Angoli arrotondati', 'Disabilitato', 'Caricamento', 'Larghezza completa', 'Buone pratiche'])
+      'Angoli arrotondati', 'Larghezza completa', 'Disabilitato', 'Caricamento', 'Buone pratiche'])
     assert.equal(await article.locator('h1').innerText(), 'Button')
     assert.ok(await article.locator('.lead').isVisible())
     const blocks = article.locator(':scope > section')

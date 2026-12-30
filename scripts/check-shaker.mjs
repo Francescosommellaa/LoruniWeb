@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url)
 const { chromium } = require(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4576, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
-const ids = ['base', 'dimensioni', 'colore', 'pulsante']
+const ids = ['dimensioni', 'base', 'colore', 'pulsante']
 
 function compile(sources) {
   const files = []
@@ -62,8 +62,8 @@ async function check(width, height) {
     await setTheme(page, theme)
     await page.evaluate(() => document.fonts.ready)
     assert.equal(await glyphs.count(), 7)
-    assert.equal(await blocks.first().getByRole('status').textContent(), 'Caricamento')
-    assert.deepEqual(await glyphs.evaluateAll(widths), [20, 16, 20, 24, 32, 20, 20])
+    assert.equal(await blocks.nth(1).getByRole('status').textContent(), 'Caricamento')
+    assert.deepEqual(await glyphs.evaluateAll(widths), [16, 20, 24, 32, 20, 20, 20])
     assert.ok(await glyphs.evaluateAll(nodes => nodes.every(n =>
       n.getAttribute('aria-hidden') === 'true' && n.checkVisibility({ opacityProperty: true }) &&
       n.getBoundingClientRect().height > 0 && n.querySelectorAll('path').length === 3 &&
@@ -119,9 +119,9 @@ async function check(width, height) {
     if (width === 1440 && theme === 'light') compile(sources)
   }
   await page.evaluate(() => { window.deny = true })
-  await codeToggle(blocks.first()).press('Enter')
-  await blocks.first().getByRole('button', { name: /^Copia codice/ }).press('Enter')
-  await blocks.first().getByText('Copia manualmente il codice qui sotto.').waitFor()
+  await codeToggle(blocks.nth(1)).press('Enter')
+  await blocks.nth(1).getByRole('button', { name: /^Copia codice/ }).press('Enter')
+  await blocks.nth(1).getByText('Copia manualmente il codice qui sotto.').waitFor()
   assert.deepEqual(errors, [])
   await page.close()
   console.log(width, 'px · Shaker, 4 esempi, temi, movimento e codice OK')

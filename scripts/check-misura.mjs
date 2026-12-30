@@ -13,8 +13,8 @@ const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwrig
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4496, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
 const url = 'http://127.0.0.1:4496/#componenti'
-const ids = ['base', 'valore', 'scala', 'intervalli', 'secondario', 'archi', 'attesa',
-  'spicchio', 'spicchio-dimensioni', 'spicchio-colori']
+const ids = ['base', 'valore', 'scala', 'intervalli', 'secondario', 'archi', 'spicchio',
+  'spicchio-dimensioni', 'spicchio-colori', 'attesa']
 
 async function checkPieInputs() {
   const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true } })
@@ -38,12 +38,12 @@ async function checkPie(page, blocks) {
   const samples = blocks.locator('.misura-pie')
   assert.equal(await samples.count(), 13)
   const pies = index => blocks.nth(index).locator('.misura-pie')
-  assert.deepEqual(await pies(7).evaluateAll(nodes => nodes.map(n => n.parentElement.innerText.trim())),
+  assert.deepEqual(await pies(6).evaluateAll(nodes => nodes.map(n => n.parentElement.innerText.trim())),
     ['0%', '25%', '50%', '75%', '100%'])
-  assert.deepEqual(await pies(8).evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().width)), [13, 16, 24, 32])
-  assert.deepEqual(await pies(9).evaluateAll(nodes => nodes.map(n => getComputedStyle(n).color ===
+  assert.deepEqual(await pies(7).evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().width)), [13, 16, 24, 32])
+  assert.deepEqual(await pies(8).evaluateAll(nodes => nodes.map(n => getComputedStyle(n).color ===
     getComputedStyle(n.parentElement).color)), [true, false, false, false])
-  assert.equal(await pies(9).evaluateAll(nodes => new Set(nodes.map(n => getComputedStyle(n).color)).size), 4)
+  assert.equal(await pies(8).evaluateAll(nodes => new Set(nodes.map(n => getComputedStyle(n).color)).size), 4)
   for (const icon of await samples.all()) {
     await icon.scrollIntoViewIfNeeded()
     assert.ok(await icon.evaluate(n => {
@@ -55,14 +55,14 @@ async function checkPie(page, blocks) {
     }))
   }
   // Sample the painted sector in each quadrant, starting at the top right.
-  assert.deepEqual(await pies(7).evaluateAll(nodes => nodes.map(n => {
+  assert.deepEqual(await pies(6).evaluateAll(nodes => nodes.map(n => {
     const sector = n.querySelector('circle:last-child')
     const inverse = sector.getCTM().inverse()
     return [[10, 6], [10, 10], [6, 10], [6, 6]].map(([x, y]) =>
       Number(sector.isPointInStroke(new DOMPoint(x, y).matrixTransform(inverse)))).join('')
   })), ['0000', '1000', '1100', '1110', '1111'])
-  const input = blocks.nth(8).getByRole('slider')
-  const length = () => pies(8).first().evaluate(n => parseFloat(getComputedStyle(n.lastElementChild).strokeDasharray))
+  const input = blocks.nth(7).getByRole('slider')
+  const length = () => pies(7).first().evaluate(n => parseFloat(getComputedStyle(n.lastElementChild).strokeDasharray))
   assert.equal(await length(), 50)
   await input.press('End')
   await page.waitForFunction(() => {
@@ -128,7 +128,7 @@ async function check(width, height) {
   }))
   const slider = blocks.first().getByRole('slider')
   const active = () => rings(0).last().evaluate(n => parseFloat(getComputedStyle(n.querySelector('.misura-fill')).strokeDasharray))
-  const busy = blocks.nth(6).getByRole('button', { name: 'Mostra risultato' })
+  const busy = blocks.nth(9).getByRole('button', { name: 'Mostra risultato' })
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     await page.evaluate(() => document.fonts.ready)
@@ -145,7 +145,7 @@ async function check(width, height) {
     assert.equal(remaining.length, filled.length)
     assert.ok(filled.length > 40 && filled.length < 50 && remaining.color !== filled.color)
     assert.ok((await arcs(0))[0].length < (await arcs(0))[1].length)
-    assert.deepEqual(await values(6), Array(4).fill(null))
+    assert.deepEqual(await values(9), Array(4).fill(null))
     for (const ring of await blocks.getByRole('progressbar').all()) {
       await ring.scrollIntoViewIfNeeded()
       assert.ok(await ring.evaluate(n => {
@@ -177,17 +177,17 @@ async function check(width, height) {
       nodes.flatMap(n => n.getAnimations({ subtree: true })).length), 0)
     if (width < 700) await busy.tap()
     else await busy.press('Enter')
-    assert.deepEqual(await values(6), Array(4).fill('72'))
+    assert.deepEqual(await values(9), Array(4).fill('72'))
     await slider.press('Home')
     for (let i = 0; i < 5; i++) await slider.press('PageUp')
     assert.deepEqual(await values(0), Array(4).fill('50'))
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await blocks.nth(6).getByRole('button', { name: 'Ricalcola' }).press('Space')
-    assert.ok(await rings(6).last().evaluate(n => n.getAnimations({ subtree: true }).some(a => a.playState === 'running')))
+    await blocks.nth(9).getByRole('button', { name: 'Ricalcola' }).press('Space')
+    assert.ok(await rings(9).last().evaluate(n => n.getAnimations({ subtree: true }).some(a => a.playState === 'running')))
     await page.emulateMedia({ forcedColors: 'active' })
-    assert.equal(await rings(6).last().evaluate(n => n.getAnimations({ subtree: true }).length), 0)
+    assert.equal(await rings(9).last().evaluate(n => n.getAnimations({ subtree: true }).length), 0)
     await page.emulateMedia({ forcedColors: 'none' })
-    assert.equal(await rings(6).last().evaluate(n => n.getAnimations({ subtree: true }).length), 0)
+    assert.equal(await rings(9).last().evaluate(n => n.getAnimations({ subtree: true }).length), 0)
     await checkPie(page, blocks)
     const sources = []
     for (const block of await blocks.all()) {
