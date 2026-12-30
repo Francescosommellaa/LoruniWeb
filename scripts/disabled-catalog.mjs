@@ -1,5 +1,5 @@
 // Runs only inside the local Chrome probe, with the same contrast math as the focused tests.
-export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
+export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fixedInk) {
   const forced = matchMedia('(forced-colors: active)').matches
   const report = { size: innerWidth + 'x' + innerHeight, forced, rows: [], actions: [], errors: [] }
   report.interactions = []
@@ -208,7 +208,40 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
     }
   }
 
+  // Discover fixed text even if a future component uses a different class. A completion
+  // can be accepted by the user. Buttons, icons and editable values own their state.
+  function checkFixedText(root) {
+    for (const input of all(root, '.text-input > input')) {
+      const editor = input.parentElement
+      for (const part of [editor, ...all(editor, '*')]) {
+        if (editor.contains(part.closest('button,a,svg,.combobox-completion,[popover]')) ||
+          ![...part.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue
+        const label = name(part)
+        const style = css(part)
+        if (part.matches('.select-info[role=status]')) {
+          ensure(style.clipPath === 'inset(50%)' && style.pointerEvents === 'none' &&
+            input.ariaDescribedByElements.includes(part) && !part.closest('[aria-hidden=true]'),
+            'Annuncio accessibile della selezione · ' + label)
+          continue
+        }
+        ensure(!part.isContentEditable && part.tabIndex < 0 && style.pointerEvents === 'auto' &&
+          style.cursor.endsWith('not-allowed') && style.opacity === '1', 'Testo fisso interattivo · ' + label)
+        if (forced || (input.matches(':disabled') && mutedInput(input))) {
+          muted(part)
+        } else if (input.matches(':disabled')) {
+          ensure(style.color === css(input).color, 'Testo fisso in Disabled · ' + label)
+        } else {
+          const ink = rgb(style.color)
+          ensure(String(ink) === String(fixedInk(surface(input))), 'Tinta testo fisso · ' + label + ' · ' + ink)
+          ensure(ratio(ink, fill(input)) >= 4.5, 'Testo fisso sotto 4,5:1 · ' + label)
+          ensure(String(rgb(css(input).color)) !== String(ink), 'Valore indistinguibile · ' + label)
+        }
+      }
+    }
+  }
+
   function inspect(root) {
+    checkFixedText(root)
     const controls = all(root, blocked)
     for (const el of controls) {
       for (let part = el; part && part !== root; part = part.parentElement) {

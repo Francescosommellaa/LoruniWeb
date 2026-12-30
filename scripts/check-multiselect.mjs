@@ -2,6 +2,8 @@ import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
+import { fixedInk } from './disabled-reference.mjs'
+import { paint, ratio } from './disabled-contrast.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -131,6 +133,15 @@ async function check(width, height, surface) {
   const box = await many.boundingBox()
   assert.equal(box.height, 56)
   await many.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  const { ink } = await paint(count)
+  const { fill } = await paint(many)
+  assert.deepEqual(ink, fixedInk(surface))
+  assert.ok(ratio(ink, fill) >= 4.5)
+  const chevron = many.locator('..').locator('.text-input-end button svg')
+  assert.notDeepEqual((await paint(chevron)).ink, ink)
+  await click(count)
+  assert.equal(await many.getAttribute('aria-expanded'), 'false')
+  assert.ok(await many.evaluate(el => document.activeElement !== el))
   await click(many)
   await page.waitForTimeout(330)
   assert.equal(await list.getByRole('option').count(), 300)
