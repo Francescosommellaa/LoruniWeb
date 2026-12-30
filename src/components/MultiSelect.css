@@ -8,9 +8,7 @@
 .multiselect-count {
   font: var(--font-ui-label-m);
   font-variant-numeric: tabular-nums;
-  color: var(--field-ink);
 }
-.multiselect:has(input:disabled) .multiselect-count { color: var(--field-muted); }
 .multiselect-menu {
   overflow: hidden;
 }

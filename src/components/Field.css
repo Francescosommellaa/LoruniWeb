@@ -2,6 +2,7 @@
   --field-ink: var(--colori-semantici-ui-text-primary);
   --field-secondary: var(--colori-semantici-ui-text-secondary);
   --field-muted: var(--colori-semantici-ui-text-muted);
+  --field-fixed: color-mix(in srgb, var(--colori-base-neutral-600) 95%, var(--field-ink));
   --field-fill: var(--colori-semantici-ui-surface-subtle);
   --field-hover: var(--colori-semantici-ui-border-subtle);
   --field-error: var(--colori-semantici-ui-status-error-foreground);
@@ -19,6 +20,7 @@
   --field-ink: var(--colori-semantici-ui-text-inverse);
   --field-secondary: var(--colori-semantici-brand-surface);
   --field-muted: var(--colori-semantici-ui-border-subtle);
+  --field-fixed: color-mix(in srgb, var(--colori-base-neutral-500) 95%, var(--field-ink));
   --field-fill: color-mix(in srgb, var(--colori-semantici-brand-dominant), var(--colori-semantici-ui-text-secondary));
   --field-hover: var(--colori-semantici-ui-border-control);
   --field-error: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 75%, var(--colori-semantici-ui-status-error-foreground));
@@ -40,6 +42,7 @@
     .loruni-select:not([aria-busy]) > .select-trigger[aria-disabled="true"]) {
   --field-fill: var(--field-inactive);
   --field-ink: var(--disabled-ink);
+  --field-fixed: var(--disabled-ink);
   --field-muted: var(--disabled-ink);
   --field-secondary: var(--disabled-ink);
   --field-hover: var(--disabled-edge);

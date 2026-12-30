@@ -54,11 +54,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font: var(--font-ui-body-m);
-  color: var(--disabled-label);
+}
+.input-affix, .multiselect-count {
+  color: var(--field-fixed);
+  pointer-events: auto;
   cursor: not-allowed;
   user-select: none;
 }
-[data-cursor] .input-affix {
+[data-cursor] :is(.input-affix, .multiselect-count) {
   --gesture: disabled;
   cursor: var(--cursor-disabled), not-allowed;
 }
@@ -100,7 +103,7 @@
 }
 .text-input button:disabled { cursor: not-allowed; }
 @media (hover: hover) {
-  .text-input:hover:where(:not(:has(> .input-affix:hover))) input:read-write {
+  .text-input:hover:where(:not(:has(:is(.input-affix, .multiselect-count):hover))) input:read-write {
     border-color: var(--field-status, var(--field-hover));
   }
   .text-input button:enabled:hover { color: var(--field-ink); }
@@ -111,6 +114,7 @@
   cursor: var(--cursor-text), text;
 }
 @media (forced-colors: active) {
+  .input-affix, .multiselect-count { color: GrayText; }
   .text-input input { border-color: FieldText; }
   .text-input input:disabled { border-color: GrayText; color: GrayText; }
 }
