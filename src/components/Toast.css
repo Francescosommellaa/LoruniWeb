@@ -49,24 +49,9 @@
 }
 .toast-message { flex: 1 1 10rem; min-width: 0; }
 .toast-icon {
-  width: var(--dimensions-icon-m);
-  height: auto;
+  display: grid;
   flex: none;
-  color: var(--ink);
 }
-.loruni-toast[data-variant="success"] {
-  --ink: var(--colori-semantici-ui-status-success-foreground);
-  --tint: var(--colori-semantici-ui-status-success-background);
-}
-.loruni-toast[data-variant="warning"] {
-  --ink: var(--colori-semantici-ui-status-warning-foreground);
-  --tint: var(--colori-semantici-ui-status-warning-background);
-}
-.loruni-toast[data-variant="error"] {
-  --ink: var(--colori-semantici-ui-status-error-foreground);
-  --tint: var(--colori-semantici-ui-status-error-background);
-}
-[data-surface="dark"] .toast-icon { color: color-mix(in srgb, var(--tint) 75%, var(--ink)); }
 
 @media (width < 30rem) {
   .loruni-toast { --inset: var(--dimensions-spacing-12); }

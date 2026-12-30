@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '../../src/components/Button'
 import { EmptyState } from '../../src/components/EmptyState'
+import { IconCircle } from '../../src/components/IconCircle'
 import { Link } from '../../src/components/Link'
 import { createLoruniIcon } from '../../src/icons'
 import segnalibro from '../../src/icons/actions/bookmark-outline-color.svg?no-inline'
@@ -24,7 +25,8 @@ export function Esempio() {
   )
 
   return (
-    <EmptyState heading="h3" icon={<Segnalibro />} title="Nessun cocktail salvato"
+    <EmptyState heading="h3" icon={<IconCircle icon={Segnalibro} size="large" />}
+      title="Nessun cocktail salvato"
       description="Salva un cocktail della carta per ritrovarlo tra i preferiti.">
       <Button ref={comando} onClick={() => salva(true)}>Salva Luna</Button>
       <Link href="https://example.invalid/preferiti" underlined>Guida ai preferiti</Link>

@@ -161,6 +161,8 @@ Parti da Neutral. Per uno stato usa Info, Success, Warning o Error. Il fondo pie
 
 La forma del simbolo dà significato a Icon Circle. In Feedback una faccina rossa esprime un giudizio negativo anche se l’invio riesce. Per indicare la fase o l’esito di un’operazione usa [Status Dot](#status-dot). I due componenti condividono i colori semantici e mantengono distinti nomi, misure e movimento.
 
+30 dicembre 2026 · Nei Toast di conferma, avviso ed errore usa Small accanto al messaggio. Sopra il titolo usa Large per il segnalibro dei preferiti vuoti e per la conferma dopo Riprova. In File Upload usa Medium sopra le istruzioni di Deposito e nello spazio della miniatura in Raccolta. Mantieni neutro il simbolo del file finché non c’è un errore o un rifiuto. Lascia senza disco i simboli in linea nei campi, nelle righe di testo e nei comandi compatti.
+
 ## Status Dot
 
 29 dicembre 2026 · [StatusDot](src/components/StatusDot.tsx) indica la fase o l’esito di un’operazione. Il punto misura Spacing 8 e usa il raggio Full. In coda, In corso, Pronto ed Errore usano rispettivamente Warning, Info, Success ed Error. Annullato è neutro ed Eliminato è un anello. Sul fondo scuro usa la miscela di Toast. Mostra il nome in Body S con `label` quando lo stato è indispensabile. Il punto isolato ha un nome accessibile, con `decorative` lo fornisce il testo adiacente.
