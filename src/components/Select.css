@@ -155,4 +155,11 @@
   .select-menu { outline: var(--dimensions-border-default) solid CanvasText; }
   .select-menu [data-current] { outline-color: Highlight; }
   .select-menu [role="option"][aria-disabled="true"], .select-trigger:disabled .select-value { color: GrayText; }
+  /* System GrayText is designed for Canvas, not the Highlight fill. */
+  .select-menu [role="option"][aria-selected="true"][aria-disabled="true"] {
+    forced-color-adjust: auto;
+    background: transparent;
+    outline: var(--dimensions-border-strong) solid Highlight;
+    outline-offset: calc(-1 * var(--dimensions-border-strong));
+  }
 }
