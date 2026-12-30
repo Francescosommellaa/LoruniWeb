@@ -20,7 +20,6 @@ function Rules({ items }: { items: Practice[] }) {
 }
 
 function Guide({ current }: { current: ComponentPage }) {
-  if ('page' in current) return <current.page />
   const { description, examples, comparison, practices: rules } = current.guide
   const path = current.href.slice(1)
   const sectionId = (id: string) => path + '/' + id

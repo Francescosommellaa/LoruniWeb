@@ -43,6 +43,8 @@ const pages: Record<string, LucideIcon> = {
 
 // Shared examples keep the same sign across guides. The base example uses its page icon.
 const examples: Record<string, LucideIcon> = {
+  indirizzo: TextAlignStart, continuo: Spline, regolazioni: SlidersHorizontal, estremi: MoveHorizontal,
+  superficie: FileUp, deposito: Inbox, raccolta: Grid2X2, 'pagina-corrente': Locate, scena: Image, gesti: MousePointerClick,
   guida: BookOpen, dimensioni: Ruler, varianti: Shapes, icona: Sparkle, icone: BetweenHorizontalStart,
   rounded: SquareRoundCorner, arrotondati: SquareRoundCorner, disabled: Ban, disabilitate: Ban,
   loading: LoaderCircle, attesa: Hourglass, caricamento: LoaderCircle, larghezza: MoveHorizontal,

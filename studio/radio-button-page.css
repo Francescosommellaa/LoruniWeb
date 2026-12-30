@@ -1,3 +1,0 @@
-.radio-examples > :is(.radio-group, form):not(:last-child) {
-  padding-bottom: var(--dimensions-spacing-20);
-}

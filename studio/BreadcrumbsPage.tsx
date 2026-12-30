@@ -1,103 +1,46 @@
-import { useSurface } from './theme'
-import { useState } from 'react'
-import { House, Layers, Palette } from 'lucide-react'
-import { Breadcrumbs, type BreadcrumbItem } from '../src/components/Breadcrumbs'
-import { Checkbox } from '../src/components/Checkbox'
-import { NumberInput } from '../src/components/NumberInput'
-import { Select } from '../src/components/Select'
-import { Input } from '../src/components/Input'
-import { ComponentsLink } from './ComponentsLink'
+import type { ComponentGuide } from './component-guide'
+import { StudioSurface } from './theme'
+import { Esempio as Percorso } from './breadcrumbs/Percorso'
+import percorso from './breadcrumbs/Percorso.tsx?raw'
+import { Esempio as Stati } from './breadcrumbs/Stati'
+import stati from './breadcrumbs/Stati.tsx?raw'
+import { Esempio as Corrente } from './breadcrumbs/Corrente'
+import corrente from './breadcrumbs/Corrente.tsx?raw'
+import { Esempio as Compresso } from './breadcrumbs/Compresso'
+import compresso from './breadcrumbs/Compresso.tsx?raw'
+import { Esempio as Testo } from './breadcrumbs/Testo'
+import testo from './breadcrumbs/Testo.tsx?raw'
 import './breadcrumbs-page.css'
 
-const home = { label: 'Inizio', href: '#inizio', icon: House, iconOnly: true }
-const cocktails = { label: 'Cocktail', href: '#cocktail' }
-const menu = { label: 'Menu', href: '#menu' }
-const alcoholFree = { label: 'Analcolici', href: '#analcolici' }
-const drinks = [home, menu, alcoholFree, { label: 'Rugiada' }]
-const sizes = ['small', 'medium', 'large'] as const
-const paths = [
-  { label: 'Cocktail', value: 'cocktails' },
-  { label: 'Analcolici', value: 'alcoholFree' },
-]
+const code = (source: string) => source.replaceAll('../../src/components/', './components/').trim()
 
-export function BreadcrumbsPage() {
-  const surface = useSurface()
-  const [path, setPath] = useState(paths[0].value)
-  const [title, setTitle] = useState('Aurora')
-  const [size, setSize] = useState('medium')
-  const [limit, setLimit] = useState<number | null>(3)
-  const [icons, setIcons] = useState(true)
-  const [only, setOnly] = useState(true)
-  const [collapse, setCollapse] = useState(true)
-  const isAlcoholFree = path === 'alcoholFree'
-  const items: BreadcrumbItem[] = [
-    { ...home, icon: icons ? House : undefined, iconOnly: icons && only },
-    ...(isAlcoholFree ? [menu, alcoholFree] : [cocktails]),
-    { label: title.trim() || (isAlcoholFree ? 'Rugiada' : 'Aurora') },
-  ]
-
-  return (
-    <article className="components component-guide">
-      <ComponentsLink />
-      <h1 id="titolo">Breadcrumbs</h1>
-      <p className="lead">Essenziale mostra dove ti trovi. Prova i livelli senza lasciare la scheda. L’ultima voce indica la pagina aperta.</p>
-      <section className="breadcrumb-lab" aria-label="Anteprima">
-        <div className="breadcrumb-preview">
-          <Breadcrumbs label="Percorso di esempio" items={items} size={sizes.find(value => value === size)}
-            maxItems={limit ?? undefined} collapse={collapse} />
-        </div>
-        <div className="breadcrumb-fields">
-          <Select surface={surface} label="Percorso" size="default" options={paths} value={path} onValueChange={value => {
-            setPath(value)
-            setTitle(value === 'alcoholFree' ? 'Rugiada' : 'Aurora')
-          }} />
-          <Input surface={surface} label="Pagina corrente" size="medium" value={title} onChange={event => setTitle(event.target.value)} />
-          <Select surface={surface} label="Dimensione" size="default" value={size} options={sizes.map(value => ({ value, label: value }))} onValueChange={setSize} />
-          <NumberInput surface={surface} label="Livelli visibili" size="medium" min={2} max={drinks.length} value={limit}
-            disabled={!collapse} onValueChange={setLimit} />
-        </div>
-        <div className="link-options" role="group" aria-label="Opzioni dell’anteprima">
-          <Checkbox surface={surface} label="Icona iniziale" size="touch" checked={icons} onCheckedChange={setIcons} />
-          <Checkbox surface={surface} label="Solo icona" size="touch" disabled={!icons} checked={icons && only} onCheckedChange={setOnly} />
-          <Checkbox surface={surface} label="Comprimi il percorso" size="touch" checked={collapse} onCheckedChange={setCollapse} />
-        </div>
-      </section>
-      <h2>Stati</h2>
-      <p>Passa su Cocktail, tieni premuto o raggiungilo con Tab. Cambia il colore del link, mentre testo, icona e separatori restano fermi.</p>
-      <div className="breadcrumb-states">
-        <section>
-          <h3>Default · Hover · Pressed · Focus visible</h3>
-          <Breadcrumbs label="Stati del link" items={[{ ...cocktails, icon: Layers }, { label: 'Aurora' }]} />
-        </section>
-        <section>
-          <h3>Current</h3>
-          <Breadcrumbs label="Pagina corrente" items={[menu, { label: 'Analcolici', icon: Palette }]} />
-          <p>La voce Analcolici usa il colore di Disabled. Tab salta questa voce.</p>
-        </section>
-        <section>
-          <h3>Collapsed</h3>
-          <Breadcrumbs label="Percorso compresso" items={drinks} maxItems={2} />
-          <p>Apri i tre punti con Invio o Spazio. Scorri i livelli con le frecce e torna al comando con Esc.</p>
-        </section>
-        <section>
-          <h3>Truncated</h3>
-          <Breadcrumbs label="Percorso con testo lungo" items={[home,
-            { ...menu, label: 'Le proposte della stagione estiva' },
-            { label: 'Cocktail agli agrumi e alle erbe aromatiche' }]} />
-          <p>Il testo si accorcia nello spazio disponibile. Il nome completo rimane accessibile.</p>
-        </section>
-      </div>
-      <h2>Proprietà</h2>
-      <dl>
-        <div><dt>items</dt><dd>Livelli in ordine, dalla radice alla pagina corrente. Scegli Analcolici per provare un percorso più lungo.</dd></div>
-        <div><dt>label</dt><dd>Nome completo della voce. Sul percorso identifica la navigazione per chi usa un lettore di schermo.</dd></div>
-        <div><dt>href</dt><dd>Destinazione di ogni voce precedente. Cambiando percorso cambiano anche i link. L’ultima voce resta senza destinazione.</dd></div>
-        <div><dt>icon</dt><dd>Icona prima del nome. Il separatore chevron-right resta fisso.</dd></div>
-        <div><dt>iconOnly</dt><dd>Mostra la sola icona, conservando il nome della voce.</dd></div>
-        <div><dt>size</dt><dd>Small, medium o large. La dimensione iniziale è medium.</dd></div>
-        <div><dt>maxItems</dt><dd>Numero di livelli visibili, esclusi i tre punti. Il valore iniziale è 3, il minimo è 2.</dd></div>
-        <div><dt>collapse</dt><dd>Quando il percorso supera il limite, raccoglie i livelli intermedi nel menu. Disattiva la compressione per mostrarli tutti.</dd></div>
-      </dl>
-    </article>
-  )
+export const breadcrumbsGuide: ComponentGuide = {
+  description: 'Usa Breadcrumbs per mostrare dove si trova una pagina e tornare ai livelli precedenti.',
+  examples: [
+    { id: 'percorso', title: 'Percorso e dimensioni',
+      description: 'Scegli Analcolici per aggiungere un livello. Prova le tre dimensioni e decidi quanti livelli tenere visibili.',
+      demo: <StudioSurface.Consumer>{surface => <Percorso surface={surface} />}</StudioSurface.Consumer>,
+      code: code(percorso) },
+    { id: 'stati', title: 'Stati del link',
+      description: 'Passa su Cocktail, tieni premuto o raggiungilo con Tab. Cambia il colore del link, mentre l’icona e il separatore restano fermi.',
+      demo: <div className="example-row"><Stati /></div>,
+      code: code(stati) },
+    { id: 'pagina-corrente', title: 'Pagina corrente',
+      description: 'L’ultima voce indica la pagina aperta. Ha lo stesso colore di un link disabilitato e Tab la salta.',
+      demo: <div className="example-row"><Corrente /></div>,
+      code: code(corrente) },
+    { id: 'menu', title: 'Percorso compresso',
+      description: 'Apri i tre punti con Invio o Spazio. Scorri i livelli con le frecce e torna al comando con Esc.',
+      demo: <div className="example-row"><Compresso /></div>,
+      code: code(compresso) },
+    { id: 'testo', title: 'Testo lungo',
+      description: 'Riduci la larghezza della finestra. I nomi si accorciano sullo schermo e restano completi per chi usa un lettore di schermo.',
+      demo: <div className="example-row"><Testo /></div>,
+      code: code(testo) },
+  ],
+  practices: [
+    { label: 'Percorso', text: <>Ordina <code>items</code> dalla radice alla pagina corrente. Assegna <code>href</code> solo ai livelli precedenti.</> },
+    { label: 'Etichetta', text: <>Dai un nome alla navigazione con <code>label</code>. Mantieni un nome completo per ogni livello anche quando usi <code>iconOnly</code>.</> },
+    { label: 'Spazio', text: <><code>maxItems</code> indica quanti livelli mostrare oltre ai tre punti. Il valore iniziale è 3, il minimo è 2. Imposta <code>collapse</code> su <code>false</code> per mantenerli tutti visibili.</> },
+  ],
 }

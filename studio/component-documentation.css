@@ -46,16 +46,3 @@
 @media (max-width: 22rem) {
   .component-documentation .example-frame { --gap: var(--dimensions-spacing-12); }
 }
-
-/* Existing guides keep their layout until migrated. */
-.component-guide dl { margin: 0; }
-.component-guide dl div {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: var(--dimensions-spacing-16);
-  padding-block: var(--dimensions-spacing-16);
-}
-.component-guide dd, .component-guide ul { margin: 0; color: var(--secondary); }
-.component-guide ul { padding-inline-start: var(--dimensions-spacing-20); }
-.component-guide li + li { margin-top: var(--dimensions-spacing-8); }
-.component-guide li::marker { color: var(--secondary); }

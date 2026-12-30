@@ -1,3 +1,10 @@
+.banner-lab { padding: var(--gap); }
+.banner-lab .link-options {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--dimensions-spacing-16);
+  margin-top: var(--dimensions-spacing-16);
+}
 .banner-tools {
   display: flex;
   align-items: center;
@@ -11,3 +18,4 @@
   gap: var(--dimensions-spacing-16);
 }
 .banner-fields > * { min-inline-size: 0; }
+.banner-guide .disabled-pair { border: none; padding: var(--gap); }

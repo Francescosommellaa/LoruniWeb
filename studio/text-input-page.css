@@ -1,41 +1,15 @@
-.components.input-page { margin-top: var(--dimensions-spacing-16); }
-.input-study {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--gap);
-}
-.input-examples {
+.example-row.field-demo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--dimensions-spacing-20);
-  padding: var(--gap);
-  min-width: 0;
-  border: var(--rule);
-  border-radius: var(--edge);
+  align-items: start;
 }
-.input-examples h2 {
-  display: flex;
-  align-items: center;
-  gap: var(--dimensions-spacing-8);
-  margin: 0;
-  font: var(--font-ui-heading-s);
+.field-demo > *, .disabled-pair.field-disabled > * { min-width: 0; }
+.disabled-pair.field-disabled {
+  border: none;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
 }
-.input-page p + p { margin-top: var(--dimensions-spacing-12); }
-.input-reference {
-  margin: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-}
-.input-reference dt, .input-reference dd {
-  margin: 0;
-  padding-block: var(--dimensions-spacing-16);
-}
-.input-reference dt { font: var(--font-ui-label-l); padding-right: var(--dimensions-spacing-12); }
-.input-reference dd { color: var(--secondary); }
-@media (max-width: 40rem) {
-  .input-examples { padding: var(--dimensions-spacing-16); }
-  .input-reference { display: block; }
-  .input-reference dt { padding-bottom: var(--dimensions-spacing-4); }
-  .input-reference dd { padding-top: 0; }
+
+.component-example:is([aria-labelledby$="/dimensioni"], [aria-labelledby$="/caricamento"]) .field-demo {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }

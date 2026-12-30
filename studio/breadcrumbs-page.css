@@ -1,7 +1,5 @@
 .breadcrumb-lab {
   padding: var(--dimensions-spacing-16);
-  border: var(--rule);
-  border-radius: var(--edge);
 }
 .breadcrumb-preview {
   display: grid;
@@ -16,7 +14,7 @@
   max-inline-size: 100%;
   background: var(--paper);
 }
-.breadcrumb-fields, .breadcrumb-states {
+.breadcrumb-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
   gap: var(--gap);
@@ -25,13 +23,11 @@
   --cell: calc(var(--dimensions-spacing-80) * 2);
   align-items: start;
 }
-.breadcrumb-states { --cell: calc(var(--dimensions-spacing-80) * 4); }
-.breadcrumb-fields > *, .breadcrumb-states > * { min-width: 0; }
-.breadcrumb-states h3 {
-  font: var(--font-ui-label-m);
-  margin: 0 0 var(--dimensions-spacing-8);
-}
-.breadcrumb-states p {
-  margin-top: var(--dimensions-spacing-8);
-  font: var(--font-ui-body-s);
+.breadcrumb-fields > *, .breadcrumbs-guide .example-row > * { min-width: 0; }
+.breadcrumbs-guide .example-row > .breadcrumbs { max-width: 100%; }
+.breadcrumb-lab .link-options {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--dimensions-spacing-16);
+  margin-top: var(--dimensions-spacing-16);
 }

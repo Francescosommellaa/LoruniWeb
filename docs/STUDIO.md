@@ -4,7 +4,11 @@
 
 29 dicembre 2026 · Su richiesta del titolare togli i risultati dimostrativi accanto ai comandi in tutte le schede, salvo i filtri. In Modal ritrova la scelta riaprendo il dialogo. Nei moduli usa la spunta di Button dopo la verifica e toglila alla modifica o al ripristino. Conserva gli annunci per i lettori di schermo come in Button. Mantieni visibili etichette, errori, valori necessari ai controlli e contenuti che sono oggetto della demo. Verifica le schede coinvolte con `node scripts/check-demo-results.mjs <percorso-playwright>`.
 
-Dal 29 dicembre 2026 ogni nuova scheda usa [ComponentDocumentation](../studio/ComponentDocumentation.tsx). [Button](../studio/ButtonPage.tsx) è la prima applicazione di riferimento. Le schede esistenti passano allo stesso formato alla migrazione.
+Dal 29 dicembre 2026 ogni nuova scheda usa [ComponentDocumentation](../studio/ComponentDocumentation.tsx). [Button](../studio/ButtonPage.tsx) è la prima applicazione di riferimento. Dal 30 dicembre 2026 tutte le 49 schede usano il template e il catalogo richiede una guida per ogni voce.
+
+Mantieni lo stesso percorso di lettura tra componenti simili. Parti dalle dimensioni, poi mostra le varianti e i limiti specifici. Quando disponibili, presenta nell’ordine i controlli disabilitati, il caricamento, la validazione e la sola lettura. Per i componenti senza taglie parti dal gesto principale o dalle modalità d’uso. Evita sezioni vuote e stati che il componente non supporta. Concludi sempre con Buone pratiche e le direzioni di catalogo.
+
+Dopo la build esegui `node scripts/check-catalog-guides.mjs <percorso-playwright>`. La prova verifica struttura, ancore e ricerca dell’intero catalogo. Per le 15 schede migrate in #293 verifica anche focus, pannelli, copia consentita e negata, larghezza e compilazione degli esempi in `src/`. Con `node scripts/check-studio-search.mjs <percorso-playwright>` controlla le 380 destinazioni e, per i 56 esempi e le 15 sezioni Buone pratiche aggiunte, anche ordine, titolo e percorso.
 
 1. Registra la scheda una volta in `componentGroups` di [Studio](../studio/Studio.tsx). Il catalogo fornisce nome, percorso e ordine. Scrivi una frase che spieghi quando usare il componente. Usa «Componenti» nella barra per tornare all’indice. Evita frecce di ritorno duplicate e rimandi ai Fondamenti nel corpo della scheda.
 2. Dopo il divisore, prepara almeno un esempio con identificatore stabile, titolo, eventuale frase di aiuto, demo interattiva e modulo TSX copiabile. Usa il componente ufficiale con i suoi token e gli stessi parametri nella demo e nel codice. Lascia i contatori di collaudo nello Studio.
@@ -24,7 +28,7 @@ Esporta un oggetto `ComponentGuide` e assegnalo a `guide` nel catalogo. Compila 
 
 **Regola obbligatoria per ogni demo, 29 dicembre 2026.** Usa testi e destinazioni di esempio anche nel codice copiabile. La persona deve poter ripetere l’interazione senza perdere il punto della pagina. Il template intercetta le attivazioni dei link nel corpo della scheda, anche con Invio, tocco, modificatori e pulsante centrale. Evita richieste, nuove schede, cambi di indirizzo e scritture nella cronologia. Lascia attivi pressione, focus, animazioni, selezione, validazione e risposte locali. I menu aggiornano solo la propria voce corrente. Link mostra il colore ufficiale di visita fino all’uscita dalla scheda. Non aggiungere gestori alle primitive né includere la simulazione dello Studio nel codice da copiare.
 
-Mantieni reali la barra, la ricerca, l’indice, il ritorno Componenti delle schede precedenti e le direzioni di catalogo dopo l’articolo. Dopo la build esegui `node scripts/check-demo-actions.mjs <percorso-playwright>` su tutto il catalogo. Verifica le destinazioni native in documenti isolati.
+Mantieni reali la barra, la ricerca, l’indice e le direzioni di catalogo dopo l’articolo. Dopo la build esegui `node scripts/check-demo-actions.mjs <percorso-playwright>` su tutto il catalogo. Verifica le destinazioni native in documenti isolati.
 
 La scheda fornisce solo dati e demo. Non ricreare titoli di pagina, spaziature, divisori, accordion, ricerca o navigazione. Limita il CSS locale alla disposizione dei campioni. Conserva gli identificatori pubblicati, il focus, gli effetti e il movimento ridotto.
 
@@ -96,13 +100,13 @@ Con `node scripts/check-action-dialogs.mjs <percorso-playwright>` prova i quattr
 
 Da Panoramica apri Materiali e confronta i quattro livelli di Superficie con i quattro di Fluttuante. Base ha solo il bordo. Schermo intero proietta l’ombra più ampia. Dopo la build esegui `node scripts/check-materials.mjs <percorso-playwright>` a 1440, 390 e 320 px. Anche il vecchio collegamento `#fondamenti/ombre` deve mostrare Materiali.
 
-In fondo a ogni scheda segui l’ordine dell’indice Componenti anche al cambio di gruppo. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso NavigationLink. Agli estremi mostra solo la direzione disponibile. Il ritorno all’indice resta in alto.
+In fondo a ogni scheda segui l’ordine dell’indice Componenti anche al cambio di gruppo. I NavigationLink portano alla scheda precedente a sinistra e alla successiva a destra, senza indicare le visite. Da Link puoi tornare a Button o proseguire verso NavigationLink. Agli estremi mostra solo la direzione disponibile. Per tornare all’indice usa Componenti nella barra.
 
 Separa le voci con spaziature e titoli, senza divisori. Conserva i bordi dei controlli e delle anteprime. Per le righe di navigazione usa il minimo Touch con Radius L. Distingui passaggio, pressione e focus da tastiera senza spostare testo e icone a riposo. Mantieni riconoscibile la pagina corrente.
 
-Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano lo stesso Ghost di Componenti. La direzione rimane visibile sopra il nome della destinazione e si può cliccare anche sull’etichetta. Per le misure generali apri Fondamenti e scegli Dimensioni.
+Il fondo della scheda è riservato ai componenti. Precedente e Successivo usano NavigationLink Ghost con la freccia rivolta verso la destinazione. La direzione rimane visibile sopra il nome della destinazione e si può cliccare anche sull’etichetta. Per le misure generali apri Fondamenti e scegli Dimensioni.
 
-Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwright>` per confrontare i due collegamenti con Componenti. Verifica l’onda, lo spostamento delle frecce e il ritorno allo stato iniziale.
+Dopo la build esegui `node scripts/check-component-ghost.mjs <percorso-playwright>` per confrontare le due direzioni con il Ghost di riferimento in NavigationLink. Verifica l’onda, lo spostamento delle frecce e il ritorno allo stato iniziale.
 
 Dopo la build esegui `node scripts/check-component-pages.mjs <percorso-playwright>` e `node scripts/check-button-links.mjs <percorso-playwright>` per verificare entrambi i percorsi a 1440, 390 e 320 px. Per verificare lo Studio pubblicato aggiungi il suo URL con la barra finale.
 
@@ -408,9 +412,9 @@ In `#componenti/brace` prova le barre native nelle gallerie del marchio su fondo
 
 In `#componenti/text-input` prova i sei tipi sui due fondi con dati di fantasia. Dopo la build esegui `node scripts/check-text-input.mjs <percorso-playwright>` in Chrome per verificare misure, stati, selezione, comandi e tastiera a 1440, 390 e 320 px. Esegui anche `node scripts/check-text-input-autofill.mjs <percorso-playwright>` per il riempimento nativo con dati sintetici. Entrambe le prove accettano l’URL dello Studio come ultimo argomento. Verifica separatamente su dispositivo le tastiere, le maniglie e i suggerimenti del browser.
 
-In `#componenti/textarea` prova Elastica sui due fondi. Aggiungi e cancella righe in Messaggio, incolla un elenco in Ingredienti e riduci la larghezza con una selezione attiva. Dopo la build esegui `node scripts/check-textarea.mjs <percorso-playwright>` a 1440, 390 e 320 px e `node scripts/check-textarea-autofill.mjs <percorso-playwright>` per il riempimento nativo su più righe. Per ripetere sullo Studio pubblicato aggiungi il suo URL con la barra finale. Prova anche lo scorrimento della ricetta in sola lettura.
+In `#componenti/textarea` prova il ridimensionamento del campo nei due temi. Aggiungi e cancella righe in Messaggio, incolla un elenco in Ingredienti e riduci la larghezza con una selezione attiva. Dopo la build esegui `node scripts/check-textarea.mjs <percorso-playwright>` a 1440, 390 e 320 px e `node scripts/check-textarea-autofill.mjs <percorso-playwright>` per il riempimento nativo su più righe. Per ripetere sullo Studio pubblicato aggiungi il suo URL con la barra finale. Prova anche lo scorrimento della ricetta in sola lettura.
 
-Apri le schede da Componenti e torna all’indice dalla barra. Nelle schede precedenti al template verifica anche la freccia di ritorno. Ripristina e Cambia scena sono comandi locali.
+Apri le schede da Componenti e torna all’indice dalla barra. Verifica che il corpo della scheda non ripeta il ritorno all’indice. Ripristina e Cambia scena sono comandi locali.
 
 Button, Link e NavigationLink riassumono la scelta del controllo nelle Buone pratiche. Vedi [criteri di scelta](../DESIGN.md#comandi-riferimenti-e-percorsi) e [audit e limiti](CONTROLS-AUDIT.md). `pnpm check` verifica anche contratti TypeScript, alias, composizione e rendering. Dopo le due build, `pnpm controls:dom` usa Chrome di sistema (o `CHROME_BIN`) su loopback, senza installazioni. Quality esegue anche questo controllo. Pages mantiene il comando di build senza dipendere da Chrome.
 

@@ -1,17 +1,14 @@
-.checkbox-examples fieldset {
+.checkbox-guide fieldset {
   display: block;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: none;
 }
-.checkbox-examples :is(legend, h3) {
+.checkbox-guide legend {
   margin: 0;
   padding: 0 0 var(--dimensions-spacing-8);
   font: var(--font-ui-label-l);
-}
-.checkbox-examples > :is(form, form + div) {
-  padding-top: var(--dimensions-spacing-20);
 }
 .checkbox-options {
   padding-inline-start: var(--dimensions-spacing-32);

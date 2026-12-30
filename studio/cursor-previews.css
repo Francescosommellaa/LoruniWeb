@@ -1,8 +1,6 @@
-.cursor-examples { margin-block: var(--dimensions-spacing-64) var(--dimensions-spacing-32); }
-.cursor-examples h2 { font: var(--font-brand-editorial-l); }
-.cursor-examples p { margin: var(--dimensions-spacing-8) 0 var(--dimensions-spacing-24); color: var(--secondary); font: var(--font-ui-body-m); }
 .cursor-previews {
   display: grid;
+  padding: var(--gap);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: var(--gap);
 }

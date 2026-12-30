@@ -14,7 +14,7 @@ import { markVariants } from './marks'
 import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
 import { SectionNav } from './navigation-link/SectionNav'
-import { BreadcrumbsPage } from './BreadcrumbsPage'
+import { breadcrumbsGuide } from './BreadcrumbsPage'
 import { StudioSearch } from './StudioSearch'
 import { demoActions } from './demo-actions'
 import { ComponentDocumentation } from './ComponentDocumentation'
@@ -25,7 +25,7 @@ import { actionButtonGuide } from './ActionButtonPage'
 import { toastGuide } from './ToastPage'
 import { errorGuide } from './ErrorPage'
 import { tooltipGuide } from './TooltipPage'
-import { BannerPage } from './BannerPage'
+import { bannerGuide } from './BannerPage'
 import { collapseGuide } from './CollapsePage'
 import { showMoreGuide } from './ShowMorePage'
 import { misuraGuide } from './MisuraPage'
@@ -46,27 +46,27 @@ import { separatoreGuide } from './SeparatorePage'
 import { inputGuide } from './InputPage'
 import { labelGuide } from './LabelPage'
 import { numberInputGuide } from './NumberInputGuide'
-import { SelectPage } from './SelectPage'
-import { MultiSelectPage } from './MultiSelectPage'
+import { selectGuide } from './SelectPage'
+import { multiSelectGuide } from './MultiSelectPage'
 import { filtersGuide } from './FiltersPage'
-import { DatePickerPage } from './DatePickerPage'
-import { TimePickerPage } from './TimePickerPage'
-import { CheckboxPage } from './CheckboxPage'
-import { RadioButtonPage } from './RadioButtonPage'
+import { datePickerGuide } from './DatePickerPage'
+import { timePickerGuide } from './TimePickerPage'
+import { checkboxGuide } from './CheckboxPage'
+import { radioButtonGuide } from './RadioButtonPage'
 import { choiceboxGuide } from './ChoiceboxPage'
 import { switchGuide } from './SwitchPage'
-import { SliderPage } from './SliderPage'
-import { FileUploadPage } from './FileUploadPage'
+import { sliderGuide } from './SliderPage'
+import { fileUploadGuide } from './FileUploadPage'
 import { feedbackGuide } from './FeedbackPage'
 import { fieldsetGuide } from './FieldsetPage'
-import { RangeSliderPage } from './RangeSliderPage'
-import { ComboboxPage } from './ComboboxPage'
+import { rangeSliderGuide } from './RangeSliderPage'
+import { comboboxGuide } from './ComboboxPage'
 import '../src/styles/floating-menu.css'
-import { TextareaPage } from './TextareaPage'
+import { textareaGuide } from './TextareaPage'
 import { confirmationInputGuide } from './DestructiveConfirmationInputPage'
-import { BracePage } from './BracePage'
+import { braceGuide } from './BracePage'
 import { Brace } from '../src/components/Brace'
-import { CursorPage } from './CursorPage'
+import { cursorGuide } from './CursorPage'
 
 const topics = [
   { id: 'colori', title: 'Colori', intro: 'Parti da Neutral per testi e superfici. Scegli quali dettagli evidenziare guardando la pagina nel suo insieme.', content: Colors },
@@ -201,7 +201,7 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
 const visualPages: ComponentPage[] = [
   { href: '#componenti/toast', title: 'Toast', guide: toastGuide },
   { href: '#componenti/error', title: 'Error', guide: errorGuide },
-  { href: '#componenti/banner', title: 'Banner', page: BannerPage },
+  { href: '#componenti/banner', title: 'Banner', guide: bannerGuide },
   { href: '#componenti/tooltip', title: 'Tooltip', guide: tooltipGuide },
   { href: '#componenti/collapse', title: 'Collapse', guide: collapseGuide },
   { href: '#componenti/mostra-altro', title: 'Mostra altro', guide: showMoreGuide },
@@ -220,8 +220,8 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/status-dot', title: 'Status Dot', guide: statusDotGuide },
   { href: '#componenti/avatar', title: 'Avatar', guide: avatarGuide },
   { href: '#componenti/video', title: 'Video', guide: videoGuide },
-  { href: '#componenti/brace', title: 'Brace', page: BracePage, warm: 'marchio' },
-  { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', page: CursorPage, warm: 'cursor' },
+  { href: '#componenti/brace', title: 'Brace', guide: braceGuide, warm: 'marchio' },
+  { href: '#componenti/cursor', title: 'Cursor & Smoke Effect', guide: cursorGuide, warm: 'cursor' },
 ]
 
 const componentGroups: { title: string, pages: ComponentPage[] }[] = [
@@ -231,7 +231,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/button', title: 'Button', guide: buttonGuide },
       { href: '#componenti/link', title: 'Link', guide: linkGuide },
       { href: '#componenti/navigation-link', title: 'NavigationLink', guide: navigationGuide },
-      { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', page: BreadcrumbsPage },
+      { href: '#componenti/breadcrumbs', title: 'Breadcrumbs', guide: breadcrumbsGuide },
       { href: '#componenti/action-button', title: 'Action Button', guide: actionButtonGuide },
       { href: '#componenti/split-button', title: 'Split Button', guide: splitButtonGuide },
       { href: '#componenti/switch', title: 'Switch', guide: switchGuide },
@@ -243,20 +243,20 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
       { href: '#componenti/input', title: 'Input', guide: inputGuide },
       { href: '#componenti/label', title: 'Label', guide: labelGuide },
       { href: '#componenti/number-input', title: 'Number Input', guide: numberInputGuide },
-      { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
+      { href: '#componenti/textarea', title: 'Textarea', guide: textareaGuide },
       { href: '#componenti/destructive-confirmation-input', title: 'Destructive Confirmation Input', guide: confirmationInputGuide },
-      { href: '#componenti/select', title: 'Select', page: SelectPage },
-      { href: '#componenti/combobox', title: 'Combobox', page: ComboboxPage },
-      { href: '#componenti/multiselect', title: 'MultiSelect', page: MultiSelectPage },
+      { href: '#componenti/select', title: 'Select', guide: selectGuide },
+      { href: '#componenti/combobox', title: 'Combobox', guide: comboboxGuide },
+      { href: '#componenti/multiselect', title: 'MultiSelect', guide: multiSelectGuide },
       { href: '#componenti/filtri', title: 'Filtri', guide: filtersGuide },
-      { href: '#componenti/date-picker', title: 'Date Picker', page: DatePickerPage },
-      { href: '#componenti/time-picker', title: 'Time Picker', page: TimePickerPage },
-      { href: '#componenti/checkbox', title: 'Checkbox', page: CheckboxPage },
-      { href: '#componenti/radio-button', title: 'Radio Button', page: RadioButtonPage },
+      { href: '#componenti/date-picker', title: 'Date Picker', guide: datePickerGuide },
+      { href: '#componenti/time-picker', title: 'Time Picker', guide: timePickerGuide },
+      { href: '#componenti/checkbox', title: 'Checkbox', guide: checkboxGuide },
+      { href: '#componenti/radio-button', title: 'Radio Button', guide: radioButtonGuide },
       { href: '#componenti/choicebox', title: 'Choicebox', guide: choiceboxGuide },
-      { href: '#componenti/slider', title: 'Slider', page: SliderPage },
-      { href: '#componenti/range-slider', title: 'RangeSlider', page: RangeSliderPage },
-      { href: '#componenti/file-upload', title: 'File Upload', page: FileUploadPage },
+      { href: '#componenti/slider', title: 'Slider', guide: sliderGuide },
+      { href: '#componenti/range-slider', title: 'RangeSlider', guide: rangeSliderGuide },
+      { href: '#componenti/file-upload', title: 'File Upload', guide: fileUploadGuide },
       { href: '#componenti/feedback', title: 'Feedback', guide: feedbackGuide },
       { href: '#componenti/fieldset', title: 'Fieldset', guide: fieldsetGuide },
     ],
@@ -333,7 +333,7 @@ export function Studio() {
   const topicId = slug === 'ombre' ? 'materiali' : slug
   const topic = topics.find(item => item.id === topicId) ?? topics[0]
   const component = componentPages.find(item => item.href === hash ||
-    ('guide' in item && hash.startsWith(item.href + '/')))
+    hash.startsWith(item.href + '/'))
   const subsection = component && hash !== component.href
   const title = component ? component.title + ' · Componenti'
     : section === 'Fondamenti' ? topic.title + ' · Fondamenti'

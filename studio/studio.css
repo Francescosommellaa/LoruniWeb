@@ -316,7 +316,6 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
 :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) [aria-current],
 .vertical-menu .vertical-selection { background: var(--ink); color: var(--paper); }
 article { max-width: 56rem; }
-.components-link { margin-bottom: var(--dimensions-spacing-8); }
 .components { margin: var(--dimensions-spacing-48) auto; }
 .lead {
   font: var(--font-ui-body-l);
