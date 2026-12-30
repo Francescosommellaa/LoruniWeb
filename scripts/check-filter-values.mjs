@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
+import { assertSelected } from './selected-option.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = process.argv[3] ? null : await preview({
@@ -104,7 +105,7 @@ async function check(width, height, theme) {
   assert.equal(await popup.getByRole('option').count(), 2)
   for (const name of ['Agrumato', 'Erbaceo']) {
     assert.equal(await option(name).getAttribute('aria-selected'), 'true')
-    assert.ok(await option(name).locator('svg').isVisible())
+    await assertSelected(option(name), theme)
   }
   await press(back)
   await press(option('Senza alcol'))

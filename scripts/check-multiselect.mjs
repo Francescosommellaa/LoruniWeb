@@ -1,4 +1,5 @@
 import { fieldGuide, setTheme } from './studio-theme.mjs'
+import { assertSelected } from './selected-option.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -67,7 +68,7 @@ async function check(width, height, surface) {
   assert.equal(await drinks.getAttribute('aria-expanded'), 'true')
   assert.equal(await drinks.getAttribute('aria-invalid'), null)
   const selected = option('Americano')
-  assert.ok(await selected.locator('svg.lucide-check').isVisible())
+  await assertSelected(selected, surface)
   if (!touch) {
     await selected.hover()
     await page.mouse.down()
@@ -78,6 +79,8 @@ async function check(width, height, surface) {
   await drinks.fill('bollicine')
   await click(button('Seleziona risultati (1)'))
   assert.deepEqual(await values(), ['americano', 'spritz'])
+  await assertSelected(option('Americano'), surface)
+  await assertSelected(option('Spritz'), surface)
   assert.equal(await drinks.inputValue(), '')
   assert.ok(await option('Menta e lime').isDisabled())
   assert.equal(await button('Seleziona risultati (4)').count(), 0)

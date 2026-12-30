@@ -1,4 +1,5 @@
 import { fieldGuide, freshExample, setTheme } from './studio-theme.mjs'
+import { assertSelected } from './selected-option.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -91,9 +92,12 @@ async function check(width, height) {
     assert.equal(surface[2], '16px')
     assert.equal(surface[4], 'rgba(29, 29, 33, 0.18) 0px 12px 32px 0px')
     assert.equal(surface[0], dark ? 'rgb(29, 29, 33)' : 'rgb(250, 250, 250)')
-    assert.equal(current[1], dark ? 'rgb(242, 178, 162)' : 'rgb(179, 68, 31)')
+    await assertSelected(reference.locator('[aria-current]'), name)
+    const ink = dark ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)'
+    assert.equal(current[0], ink)
+    assert.equal(current[1], surface[0])
     assert.equal(current[2], '8px')
-    assert.ok(contrast(current[1], surface[0]) >= 4.5)
+    assert.ok(contrast(current[1], current[0]) >= 4.5)
     if (!reduce) {
       assert.equal(surface[5], 'transform 0.27s ease-in-out')
       assert.equal(current[5], 'opacity 0.145s ease-in-out 0.065s')
@@ -136,10 +140,9 @@ async function check(width, height) {
     await click(role)
     await settle()
     const selected = row('Barista')
-    const ink = dark ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)'
-    assert.deepEqual(await selected.evaluate(paint), current.with(1, ink))
+    assert.deepEqual(await selected.evaluate(paint), current)
     assert.ok(contrast(ink, surface[0]) >= 4.5)
-    assert.ok(await selected.locator('.lucide-check').isVisible())
+    await assertSelected(selected, name)
     assert.ok((await selected.boundingBox()).height >= 48)
     if (!touch) {
       await selected.hover()
@@ -147,18 +150,20 @@ async function check(width, height) {
       assert.deepEqual(await highlight.boundingBox(), await selected.boundingBox())
       const hover = (await highlight.evaluate(paint))[0]
       assert.equal(hover, dark ? 'rgb(69, 69, 72)' : 'rgb(242, 242, 242)')
-      assert.equal((await selected.evaluate(paint))[1], ink)
+      await assertSelected(selected, name)
       assert.ok(contrast(ink, hover) >= 4.5)
       await page.mouse.down()
       const active = await selected.evaluate(paint)
       assert.notEqual(active[0], dark ? 'rgb(69, 69, 72)' : 'rgb(242, 242, 242)')
-      assert.equal(active[1], ink)
+      await assertSelected(selected, name, true)
+      assert.equal(active[1], surface[0])
       assert.ok(contrast(active[1], active[0]) >= 4.5)
       await page.mouse.move(1, 1)
       await page.mouse.up()
     }
     await press('ArrowDown')
     assert.equal(await selected.getAttribute('aria-selected'), 'true')
+    await assertSelected(selected, name)
     assert.equal(await role.getAttribute('aria-activedescendant'), await row('Sala').getAttribute('id'))
     assert.ok(await row('Sala').evaluate(el => parseFloat(getComputedStyle(el).outlineWidth) >= 2))
     await press('Escape')
