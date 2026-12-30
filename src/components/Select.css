@@ -112,8 +112,8 @@
   border-radius: var(--dimensions-radius-m);
 }
 /* Keep the band behind the labels, and mask rows that cannot be explored. */
-.select-options :is(.floating-caption, [aria-disabled="true"]) { position: relative; }
-.select-options :is(.floating-caption, [aria-disabled="true"])::before {
+.select-options :is(.floating-caption, [aria-disabled="true"]:not([aria-selected="true"])) { position: relative; }
+.select-options :is(.floating-caption, [aria-disabled="true"]:not([aria-selected="true"]))::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -129,10 +129,10 @@
 .select-menu [role="option"] {
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 .select-menu .select-label { flex: 1; min-width: 0; }
-.select-menu [aria-selected="false"]::after { content: ""; flex: 0 0 var(--icon); }
 .select-menu [role="option"][aria-disabled="true"] {
   color: var(--disabled-option-ink);
 }
@@ -145,6 +145,10 @@
 .select-menu [data-current] {
   outline: var(--dimensions-border-strong) solid var(--impulso-ink);
   outline-offset: calc(-1 * var(--dimensions-border-strong));
+}
+.select-menu [data-current][aria-selected="true"] {
+  outline-color: currentColor;
+  outline-offset: calc(-1 * var(--dimensions-spacing-4));
 }
 @media (forced-colors: active) {
   .select-trigger { border-color: ButtonText; }

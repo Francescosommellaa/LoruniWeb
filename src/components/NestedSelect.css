@@ -40,6 +40,7 @@
   font: var(--font-ui-body-s);
   color: var(--menu-secondary);
 }
+.filter-menu [aria-selected="true"] .select-label small { color: inherit; }
 .filter-search, .filter-search .loruni-field, .filter-menu .select-items { transition: none; }
 @media (prefers-reduced-motion: no-preference) {
   .filter-search .loruni-field { transition: margin-inline-start 170ms ease-in-out; }

@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, type PointerEvent, type ReactElement, type ReactNode } from 'react'
-import { Check } from 'lucide-react'
 import { Shaker } from './Shaker'
 
 export type SelectOption = {
@@ -97,7 +96,6 @@ export function SelectOptions({ options, selected, active, ids, choose, message,
       onClick={() => { if (!item.disabled) choose(item.value) }}>
       {item.icon && <span aria-hidden="true">{item.icon}</span>}
       <span className="select-label">{renderLabel ? renderLabel(item.label) : item.label}</span>
-      {checked && <Check aria-hidden="true" />}
     </div>
   }
 

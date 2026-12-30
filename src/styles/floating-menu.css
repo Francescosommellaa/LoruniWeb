@@ -13,6 +13,7 @@
   --menu-hover: var(--colori-semantici-ui-background-canvas);
   --menu-pressed: var(--colori-semantici-ui-surface-subtle);
   --option-pressed: var(--menu-pressed);
+  --choice-pressed: var(--colori-base-neutral-800);
   --menu-outline: none;
   --menu-scheme: light;
 }
@@ -24,6 +25,7 @@
   --menu-hover: var(--colori-base-neutral-800);
   --menu-pressed: var(--colori-base-earth-800);
   --option-pressed: var(--colori-base-neutral-600);
+  --choice-pressed: var(--colori-base-neutral-200);
   --menu-outline: var(--dimensions-border-default) solid var(--colori-base-neutral-800);
   --menu-scheme: dark;
 }
@@ -55,10 +57,29 @@
   /* The native scrollbar paints right up to the edge of a scrollable menu. */
   .floating-menu.brace[data-scrollable] { outline-offset: 0; }
 }
-.floating-menu :is(a[aria-current], [role="gridcell"][aria-selected="true"]) { color: var(--menu-accent); }
+.floating-menu [role="gridcell"][aria-selected="true"] { color: var(--menu-accent); }
+/* The committed choice stays above the moving preview, including on pointer exit. */
+.floating-menu :is(a[aria-current], [role="option"][aria-selected="true"]) {
+  background: var(--menu-ink);
+  color: var(--menu-paper);
+  --option-pressed: var(--choice-pressed);
+}
+.floating-menu a[href]:active { background: var(--option-pressed); }
+/* A tap may leave :active on the newly selected row after the finger lifts. */
+@media (hover: none) {
+  :root, [data-surface] { --choice-pressed: var(--menu-ink); }
+}
+@media (forced-colors: active) {
+  .floating-menu :is(a[aria-current], [role="option"][aria-selected="true"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    --option-pressed: Highlight;
+  }
+}
 .floating-toggle:has(:popover-open) .floating-chevron { transform: rotate(180deg); }
 @media (hover: hover) {
-  .floating-menu a:not([aria-disabled="true"]):hover {
+  .floating-menu a:where(:not([aria-disabled="true"], [aria-current])):hover {
     background: var(--menu-hover);
   }
 }

@@ -574,7 +574,6 @@ summary {
 :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:active,
 .vertical-menu:has(a[aria-current]:active) .vertical-selection { background: var(--colori-base-earth-800); }
 .switcher button:active, summary:active { background: var(--colori-semantici-ui-surface-subtle); }
-#destinations a:active { background: var(--menu-pressed); }
 nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active { color: var(--colori-base-earth-600); }
 @media (prefers-reduced-motion: no-preference) {
   .indicator.moving, .vertical-selection {
