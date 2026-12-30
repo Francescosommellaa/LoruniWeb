@@ -53,7 +53,7 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
     ensure(css(el).color === expected, name(el) + ' · ' + css(el).color + ' anziché ' + expected)
   }
 
-  // Only fully disabled fields qualify here. Check a single blocked step separately.
+  // Only fully disabled fields qualify here. Check blocked steps separately.
   const mutedInput = el => el.matches('.input-control > input, .input-split .loruni-select > input, .number-editor > input:disabled')
   // Isolate the available CSS reference. Never enable the demo or join a live radio group.
   function compare(root, labels, control) {
@@ -273,17 +273,23 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
         ensure(!el.matches(':focus'), 'Focus · ' + name(el))
       }
       if (el.matches('.control-surface,.loruni-link,.navigation-link,.collapse-trigger')) checkAction(el)
-      else if (el.matches('.number-step:disabled') && el.closest('.number-row')?.querySelector('.number-step:enabled')) {
+      else if (el.matches('.number-step:disabled') && el.closest('.number-row')?.querySelector('input:enabled')) {
         const row = el.closest('.number-row')
         const other = row.querySelector('.number-step:enabled')
         const input = row.querySelector('input')
-        ensure(input.matches(':read-write') && visible(other), 'Direzione disponibile · ' + name(el))
+        if (other) ensure(input.matches(':read-write') && visible(other), 'Direzione disponibile · ' + name(el))
+        else {
+          ensure(all(row, '.number-step:disabled').length === 2, 'Passi bloccati · ' + name(el))
+          compare(el.closest('.loruni-field'), [el, el.querySelector('svg')])
+        }
         muted(el)
         muted(el.querySelector('svg'))
         if (!forced) {
-          const ink = rgb(css(other.querySelector('svg')).color)
-          ensure(ratio(ink, rgb(css(el).color)) >= 3, 'Distinzione del passo · ' + name(el))
-          ensure(ratio(ink, fill(input)) >= 4.5, 'Passo disponibile · ' + name(other))
+          if (other) {
+            const ink = rgb(css(other.querySelector('svg')).color)
+            ensure(ratio(ink, rgb(css(el).color)) >= 3, 'Distinzione del passo · ' + name(el))
+            ensure(ratio(ink, fill(input)) >= 4.5, 'Passo disponibile · ' + name(other))
+          } else ensure(ratio(rgb(css(input).color), fill(input)) >= 4.5, 'Valore del campo · ' + name(input))
           const indicator = el.querySelector('.elastic-indicator')
           if (el.parentElement === row) {
             const paper = surface(el) === 'dark' ? [37, 37, 41] : [246, 246, 246]
