@@ -19,9 +19,25 @@ async function band(menu) {
     ctx.drawImage(img, 0, 0)
     const { data } = ctx.getImageData(Math.floor(img.width / 2), 0, 1, img.height)
     const dark = document.documentElement.dataset.surface === 'dark'
+    // Impulso Soft now uses the same neutral as the selection. Only its
+    // exact two-pixel strokes, two pixels outside the link, are separate.
+    const focus = nav.querySelector('a:focus-visible')
+    const ring = new Set()
+    if (focus) {
+      const top = focus.offsetTop
+      const bottom = top + focus.offsetHeight
+      for (const y of [top - 4, top - 3, bottom + 2, bottom + 3]) {
+        if (y >= 0 && y < img.height) ring.add(y)
+      }
+    }
     const rows = []
     for (let y = 0; y < img.height; y++) {
       const rgb = data.subarray(4 * y, 4 * y + 3)
+      if (ring.has(y)) {
+        const ink = dark ? '250,250,250' : '29,29,33'
+        if (rgb.join() !== ink) throw Error('Contorno di focus assente o errato alla riga ' + y)
+        continue
+      }
       if (rgb.every(channel => dark ? channel > 200 : channel < 80)) rows.push(y)
     }
     return [rows[0], rows.length, rows.at(-1)]

@@ -110,7 +110,10 @@ async function check(width, height, surface) {
   await page.waitForTimeout(320)
   assert.equal(await selected.getAttribute('aria-selected'), 'true')
   const color = await selected.evaluate(el => getComputedStyle(el).color)
-  assert.notEqual(color, await option('Spritz').evaluate(el => getComputedStyle(el).color))
+  assert.equal(color, surface === 'scuro' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)')
+  assert.equal(color, await option('Spritz').evaluate(el => getComputedStyle(el).color))
+  assert.equal(await selected.locator('svg.lucide-check').evaluate(el => getComputedStyle(el).stroke), color)
+  assert.equal(await option('Spritz').locator('svg.lucide-check').count(), 0)
   if (!touch) {
     await selected.hover()
     await page.mouse.down()

@@ -14,7 +14,7 @@ const sections = {
   breadcrumbs: [['percorso', 'Percorso e dimensioni'], ['stati', 'Stati del link'],
     ['pagina-corrente', 'Pagina corrente'], ['menu', 'Percorso compresso'], ['testo', 'Testo lungo']],
   textarea: [sizes, disabled, ['indirizzo', 'Compilazione automatica'], validation, ['sola-lettura', 'Sola lettura']],
-  select: menus, combobox: menus, multiselect: menus,
+  select: [sizes, ['due-livelli', 'Scelta a due livelli'], ...menus.slice(1)], combobox: menus, multiselect: menus,
   'date-picker': [sizes, ['calendario', 'Date disponibili'], disabled, validation],
   'time-picker': [sizes, ['orologio', 'Orari disponibili'], disabled, validation],
   checkbox: [sizes, ['disabled', 'Opzioni disabilitate'], ['gruppo', 'Selezione collettiva'], validation],
@@ -38,7 +38,7 @@ function checkSections(results) {
     assert.deepEqual(results.filter(([hash]) => hash.startsWith(page + '/')), expected, page)
     total += expected.length
   }
-  assert.equal(total, 77)
+  assert.equal(total, 78)
 }
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -82,7 +82,7 @@ try {
       }
       assert.notEqual(rest, ink)
       await integrated()
-      assert.equal(await links.count(), 388)
+      assert.equal(await links.count(), 389)
       assert.equal(await panel.locator('a[href="#componenti/split-button/disabled"]').innerText(), 'Disabilitato')
       const results = await links.evaluateAll(nodes => nodes.map(a => [a.hash, a.innerText]))
       checkSections(results)

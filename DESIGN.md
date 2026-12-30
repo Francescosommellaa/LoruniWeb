@@ -480,7 +480,9 @@ La pagina controlla valore, errore ed esecuzione. Scegli un nome univoco non vuo
 
 28 dicembre 2026 · Il titolare ha scelto **Sospesa**. Usa Select per scelte singole e circoscritte, come ruolo e aliquota IVA. Il controllo non è editabile. Una lettera sposta il focus per iniziale senza filtrare l’elenco. Usa Field e Superficie con le quattro altezze geometriche. Condividi con Studio/Sito web la superficie flottante, l’ombra High, il passaggio, la spunta, i raggi concentrici e il movimento reversibile. Riserva i link alla navigazione. Nessun campo di ricerca, testo libero o selezione multipla.
 
-Il valore confermato conserva colore Action Primary e spunta senza riempimento permanente. Passaggio, pressione e focus da tastiera sono indipendenti. Apertura, errore e valore possono coesistere. Nessuna variazione di ingombro durante il gesto. Il menu si adatta allo spazio e scorre al proprio interno. La demo rimane locale allo Studio.
+30 dicembre 2026 · #299. Su richiesta del titolare, per le opzioni di Select, Combobox, MultiSelect e Filtri la spunta identifica la scelta confermata. Testo, icone e spunta mantengono Text Primary su chiaro o Text Inverse su scuro anche al passaggio, in pressione e con il focus. Questa regola sostituisce Action Primary e Vermilion 200 per queste opzioni. Restano distinti Disabled, i picker e la destinazione corrente in Studio/Sito web.
+
+Il fondo neutro segue il mouse o la navigazione da tastiera. La spunta resta ferma sulla scelta confermata, senza riempimento permanente. Il contorno segue subito il focus da tastiera. Apertura, errore e valore possono coesistere. Nessuna variazione di ingombro durante il gesto. Il menu si adatta allo spazio e scorre al proprio interno. La demo rimane locale allo Studio.
 
 | Proprietà | Uso |
 | --- | --- |
@@ -497,6 +499,12 @@ Il valore confermato conserva colore Action Primary e spunta senza riempimento p
 Default mostra la superficie neutra. Hover e Active cambiano il bordo, Focus conserva Impulso Soft, Open ruota il chevron. Filled e Invalid restano leggibili anche a menu aperto. Disabled blocca scelta e cancellazione. Loading ed Empty mantengono consultabile il messaggio. Nella lista Default e Selected hanno fondo neutro. Hover e Active variano il fondo anche in Selected + Hover e Selected + Active. Il focus da tastiera contorna la voce esplorata. Le voci Disabled non ricevono il focus.
 
 Invio e Spazio aprono o confermano. Frecce, Home, Fine e iniziale spostano il riferimento attivo senza cambiare valore. Tab prosegue, Esc e il clic esterno chiudono. La scelta confermata chiude il menu. Per le prove vedi [Studio](docs/STUDIO.md#select).
+
+### Scelta a due livelli
+
+30 dicembre 2026 · #299. Per scegliere prima un gruppo e poi uno o più valori, importa anche `NestedSelect` da `src/components/Select`. Passa `label` per il comando e `groups` per le voci. Ogni gruppo ha `key`, `label`, `options`, `value` e `onValueChange`. Usa chiavi univoche e valori non vuoti. La scelta singola restituisce una stringa e chiude subito. Con `multiple: true` passa un array di chiavi e aggiorna le scelte a ogni gesto. Il pannello resta aperto. La ricerca rimane locale a ciascun livello. Indietro o Esc dal secondo livello tornano al primo. Esc dal primo restituisce il focus al comando.
+
+Filtri usa lo stesso componente. Per un criterio già aperto alla modifica passa direttamente `group`. Suggerimenti, rimozione, valori iniziali e combinazione dei criteri appartengono a Filtri. Il campo Select semplice resta di sola scelta.
 
 ## Combobox
 

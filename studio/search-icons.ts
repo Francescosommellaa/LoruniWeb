@@ -47,7 +47,7 @@ const examples: Record<string, LucideIcon> = {
   superficie: FileUp, deposito: Inbox, raccolta: Grid2X2, 'pagina-corrente': Locate, scena: Image, gesti: MousePointerClick,
   guida: BookOpen, dimensioni: Ruler, varianti: Shapes, icona: Sparkle, icone: BetweenHorizontalStart,
   rounded: SquareRoundCorner, arrotondati: SquareRoundCorner, disabled: Ban, disabilitate: Ban,
-  loading: LoaderCircle, attesa: Hourglass, caricamento: LoaderCircle, larghezza: MoveHorizontal,
+  loading: LoaderCircle, attesa: Hourglass, caricamento: LoaderCircle, larghezza: MoveHorizontal, 'due-livelli': ListTree,
   testo: TextCursor, 'nuova-scheda': ExternalLink, 'menu-verticale': Rows3, 'menu-orizzontale': Columns3,
   direzioni: ArrowLeftRight, copia: Copy, menu: Menu, 'dots-menu': Ellipsis, chiudi: X, password: Eye,
   contatore: ListPlus, cerca: Search, calendario: CalendarDays, orologio: Clock, comando: Command,

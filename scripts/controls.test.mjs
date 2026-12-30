@@ -146,6 +146,13 @@ test('il colore di visita resta confinato ai riferimenti di contenuto', () => {
   }
 })
 
+test('NestedSelect non può essere annidato in un comando o collegamento', async () => {
+  const { audit } = await import('./control-audit.mjs')
+  for (const source of ['<Button><NestedSelect/></Button>', '<Link href="/"><NestedSelect/></Link>']) {
+    assert.ok(audit({ 'view.tsx': source }).length, source)
+  }
+})
+
 test('MultiSelect non può essere annidato in un comando o collegamento', async () => {
   const { audit } = await import('./control-audit.mjs')
   for (const source of ['<Button><MultiSelect/></Button>', '<Link href="/"><MultiSelect/></Link>']) {

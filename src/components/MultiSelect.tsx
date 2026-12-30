@@ -3,7 +3,7 @@ import { ActionButton } from './ActionButton'
 import { Button } from './Button'
 import type { ComboboxProps } from './Combobox'
 import { Field } from './Field'
-import { SelectIcon, SelectOptions } from './SelectOptions'
+import { SelectIcon, SelectItems, SelectOptions } from './SelectOptions'
 import { flatten, search, type ComboboxOption, type ComboboxOptions } from './combobox-search'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import { useAssistedSearch } from './useAssistedSearch'
@@ -226,9 +226,9 @@ export function MultiSelect({
     </div>}
     <div ref={list} id={listId} className="brace brace-window" data-surface={surface} role="listbox" tabIndex={-1}
       aria-label={label} aria-multiselectable="true" aria-busy={busy || undefined}>
-      <div className="select-items">
+      <SelectItems open={open} activeId={activeId}>
         <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
-      </div>
+      </SelectItems>
     </div>
     {note && <div className="floating-caption">{note}</div>}
     {!disabled && (canAdd || canClear) && <div className="multiselect-tools">

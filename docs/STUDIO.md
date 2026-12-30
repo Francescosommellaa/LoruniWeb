@@ -10,7 +10,7 @@ Mantieni lo stesso percorso di lettura tra componenti simili. Parti dalle dimens
 
 30 dicembre 2026 · #296. Nelle altre 34 schede applica lo stesso ordine anche in Cerca. In Button mostra Larghezza completa prima degli stati. In Progress Bar le dimensioni sono Larghezze e Spessori. In Misura confronta prima le misure dell’anello e raggruppa le varianti dello spicchio prima dell’attesa. Mantieni i gesti che spiegano un blocco parziale. In Switch restano disponibili le opzioni ai lati di quella bloccata. In Modal lascia sempre attivo Annulla mentre la scelta abilita Aggiungi.
 
-Dopo la build esegui `node scripts/check-catalog-guides.mjs <percorso-playwright>`. La prova verifica struttura, ordine di lettura, ancore e corrispondenza tra ogni scheda e la ricerca. Per le 15 schede migrate in #293 verifica anche focus, pannelli, copia consentita e negata, larghezza e compilazione degli esempi in `src/`. Con `node scripts/check-studio-search.mjs <percorso-playwright>` controlla le 388 destinazioni e, per le 15 schede migrate e Icon Circle, anche ordine, titolo e percorso dei 61 esempi e delle 16 sezioni Buone pratiche.
+Dopo la build esegui `node scripts/check-catalog-guides.mjs <percorso-playwright>`. La prova verifica struttura, ordine di lettura, ancore e corrispondenza tra ogni scheda e la ricerca. Per le 15 schede migrate in #293 verifica anche focus, pannelli, copia consentita e negata, larghezza e compilazione degli esempi in `src/`. Con `node scripts/check-studio-search.mjs <percorso-playwright>` controlla le 389 destinazioni e, per le 15 schede migrate e Icon Circle, anche ordine, titolo e percorso dei 62 esempi e delle 16 sezioni Buone pratiche.
 
 1. Registra la scheda una volta in `componentGroups` di [Studio](../studio/Studio.tsx). Il catalogo fornisce nome, percorso e ordine. Scrivi una frase che spieghi quando usare il componente. Usa «Componenti» nella barra per tornare all’indice. Evita frecce di ritorno duplicate e rimandi ai Fondamenti nel corpo della scheda.
 2. Dopo il divisore, prepara almeno un esempio con identificatore stabile, titolo, eventuale frase di aiuto, demo interattiva e modulo TSX copiabile. Usa il componente ufficiale con i suoi token e gli stessi parametri nella demo e nel codice. Lascia i contatori di collaudo nello Studio.
@@ -168,7 +168,7 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 
 ## Icon Circle
 
-30 dicembre 2026 · [Icon Circle](../studio/IconCirclePage.tsx) segue Badge. Confronta dimensioni, colori e fondo pieno. Cambia la disponibilità e prova i giudizi di Feedback. Il catalogo conta 50 schede e Cerca 388 destinazioni. Verifica le cinque demo, la copia, il contrasto, le interruzioni e i due temi a 1440, 390 e 320 px con `node scripts/check-icon-circle.mjs <percorso-playwright>`. Ripeti le prove di Feedback e della card Error.
+30 dicembre 2026 · [Icon Circle](../studio/IconCirclePage.tsx) segue Badge. Confronta dimensioni, colori e fondo pieno. Cambia la disponibilità e prova i giudizi di Feedback. Il catalogo conta 50 schede e Cerca 389 destinazioni. Verifica le cinque demo, la copia, il contrasto, le interruzioni e i due temi a 1440, 390 e 320 px con `node scripts/check-icon-circle.mjs <percorso-playwright>`. Ripeti le prove di Feedback e della card Error.
 
 ## Status Dot
 
@@ -298,11 +298,17 @@ Dopo la build esegui `node scripts/check-destructive-confirmation-input.mjs <per
 
 ## Select
 
+30 dicembre 2026 · Nei menu che scorrono fino al bordo il profilo resta esterno alla presa di Brace. A fine elenco verifica tutti e sei i pixel di larghezza dell’indicatore (RGB 231, 69, 29) e della traccia percorsa (RGB 244, 192, 179 su chiaro o 118, 47, 31 su scuro).
+
+30 dicembre 2026 · In `#componenti/select/due-livelli` apri «Componi il servizio». Cerca un bicchiere e scegli Coppa. Riapri, aggiungi due guarnizioni e torna ai gruppi. Verifica le scelte al rientro e la chiusura con Esc. Copia l’esempio per riusare NestedSelect anche fuori da Filtri.
+
+Esegui `node scripts/check-select-exploration.mjs <percorso-playwright>` dopo la build. Nei due temi verifica testo e spunte neutri, fondo mobile, inversione, passaggio tra frecce e mouse, riduzione del movimento e livelli. Confronta anche i criteri e i valori di Filtri. La destinazione corrente di Studio/Sito web conserva il colore di accento.
+
 Con il mouse passa sulle voci, sulle icone e sulla spunta. Verifica Hover e Press di Cursor e il cursore Disabled su Responsabile. In Fascia oraria trascina la presa di Brace fino in fondo e risali. La presa si allarga verso l’interno senza spostare le opzioni. Esegui `node scripts/check-select-pointer.mjs <percorso-playwright>` con le barre native visibili. Il comando controlla anche i pixel di indicatore e traccia sui due fondi. Aggiungi l’URL con barra finale per verificare lo Studio pubblicato.
 
 Apri `#componenti/select` dopo Destructive Confirmation Input. Confronta Sospesa su entrambi i fondi. Usa Select per un elenco breve e definito. In Ruolo premi S per spostarti su Sala. Il campo non è editabile e la lista rimane completa. Controlla anche Aliquota IVA. Prova Verifica senza Ruolo, scegli una voce, riapri e passa dalla voce selezionata a una diversa. Controlla la spunta durante la pressione, annulla con Esc, cancella e ripristina. Cambia il turno per risolvere l’errore. Alterna caricamento e opzioni di Sede. In Fascia oraria prova una voce lunga, poi apri vicino al margine inferiore e cambia la dimensione della finestra.
 
-Dopo `pnpm studio:deploy` esegui `node scripts/check-select.mjs <percorso-playwright>` con Chrome. Per la versione pubblicata aggiungi l’URL dello Studio con barra finale. A 1440, 390 e 320 px il controllo confronta superficie, ombra e selezione con Studio/Sito web, verifica gruppi, tastiera, modulo, scroll e riduzione del movimento. A 390 px verifica anche i fotogrammi iniziale e finale di un menu più largo del campo. Il tocco è emulato. Prova separatamente lettore di schermo e dispositivo fisico.
+Dopo `pnpm studio:deploy` esegui `node scripts/check-select.mjs <percorso-playwright>` con Chrome. Per la versione pubblicata aggiungi l’URL dello Studio con barra finale. A 1440, 390 e 320 px il controllo confronta superficie e ombra con Studio/Sito web, distingue le due tinte di selezione e verifica gruppi, tastiera, modulo, scroll e riduzione del movimento. A 390 px verifica anche i fotogrammi iniziale e finale di un menu più largo del campo. Il tocco è emulato. Prova separatamente lettore di schermo e dispositivo fisico.
 
 ## Combobox
 

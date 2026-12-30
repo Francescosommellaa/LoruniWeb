@@ -578,9 +578,8 @@ summary {
 nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active { color: var(--colori-base-earth-600); }
 @media (prefers-reduced-motion: no-preference) {
   .indicator.moving, .vertical-selection {
-    --selection-duration: 400ms;
     transition-duration: var(--selection-duration);
-    transition-timing-function: ease-in-out;
+    transition-timing-function: var(--selection-easing);
   }
   .indicator.moving {
     transition-property: --section-slide;

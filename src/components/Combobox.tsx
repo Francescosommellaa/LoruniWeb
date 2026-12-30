@@ -7,7 +7,7 @@ import { ActionButton } from './ActionButton'
 import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
 import type { SelectProps } from './Select'
-import { SelectIcon, SelectOptions } from './SelectOptions'
+import { SelectIcon, SelectItems, SelectOptions } from './SelectOptions'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import {
   flatten, search,
@@ -240,9 +240,9 @@ export function Combobox({
         role="listbox" aria-label={label} aria-busy={busy || undefined}
         inert={!open} aria-hidden={!open} onMouseDown={event => event.preventDefault()}
         onBeforeToggle={event => { if (event.newState === 'closed' && open) restore() }}>
-        <div className="select-items">
+        <SelectItems open={open} activeId={activeId}>
           <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
-        </div>
+        </SelectItems>
       </div>
       <span className="select-info" role="status" aria-atomic="true" id={listId + '-info'}>
         {message || suggestion || (selected ? 'Selezione ' + selected.label : '')}
