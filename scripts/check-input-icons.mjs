@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
+import { checkGrayText, disabledInk } from './disabled-reference.mjs'
 import { setTheme } from './studio-theme.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -68,6 +69,43 @@ async function check(width, height, theme) {
   }))
   assert.deepEqual(state, { author: ['start:svg'], second: ['end:svg'], profile: ['start:@'],
     password: ['start:svg', 'end:svg', 'end:svg'], divider: true, urls: 0 })
+  const muted = 'rgb(' + disabledInk(theme).join(', ') + ')'
+  const affixes = area.locator('.input-affix')
+  const fixed = await affixes.evaluateAll((parts, ink) => parts.filter(part => {
+    const css = getComputedStyle(part)
+    const input = part.parentElement.querySelector('input')
+    return css.color === ink && css.cursor.endsWith('not-allowed') && css.pointerEvents !== 'none' &&
+      part.tabIndex < 0 && part.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+      input.ariaDescribedByElements.includes(part)
+  }).map(part => part.innerText), muted)
+  for (const text of ['persone', 'LOT-', '-IT', '@', 'https://', '€', 'ml', 'min', 'Ctrl K']) {
+    assert.ok(fixed.includes(text), text + ' deve restare visibile e inattivo')
+  }
+  assert.equal(fixed.length, await affixes.count())
+  for (const name of ['Capienza', 'Lotto']) {
+    const editor = field(name)
+    for (const part of await editor.locator('..').locator('.input-affix').all()) {
+      await hit(part)
+      assert.ok(await editor.evaluate(el => el !== document.activeElement))
+    }
+    await hit(editor)
+    await page.keyboard.type('47')
+    assert.equal(await editor.inputValue(), '47')
+    assert.notEqual(await editor.evaluate(el => getComputedStyle(el).color), muted)
+  }
+  const quick = field('Ricerca rapida')
+  await quick.fill('lime')
+  const hint = quick.locator('..').locator('.input-affix')
+  assert.equal(await hint.innerText(), 'Esc')
+  assert.equal(await hint.evaluate(el => getComputedStyle(el).color), muted)
+  await quick.press('Escape')
+  assert.equal(await hint.innerText(), 'Ctrl K')
+  for (const editor of [author, second, quick, field('Lotto')]) {
+    const icon = editor.locator('..').locator('svg:visible')
+    assert.notEqual(await icon.evaluate(el => getComputedStyle(el).color), muted)
+  }
+  await page.emulateMedia({ forcedColors: 'active' })
+  await checkGrayText(affixes)
   await page.close()
   console.log(width, theme, 'Icone, prefisso e divisore dei comandi OK')
 }

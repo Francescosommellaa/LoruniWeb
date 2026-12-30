@@ -42,15 +42,6 @@
 .input-split[data-side="end"] .loruni-select input {
   padding-inline-end: calc(var(--height) - var(--gap));
 }
-.input-split[data-side="end"] .input-affix[data-side="prefix"] {
-  color: var(--disabled-label);
-  pointer-events: auto;
-  cursor: not-allowed;
-}
-[data-cursor] .input-split[data-side="end"] .input-affix[data-side="prefix"] {
-  --gesture: disabled;
-  cursor: var(--cursor-disabled), not-allowed;
-}
 .input-split .loruni-select { --field-status: initial; }
 .input-split .text-input:focus-within { z-index: 1; }
 

@@ -54,8 +54,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font: var(--font-ui-body-m);
-  pointer-events: none;
+  color: var(--disabled-label);
+  cursor: not-allowed;
   user-select: none;
+}
+[data-cursor] .input-affix {
+  --gesture: disabled;
+  cursor: var(--cursor-disabled), not-allowed;
 }
 .input-affix[data-side="prefix"] {
   inset-inline-start: calc(var(--field-border) + var(--inset) + var(--start));
@@ -95,7 +100,9 @@
 }
 .text-input button:disabled { cursor: not-allowed; }
 @media (hover: hover) {
-  .text-input:hover input:read-write { border-color: var(--field-status, var(--field-hover)); }
+  .text-input:hover:where(:not(:has(> .input-affix:hover))) input:read-write {
+    border-color: var(--field-status, var(--field-hover));
+  }
   .text-input button:enabled:hover { color: var(--field-ink); }
 }
 /* Cursor already targets text and search. Extend its Text state to the other native types. */
