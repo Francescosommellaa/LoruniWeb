@@ -4,6 +4,7 @@ import { Check, CloudUpload, FileImage, FileText, Paperclip, Plus } from 'lucide
 import { ActionButton } from '../src/components/ActionButton'
 import { Button } from '../src/components/Button'
 import { Field } from '../src/components/Field'
+import { IconCircle } from '../src/components/IconCircle'
 import { Shaker } from '../src/components/Shaker'
 import { rebound } from '../src/components/elastic-choice'
 import type { SelectProps } from '../src/components/Select'
@@ -167,7 +168,7 @@ export function FileUpload(props: FileUploadProps) {
 
   const action = limit && !unavailable ? 'Limite raggiunto' : reading ? 'Controllo firma…' :
     drag && !blocked ? 'Rilascia qui' : compact ? (multiple ? 'Aggiungi file' : 'Scegli file') : 'Trascina qui le immagini'
-  const Icon = !compact ? CloudUpload : mode === 'raccolta' ? Plus : Paperclip
+  const Icon = mode === 'raccolta' ? Plus : Paperclip
   return <div data-upload={mode} data-full={fullWidth || undefined}>
     <Field label={label} id={id} surface={surface} required={required} disabled={disabled}
       helperText={description} validation={error ? { state: 'error', message: error } : { state: 'neutral' }}>
@@ -202,7 +203,7 @@ export function FileUpload(props: FileUploadProps) {
             }}>
             <span className="elastic-choice" data-size={size} aria-hidden="true">
               <span className="elastic-indicator" ref={glyph}>
-                {checking ? <Shaker decorative /> : <Icon />}
+                {checking ? <Shaker decorative /> : compact ? <Icon /> : <IconCircle icon={CloudUpload} />}
               </span>
             </span>
             <span>{action}</span>
@@ -224,7 +225,11 @@ export function FileUpload(props: FileUploadProps) {
                 stage === 'Selezionato' && sample ? 'Avvia' : stage === 'Errore' && !sample?.retried ? 'Riprova' : ''
               return <li key={'sample' in item ? item.sample : item.id} data-stage={stage}>
                 {preview ? <div className="upload-preview" role="img" aria-label={'Esempio ' + file.name}
-                  data-art={sample.sample} /> : <Mark aria-hidden="true" />}
+                  data-art={sample.sample} /> : mode === 'raccolta' ? (
+                    <div className="upload-placeholder">
+                      <IconCircle icon={Mark} variant={stage === 'Errore' || stage === 'Rifiutato' ? 'error' : 'neutral'} />
+                    </div>
+                  ) : <Mark aria-hidden="true" />}
                 <div className="upload-info">
                   <strong>{file.name}</strong>
                   <span>{sample ? 'Campione' : 'Solo locale'}{showFileSize && ' · ' + fileSize(file.size)}</span>

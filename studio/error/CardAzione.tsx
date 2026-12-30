@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { CircleCheck } from 'lucide-react'
 import { Button } from '../../src/components/Button'
 import { Error } from '../../src/components/Error'
+import { IconCircle } from '../../src/components/IconCircle'
 
 export function Esempio() {
   const [stato, impostaStato] = useState<'errore' | 'attesa' | 'pronto'>()
@@ -34,11 +35,8 @@ export function Esempio() {
           padding: 'var(--dimensions-spacing-32) min(8%, var(--dimensions-spacing-24))',
           gap: 'var(--dimensions-spacing-8)',
         }}>
-          <CircleCheck aria-hidden="true" style={{
-            width: 'var(--dimensions-icon-xl)', height: 'var(--dimensions-icon-xl)',
-            marginBlock: 'var(--dimensions-spacing-8) var(--dimensions-spacing-16)',
-          }} />
-          <h3 className="type-ui-heading-m" style={{ margin: 0 }}>Luna</h3>
+          <IconCircle icon={CircleCheck} size="large" variant="success" enter />
+          <h3 className="type-ui-heading-m" style={{ margin: 'var(--dimensions-spacing-8) 0 0' }}>Luna</h3>
           <p className="type-ui-body-s" style={{ margin: '0 0 var(--dimensions-spacing-12)', textWrap: 'balance' }}>
             Gin, salvia fresca, succo di limone e soda.
           </p>

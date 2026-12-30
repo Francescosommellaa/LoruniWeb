@@ -40,7 +40,7 @@ export const emptyStateGuide: ComponentGuide = {
   practices: [
     { label: 'Quando usarlo', text: 'Mostra Empty State solo quando sai che la lista è vuota. Durante il caricamento usa Skeleton. Se la richiesta fallisce, spiega come riprovare.' },
     { label: 'Messaggio', text: <>Usa <code>title</code> per dire cosa manca e <code>description</code> per indicare il passo successivo. Scegli <code>heading</code> in base ai titoli della pagina. Il valore predefinito è <code>h2</code>.</> },
-    { label: 'Icona', text: <>Aggiungi un simbolo decorativo con <code>icon</code>. Il messaggio deve avere senso anche senza di esso.</> },
+    { label: 'Icona', text: <>Per evidenziare un simbolo, passa un Icon Circle grande a <code>icon</code>. Il simbolo si muove insieme al titolo. Il messaggio deve restare chiaro anche senza di esso.</> },
     { label: 'Azioni', text: <>Inserisci in <code>children</code> un solo Button principale. Se serve un approfondimento, affianca un Link. Quando un comando scompare, porta il focus sul controllo che lo sostituisce.</> },
     { label: 'Filtri', text: <>Lascia il filtro accessibile e aggiorna la stessa area con <code>aria-live="polite"</code> per annunciare sia il messaggio sia il ritorno dei risultati.</> },
   ],

@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from '
 import { CircleAlert, CircleCheck, TriangleAlert } from 'lucide-react'
 import { ActionButton } from './ActionButton'
 import { Button } from './Button'
+import { IconCircle } from './IconCircle'
 import '../styles/materials.css'
 import './Toast.css'
 
@@ -49,7 +50,6 @@ export function Toast({ trigger, children, variant, preserve, duration = 5000, a
   const panel = useRef<HTMLDivElement>(null)
   const announcement = useRef<HTMLSpanElement>(null)
   const [notice, setNotice] = useState<{ opener: Element | null } | null>(null)
-  const Icon = variant && icons[variant]
 
   function show() {
     setNotice({ opener: document.activeElement })
@@ -101,7 +101,9 @@ export function Toast({ trigger, children, variant, preserve, duration = 5000, a
     {trigger(show, () => setNotice(null))}
     <span ref={announcement} className="toast-announcement" role="status" aria-live="polite" aria-atomic="true" />
     <div ref={panel} popover="manual" className="loruni-toast material-menu" data-variant={variant}>
-      {Icon && <Icon aria-hidden="true" className="toast-icon" />}
+      {variant && <span className="toast-icon">
+        <IconCircle icon={icons[variant]} variant={variant} size="small" />
+      </span>}
       <div className="toast-content">
         <div className="toast-message">{children}</div>
         {action && <Button size="small" variant="outline" onClick={() => {

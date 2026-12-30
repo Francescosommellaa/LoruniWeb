@@ -54,7 +54,7 @@ export const iconCircleGuide: ComponentGuide = {
   practices: [
     { label: 'Scelta', text: 'Usa Icon Circle quando conta la forma del simbolo, come il sorriso in Feedback. Per indicare a che punto è un’operazione basta Status Dot.' },
     { label: 'Leggibilità', text: 'Scegli un simbolo riconoscibile anche in bianco e nero. Se il significato è ambiguo, affianca una parola.' },
-    { label: 'Misura', text: <>Usa <code>small</code> in una riga compatta, <code>medium</code> per una scelta e <code>large</code> sopra il titolo di una scheda.</> },
+    { label: 'Misura', text: <>Usa <code>small</code> accanto al messaggio di un Toast, <code>medium</code> per le faccine di Feedback e i file in Raccolta, <code>large</code> sopra il titolo di Error o Empty State.</> },
     { label: 'Colore', text: <>Scegli il tono con <code>variant</code> e riserva <code>solid</code> alla voce in evidenza. Le icone originali Loruni conservano i propri colori.</> },
     { label: 'Nome', text: <>Se manca un testo vicino, descrivi il significato con <code>aria-label</code>. Dentro un controllo dai il nome al controllo e lascia l’icona decorativa.</> },
     { label: 'Interazione', text: <>Affida la scelta a un radio e le azioni a Button. Usa <code>enter</code> quando compare uno stato nuovo. In Feedback il movimento segue già la selezione.</> },

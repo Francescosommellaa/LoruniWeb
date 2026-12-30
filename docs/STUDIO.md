@@ -170,6 +170,8 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 
 30 dicembre 2026 · [Icon Circle](../studio/IconCirclePage.tsx) segue Badge. Confronta dimensioni, colori e fondo pieno. Cambia la disponibilità e prova i giudizi di Feedback. Il catalogo conta 50 schede e Cerca 389 destinazioni. Verifica le cinque demo, la copia, il contrasto, le interruzioni e i due temi a 1440, 390 e 320 px con `node scripts/check-icon-circle.mjs <percorso-playwright>`. Ripeti le prove di Feedback e della card Error.
 
+Con `node scripts/check-icon-circle-usage.mjs <percorso-playwright>` controlla anche i tre Toast di esito, il ritorno alla ricetta in Error, il segnalibro in Empty State e i simboli di Deposito e Raccolta in File Upload. Verifica la sostituzione del segnaposto di Aurora solo dopo l’approvazione del campione.
+
 ## Status Dot
 
 30 dicembre 2026 · [Status Dot](../studio/StatusDotPage.tsx) segue Icon Circle in Elementi visivi ed effetti. In `#componenti/status-dot` confronta i sei stati di [Geist](https://vercel.com/geist/status-dot) con e senza etichetta. Cambia stato simula localmente l’aggiornamento della carta. Dopo la build esegui `node scripts/check-status-dot.mjs <percorso-playwright>` per verificare temi, stati, interruzione degli impulsi, copia e compilazione degli esempi a 1440, 768, 390 e 320 px.

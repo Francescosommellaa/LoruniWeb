@@ -16,7 +16,7 @@
   display: grid;
   margin-block-end: var(--dimensions-spacing-4);
 }
-.empty-state-icon > svg {
+.empty-state-icon > svg:where(:not(.loruni-icon-circle)) {
   width: var(--dimensions-icon-xl);
   height: var(--dimensions-icon-xl);
 }

@@ -144,6 +144,8 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 30 dicembre 2026 · Il cerchio resta fermo se illustra un testo. Per uno stato che compare, `enter` riprende la scala di Error dal 91% al 100% in 210 ms con `ease-in-out`. Cambia subito simbolo, tinta e nome. In Feedback il contorno compare e rientra in 140 ms al passaggio sulle scelte libere. Lascia pressione e rimbalzo a Elastica. Al cambio rapido interrompi il gesto precedente e anima solo il giudizio scelto. Con movimento ridotto o colori forzati mostra lo stato finale senza replay.
 
+30 dicembre 2026 · Dopo Riprova, la conferma entra con la stessa scala dell’avviso. In Toast il disco segue il pannello e in Empty State segue il testo. In Deposito affida il gesto a Elastica e conserva lo spazio durante il controllo della firma. In Raccolta sostituisci il segnaposto con l’anteprima del campione approvato senza spostare il nome del file.
+
 ### Status Dot
 
 29 dicembre 2026 · Su richiesta del titolare, tutti e sei gli stati di Status Dot pulsano per tutta la loro durata. Ogni 1120 ms (due tempi di Onda) un alone si espande e si dissolve con `ease-in-out`. Il nucleo e il testo restano fermi. Eliminato conserva il centro vuoto e lo stesso diametro esterno dell’impulso. Al cambio di stato l’alone precedente scompare e parte un solo impulso del nuovo colore. Movimento ridotto e colori forzati fermano l’effetto senza riavviarlo al ripristino.
