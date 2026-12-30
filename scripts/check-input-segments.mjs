@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
+import { checkInputAffix } from './disabled-reference.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = process.argv[3] ? null : await preview({
@@ -41,7 +42,13 @@ try {
       page.on('request', r => { if (['document', 'xhr', 'fetch', 'ping'].includes(r.resourceType())) errors.push(r.resourceType()) })
       const protocol = group.locator('.input-affix')
       const ink = field => field.evaluate(el => getComputedStyle(el).color)
-      assert.equal(await ink(protocol), theme === 'light' ? 'rgb(189, 189, 190)' : 'rgb(69, 69, 72)')
+      const blocked = page.getByLabel('Dominio web', { exact: true })
+      assert.ok(await blocked.isDisabled())
+      const blockedProtocol = blocked.locator('..').locator('.input-affix')
+      assert.equal(await blockedProtocol.innerText(), 'https://')
+      await checkInputAffix(protocol, theme)
+      await checkInputAffix(blockedProtocol, theme)
+      assert.notEqual(await ink(protocol), await ink(blockedProtocol))
       assert.notEqual(await ink(host), await ink(protocol))
       assert.ok(await protocol.evaluate(el => el.checkVisibility({ opacityProperty: true }) &&
         el.scrollWidth <= el.clientWidth && getComputedStyle(el).cursor.endsWith('not-allowed')))

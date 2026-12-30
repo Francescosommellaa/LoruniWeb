@@ -36,6 +36,21 @@ export async function disabledReference(page, theme, errors) {
 
 export const disabledInk = theme => theme === 'light' || theme === 'chiaro' ? [189, 189, 190] : [69, 69, 72]
 
+// Fixed text in an available field, measured against the native editor's fill.
+export const fixedInk = theme => theme === 'light' || theme === 'chiaro' ? [105, 105, 107] : [154, 154, 156]
+
+export async function checkInputAffix(part, theme) {
+  const field = part.locator('..').locator('input')
+  const { ink } = await paint(part)
+  const label = await part.innerText()
+  if (await field.isDisabled()) {
+    assert.deepEqual(ink, disabledInk(theme), 'Disabled · ' + label)
+  } else {
+    assert.deepEqual(ink, fixedInk(theme), 'Testo fisso · ' + label)
+    assert.ok(ratio(ink, (await paint(field)).fill) >= 4.5, 'Contrasto · ' + label)
+  }
+}
+
 export async function checkDisabledText(off, on, theme) {
   const muted = await paint(off)
   const active = await paint(on)
