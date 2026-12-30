@@ -2,7 +2,7 @@
   --field-ink: var(--colori-semantici-ui-text-primary);
   --field-secondary: var(--colori-semantici-ui-text-secondary);
   --field-muted: var(--colori-semantici-ui-text-muted);
-  --field-fixed: color-mix(in srgb, var(--colori-base-neutral-600) 95%, var(--field-ink));
+  --field-fixed: var(--colori-base-neutral-500);
   --field-fill: var(--colori-semantici-ui-surface-subtle);
   --field-hover: var(--colori-semantici-ui-border-subtle);
   --field-error: var(--colori-semantici-ui-status-error-foreground);
