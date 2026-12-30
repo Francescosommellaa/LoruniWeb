@@ -13,10 +13,12 @@
 :where(.control-surface, .navigation-link, .loruni-link, .breadcrumbs, .loruni-banner) {
   --icon-motion: 210ms ease-in-out;
 }
-.control-surface {
+.control-surface, .number-step[data-size] {
   --height: var(--dimensions-control-height-default);
-  --inset: var(--dimensions-spacing-16);
   --glyph: var(--dimensions-icon-m);
+}
+.control-surface {
+  --inset: var(--dimensions-spacing-16);
   --gap-button: var(--dimensions-spacing-8);
   --fill: transparent;
   --text: var(--colori-semantici-ui-text-primary);
@@ -42,21 +44,25 @@
   touch-action: manipulation;
   cursor: pointer;
 }
-.control-surface[data-size="small"] {
+:is(.control-surface, .number-step)[data-size="small"] {
   --height: var(--dimensions-control-height-compact);
-  --inset: var(--dimensions-spacing-12);
   --glyph: var(--dimensions-icon-s);
+}
+.control-surface[data-size="small"] {
+  --inset: var(--dimensions-spacing-12);
   --gap-button: var(--dimensions-spacing-4);
   font: var(--font-ui-label-s);
 }
-.control-surface[data-size="large"] {
+:is(.control-surface, .number-step)[data-size="large"] {
   --height: var(--dimensions-control-height-touch);
-  --inset: var(--dimensions-spacing-20);
   --glyph: var(--dimensions-icon-l);
+}
+.control-surface[data-size="large"] {
+  --inset: var(--dimensions-spacing-20);
   font: var(--font-ui-label-l);
 }
 @media (any-pointer: coarse) {
-  .control-surface[data-size] { --height: var(--dimensions-control-height-touch); }
+  :is(.control-surface, .number-step)[data-size] { --height: var(--dimensions-control-height-touch); }
 }
 .control-surface[data-icon-only] {
   inline-size: var(--height);

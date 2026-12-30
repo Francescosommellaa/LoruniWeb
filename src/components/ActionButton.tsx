@@ -39,7 +39,7 @@ type StepProps = ({ action: 'increment' } | { action: 'decrement' }) & {
   'aria-controls': string
   onStep: (direction: -1 | 1) => void
   repeatOnHold?: boolean
-} & (Surface | (Common & { embedded: true }))
+} & (Surface | (Common & Pick<ButtonProps, 'size'> & { embedded: true }))
 type PasswordProps = {
   action: 'password'
   'aria-controls': string
@@ -119,7 +119,7 @@ function StepAction(props: StepProps) {
   }
   const Icon = up ? Plus : Minus
   const icon = <span ref={indicator} className="elastic-indicator" aria-hidden="true"><Icon /></span>
-  if (props.embedded) return <ControlHint><button type="button" {...control}
+  if (props.embedded) return <ControlHint><button type="button" {...control} data-size={props.size}
     onMouseDown={event => event.preventDefault()}>{icon}</button></ControlHint>
   return <ButtonBody input={{
     ...control, icon, iconPosition: 'only', size: props.size, variant: props.variant,

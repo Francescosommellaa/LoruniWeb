@@ -258,6 +258,8 @@ Dopo la build esegui `node scripts/check-label.mjs <percorso-playwright>` a 1440
 
 ## Number Input
 
+30 dicembre 2026 · #290. In [Contatore](https://studio.loruni.it/#componenti/number-input/contatore) confronta Tavoli, Sedie e Vassoi. Il meno, il numero e il più hanno la stessa altezza in ogni taglia. Al minimo verifica Disabled sul meno e prova il più per riattivarlo. Al massimo verifica il percorso inverso. In Superficie controlla anche che i comandi restino trasparenti. Esegui `node scripts/check-number-counter.mjs <percorso-playwright>` nei due temi.
+
 30 dicembre 2026 · #290. In [Number Input](../studio/NumberInputGuide.tsx) il template di Input mostra undici esempi. I moduli in `studio/number-input/` e la [coppia disabilitata](../studio/NumberInputPage.tsx) alimentano sia le demo sia il codice copiabile. Cerca raggiunge anche Buone pratiche. Prova Superficie e Contatore nelle tre misure, i testi fissi con e senza divisori, i campi disabilitati, le valute, le percentuali, i bordi arrotondati, la validazione e la sola lettura. In Temperatura verifica che °C resti visibile mentre scrivi. In Ricetta conferma tre dosi e verifica 60 ml di succo di lime. Una bozza errata lascia intatte le quantità confermate.
 
 Nel modulo di magazzino Prezzo è controllato e Bicchieri usa il valore iniziale. Verifica legge il modulo in memoria ed esclude il campo disabilitato. Alla modifica sparisce la spunta. Ripristina riporta anche l’ultima conferma al valore iniziale. Sono esempi locali con dati fittizi, senza invii o salvataggi.

@@ -104,11 +104,15 @@
 .input-split[data-side="end"] .input-control::after { inset-inline-end: 0; }
 
 :is(.input-control, .input-split, .input-split .loruni-select, .number-row):has(input:disabled) {
-  --disabled-ink: var(--disabled-label);
-  --field-inactive: var(--colori-base-neutral-100);
   --divider: var(--disabled-label);
   --field-status: transparent;
 }
-.loruni-field[data-surface="dark"] :is(.input-control, .input-split, .input-split .loruni-select, .number-row):has(input:disabled) {
-  --field-inactive: color-mix(in srgb, var(--colori-semantici-brand-dominant) 80%, var(--colori-semantici-ui-text-secondary));
+/* At a limit only the unavailable step inherits the disabled field palette. */
+:is(.input-control, .input-split, .input-split .loruni-select, .number-row):has(input:disabled),
+.number-row:has(.number-step:enabled) .number-step:disabled {
+  --disabled-ink: var(--disabled-label);
+  --field-inactive: var(--colori-base-neutral-100);
+  .loruni-field[data-surface="dark"] & {
+    --field-inactive: color-mix(in srgb, var(--colori-semantici-brand-dominant) 80%, var(--colori-semantici-ui-text-secondary));
+  }
 }

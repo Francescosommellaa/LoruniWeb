@@ -53,7 +53,7 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
     ensure(css(el).color === expected, name(el) + ' · ' + css(el).color + ' anziché ' + expected)
   }
 
-  // Only fully disabled fields qualify. A step at its limit keeps its contrast check.
+  // Only fully disabled fields qualify here. Check a single blocked step separately.
   const mutedInput = el => el.matches('.input-control > input, .input-split .loruni-select > input, .number-editor > input:disabled')
   // Isolate the available CSS reference. Never enable the demo or join a live radio group.
   function compare(root, labels, control) {
@@ -273,7 +273,25 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
         ensure(!el.matches(':focus'), 'Focus · ' + name(el))
       }
       if (el.matches('.control-surface,.loruni-link,.navigation-link,.collapse-trigger')) checkAction(el)
-      else if (el.matches('fieldset')) {
+      else if (el.matches('.number-step:disabled') && el.closest('.number-row')?.querySelector('.number-step:enabled')) {
+        const row = el.closest('.number-row')
+        const other = row.querySelector('.number-step:enabled')
+        const input = row.querySelector('input')
+        ensure(input.matches(':read-write') && visible(other), 'Direzione disponibile · ' + name(el))
+        muted(el)
+        muted(el.querySelector('svg'))
+        if (!forced) {
+          const ink = rgb(css(other.querySelector('svg')).color)
+          ensure(ratio(ink, rgb(css(el).color)) >= 3, 'Distinzione del passo · ' + name(el))
+          ensure(ratio(ink, fill(input)) >= 4.5, 'Passo disponibile · ' + name(other))
+          const indicator = el.querySelector('.elastic-indicator')
+          if (el.parentElement === row) {
+            const paper = surface(el) === 'dark' ? [37, 37, 41] : [246, 246, 246]
+            ensure(String(fill(indicator)) === String(paper), 'Fondo del passo · ' + name(el))
+          } else ensure([el, indicator].every(part => css(part).backgroundColor === 'rgba(0, 0, 0, 0)'),
+            'Passo interno trasparente · ' + name(el))
+        }
+      } else if (el.matches('fieldset')) {
         const labels = all(el, ':scope > legend,.fieldset-description,.fieldset-note')
         labels.forEach(muted)
         compare(el, labels)

@@ -11,7 +11,8 @@
   gap: var(--dimensions-spacing-16);
   min-width: 0;
 }
-.number-input-guide [aria-labelledby="componenti/number-input/dimensioni"] .example-row {
+.number-input-guide :is([aria-labelledby="componenti/number-input/dimensioni"],
+    [aria-labelledby="componenti/number-input/contatore"]) .example-row {
   align-items: end;
 }
 .number-input-guide .example-row form,
