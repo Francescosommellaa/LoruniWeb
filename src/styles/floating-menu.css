@@ -1,3 +1,9 @@
+/* Navigation indicators and option lists share the same slide. */
+:root {
+  --selection-duration: 400ms;
+  --selection-easing: ease-in-out;
+}
+
 /* Native popovers stay in the trigger's DOM tree, even in the top layer. */
 :root, [data-surface="light"] {
   --menu-paper: var(--colori-semantici-ui-surface-default);

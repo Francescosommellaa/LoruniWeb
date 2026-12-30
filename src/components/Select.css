@@ -121,7 +121,7 @@
   background: var(--menu-paper);
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .select-highlight { transition: transform 400ms ease-in-out; }
+  .select-highlight { transition: transform var(--selection-duration) var(--selection-easing); }
 }
 @media (forced-colors: active) {
   .select-highlight { border: var(--dimensions-border-default) solid Highlight; }
