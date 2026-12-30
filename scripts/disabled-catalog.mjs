@@ -1,5 +1,5 @@
 // Runs only inside the local Chrome probe, with the same contrast math as the focused tests.
-export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fixedInk) {
+export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fixedInk, fixedContrast) {
   const forced = matchMedia('(forced-colors: active)').matches
   const report = { size: innerWidth + 'x' + innerHeight, forced, rows: [], actions: [], errors: [] }
   report.interactions = []
@@ -233,7 +233,8 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
         } else {
           const ink = rgb(style.color)
           ensure(String(ink) === String(fixedInk(surface(input))), 'Tinta testo fisso · ' + label + ' · ' + ink)
-          ensure(ratio(ink, fill(input)) >= 4.5, 'Testo fisso sotto 4,5:1 · ' + label)
+          const minimum = fixedContrast(surface(input))
+          ensure(ratio(ink, fill(input)) >= minimum, 'Testo fisso sotto ' + minimum + ':1 · ' + label)
           ensure(String(rgb(css(input).color)) !== String(ink), 'Valore indistinguibile · ' + label)
         }
       }

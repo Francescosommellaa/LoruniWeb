@@ -8,7 +8,7 @@ import { build, preview } from 'vite'
 import { inspectCatalog } from './disabled-catalog.mjs'
 import { inspectInteractions } from './disabled-interactions.mjs'
 import { assertDisabledAction, ratio } from './disabled-contrast.mjs'
-import { disabledInk, fixedInk } from './disabled-reference.mjs'
+import { disabledInk, fixedContrast, fixedInk } from './disabled-reference.mjs'
 
 const chrome = process.env.CHROME_BIN || ({
   win32: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -21,7 +21,7 @@ const routes = [...registry.matchAll(/\bhref:\s*['"](#componenti\/[\w-]+)['"]/g)
 assert.ok(routes.length > 0 && new Set(routes).size === routes.length, 'Registro componenti vuoto o duplicato')
 
 const html = readFileSync('dist-studio/index.html', 'utf8')
-const probe = '(' + inspectCatalog + ')(' + ratio + ', ' + disabledInk + ', ' + inspectInteractions + ', ' + fixedInk + ')'
+const probe = '(' + inspectCatalog + ')(' + [ratio, disabledInk, inspectInteractions, fixedInk, fixedContrast].join(', ') + ')'
 const { output } = await build({
   configFile: false, publicDir: false, logLevel: 'error',
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },

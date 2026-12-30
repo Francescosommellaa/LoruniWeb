@@ -2,7 +2,7 @@ import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
-import { fixedInk } from './disabled-reference.mjs'
+import { fixedContrast, fixedInk } from './disabled-reference.mjs'
 import { paint, ratio } from './disabled-contrast.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -136,7 +136,7 @@ async function check(width, height, surface) {
   const { ink } = await paint(count)
   const { fill } = await paint(many)
   assert.deepEqual(ink, fixedInk(surface))
-  assert.ok(ratio(ink, fill) >= 4.5)
+  assert.ok(ratio(ink, fill) >= fixedContrast(surface))
   const chevron = many.locator('..').locator('.text-input-end button svg')
   assert.notDeepEqual((await paint(chevron)).ink, ink)
   await click(count)
