@@ -4,7 +4,7 @@ import { Topbar } from '../src/components/Topbar'
 import { StudioSurface, useStudioTheme } from './theme'
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { Brand } from '../src/components/Brand'
 import { Vapor } from '../src/components/Vapor'
 import { PageScroll } from '../src/components/PageScroll'
@@ -305,9 +305,7 @@ function SiteSwitcher({ surface }: { surface: 'light' | 'dark' }) {
         if (event.target instanceof Element && event.target.closest('a[href]')) menu.current?.hidePopover()
       }}>
         <Brace nativeFocus label="Destinazioni" surface={surface}>
-          <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
-            Studio <Check aria-hidden="true" />
-          </NavigationLink>
+          <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>Studio</NavigationLink>
           <NavigationLink href="https://loruni.it/" target="_blank" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
         </Brace>
       </div>

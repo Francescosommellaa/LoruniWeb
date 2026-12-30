@@ -1,4 +1,5 @@
 import { fieldGuide, setTheme } from './studio-theme.mjs'
+import { assertSelected } from './selected-option.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -110,18 +111,19 @@ async function check(width, height, surface) {
   await page.waitForTimeout(320)
   assert.equal(await selected.getAttribute('aria-selected'), 'true')
   const color = await selected.evaluate(el => getComputedStyle(el).color)
-  assert.equal(color, surface === 'scuro' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)')
-  assert.equal(color, await option('Spritz').evaluate(el => getComputedStyle(el).color))
-  assert.equal(await selected.locator('svg.lucide-check').evaluate(el => getComputedStyle(el).stroke), color)
+  await assertSelected(selected, surface)
+  assert.equal(await option('Spritz').evaluate(el => getComputedStyle(el).color),
+    surface === 'scuro' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)')
   assert.equal(await option('Spritz').locator('svg.lucide-check').count(), 0)
   if (!touch) {
     await selected.hover()
     await page.mouse.down()
-    assert.ok(await selected.locator('svg.lucide-check').isVisible())
+    await assertSelected(selected, surface, true)
     assert.equal(await selected.evaluate(el => getComputedStyle(el).color), color)
     await option('Spritz').hover()
     await page.mouse.up()
     assert.equal(await selected.getAttribute('aria-selected'), 'true')
+    await assertSelected(selected, surface)
   }
   const disabled = option('Negroni')
   assert.ok(await disabled.isDisabled())

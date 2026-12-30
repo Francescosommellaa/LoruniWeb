@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
+import { assertSelected } from './selected-option.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = process.argv[3] ? null : await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' })
@@ -27,21 +28,23 @@ async function check(route, theme, width, height) {
     await popup.waitFor()
     await settle()
   }
+  const choice = theme === 'dark' ? [250, 250, 250, 255] : [29, 29, 33, 255]
+  const previewFill = theme === 'dark' ? [69, 69, 72, 255] : [242, 242, 242, 255]
   async function checked(name) {
     const option = row(name)
     assert.equal(await option.getAttribute('aria-selected'), 'true')
-    assert.ok(await option.locator('.lucide-check').isVisible())
-    const ink = theme === 'dark' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)'
-    assert.equal(await option.evaluate(n => getComputedStyle(n).color), ink)
-    for (const icon of await option.locator('svg').all()) {
-      assert.equal(await icon.evaluate(n => getComputedStyle(n).stroke), ink)
-    }
+    await assertSelected(option, theme)
+    await painted(option, choice, name)
   }
   async function aligned(name) {
     assert.ok(await band.isVisible(), 'fondo visibile su ' + name)
     const box = await row(name).boundingBox()
     const area = await band.boundingBox()
     for (const k of ['x', 'y', 'width', 'height']) assert.ok(Math.abs(area[k] - box[k]) < 1, name + ' · ' + k)
+    await painted(row(name), await row(name).getAttribute('aria-selected') === 'true' ? choice : previewFill, name)
+  }
+  async function painted(item, expected, name) {
+    const box = await item.boundingBox()
     // A correctly positioned but covered or transparent marker must fail.
     const bytes = await p.screenshot({ clip: { x: Math.round(box.x + 7), y: Math.round(box.y + box.height / 2), width: 1, height: 1 } })
     const pixel = await p.evaluate(async bytes => {
@@ -50,7 +53,7 @@ async function check(route, theme, width, height) {
       context.drawImage(bitmap, 0, 0)
       return [...context.getImageData(0, 0, 1, 1).data]
     }, [...bytes])
-    assert.deepEqual(pixel, theme === 'dark' ? [69, 69, 72, 255] : [242, 242, 242, 255], name)
+    assert.deepEqual(pixel, expected, name)
   }
   try {
     await p.goto(base + '#componenti/' + route)
@@ -59,6 +62,14 @@ async function check(route, theme, width, height) {
     await p.evaluate(() => document.fonts.ready)
     await p.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
     if (route === 'select') {
+      await open(p.locator('.switcher button'))
+      const current = popup.locator('a[aria-current]')
+      await assertSelected(current, theme)
+      await painted(current, choice, 'Studio')
+      await popup.getByRole('link', { name: /Sito web/ }).hover()
+      await painted(current, choice, 'Studio al passaggio su Sito web')
+      await p.keyboard.press('Escape')
+      await popup.waitFor({ state: 'hidden' })
       const role = field('Ruolo')
       await open(role)
       await click(row('Barista'))
@@ -84,6 +95,7 @@ async function check(route, theme, width, height) {
       await aligned('Barista')
       await row('Responsabile').hover()
       assert.ok(!await band.isVisible())
+      await checked('Barista')
       await row('Accoglienza').hover()
       await role.press('ArrowDown')
       await settle()
@@ -100,6 +112,19 @@ async function check(route, theme, width, height) {
       await click(row('Sala'))
       assert.equal(await popup.count(), 0)
       assert.equal(await role.innerText(), 'Sala')
+      await open(role)
+      await checked('Sala')
+      assert.equal(await row('Barista').getAttribute('aria-selected'), 'false')
+      await p.mouse.move(1, 1)
+      await checked('Sala')
+      await role.press('Home')
+      await settle()
+      await aligned('Barista')
+      await checked('Sala')
+      await role.press('ArrowDown')
+      await settle()
+      assert.equal(await row('Sala').evaluate(n => getComputedStyle(n).outlineColor === getComputedStyle(n).color), true)
+      await p.keyboard.press('Escape')
       await open(field('Fascia oraria'))
       await p.keyboard.press('End')
       await settle()
@@ -126,14 +151,17 @@ async function check(route, theme, width, height) {
       await click(row('Guarnizioni'))
       await click(row('Menta'))
       await click(row('Lime'))
+      await settle()
       await checked('Menta')
       await checked('Lime')
       await click(popup.getByRole('button', { name: 'Torna ai gruppi' }))
       assert.equal(await search.inputValue(), '')
       await click(row('Bicchiere'))
+      await settle()
       await checked('Coppa')
       await search.press('Escape')
       await click(row('Guarnizioni'))
+      await settle()
       await checked('Lime')
       await search.press('Escape')
       await search.press('Escape')
@@ -155,6 +183,13 @@ async function check(route, theme, width, height) {
       await settle()
       await aligned('Erbaceo')
       await checked('Agrumato')
+      await p.mouse.move(1, 1)
+      await checked('Agrumato')
+      await click(row('Erbaceo'))
+      assert.equal(await popup.count(), 0)
+      await open(p.getByRole('button', { name: 'Gusto · Erbaceo', exact: true }).first())
+      await checked('Erbaceo')
+      assert.equal(await row('Agrumato').getAttribute('aria-selected'), 'false')
     } else {
       const combo = field(route === 'multiselect' ? 'Cocktail' : 'Prodotto')
       await open(combo)
@@ -167,6 +202,7 @@ async function check(route, theme, width, height) {
       await checked('Americano')
       await p.mouse.move(1, 1)
       assert.ok(!await band.isVisible())
+      await checked('Americano')
     }
     assert.deepEqual(errors, [])
     console.log('PASS', route, theme, width)

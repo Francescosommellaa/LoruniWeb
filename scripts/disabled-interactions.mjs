@@ -50,10 +50,24 @@ export async function inspectInteractions(article, route, theme, {
       const style = css(el)
       ensure(!el.matches('[data-current],:focus') && (el.matches(':disabled') || el.tabIndex < 0) && style.cursor.endsWith('not-allowed'),
         'Voce attiva · ' + label)
-      ensure(style.opacity === '1' && style.filter === 'none' && style.backgroundColor === css(on).backgroundColor,
+      const selected = el.matches('[role=option][aria-selected=true]')
+      const background = selected && !forced
+        ? (theme === 'dark' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)')
+        : css(on).backgroundColor
+      ensure(style.opacity === '1' && style.filter === 'none' && style.backgroundColor === background,
         'Fondo o filtro · ' + label)
-      if (forced) muted(el)
-      else {
+      if (forced) {
+        muted(el)
+        if (selected) {
+          const swatch = document.createElement('span')
+          swatch.style.color = 'Highlight'
+          document.body.append(swatch)
+          const highlight = css(swatch).color
+          swatch.remove()
+          ensure(style.outlineStyle === 'solid' && style.outlineWidth === '2px' && style.outlineColor === highlight,
+            'Contorno della scelta bloccata · ' + label)
+        }
+      } else {
         const ink = rgb(style.color)
         const expected = theme === 'dark' ? [119, 119, 121] : [133, 133, 135]
         ensure(String(ink) === String(expected), 'Tinta opzione · ' + label + ' · ' + ink)

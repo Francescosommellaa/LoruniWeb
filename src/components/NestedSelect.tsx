@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactElement, type RefObject } from 'react'
-import { ArrowLeft, Check } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { Button } from './Button'
 import { Chevron } from './Chevron'
 import { MultiSelect } from './MultiSelect'
@@ -152,9 +152,10 @@ export function NestedSelect({ surface = 'light', label: caption, ref, ...props 
     role="combobox" value={query} clearable autoComplete="off" placeholder={choice ? 'Cerca un valore' : 'Cerca per nome'}
     aria-expanded={open} aria-controls={listId} aria-activedescendant={activeId} aria-autocomplete="list" />
   const optionsList = <>
-    <div id={listId} className="brace brace-window" data-surface={surface} ref={list} role="listbox"
+    {/* Replace the scroll window with its level so a stationary pointer never hovers an empty rail. */}
+    <div key={step} id={listId} className="brace brace-window" data-surface={surface} ref={list} role="listbox"
       aria-label={label} onMouseDown={event => event.preventDefault()}>
-      <SelectItems key={step} open={open} activeId={activeId}>
+      <SelectItems open={open} activeId={activeId}>
         {choice ? <SelectOptions options={results} {...{ ids, active, selected, choose }} message=""
           renderLabel={highlight} /> : items.map(item => {
           const entry = groups.find(group => group.key === item.value)!
@@ -167,7 +168,7 @@ export function NestedSelect({ surface = 'light', label: caption, ref, ...props 
             <span className="select-label">{highlight(item.label)}
               {detail && <small>{detail}</small>}
             </span>
-            {toggle ? entry.checked && <Check aria-hidden="true" /> : <Chevron direction="right" />}
+            {!toggle && <Chevron direction="right" />}
           </div>
         })}
       </SelectItems>
