@@ -52,7 +52,7 @@ export const feedbackGuide: ComponentGuide = {
     },
     {
       id: 'in-linea', title: 'In linea',
-      description: 'Lascia la domanda in vista alla fine di una guida.',
+      description: 'Scegli una delle quattro espressioni. Il fondo pieno indica il giudizio scelto anche senza distinguere i colori.',
       ...sample({ inline: true, prompt: 'Questa guida ti è stata utile?' }),
     },
     {

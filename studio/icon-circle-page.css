@@ -1,0 +1,7 @@
+.icon-circle-guide .example-row output {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  min-inline-size: 9rem;
+  font: var(--font-ui-label-m);
+}

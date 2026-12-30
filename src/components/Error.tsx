@@ -1,6 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { CircleAlert } from 'lucide-react'
 import { Collapse, CollapseItem } from './Collapse'
+import { IconCircle } from './IconCircle'
 import '../styles/materials.css'
 import './Error.css'
 
@@ -26,7 +27,7 @@ export function Error(props: ErrorProps) {
     const { heading: Heading = 'h2', title, description, children } = props
     return (
       <div className="loruni-error material-base" data-variant="card">
-        <CircleAlert aria-hidden="true" />
+        <IconCircle icon={CircleAlert} size="large" variant="error" enter />
         <Heading className="error-title">{title}</Heading>
         <p>{description}</p>
         {children && <div className="error-action">{children}</div>}
