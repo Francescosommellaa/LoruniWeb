@@ -94,7 +94,7 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
       if (variant || await field.evaluate(el => el.matches('textarea, .select-trigger, .text-input input'))) {
         const colors = await distinguish(field, normal, variant || name)
         const { ink } = colors
-        if (!variant && route !== 'text-input') {
+        if (!variant && route !== 'text-input' && route !== 'number-input') {
           palette[theme] ??= colors
           assert.deepEqual(colors, palette[theme], name + ' · palette Field')
         }
@@ -133,6 +133,7 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
     if (route !== 'button') {
       await page.emulateMedia({ forcedColors: 'active' })
       await checkGrayText(labels)
+      if (route === 'number-input') await checkGrayText(off.locator('input, .input-affix, .number-step svg'))
       await page.emulateMedia({ forcedColors: 'none' })
     }
     const parts = '.input-affix, .text-input-start svg, .text-input-end svg, .multiselect-count, .number-step svg, .upload-count, .upload-alternative'
@@ -149,7 +150,14 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
         assert.ok(await icon.isHidden(), name + ' · croce nascosta')
         continue
       }
-      assert.deepEqual((await paint(icon)).ink, route === 'text-input' ? disabledInk(theme) : palette[theme].ink, name + ' · icona o contatore')
+      assert.deepEqual((await paint(icon)).ink, ['text-input', 'number-input'].includes(route) ? disabledInk(theme) : palette[theme].ink, name + ' · icona o contatore')
+    }
+    if (route === 'number-input') {
+      const buttons = off.locator('.number-row > .number-step .elastic-indicator')
+      assert.equal(await buttons.count(), 2)
+      for (const button of await buttons.all()) {
+        assert.deepEqual((await paint(button)).fill, theme === 'dark' ? [37, 37, 41] : [246, 246, 246])
+      }
     }
     for (const step of await off.locator('.number-editor .number-step .elastic-indicator').all()) {
       assert.equal(await step.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)')

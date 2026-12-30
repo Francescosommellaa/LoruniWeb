@@ -50,7 +50,7 @@ export async function distinguish(off, on, name) {
   const inactive = await paint(off)
   const available = await paint(on)
   // Local visual regression targets, independent of formal conformance.
-  if (name === 'text-input' || name.startsWith('text-input ')) {
+  if (/^(?:text|number)-input(?: |$)/.test(name)) {
     const dark = await off.evaluate(el => el.closest('[data-surface]').dataset.surface === 'dark')
     assert.deepEqual(inactive, dark
       ? { ink: [69, 69, 72], fill: [37, 37, 41] }

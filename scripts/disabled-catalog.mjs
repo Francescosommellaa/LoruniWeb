@@ -53,8 +53,8 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
     ensure(css(el).color === expected, name(el) + ' · ' + css(el).color + ' anziché ' + expected)
   }
 
-  // The Input exception follows the component, also inside Label and confirmation dialogs.
-  const mutedInput = el => el.matches('.input-control > input, .input-split .loruni-select > input')
+  // Only fully disabled fields qualify. A step at its limit keeps its contrast check.
+  const mutedInput = el => el.matches('.input-control > input, .input-split .loruni-select > input, .number-editor > input:disabled')
   // Isolate the available CSS reference. Never enable the demo or join a live radio group.
   function compare(root, labels, control) {
     if (forced) return
@@ -232,6 +232,7 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions) {
       else if (el.matches('.action-button') && el.closest('.loruni-field')) {
         if (!forced) {
           const field = el.closest('.text-input')?.querySelector(':scope > input:disabled')
+            ?? el.closest('.number-row')?.querySelector('.number-editor > input:disabled')
           if (field && mutedInput(field)) {
             muted(el)
             all(el, 'svg').forEach(muted)

@@ -58,6 +58,8 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 ### Disabled
 
+30 dicembre 2026 · #290. Il titolare estende a Number Input interamente disabilitato la palette di Input. Valore, segnaposto, unità, divisori e comandi di entrambe le modalità usano `--disabled-label`, compreso GrayText nei colori forzati. Per il campo e i due pulsanti esterni del Contatore usa gli stessi fondi attenuati di Input. I comandi interni restano trasparenti. Solo in questo stato le tinte esatte, il fondo meno marcato rispetto alla pagina e la distinzione di almeno 3 a 1 dal valore attivo sostituiscono le soglie di 4,5 e 1,25 a 1. Conserva i controlli di contrasto per i campi disponibili, la sola lettura e il singolo passo bloccato.
+
 29 dicembre 2026 · #273. Il titolare estende la tinta esatta di Link e Label al solo Input disabilitato, compresi i suoi segmenti. Per valore, segnaposto, parti fisse, icone e divisori usa `--disabled-label` (#BDBDBE su chiaro, #454548 su scuro, GrayText in colori forzati). Usa Neutral 100 su chiaro e Brand Dominant all’80% con Text Secondary al 20% su scuro. Per questo stato le tinte esatte sostituiscono le soglie di 4,5 e 1,25 a 1. Conserva le soglie per gli altri controlli, i campi disponibili e la sola lettura.
 
 29 dicembre 2026 · #247. Il titolare ha esteso a tutto il design system la regola di Fieldset. Vale anche per i nuovi componenti e per le singole opzioni di un gruppo. Usa l’attenuazione selettiva definita in [disabled.css](src/styles/disabled.css).
@@ -425,6 +427,8 @@ Il 28 dicembre 2026 il titolare ha scelto **Superficie**. `Field` associa l’et
 Il 28 dicembre 2026 il titolare ha segnalato un falso focus alla pressione sui campi disabilitati. Mantieni bordo e stato di riposo anche tenendo premuto. Nelle aree Cursor il gesto Disabled resta sulla superficie, sull’etichetta associata e sui comandi disabilitati. Evita il gesto Press anche su aria-disabled. Mantieni focus e gesto nativi per i controlli disponibili e i fallback previsti.
 
 ## Number Input
+
+30 dicembre 2026 · #290. Mantieni i testi brevi di `prefix` e `suffix` visibili e associati al campo anche durante la modifica e dopo Cancella. Riusa la superficie di Input con `rounded` e i divisori facoltativi degli affissi. Separa i comandi adiacenti come negli altri campi. Valuta e percentuale seguono il formato locale alla conferma. Tieni distinti il campo [disabilitato](#disabled), la sola lettura e i singoli comandi al limite. Per un identificatore con zeri iniziali usa Input.
 
 28 dicembre 2026 · Il titolare ha scelto Superficie con comandi discreti a destra e Contatore con comandi ampi ai lati. Entrambi usano Field, Input Superficie e le sue taglie Small, Medium e Large. In Contatore riserva almeno Touch ai comandi e centra il numero. Entrambe le modalità usano gli Action Button incorporati per i due passi. Conserva l’area di presa durante il movimento. Ogni pulsante ha il proprio focus e stato. Blocca solo il passo che oltrepasserebbe un limite.
 
