@@ -24,6 +24,8 @@ const sections = {
   'file-upload': [['superficie', 'Superficie'], ['deposito', 'Deposito'], ['raccolta', 'Raccolta'], disabled, validation],
   banner: [['dimensioni', 'Dimensioni e azioni'], ['disabled', 'Azioni disabilitate']],
   brace: [['scorrimento', 'Scorrimento verticale']],
+  'icon-circle': [sizes, ['colori', 'Colori'], ['evidenza', 'Fondo pieno'],
+    ['stato', 'Cambio di stato'], ['giudizio', 'Giudizio in Feedback']],
   cursor: [['scena', 'Scia di fumo'], ['gesti', 'Gesti del cursore']],
 }
 
@@ -36,7 +38,7 @@ function checkSections(results) {
     assert.deepEqual(results.filter(([hash]) => hash.startsWith(page + '/')), expected, page)
     total += expected.length
   }
-  assert.equal(total, 71)
+  assert.equal(total, 77)
 }
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -80,10 +82,12 @@ try {
       }
       assert.notEqual(rest, ink)
       await integrated()
-      assert.equal(await links.count(), 381)
+      assert.equal(await links.count(), 388)
       assert.equal(await panel.locator('a[href="#componenti/split-button/disabled"]').innerText(), 'Disabilitato')
       const results = await links.evaluateAll(nodes => nodes.map(a => [a.hash, a.innerText]))
       checkSections(results)
+      assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/icon-circle/giudizio')),
+        assert.AssertionError)
       assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/select/disabled')),
         assert.AssertionError)
       assert.deepEqual(await panel.locator('a[href^="#componenti/number-input"]').evaluateAll(nodes =>
