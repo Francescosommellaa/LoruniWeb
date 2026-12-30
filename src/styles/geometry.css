@@ -9,19 +9,19 @@
   --radius-indicator: calc(var(--dimensions-radius-m) - var(--dimensions-border-strong));
 }
 
-:where(.control-surface, .navigation-link, .text-input, .loruni-textarea, [data-control-height]) {
+:where(.control-surface, .number-step[data-size], .navigation-link, .text-input, .loruni-textarea, [data-control-height]) {
   --control-radius: var(--radius-touch);
   --control-inner-radius: calc(var(--control-radius) - var(--dimensions-border-default));
 }
-:is(.control-surface, .navigation-link, .text-input)[data-size="small"],
+:is(.control-surface, .number-step, .navigation-link, .text-input)[data-size="small"],
 [data-control-height="compact"] { --control-radius: var(--radius-compact); }
-:is(.control-surface, .navigation-link, .text-input)[data-size="medium"],
+:is(.control-surface, .number-step, .navigation-link, .text-input)[data-size="medium"],
 [data-control-height="default"] { --control-radius: var(--radius-default); }
 [data-control-height="large"] { --control-radius: var(--radius-large); }
 
 /* Only actions and navigation promote their minimum height on coarse pointers. */
 @media (any-pointer: coarse) {
-  :is(.control-surface, .navigation-link)[data-size] { --control-radius: var(--radius-touch); }
+  :is(.control-surface, .number-step, .navigation-link)[data-size] { --control-radius: var(--radius-touch); }
 }
 
 [data-control-height], .control-surface[data-size], .text-input :is(input, button), .loruni-textarea,

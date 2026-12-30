@@ -46,9 +46,9 @@
 }
 .number-row > .number-step {
   flex: none;
-  width: var(--touch);
-  height: var(--touch);
-  border-radius: var(--radius-touch);
+  width: var(--height);
+  height: var(--height);
+  border-radius: var(--control-radius);
 }
 .number-row .elastic-indicator {
   width: 100%;
@@ -58,7 +58,7 @@
   border-radius: inherit;
 }
 .number-row > .number-step:enabled .elastic-indicator { background: var(--field-fill); }
-.number-row > .number-step svg { width: var(--dimensions-icon-l); height: var(--dimensions-icon-l); }
+.number-row > .number-step svg { width: var(--glyph); height: var(--glyph); }
 .number-editor .text-input-end button {
   width: var(--action);
   height: var(--action);

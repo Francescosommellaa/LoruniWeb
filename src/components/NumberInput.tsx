@@ -144,6 +144,7 @@ export function NumberInput({
 
   function button(direction: Direction, controls: string) {
     return showControls && <ActionButton action={direction > 0 ? 'increment' : 'decrement'} embedded
+      size={counter ? size : undefined}
       aria-label={(direction > 0 ? 'Aumenta ' : 'Diminuisci ') + label} aria-controls={controls}
       disabled={locked || model.shift(parsed, direction) === undefined} repeatOnHold={repeatOnHold} onStep={advance} />
   }
