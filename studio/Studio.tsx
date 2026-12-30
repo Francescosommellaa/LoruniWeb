@@ -97,7 +97,7 @@ function prepare(id: string) {
       if (!visible.has(src)) preload(src, { as: 'image' })
     }
     if (id === 'panoramica') {
-      warmMark('icon', 'paper')
+      warmMark('outline', 'paper')
       warmMark('wordmark', 'paper')
     } else {
       for (const variant of markVariants) {
@@ -158,7 +158,7 @@ function Overview() {
     <>
       <div className="hero">
         <div className="light" aria-hidden="true" />
-        <Brand variant="icon" tone="paper" decorative />
+        <Brand variant="outline" tone="paper" decorative />
         <div className="hero-copy">
           <h1 id="titolo">Design <em>System</em></h1>
           <p>La guida all’identità visiva di Loruni, dai colori del marchio ai dettagli dell’interfaccia.</p>

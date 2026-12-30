@@ -250,7 +250,7 @@ export default function Home() {
           <Cocktails />
           <section id="contatti" aria-labelledby="contact-title">
             <SmokeEffect />
-            <Brand tone="paper" variant="icon" decorative />
+            <Brand tone="paper" variant="outline" decorative />
             <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
             <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={Mail}>{legalConfig.controller.privacyEmail}</Link>
           </section>

@@ -693,6 +693,8 @@ Usa il selettore condiviso `Brand`, disponibile anche come `Logo` da `src/compon
 
 In header, footer e altre collocazioni piccole usa `wordmark` senza diciture sotto, oppure `icon` per il solo simbolo. Riserva `full` ai formati grandi.
 
+30 dicembre 2026 · Sui gradienti preferisci il pittogramma `outline` con fondo trasparente. Il contorno disegna la cerchia di Loruni e lascia vedere il movimento suggerito dal gradiente sfocato al suo interno. Mantieni nitido il tratto e verifica che sia leggibile anche nei formati piccoli.
+
 Scegli `ink` (Nero) su chiaro o `paper` (Bianco) su scuro. Il fondo predefinito è trasparente. `solid` conserva la tavola quadrata con il suo fondo originale. Imposta solo la larghezza e lascia l’altezza automatica. Usa `decorative` se il contesto identifica già il marchio.
 
 | Variante | Tipo nell’export corrente |
