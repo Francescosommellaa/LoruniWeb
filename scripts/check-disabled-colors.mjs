@@ -58,6 +58,10 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
       ? page.locator('.switch-guide [data-surface=' + theme + '][data-example=disabled] > .switch-stack')
       : (reference ?? disabled).locator('[data-example=disabled]')
     const controls = off.locator(selector)
+    // File Upload shares the trigger geometry, but keeps the original filled-control palette.
+    const upload = theme === 'dark'
+      ? { ink: [189, 189, 190], fill: [69, 69, 72] }
+      : { ink: [79, 79, 82], fill: [202, 202, 203] }
     const name = route + ' ' + theme
     assert.equal(await controls.count(), comparisons[route], name)
     const content = el => [el.innerText, ...Array.from(el.querySelectorAll('input, textarea'),
@@ -94,9 +98,10 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
       if (variant || await field.evaluate(el => el.matches('textarea, .select-trigger, .text-input input'))) {
         const colors = await distinguish(field, normal, variant || name)
         const { ink } = colors
-        if (!variant && route !== 'text-input' && route !== 'number-input') {
-          palette[theme] ??= colors
-          assert.deepEqual(colors, palette[theme], name + ' · palette Field')
+        if (route === 'file-upload') assert.deepEqual(colors, upload, name + ' · palette File Upload')
+        else if (!variant) {
+          if (route === 'text-input') palette[theme] ??= colors
+          assert.deepEqual(colors, palette[theme], name + ' · confronto diretto con Input')
         }
         for (const icon of await field.locator('svg').all()) assert.deepEqual((await paint(icon)).ink, ink, name)
       }
@@ -133,6 +138,9 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
     if (route !== 'button') {
       await page.emulateMedia({ forcedColors: 'active' })
       await checkGrayText(labels)
+      if (['select', 'textarea', 'combobox', 'multiselect', 'date-picker', 'time-picker'].includes(route)) {
+        await checkGrayText(off.locator('textarea, input:not([type=hidden]), .select-trigger, .select-value, .multiselect-count, svg').filter({ visible: true }))
+      }
       if (route === 'number-input') await checkGrayText(off.locator('input, .input-affix, .number-step svg'))
       await page.emulateMedia({ forcedColors: 'none' })
     }
@@ -150,7 +158,8 @@ async function compare(page, route, touch, palette, labs, withIcon = false) {
         assert.ok(await icon.isHidden(), name + ' · croce nascosta')
         continue
       }
-      assert.deepEqual((await paint(icon)).ink, ['text-input', 'number-input'].includes(route) ? disabledInk(theme) : palette[theme].ink, name + ' · icona o contatore')
+      const expected = route === 'file-upload' ? upload : palette[theme]
+      assert.deepEqual((await paint(icon)).ink, expected.ink, name + ' · icona o contatore')
     }
     if (route === 'number-input') {
       const buttons = off.locator('.number-row > .number-step .elastic-indicator')

@@ -54,7 +54,7 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
   }
 
   // Only fully disabled fields qualify here. Check blocked steps separately.
-  const mutedInput = el => el.matches('.input-control > input, .input-split .loruni-select > input, .number-editor > input:disabled')
+  const mutedInput = el => el.matches(':is(.input-control > input, .text-input.loruni-select > input, .select-trigger[role="combobox"], .loruni-textarea):disabled')
   // Isolate the available CSS reference. Never enable the demo or join a live radio group.
   function compare(root, labels, control) {
     if (forced) return
@@ -144,6 +144,10 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
       }
     }
     const internal = el.matches('textarea,.select-trigger,.text-input input,select')
+    if (mutedInput(el)) {
+      muted(el)
+      for (const part of all(el, '.select-value, svg')) muted(part)
+    }
     if (internal && !forced) {
       const ink = getComputedStyle(el, el.matches(':placeholder-shown') ? '::placeholder' : null).color
       if (mutedInput(el)) {

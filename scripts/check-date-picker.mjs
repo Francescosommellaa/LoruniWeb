@@ -1,3 +1,4 @@
+import { distinguish } from './disabled-contrast.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -134,8 +135,7 @@ async function appearance(surface) {
   const ratio = (a, b) => Math.max(a, b) / Math.min(a, b)
   const off = await field.evaluate(colors)
   const normal = demo.locator('form input[type=text]')
-  assert.ok(ratio(off.fill, off.ink) >= 4.5)
-  assert.ok(ratio(off.fill, (await normal.evaluate(colors)).fill) >= 1.25)
+  await distinguish(field, normal, 'date-picker')
   for (const target of [field, demo.getByText('Data archiviata', { exact: true }), demo.getByLabel('Apri calendario Data archiviata')]) {
     await target.hover()
     await page.mouse.down()

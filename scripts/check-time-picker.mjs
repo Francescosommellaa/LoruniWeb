@@ -1,3 +1,4 @@
+import { distinguish } from './disabled-contrast.mjs'
 import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -161,8 +162,7 @@ async function interactions(surface) {
   }
   const ratio = (a, b) => Math.max(a, b) / Math.min(a, b)
   const off = await blocked.evaluate(paint)
-  assert.ok(ratio(off.fill, off.ink) >= 4.5)
-  assert.ok(ratio(off.fill, (await normal.evaluate(paint)).fill) >= 1.25)
+  await distinguish(blocked, normal, 'time-picker')
   for (const target of [blocked, area.getByText('Orario archiviato', { exact: true }), area.getByLabel('Apri orologio Orario archiviato')]) {
     await target.hover()
     await page.mouse.down()

@@ -49,19 +49,17 @@ export async function distinguish(off, on, name) {
   assert.ok(await off.isDisabled(), name)
   const inactive = await paint(off)
   const available = await paint(on)
-  // The italic placeholder and the value are separate visible states. On dark
-  // surfaces both placeholders can share an ink while the values must differ.
-  const input = /^(?:text|number)-input(?: |$)/.test(name)
-  const picker = /^(?:combobox|multiselect|time-picker)(?: |$)/.test(name)
-  const dark = (input || picker) && await off.evaluate(el => el.closest('[data-surface]').dataset.surface === 'dark')
-  const hint = (input || picker) && await on.evaluate(el => el.matches(':placeholder-shown') && !!el.placeholder.trim())
+  // Compare the active value separately when a placeholder is visible.
+  const input = /^(?:text-input|number-input|select|textarea|combobox|multiselect|date-picker|time-picker)(?: |$)/.test(name)
+  const dark = input && await off.evaluate(el => el.closest('[data-surface]').dataset.surface === 'dark')
+  const hint = input && await on.evaluate(el => el.matches(':placeholder-shown') && !!el.placeholder.trim())
   if (hint) {
     const style = el => getComputedStyle(el, '::placeholder').fontStyle
     assert.deepEqual(available.ink, dark ? [189, 189, 190] : [105, 105, 107], name + ' · tinta segnaposto')
     assert.equal(await on.evaluate(style), 'italic')
     assert.equal(await off.evaluate(style), 'normal')
     assert.ok(ratio(available.fill, available.ink) >= 4.5, name + ' · segnaposto disponibile')
-    if (picker) assert.deepEqual(inactive.ink, dark ? [189, 189, 190] : [79, 79, 82], name + ' · segnaposto bloccato')
+    assert.deepEqual(inactive.ink, dark ? [69, 69, 72] : [189, 189, 190], name + ' · segnaposto bloccato')
   }
   const value = hint ? await paint(on, 'value') : available
   // Local visual regression targets, independent of formal conformance.
