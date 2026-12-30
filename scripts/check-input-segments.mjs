@@ -33,10 +33,22 @@ try {
       const press = target => touch ? target.tap() : target.click()
       assert.equal(await group.locator('input[role=combobox]').count(), 2)
       assert.equal(await prefix.inputValue(), '+39')
-      assert.equal(await suffix.inputValue(), '.it')
+      assert.equal(await suffix.inputValue(), '.es')
+      const disabledSuffix = page.getByRole('combobox', { name: 'Estensione del dominio' })
+      assert.equal(await disabledSuffix.inputValue(), '.es')
       assert.deepEqual(await group.locator('.input-affix').allInnerTexts(), ['https://'])
       assert.ok(await group.locator('.input-affix').evaluate(el => !el.isContentEditable && el.tabIndex < 0))
       page.on('request', r => { if (['document', 'xhr', 'fetch', 'ping'].includes(r.resourceType())) errors.push(r.resourceType()) })
+      const protocol = group.locator('.input-affix')
+      const ink = field => field.evaluate(el => getComputedStyle(el).color)
+      assert.equal(await ink(protocol), theme === 'light' ? 'rgb(189, 189, 190)' : 'rgb(69, 69, 72)')
+      assert.notEqual(await ink(host), await ink(protocol))
+      assert.ok(await protocol.evaluate(el => el.checkVisibility({ opacityProperty: true }) &&
+        el.scrollWidth <= el.clientWidth && getComputedStyle(el).cursor.endsWith('not-allowed')))
+      assert.ok(await host.evaluate(el => el.ariaDescribedByElements.some(part => part.innerText === 'https://')))
+      await press(protocol)
+      assert.equal(await group.locator(':popover-open, input:focus').count(), 0)
+      assert.ok(await host.isEditable() && await suffix.isEditable())
       for (const [editor, picker] of [[tel, prefix], [host, suffix]]) {
         // Observe both halves in the same frame, including during the entrance.
         const [a, b] = await editor.evaluate((field, choice) =>
@@ -91,7 +103,27 @@ try {
       await prefix.press('Escape')
       assert.equal(await prefix.inputValue(), '+44')
       assert.equal(await tel.inputValue(), '3331234567')
+      const before = await prefix.boundingBox()
+      await prefix.fill('355')
+      await prefix.press('ArrowDown')
+      await prefix.press('Enter')
+      assert.equal(await prefix.inputValue(), '+355')
+      assert.equal((await prefix.boundingBox()).width, before.width)
+      assert.ok(await prefix.evaluate(el => {
+        const box = el.getBoundingClientRect()
+        const button = el.parentElement.querySelector('button').getBoundingClientRect()
+        const css = getComputedStyle(el)
+        const canvas = document.createElement('canvas').getContext('2d')
+        canvas.font = css.font
+        const last = box.left + parseFloat(css.borderLeftWidth) + parseFloat(css.paddingLeft) +
+          canvas.measureText(el.value).width
+        return button.width === box.height && button.left > last && button.left - last <= 4 &&
+          el.scrollWidth <= el.clientWidth && el.scrollLeft === 0
+      }), 'Il prefisso più lungo lascia spazio al cursore e conserva la freccia intera')
+      assert.equal(await tel.inputValue(), '3331234567')
       await host.fill('esempio')
+      assert.equal(await suffix.inputValue(), '.es')
+      assert.equal(await host.inputValue(), 'esempio')
       await press(suffix)
       await assertPointerField(suffix)
       assert.ok(await suffix.evaluate(el => {

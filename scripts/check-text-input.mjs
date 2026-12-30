@@ -3,9 +3,14 @@ import { setTheme } from './studio-theme.mjs'
 // Run after studio:build. The optional third argument selects the deployed Studio.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-import { preview } from 'vite'
+import { build, preview } from 'vite'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const { output } = await build({
+  configFile: false, publicDir: false, logLevel: 'error',
+  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  build: { write: false, rollupOptions: { input: 'scripts/input-reference.tsx', output: { format: 'iife' } } },
+})
 const browser = await chromium.launch({ channel: 'chrome' })
 const studio = process.argv[3] ? null : await preview({
   root: 'studio', preview: { host: '127.0.0.1', port: 4265, strictPort: true }, logLevel: 'error',
@@ -44,10 +49,22 @@ try {
       assert.equal(page.url(), base + '#componenti/input')
       const input = label => area.getByLabel(label, { exact: true })
       const text = input('Nome'), email = input('Email'), password = input('Password')
-      const search = input('Cerca'), tel = input('Telefono'), url = input('Link completo')
+      const search = input('Cerca'), tel = input('Telefono')
+      const reference = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
+      reference.setDefaultTimeout(5000)
+      reference.on('pageerror', e => errors.push(e.message))
+      await reference.setContent('<!doctype html><html data-surface="' + theme + '"><head><base></head><body><div id="root"></div></body></html>')
+      await reference.locator('base').evaluate((el, href) => { el.href = href }, base)
+      for (const url of await page.locator('link[rel=stylesheet]').evaluateAll(links => links.map(link => link.href))) {
+        await reference.addStyleTag({ url })
+      }
+      await reference.addScriptTag({ content: output.find(chunk => chunk.type === 'chunk').code })
+      const url = reference.getByLabel('Link completo', { exact: true })
+      await url.waitFor()
+      await reference.evaluate(() => document.fonts.ready)
       const readonly = input('In sola lettura'), disabled = input('Disabilitato')
       for (const [field, type, size] of [[text, 'text', 48], [email, 'email', 48], [password, 'password', 48],
-        [tel, 'tel', 40], [url, 'url', 40], [search, 'search', 32]]) {
+        [tel, 'tel', 40], [url, 'url', 40], [search, 'search', 32], [input('Indirizzo'), 'text', 40]]) {
         assert.equal(await field.getAttribute('type'), type)
         assert.equal((await field.boundingBox()).height, size)
         assert.equal(await style(field, 'border-radius'), size === 32 ? '8px' : '12px')
@@ -58,6 +75,18 @@ try {
           assert.match(await style(field, 'cursor'), /cursor-text/)
         }
       }
+      await url.fill('esempio')
+      assert.ok(await url.evaluate(el => el.validity.typeMismatch))
+      await url.fill('https://example.org')
+      assert.ok(await url.evaluate(el => el.validity.valid))
+      const fixed = reference.getByLabel('Affissi').locator('..')
+      assert.deepEqual(await fixed.locator('.input-affix:visible').allInnerTexts(), ['@', '%'])
+      assert.equal(await fixed.locator('svg:visible').count(), 0)
+      const action = reference.getByLabel('Azione', { exact: true }).locator('..')
+      assert.equal(await action.locator('svg:visible').count(), 1)
+      await activate(action.getByRole('button', { name: 'Cancella Azione' }))
+      assert.equal(await action.locator('input').inputValue(), '')
+      await reference.close()
       surfaces.add(await style(text, 'background-color'))
       assert.equal(await style(text, 'padding-inline-start'), '12px')
       assert.equal(await style(text, 'border-left-color'), 'rgba(0, 0, 0, 0)')
