@@ -295,6 +295,9 @@ export function Marks() {
       {markVariants.map(variant => (
         <section key={variant}>
           <h2>{variants[variant]}</h2>
+          {variant === 'outline' && (
+            <p>Sui gradienti preferisci questa variante. Il contorno disegna la cerchia di Loruni e la sfocatura del fondo suggerisce il movimento al suo interno.</p>
+          )}
           <div className={'marks ' + variant}>
             <div><Brand variant={variant} tone={surface === 'dark' ? 'paper' : 'ink'} /></div>
           </div>

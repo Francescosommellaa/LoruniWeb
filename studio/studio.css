@@ -799,7 +799,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   nav:where(.section-nav) { width: min(100%, 23rem); justify-content: space-between; gap: var(--dimensions-spacing-4); }
   .hero { display: flex; align-items: end; padding: 13rem var(--gap) var(--dimensions-spacing-32); text-align: center; }
   .hero-copy { max-width: none; width: 100%; }
-  .hero img { width: 4rem; top: 7rem; left: 50%; }
+  .hero img { width: var(--dimensions-spacing-80); top: 7rem; left: 50%; }
   .light { inset: -10% -30% 0; background: var(--gradient-gradients-linear-1); }
   .light::before { top: -12%; left: -44%; width: 140%; height: 85%; }
   .light::after { top: 19%; left: -8%; width: 135%; height: 90%; }

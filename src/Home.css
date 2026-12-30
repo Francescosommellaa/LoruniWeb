@@ -220,7 +220,7 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
     url('/home/organic-mesh.webp') center / cover;
 }
 
-.loruni-bar #contatti img { width: var(--dimensions-spacing-48); }
+.loruni-bar #contatti img { width: var(--dimensions-spacing-80); }
 .loruni-bar #contatti h2 { font: var(--font-brand-display-xl); }
 .loruni-bar #contatti .bar-link { font: var(--font-ui-heading-m); }
 .loruni-bar .site-footer { background: var(--colori-semantici-brand-dominant); }
