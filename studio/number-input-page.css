@@ -1,0 +1,29 @@
+/* Keep the controls below the returning Studio header when scrolling back to a field. */
+.number-input-guide .number-row :is(input, button) {
+  scroll-margin-block-start: calc(var(--bar-rows, 2) * var(--bar-row, var(--dimensions-control-height-touch)) + var(--dimensions-spacing-48));
+}
+.number-input-guide .example-row,
+.number-input-guide .example-row form,
+.disabled-pair [data-example]:has(> .number-input) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: var(--dimensions-spacing-16);
+  min-width: 0;
+}
+.number-input-guide [aria-labelledby="componenti/number-input/dimensioni"] .example-row {
+  align-items: end;
+}
+.number-input-guide .example-row form,
+.number-input-guide form > div:not(.number-input) {
+  grid-column: 1 / -1;
+}
+.number-input-guide form > div:not(.number-input) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-8);
+}
+.number-input-guide .disabled-pair {
+  border: none;
+}
+.disabled-pair [data-example]:has(> .number-input) { grid-column: 1 / -1; }

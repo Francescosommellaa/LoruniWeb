@@ -45,7 +45,7 @@ import { scrollerGuide } from './ScrollerPage'
 import { separatoreGuide } from './SeparatorePage'
 import { inputGuide } from './InputPage'
 import { labelGuide } from './LabelPage'
-import { NumberInputPage } from './NumberInputPage'
+import { numberInputGuide } from './NumberInputGuide'
 import { SelectPage } from './SelectPage'
 import { MultiSelectPage } from './MultiSelectPage'
 import { filtersGuide } from './FiltersPage'
@@ -242,7 +242,7 @@ const componentGroups: { title: string, pages: ComponentPage[] }[] = [
     pages: [
       { href: '#componenti/input', title: 'Input', guide: inputGuide },
       { href: '#componenti/label', title: 'Label', guide: labelGuide },
-      { href: '#componenti/number-input', title: 'Number Input', page: NumberInputPage },
+      { href: '#componenti/number-input', title: 'Number Input', guide: numberInputGuide },
       { href: '#componenti/textarea', title: 'Textarea', page: TextareaPage },
       { href: '#componenti/destructive-confirmation-input', title: 'Destructive Confirmation Input', guide: confirmationInputGuide },
       { href: '#componenti/select', title: 'Select', page: SelectPage },

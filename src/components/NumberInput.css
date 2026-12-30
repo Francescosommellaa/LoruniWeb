@@ -29,7 +29,8 @@
 .number-editor input:not(:focus) { text-overflow: ellipsis; }
 .number-row[data-mode="contatore"] input {
   text-align: center;
-  padding-inline: max(var(--inset), var(--clear));
+  padding-inline: max(calc(var(--inset) + var(--input-prefix, 0px)),
+    var(--clear) + var(--inset) + var(--input-suffix, 0px));
 }
 .number-row .number-step {
   display: grid;
@@ -90,8 +91,8 @@
 @media (any-pointer: coarse) {
   .number-row .number-editor[data-size] {
     --height: var(--touch);
-    --control-radius: var(--radius-touch);
   }
+  .number-row .number-editor[data-size]:not([data-rounded]) { --control-radius: var(--radius-touch); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .number-row[data-step] {
