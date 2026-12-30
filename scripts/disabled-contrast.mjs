@@ -52,7 +52,7 @@ export async function distinguish(off, on, name) {
   // The italic placeholder and the value are separate visible states. On dark
   // surfaces both placeholders can share an ink while the values must differ.
   const input = /^(?:text|number)-input(?: |$)/.test(name)
-  const picker = /^(?:multiselect|time-picker)(?: |$)/.test(name)
+  const picker = /^(?:combobox|multiselect|time-picker)(?: |$)/.test(name)
   const dark = (input || picker) && await off.evaluate(el => el.closest('[data-surface]').dataset.surface === 'dark')
   const hint = (input || picker) && await on.evaluate(el => el.matches(':placeholder-shown') && !!el.placeholder.trim())
   if (hint) {
