@@ -107,12 +107,3 @@
   --divider: var(--disabled-label);
   --field-status: transparent;
 }
-/* A blocked step uses the disabled palette independently of the editor. */
-:is(.input-control, .input-split, .input-split .loruni-select, .number-row):has(input:disabled),
-.number-row .number-step:disabled {
-  --disabled-ink: var(--disabled-label);
-  --field-inactive: var(--colori-base-neutral-100);
-  .loruni-field[data-surface="dark"] & {
-    --field-inactive: color-mix(in srgb, var(--colori-semantici-brand-dominant) 80%, var(--colori-semantici-ui-text-secondary));
-  }
-}
