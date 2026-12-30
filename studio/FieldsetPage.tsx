@@ -31,10 +31,10 @@ export const fieldsetGuide: ComponentGuide = {
   description: 'Raggruppa i campi che rispondono alla stessa domanda e tieni vicine le istruzioni e le azioni che li riguardano.',
   examples: [
     { id: 'base', title: 'Preferenze', ...sample(Base, codiceBase) },
-    { id: 'disabled', title: 'Disabilitato', ...sample(Disabilitato, codiceDisabilitato) },
     { id: 'senza-piede', title: 'Senza azioni finali', ...sample(SenzaPiede, codiceSenzaPiede) },
     { id: 'senza-titolo', title: 'Senza titolo visibile', ...sample(SenzaTitolo, codiceSenzaTitolo) },
     { id: 'gruppi', title: 'Gruppi indipendenti', ...sample(Gruppi, codiceGruppi) },
+    { id: 'disabled', title: 'Disabilitato', ...sample(Disabilitato, codiceDisabilitato) },
     { id: 'errore', title: 'Errore di gruppo', ...sample(Errore, codiceErrore) },
     { id: 'avviso', title: 'Avviso con due azioni', ...sample(Avviso, codiceAvviso) },
   ],

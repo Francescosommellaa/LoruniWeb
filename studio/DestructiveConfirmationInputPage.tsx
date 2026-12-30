@@ -29,14 +29,14 @@ export const confirmationInputGuide: ComponentGuide = {
       ...sample(Base, base),
     },
     {
-      id: 'errore', title: 'Con errore',
-      description: 'Sostituisci la t iniziale con una T maiuscola. Il messaggio scompare appena il nome coincide.',
-      ...sample(Errore, errore),
-    },
-    {
       id: 'disabled', title: 'Disabilitato',
       description: 'Il campo conserva il testo già digitato. Non puoi modificarlo e il tasto Tab lo salta.',
       ...sample(Disabilitato, disabilitato),
+    },
+    {
+      id: 'errore', title: 'Con errore',
+      description: 'Sostituisci la t iniziale con una T maiuscola. Il messaggio scompare appena il nome coincide.',
+      ...sample(Errore, errore),
     },
   ],
   practices: [

@@ -47,11 +47,6 @@ export const filtersGuide: ComponentGuide = {
       ...sample(Suggerimenti, suggerimenti),
     },
     {
-      id: 'sola-lettura', title: 'Sola lettura',
-      description: 'Il lucchetto indica che stai consultando la carta estiva. Puoi scegliere quali cocktail mostrare.',
-      ...sample(SolaLettura, solaLettura),
-    },
-    {
       id: 'permanenti', title: 'Filtri permanenti',
       description: 'Formato richiede sempre una scelta. Per includere ogni gusto, seleziona «Tutti».',
       ...sample(Permanenti, permanenti),
@@ -60,6 +55,11 @@ export const filtersGuide: ComponentGuide = {
       id: 'si-no', title: 'Sì o no',
       description: '«Senza alcol» si attiva subito. Premilo di nuovo per disattivarlo.',
       ...sample(SiNo, siNo),
+    },
+    {
+      id: 'sola-lettura', title: 'Sola lettura',
+      description: 'Il lucchetto indica che stai consultando la carta estiva. Puoi scegliere quali cocktail mostrare.',
+      ...sample(SolaLettura, solaLettura),
     },
   ],
   practices: [

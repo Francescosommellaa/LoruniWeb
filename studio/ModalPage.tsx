@@ -59,11 +59,6 @@ export const modalGuide: ComponentGuide = {
       ...sample(Singola, singola),
     },
     {
-      id: 'disabilitate', title: 'Azioni disabilitate',
-      description: 'Seleziona Luna per abilitare Aggiungi. Puoi sempre annullare la scelta.',
-      ...sample(Disabilitate, disabilitate),
-    },
-    {
       id: 'riquadro', title: 'Contenuto in riquadro',
       description: 'Raggruppa le informazioni sul cocktail in una superficie interna.',
       ...sample(Riquadro, riquadro),
@@ -92,6 +87,11 @@ export const modalGuide: ComponentGuide = {
       id: 'toast', title: 'Notifica e focus',
       description: 'Mostra la notifica e premi Tab per raggiungere il comando che la chiude. Il dialogo resta aperto.',
       ...sample(Notifica, toast),
+    },
+    {
+      id: 'disabilitate', title: 'Azioni disabilitate',
+      description: 'Seleziona Luna per abilitare Aggiungi. Puoi sempre annullare la scelta.',
+      ...sample(Disabilitate, disabilitate),
     },
   ],
   practices: [

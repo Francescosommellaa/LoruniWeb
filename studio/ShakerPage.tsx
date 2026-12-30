@@ -21,14 +21,14 @@ export const shakerGuide: ComponentGuide = {
   description: 'Lo shaker Parisienne segnala una breve attesa dopo un’azione, quando la durata è incerta.',
   examples: [
     {
-      id: 'base', title: 'Misura predefinita',
-      description: 'La misura media coincide con l’icona di Button.',
-      ...sample(Base, base),
-    },
-    {
       id: 'dimensioni', title: 'Dimensioni',
       description: <>Le tre misure di Button sono {pixels('--dimensions-icon-s')}, {pixels('--dimensions-icon-m')} e {pixels('--dimensions-icon-l')}. Usa XL ({pixels('--dimensions-icon-xl')}) quando lo shaker occupa da solo un’area più ampia.</>,
       ...sample(Dimensioni, dimensioni),
+    },
+    {
+      id: 'base', title: 'Misura predefinita',
+      description: 'La misura media coincide con l’icona di Button.',
+      ...sample(Base, base),
     },
     {
       id: 'colore', title: 'Colore del testo',

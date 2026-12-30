@@ -24,6 +24,11 @@ export const badgeGuide: ComponentGuide = {
   description: 'Segnala una novità, una categoria o uno stato con una breve etichetta.',
   examples: [
     {
+      id: 'dimensioni', title: 'Dimensioni',
+      description: 'Confronta le tre taglie a parità di testo. La media è quella predefinita.',
+      ...sample(Dimensioni, dimensioni),
+    },
+    {
       id: 'varianti', title: 'Varianti',
       description: 'Usa il neutro per le categorie. Dai risalto a una novità solo se deve emergere nella pagina. Gli altri colori indicano uno stato.',
       ...sample(Varianti, varianti),
@@ -32,11 +37,6 @@ export const badgeGuide: ComponentGuide = {
       id: 'evidenza', title: 'In evidenza',
       description: 'Scegli il fondo pieno per il dettaglio che vuoi far leggere per primo.',
       ...sample(Evidenza, evidenza),
-    },
-    {
-      id: 'dimensioni', title: 'Dimensioni',
-      description: 'Confronta le tre taglie a parità di testo. La media è quella predefinita.',
-      ...sample(Dimensioni, dimensioni),
     },
     {
       id: 'icone', title: 'Con icona',

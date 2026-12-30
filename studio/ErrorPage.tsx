@@ -32,6 +32,11 @@ export const errorGuide: ComponentGuide = {
   description: 'Spiega perché manca un contenuto e come proseguire.',
   examples: [
     {
+      id: 'dimensioni', title: 'Dimensioni',
+      description: 'Confronta le tre taglie a parità di messaggio. La media è quella predefinita.',
+      ...sample(Dimensioni, dimensioni),
+    },
+    {
       id: 'base', title: 'Messaggio di errore',
       description: 'Premi «Riprova» per caricare la carta. Scegli «Mostra errore» per ricominciare.',
       ...sample(Base, base),
@@ -45,11 +50,6 @@ export const errorGuide: ComponentGuide = {
       id: 'senza-etichetta', title: 'Senza etichetta',
       description: 'Se la frase identifica già il problema, bastano il simbolo e il messaggio.',
       ...sample(SenzaEtichetta, senzaEtichetta),
-    },
-    {
-      id: 'dimensioni', title: 'Dimensioni',
-      description: 'Confronta le tre taglie a parità di messaggio. La media è quella predefinita.',
-      ...sample(Dimensioni, dimensioni),
     },
     {
       id: 'card', title: 'Card',

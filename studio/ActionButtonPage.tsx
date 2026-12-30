@@ -128,13 +128,13 @@ export const actionButtonGuide: ComponentGuide = {
       ...sample(<StudioSurface.Consumer>{surface => <BackToTop surface={surface} />}</StudioSurface.Consumer>, backToTopCode),
     },
     {
+      id: 'disabled', title: 'Disabilitato',
+      ...sample(<Disabled />, disabledCode),
+    },
+    {
       id: 'attesa', title: 'In attesa',
       description: 'Lo shaker indica che il comando è in corso. Il pulsante mantiene il focus e ignora altre attivazioni.',
       ...sample(<Loading />, loadingCode),
-    },
-    {
-      id: 'disabled', title: 'Disabilitato',
-      ...sample(<Disabled />, disabledCode),
     },
   ],
   practices: [

@@ -29,6 +29,16 @@ function sample(Example: typeof Base, source: string) {
 export const progressBarGuide: ComponentGuide = {
   description: 'Mostra quanto manca alla fine di un’operazione quando conosci il totale.',
   examples: [
+    {
+      id: 'larghezze', title: 'Larghezze',
+      description: 'La barra può occupare una parte dello spazio disponibile o tutta la riga.',
+      ...sample(Widths, widthsCode),
+    },
+    {
+      id: 'spessori', title: 'Spessori',
+      description: 'Scegli fra 4, 8 e 12 px. Lo spessore di base è 8 px.',
+      ...sample(Sizes, sizesCode),
+    },
     { id: 'base', title: 'Base', ...sample(Base, baseCode) },
     {
       id: 'massimo', title: 'Totale personalizzato',
@@ -49,16 +59,6 @@ export const progressBarGuide: ComponentGuide = {
       id: 'fasi', title: 'Fasi',
       description: 'Segui la preparazione del cocktail. Ogni tratto corrisponde a una fase della ricetta.',
       ...sample(Stages, stagesCode),
-    },
-    {
-      id: 'larghezze', title: 'Larghezze',
-      description: 'La barra può occupare una parte dello spazio disponibile o tutta la riga.',
-      ...sample(Widths, widthsCode),
-    },
-    {
-      id: 'spessori', title: 'Spessori',
-      description: 'Scegli fra 4, 8 e 12 px. Lo spessore di base è 8 px.',
-      ...sample(Sizes, sizesCode),
     },
   ],
   practices: [

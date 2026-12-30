@@ -19,6 +19,12 @@ export const switchGuide: ComponentGuide = {
   description: 'Attiva o disattiva un’impostazione con effetto immediato.',
   examples: [
     {
+      id: 'dimensioni', title: 'Dimensioni',
+      description: 'La prima colonna parte spenta, la seconda accesa. Inverti la direzione durante lo scatto.',
+      demo: <Preview Example={Dimensioni} />,
+      code: snippet(dimensioni),
+    },
+    {
       id: 'base', title: 'Acceso e spento',
       description: 'Premi la capsula. Il tratto passa da orizzontale a verticale all’accensione.',
       demo: <Preview Example={Base} state="available" />,
@@ -29,12 +35,6 @@ export const switchGuide: ComponentGuide = {
       description: 'Scegli una delle tre opzioni con un clic o con le frecce. In questo esempio puoi provare i temi senza cambiare lo Studio.',
       demo: <Preview Example={Tema} />,
       code: snippet(tema),
-    },
-    {
-      id: 'dimensioni', title: 'Dimensioni',
-      description: 'La prima colonna parte spenta, la seconda accesa. Inverti la direzione durante lo scatto.',
-      demo: <Preview Example={Dimensioni} />,
-      code: snippet(dimensioni),
     },
     {
       id: 'etichetta', title: 'Etichetta e descrizione',

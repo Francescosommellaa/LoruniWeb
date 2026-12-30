@@ -27,6 +27,11 @@ export const collapseGuide: ComponentGuide = {
   description: 'Usa Collapse per mostrare i dettagli di una sezione senza lasciare la pagina.',
   examples: [
     {
+      id: 'dimensioni', title: 'Dimensioni',
+      description: 'Cambia le dosi per uno, due, tre o quattro bicchieri. La ricetta si aggiorna in entrambe le taglie.',
+      ...sample(<Sizes />, sizesCode),
+    },
+    {
       id: 'default', title: 'Una sezione alla volta',
       description: 'Apri un passaggio per chiudere il precedente. Premi di nuovo il titolo per chiuderli tutti.',
       ...sample(<Default />, defaultCode),
@@ -37,24 +42,19 @@ export const collapseGuide: ComponentGuide = {
       ...sample(<Multiple />, multipleCode),
     },
     {
-      id: 'dimensioni', title: 'Dimensioni',
-      description: 'Cambia le dosi per uno, due, tre o quattro bicchieri. La ricetta si aggiorna in entrambe le taglie.',
-      ...sample(<Sizes />, sizesCode),
-    },
-    {
       id: 'stati', title: 'Controllo esterno',
       description: 'Apri tutte le zone del locale o una alla volta. Le attività completate restano spuntate anche quando richiudi le sezioni.',
       ...sample(<StudioSurface.Consumer>{surface => <Controlled surface={surface} />}</StudioSurface.Consumer>, controlledCode),
     },
     {
-      id: 'disabled', title: 'Disabilitato',
-      description: 'Puoi disabilitare una singola sezione o un intero gruppo.',
-      ...sample(<Disabled />, disabledCode),
-    },
-    {
       id: 'contenuti', title: 'Contenuti e sezioni annidate',
       description: 'Modifica la guarnizione e apri le quantità. Chiudi la scheda e riaprila per ritrovare entrambe le scelte.',
       ...sample(<StudioSurface.Consumer>{surface => <Contents surface={surface} />}</StudioSurface.Consumer>, contentsCode),
+    },
+    {
+      id: 'disabled', title: 'Disabilitato',
+      description: 'Puoi disabilitare una singola sezione o un intero gruppo.',
+      ...sample(<Disabled />, disabledCode),
     },
   ],
   practices: [

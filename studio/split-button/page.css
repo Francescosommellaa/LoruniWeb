@@ -9,9 +9,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-items: center;
 }
-.split-demo[data-example="allineamento"] {
+.split-demo:is([data-example="allineamento"], [data-example="disabled"]) {
   display: flex;
   flex-wrap: wrap;
+}
+.split-demo[data-example="allineamento"] {
   justify-content: space-between;
 }
 .split-demo[data-example="allineamento"] .split-button ~ .split-button { margin-inline-start: auto; }

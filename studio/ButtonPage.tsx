@@ -43,6 +43,14 @@ export const buttonGuide: ComponentGuide = {
         `<Button rounded variant="outline" size="${size}">Continua</Button>`)),
     },
     {
+      id: 'larghezza', title: 'Larghezza completa',
+      demo: preview(<Wide />),
+      code: snippet([
+        '<Button fullWidth icon={<ArrowRight />} iconPosition="end">Continua</Button>',
+        '<Button fullWidth icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />',
+      ]),
+    },
+    {
       id: 'disabled', title: 'Disabilitato',
       demo: preview(<Disabled />),
       code: disabledCode,
@@ -51,14 +59,6 @@ export const buttonGuide: ComponentGuide = {
       id: 'loading', title: 'Caricamento',
       demo: preview(<Loading />),
       code: loadingCode,
-    },
-    {
-      id: 'larghezza', title: 'Larghezza completa',
-      demo: preview(<Wide />),
-      code: snippet([
-        '<Button fullWidth icon={<ArrowRight />} iconPosition="end">Continua</Button>',
-        '<Button fullWidth icon={<ArrowRight />} iconPosition="only" aria-label="Continua" />',
-      ]),
     },
   ],
   practices: [

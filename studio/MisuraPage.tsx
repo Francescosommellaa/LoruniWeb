@@ -66,11 +66,6 @@ export const misuraGuide: ComponentGuide = {
       ...sample(Ratio, archiCode),
     },
     {
-      id: 'attesa', title: 'Valore indeterminato',
-      description: 'Mostra l’attesa finché il dato non è disponibile. Prova a visualizzare il risultato e a ripetere il calcolo.',
-      ...sample(Pending, attesaCode),
-    },
-    {
       id: 'spicchio', title: 'Spicchio',
       description: 'Il settore si riempie in senso orario a partire dalle ore dodici. Il bordo resta visibile anche a zero.',
       ...sample(Pie, pieCode),
@@ -84,6 +79,11 @@ export const misuraGuide: ComponentGuide = {
       id: 'spicchio-colori', title: 'Colori dello spicchio',
       description: 'Lo spicchio eredita il colore del testo. Puoi assegnargli un colore di stato e spiegarne il significato accanto alla percentuale.',
       ...sample(PieColors, pieColorsCode),
+    },
+    {
+      id: 'attesa', title: 'Valore indeterminato',
+      description: 'Mostra l’attesa finché il dato non è disponibile. Prova a visualizzare il risultato e a ripetere il calcolo.',
+      ...sample(Pending, attesaCode),
     },
   ],
   practices: [
