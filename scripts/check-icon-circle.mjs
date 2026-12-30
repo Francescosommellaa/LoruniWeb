@@ -75,6 +75,11 @@ async function ratings(page, touch) {
   assert.ok(await inputs.last().isChecked())
   assert.equal(await inputs.last().evaluate(n => getComputedStyle(n).borderStyle), 'solid')
   await still()
+  for (const face of await faces.all()) {
+    const c = await paint(face)
+    assert.ok(ratio(c.ink, c.fill) >= 4.5, 'contrasto in colori forzati ' + JSON.stringify(c))
+    assert.equal(await face.evaluate(n => getComputedStyle(n).boxShadow), 'none')
+  }
   await page.emulateMedia({ forcedColors: 'none' })
   await still()
 }
