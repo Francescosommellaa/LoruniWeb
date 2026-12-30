@@ -6,6 +6,7 @@
   --menu-accent: var(--colori-semantici-ui-action-primary);
   --menu-hover: var(--colori-semantici-ui-background-canvas);
   --menu-pressed: var(--colori-semantici-ui-surface-subtle);
+  --option-pressed: var(--menu-pressed);
   --menu-outline: none;
   --menu-scheme: light;
 }
@@ -16,6 +17,7 @@
   --menu-accent: var(--colori-base-vermilion-200);
   --menu-hover: var(--colori-base-neutral-800);
   --menu-pressed: var(--colori-base-earth-800);
+  --option-pressed: var(--colori-base-neutral-600);
   --menu-outline: var(--dimensions-border-default) solid var(--colori-base-neutral-800);
   --menu-scheme: dark;
 }
@@ -45,10 +47,10 @@
     outline-offset: calc(-1 * var(--dimensions-border-default));
   }
 }
-.floating-menu :is(a[aria-current], [aria-selected="true"]) { color: var(--menu-accent); }
+.floating-menu :is(a[aria-current], [role="gridcell"][aria-selected="true"]) { color: var(--menu-accent); }
 .floating-toggle:has(:popover-open) .floating-chevron { transform: rotate(180deg); }
 @media (hover: hover) {
-  .floating-menu :is(a, [role="option"]):not([aria-disabled="true"]):hover {
+  .floating-menu a:not([aria-disabled="true"]):hover {
     background: var(--menu-hover);
   }
 }

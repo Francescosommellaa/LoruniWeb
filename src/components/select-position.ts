@@ -1,10 +1,15 @@
 export function revealOption(list: HTMLElement, target?: string) {
   const row = target && document.getElementById(target)
   const padding = parseFloat(getComputedStyle(list).paddingTop)
-  if (!row) list.scrollTop = 0
-  else if (row.offsetTop - padding < list.scrollTop) list.scrollTop = row.offsetTop - padding
-  else if (row.offsetTop + row.offsetHeight + padding > list.scrollTop + list.clientHeight) {
-    list.scrollTop = row.offsetTop + row.offsetHeight + padding - list.clientHeight
+  if (!row) {
+    list.scrollTop = 0
+    return
+  }
+  const parent = row.offsetParent
+  const top = row.offsetTop + (parent instanceof HTMLElement && parent !== list && parent.matches('.select-options') ? parent.offsetTop : 0)
+  if (top - padding < list.scrollTop) list.scrollTop = top - padding
+  else if (top + row.offsetHeight + padding > list.scrollTop + list.clientHeight) {
+    list.scrollTop = top + row.offsetHeight + padding - list.clientHeight
   }
 }
 

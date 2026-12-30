@@ -1,0 +1,58 @@
+.filter-menu {
+  --gap: var(--dimensions-spacing-8);
+  --inset: var(--dimensions-spacing-12);
+  width: calc(6 * var(--dimensions-control-height-touch));
+  overflow: hidden;
+}
+.filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  max-height: calc(min(var(--available, 100dvh), var(--menu-limit)) - 2 * var(--gap));
+}
+.filter-search {
+  position: relative;
+  flex: none;
+  padding: var(--dimensions-spacing-4);
+}
+.filter-search .filter-back {
+  position: absolute;
+  inset-inline-start: var(--dimensions-spacing-4);
+  bottom: var(--dimensions-spacing-4);
+}
+.filter-back[inert] { opacity: 0; pointer-events: none; }
+/* Editable inputs match :focus-visible even after a pointer opens the dialog. */
+@media (forced-colors: none) {
+  .filter-menu[data-pointer] input:focus {
+    outline: none !important;
+    animation: none;
+  }
+  .filter-menu[data-pointer] [data-current] { outline: none; }
+}
+.filter-menu .multiselect-panel { min-height: 0; }
+.filter-panel[data-nested] .loruni-field {
+  margin-inline-start: calc(var(--dimensions-control-height-touch) + var(--gap));
+}
+.filter-menu .brace-window { position: relative; overscroll-behavior: contain; }
+.filter-menu [role="option"] svg { width: var(--icon); height: var(--icon); flex: none; }
+.filter-menu .select-label small {
+  display: block;
+  font: var(--font-ui-body-s);
+  color: var(--menu-secondary);
+}
+.filter-search, .filter-search .loruni-field, .filter-menu .select-items { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .filter-search .loruni-field { transition: margin-inline-start 170ms ease-in-out; }
+  .filter-search .filter-back[data-size] { transition: opacity 85ms ease-in-out, box-shadow 210ms ease-in-out; }
+  .filter-panel[data-nested] .filter-back[data-size] { transition: opacity 145ms ease-in-out 65ms, box-shadow 210ms ease-in-out; }
+  .filter-menu:popover-open .select-items { transition: translate 170ms ease-in-out; }
+  .filter-search { opacity: 0; transition: opacity 85ms ease-in-out; }
+  .filter-menu:popover-open .filter-search { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }
+  @starting-style {
+    .filter-menu:popover-open [data-nested] .loruni-field { margin-inline-start: 0; }
+    .filter-menu:popover-open [data-nested] .filter-back { opacity: 0; }
+    .filter-menu:popover-open .select-items { translate: calc(-1 * var(--dimensions-spacing-4)) 0; }
+    .filter-menu:popover-open [data-nested] .select-items { translate: var(--dimensions-spacing-4) 0; }
+    .filter-menu:popover-open .filter-search { opacity: 0; }
+  }
+}

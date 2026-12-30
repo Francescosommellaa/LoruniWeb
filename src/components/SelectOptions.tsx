@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from 'react'
+import { useLayoutEffect, useRef, type PointerEvent, type ReactElement, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { Shaker } from './Shaker'
 
@@ -9,6 +9,65 @@ export type SelectOption = {
   disabled?: boolean
 }
 export type SelectGroup = { label: string, options: readonly SelectOption[] }
+
+// The list scrolls as a unit. Measure layout, never the animated popover transform.
+export function SelectItems({ activeId, open, children }: {
+  activeId?: string
+  open: boolean
+  children: ReactNode
+}) {
+  const band = useRef<HTMLSpanElement>(null)
+  const target = useRef<HTMLElement | null>(null)
+  const pointer = useRef(false)
+
+  function show(row: HTMLElement | null, mouse: boolean) {
+    pointer.current = mouse
+    if (row === target.current) return
+    target.current = row
+    place()
+  }
+
+  function place() {
+    const marker = band.current
+    if (!marker) return
+    const row = target.current
+    if (!row || !row.isConnected || row.matches('[aria-disabled="true"]')) {
+      marker.hidden = true
+      target.current = null
+      return
+    }
+    const style = getComputedStyle(marker.parentElement!)
+    marker.style.left = style.paddingLeft
+    marker.style.right = style.paddingRight
+    marker.style.height = row.offsetHeight + 'px'
+    marker.style.transform = 'translateY(' + row.offsetTop + 'px)'
+    marker.hidden = false
+  }
+
+  useLayoutEffect(() => {
+    show(open && activeId ? document.getElementById(activeId) : null, false)
+  }, [open, activeId])
+
+  useLayoutEffect(() => {
+    if (!open) return
+    const list = band.current!.parentElement!
+    const observer = new ResizeObserver(place)
+    observer.observe(list)
+    return () => observer.disconnect()
+  }, [open])
+
+  function follow(event: PointerEvent) {
+    if (event.pointerType === 'touch' || !(event.target instanceof Element)) return
+    show(event.target.closest<HTMLElement>('[role="option"]:not([aria-disabled="true"])'), true)
+  }
+
+  return <div className="select-items select-options" onPointerMove={follow}
+    onPointerOver={event => { if (pointer.current) follow(event) }}
+    onPointerLeave={() => { if (pointer.current) show(null, false) }}>
+    <span ref={band} className="select-highlight" aria-hidden="true" hidden />
+    {children}
+  </div>
+}
 
 export function SelectIcon({ icon, busy, editable }: {
   icon?: ReactElement

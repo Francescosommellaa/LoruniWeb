@@ -4,7 +4,7 @@ import {
 } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { ActionButton } from './ActionButton'
-import { SelectIcon, SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
+import { SelectIcon, SelectItems, SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
 import { Field, type FieldProps } from './Field'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import '../styles/floating-menu.css'
@@ -12,6 +12,7 @@ import './Brace.css'
 import './Select.css'
 
 export type { SelectOption, SelectGroup } from './SelectOptions'
+export { NestedSelect, type NestedSelectGroup, type NestedSelectProps } from './NestedSelect'
 export type SelectProps = Omit<FieldProps, 'children' | 'validation' | 'helperText'> &
   Pick<ComponentPropsWithRef<'button'>, 'ref' | 'form' | 'name' | 'autoFocus' | 'onFocus' | 'onBlur'> & {
     value?: string
@@ -181,9 +182,9 @@ export function Select({
           setOpen(event.newState === 'open')
           setCursor(undefined)
         }}>
-        <div className="select-items">
+        <SelectItems open={open} activeId={activeId}>
           <SelectOptions {...{ options, selected, active, ids, choose, message }} />
-        </div>
+        </SelectItems>
       </div>
       <span className="select-info" role="status" id={listId + '-info'}>{message}</span>
       <select hidden ref={native} {...{ name, form, disabled, required, autoComplete }}

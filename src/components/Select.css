@@ -97,6 +97,35 @@
   font: var(--font-ui-body-s);
   color: var(--menu-secondary);
 }
+.select-options {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.select-highlight {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  transition: none;
+  background: var(--menu-hover);
+  border-radius: var(--dimensions-radius-m);
+}
+/* Keep the band behind the labels, and mask rows that cannot be explored. */
+.select-options :is(.floating-caption, [aria-disabled="true"]) { position: relative; }
+.select-options :is(.floating-caption, [aria-disabled="true"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--menu-paper);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .select-highlight { transition: transform 400ms ease-in-out; }
+}
+@media (forced-colors: active) {
+  .select-highlight { border: var(--dimensions-border-default) solid Highlight; }
+}
 .select-menu [role="option"] {
   cursor: pointer;
   touch-action: manipulation;
@@ -111,7 +140,7 @@
   cursor: not-allowed;
 }
 .select-menu [role="option"]:not([aria-disabled]):active {
-  background: var(--menu-pressed);
+  background: var(--option-pressed);
 }
 .select-menu [data-current] {
   outline: var(--dimensions-border-strong) solid var(--impulso-ink);
