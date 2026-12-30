@@ -34,7 +34,7 @@ export const statusDotGuide: ComponentGuide = {
     },
   ],
   practices: [
-    { label: 'Scelta', text: <>Usa <code>state</code> per una fase o un esito. Se conosci la percentuale di avanzamento, usa Misura.</> },
+    { label: 'Scelta', text: <>Usa <code>state</code> per una fase o un esito. Se conosci la percentuale di avanzamento, usa Misura. Quando serve un simbolo riconoscibile, come la faccina di un giudizio, scegli Icon Circle.</> },
     { label: 'Testo', text: <>Con <code>label</code> lo stato è leggibile anche senza distinguere i colori. Se un testo vicino lo nomina già, usa <code>decorative</code> sul punto per evitare una doppia lettura.</> },
     { label: 'Aggiornamenti', text: <>Cambia stato solo quando cambia l’operazione. Per annunciare il nuovo valore, mantieni il punto con etichetta in un <code>output</code>.</> },
     { label: 'Movimento', text: 'L’alone pulsa in tutti e sei gli stati. Il punto resta fermo e leggibile anche con movimento ridotto o colori forzati.' },

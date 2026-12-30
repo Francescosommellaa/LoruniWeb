@@ -52,7 +52,8 @@ export const iconCircleGuide: ComponentGuide = {
     },
   ],
   practices: [
-    { label: 'Scelta', text: 'Usa un simbolo che si riconosca anche in bianco e nero. Se il significato è ambiguo, affianca una parola.' },
+    { label: 'Scelta', text: 'Usa Icon Circle quando conta la forma del simbolo, come il sorriso in Feedback. Per indicare a che punto è un’operazione basta Status Dot.' },
+    { label: 'Leggibilità', text: 'Scegli un simbolo riconoscibile anche in bianco e nero. Se il significato è ambiguo, affianca una parola.' },
     { label: 'Misura', text: <>Usa <code>small</code> in una riga compatta, <code>medium</code> per una scelta e <code>large</code> sopra il titolo di una scheda.</> },
     { label: 'Colore', text: <>Scegli il tono con <code>variant</code> e riserva <code>solid</code> alla voce in evidenza. Le icone originali Loruni conservano i propri colori.</> },
     { label: 'Nome', text: <>Se manca un testo vicino, descrivi il significato con <code>aria-label</code>. Dentro un controllo dai il nome al controllo e lascia l’icona decorativa.</> },

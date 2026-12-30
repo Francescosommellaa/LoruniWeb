@@ -159,6 +159,8 @@ Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le cop
 
 Parti da Neutral. Per uno stato usa Info, Success, Warning o Error. Il fondo pieno distingue la scelta anche in scala di grigi. L’icona è decorativa quando il testo o il controllo hanno già un nome. Per un simbolo autonomo passa `aria-label`. Lascia il gesto, il focus e il bersaglio al controllo esterno. Conserva i colori fissi degli originali Loruni.
 
+La forma del simbolo dà significato a Icon Circle. In Feedback una faccina rossa esprime un giudizio negativo anche se l’invio riesce. Per indicare la fase o l’esito di un’operazione usa [Status Dot](#status-dot). I due componenti condividono i colori semantici e mantengono distinti nomi, misure e movimento.
+
 ## Status Dot
 
 29 dicembre 2026 · [StatusDot](src/components/StatusDot.tsx) indica la fase o l’esito di un’operazione. Il punto misura Spacing 8 e usa il raggio Full. In coda, In corso, Pronto ed Errore usano rispettivamente Warning, Info, Success ed Error. Annullato è neutro ed Eliminato è un anello. Sul fondo scuro usa la miscela di Toast. Mostra il nome in Body S con `label` quando lo stato è indispensabile. Il punto isolato ha un nome accessibile, con `decorative` lo fornisce il testo adiacente.

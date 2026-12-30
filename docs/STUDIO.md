@@ -172,7 +172,7 @@ Dopo `pnpm studio:deploy` esegui `node scripts/check-collapse.mjs <percorso-play
 
 ## Status Dot
 
-29 dicembre 2026 · [Status Dot](../studio/StatusDotPage.tsx) segue Badge in Elementi visivi ed effetti. In `#componenti/status-dot` confronta i sei stati di [Geist](https://vercel.com/geist/status-dot) con e senza etichetta. Cambia stato simula localmente l’aggiornamento della carta. Dopo la build esegui `node scripts/check-status-dot.mjs <percorso-playwright>` per verificare temi, stati, interruzione degli impulsi, copia e compilazione degli esempi a 1440, 768, 390 e 320 px.
+30 dicembre 2026 · [Status Dot](../studio/StatusDotPage.tsx) segue Icon Circle in Elementi visivi ed effetti. In `#componenti/status-dot` confronta i sei stati di [Geist](https://vercel.com/geist/status-dot) con e senza etichetta. Cambia stato simula localmente l’aggiornamento della carta. Dopo la build esegui `node scripts/check-status-dot.mjs <percorso-playwright>` per verificare temi, stati, interruzione degli impulsi, copia e compilazione degli esempi a 1440, 768, 390 e 320 px.
 
 ## Avatar
 
