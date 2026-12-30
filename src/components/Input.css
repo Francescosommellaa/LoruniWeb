@@ -107,9 +107,9 @@
   --divider: var(--disabled-label);
   --field-status: transparent;
 }
-/* At a limit only the unavailable step inherits the disabled field palette. */
+/* A blocked step uses the disabled palette independently of the editor. */
 :is(.input-control, .input-split, .input-split .loruni-select, .number-row):has(input:disabled),
-.number-row:has(.number-step:enabled) .number-step:disabled {
+.number-row .number-step:disabled {
   --disabled-ink: var(--disabled-label);
   --field-inactive: var(--colori-base-neutral-100);
   .loruni-field[data-surface="dark"] & {

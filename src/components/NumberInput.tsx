@@ -24,6 +24,10 @@ export type NumberInputProps = NumberOptions & Pick<InputProps,
 }
 
 type Direction = -1 | 1
+type Draft = { original: NumberValue, text: string, restored?: false }
+  | { original: number, restored: true, text?: never }
+
+const restoredMessage = 'Valore obbligatorio ripristinato.'
 
 export function NumberInput({
   mode = 'superficie', label, id, name, surface, size = 'large', required, disabled, readOnly,
@@ -39,12 +43,12 @@ export function NumberInput({
   useImperativeHandle(ref, () => input.current!, [])
   const [local, setLocal] = useState(defaultValue)
   const current = value === undefined ? local : value
-  const [draft, setDraft] = useState<{ text: string, original: NumberValue }>()
+  const [draft, setDraft] = useState<Draft>()
   const [focused, setFocused] = useState(false)
   const [overflow, setOverflow] = useState(false)
   const [checked, setChecked] = useState(false)
   const [previous, setPrevious] = useState(current)
-  const parsed = draft ? model.parse(draft.text) : current
+  const parsed = draft?.restored ? draft.original : draft ? model.parse(draft.text) : current
   if (!Object.is(previous, current)) {
     setPrevious(current)
     // An echoed edit keeps its original spelling and Escape target.
@@ -56,14 +60,15 @@ export function NumberInput({
   const missing = required && parsed === null
   const message = invalid ? errorMessage || 'Controlla il valore.'
     : problem ? errorMessage || 'Controlla il numero, i limiti e le cifre decimali.'
-    : missing ? 'Inserisci un valore.' : ''
+    : missing ? 'Inserisci un valore.' : draft?.restored ? restoredMessage : ''
   const showError = !disabled && message && (invalid || checked || (!draft && problem))
   const text = draft?.text ?? (problem ? String(current) : focused && !locked ? model.edit(current) : model.formatted(current))
   const counter = mode === 'contatore'
+  const example = min !== undefined && min > 0 ? min : max !== undefined && max < 0 ? max : 0
 
   // Changing the native value on entry otherwise collapses an existing selection.
   const selectOnEntry = useEffectEvent(() => {
-    if (!draft && !locked && !problem && model.formatted(current) !== text) input.current!.select()
+    if ((!draft || draft.restored) && !locked && !problem && model.formatted(current) !== text) input.current!.select()
   })
   useLayoutEffect(() => { if (focused) selectOnEntry() }, [focused])
 
@@ -119,8 +124,13 @@ export function NumberInput({
 
   function finish() {
     if (locked) return
-    if (draft && parsed !== undefined && !message) commit(parsed)
-    else setChecked(true)
+    if (draft && missing && confirmed !== null && model.valid(confirmed)) {
+      // Revert the edit without committing an empty value or updating dependent calculations.
+      update(confirmed)
+      setDraft({ original: confirmed, restored: true })
+    } else if (draft?.restored) setDraft(undefined)
+    else if (draft && parsed !== undefined && !message) return commit(parsed)
+    setChecked(true)
   }
 
   function advance(direction: Direction) {
@@ -151,7 +161,7 @@ export function NumberInput({
 
   return <div className="number-input" data-full={fullWidth || undefined}>
     <Field {...{ id, label, surface, required, disabled }} helperText={hint} aria-describedby={describedBy}
-      validation={showError ? { state: 'error', message } : { state: 'neutral' }}>
+      validation={showError ? { state: 'error', message } : { state: 'neutral', reserve: required ? restoredMessage : undefined }}>
       {control => {
         const affix = affixes(control)
         return <>
@@ -162,10 +172,11 @@ export function NumberInput({
               <input {...control} ref={input} type="text" role="spinbutton" autoComplete="off" form={form}
                 aria-describedby={affix.describedBy}
                 inputMode={model.places ? 'decimal' : 'numeric'} readOnly={readOnly}
-                placeholder={placeholder || (clearable ? ' ' : undefined)} value={text} aria-valuemin={min} aria-valuemax={max}
+                placeholder={placeholder || 'Es. ' + model.edit(example)}
+                value={text} aria-valuemin={min} aria-valuemax={max}
                 aria-valuenow={parsed ?? undefined} aria-valuetext={problem ? text : model.display(parsed ?? null) || 'Vuoto'}
                 onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); finish() }}
-                onInvalid={() => setChecked(true)}
+                onInvalid={() => missing ? finish() : setChecked(true)}
                 onChange={event => edit(event.target.value)}
                 onKeyDown={event => {
                   if (locked || event.nativeEvent.isComposing) return
