@@ -138,6 +138,10 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 29 dicembre 2026 · Al cambio di variante aggiorna subito il testo. Interpola le due tinte per 180 ms con `ease-in-out` come in NavigationLink, anche in direzione inversa. Un cambio rapido riparte dal colore visibile. Tema e intensità scambiano insieme testo e fondo per conservare il contrasto. Nessun movimento al passaggio sull’etichetta. Movimento ridotto e colori forzati chiudono subito la transizione senza ripeterla al ripristino.
 
+### Icon Circle
+
+30 dicembre 2026 · Il cerchio resta fermo se illustra un testo. Per uno stato che compare, `enter` riprende la scala di Error dal 91% al 100% in 210 ms con `ease-in-out`. Cambia subito simbolo, tinta e nome. In Feedback il contorno compare e rientra in 140 ms al passaggio sulle scelte libere. Lascia pressione e rimbalzo a Elastica. Al cambio rapido interrompi il gesto precedente e anima solo il giudizio scelto. Con movimento ridotto o colori forzati mostra lo stato finale senza replay.
+
 ### Status Dot
 
 29 dicembre 2026 · Su richiesta del titolare, tutti e sei gli stati di Status Dot pulsano per tutta la loro durata. Ogni 1120 ms (due tempi di Onda) un alone si espande e si dissolve con `ease-in-out`. Il nucleo e il testo restano fermi. Eliminato conserva il centro vuoto e lo stesso diametro esterno dell’impulso. Al cambio di stato l’alone precedente scompare e parte un solo impulso del nuovo colore. Movimento ridotto e colori forzati fermano l’effetto senza riavviarlo al ripristino.

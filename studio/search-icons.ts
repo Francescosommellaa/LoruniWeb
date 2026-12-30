@@ -3,7 +3,7 @@ import {
   ArrowLeftRight, ArrowRightLeft, ArrowUpDown, ArrowUpToLine, Badge, Ban, Bell, BetweenHorizontalStart,
   BetweenVerticalStart, Blend, Bold, BookOpen, CalendarDays, CaseSensitive, CaseUpper, ChartBar, ChartPie,
   ChartSpline, ChevronDown, ChevronsDown, ChevronsDownUp, ChevronsUp, CircleAlert, CircleCheck, CircleDot,
-  CircleSmall, CircleUserRound, Clock, Columns2, Columns3, Command, Component, Copy, Crop, Crosshair,
+  CircleSmall, CircleStar, CircleUserRound, Clock, Columns2, Columns3, Command, Component, Copy, Crop, Crosshair,
   Ellipsis, ExternalLink, Eye, FileImage, FileText, FileUp, Focus, Funnel, Gauge, Goal, Grid2X2, Grid3X3,
   Group, Hash, Highlighter, Hourglass, Image, Inbox, Info, Keyboard, Layers, LayoutDashboard, Lightbulb,
   Link2, ListChecks, ListCollapse, ListFilter, ListOrdered, ListPlus, ListTodo, ListTree, LoaderCircle,
@@ -15,7 +15,7 @@ import {
   SeparatorHorizontal, SeparatorVertical, Shapes, ShieldAlert, Signpost, SlidersHorizontal, Smartphone,
   Sparkle, Spline, Square, SquareCheck, SquareDashed, SquareMousePointer, SquareRoundCorner, Stamp, Star,
   SunMoon, SwatchBook, TableCellsMerge, Tag, TextAlignStart, TextCursor, TextCursorInput, TextInitial,
-  ToggleRight, Trash2, TriangleAlert, Type, Undo2, Video, X, Zap,
+  Smile, ToggleRight, Trash2, TriangleAlert, Type, Undo2, Video, X, Zap,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -37,7 +37,7 @@ const pages: Record<string, LucideIcon> = {
   collapse: ChevronsDownUp, 'mostra-altro': ChevronsDown, misura: Gauge,
   'progress-bar': ChartBar, griglia: Grid2X2, scroller: MoveVertical,
   separatore: Minus, modal: PanelsTopLeft, foglio: PanelRightOpen, 'destructive-action-modal': Trash2,
-  skeleton: RectangleEllipsis, 'empty-state': Inbox, shaker: Martini, badge: Badge,
+  skeleton: RectangleEllipsis, 'empty-state': Inbox, shaker: Martini, badge: Badge, 'icon-circle': CircleStar,
   'status-dot': CircleSmall, avatar: CircleUserRound, video: Video, brace: PanelRightDashed, cursor: MousePointer2,
 }
 
@@ -72,7 +72,7 @@ const examples: Record<string, LucideIcon> = {
   riquadro: Square, focus: Focus, mobile: Smartphone, combobox: ListFilter, toast: Bell,
   dettaglio: PanelRight, filtri: PanelLeft, nota: PanelBottom, irreversibile: Trash2, reversibile: Undo2,
   forme: Shapes, statico: Pause, risultati: SearchX, colore: Palette, pulsante: MousePointerClick,
-  evidenza: Highlighter, percorso: Link2, passaggi: ArrowRightLeft, foto: Image, iniziali: CaseUpper,
+  evidenza: Highlighter, giudizio: Smile, percorso: Link2, passaggi: ArrowRightLeft, foto: Image, iniziali: CaseUpper,
   recensione: MessageSquareQuote, valutazione: Star, 'senza-ripetizione': Play, 'senza-controlli': MonitorPlay,
 }
 

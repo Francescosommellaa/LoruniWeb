@@ -153,6 +153,12 @@ Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per
 
 Usa Neutral per le categorie, Earth 300 e Vermilion 100 per l’accento e le coppie semantiche Info, Success, Warning ed Error per gli stati. Con `solid` il fondo acquista peso. Su scuro la versione tenue riprende la miscela di Toast per il testo. Conserva almeno 4,5 a 1 tra testo e fondo. Small, Medium e Large usano Label S, M e L in capsule Full da 20, 24 e 32 px alla base di 16 px. Una sola icona decorativa precede il testo di Spacing 4. Con `circularIcon` riduci di Spacing 4 il rientro iniziale del simbolo.
 
+## Icon Circle
+
+30 dicembre 2026 · [IconCircle](src/components/IconCircle.tsx) mette in risalto un simbolo su un disco. A Small, Medium e Large corrispondono diametri di 32, 40 e 48 px con icone di 16, 24 e 32 px. Il margine di Spacing 8 riserva lo spazio della tinta anche in una riga di icone. Usa Medium come base e Large per l’avviso nella card Error.
+
+Parti da Neutral. Per uno stato usa Info, Success, Warning o Error. Il fondo pieno distingue la scelta anche in scala di grigi. L’icona è decorativa quando il testo o il controllo hanno già un nome. Per un simbolo autonomo passa `aria-label`. Lascia il gesto, il focus e il bersaglio al controllo esterno. Conserva i colori fissi degli originali Loruni.
+
 ## Status Dot
 
 29 dicembre 2026 · [StatusDot](src/components/StatusDot.tsx) indica la fase o l’esito di un’operazione. Il punto misura Spacing 8 e usa il raggio Full. In coda, In corso, Pronto ed Errore usano rispettivamente Warning, Info, Success ed Error. Annullato è neutro ed Eliminato è un anello. Sul fondo scuro usa la miscela di Toast. Mostra il nome in Body S con `label` quando lo stato è indispensabile. Il punto isolato ha un nome accessibile, con `decorative` lo fornisce il testo adiacente.
@@ -656,6 +662,8 @@ Per **entrambi gli slider** in Disabled conserva la palette condivisa del 28 dic
 I file locali restano Selezionati, senza invio, anteprima, progresso o approvazione. Solo i campioni dichiarati possono mostrare gli stati successivi. La fine del trasferimento porta a Verifica. Solo dopo esito positivo si vede l’anteprima di esempio. Nessun PDF reale senza CDR. Vedi [contratto e condizioni per la produzione](docs/FILE-UPLOAD.md).
 
 ## Feedback
+
+30 dicembre 2026 · Usa Icon Circle Medium per i quattro giudizi. Dalla faccina arrabbiata al sorriso più ampio mostra Error, Warning, Info e Success. Conserva espressioni diverse, i nomi dei radio e Tooltip. Il cerchio scelto è pieno. Durante l’invio usa Disabled e mantieni riconoscibile la scelta. Il bersaglio misura 40 px e sale a 48 px sui dispositivi touch.
 
 29 dicembre 2026 · Il titolare ha scelto MessageSquareText per il prefisso e il suffisso di Feedback. Il fumetto segue il colore del testo su entrambi i fondi e resta fermo durante l’Onda. Confronta le due posizioni sulla stessa riga in «Prefisso e suffisso».
 

@@ -35,6 +35,7 @@ import { destructiveActionModalGuide } from './DestructiveActionModalPage'
 import { modalGuide } from './ModalPage'
 import { foglioGuide } from './FoglioPage'
 import { badgeGuide } from './BadgePage'
+import { iconCircleGuide } from './IconCirclePage'
 import { statusDotGuide } from './StatusDotPage'
 import { avatarGuide } from './AvatarPage'
 import { videoGuide } from './VideoPage'
@@ -217,6 +218,7 @@ const visualPages: ComponentPage[] = [
   { href: '#componenti/empty-state', title: 'Empty State', guide: emptyStateGuide },
   { href: '#componenti/shaker', title: 'Shaker', guide: shakerGuide },
   { href: '#componenti/badge', title: 'Badge', guide: badgeGuide },
+  { href: '#componenti/icon-circle', title: 'Icon Circle', guide: iconCircleGuide },
   { href: '#componenti/status-dot', title: 'Status Dot', guide: statusDotGuide },
   { href: '#componenti/avatar', title: 'Avatar', guide: avatarGuide },
   { href: '#componenti/video', title: 'Video', guide: videoGuide },

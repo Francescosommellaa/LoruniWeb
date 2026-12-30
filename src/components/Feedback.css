@@ -39,11 +39,11 @@
   gap: var(--dimensions-spacing-8);
 }
 .feedback-footer [role="status"] { flex: 1; font: var(--font-ui-body-s); }
-.feedback-ratings {
+.feedback-ratings.elastic-choice {
   display: flex;
   flex-wrap: wrap;
   gap: var(--dimensions-spacing-4);
-  --side: var(--dimensions-icon-l);
+  --side: var(--dimensions-control-height-default);
 }
 .feedback-ratings label {
   display: grid;
@@ -65,31 +65,43 @@
 .feedback-ratings .elastic-indicator {
   grid-area: 1 / 1;
   margin: 0;
+  place-items: center;
 }
-.feedback-ratings svg { width: 100%; height: 100%; stroke-width: 1.75; }
+.feedback-ratings svg { stroke-width: 1.75; }
 @media (any-pointer: coarse) {
-  .feedback-ratings { --area: var(--dimensions-control-height-touch); }
+  .feedback-ratings.elastic-choice { --area: var(--dimensions-control-height-touch); }
 }
 @media (hover: hover) {
-  .feedback-ratings input:enabled:not(:checked):hover { background: var(--material-stroke); }
+  .feedback-ratings .elastic-indicator { position: relative; }
+  .feedback-ratings input:enabled:not(:checked) + span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--dimensions-border-default) solid currentColor;
+    border-radius: var(--dimensions-radius-full);
+    opacity: 0;
+    transition: none;
+  }
+  .feedback-ratings input:enabled:not(:checked):hover + span::after { opacity: .5; }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .feedback-ratings input:enabled:not(:checked) + span::after {
+      transition: opacity var(--elastic-hover-duration) ease-in-out;
+    }
+  }
 }
-.feedback-ratings input:checked {
-  background: var(--material-ink);
-}
-.feedback-ratings input:checked + span { color: var(--material-fill); }
 .feedback-question:has(.feedback-ratings input:disabled) { color: var(--disabled-label); }
 .feedback-ratings label:has(input:disabled) { cursor: not-allowed; }
-.feedback-ratings input:disabled + span { animation: none; transition: none; }
+.feedback-ratings input:is(:disabled, :not(:checked)) + span { animation: none; }
+.feedback-ratings input:disabled + span { transition: none; }
+.feedback-ratings input:disabled + span svg { color: inherit; background: none; box-shadow: none; }
 .feedback-ratings input:disabled:checked { background: var(--disabled-deep); }
 .feedback-ratings input:disabled:checked + span { color: var(--disabled-on-deep); }
-@media (prefers-reduced-motion: no-preference) {
-  .feedback-ratings input:enabled { transition: background-color var(--elastic-hover-duration) ease-in-out; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .feedback-ratings input:enabled:active + span { animation: none; scale: var(--elastic-press); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .feedback-ratings input { transition: none; }
-}
 @media (forced-colors: active) {
+  .feedback-ratings input + .elastic-indicator { animation: none; transition: none; }
+  .feedback-ratings input + span svg { color: inherit; outline: none; }
   .feedback-ratings input:checked { border: var(--dimensions-border-strong) solid Highlight; }
   .feedback-ratings input:checked + span { color: Highlight; }
   .feedback-ratings input:disabled:checked { border-color: GrayText; }

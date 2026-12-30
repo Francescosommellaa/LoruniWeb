@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { Angry, Frown, Laugh, Smile } from 'lucide-react'
 import { Button } from './Button'
 import { ControlHint } from './ControlHint'
+import { IconCircle } from './IconCircle'
 import { Select, type SelectOption } from './Select'
 import { Textarea } from './Textarea'
 import { rebound } from './elastic-choice'
@@ -12,10 +13,10 @@ import '../styles/floating-menu.css'
 import './Feedback.css'
 
 const ratings = [
-  ['poor', 'Molto negativa', Angry],
-  ['fair', 'Negativa', Frown],
-  ['good', 'Positiva', Smile],
-  ['great', 'Molto positiva', Laugh],
+  ['poor', 'Molto negativa', Angry, 'error'],
+  ['fair', 'Negativa', Frown, 'warning'],
+  ['good', 'Positiva', Smile, 'info'],
+  ['great', 'Molto positiva', Laugh, 'success'],
 ] as const
 
 export type FeedbackValue = {
@@ -85,14 +86,16 @@ export function Feedback({
     <div className="feedback-question">
       <span id={id + '-prompt'}>{prompt}</span>
       <div role="radiogroup" aria-labelledby={id + '-prompt'} className="feedback-ratings elastic-choice">
-        {ratings.map(([value, name, Face]) =>
+        {ratings.map(([value, name, face, variant]) =>
           <ControlHint key={value}><label title={name}>
             <input type="radio" name={id} value={value} aria-label={name} checked={rating === value}
               disabled={sending} onChange={event => {
                 setRating(value)
                 rebound(event.currentTarget.nextElementSibling as HTMLElement)
               }} />
-            <span className="elastic-indicator"><Face aria-hidden="true" /></span>
+            <span className="elastic-indicator">
+              <IconCircle icon={face} variant={variant} solid={rating === value} />
+            </span>
           </label></ControlHint>)}
       </div>
     </div>

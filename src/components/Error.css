@@ -19,7 +19,7 @@
   --error-icon: var(--dimensions-icon-l);
   font: var(--font-ui-body-l);
 }
-.loruni-error > svg {
+.loruni-error[data-size] > svg {
   width: var(--error-icon);
   height: var(--error-icon);
   margin-block-start: calc((1lh - var(--error-icon)) / 2);
@@ -43,7 +43,6 @@
   user-select: all;
 }
 .loruni-error[data-variant="card"] {
-  --error-icon: var(--dimensions-icon-xl);
   box-sizing: border-box;
   inline-size: 100%;
   grid-template-columns: minmax(0, 1fr);
@@ -52,12 +51,9 @@
   text-align: center;
   text-wrap: balance;
 }
-.loruni-error[data-variant="card"] > svg {
-  --error-tint: color-mix(in srgb, currentColor 8%, var(--material-fill));
-  margin-block: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
-  border-radius: var(--dimensions-radius-full);
-  background-color: var(--error-tint);
-  box-shadow: 0 0 0 var(--dimensions-spacing-8) var(--error-tint);
+.loruni-error > .loruni-icon-circle {
+  margin-block-end: var(--dimensions-spacing-16);
+  color: inherit;
 }
 .loruni-error .error-title {
   margin: 0;
@@ -79,8 +75,8 @@
   .loruni-error[data-variant="card"] { border-color: CanvasText; }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-error > svg { transition: scale 210ms ease-in-out; }
+  .loruni-error[data-size] > svg { transition: scale 210ms ease-in-out; }
   @starting-style {
-    .loruni-error > svg { scale: .91; }
+    .loruni-error[data-size] > svg { scale: .91; }
   }
 }
