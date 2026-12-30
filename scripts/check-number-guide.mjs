@@ -81,10 +81,22 @@ async function check(width, height) {
   for (const theme of ['light', 'dark']) {
     await setTheme(page, theme)
     const inputs = article.getByRole('spinbutton')
-    assert.ok(await inputs.evaluateAll(nodes => nodes.every(field => field.labels.length === 1 &&
-      field.checkVisibility({ opacityProperty: true }) && field.getBoundingClientRect().right <= innerWidth &&
-      field.getBoundingClientRect().left >= 0 && field.clientWidth - parseFloat(getComputedStyle(field).paddingLeft)
-        - parseFloat(getComputedStyle(field).paddingRight) >= 48)), 'Area di scrittura disponibile')
+    const geometry = await inputs.evaluateAll(nodes => nodes.map(field => {
+      const css = getComputedStyle(field)
+      const box = field.getBoundingClientRect()
+      const left = box.left + parseFloat(css.borderLeftWidth) + parseFloat(css.paddingLeft)
+      const right = box.right - parseFloat(css.borderRightWidth) - parseFloat(css.paddingRight)
+      const visible = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+      const parts = [...field.parentElement.querySelectorAll('.input-affix, button')].filter(visible)
+      const clear = parts.every(part => {
+        const rect = part.getBoundingClientRect()
+        return rect.width > 0 && rect.left >= box.left && rect.right <= box.right &&
+          (rect.right <= left || rect.left >= right) && part.scrollWidth <= part.clientWidth
+      })
+      return { label: field.labels[0]?.innerText, room: right - left, clear,
+        shown: field.labels.length === 1 && visible(field) && box.right <= innerWidth && box.left >= 0 }
+    }))
+    assert.deepEqual(geometry.filter(g => !g.shown || !g.clear || g.room < 48), [], 'Area di scrittura disponibile')
     for (const id of ['dimensioni', 'contatore']) {
       assert.deepEqual(await block(id).getByRole('spinbutton').evaluateAll(nodes => nodes.map(n => n.offsetHeight)),
         touch ? [48, 48, 48] : [32, 40, 48])
