@@ -86,7 +86,11 @@ async function check(width, height, theme) {
   assert.equal(fixed.length, await affixes.count())
   for (const name of ['Capienza', 'Lotto']) {
     const editor = field(name)
+    const example = await editor.getAttribute('placeholder')
+    assert.ok(example && await editor.evaluate(el =>
+      el.matches(':placeholder-shown') && getComputedStyle(el, '::placeholder').fontStyle === 'italic'))
     for (const part of await editor.locator('..').locator('.input-affix').all()) {
+      assert.equal(await part.evaluate(el => getComputedStyle(el).fontStyle), 'normal')
       await hit(part)
       assert.ok(await editor.evaluate(el => el !== document.activeElement))
     }
@@ -95,6 +99,13 @@ async function check(width, height, theme) {
     assert.equal(await editor.inputValue(), '47')
     assert.notEqual(await editor.evaluate(el => getComputedStyle(el).color), muted)
     assert.notDeepEqual((await paint(editor)).ink, fixedInk(theme))
+    await editor.fill(example)
+    assert.ok(await editor.evaluate(el => !el.matches(':placeholder-shown') &&
+      getComputedStyle(el).fontStyle === 'normal' && getComputedStyle(el).color !== getComputedStyle(el, '::placeholder').color))
+    await editor.fill('')
+    assert.ok(await editor.evaluate(el =>
+      el.matches(':placeholder-shown') && getComputedStyle(el, '::placeholder').fontStyle === 'italic'))
+    await editor.fill('47')
   }
   const quick = field('Ricerca rapida')
   await quick.fill('lime')

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
+import { paint, ratio } from './disabled-contrast.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4399, strictPort: true }, logLevel: 'error' })
@@ -26,6 +27,11 @@ try {
       if (width < 700) await open.tap()
       else await open.click()
       assert.ok(await focus(field))
+      assert.ok(await field.evaluate(el => el.matches(':placeholder-shown') &&
+        getComputedStyle(el, '::placeholder').fontStyle === 'italic'))
+      const placeholder = await paint(field)
+      assert.deepEqual(placeholder.ink, mode === 'dark' ? [189, 189, 190] : [105, 105, 107])
+      assert.ok(ratio(placeholder.ink, placeholder.fill) >= 4.5)
       const separator = panel.locator(':scope > .loruni-separatore')
       const line = () => separator.evaluate(el => getComputedStyle(el).borderTopColor)
       const rest = await line()
@@ -151,6 +157,8 @@ try {
       assert.ok(await panel.getByText('Nessun risultato').isVisible())
       assert.equal(await panel.locator('img').count(), 0)
       await field.fill('Button caricamento')
+      assert.ok(await field.evaluate(el => !el.matches(':placeholder-shown') && getComputedStyle(el).fontStyle === 'normal'))
+      assert.notDeepEqual((await paint(field)).ink, placeholder.ink)
       assert.equal(await links.count(), 1)
       assert.equal(await links.first().innerText(), 'Caricamento')
       await field.fill('Button load')

@@ -414,7 +414,13 @@ Su puntatore grossolano evita che tocchi ravvicinati selezionino il testo dell�
 - Su scuro usa Neutral 500 al 95% con Text Inverse al 5% (#9A9A9C), con contrasto minimo di 4,5 a 1.
 - In colori forzati usa GrayText. Un campo disabilitato conserva la propria [palette Disabled](#disabled), comprese le parti fisse.
 
-Il cursore sul testo fisso indica Disabled. Clic e tocco non attivano il campo né aprono il menu. Mantieni i prefissi e i suffissi nella descrizione accessibile e comunica il conteggio tramite lo stato del controllo. Le icone seguono sempre il proprio controllo. Conserva gli stili e i gesti del valore, anche formattato o in sola lettura, dei segnaposto, dei suggerimenti accettabili, dei selettori e dei comandi. La sola lettura permette selezione e copia.
+Il cursore sul testo fisso indica Disabled. Clic e tocco non attivano il campo né aprono il menu. Mantieni i prefissi e i suffissi nella descrizione accessibile e comunica il conteggio tramite lo stato del controllo. Le icone seguono sempre il proprio controllo. Conserva gli stili e i gesti del valore, anche formattato o in sola lettura, dei suggerimenti accettabili, dei selettori e dei comandi. La sola lettura permette selezione e copia.
+
+30 dicembre 2026 · #289. Distingui sempre l’esempio dal dato, anche senza colore. Applica la stessa regola a input, aree di testo, selettori, date, orari e ricerche, compresa Cerca nello Studio.
+
+- A campo vuoto mostra il segnaposto in Arimo corsivo, con la stessa dimensione del valore. Usa `--field-placeholder` con almeno 4,5 a 1 sul fondo. Su chiaro usa Neutral 600 al 95% con Text Primary al 5% (#69696B), su scuro Neutral 400 (#BDBDBE). In colori forzati conserva il corsivo e i colori di sistema.
+- Al primo carattere o alla scelta mostra il valore in tondo. Quando il campo torna vuoto ripristina il segnaposto. Mantieni in tondo anche i testi fissi, i messaggi di caricamento e i completamenti accettabili. Il segnaposto non sostituisce l’etichetta e non viene inviato.
+- Nel campo disabilitato prevale la tinta Disabled del controllo, anche sul segnaposto che resta in tondo.
 
 Per un dominio usa sempre il campo diviso. Mostra `https://` come testo fisso. Il nome resta modificabile. L’estensione parte da `.es` e si può scegliere o digitare, anche fuori elenco. Usa la stessa composizione nell’esempio disabilitato. Riserva l’URL completo alla prova tecnica del tipo nativo. Per il telefono e l’estensione misura lo spazio sul contenuto previsto e sulla freccia. Mantieni leggibili `+355` e `.co.uk` senza allargare i selettori con la riga. Mostra le scelte lunghe per intero nel menu.
 

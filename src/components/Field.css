@@ -1,3 +1,19 @@
+/* The hint is italic only while the available editor or picker is empty. */
+:root, [data-surface="light"] {
+  --field-placeholder: color-mix(in srgb, var(--colori-base-neutral-600) 95%, var(--colori-semantici-ui-text-primary));
+}
+[data-surface="dark"] { --field-placeholder: var(--colori-base-neutral-400); }
+:is(input, textarea):enabled::placeholder,
+.select-trigger:enabled:not([aria-busy="true"], [aria-disabled="true"]) .select-value[data-placeholder] {
+  color: var(--field-placeholder);
+  font-style: italic;
+  opacity: 1;
+}
+.loruni-field :is(input, textarea):disabled::placeholder {
+  color: var(--field-muted);
+  opacity: 1;
+}
+
 .loruni-field {
   --field-ink: var(--colori-semantici-ui-text-primary);
   --field-secondary: var(--colori-semantici-ui-text-secondary);

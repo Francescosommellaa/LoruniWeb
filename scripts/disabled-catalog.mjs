@@ -241,7 +241,26 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
     }
   }
 
+  function checkPlaceholders(root) {
+    for (const field of all(root, 'input:placeholder-shown, textarea:placeholder-shown, .select-trigger')) {
+      const select = field.matches('.select-trigger')
+      const value = select ? field.querySelector('.select-value') : field
+      if (!value || (!select && !field.placeholder.trim())) continue
+      const hint = !select || (value.hasAttribute('data-placeholder') && !field.matches('[aria-busy=true]'))
+      const available = !field.matches(':disabled,[aria-disabled=true]')
+      const style = select ? css(value) : getComputedStyle(field, '::placeholder')
+      const example = hint && available
+      ensure(style.fontStyle === (example ? 'italic' : 'normal'), 'Grafia del campo · ' + name(field))
+      if (!example || forced) continue
+      const ink = rgb(style.color)
+      const expected = surface(field) === 'dark' ? [189, 189, 190] : [105, 105, 107]
+      ensure(String(ink) === String(expected) && style.opacity === '1', 'Tinta segnaposto · ' + name(field))
+      ensure(ratio(ink, fill(field)) >= 4.5, 'Segnaposto sotto 4,5:1 · ' + name(field))
+    }
+  }
+
   function inspect(root) {
+    checkPlaceholders(root)
     checkFixedText(root)
     const controls = all(root, blocked)
     for (const el of controls) {

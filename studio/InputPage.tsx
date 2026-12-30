@@ -84,7 +84,7 @@ export const inputGuide: ComponentGuide = {
   ],
   practices: [
     { label: 'Scelta del campo', text: 'Usa Textarea per più righe, Number Input per quantità con limiti o incrementi e Combobox per cercare tra opzioni note.' },
-    { label: 'Etichetta', text: <>Usa <code>label</code> per il nome, <code>placeholder</code> per un esempio e <code>helperText</code> per le istruzioni. Field collega i testi al controllo. L’asterisco indica un campo obbligatorio.</> },
+    { label: 'Etichetta', text: <>Usa <code>label</code> per il nome, <code>placeholder</code> per un esempio e <code>helperText</code> per le istruzioni. A campo vuoto l’esempio è in corsivo. Il valore digitato è in tondo. Field collega i testi al controllo. L’asterisco indica un campo obbligatorio.</> },
     { label: 'Valore', text: <>Usa <code>defaultValue</code> per il testo iniziale oppure <code>value</code> con <code>onChange</code>. Scegli <code>type</code>, <code>inputMode</code> e <code>autoComplete</code> in base al dato richiesto.</> },
     { label: 'Parti fisse', text: <>Usa <code>prefix</code> e <code>suffix</code> per testi brevi come LOT- o persone. Restano fuori dal valore e non attivano il campo. La tinta è più tenue del valore e più leggibile del testo disabilitato. Le icone seguono lo stato del controllo.</> },
     { label: 'Sito web', text: <>Usa il campo diviso con <code>https://</code> fisso ed estensione modificabile. Il dominio può contenere fino a 253 caratteri ASCII, punti inclusi. Ogni parte ammette da 1 a 63 caratteri e l’ultima da 2 a 63 lettere. Il controllo riguarda il formato, senza verificare la registrazione.</> },

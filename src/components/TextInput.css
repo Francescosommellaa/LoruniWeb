@@ -27,10 +27,6 @@
   background: var(--field-fill);
   color: var(--field-ink);
 }
-.text-input input::placeholder {
-  color: color-mix(in srgb, var(--field-muted), var(--field-secondary));
-  opacity: 1;
-}
 .text-input input:read-only { color: var(--field-secondary); }
 .text-input input:disabled {
   color: var(--field-muted);

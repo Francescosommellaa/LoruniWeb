@@ -32,7 +32,9 @@
   overflow: hidden;
   color: var(--field-ink);
 }
-.select-value[data-placeholder] { color: color-mix(in srgb, var(--field-muted), var(--field-secondary)); }
+.select-trigger[aria-busy="true"] .select-value[data-placeholder] {
+  color: color-mix(in srgb, var(--field-muted), var(--field-secondary));
+}
 .loruni-select:has(.select-clear) .select-value { margin-inline-end: var(--height); }
 .select-clear {
   position: absolute;
