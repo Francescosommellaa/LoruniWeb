@@ -4,6 +4,41 @@ import { preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
 import { paint, ratio } from './disabled-contrast.mjs'
 
+const sizes = ['dimensioni', 'Dimensioni']
+const disabled = ['disabled', 'Campi disabilitati']
+const validation = ['validazione', 'Validazione']
+const menus = [sizes, disabled, ['caricamento', 'Caricamento ed elenco vuoto'], validation]
+const sliders = [['continuo', 'Regolazione continua'], ['disabled', 'Controlli disabilitati'],
+  ['regolazioni', 'Regolazioni']]
+const sections = {
+  breadcrumbs: [['percorso', 'Percorso e dimensioni'], ['stati', 'Stati del link'],
+    ['pagina-corrente', 'Pagina corrente'], ['menu', 'Percorso compresso'], ['testo', 'Testo lungo']],
+  textarea: [sizes, disabled, ['indirizzo', 'Compilazione automatica'], validation, ['sola-lettura', 'Sola lettura']],
+  select: menus, combobox: menus, multiselect: menus,
+  'date-picker': [sizes, ['calendario', 'Date disponibili'], disabled, validation],
+  'time-picker': [sizes, ['orologio', 'Orari disponibili'], disabled, validation],
+  checkbox: [sizes, ['disabled', 'Opzioni disabilitate'], ['gruppo', 'Selezione collettiva'], validation],
+  'radio-button': [sizes, ['disabled', 'Gruppi disabilitati'], validation],
+  slider: [sizes, ...sliders],
+  'range-slider': [sizes, ['estremi', 'Estremi coincidenti'], ...sliders],
+  'file-upload': [['superficie', 'Superficie'], ['deposito', 'Deposito'], ['raccolta', 'Raccolta'], disabled, validation],
+  banner: [['dimensioni', 'Dimensioni e azioni'], ['disabled', 'Azioni disabilitate']],
+  brace: [['scorrimento', 'Scorrimento verticale']],
+  cursor: [['scena', 'Scia di fumo'], ['gesti', 'Gesti del cursore']],
+}
+
+function checkSections(results) {
+  let total = 0
+  for (const [slug, examples] of Object.entries(sections)) {
+    const page = '#componenti/' + slug
+    assert.equal(results.filter(([hash]) => hash === page).length, 1, page)
+    const expected = [...examples, ['guida', 'Buone pratiche']].map(([id, title]) => [page + '/' + id, title])
+    assert.deepEqual(results.filter(([hash]) => hash.startsWith(page + '/')), expected, page)
+    total += expected.length
+  }
+  assert.equal(total, 71)
+}
+
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4399, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -45,7 +80,11 @@ try {
       }
       assert.notEqual(rest, ink)
       await integrated()
-      assert.equal(await links.count(), 309)
+      assert.equal(await links.count(), 380)
+      const results = await links.evaluateAll(nodes => nodes.map(a => [a.hash, a.innerText]))
+      checkSections(results)
+      assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/select/disabled')),
+        assert.AssertionError)
       assert.deepEqual(await panel.locator('a[href^="#componenti/number-input"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/number-input', ...['dimensioni', 'contatore', 'affissi', 'disabled',
           'valute', 'percentuali', 'arrotondati', 'validazione', 'sola-lettura', 'ricetta', 'magazzino',

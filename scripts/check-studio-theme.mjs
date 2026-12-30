@@ -56,7 +56,12 @@ try {
         assert.equal(await background(), surface === 'dark' ? dark : 'rgb(250, 250, 250)', route)
         assert.ok(await page.locator('header img').getAttribute('src').then(src => src.includes(surface === 'dark' ? 'wordmark-paper' : 'wordmark-ink')))
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' ' + width)
-        for (const selector of ['.input-examples', '.disabled-pair', '.brace-frame', '.button-variants', '.button-disabled']) {
+        const fields = page.locator('.field-demo')
+        if (await fields.count()) {
+          assert.equal(await fields.locator('xpath=ancestor::article').count(), 1, route)
+          assert.ok(await fields.evaluateAll((demos, value) => demos.every(d => d.dataset.surface === value), surface), route)
+        }
+        for (const selector of ['.disabled-pair', '.brace-frame', '.button-variants', '.button-disabled']) {
           const samples = page.locator(selector)
           if (await samples.count()) {
             assert.equal(await samples.count(), 1, route)

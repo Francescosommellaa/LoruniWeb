@@ -1,4 +1,4 @@
-import { setTheme } from './studio-theme.mjs'
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -20,7 +20,7 @@ async function check(width, height, surface) {
   page.setDefaultTimeout(5000)
   await page.goto('http://127.0.0.1:4392/#componenti/radio-button')
   await setTheme(page, surface)
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  const demo = fieldGuide(page, surface)
   const group = name => demo.getByRole('radiogroup', { name, exact: true })
   const option = name => demo.getByRole('radio', { name, exact: true })
   const action = name => demo.getByRole('button', { name })

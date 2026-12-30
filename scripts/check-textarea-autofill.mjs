@@ -15,7 +15,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
     await page.goto(base + '#componenti/textarea')
     await setTheme(page, surface)
-    const area = '.input-examples[data-surface="' + surface + '"]'
+    const area = 'html[data-surface="' + surface + '"] .textarea-guide'
     const selector = area + ' textarea[autocomplete="street-address"]'
     const field = page.locator(selector)
     await field.focus()
@@ -35,7 +35,7 @@ try {
     assert.equal(await field.inputValue(), value)
     assert.equal(await field.evaluate(el => el.offsetHeight), 118)
     assert.equal(await field.evaluate(el => el.ariaDescribedByElements[0].innerText), String(value.length))
-    assert.equal(await page.locator(area).getByRole('status').innerText(), '')
+    assert.equal(await page.locator(area + ' .field-demo').getByRole('status').innerText(), '')
     await field.fill('Via Roma')
     assert.equal(await field.evaluate(el => el.offsetHeight), 70)
     await page.close()

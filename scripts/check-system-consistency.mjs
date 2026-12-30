@@ -33,7 +33,7 @@ async function check(width, height) {
   }
   const expect = (ok, message) => { if (!ok) failures.push(width + ' ' + message) }
   const activate = el => touch ? el.tap() : el.click()
-  const demo = surface => page.locator('.input-examples[data-surface=' + surface + ']')
+  const demo = surface => page.locator('html[data-surface=' + surface + '] article.component-documentation')
 
   await visit('')
   const entries = page.locator('article a[href^="#componenti/"]')
@@ -110,7 +110,7 @@ async function check(width, height) {
           'Checkbox ' + surface + ' posizione Verifica ' + [start, invalid, end])
       }
       if (route === 'multiselect') {
-        const field = area.locator('.multiselect input').first()
+        const field = area.getByRole('combobox', { name: 'Cocktail', exact: true })
         await activate(field)
         const menu = area.locator('.multiselect-menu:popover-open')
         const frame = await menu.evaluate(el => {

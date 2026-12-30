@@ -1,4 +1,4 @@
-import { setTheme } from './studio-theme.mjs'
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -20,7 +20,7 @@ async function check(width, height, surface) {
   page.setDefaultTimeout(5000)
   await page.goto(url + '#componenti/combobox')
   await setTheme(page, surface)
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  const demo = fieldGuide(page, surface)
   const field = name => demo.getByRole('combobox', { name, exact: true })
   const prodotto = field('Prodotto')
   await prodotto.waitFor()
@@ -152,7 +152,7 @@ async function check(width, height, surface) {
   assert.equal(await prodotto.inputValue(), 'Americano')
   assert.equal(await prodotto.getAttribute('aria-expanded'), 'false')
   await prodotto.fill('spr')
-  await click(demo.locator('h2'))
+  await click(demo.locator('h2').first())
   assert.equal(await prodotto.inputValue(), 'Americano')
   await click(demo.getByRole('button', { name: 'Cancella Prodotto' }))
   assert.equal(await value(), '')
@@ -263,12 +263,12 @@ async function checkSurface() {
   try {
     const page = await chrome.newPage({ viewport: { width: 1440, height: 940 } })
     await page.goto(url + '#componenti/combobox')
-    await page.locator('.input-examples').first().waitFor()
+    await page.locator('.combobox-guide').first().waitFor()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(320)
     for (const surface of ['light', 'dark']) {
       await setTheme(page, surface)
-      const demo = page.locator('.input-examples')
+      const demo = page.locator('.combobox-guide')
       const field = demo.getByRole('combobox', { name: 'Prodotto' })
       await field.fill('am')
       const ghost = demo.locator('.combobox-suggestion')

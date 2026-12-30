@@ -1,5 +1,5 @@
 import { assertKeyboardField, assertPointerField } from './field-focus.mjs'
-import { freshExample, setTheme } from './studio-theme.mjs'
+import { fieldGuide, freshExample, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -40,12 +40,18 @@ try {
     for (const name of ['Fondo chiaro', 'Fondo scuro']) {
       if (/scuro|dark/.test(name)) await freshExample(page)
       await setTheme(page, name)
-      const area = page.getByRole('region', { name })
+      const area = fieldGuide(page, name)
       const field = label => area.getByRole('textbox', { name: label, exact: true })
       const text = field('Messaggio'), list = field('Ingredienti'), address = field('Indirizzo')
       const locked = field('In sola lettura'), disabled = field('Disabilitato')
-      const status = area.getByRole('status')
-      assert.equal(await area.locator('button').count(), 0)
+      const status = area.locator('.field-demo').getByRole('status')
+      assert.equal(await area.locator('button:not(.example-frame > .loruni-collapse button)').count(), 0)
+      const code = area.getByRole('button', { name: 'Mostra codice', exact: true })
+      assert.equal(await code.count(), 5)
+      const tabTo = async (target, key = 'Tab') => {
+        await page.keyboard.press(key)
+        assert.ok(await focused(target))
+      }
       assert.ok(await text.evaluate(el => el instanceof HTMLTextAreaElement && el.required && el.spellcheck))
       assert.equal(await height(text), 94)
       assert.equal(await css(text, 'resize'), 'none')
@@ -84,15 +90,16 @@ try {
       assert.equal(await css(text, 'outlineOffset'), '2px')
       if (width === 320) assert.equal(await css(text, 'animationName'), 'none')
       await text.fill('Ciao')
-      await page.keyboard.press('Tab')
-      assert.ok(await focused(list))
+      await tabTo(code.nth(3))
+      await tabTo(locked)
       assert.equal(await text.getAttribute('aria-invalid'), 'true')
       assert.ok(await status.isVisible())
       assert.match(await status.innerText(), /10/)
       assert.ok((await description(text)).includes(await status.innerText()))
       const error = await css(text, 'borderColor')
       assert.notEqual(error, rest)
-      await page.keyboard.press('Shift+Tab')
+      await tabTo(code.nth(3), 'Shift+Tab')
+      await tabTo(text, 'Shift+Tab')
       if (!touch) await text.hover()
       assert.equal(await css(text, 'borderColor'), error)
       await text.fill(lines(3))
@@ -142,16 +149,19 @@ try {
         assert.equal(await list.inputValue(), lines(7))
         assert.equal(await height(list), 142)
       }
-      await page.keyboard.press('Tab')
-      assert.ok(await focused(address))
-      await page.keyboard.press('Tab')
-      assert.ok(await focused(locked))
+      await tabTo(code.nth(0))
+      await tabTo(code.nth(1))
+      await tabTo(address)
+      await tabTo(code.nth(2))
+      await tabTo(text)
+      await tabTo(code.nth(3))
+      await tabTo(locked)
       const value = await locked.inputValue()
       await page.keyboard.press('Control+a')
       await page.keyboard.press('Backspace')
       assert.equal(await locked.inputValue(), value)
       assert.ok(await disabled.isDisabled())
-      await page.keyboard.press('Tab')
+      await tabTo(code.nth(4))
       assert.ok(!await focused(disabled))
       if (!touch) {
         const words = 'Timo e limone '.repeat(10)

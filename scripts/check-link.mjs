@@ -31,16 +31,15 @@ async function componentNavigation(page, touch) {
     const entry = main.locator('a[href="' + href + '"]')
     await follow(entry)
     await page.waitForURL(url + href)
-    const guide = slug === 'button' || slug === 'link' || slug === 'input'
-    const back = (guide ? sections : main).getByRole('link', { name: 'Componenti', exact: true })
+    const back = sections.getByRole('link', { name: 'Componenti', exact: true })
     await back.waitFor()
     assert.equal(await back.getAttribute('href'), '#componenti')
-    if (guide) {
-      assert.equal(await main.locator('a[href="#componenti"]').count(), 0)
-      assert.ok(await back.isVisible())
-    } else {
-      assert.equal(await back.locator('svg').count(), 1)
-      assert.ok(await back.locator('svg.lucide-arrow-left').isVisible())
+    assert.equal(await main.locator('a[href="#componenti"]').count(), 0)
+    assert.ok(await back.isVisible())
+    if (slug === 'brace' || slug === 'cursor') {
+      const previous = main.locator('.component-pages a[rel=prev]')
+      assert.equal(await previous.locator('svg').count(), 1)
+      assert.ok(await previous.locator('svg.lucide-arrow-left').isVisible())
     }
     assert.equal(await back.evaluate(el => getComputedStyle(el, '::before').content), 'none', slug + ' senza doppia icona')
     assert.equal(await main.getByRole('button', { name: 'Componenti' }).count(), 0)
@@ -245,7 +244,7 @@ try {
     for (const route of ['button', 'input', 'brace', 'cursor']) {
       await page.goto(url + '#componenti/' + route)
       await page.locator('article h1').waitFor()
-      await page.locator(route === 'button' || route === 'input' ? 'header' : 'article').getByRole('link', { name: 'Componenti', exact: true }).waitFor()
+      await page.locator('header').getByRole('link', { name: 'Componenti', exact: true }).waitFor()
       await audit(page)
     }
     await page.goto('http://127.0.0.1:4248/')

@@ -20,7 +20,7 @@ async function check(width, height, surface) {
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
   await page.goto(url)
   await setTheme(page, surface)
-  const area = page.locator('.input-examples[data-surface=' + surface + ']')
+  const area = page.locator('html[data-surface=' + surface + '] .time-picker-guide')
   const form = area.locator('form').first()
   const field = form.getByRole('combobox')
   const popup = area.getByRole('dialog')
@@ -134,7 +134,7 @@ async function check(width, height, surface) {
 async function interactions(surface) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
   page.setDefaultTimeout(4500)
-  const area = page.locator('.input-examples[data-surface=' + surface + ']')
+  const area = page.locator('html[data-surface=' + surface + '] .time-picker-guide')
   const field = area.getByLabel('Turno notturno', { exact: true })
   const popup = area.getByRole('dialog')
   const cell = key => popup.locator('[data-time="' + key + '"]')
@@ -143,7 +143,7 @@ async function interactions(surface) {
   await field.waitFor()
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(330)
-  const normal = area.getByRole('combobox').first()
+  const normal = area.getByRole('combobox', { name: 'Inizio serata', exact: true })
   const blocked = area.getByLabel('Orario archiviato', { exact: true })
   const paint = el => {
     const style = getComputedStyle(el)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
-import { setTheme } from './studio-theme.mjs'
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4587, strictPort: true }, logLevel: 'error' })
@@ -16,7 +16,7 @@ async function check(width, height, surface, route) {
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
   await page.goto('http://127.0.0.1:4587/#componenti/' + route)
   await setTheme(page, surface)
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  const demo = fieldGuide(page, surface)
   await demo.waitFor()
   await page.evaluate(() => document.fonts.ready)
   await demo.evaluate(el => Promise.all(el.closest('article').getAnimations().map(a => a.finished)))
@@ -42,7 +42,7 @@ async function check(width, height, surface, route) {
     assert.deepEqual(await motion(), ['shaker-parisienne'])
   }
   if (route === 'file-upload') {
-    const grid = demo.locator('[data-upload="raccolta"]')
+    const grid = demo.locator('[aria-labelledby="componenti/file-upload/raccolta"] [data-upload="raccolta"]')
     const sample = grid.locator('li').filter({ hasText: 'Aurora.png' })
     await click(button('Avvia Aurora.png'))
     await loading(sample)

@@ -1,4 +1,4 @@
-import { freshExample, setTheme } from './studio-theme.mjs'
+import { fieldGuide, freshExample, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -37,7 +37,7 @@ async function checkFold() {
   await page.evaluate(() => document.fonts.ready)
   await waitForEntry(page)
   await field.evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
-  const menu = page.locator('.select-menu').nth(3)
+  const menu = page.locator('.select-menu[id="' + await field.getAttribute('aria-controls') + '"]')
   async function frame(index) {
     const fold = await menu.evaluate((el, i) => {
       const animation = el.getAnimations().find(a => a.transitionProperty === 'transform')
@@ -98,7 +98,7 @@ async function check(width, height) {
   for (const name of ['Fondo chiaro', 'Fondo scuro']) {
     if (/scuro|dark/.test(name)) await freshExample(page)
     await setTheme(page, name)
-    const panel = page.getByRole('region', { name })
+    const panel = fieldGuide(page, name)
     const field = label => panel.getByRole('combobox', { name: label, exact: true })
     const menu = panel.getByRole('listbox')
     const row = label => menu.getByRole('option', { name: label, exact: true })
@@ -201,7 +201,7 @@ async function check(width, height) {
     await click(field('Reparto'))
     await settle()
     assert.ok(await menu.getByText('Nessun reparto disponibile.').isVisible())
-    await click(panel.locator('h2'))
+    await click(panel.locator('h2').first())
     await settle()
     assert.equal(await menu.count(), 0)
     const long = field('Fascia oraria')

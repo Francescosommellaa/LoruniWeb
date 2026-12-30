@@ -1,4 +1,4 @@
-import { setTheme } from './studio-theme.mjs'
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -48,14 +48,14 @@ try {
     for (const surface of ['chiaro', 'scuro']) {
       await setTheme(page, surface)
       const area = route === 'text-input' ? page.locator('.input-guide')
-        : page.getByRole('region', { name: 'Fondo ' + surface })
+        : fieldGuide(page, surface)
       const field = area.getByRole(['text-input', 'textarea'].includes(route) ? 'textbox' : 'combobox', { name: label, exact: true })
       await field.waitFor()
       await page.evaluate(() => document.fonts.ready)
       await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
       assert.ok(await field.isDisabled())
       await press(field, field)
-      await press(area.locator('label').filter({ hasText: label }), field)
+      await press(area.locator('label').filter({ hasText: new RegExp('^' + label + '$') }), field)
       if (route === 'combobox' || route === 'multiselect') {
         await press(area.getByRole('button', { name: 'Apri ' + label }), field)
       }

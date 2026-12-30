@@ -1,6 +1,6 @@
 import { disabledReference, checkDisabledText, checkGrayText, disabledInk } from './disabled-reference.mjs'
 import { buttonReference } from './button-reference.mjs'
-import { setTheme } from './studio-theme.mjs'
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -209,7 +209,7 @@ async function check(width, height) {
   }
   for (const surface of ['chiaro', 'scuro']) {
     await setTheme(page, surface)
-    const area = page.getByRole('region', { name: 'Fondo ' + surface })
+    const area = fieldGuide(page, surface)
     const box = name => area.getByRole('checkbox', { name, exact: true })
     for (const [name, available, mark] of [
       ['Non disponibile', 'Arancia'],
@@ -304,7 +304,7 @@ async function check(width, height) {
     await visit(route)
     for (const surface of ['chiaro', 'scuro']) {
       await setTheme(page, surface)
-      const area = page.getByRole('region', { name: 'Fondo ' + surface })
+      const area = fieldGuide(page, surface)
       const off = area.locator('.loruni-slider:has(input:disabled)').first()
       const on = area.locator('.loruni-slider:has(input:enabled)').first()
       const { fill: rail, disk: fill, label: text, minimum: limit } = tracks[surface]
@@ -340,7 +340,7 @@ async function check(width, height) {
     for (const surface of ['chiaro', 'scuro']) {
       await setTheme(page, surface)
       const area = route === 'text-input' ? page.locator('.input-guide')
-        : page.getByRole('region', { name: 'Fondo ' + surface })
+        : fieldGuide(page, surface)
       const control = name => area.getByRole(option ? 'combobox' : 'textbox', { name, exact: true })
       const off = control(disabled)
       const normal = control(field)
@@ -376,7 +376,7 @@ async function check(width, height) {
         await normal.press('Escape')
       }
       const colors = await distinguish(off, normal, route + ' ' + surface)
-      await checkDisabledText(area.locator('label').filter({ hasText: disabled }),
+      await checkDisabledText(area.locator('label').filter({ hasText: new RegExp('^' + disabled + '$') }),
         normal.locator('xpath=ancestor::div[contains(@class,"loruni-field")]').locator('.field-label'), surface)
       const fieldBox = off.locator('xpath=ancestor::div[contains(@class,"loruni-field")]')
       for (const part of await fieldBox.locator('.multiselect-count, .floating-chevron, .select-value').all()) {

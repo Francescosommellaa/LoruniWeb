@@ -1,4 +1,4 @@
-import { setTheme } from './studio-theme.mjs'
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -110,7 +110,7 @@ async function check(width, height, surface) {
   await setTheme(page, surface)
   await page.locator('header img').evaluate(el => el.decode())
   page.on('request', r => requests.push({ method: r.method(), type: r.resourceType(), url: r.url() }))
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  const demo = fieldGuide(page, surface)
   const control = mode => demo.locator('[data-upload="' + mode + '"]').first()
   const button = name => demo.getByRole('button', { name, exact: true })
   const click = el => touch ? el.tap() : el.click()

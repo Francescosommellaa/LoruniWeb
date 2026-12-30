@@ -1,4 +1,4 @@
-import { setTheme } from './studio-theme.mjs'
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -21,7 +21,7 @@ async function check(width, height, surface) {
   page.setDefaultTimeout(5000)
   await page.goto('http://127.0.0.1:4283/#componenti/multiselect')
   await setTheme(page, surface)
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  const demo = fieldGuide(page, surface)
   const by = (role, name) => demo.getByRole(role, { name, exact: true })
   const field = name => by('combobox', name)
   const button = name => by('button', name)

@@ -23,3 +23,8 @@ export async function freshExample(page) {
   await page.locator('article:not(:has(.index-group))').waitFor()
   await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
 }
+
+export function fieldGuide(page, label) {
+  const theme = /^(dark|scuro|fondo scuro)$/i.test(label) ? 'dark' : 'light'
+  return page.locator('html[data-surface=' + theme + '] article.component-documentation')
+}

@@ -18,7 +18,7 @@ async function verify(width, height, surface, theme) {
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
-  const demo = page.locator('.input-examples[data-surface=' + surface + ']')
+  const demo = page.locator('html[data-surface=' + surface + '] .date-picker-guide')
   const field = demo.getByRole('combobox', { name: 'Disponibilità', exact: true })
   const popup = demo.getByRole('dialog')
   const press = key => page.keyboard.press(key)

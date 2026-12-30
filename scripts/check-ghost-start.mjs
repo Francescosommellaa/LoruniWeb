@@ -23,7 +23,7 @@ const server = await preview({
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   await page.goto('http://127.0.0.1:4407/#componenti/breadcrumbs')
-  const back = page.locator('.components-link')
+  const back = page.locator('.component-pages a[rel=prev]')
   await back.waitFor()
   await page.evaluate(() => document.fonts.ready)
   await back.evaluate(link => {
@@ -39,11 +39,11 @@ try {
     })
   })
   await back.hover()
-  // The article itself moves during entry. Read both rectangles in the same frame.
+  // Measure the arrow link relative to its navigation in the same frame.
   const relativeBox = () => back.evaluate(link => {
-    const article = link.closest('article').getBoundingClientRect()
+    const nav = link.closest('nav').getBoundingClientRect()
     const { x, y, width, height } = link.getBoundingClientRect()
-    return { x: x - article.x, y: y - article.y, width, height }
+    return { x: x - nav.x, y: y - nav.y, width, height }
   })
   const rest = await relativeBox()
   await page.waitForFunction(() => window.firstWave, null, { timeout: 2000 })

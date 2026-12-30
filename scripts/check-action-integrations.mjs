@@ -102,11 +102,11 @@ async function check(width, height) {
     assert.ok(await focused(trigger))
     for (const slug of ['date-picker', 'time-picker']) {
       await visit(slug)
-      const area = page.locator('.input-examples[data-surface=' + theme + ']')
+      const area = page.locator('html[data-surface=' + theme + '] .' + slug + '-guide')
       const controls = area.locator('.text-input-end button[aria-haspopup=dialog]')
       await inspect(controls)
       assert.ok(await controls.locator('xpath=self::button[@disabled]').count())
-      const trigger = controls.first()
+      const trigger = area.locator('form .text-input-end button[aria-haspopup=dialog]')
       const editor = area.locator('form input[role=combobox]').first()
       const size = await trigger.boundingBox()
       assert.ok(size.width >= 48 && size.height >= 48)

@@ -128,7 +128,7 @@ async function check(width, height) {
   assert.equal(await dots.locator('svg').evaluate(el => getComputedStyle(el).transform), 'none')
   await page.keyboard.press('Escape')
   await page.goto(base + 'date-picker')
-  await page.locator('.input-examples').first().getByLabel('Disponibilità', { exact: true }).press('ArrowDown')
+  await page.locator('.date-picker-guide').getByLabel('Disponibilità', { exact: true }).press('ArrowDown')
   const nav = page.locator('.date-calendar:popover-open .date-nav')
   await hit(nav.locator('.action-right'))
   await hit(nav.locator('.action-left'))
