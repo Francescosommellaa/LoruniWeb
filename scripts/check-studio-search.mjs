@@ -45,7 +45,11 @@ try {
       }
       assert.notEqual(rest, ink)
       await integrated()
-      assert.equal(await links.count(), 297)
+      assert.equal(await links.count(), 309)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/number-input"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/number-input', ...['dimensioni', 'contatore', 'affissi', 'disabled',
+          'valute', 'percentuali', 'arrotondati', 'validazione', 'sola-lettura', 'ricetta', 'magazzino',
+          'guida'].map(id => '#componenti/number-input/' + id)])
       assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-confirmation-input"]').evaluateAll(nodes =>
         nodes.map(a => a.hash)), ['#componenti/destructive-confirmation-input', ...['base', 'errore',
           'disabled', 'guida'].map(id => '#componenti/destructive-confirmation-input/' + id)])
