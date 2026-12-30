@@ -254,7 +254,7 @@ Dopo la build esegui `node scripts/check-label.mjs <percorso-playwright>` a 1440
 
 ## Number Input
 
-30 dicembre 2026 · #290. In [Number Input](../studio/NumberInputPage.tsx) il template di Input mostra undici esempi. Ogni modulo in `studio/number-input/` alimenta la demo e il codice copiabile. Cerca raggiunge anche Buone pratiche. Prova Superficie e Contatore nelle tre misure, i testi fissi con e senza divisori, i campi disabilitati, le valute, le percentuali, i bordi arrotondati, la validazione e la sola lettura. In Temperatura verifica che °C resti visibile mentre scrivi. In Ricetta conferma tre dosi e verifica 60 ml di succo di lime. Una bozza errata lascia intatte le quantità confermate.
+30 dicembre 2026 · #290. In [Number Input](../studio/NumberInputGuide.tsx) il template di Input mostra undici esempi. I moduli in `studio/number-input/` e la [coppia disabilitata](../studio/NumberInputPage.tsx) alimentano sia le demo sia il codice copiabile. Cerca raggiunge anche Buone pratiche. Prova Superficie e Contatore nelle tre misure, i testi fissi con e senza divisori, i campi disabilitati, le valute, le percentuali, i bordi arrotondati, la validazione e la sola lettura. In Temperatura verifica che °C resti visibile mentre scrivi. In Ricetta conferma tre dosi e verifica 60 ml di succo di lime. Una bozza errata lascia intatte le quantità confermate.
 
 Nel modulo di magazzino Prezzo è controllato e Bicchieri usa il valore iniziale. Verifica legge il modulo in memoria ed esclude il campo disabilitato. Alla modifica sparisce la spunta. Ripristina riporta anche l’ultima conferma al valore iniziale. Sono esempi locali con dati fittizi, senza invii o salvataggi.
 

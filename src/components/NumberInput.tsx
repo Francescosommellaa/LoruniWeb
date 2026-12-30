@@ -1,13 +1,15 @@
-import { useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ActionButton } from './ActionButton'
 import { Field } from './Field'
 import { numberModel, type NumberOptions, type NumberValue } from './number-model'
 import type { InputProps } from './Input'
 import './TextInput.css'
+import { useInputAffixes } from './use-input-affixes'
 import './NumberInput.css'
 
 export type NumberInputProps = NumberOptions & Pick<InputProps,
-  'id' | 'name' | 'label' | 'surface' | 'size' | 'required' | 'disabled' | 'readOnly' | 'placeholder' | 'clearable'> & {
+  'id' | 'name' | 'label' | 'surface' | 'size' | 'required' | 'disabled' | 'readOnly' | 'placeholder' | 'clearable' |
+  'rounded' | 'dividers' | 'form' | 'ref' | 'aria-describedby'> & {
   mode?: 'superficie' | 'contatore'
   value?: NumberValue
   defaultValue?: NumberValue
@@ -25,6 +27,7 @@ type Direction = -1 | 1
 
 export function NumberInput({
   mode = 'superficie', label, id, name, surface, size = 'large', required, disabled, readOnly,
+  ref, form, 'aria-describedby': describedBy, rounded, dividers = true,
   placeholder, description, errorMessage, invalid, clearable, repeatOnHold = false,
   fullWidth = true, showControls = true, value, defaultValue = null, onValueChange, onValueCommit,
   min, max, step, precision, format, currency, locale, prefix, suffix,
@@ -32,6 +35,8 @@ export function NumberInput({
   const model = useMemo(() => numberModel({ min, max, step, precision, format, currency, locale, prefix, suffix }),
     [min, max, step, precision, format, currency, locale, prefix, suffix])
   const input = useRef<HTMLInputElement>(null)
+  const affixes = useInputAffixes(input, prefix, suffix)
+  useImperativeHandle(ref, () => input.current!, [])
   const [local, setLocal] = useState(defaultValue)
   const current = value === undefined ? local : value
   const [draft, setDraft] = useState<{ text: string, original: NumberValue }>()
@@ -53,12 +58,12 @@ export function NumberInput({
     : problem ? errorMessage || 'Controlla il numero, i limiti e le cifre decimali.'
     : missing ? 'Inserisci un valore.' : ''
   const showError = !disabled && message && (invalid || checked || (!draft && problem))
-  const text = draft?.text ?? (problem ? String(current) : focused && !locked ? model.edit(current) : model.display(current))
+  const text = draft?.text ?? (problem ? String(current) : focused && !locked ? model.edit(current) : model.formatted(current))
   const counter = mode === 'contatore'
 
   // Changing the native value on entry otherwise collapses an existing selection.
   const selectOnEntry = useEffectEvent(() => {
-    if (!draft && !locked && !problem && model.display(current) !== text) input.current!.select()
+    if (!draft && !locked && !problem && model.formatted(current) !== text) input.current!.select()
   })
   useLayoutEffect(() => { if (focused) selectOnEntry() }, [focused])
 
@@ -72,14 +77,14 @@ export function NumberInput({
     observer.observe(field)
     return () => observer.disconnect()
   }, [text, focused])
-  const hint = overflow && !focused && !problem && text ? [text, description].filter(Boolean).join(' · ') : description
+  const hint = overflow && !focused && !problem && text ? [model.display(current), description].filter(Boolean).join(' · ') : description
 
   useLayoutEffect(() => {
     input.current!.setCustomValidity(message || (draft ? 'Conferma il valore.' : ''))
   }, [message, draft])
 
   useLayoutEffect(() => {
-    const form = input.current!.form
+    const owner = input.current!.form
     function reset(event: Event) {
       queueMicrotask(() => {
         if (event.defaultPrevented) return
@@ -88,9 +93,9 @@ export function NumberInput({
         setLocal(defaultValue)
       })
     }
-    form?.addEventListener('reset', reset)
-    return () => form?.removeEventListener('reset', reset)
-  }, [defaultValue])
+    owner?.addEventListener('reset', reset)
+    return () => owner?.removeEventListener('reset', reset)
+  }, [defaultValue, form])
 
   function update(next: NumberValue) {
     if (next === current) return
@@ -144,47 +149,53 @@ export function NumberInput({
   }
 
   return <div className="number-input" data-full={fullWidth || undefined}>
-    <Field {...{ id, label, surface, required, disabled }} helperText={hint}
+    <Field {...{ id, label, surface, required, disabled }} helperText={hint} aria-describedby={describedBy}
       validation={showError ? { state: 'error', message } : { state: 'neutral' }}>
-      {control => <>
-        <div className="number-row elastic-choice" data-mode={mode}>
-          {counter && button(-1, control.id)}
-          <div className="text-input number-editor" data-size={size}>
-            <input {...control} ref={input} type="text" role="spinbutton" autoComplete="off"
-              inputMode={model.places ? 'decimal' : 'numeric'} readOnly={readOnly}
-              placeholder={placeholder} value={text} aria-valuemin={min} aria-valuemax={max}
-              aria-valuenow={parsed ?? undefined} aria-valuetext={problem ? text : model.display(parsed ?? null) || 'Vuoto'}
-              onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); finish() }}
-              onInvalid={() => setChecked(true)}
-              onChange={event => edit(event.target.value)}
-              onKeyDown={event => {
-                if (locked || event.nativeEvent.isComposing) return
-                if (event.key === 'Enter') {
-                  event.preventDefault()
-                  finish()
-                } else if (event.key === 'Escape') {
-                  event.preventDefault()
-                  update(confirmed)
-                  setDraft(undefined)
-                  setChecked(false)
-                } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-                  event.preventDefault()
-                  if (!event.repeat || repeatOnHold) advance(event.key === 'ArrowUp' ? 1 : -1)
-                }
-              }} />
-            <div className="text-input-end">
-              {clearable && !locked && text && <ActionButton action="remove" embedded className="text-input-clear"
-                aria-label={'Cancella ' + label}
-                onRemove={() => { input.current!.focus(); edit('') }} />}
-              {!counter && button(-1, control.id)}
-              {!counter && button(1, control.id)}
+      {control => {
+        const affix = affixes(control)
+        return <>
+          <div className="number-row elastic-choice" data-mode={mode}>
+            {counter && button(-1, control.id)}
+            <div className="text-input input-control number-editor" data-size={size}
+              data-rounded={rounded || undefined} data-dividers={dividers || undefined}>
+              <input {...control} ref={input} type="text" role="spinbutton" autoComplete="off" form={form}
+                aria-describedby={affix.describedBy}
+                inputMode={model.places ? 'decimal' : 'numeric'} readOnly={readOnly}
+                placeholder={placeholder || (clearable ? ' ' : undefined)} value={text} aria-valuemin={min} aria-valuemax={max}
+                aria-valuenow={parsed ?? undefined} aria-valuetext={problem ? text : model.display(parsed ?? null) || 'Vuoto'}
+                onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); finish() }}
+                onInvalid={() => setChecked(true)}
+                onChange={event => edit(event.target.value)}
+                onKeyDown={event => {
+                  if (locked || event.nativeEvent.isComposing) return
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    finish()
+                  } else if (event.key === 'Escape') {
+                    event.preventDefault()
+                    update(confirmed)
+                    setDraft(undefined)
+                    setChecked(false)
+                  } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+                    event.preventDefault()
+                    if (!event.repeat || repeatOnHold) advance(event.key === 'ArrowUp' ? 1 : -1)
+                  }
+                }} />
+              {affix.parts}
+              <div className="text-input-end">
+                {clearable && !locked && <ActionButton action="remove" embedded className="text-input-clear"
+                  aria-label={'Cancella ' + label}
+                  onRemove={() => { input.current!.focus(); edit('') }} />}
+                {!counter && button(-1, control.id)}
+                {!counter && button(1, control.id)}
+              </div>
             </div>
+            {counter && button(1, control.id)}
           </div>
-          {counter && button(1, control.id)}
-        </div>
-        {name && !disabled && !message && (confirmed === null || model.valid(confirmed)) &&
-          <input type="hidden" name={name} value={model.serialize(confirmed)} />}
-      </>}
+          {name && !disabled && !message && (confirmed === null || model.valid(confirmed)) &&
+            <input type="hidden" name={name} form={form} value={model.serialize(confirmed)} />}
+        </>
+      }}
     </Field>
   </div>
 }

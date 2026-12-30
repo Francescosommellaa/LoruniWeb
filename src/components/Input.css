@@ -112,12 +112,12 @@
 .input-split[data-side="start"] .input-control::after { inset-inline-start: 0; }
 .input-split[data-side="end"] .input-control::after { inset-inline-end: 0; }
 
-:is(.input-control, .input-split, .input-split .loruni-select):has(input:disabled) {
+:is(.input-control, .input-split, .input-split .loruni-select, .number-row):has(input:disabled) {
   --disabled-ink: var(--disabled-label);
   --field-inactive: var(--colori-base-neutral-100);
   --divider: var(--disabled-label);
   --field-status: transparent;
 }
-.loruni-field[data-surface="dark"] :is(.input-control, .input-split, .input-split .loruni-select):has(input:disabled) {
+.loruni-field[data-surface="dark"] :is(.input-control, .input-split, .input-split .loruni-select, .number-row):has(input:disabled) {
   --field-inactive: color-mix(in srgb, var(--colori-semantici-brand-dominant) 80%, var(--colori-semantici-ui-text-secondary));
 }
