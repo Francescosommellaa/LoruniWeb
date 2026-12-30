@@ -46,6 +46,8 @@
     outline: var(--menu-outline);
     outline-offset: calc(-1 * var(--dimensions-border-default));
   }
+  /* The native scrollbar paints right up to the edge of a scrollable menu. */
+  .floating-menu.brace[data-scrollable] { outline-offset: 0; }
 }
 .floating-menu :is(a[aria-current], [role="gridcell"][aria-selected="true"]) { color: var(--menu-accent); }
 .floating-toggle:has(:popover-open) .floating-chevron { transform: rotate(180deg); }

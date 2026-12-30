@@ -298,6 +298,8 @@ Dopo la build esegui `node scripts/check-destructive-confirmation-input.mjs <per
 
 ## Select
 
+30 dicembre 2026 · Nei menu che scorrono fino al bordo il profilo resta esterno alla presa di Brace. A fine elenco verifica tutti e sei i pixel di larghezza dell’indicatore (RGB 231, 69, 29) e della traccia percorsa (RGB 244, 192, 179 su chiaro o 118, 47, 31 su scuro).
+
 30 dicembre 2026 · In `#componenti/select/due-livelli` apri «Componi il servizio». Cerca un bicchiere e scegli Coppa. Riapri, aggiungi due guarnizioni e torna ai gruppi. Verifica le scelte al rientro e la chiusura con Esc. Copia l’esempio per riusare NestedSelect anche fuori da Filtri.
 
 Esegui `node scripts/check-select-exploration.mjs <percorso-playwright>` dopo la build. Nei due temi verifica testo e spunte neutri, fondo mobile, inversione, passaggio tra frecce e mouse, riduzione del movimento e livelli. Confronta anche i criteri e i valori di Filtri. La destinazione corrente di Studio/Sito web conserva il colore di accento.
