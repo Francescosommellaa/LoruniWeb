@@ -24,6 +24,7 @@ export type Filter = Choice | Toggle | Fixed
 type FilterValue = string | true | readonly string[]
 export type FilterValues = Partial<Record<string, FilterValue>>
 export type FiltersProps = {
+  surface?: 'light' | 'dark'
   filters: readonly Filter[]
   label?: string
   value?: FilterValues
@@ -46,7 +47,8 @@ function initialOption(filter: Choice) {
   if (filter.persistent) return filter.options.find(item => !item.disabled && item.value === filter.defaultValue)
 }
 
-function Picker({ anchor, edit, caption, filters, values, change }: {
+function Picker({ anchor, edit, caption, filters, values, change, surface }: {
+  surface: 'light' | 'dark'
   anchor?: RefObject<HTMLButtonElement | null>
   edit?: Choice
   caption?: string
@@ -165,11 +167,11 @@ function Picker({ anchor, edit, caption, filters, values, change }: {
     </div>
   }
 
-  const searchField = <Input {...inputEvents} type="text" size="large" label={label} ref={input}
+  const searchField = <Input surface={surface} {...inputEvents} type="text" size="large" label={label} ref={input}
     role="combobox" value={query} clearable autoComplete="off" placeholder={choice ? 'Cerca un valore' : 'Cerca per nome'}
     aria-expanded={open} aria-controls={listId} aria-activedescendant={activeId} aria-autocomplete="list" />
   const optionsList = <>
-    <div id={listId} className="brace brace-window" data-surface="light" ref={list} role="listbox"
+    <div id={listId} className="brace brace-window" data-surface={surface} ref={list} role="listbox"
       aria-label={label} onMouseDown={event => event.preventDefault()}>
       <div className="select-items" key={step}>
         {choice ? <SelectOptions options={results} {...{ ids, active, selected, choose }} message=""
@@ -219,7 +221,7 @@ function Picker({ anchor, edit, caption, filters, values, change }: {
         }
       }}>{caption ?? 'Aggiungi filtro'}</Button>
     <div id={id} ref={menu} className="select-menu floating-menu combobox-menu filter-menu" popover="auto"
-      role="dialog" aria-label={caption ?? 'Aggiungi filtro'} data-surface="light" inert={!open} aria-hidden={!open}
+      role="dialog" aria-label={caption ?? 'Aggiungi filtro'} data-surface={surface} inert={!open} aria-hidden={!open}
       data-pointer={!keyboard || undefined}
       onPointerDownCapture={() => setKeyboard(false)}
       onKeyDownCapture={event => {
@@ -235,7 +237,7 @@ function Picker({ anchor, edit, caption, filters, values, change }: {
           back()
         }
       }}>
-      {choice?.multiple ? <MultiSelect key={session} label={label} ref={input} open={open}
+      {choice?.multiple ? <MultiSelect key={session} surface={surface} label={label} ref={input} open={open}
         options={choice.options} placeholder="Cerca un valore" value={multipleValues(values[choice.key])}
         minSelected={initialOption(choice) ? 1 : 0} onOpenChange={next => { if (!next) back() }}
         onValueChange={next => change(choice.key, next.length ? next : undefined)}
@@ -265,7 +267,7 @@ function resolveValues(filters: readonly Filter[], current: FilterValues) {
   return values
 }
 
-export function Filters({ filters, label = 'Filtri', value, defaultValue = {}, onValueChange }: FiltersProps) {
+export function Filters({ filters, label = 'Filtri', surface = 'light', value, defaultValue = {}, onValueChange }: FiltersProps) {
   const [local, setLocal] = useState(defaultValue)
   const add = useRef<HTMLButtonElement>(null)
   const values = resolveValues(filters, value ?? local)
@@ -319,7 +321,7 @@ export function Filters({ filters, label = 'Filtri', value, defaultValue = {}, o
     const caption = toggle ? name : name + ' · ' + (selectionLabel(filter, values[key]) || (permanent && filter.emptyLabel) || 'Tutti')
     const chip = <div key={key} className={permanent ? 'filter-chip' : 'filter-chip split-button'}>
       {toggle ? <Button variant="secondary" icon={<Check />} aria-pressed onClick={() => remove(key)}>{name}</Button>
-        : <Picker edit={filter} {...{ caption, values }} filters={[]}
+        : <Picker edit={filter} {...{ caption, values, surface }} filters={[]}
           change={(key, next) => next === undefined && !permanent ? remove(key) : change(key, next)} />}
       {!permanent && <ActionButton action="remove" variant="secondary"
         aria-label={'Rimuovi ' + caption} onRemove={() => remove(key)} />}
@@ -329,7 +331,7 @@ export function Filters({ filters, label = 'Filtri', value, defaultValue = {}, o
   }
 
   return <div className="loruni-filters" role="group" aria-label={label}>
-    {available.length > 0 && <Picker anchor={add} filters={available} {...{ values, change }} />}
+    {available.length > 0 && <Picker anchor={add} filters={available} {...{ values, change, surface }} />}
     {pinned}
     {applied}
     {hints}

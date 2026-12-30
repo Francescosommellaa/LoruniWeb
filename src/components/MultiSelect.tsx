@@ -224,7 +224,7 @@ export function MultiSelect({
       <Button size="small" variant={onlySelected ? 'secondary' : 'ghost'} aria-pressed={onlySelected}
         onClick={() => view(true)}>Selezionate</Button>
     </div>}
-    <div ref={list} id={listId} className="brace brace-window" role="listbox" tabIndex={-1}
+    <div ref={list} id={listId} className="brace brace-window" data-surface={surface} role="listbox" tabIndex={-1}
       aria-label={label} aria-multiselectable="true" aria-busy={busy || undefined}>
       <div className="select-items">
         <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
@@ -267,7 +267,7 @@ export function MultiSelect({
             }} />}
         </div>
       </div>
-      {!inline && <div ref={menu} className="select-menu floating-menu combobox-menu multiselect-menu" popover="manual" data-surface="light"
+      {!inline && <div ref={menu} className="select-menu floating-menu combobox-menu multiselect-menu" popover="manual" data-surface={surface}
         inert={!open} aria-hidden={!open} onMouseDown={event => event.preventDefault()}
         onBeforeToggle={event => { if (event.newState === 'closed' && open) restore() }}
         onKeyDown={event => {

@@ -74,7 +74,6 @@
   max-height: min(var(--available, 100dvh), var(--menu-limit));
   overflow: auto;
   overscroll-behavior: contain;
-  color-scheme: light;
   overflow-wrap: anywhere;
 }
 .select-menu[data-above] { --fold-offset: var(--gap); }
@@ -96,7 +95,7 @@
 .select-menu .floating-caption {
   padding: var(--gap) var(--inset);
   font: var(--font-ui-body-s);
-  color: var(--colori-semantici-ui-text-secondary);
+  color: var(--menu-secondary);
 }
 .select-menu [role="option"] {
   cursor: pointer;
@@ -112,7 +111,7 @@
   cursor: not-allowed;
 }
 .select-menu [role="option"]:not([aria-disabled]):active {
-  background: var(--colori-semantici-ui-surface-subtle);
+  background: var(--menu-pressed);
 }
 .select-menu [data-current] {
   outline: var(--dimensions-border-strong) solid var(--impulso-ink);

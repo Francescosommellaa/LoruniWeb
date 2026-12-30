@@ -11,13 +11,13 @@ html:has(dialog[data-page-scrollbar="stable"]:modal) { scrollbar-gutter: stable;
 .brace-window { overflow: auto; }
 .brace-window > div { display: flow-root; }
 
-:where(html, .brace) {
+:where(html, [data-surface]) {
   --brace-paper: var(--colori-semantici-ui-surface-default);
   --brace-neutral: var(--colori-base-neutral-300);
   --brace-strength: 32%;
   --brace-progress: color-mix(in srgb, var(--colori-semantici-brand-accent) var(--brace-strength), var(--brace-paper));
 }
-.brace[data-surface="dark"] {
+[data-surface="dark"] {
   --brace-paper: var(--colori-semantici-brand-dominant);
   --brace-neutral: var(--colori-base-neutral-800);
   --brace-strength: 44%;

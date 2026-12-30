@@ -58,7 +58,7 @@ export function useActionMenu({ items, ref, anchor, alignEnd, ...common }: Optio
   }
   const panel = (
     <div id={id} ref={popup} role="group" aria-label={common['aria-label']} popover="auto"
-      className="select-menu floating-menu brace action-popup" data-surface="light"
+      className="select-menu floating-menu brace action-popup"
       inert={!open} aria-hidden={!open}
       onBeforeToggle={event => {
         const opening = event.newState === 'open'

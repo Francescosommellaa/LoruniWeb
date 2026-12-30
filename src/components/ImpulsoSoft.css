@@ -1,5 +1,5 @@
 /* The nearest surface owns both the outline and the pulse. */
-:root, [data-surface="light"], .floating-menu, #cc-main {
+:root, [data-surface="light"], #cc-main {
   --impulso-ink: var(--colori-base-neutral-950);
 }
 [data-surface="dark"], [data-dark="true"], .dark-controls {

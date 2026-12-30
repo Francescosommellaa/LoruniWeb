@@ -9,7 +9,7 @@ const carta = [
 ]
 const gusti = [...new Set(carta.map(c => c.gusto))].map(label => ({ label, value: label }))
 
-export function Esempio() {
+export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [filtri, scegli] = useState<FilterValues>({})
   const selezionati = Array.isArray(filtri.gusto) ? filtri.gusto : []
   const risultati = carta.filter(c =>
@@ -17,7 +17,7 @@ export function Esempio() {
     (!filtri.analcolico || c.analcolico))
 
   return <>
-    <Filters label="Filtri con più valori" value={filtri} onValueChange={scegli} filters={[
+    <Filters surface={surface} label="Filtri con più valori" value={filtri} onValueChange={scegli} filters={[
       { key: 'gusto', label: 'Gusto', options: gusti, multiple: true },
       { key: 'analcolico', label: 'Senza alcol', boolean: true },
     ]} />

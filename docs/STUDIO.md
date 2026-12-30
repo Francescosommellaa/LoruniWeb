@@ -50,7 +50,11 @@ Dopo la build esegui `node scripts/check-studio-header.mjs <percorso-playwright>
 
 30 dicembre 2026 · I gruppi dei risultati usano titoli e spaziature. In [search-icons.ts](../studio/search-icons.ts) associa le icone ai percorsi delle pagine e alle funzioni delle sezioni. L’icona è decorativa e segue il colore del nome. Solo le voci con destinazione ricevono il focus, si aprono con Invio o chiudono il pannello al clic. Dopo la build esegui `node scripts/check-search-rows.mjs <percorso-playwright>` per verificare gruppi, icone, contrasto e una riga di prova disabilitata nei due temi.
 
-29 dicembre 2026 · Usa Brace nelle ricerche, nel menu Studio e nel codice. Se manca altezza, campo e risultati di Cerca scorrono insieme. All’apertura conserva lo spazio della barra già presente nella pagina. Il menu Studio conserva il proprio fondo chiaro. I risultati e il codice seguono il tema corrente.
+29 dicembre 2026 · Usa Brace nelle ricerche, nel menu Studio e nel codice. Se manca altezza, campo e risultati di Cerca scorrono insieme. All’apertura conserva lo spazio della barra già presente nella pagina. Il menu Studio, la barra di scorrimento, i risultati e il codice seguono il tema corrente.
+
+30 dicembre 2026 · #297. Apri i menu nei due temi e confronta le superfici visibili, comprese le voci selezionate e disabilitate, la ricerca nei Filtri, il selettore multiplo e le liste annidate. Il pannello segue il tema del controllo che lo apre. Mantieni il comportamento anche con il tema di sistema, i colori forzati e il movimento ridotto.
+
+«Sito web» con ↗ apre https://loruni.it/ in una nuova scheda e lascia aperto lo Studio. «Studio» torna a Panoramica nella stessa scheda. Usa → per i collegamenti interni di Fondamenti e per la card Aurora. Le demo nel corpo della guida restano isolate. Verifica con `scripts/check-studio-header.mjs`, `scripts/check-studio-theme.mjs` e `scripts/check-studio-brace.mjs`.
 
 Dopo la build esegui `node scripts/check-studio-brace.mjs <percorso-playwright>` con Chrome. Aggiungi l’URL dello Studio per ripetere la verifica online. La prova visita Panoramica, gli indici e ogni pagina elencata, apre i riquadri del codice e verifica le barre visibili a 1440, 390 e 320 px in entrambi i temi. Prova anche le ricerche e il menu con altezza ridotta e la ricerca con testo al 200%.
 

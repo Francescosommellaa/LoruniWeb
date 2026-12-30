@@ -73,7 +73,7 @@
 .filter-menu .select-label small {
   display: block;
   font: var(--font-ui-body-s);
-  color: var(--colori-semantici-ui-text-secondary);
+  color: var(--menu-secondary);
 }
 .filter-search, .filter-search .loruni-field, .filter-chip, .filter-menu .select-items { transition: none; }
 @media (prefers-reduced-motion: no-preference) {

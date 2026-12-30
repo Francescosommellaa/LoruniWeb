@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, Mail, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { Button } from './components/Button'
 import { Link } from './components/Link'
@@ -104,7 +104,7 @@ function Navigation() {
         <NavigationLink matchLocation href="#bar">Il bar</NavigationLink>
         <NavigationLink matchLocation href="#cocktail">I cocktail</NavigationLink>
         <NavigationLink matchLocation className="bar-contact" href="#contatti" surface="secondary"
-          icon={ArrowUpRight} iconPosition="end">Contattaci</NavigationLink>
+          icon={ArrowDown} iconPosition="end">Contattaci</NavigationLink>
         <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
       </nav>
     </header>
@@ -252,7 +252,7 @@ export default function Home() {
             <SmokeEffect />
             <Brand tone="paper" variant="icon" decorative />
             <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
-            <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={ArrowUpRight}>{legalConfig.controller.privacyEmail}</Link>
+            <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={Mail}>{legalConfig.controller.privacyEmail}</Link>
           </section>
         </main>
       </div>

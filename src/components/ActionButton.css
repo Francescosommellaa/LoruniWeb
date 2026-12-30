@@ -70,11 +70,11 @@
   --control-radius: var(--dimensions-radius-m);
   font: var(--font-ui-label-m);
 }
-:root[data-surface] .action-popup .action-options .loruni-button[data-variant="ghost"]:enabled {
-  --text: var(--colori-semantici-ui-text-primary);
+:root .action-popup .action-options .loruni-button[data-variant="ghost"]:enabled {
+  --text: var(--menu-ink);
   --hover-text: var(--text);
-  --hover: var(--colori-semantici-ui-background-canvas);
-  --pressed: var(--colori-semantici-ui-surface-subtle);
+  --hover: var(--menu-hover);
+  --pressed: var(--menu-pressed);
 }
 /* Keep the end state under a stationary pointer when motion is restored. */
 .action-cross, .action-cross circle { transition: none; }

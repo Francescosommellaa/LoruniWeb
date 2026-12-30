@@ -40,11 +40,11 @@
 }
 :where(.loruni-link, .navigation-link)[aria-disabled="true"] { cursor: not-allowed; }
 
-/* A floating list can be light even when the trigger is dark. */
-.select-menu {
+/* Options inherit the same local surface as their trigger. */
+:root, [data-surface="light"] {
   --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-500) 60%, var(--colori-base-neutral-600));
 }
-.date-calendar[data-surface="dark"] {
+[data-surface="dark"] {
   --disabled-option-ink: color-mix(in srgb, var(--colori-base-neutral-600) 75%, var(--colori-base-neutral-500));
 }
 

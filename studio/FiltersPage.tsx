@@ -1,5 +1,6 @@
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { ComponentGuide } from './component-guide'
+import { StudioSurface } from './theme'
 import { Esempio as Base } from './filtri/Base'
 import base from './filtri/Base.tsx?raw'
 import { Esempio as Multipli } from './filtri/Multipli'
@@ -18,7 +19,9 @@ import './filters-page.css'
 
 function sample(Example: typeof Base, source: string) {
   return {
-    demo: <Cursor enabled buttonStates className="filters-example"><Example /></Cursor>,
+    demo: <Cursor enabled buttonStates className="filters-example">
+      <StudioSurface.Consumer>{surface => <Example surface={surface} />}</StudioSurface.Consumer>
+    </Cursor>,
     code: source.replaceAll('../../src/components/', './components/').trim(),
   }
 }

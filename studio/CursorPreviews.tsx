@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowUpRight, Star } from 'lucide-react'
+import { ArrowRight, Star } from 'lucide-react'
 import { Button } from '../src/components/Button'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Slider } from '../src/components/Slider'
@@ -42,7 +42,7 @@ export function CursorPreviews({ surface = 'light' }: { surface?: 'light' | 'dar
       <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />
     </Example>
     <Example kind="card" label="Card" description="La freccia indica una scheda di esempio.">
-      <NavigationLink scia="plain" data-card="" href="#aurora" icon={ArrowUpRight}>Aurora</NavigationLink>
+      <NavigationLink scia="plain" data-card="" href="#aurora" icon={ArrowRight}>Aurora</NavigationLink>
     </Example>
     <Example kind="link" label="Link" description="La catena segnala un collegamento.">
       <NavigationLink href="#ricetta" scia="underlined">Vedi ricetta</NavigationLink>

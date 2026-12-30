@@ -169,7 +169,7 @@ function Overview() {
         {topics.map(({ id, title }) => (
           <NavigationLink href={link(id)} key={id} {...prepare(id)}>
             <Cover id={id} />
-            <span>{title}<ArrowUpRight /></span>
+            <span>{title}<ArrowRight aria-hidden="true" /></span>
           </NavigationLink>
         ))}
       </div>
@@ -290,7 +290,7 @@ function Components() {
   )
 }
 
-function SiteSwitcher() {
+function SiteSwitcher({ surface }: { surface: 'light' | 'dark' }) {
   const menu = useRef<HTMLDivElement>(null)
   return (
     <div className="switcher floating-toggle" onBlur={event => {
@@ -299,14 +299,14 @@ function SiteSwitcher() {
       }
     }}>
       <button className="floating-trigger" type="button" popoverTarget="destinations">Studio <ChevronDown className="floating-chevron" aria-hidden="true" /></button>
-      <div className="floating-menu" id="destinations" data-surface="light" popover="auto" ref={menu} onClick={event => {
+      <div className="floating-menu" id="destinations" data-surface={surface} popover="auto" ref={menu} onClick={event => {
         if (event.target instanceof Element && event.target.closest('a[href]')) menu.current?.hidePopover()
       }}>
-        <Brace nativeFocus label="Destinazioni">
+        <Brace nativeFocus label="Destinazioni" surface={surface}>
           <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>
             Studio <Check aria-hidden="true" />
           </NavigationLink>
-          <NavigationLink href="https://loruni.it/" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
+          <NavigationLink href="https://loruni.it/" target="_blank" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
         </Brace>
       </div>
     </div>
@@ -379,7 +379,7 @@ export function Studio() {
             <a className="identity" href="#panoramica" {...prepare('panoramica')}>
               <Brand variant="wordmark" tone={theme.surface === 'dark' ? 'paper' : 'ink'} />
             </a>
-            <SiteSwitcher />
+            <SiteSwitcher surface={theme.surface} />
           </>}
           navigation={<SectionNav section={section} sections={sections} label="Design System" prepare={prepare} />}
           actions={<>
