@@ -33,8 +33,8 @@ async function check(route, theme, width, height) {
   async function checked(name) {
     const option = row(name)
     assert.equal(await option.getAttribute('aria-selected'), 'true')
-    await assertSelected(option, theme)
-    await painted(option, choice, name)
+    const multipleFill = await assertSelected(option, theme)
+    await painted(option, multipleFill ?? choice, name)
   }
   async function aligned(name) {
     assert.ok(await band.isVisible(), 'fondo visibile su ' + name)

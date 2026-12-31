@@ -10,10 +10,10 @@ import { Esempio as Validazione } from './multiselect/Validazione'
 import validazione from './multiselect/Validazione.tsx?raw'
 
 export const multiSelectGuide: ComponentGuide = {
-  description: 'Usa MultiSelect per cercare e scegliere più voci. Il contatore indica quante ne hai selezionate.',
+  description: 'Cerca e scegli più voci. A campo chiuso leggi i primi nomi e il totale. Apri Selezionate per ritrovare tutte le scelte.',
   examples: [
     { id: 'dimensioni', title: 'Dimensioni',
-      description: 'Compact, Default, Touch e Large misurano 32, 40, 48 e 56 px in altezza. Touch è la misura predefinita.',
+      description: 'Compact, Default, Touch e Large misurano 32, 40, 48 e 56 px in altezza. In Ghiaccio togli Cubetti e osserva come si separano le altre due scelte.',
       ...fieldExample(Dimensioni, dimensioni) },
     { id: 'disabled', title: 'Campi disabilitati',
       description: 'Il contatore conserva il numero di scelte. Non puoi aprire il menu o cancellare le voci.',

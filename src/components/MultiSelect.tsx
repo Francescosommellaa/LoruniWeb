@@ -80,6 +80,10 @@ export function MultiSelect({
   const [saved, setSaved] = useState(new Map<string, ComboboxOption>())
   const choices = useMemo(() => [...selected].map(key =>
     index.get(key) ?? saved.get(key) ?? { value: key, label: key }), [selected, index, saved])
+  // Keep the search input empty and editable even immediately after Escape.
+  const preview = !open && !text && count
+    ? choices.slice(0, 3).map(item => item.label).join(', ') + (count > 3 ? '…' : '')
+    : ''
   if (saved.size !== count || choices.some(item => saved.get(item.value) !== item)) {
     setSaved(new Map(choices.map(item => [item.value, item])))
   }
@@ -241,12 +245,12 @@ export function MultiSelect({
       {showSummary && <span className="multiselect-summary">
         {text.trim() ? 'Risultati selezionati' : 'Tutte selezionate'}
       </span>}
-      {canAdd && <Button size="small" variant="outline"
+      {canAdd && <Button size="small" variant="ghost" aria-label={'Seleziona risultati (' + available.length + ')'}
         onClick={() => commit([...keys, ...additions.map(item => item.value)])}>
-        {'Seleziona risultati (' + available.length + ')'}
+        Seleziona risultati
       </Button>}
-      {canClear && <Button size="small" variant="outline"
-        onClick={() => commit([])}>{'Deseleziona tutte (' + count + ')'}</Button>}
+      {canClear && <Button size="small" variant="ghost" aria-label={'Deseleziona tutte (' + count + ')'}
+        onClick={() => commit([])}>Deseleziona tutte</Button>}
     </div>}
   </div>
 
@@ -259,15 +263,18 @@ export function MultiSelect({
       <div className="text-input loruni-select" data-full={fullWidth || undefined}
         data-control-height={size}>
         <input {...native} {...inputEvents} id={control.id} ref={input} form={form} type="text" autoComplete="off"
-          value={text} placeholder={placeholder} disabled={disabled} role="combobox"
+          value={text} placeholder={preview ? undefined : placeholder} disabled={disabled} role="combobox"
           aria-autocomplete={autoComplete ? 'both' : 'list'} aria-controls={listId}
           aria-expanded={open} aria-haspopup="listbox" aria-activedescendant={activeId}
           aria-required={required} aria-invalid={control['aria-invalid']} aria-busy={busy || undefined}
           aria-describedby={[control['aria-describedby'], listId + '-info'].filter(Boolean).join(' ')} />
+        {preview && <span className="text-input-line multiselect-values" data-label={preview} aria-hidden="true" />}
         {completion}
         <SelectIcon icon={icon} busy={busy} editable />
         <div className="text-input-end">
-          {count > 0 && <span className="multiselect-count" aria-hidden="true">{count}</span>}
+          {count > 0 && <span className="multiselect-total" data-single-digit={count < 10 || undefined} aria-hidden="true">
+            <span className="multiselect-count">{count}</span>{count === 1 ? ' scelta' : ' scelte'}
+          </span>}
           {!inline && <ActionButton action="chevron" direction="down" embedded aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
             aria-controls={listId} expanded={open} disabled={disabled} onExpandedChange={expanded => {
               focus()
@@ -290,7 +297,7 @@ export function MultiSelect({
         {panel}
       </div>}
       <span className="select-info" role="status" aria-atomic="true" id={listId + '-info'}>
-        {['Selezioni ' + count + '.', (open || busy) && (message || suggestion || (items.length + ' risultati.')), open && note]
+        {['Selezioni ' + count + '.', preview, (open || busy) && (message || suggestion || (items.length + ' risultati.')), open && note]
           .filter(Boolean).join(' ')}
       </span>
       <select hidden multiple ref={select} {...{ name, form, disabled: unavailable, required }}
