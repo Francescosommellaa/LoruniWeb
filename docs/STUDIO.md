@@ -388,6 +388,8 @@ Dopo la build esegui `node scripts/check-switch.mjs <percorso-playwright>` a 144
 
 ## Slider
 
+31 dicembre 2026 · #311. In Controlli disabilitati di Slider e RangeSlider confronta traccia e cursori con il fondo di Input disabilitato e il riempimento con Link Disabled. Verifica anche Volume in Regolazioni e la posizione in Video prima della riproduzione. Nei due temi controlla che pressione e trascinamento lascino fermi valori e cursori. Con colori forzati deve vedersi anche la traccia fuori dalla selezione. Dopo la build esegui `pnpm controls:disabled`, `node scripts/check-disabled-embedded.mjs <percorso-playwright>` e le prove indicate in RangeSlider.
+
 Dopo la build esegui anche `node scripts/check-elastic-recovery.mjs <percorso-playwright>`. A 390 px verifica la temperatura al primo fotogramma dopo un reset annullato e uno effettivo, poi interrompi il rimbalzo di Intensità. A 320 px tocca le opzioni Ghiaccio di Radio Button. Ripristinare il movimento subito dopo il gesto non deve avviare una nuova animazione.
 
 In `#componenti/slider` confronta le quattro tracce e i due fondi. Prova pressione, trascinamento con inversione e rilascio. In Intensità confronta il dato corrente con l’ultima conferma anche tenendo una freccia premuta. Temperatura va da −10 a 10 °C a passi di 0,1. Verifica esclude Volume. Ripristina riporta i due valori iniziali. Luce ambiente è continua, senza numero a lato.
