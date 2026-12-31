@@ -5,7 +5,7 @@ import { Toast } from '../../src/components/Toast'
 export function Esempio() {
   const [saved, setSaved] = useState(true)
   return (
-    <Toast duration={8000} trigger={(show, dismiss) => <Button onClick={() => {
+    <Toast trigger={(show, dismiss) => <Button onClick={() => {
       setSaved(!saved)
       if (saved) show()
       else dismiss()

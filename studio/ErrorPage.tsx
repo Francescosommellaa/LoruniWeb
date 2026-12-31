@@ -68,7 +68,7 @@ export const errorGuide: ComponentGuide = {
     },
   ],
   practices: [
-    { label: 'Quando usarlo', text: 'Mantieni il messaggio vicino al contenuto mancante. Per un singolo campo usa Field. Per un avviso temporaneo usa Toast.' },
+    { label: 'Quando usarlo', text: 'Mantieni il messaggio vicino al contenuto mancante. Per un singolo campo usa Field. Per comunicare un esito usa Toast.' },
     { label: 'Messaggio', text: <>Indica cosa è successo e suggerisci un passo concreto. Personalizza <code>label</code> o usa <code>{'label={false}'}</code> se ripete il testo.</> },
     { label: 'Leggibilità', text: <>Scegli <code>size</code> in base al testo vicino. Il messaggio deve restare comprensibile anche senza il colore o il simbolo.</> },
     { label: 'Card', text: <>Usa <code>variant="card"</code> al posto del contenuto mancante. Nomina il problema in <code>title</code> e spiega come proseguire in <code>description</code>. Scegli <code>heading</code> in base alla pagina e aggiungi un Button solo se serve.</> },

@@ -57,12 +57,20 @@ async function check(width, height) {
   const activate = element => touch ? element.tap() : element.press('Enter')
   const focused = element => element.evaluate(el => el === document.activeElement)
   const trigger = i => blocks.nth(i).locator('.example-row button').first()
-  async function show(i) {
+  const cards = toast.locator('.toast-card:not([inert])')
+  const messages = () => cards.locator('.toast-message').allInnerTexts()
+  async function settle() {
+    await toast.evaluate(el => Promise.all(el.getAnimations({ subtree: true })
+      .filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished)))
+  }
+  async function show(i, count = 1) {
     await trigger(i).evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
     await activate(trigger(i))
-    await blocks.nth(i).locator('.loruni-toast:popover-open').waitFor()
+    if (count === 1) await blocks.nth(i).locator('.loruni-toast:popover-open').waitFor()
     assert.equal(await toast.count(), 1)
+    assert.equal(await toast.locator('.toast-message').count(), count, 'una carta per ogni apertura')
     await toast.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+    if (count > 1) await settle()
     assert.ok(await toast.evaluate(el => {
       const r = el.getBoundingClientRect()
       return el.checkVisibility({ opacityProperty: true }) && r.x >= 0 && r.right <= innerWidth &&
@@ -122,19 +130,61 @@ async function check(width, height) {
       await toast.waitFor({ state: 'detached' })
     }
     await show(0)
-    await show(8)
+    const first = await toast.locator('.toast-message').boundingBox()
+    await show(8, 2)
+    const warning = 'Tre ricette importate. Una è già presente.'
+    assert.deepEqual(await messages(), [warning, 'Scelta salvata'])
+    assert.ok((await cards.last().locator('.toast-message').boundingBox()).y < first.y)
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await show(9)
+    await show(9, 3)
     assert.equal(await toast.evaluate(el => el.getAnimations().length), 0)
+    assert.equal(await toast.evaluate(el => el.getAnimations({ subtree: true }).filter(a =>
+      a.effect.target.matches('.toast-card, .toast-slot')).length), 0)
+    const error = 'Salvataggio non riuscito. Riprova.'
+    assert.deepEqual(await messages(), [error, warning, 'Scelta salvata'])
+    assert.ok(await cards.evaluateAll(nodes => nodes.length === 3 && nodes.every((card, index) => {
+      const box = card.getBoundingClientRect()
+      const front = nodes[index - 1]?.getBoundingClientRect()
+      const back = nodes[index + 1]?.getBoundingClientRect()
+      return card.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+        box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight &&
+        (!front || (box.top < front.top && box.bottom > front.top && box.width < front.width)) &&
+        [...card.querySelectorAll('.toast-message, button, .toast-icon')].every(item => {
+          const r = item.getBoundingClientRect()
+          return r.width > 0 && r.height > 0 && (!front || r.bottom <= front.top) &&
+            (!back || r.top >= back.bottom) &&
+            item.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+        })
+    })), 'bordi sovrapposti, testo e comandi scoperti')
+    await activate(cards.nth(1).getByRole('button', { name: 'Chiudi notifica' }))
+    assert.deepEqual(await messages(), [error, 'Scelta salvata'])
+    if (!touch) assert.ok(await focused(trigger(8)))
+    await page.keyboard.press('Escape')
+    assert.deepEqual(await messages(), ['Scelta salvata'])
+    await show(0, 2)
+    assert.deepEqual(await messages(), ['Scelta salvata', 'Scelta salvata'])
+    await page.keyboard.press('Escape')
+    assert.deepEqual(await messages(), ['Scelta salvata'])
     await page.keyboard.press('Escape')
     await toast.waitFor({ state: 'detached' })
     if (width === 1440 && theme === 'light') {
       await show(0)
+      await show(1, 2)
       await toast.hover()
       await page.waitForTimeout(5200)
       assert.ok(await toast.isVisible())
       await page.mouse.move(0, 0)
-      await toast.waitFor({ state: 'detached', timeout: 5600 })
+      await page.waitForTimeout(8300)
+      assert.deepEqual(await messages(), [
+        'Carta aggiornata. I cocktail senza alcol ora sono raccolti in una sezione dedicata.', 'Scelta salvata',
+      ])
+      assert.ok(await cards.first().isVisible() && await cards.last().isVisible())
+      await cards.last().getByRole('button', { name: 'Chiudi notifica' }).focus()
+      await page.keyboard.press('Escape')
+      assert.equal(await cards.count(), 1)
+      assert.ok(await focused(trigger(0)))
+      await page.keyboard.press('Escape')
+      await toast.waitFor({ state: 'detached' })
     }
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     const sources = []

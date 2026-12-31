@@ -25,7 +25,7 @@ Nello Studio il suggerimento segue il nome dell’icona anche quando cambia dura
 
 ## Toast
 
-29 dicembre 2026 · La superficie sale dal margine inferiore con una dissolvenza in 270 ms e torna verso lo stesso bordo in 180 ms. Il CSS governa opacità e trasformazione, anche quando si inverte il gesto. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay. Il tempo di lettura si ferma con puntatore, focus o scheda nascosta. Mantieni i gesti propri di Link, Button e Action Button.
+31 dicembre 2026 · In 270 ms la nuova carta sale dal margine inferiore e appare in dissolvenza. Le precedenti risalgono insieme e si restringono leggermente, lasciando scoperti testo, azione e chiusura. Alla chiusura la carta scelta sfuma verso il margine e le altre ne occupano lo spazio in 180 ms. Il CSS riparte dal fotogramma visibile anche con azioni ravvicinate. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay. Mantieni i gesti propri di Link, Button e Action Button. Nessun limite al tempo di lettura.
 
 ## Error
 
