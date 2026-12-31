@@ -9,10 +9,14 @@ export async function assertMultiple(item, theme, selected) {
     const sign = el.querySelector('.multiselect-sign')
     const style = getComputedStyle(sign)
     const fill = getComputedStyle(el, '::before')
+    // Chrome serializes color-mix in fractional sRGB, even for an opaque fill.
+    const ctx = new OffscreenCanvas(1, 1).getContext('2d')
+    ctx.fillStyle = fill.backgroundColor
+    ctx.fillRect(0, 0, 1, 1)
     return {
       ink: getComputedStyle(el).color, background: getComputedStyle(el).backgroundColor,
       visible: sign.checkVisibility({ opacityProperty: true }) && sign.getBoundingClientRect().width >= 16,
-      stroke: style.stroke, angle: style.rotate, opacity: fill.opacity, fill: fill.backgroundColor,
+      stroke: style.stroke, angle: style.rotate, opacity: fill.opacity, fill: [...ctx.getImageData(0, 0, 1, 1).data],
       hover: el.matches(':hover') && matchMedia('(hover: hover)').matches,
     }
   })
@@ -25,7 +29,7 @@ export async function assertMultiple(item, theme, selected) {
   assert.equal(state.opacity, selected ? '1' : '0')
   const pixel = dark ? (state.hover ? [40, 40, 44] : [47, 47, 50])
     : (state.hover ? [229, 229, 229] : [237, 237, 237])
-  if (selected) assert.equal(state.fill, 'rgb(' + pixel.join(', ') + ')')
+  if (selected) assert.deepEqual(state.fill, [...pixel, 255])
   for (const icon of await item.locator('svg').all()) {
     assert.equal(await icon.evaluate(n => getComputedStyle(n).stroke), state.ink)
   }
