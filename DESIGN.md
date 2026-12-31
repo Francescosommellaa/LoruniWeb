@@ -58,6 +58,8 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 ### Disabled
 
+31 dicembre 2026 · #311. Per [Slider e RangeSlider](#rangeslider-superficie) disabilitati usa il fondo di Input per traccia e cursori e la tinta di Link Disabled per il riempimento. Vale anche per Slider in Video. Le tinte esatte sostituiscono le soglie di contrasto tra tracce e tra riempimento e cursori solo per questi stati. Restano valide le verifiche di testi, valori esterni e Switch.
+
 30 dicembre 2026 · #297. Il titolare estende la palette di Input e Number Input ai campi interamente disabilitati di Select, Textarea, Combobox, MultiSelect, Date Picker e Time Picker. La regola comune sostituisce la limitazione di #273. Confronta ciascun campo direttamente con Input, compresi valore, segnaposto, icone, frecce e contatori. Usa `--disabled-label` (#BDBDBE su chiaro, #454548 su scuro, GrayText in colori forzati) e gli stessi fondi (#F6F6F6 su chiaro e #252529 su scuro). Controlla tinte esatte, fondo meno marcato rispetto alla pagina e distinzione di almeno 3 a 1 dal valore attivo al posto delle soglie di 4,5 e 1,25 a 1 per lo stato interamente disabilitato. Mantieni almeno 4,5 a 1 sul valore attivo. Conserva le regole delle singole opzioni di menu, dei comandi bloccati separatamente, del caricamento e della sola lettura.
 
 30 dicembre 2026 · #290. Il titolare estende a Number Input interamente disabilitato la palette di Input. Valore, segnaposto, unità, divisori e comandi di entrambe le modalità usano `--disabled-label`, compreso GrayText nei colori forzati. Per il campo e i due pulsanti esterni del Contatore usa gli stessi fondi attenuati di Input. I comandi interni restano trasparenti. Per il campo interamente disabilitato le tinte esatte, il fondo meno marcato rispetto alla pagina e la distinzione di almeno 3 a 1 dal valore attivo sostituiscono le soglie di 4,5 e 1,25 a 1.
@@ -81,7 +83,7 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 - Azioni trasparenti · Usa [Link Disabled](#link) su testo, icone, eventuale linea e bordo Outline. Mantieni almeno 3 a 1 fra testo disponibile e disabilitato. Verifica la trasparenza e l’assenza del bordo su Ghost.
 - Azioni piene · Primary usa Vermilion 100 sul fondo e una miscela sRGB di Earth 200 al 40% e Neutral 400 al 60% per testo e icone. Secondary usa Neutral 400 sul fondo e Neutral 500 al 75% con Neutral 600 al 25% per testo e icone. Mantieni almeno 1,25 a 1 tra i riempimenti disponibili e attenuati.
 
-Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Per i contenuti interni dei campi e i segni, salvo i campi e gli stati esplicitamente elencati sopra, mantieni almeno 4,5 a 1 sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch e slider valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
+Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Per i contenuti interni dei campi e i segni, salvo i campi e gli stati esplicitamente elencati sopra, mantieni almeno 4,5 a 1 sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
 
 ## Materiali
 
@@ -669,7 +671,7 @@ Usa `value` con `onValueChange` oppure `defaultValue`. `onValueCommit` conferma 
 
 `value`, `defaultValue`, `onValueChange` e `onValueCommit` usano una coppia di numeri. Il modulo contiene due valori con lo stesso `name`, leggibili con `FormData.getAll`. Ogni estremo ha nome accessibile, limiti aggiornati, descrizione e valore formattato. Il primo usa `id`, il secondo aggiunge `-max`.
 
-Per **entrambi gli slider** in Disabled conserva la palette condivisa del 28 dicembre (neutri 400 e 800 sul chiaro, coppia inversa sullo scuro). La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, applica a etichetta e valore esterno la [regola generale Disabled](#disabled). Niente ombre o risposta alla pressione. Confronta nelle prove isolate a parità di posizione su entrambi i fondi.
+31 dicembre 2026 · #311. Il titolare approva la variante A per **entrambi gli slider** disabilitati. Traccia e cursori riprendono il fondo di Input disabilitato (#F6F6F6 su chiaro, #252529 su scuro). Per il tratto selezionato, l’etichetta, la scala e il valore esterno usa `--disabled-label` (#BDBDBE su chiaro, #454548 su scuro). In colori forzati usa Canvas per traccia e cursori, GrayText per il profilo completo della traccia, il riempimento e i testi. Conserva geometria e posizione senza ombre o risposta al gesto. Confronta le tinte esatte nei due temi secondo la [regola Disabled](#disabled).
 
 ## File Upload
 

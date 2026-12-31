@@ -27,6 +27,7 @@ async function check(width, height, theme, script) {
     if (JSON.stringify(actual) !== JSON.stringify(wanted)) failures.push([width, theme, label, actual, wanted])
   }
   const muted = disabledInk(theme)
+  const rail = theme === 'dark' ? [37, 37, 41] : [246, 246, 246]
   await page.goto(origin + '#componenti/video')
   await setTheme(page, theme)
   const controls = page.locator('.video-controls')
@@ -34,7 +35,9 @@ async function check(width, height, theme, script) {
   assert.equal(await controls.count(), 2)
   for (const row of await controls.all()) {
     assert.ok(await row.getByRole('slider').isDisabled())
-    expect((await paint(row.locator('.slider-track'))).fill, theme === 'dark' ? [87, 87, 90] : [189, 189, 190], 'traccia')
+    expect((await paint(row.locator('.slider-track'))).fill, rail, 'traccia')
+    expect((await paint(row.locator('.slider-thumb'))).fill, rail, 'cursore')
+    expect((await paint(row.locator('.slider-fill'))).fill, muted, 'riempimento')
     expect((await paint(row.locator('.video-time'))).ink, muted, 'tempo')
   }
   await page.emulateMedia({ forcedColors: 'active' })
