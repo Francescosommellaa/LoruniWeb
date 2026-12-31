@@ -202,6 +202,23 @@ async function check(route, theme, width, height) {
       await aligned('Spritz')
       await checked('Americano')
       await p.mouse.move(1, 1)
+      const start = await row('Spritz').boundingBox()
+      const end = await row('Americano').boundingBox()
+      const returning = await band.evaluate(n => {
+        const slide = n.getAnimations().find(a => a.transitionProperty === 'transform')
+        if (!slide) return null
+        slide.pause()
+        const y = [0, 200].map(t => {
+          slide.currentTime = t
+          return n.getBoundingClientRect().y
+        })
+        slide.play()
+        return { duration: slide.effect.getTiming().duration, y }
+      })
+      assert.equal(returning?.duration, 400)
+      assert.ok(Math.abs(returning.y[0] - start.y) < 1)
+      assert.ok(Math.abs(returning.y[1] - (start.y + end.y) / 2) < 1)
+      await settle()
       assert.ok(!await band.isVisible())
       await checked('Americano')
     }
