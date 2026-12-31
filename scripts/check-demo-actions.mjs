@@ -64,10 +64,9 @@ try {
         await Promise.all(document.querySelector('main article').getAnimations().map(a => a.finished))
       })
       if (route === '#componenti/banner') {
-        const choose = el => touch ? el.tap() : el.click()
-        await choose(page.getByRole('combobox', { name: 'Azione' }))
-        await choose(page.getByRole('option', { name: 'NavigationLink', exact: true }))
-        const program = page.locator('.banner-preview').getByRole('link', { name: 'Vedi programma', exact: true })
+        const demo = page.locator('[aria-labelledby="componenti/banner/collegamento"]')
+        assert.equal(await page.locator('article [role=combobox]').count(), 0)
+        const program = demo.getByRole('link', { name: 'Vedi programma', exact: true })
         assert.ok(await program.isVisible())
         assert.equal(await program.getAttribute('href'), '#programma')
       }

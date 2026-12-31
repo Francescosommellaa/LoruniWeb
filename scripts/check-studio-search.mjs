@@ -22,7 +22,8 @@ const sections = {
   slider: [sizes, ...sliders],
   'range-slider': [sizes, ['estremi', 'Estremi coincidenti'], ...sliders],
   'file-upload': [['superficie', 'Superficie'], ['deposito', 'Deposito'], ['raccolta', 'Raccolta'], disabled, validation],
-  banner: [['dimensioni', 'Dimensioni e azioni'], ['disabled', 'Azioni disabilitate']],
+  banner: [sizes, ['icona', 'Con icona'], ['azione', 'Con azione'], ['collegamento', 'Con collegamento'],
+    ['chiusura', 'Con chiusura'], ['disabled', 'Disabilitato']],
   brace: [['scorrimento', 'Scorrimento verticale']],
   'icon-circle': [sizes, ['colori', 'Colori'], ['evidenza', 'Fondo pieno'],
     ['stato', 'Cambio di stato'], ['giudizio', 'Giudizio in Feedback']],
@@ -38,7 +39,7 @@ function checkSections(results) {
     assert.deepEqual(results.filter(([hash]) => hash.startsWith(page + '/')), expected, page)
     total += expected.length
   }
-  assert.equal(total, 78)
+  assert.equal(total, 82)
 }
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -82,10 +83,12 @@ try {
       }
       assert.notEqual(rest, ink)
       await integrated()
-      assert.equal(await links.count(), 389)
+      assert.equal(await links.count(), 393)
       assert.equal(await panel.locator('a[href="#componenti/split-button/disabled"]').innerText(), 'Disabilitato')
       const results = await links.evaluateAll(nodes => nodes.map(a => [a.hash, a.innerText]))
       checkSections(results)
+      assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/banner/chiusura')),
+        assert.AssertionError)
       assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/icon-circle/giudizio')),
         assert.AssertionError)
       assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/select/disabled')),

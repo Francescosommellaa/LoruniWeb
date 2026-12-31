@@ -112,13 +112,14 @@ export async function inspectInteractions(article, route, theme, {
   const trigger = 'button:is([aria-haspopup],[popovertarget],.loruni-select .action-chevron[aria-controls])' +
     ':enabled:not([aria-disabled=true])'
   async function open(button) {
-    const before = all(document, popup)
-    const target = document.getElementById(button.getAttribute('aria-controls'))
+    const doc = button.ownerDocument
+    const before = all(doc, popup)
+    const target = doc.getElementById(button.getAttribute('aria-controls'))
     if (target?.matches(':popover-open')) return target
     button.scrollIntoView({ block: 'center', behavior: 'instant' })
     const label = name(button)
     await click(button)
-    const panel = await until(() => all(document, popup).find(el => !before.includes(el) && !el.inert), label)
+    const panel = await until(() => all(doc, popup).find(el => !before.includes(el) && !el.inert), label)
     result.opened++
     return panel
   }
@@ -280,20 +281,42 @@ export async function inspectInteractions(article, route, theme, {
       }
     }
     if (page === 'banner') {
-      const area = article.querySelector('.banner-preview')
-      const toggle = box('Disabled')
-      const select = all(article, '.banner-fields .select-trigger').at(-1)
-      for (const [kind, selector] of [['Button', 'button'], ['NavigationLink', 'a']]) {
-        if (kind === 'NavigationLink') await choose(select, kind)
-        await click(toggle)
-        await locked(area, area.querySelector('.banner-actions ' + selector), kind)
-        await click(toggle)
-        ensure(area.querySelector('.banner-actions ' + selector).matches('button:enabled,a[href]'), 'Ripristino · ' + kind)
+      const disabled = article.querySelector('[aria-labelledby="componenti/banner/disabled"]')
+      for (const tag of ['button', 'a']) {
+        const command = disabled.querySelector('.banner-actions ' + tag)
+        const note = command.closest('.loruni-banner')
+        ensure(note.ariaDisabled === 'true', 'Banner interamente bloccato')
+        await locked(note, command, 'Banner · ' + tag)
       }
-      await choose(select, 'Nessuna')
-      await locked(toggle.closest('.loruni-field'), toggle, 'Nessuna azione')
-      await choose(select, 'Button')
-      ensure(!toggle.disabled, 'Banner non riattivato')
+      const frame = document.createElement('iframe')
+      frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0'
+      frame.src = '/disabled-reference/' + theme + '#banner'
+      document.body.append(frame)
+      try {
+        const area = await until(() => frame.contentDocument?.querySelector('.banner-preview'), 'Banner isolato')
+        const reference = area.ownerDocument
+        ensure(reference.documentElement.dataset.surface === theme &&
+          frame.contentWindow.matchMedia('(forced-colors: active)').matches === forced, 'Ambiente Banner')
+        const toggle = all(reference, 'label').find(el => name(el) === 'Disabled').control
+        const menus = all(reference, '.select-trigger')
+        ensure(menus.length === 2 && menus.every(el => el.matches('button[role=combobox][aria-haspopup=listbox]') &&
+          el.popoverTargetElement === reference.getElementById(el.getAttribute('aria-controls')) &&
+          el.popoverTargetElement.matches('[role=listbox]')), 'Select Banner senza lista associata')
+        await explore(reference)
+        const select = menus[1]
+        for (const [kind, selector] of [['Button', 'button'], ['NavigationLink', 'a']]) {
+          if (kind === 'NavigationLink') await choose(select, kind)
+          await click(toggle)
+          await locked(area, area.querySelector('.banner-actions ' + selector), kind)
+          ensure(area.querySelector('.action-close:enabled'), 'Chiusura indipendente · ' + kind)
+          await click(toggle)
+          ensure(area.querySelector('.banner-actions ' + selector).matches('button:enabled,a[href]'), 'Ripristino · ' + kind)
+        }
+        await choose(select, 'Nessuna')
+        await locked(toggle.closest('.loruni-field'), toggle, 'Nessuna azione')
+        await choose(select, 'Button')
+        ensure(!toggle.disabled, 'Banner non riattivato')
+      } finally { frame.remove() }
     }
   }
 
@@ -429,6 +452,7 @@ export async function inspectInteractions(article, route, theme, {
 
   // These are coverage requirements, not a list of the routes to visit.
   const required = {
+    banner: ['Button', 'NavigationLink', 'Nessuna azione', 'Banner · button', 'Banner · a'],
     select: ['Responsabile'], combobox: ['Negroni'], multiselect: ['Negroni', 'Coppa'],
     'date-picker': ['2024-02-14', '2024-04', '2025'], 'time-picker': ['12', '00:1', '00:44'],
     'destructive-action-modal': ['Conferma Luna', 'Conferma Alba', 'Conferma Tramonto', 'Annulla durante l’attesa'],

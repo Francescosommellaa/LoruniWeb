@@ -15,7 +15,7 @@ async function inspect() {
   const child = parent + ',input,select,textarea,details,label,iframe,[controls],[tabindex],[contenteditable],[role=switch],[role=checkbox],[role=menuitem]'
   const disabled = 'a:is(.loruni-link,.navigation-link)[role=link][aria-disabled=true]' +
     ':not([href],[disabled],[tabindex],[accesskey],[autofocus],[contenteditable],[draggable],[target],[rel],[ping],[download],[aria-current],[data-sample],[data-wave])'
-  const selectPage = ['#componenti/banner', '#componenti/breadcrumbs'].includes(location.hash)
+  const selectPage = location.hash === '#componenti/breadcrumbs'
   const selectTrigger = 'button.select-trigger[role=combobox][aria-haspopup=listbox][aria-controls]'
   const invalid = [
     ':is(' + parent + ') :is(' + child + ')', 'button[href]', selectPage ? 'button[role]:not(' + selectTrigger + ')' : 'button[role]',
@@ -148,14 +148,9 @@ async function inspect() {
       for (const [slug, n] of [['link', 2], ['navigation-link', 3], ['banner', 2]]) {
         if (location.hash !== '#componenti/' + slug) continue
         if (slug === 'banner') {
-          // The available link belongs to the interactive preview above Disabled.
-          document.querySelectorAll('.banner-fields .select-trigger')[1].click()
-          await new Promise(resolve => setTimeout(resolve, 0))
-          const action = [...document.querySelectorAll('.banner-fields [role=option]')]
-            .find(option => option.textContent.trim() === 'NavigationLink')
-          require(action, 'Azione NavigationLink assente')
-          action.click()
-          await new Promise(resolve => setTimeout(resolve, 0))
+          count('.banner-guide ' + closedCode, 6)
+          count('.banner-guide :is(input, select, textarea, .select-trigger, .banner-fields, .banner-lab)', 0)
+          count('[aria-labelledby="componenti/banner/dimensioni"] .banner-face', 3)
         }
         const surfaces = document.documentElement.dataset.surface === 'dark' ? ['dark', 'light'] : ['light', 'dark']
         for (const surface of surfaces) {
@@ -168,7 +163,7 @@ async function inspect() {
           if (slug === 'banner') {
             const stroke = ' .scia[data-underlined]'
             count('.banner-actions a.navigation-link' + stroke, n)
-            count('.banner-preview .banner-actions a.navigation-link[href="#programma"]' + stroke, 1)
+            count('[aria-labelledby="componenti/banner/collegamento"] .banner-actions a.navigation-link[href="#programma"]' + stroke, 1)
             const example = '.disabled-pair[data-surface=' + surface + ']'
             count(example + ' [data-example=available]', 0)
             count(example + ' .banner-actions a.navigation-link[aria-disabled=true]:not([href])' + stroke, 1)
