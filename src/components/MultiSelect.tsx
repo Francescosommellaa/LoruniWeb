@@ -45,7 +45,7 @@ function uniquePage(options: ComboboxOptions) {
 }
 
 export function MultiSelect({
-  id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
+  id, label, surface, disabled: unavailable, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = empty, onValueChange, inputValue, onInputValueChange, filter, options,
   autoComplete = true, placeholder = 'Cerca', size = 'touch', icon, fullWidth = true, clearable, loading,
   emptyMessage = 'Nessuna opzione disponibile.', noResultsMessage = 'Nessun risultato.',
@@ -64,10 +64,12 @@ export function MultiSelect({
   const [review, setReview] = useState(false)
   const [checked, setChecked] = useState(false)
   const inline = !!renderInline
+  const disabled = unavailable || loading
+  if (loading && expanded) setExpanded(false)
   const open = !disabled && (controlledOpen ?? (inline || expanded))
   const text = inputValue ?? draft
   const onlySelected = showSelectedFilter && review
-  const busy = !onlySelected && loading
+  const busy = loading
   const { page, index } = useMemo(() => uniquePage(options), [options])
   const selected = useMemo(() => new Set((value ?? local).filter(Boolean)), [value, local])
   const count = selected.size
@@ -280,10 +282,10 @@ export function MultiSelect({
         {panel}
       </div>}
       <span className="select-info" role="status" aria-atomic="true" id={listId + '-info'}>
-        {['Selezioni ' + count + '.', open && (message || suggestion || (items.length + ' risultati.')), open && note]
+        {['Selezioni ' + count + '.', (open || busy) && (message || suggestion || (items.length + ' risultati.')), open && note]
           .filter(Boolean).join(' ')}
       </span>
-      <select hidden multiple ref={select} {...{ name, form, disabled, required }}
+      <select hidden multiple ref={select} {...{ name, form, disabled: unavailable, required }}
         value={keys} onChange={() => {}} onInvalid={event => {
           event.preventDefault()
           setChecked(true)
