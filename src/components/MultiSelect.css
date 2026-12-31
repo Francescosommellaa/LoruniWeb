@@ -4,17 +4,46 @@
   position: relative;
   min-width: 0;
 }
-.multiselect .text-input:has(.multiselect-count) { --end: calc(5ch + var(--gap)); }
-.multiselect-count {
-  font: var(--font-ui-label-m);
+.multiselect.floating-toggle { --menu-width: calc(8 * var(--dimensions-control-height-default)); }
+.multiselect .text-input:has(.multiselect-count) { --end: calc(8ch + var(--gap)); }
+.multiselect .text-input:has(.multiselect-total[data-single-digit]) { --end: calc(6ch + var(--gap)); }
+.text-input-end > .multiselect-total {
+  margin-inline-end: var(--dimensions-spacing-4);
+  font: var(--font-ui-label-s);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--field-fixed);
+  pointer-events: auto;
+  cursor: not-allowed;
+  user-select: none;
+}
+.multiselect-values {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  border: var(--field-border) solid transparent;
+  pointer-events: none;
+  color: var(--field-ink);
+}
+.multiselect-values::before {
+  content: attr(data-label);
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.multiselect [data-control-height="compact"] .multiselect-values::before { font: var(--font-ui-body-s); }
+.multiselect input:disabled ~ .multiselect-values { color: var(--field-muted); }
+.multiselect input:has(~ .multiselect-values) { caret-color: transparent; }
+@media (forced-colors: active) {
+  .text-input-end > .multiselect-total, .multiselect input:disabled ~ .multiselect-values { color: GrayText; }
 }
 .multiselect-menu {
   overflow: hidden;
 }
 /* Size for both actions even when only one is available. The popover
    positioner still bounds this by the field and the visual viewport. */
-.multiselect-menu[data-bulk] { width: calc(8 * var(--dimensions-control-height-default)); }
+.multiselect-menu[data-bulk] { width: var(--menu-width); }
 .multiselect-panel {
   display: flex;
   max-height: calc(min(var(--available, 100dvh), var(--menu-limit)) - 2 * var(--gap));
@@ -23,9 +52,11 @@
 }
 .multiselect-panel > .floating-caption { contain: inline-size; text-wrap: pretty; }
 .multiselect-menu .brace-window { position: relative; overscroll-behavior: contain; }
-.multiselect-panel [role="option"] + [role="option"] {
+.multiselect-panel [role="option"] {
   --separation: var(--dimensions-spacing-4);
   position: relative;
+}
+.multiselect-panel [role="option"] + [role="option"] {
   margin-block-start: var(--separation);
 }
 /* Keep the pointer over an option as it crosses the visual gap, so
@@ -34,6 +65,89 @@
   content: "";
   position: absolute;
   inset: calc(-1 * var(--separation)) 0 100%;
+  background: linear-gradient(var(--brace-neutral) 0 0) center / calc(100% - 2 * var(--inset)) var(--dimensions-border-default) no-repeat;
+  opacity: 0;
+}
+.multiselect-panel :is(.multiselect-sign, .multiselect-lock) {
+  flex: none;
+  width: var(--dimensions-icon-s);
+  height: var(--dimensions-icon-s);
+  rotate: 0deg;
+}
+.multiselect-panel [aria-selected="true"] .multiselect-sign { rotate: 45deg; }
+.multiselect-panel [aria-selected="true"][aria-disabled]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--menu-paper);
+}
+@media (forced-colors: none) {
+  .multiselect-panel {
+    --multi-fill: var(--colori-base-neutral-200);
+    --multi-over: var(--colori-base-neutral-300);
+  }
+  [data-surface="dark"] .multiselect-panel {
+    --multi-fill: color-mix(in srgb, var(--menu-ink) 8%, var(--menu-paper));
+    --multi-over: color-mix(in srgb, var(--menu-ink) 5%, var(--menu-paper));
+  }
+  .multiselect-panel [role="option"][aria-selected="true"] {
+    background: transparent;
+    color: var(--menu-ink);
+    /* A tap can leave :active behind. Only the continuous fill owns the paint. */
+    --option-pressed: transparent;
+  }
+  @media (hover: none) {
+    .multiselect-panel [role="option"] { --option-pressed: transparent; }
+  }
+  .multiselect-panel [role="option"][aria-selected="true"][aria-disabled] {
+    color: var(--disabled-option-ink);
+  }
+  /* The two neighbouring fills meet halfway across the gap. Only the
+     painted edge moves, leaving the row and its pointer target in place. */
+  .multiselect-panel [role="option"]:not([aria-disabled])::before {
+    --half: calc(var(--separation) / 2);
+    --top: var(--half);
+    --bottom: var(--half);
+    --start-radius: var(--dimensions-radius-m);
+    --end-radius: var(--dimensions-radius-m);
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--half)) 0;
+    background: var(--multi-fill);
+    clip-path: inset(var(--top) 0 var(--bottom) 0 round var(--start-radius) var(--start-radius) var(--end-radius) var(--end-radius));
+    opacity: 0;
+    translate: var(--gap) 0;
+  }
+  .multiselect-panel [role="option"][aria-selected="true"]:not([aria-disabled])::before {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .multiselect-panel [aria-selected="true"]:not([aria-disabled]):has(+ [aria-selected="true"]:not([aria-disabled]))::before {
+    --bottom: 0px;
+    --end-radius: 0px;
+  }
+  .multiselect-panel [aria-selected="true"]:not([aria-disabled]) + [aria-selected="true"]:not([aria-disabled])::before {
+    --top: 0px;
+    --start-radius: 0px;
+  }
+  .multiselect-panel [aria-selected="true"]:not([aria-disabled]) + [aria-selected="true"]:not([aria-disabled])::after {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .multiselect-panel:has(.select-highlight:not([hidden])) [role="option"][aria-selected="true"]:not([aria-disabled]):hover::before {
+      background: var(--multi-over);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .multiselect-panel .multiselect-sign { transition: rotate 210ms ease-in-out; }
+    .multiselect-panel [role="option"]:not([aria-disabled])::before {
+      transition: opacity 210ms ease-in-out, translate 210ms ease-in-out, clip-path 210ms ease-in-out,
+        background-color 145ms ease-in-out;
+    }
+    .multiselect-panel [role="option"]::after { transition: opacity 210ms ease-in-out; }
+  }
 }
 .multiselect-tools {
   display: flex;
@@ -50,7 +164,9 @@
   border-block-start: var(--dimensions-border-default) solid var(--brace-neutral);
   padding-block-start: var(--gap);
 }
-.multiselect-actions button[data-size] { padding-inline: var(--gap); }
+.multiselect-actions button[data-size] { padding-inline: var(--inset); }
+.multiselect-actions button:first-child { justify-items: start; }
+.multiselect-actions button:last-child:not(:only-child) { justify-items: end; }
 .multiselect-summary {
   align-self: center;
   padding-inline-start: var(--inset);
