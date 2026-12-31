@@ -32,6 +32,7 @@
   border-color: var(--field-status, var(--field-hover));
   text-align: center;
 }
+[data-upload="deposito"] .upload-trigger:disabled { border-color: currentColor; }
 [data-upload="deposito"] .upload-trigger:enabled:not([aria-disabled]):hover {
   border-color: var(--field-status, var(--field-ink));
 }
@@ -89,7 +90,7 @@
   gap: var(--dimensions-spacing-2);
   color: var(--field-secondary);
 }
-.upload-info strong { color: var(--field-ink); font: var(--font-ui-label-m); }
+.upload-info > strong { color: var(--field-ink); font: var(--font-ui-label-m); }
 /* Shaker is the only visible indicator. Keep the native indeterminate progress accessible. */
 .upload-stage progress {
   position: absolute;
@@ -105,7 +106,10 @@
 }
 .upload-stage svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
 [data-stage="Approvato"] .upload-stage { color: var(--field-success); }
-:is([data-stage="Errore"],[data-stage="Rifiutato"]) .upload-stage { color: var(--field-error); }
+/* A blocked picker does not disable the file that can still be removed. */
+.upload-control:has(.upload-trigger:disabled) + .upload-results li:has(button:enabled) .upload-info {
+  color: color-mix(in srgb, var(--field-ink) 72%, var(--field-fill));
+}
 [data-upload="raccolta"] ul {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   max-height: 32rem;
