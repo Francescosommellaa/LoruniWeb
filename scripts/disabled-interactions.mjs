@@ -51,10 +51,13 @@ export async function inspectInteractions(article, route, theme, {
       ensure(!el.matches('[data-current],:focus') && (el.matches(':disabled') || el.tabIndex < 0) && style.cursor.endsWith('not-allowed'),
         'Voce attiva · ' + label)
       const selected = el.matches('[role=option][aria-selected=true]')
-      const multiple = selected && el.closest('[aria-multiselectable=true]')
+      const multiple = el.closest('[aria-multiselectable=true]')
       if (multiple) {
-        const lock = el.querySelector('svg.multiselect-lock')
-        ensure(lock && visible(lock) && !el.querySelector('.multiselect-sign'), 'Scelta bloccata senza lucchetto · ' + label)
+        const sign = el.querySelector('svg.multiselect-sign')
+        ensure(sign && visible(sign) && sign.getBoundingClientRect().width >= 16 && !el.querySelector('.multiselect-lock'),
+          'Segno della voce bloccata · ' + label)
+        ensure(css(sign).rotate === (selected ? '45deg' : '0deg') && css(sign).stroke === style.color &&
+          !sign.getAnimations().length, 'Segno inattivo o tinta · ' + label)
         ensure(getComputedStyle(el, '::before').backgroundColor === css(panel).backgroundColor, 'Fondo del blocco · ' + label)
       }
       const background = selected && !multiple && !forced

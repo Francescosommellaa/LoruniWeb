@@ -380,8 +380,16 @@ async function check(width, height) {
         console.log(width, option, surface, before.ink.join('/'), ratio(before.ink, before.fill).toFixed(2),
           ratio(before.ink, normalRow.ink).toFixed(2))
         assert.equal(await blocked.innerText(), option)
-        assert.equal(await blocked.locator('svg').count(), 1)
-        assert.deepEqual((await paint(blocked.locator('svg'))).ink, before.ink)
+        if (route === 'multiselect') {
+          const sign = blocked.locator('svg.multiselect-sign')
+          assert.equal(await blocked.locator('svg').count(), 2)
+          assert.deepEqual((await paint(blocked.locator('svg.lucide-martini'))).ink, before.ink)
+          assert.deepEqual((await paint(sign)).ink, before.ink)
+          assert.equal(await sign.evaluate(el => getComputedStyle(el).rotate), '0deg')
+        } else {
+          assert.equal(await blocked.locator('svg').count(), 1)
+          assert.deepEqual((await paint(blocked.locator('svg'))).ink, before.ink)
+        }
         assert.equal((await blocked.boundingBox()).height, 48)
         if (!touch) {
           await blocked.hover()
