@@ -11,9 +11,9 @@ const server = await preview({
 })
 const url = 'http://127.0.0.1:4397/#componenti/banner'
 
-async function check(width, height) {
+async function check(width, height, theme) {
   const touch = width < 700
-  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, colorScheme: theme })
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
@@ -52,7 +52,22 @@ async function check(width, height) {
   await settle()
   await checkFit()
   assert.equal(await page.locator('.loruni-banner :is(a,button) :is(a,button)').count(), 0)
-  assert.ok(await face.evaluate(el => getComputedStyle(el).backgroundImage.includes('linear-gradient')))
+  const checkTheme = async expected => {
+    const dark = expected === 'dark'
+    const paper = [250, 250, 250]
+    const ink = [29, 29, 33]
+    const panels = await page.locator('.banner-face').all()
+    assert.equal(panels.length, 3)
+    for (const panel of panels) {
+      assert.deepEqual(await paint(panel), dark ? { fill: ink, ink: paper } : { fill: paper, ink }, expected)
+      const image = await panel.evaluate(el => getComputedStyle(el).backgroundImage)
+      if (dark) assert.ok(image.includes('linear-gradient'))
+      else assert.equal(image, 'none')
+    }
+    const disabled = page.locator('.banner-actions a[aria-disabled=true]')
+    assertDisabledAction(await paint(disabled), 'ghost', expected)
+  }
+  await checkTheme(theme)
   assert.ok(await action.isVisible() && await close.isVisible())
   const icon = () => face.locator('.banner-icon').evaluate(el => el.outerHTML)
   const first = await icon()
@@ -143,6 +158,15 @@ async function check(width, height) {
   }
   await page.getByLabel('Titolo', { exact: true }).fill('X'.repeat(80))
   await page.getByLabel('Descrizione', { exact: true }).fill('')
+  for (const next of [theme === 'light' ? 'dark' : 'light', theme]) {
+    const name = next === 'light' ? 'Chiaro' : 'Scuro'
+    await page.locator('header').getByRole('radio', { name, exact: true }).press('Space')
+    await page.waitForFunction(t => document.documentElement.dataset.surface === t, next)
+    await checkTheme(next)
+    assert.equal(await face.locator('.banner-title').innerText(), 'X'.repeat(80))
+    assert.equal(await face.locator('.banner-description').count(), 0)
+    assert.match(await page.locator('article output').innerText(), /onDismiss.*1/)
+  }
   for (const size of ['Small', 'Large', 'Medium']) {
     await choose('Dimensione', size)
     assert.equal(await face.getAttribute('data-size'), size.toLowerCase())
@@ -176,23 +200,27 @@ async function check(width, height) {
     ctx.drawImage(img, r.x - f.x - 2, r.y - f.y + r.height / 2, 1, 1, 0, 0, 1, 1)
     return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
   }, png.toString('base64'))
-  assertDisabledAction({ ink, fill: backdrop }, 'ghost', 'dark')
+  if (theme === 'light') assert.deepEqual(backdrop, [250, 250, 250])
+  else assert.ok(Math.max(...backdrop) < 100)
+  assertDisabledAction({ ink, fill: backdrop }, 'ghost', theme)
   assert.ok(ratio(available.ink, backdrop) >= 4.5, JSON.stringify({ available, backdrop }))
   assert.ok(ratio(ink, available.ink) >= 3)
   await choose('Azione', 'Button')
   assert.ok(await action.isDisabled())
-  assertDisabledAction(await paint(action), 'secondary', 'dark')
+  assertDisabledAction(await paint(action), 'secondary', theme)
   await choose('Azione', 'NavigationLink')
   await activate(page.getByText('Disabled', { exact: true }).first())
   assert.equal(await link.getAttribute('href'), '#programma')
   await simulate(link, activate)
   assert.deepEqual(errors, [])
-  console.log(width, 'px · Banner OK · contrasto NavigationLink Disabled', ratio(ink, backdrop).toFixed(2))
+  console.log(width, 'px ·', theme, '· Banner OK · contrasto NavigationLink Disabled', ratio(ink, backdrop).toFixed(2))
   await page.close()
 }
 
 try {
-  for (const size of [[1440, 960], [390, 844], [320, 740]]) await check(...size)
+  for (const size of [[1440, 960], [390, 844], [320, 740]]) {
+    for (const theme of ['light', 'dark']) await check(...size, theme)
+  }
 } finally {
   await browser.close()
   await server.close()

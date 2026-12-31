@@ -8,7 +8,7 @@
 
 ## Tema dello Studio
 
-29 dicembre 2026 · Su richiesta del titolare, lo Switch a tre posizioni accanto a Studio cambia l’intera interfaccia. Sistema segue il dispositivo ed è la scelta iniziale. Chiaro e Scuro restano memorizzati nello stesso browser anche dopo la ricarica. Selezionare Sistema cancella la preferenza manuale, anche quando il fondo resta uguale. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Verifica [Disabled](#disabled) in entrambi i temi. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni, illustrazioni e superficie del Banner mantengono i colori che illustrano.
+29 dicembre 2026 · Su richiesta del titolare, lo Switch a tre posizioni accanto a Studio cambia l’intera interfaccia. Sistema segue il dispositivo ed è la scelta iniziale. Chiaro e Scuro restano memorizzati nello stesso browser anche dopo la ricarica. Selezionare Sistema cancella la preferenza manuale, anche quando il fondo resta uguale. Usa gli stessi esempi nei due temi, senza pannelli scuri fissi o selettori locali. Verifica [Disabled](#disabled) in entrambi i temi. Conserva valori e posizione. Usa Brand nel tono adatto. Campioni e illustrazioni mantengono i colori che illustrano.
 
 Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per il sito. Il contratto riguarda la base grafica della home corrente, delle informative, del consenso e di `/logo/`. Contenuti e pubblicazione restano separati.
 
@@ -147,7 +147,9 @@ L’etichetta iniziale «Errore» può indicare la sezione o essere omessa quand
 
 ## Banner · Immersiva
 
-29 dicembre 2026 · Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Linear 2 attenuato con Brand Dominant, testo inverso e Radius Card. Mantieni la zona delle azioni sul fondo scuro ad alto contrasto. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta i comandi su una riga propria quando manca spazio.
+31 dicembre 2026 · #316. Su richiesta del titolare Banner segue la superficie locale, anche negli esempi disabilitati. In chiaro usa il bianco dello Studio (Surface Default, #FAFAFA) e Text Primary. In scuro mantieni Linear 2 attenuato con Brand Dominant e testo inverso. Usa un bordo sottile, Radius Card e la luce al passaggio in entrambi i temi. Il cambio di tema conserva contenuto, visibilità e stato dei comandi.
+
+Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Icon Circle neutro per distinguere il simbolo dal testo. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta l’azione su una riga propria quando manca spazio.
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 
