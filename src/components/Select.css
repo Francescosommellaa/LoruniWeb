@@ -168,7 +168,8 @@
     animation: select-confirm var(--selection-duration) var(--selection-easing) both;
   }
   .select-highlight {
-    transition: transform var(--selection-duration) var(--selection-easing), opacity 145ms ease-in-out;
+    transition: transform var(--selection-duration) var(--selection-easing),
+      height var(--selection-duration) var(--selection-easing), opacity 145ms ease-in-out;
   }
   @starting-style {
     .select-highlight[data-appear] { opacity: 0; }

@@ -10,6 +10,11 @@ export type SelectOption = {
 }
 export type SelectGroup = { label: string, options: readonly SelectOption[] }
 
+function align(marker: HTMLElement, row: HTMLElement) {
+  marker.style.height = row.offsetHeight + 'px'
+  marker.style.transform = 'translateY(' + row.offsetTop + 'px)'
+}
+
 // The list scrolls as a unit. Measure layout, never the animated popover transform.
 export function SelectItems({ activeId, open, children }: {
   activeId?: string
@@ -19,25 +24,54 @@ export function SelectItems({ activeId, open, children }: {
   const band = useRef<HTMLSpanElement>(null)
   const target = useRef<HTMLElement | null>(null)
   const pointer = useRef(false)
+  const exit = useRef<Animation[] | null>(null)
+
+  function hide() {
+    exit.current = null
+    target.current = null
+    const marker = band.current
+    if (marker) {
+      marker.hidden = true
+      marker.style.removeProperty('opacity')
+    }
+  }
+
+  function leave() {
+    const marker = band.current
+    const row = target.current
+    if (!pointer.current || !marker || !row || exit.current) return
+    const choice = nearestChoice(marker.parentElement!, row)
+    if (choice) align(marker, choice)
+    else marker.style.opacity = '0'
+
+    // Let CSS reverse from the current frame on re-entry. A superseded exit
+    // must never hide the new hover, even when it returns to the same row.
+    const motion = marker.getAnimations().filter(a =>
+      a instanceof CSSTransition && (choice ? a.transitionProperty !== 'opacity' : a.transitionProperty === 'opacity'))
+    if (!motion.length) return hide()
+    exit.current = motion
+    void Promise.allSettled(motion.map(a => a.finished)).then(() => {
+      if (exit.current === motion) hide()
+    })
+  }
 
   function show(row: HTMLElement | null, mouse: boolean) {
     pointer.current = mouse
-    if (row === target.current) return
+    if (!row) return mouse ? leave() : hide()
+    if (row === target.current && !exit.current) return
+    exit.current = null
     target.current = row
     place()
   }
 
   function place() {
     const marker = band.current
-    if (!marker) return
+    if (!marker || exit.current) return
     const row = target.current
-    if (!row || !row.isConnected || row.matches('[aria-disabled="true"]')) {
-      marker.hidden = true
-      target.current = null
-      return
-    }
+    if (!row || !row.isConnected || row.matches('[aria-disabled="true"]')) return hide()
     const list = marker.parentElement!
     const style = getComputedStyle(list)
+    marker.style.removeProperty('opacity')
     marker.style.left = style.paddingLeft
     marker.style.right = style.paddingRight
     if (marker.hidden) {
@@ -45,14 +79,12 @@ export function SelectItems({ activeId, open, children }: {
       marker.toggleAttribute('data-appear', !nearest)
       marker.hidden = false
       if (nearest && nearest !== row) {
-        marker.style.height = nearest.offsetHeight + 'px'
-        marker.style.transform = 'translateY(' + nearest.offsetTop + 'px)'
+        align(marker, nearest)
         // Establish the starting box before the first transition from display:none.
         void marker.offsetHeight
       }
     }
-    marker.style.height = row.offsetHeight + 'px'
-    marker.style.transform = 'translateY(' + row.offsetTop + 'px)'
+    align(marker, row)
   }
 
   useLayoutEffect(() => {
@@ -75,7 +107,7 @@ export function SelectItems({ activeId, open, children }: {
 
   return <div className="select-items select-options" onPointerMove={follow}
     onPointerOver={event => { if (pointer.current) follow(event) }}
-    onPointerLeave={() => { if (pointer.current) show(null, false) }}>
+    onPointerLeave={leave} onPointerCancel={leave}>
     <span ref={band} className="select-highlight" aria-hidden="true" hidden />
     {children}
   </div>
