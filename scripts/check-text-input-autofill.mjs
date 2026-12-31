@@ -21,8 +21,8 @@ try {
     const email = area.locator('input[type=email]:enabled')
     const assertNeutral = async () => {
       const status = '.field-status[role=status]'
-      assert.equal(await area.locator(status).count(), 2)
-      for (const label of ['Email', 'Sito web']) {
+      assert.equal(await area.locator(status).count(), 3)
+      for (const label of ['Email', 'Sito web', 'Cocktail']) {
         const field = area.locator('.loruni-field').filter({ has: page.getByLabel(label, { exact: true }) })
         assert.equal(await field.locator(status).innerText(), '', label)
       }
