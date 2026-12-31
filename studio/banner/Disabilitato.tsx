@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { Moon, Sparkles } from 'lucide-react'
+import { Bookmark, BookmarkCheck } from 'lucide-react'
 import { Banner } from '../../src/components/Banner'
 
 export function Esempio() {
-  const [moon, setMoon] = useState(false)
+  const [saved, setSaved] = useState(false)
   return <>
-    <Banner disabled title="Luce al tramonto" icon={moon ? Moon : Sparkles} size="small"
-      description="La scelta dell’icona è chiusa."
-      action={{ label: 'Cambia icona', onClick: () => setMoon(!moon) }} />
-    <Banner disabled title="Programma della serata" size="small"
+    <Banner disabled title="Luna" icon={saved ? BookmarkCheck : Bookmark}
+      description="Gin, bergamotto e timo."
+      action={{ label: saved ? 'Rimuovi dai preferiti' : 'Salva nei preferiti', onClick: () => setSaved(!saved) }} />
+    <Banner disabled title="Musica dal vivo" description="Ogni venerdì dalle 21."
       action={{ label: 'Vedi programma', href: '#programma' }} />
   </>
 }

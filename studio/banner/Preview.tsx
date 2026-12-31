@@ -1,13 +1,10 @@
 import { useState } from 'react'
-import { StudioSurface } from '../theme'
-import { Esempio as Anteprima } from './Anteprima'
+import { Esempio as Chiusura } from './Chiusura'
 
-export function Preview() {
+export function DismissDemo() {
   const [count, setCount] = useState(0)
   return <>
-    <StudioSurface.Consumer>{surface =>
-      <Anteprima surface={surface} onDismiss={() => setCount(n => n + 1)} />}
-    </StudioSurface.Consumer>
+    <Chiusura onDismiss={() => setCount(n => n + 1)} />
     <output className="sr-only">onDismiss · {count}</output>
   </>
 }
