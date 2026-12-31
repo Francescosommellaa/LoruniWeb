@@ -27,7 +27,7 @@ export const fileUploadGuide: ComponentGuide = {
       description: 'I pulsanti e le aree di rilascio sono bloccati in tutte e tre le modalità.',
       ...fieldExample(Disabilitato, disabilitato, 'disabled') },
     { id: 'validazione', title: 'Validazione',
-      description: 'Un documento rifiutato resta riconoscibile. Non puoi aprirlo o riprovare il trasferimento.',
+      description: 'Puoi rimuovere il PDF rifiutato e ripristinare il campione. Il documento non si può aprire né caricare di nuovo.',
       ...fieldExample(Validazione, validazione) },
   ],
   practices: [

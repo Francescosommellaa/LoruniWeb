@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Check, CloudUpload, FileImage, FileText, Paperclip, Plus } from 'lucide-react'
 import { ActionButton } from '../src/components/ActionButton'
 import { Button } from '../src/components/Button'
+import { Error } from '../src/components/Error'
 import { Field } from '../src/components/Field'
 import { IconCircle } from '../src/components/IconCircle'
 import { Shaker } from '../src/components/Shaker'
@@ -80,6 +81,8 @@ export function FileUpload(props: FileUploadProps) {
   const checking = !unavailable && reading !== undefined
   const blocked = unavailable || limit || reading !== undefined
   const restricted = !!selectionError(rules, items.map(metadata))
+  const resultsId = useId()
+  const hasRejection = restricted && items.length > 0
   const error = invalid ? errorMessage || 'Selezione non valida.' : message
   const missing = required && !items.length
   const compact = mode !== 'deposito'
@@ -171,6 +174,7 @@ export function FileUpload(props: FileUploadProps) {
   const Icon = mode === 'raccolta' ? Plus : Paperclip
   return <div data-upload={mode} data-full={fullWidth || undefined}>
     <Field label={label} id={id} surface={surface} required={required} disabled={disabled}
+      aria-describedby={hasRejection ? resultsId : undefined}
       helperText={description} validation={error ? { state: 'error', message: error } : { state: 'neutral' }}>
       {control => <>
         <div className="loruni-select upload-control" data-full data-control-height={size}
@@ -187,7 +191,7 @@ export function FileUpload(props: FileUploadProps) {
             }} />
           <button type="button" ref={trigger} id={control.id} name={name}
             aria-description={required ? 'Campo obbligatorio' : undefined}
-            aria-describedby={control['aria-describedby']} aria-invalid={control['aria-invalid']}
+            aria-describedby={control['aria-describedby']} aria-invalid={control['aria-invalid'] || hasRejection || undefined}
             className="select-trigger upload-trigger" disabled={unavailable} aria-disabled={blocked || undefined}
             data-drag={drag && !blocked || undefined}
             onClick={() => { if (!blocked) input.current?.click() }}
@@ -211,7 +215,7 @@ export function FileUpload(props: FileUploadProps) {
             {multiple && accept && <span className="upload-count">{items.length} / {rules.count}</span>}
           </button>
         </div>
-        <div className="upload-results" aria-live="polite">
+        <div className="upload-results" id={resultsId} aria-live="polite">
           {!!items.length && <ul className="brace" data-surface={surface} aria-label={label}>
             {items.map(item => {
               const file = metadata(item)
@@ -233,14 +237,22 @@ export function FileUpload(props: FileUploadProps) {
                 <div className="upload-info">
                   <strong>{file.name}</strong>
                   <span>{sample ? 'Campione' : 'Solo locale'}{showFileSize && ' · ' + fileSize(file.size)}</span>
-                  <span className="upload-stage">
-                    {showProgress && stage === 'Caricamento' && <>
-                      <Shaker decorative size="small" />
-                      <progress aria-label={'Trasferimento simulato ' + file.name} />
-                    </>}
-                    {stage === 'Approvato' && <Check aria-hidden="true" />}
-                    {stage}
-                  </span>
+                  {stage === 'Rifiutato' ? (
+                    <Error size="small" label="Rifiutato">
+                      {file.type === 'application/pdf' ? 'La sanificazione dei PDF non è disponibile.' : 'Il file non ha superato la verifica.'}
+                    </Error>
+                  ) : stage === 'Errore' ? (
+                    <Error size="small" label={false}>Caricamento non riuscito.</Error>
+                  ) : (
+                    <span className="upload-stage">
+                      {showProgress && stage === 'Caricamento' && <>
+                        <Shaker decorative size="small" />
+                        <progress aria-label={'Trasferimento simulato ' + file.name} />
+                      </>}
+                      {stage === 'Approvato' && <Check aria-hidden="true" />}
+                      {stage}
+                    </span>
+                  )}
                 </div>
                 <div className="upload-actions">
                   {command && <Button size="small" disabled={disabled} aria-label={command + ' ' + file.name}
