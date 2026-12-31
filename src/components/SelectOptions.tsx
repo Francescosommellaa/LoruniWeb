@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type PointerEvent, type ReactElement, type ReactNode } from 'react'
 import { Shaker } from './Shaker'
+import { nearestChoice } from './select-motion'
 
 export type SelectOption = {
   value: string
@@ -35,12 +36,23 @@ export function SelectItems({ activeId, open, children }: {
       target.current = null
       return
     }
-    const style = getComputedStyle(marker.parentElement!)
+    const list = marker.parentElement!
+    const style = getComputedStyle(list)
     marker.style.left = style.paddingLeft
     marker.style.right = style.paddingRight
+    if (marker.hidden) {
+      const nearest = nearestChoice(list, row)
+      marker.toggleAttribute('data-appear', !nearest)
+      marker.hidden = false
+      if (nearest && nearest !== row) {
+        marker.style.height = nearest.offsetHeight + 'px'
+        marker.style.transform = 'translateY(' + nearest.offsetTop + 'px)'
+        // Establish the starting box before the first transition from display:none.
+        void marker.offsetHeight
+      }
+    }
     marker.style.height = row.offsetHeight + 'px'
     marker.style.transform = 'translateY(' + row.offsetTop + 'px)'
-    marker.hidden = false
   }
 
   useLayoutEffect(() => {
@@ -50,6 +62,7 @@ export function SelectItems({ activeId, open, children }: {
   useLayoutEffect(() => {
     if (!open) return
     const list = band.current!.parentElement!
+    list.querySelector('.select-confirm')?.remove()
     const observer = new ResizeObserver(place)
     observer.observe(list)
     return () => observer.disconnect()

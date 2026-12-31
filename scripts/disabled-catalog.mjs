@@ -165,17 +165,28 @@ export async function inspectCatalog(ratio, disabledInk, inspectInteractions, fi
       const ink = radio ? fill(marks[0]) : rgb(css(marks[0]).color)
       ensure(ratio(ink, fill(el)) >= 4.5, 'Segno sotto 4,5:1 · ' + name(el))
     }
-    if (!forced && el.matches('.slider-axis input[type=range],.loruni-switch input')) {
-      const slider = el.type === 'range'
-      const track = slider ? el.closest('.slider-axis').querySelector('.slider-track') : el
-      const dark = surface(el) === 'dark'
-      const expected = dark ? [87, 87, 90] : slider ? [189, 189, 190] : [169, 169, 171]
+    if (forced && el.matches('.slider-axis input[type=range]')) {
+      const track = el.closest('.slider-axis').querySelector('.slider-track')
+      const rim = css(track)
+      ensure(visible(track) && rim.outlineStyle === 'solid' && parseFloat(rim.outlineWidth) >= 1 &&
+        rim.outlineColor === css(gray).color, 'Profilo della traccia in colori forzati · ' + name(el))
+    }
+    if (!forced && el.matches('.slider-axis input[type=range]')) {
+      const axis = el.closest('.slider-axis')
+      const track = axis.querySelector('.slider-track')
+      const expected = surface(el) === 'dark' ? [37, 37, 41] : [246, 246, 246]
       ensure(String(fill(track)) === String(expected), 'Traccia · ' + name(el))
-      const thumbs = all(slider ? track : el.parentElement, '.slider-thumb,.switch-thumb')
-      // Slider disks sit on the progress fill, Switch disks directly on the track.
-      const behind = slider ? track.querySelector('.slider-fill') : track
-      if (slider) ensure(thumbs.every(thumb => String(fill(thumb)) === String(expected)), 'Disco Slider · ' + name(el))
-      ensure(thumbs.length > 0 && thumbs.every(thumb => ratio(fill(thumb), fill(behind)) >= 4.5),
+      const thumbs = all(track, '.slider-thumb')
+      ensure(thumbs.length === axis.querySelectorAll('input[type=range]').length &&
+        thumbs.every(thumb => String(fill(thumb)) === String(expected)), 'Disco Slider · ' + name(el))
+      ensure(String(fill(track.querySelector('.slider-fill'))) === String(disabledInk(surface(el))),
+        'Riempimento Slider · ' + name(el))
+    }
+    if (!forced && el.matches('.loruni-switch input')) {
+      const expected = surface(el) === 'dark' ? [87, 87, 90] : [169, 169, 171]
+      ensure(String(fill(el)) === String(expected), 'Traccia · ' + name(el))
+      const thumbs = all(el.parentElement, '.switch-thumb')
+      ensure(thumbs.length > 0 && thumbs.every(thumb => ratio(fill(thumb), fill(el)) >= 4.5),
         'Cursore sotto 4,5:1 · ' + name(el))
     }
   }

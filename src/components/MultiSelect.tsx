@@ -45,7 +45,7 @@ function uniquePage(options: ComboboxOptions) {
 }
 
 export function MultiSelect({
-  id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
+  id, label, surface, disabled: unavailable, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = empty, onValueChange, inputValue, onInputValueChange, filter, options,
   autoComplete = true, placeholder = 'Cerca', size = 'touch', icon, fullWidth = true, clearable, loading,
   emptyMessage = 'Nessuna opzione disponibile.', noResultsMessage = 'Nessun risultato.',
@@ -64,10 +64,12 @@ export function MultiSelect({
   const [review, setReview] = useState(false)
   const [checked, setChecked] = useState(false)
   const inline = !!renderInline
+  const disabled = unavailable || loading
+  if (loading && expanded) setExpanded(false)
   const open = !disabled && (controlledOpen ?? (inline || expanded))
   const text = inputValue ?? draft
   const onlySelected = showSelectedFilter && review
-  const busy = !onlySelected && loading
+  const busy = loading
   const { page, index } = useMemo(() => uniquePage(options), [options])
   const selected = useMemo(() => new Set((value ?? local).filter(Boolean)), [value, local])
   const count = selected.size
@@ -107,7 +109,8 @@ export function MultiSelect({
   const error = invalid || (checked && problem)
   const canAdd = selectAll && !onlySelected && !busy && additions.length > 0 && !exceeds
   const canClear = clearable && count > 0 && minSelected === 0 && !locked
-  function selectionHint() {
+  const bulkActions = selectAll && clearable && minSelected === 0
+  function limitHint() {
     if (busy) return ''
     if (atMax) return 'Limite raggiunto (' + maxSelected + ').'
     if (selectAll && exceeds && !onlySelected) {
@@ -120,9 +123,12 @@ export function MultiSelect({
       const removable = !atMin && available.some(item => selected.has(item.value))
       return removable ? minimum + ' Tocca una voce per rimuoverla.' : minimum
     }
-    return all && !onlySelected ? 'Tutte le voci disponibili sono selezionate.' : ''
+    return ''
   }
-  const note = selectionHint()
+  const limit = limitHint()
+  const complete = !limit && !busy && !onlySelected && all
+  const note = complete ? 'Tutte le voci disponibili sono selezionate.' : limit
+  const showSummary = complete && canClear && selectAll
 
   function toggle(next: boolean) {
     if (open === next) return
@@ -230,13 +236,16 @@ export function MultiSelect({
         <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
       </SelectItems>
     </div>
-    {note && <div className="floating-caption">{note}</div>}
-    {!disabled && (canAdd || canClear) && <div className="multiselect-tools">
-      {canAdd && <Button size="small" variant="secondary"
+    {note && !showSummary && <div className="floating-caption">{note}</div>}
+    {!disabled && (canAdd || canClear) && <div className="multiselect-tools multiselect-actions">
+      {showSummary && <span className="multiselect-summary">
+        {text.trim() ? 'Risultati selezionati' : 'Tutte selezionate'}
+      </span>}
+      {canAdd && <Button size="small" variant="outline"
         onClick={() => commit([...keys, ...additions.map(item => item.value)])}>
         {'Seleziona risultati (' + available.length + ')'}
       </Button>}
-      {canClear && <Button size="small" variant="ghost"
+      {canClear && <Button size="small" variant="outline"
         onClick={() => commit([])}>{'Deseleziona tutte (' + count + ')'}</Button>}
     </div>}
   </div>
@@ -268,6 +277,7 @@ export function MultiSelect({
         </div>
       </div>
       {!inline && <div ref={menu} className="select-menu floating-menu combobox-menu multiselect-menu" popover="manual" data-surface={surface}
+        data-bulk={bulkActions || undefined}
         inert={!open} aria-hidden={!open} onMouseDown={event => event.preventDefault()}
         onBeforeToggle={event => { if (event.newState === 'closed' && open) restore() }}
         onKeyDown={event => {
@@ -280,10 +290,10 @@ export function MultiSelect({
         {panel}
       </div>}
       <span className="select-info" role="status" aria-atomic="true" id={listId + '-info'}>
-        {['Selezioni ' + count + '.', open && (message || suggestion || (items.length + ' risultati.')), open && note]
+        {['Selezioni ' + count + '.', (open || busy) && (message || suggestion || (items.length + ' risultati.')), open && note]
           .filter(Boolean).join(' ')}
       </span>
-      <select hidden multiple ref={select} {...{ name, form, disabled, required }}
+      <select hidden multiple ref={select} {...{ name, form, disabled: unavailable, required }}
         value={keys} onChange={() => {}} onInvalid={event => {
           event.preventDefault()
           setChecked(true)

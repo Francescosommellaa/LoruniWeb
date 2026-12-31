@@ -4,6 +4,7 @@ import { Button } from './Button'
 import { Chevron } from './Chevron'
 import { MultiSelect } from './MultiSelect'
 import { SelectItems, SelectOptions } from './SelectOptions'
+import { prepareSelection } from './select-motion'
 import { Input } from './Input'
 import { search, type ComboboxOption } from './combobox-search'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
@@ -91,6 +92,7 @@ export function NestedSelect({ surface = 'light', label: caption, ref, ...props 
       if (choice.multiple) return
       const item = options[Number(key)]
       if (!item || item.disabled) return
+      prepareSelection(ids.get(rows[Number(key)]))
       close()
       choice.onValueChange(item.value)
       return
@@ -182,8 +184,8 @@ export function NestedSelect({ surface = 'light', label: caption, ref, ...props 
   // transfer focus together, including when a closing popover is reopened.
   return <>
     <Button ref={trigger} popoverTarget={id} aria-haspopup="dialog" aria-controls={id} aria-expanded={open}
-      variant={edit ? 'secondary' : 'outline'} data-chevron={edit ? 'down' : undefined}
-      icon={edit ? <Chevron direction="down" /> : icon} iconPosition={edit ? 'end' : 'start'}
+      variant={edit ? 'secondary' : 'outline'} data-chevron={icon ? undefined : 'down'}
+      icon={icon ?? <Chevron direction="down" />} iconPosition={icon ? 'start' : 'end'}
       onMouseDown={event => { if (open) event.preventDefault() }}
       onClick={event => {
         event.preventDefault()
