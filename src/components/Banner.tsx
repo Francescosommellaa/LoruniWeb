@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { ActionButton } from './ActionButton'
 import { Button, type ButtonProps, type ButtonSize } from './Button'
@@ -18,32 +18,10 @@ export type BannerProps = {
   icon?: LucideIcon
   size?: ButtonSize
   action?: BannerAction
+  disabled?: boolean
   dismissible?: boolean
   visible?: boolean
   onDismiss?: () => void
-}
-
-const light = typeof window !== 'undefined' && window.matchMedia(
-  '(any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none)',
-)
-
-function watchLight(face: HTMLDivElement) {
-  if (!light) return
-  const reset = () => { delete face.dataset.lit }
-  light.addEventListener('change', reset)
-  return () => light.removeEventListener('change', reset)
-}
-
-function illuminate({ pointerType, currentTarget, clientX, clientY }: PointerEvent<HTMLDivElement>) {
-  if (pointerType === 'touch' || !light || !light.matches) return
-  const { left, top } = currentTarget.getBoundingClientRect()
-  currentTarget.style.setProperty('--banner-x', (clientX - left) + 'px')
-  currentTarget.style.setProperty('--banner-y', (clientY - top) + 'px')
-  currentTarget.dataset.lit = ''
-}
-
-function dim({ currentTarget }: PointerEvent<HTMLDivElement>) {
-  delete currentTarget.dataset.lit
 }
 
 function BannerDestination({ href, target, rel, disabled, label }: BannerAction & { href: string }) {
@@ -56,7 +34,7 @@ function BannerDestination({ href, target, rel, disabled, label }: BannerAction 
 }
 
 export function Banner({
-  title, description, icon, size = 'medium', action, dismissible, visible, onDismiss,
+  title, description, icon, size = 'medium', action, disabled, dismissible, visible, onDismiss,
 }: BannerProps) {
   const name = useId()
   const root = useRef<HTMLDivElement>(null)
@@ -84,10 +62,10 @@ export function Banner({
   if (action && !action.label.trim()) throw Error('L’azione del Banner richiede un testo')
   if (!mounted) return null
   return (
-    <div className="loruni-banner" ref={root} inert={!open} role="note" aria-labelledby={name}>
+    <div className="loruni-banner" ref={root} inert={!open} role="note" aria-labelledby={name}
+      aria-disabled={disabled || undefined}>
       <div className="banner-clip">
-        <div className="banner-face material-base" data-size={size}
-          ref={watchLight} onPointerEnter={illuminate} onPointerMove={illuminate} onPointerLeave={dim} onPointerCancel={dim}>
+        <div className="banner-face material-base" data-size={size}>
           <div className="banner-copy">
             {icon && <span className="banner-icon"><IconCircle icon={icon} size={size} /></span>}
             <strong className="banner-title" id={name}>{title}</strong>
@@ -95,11 +73,11 @@ export function Banner({
           </div>
           {(action || dismissible) && <div className="banner-actions">
             {action && (action.href !== undefined
-              ? <BannerDestination {...action} />
-              : <Button size={size} variant="secondary" onClick={action.onClick} disabled={action.disabled}
-                  loading={action.loading} confirmed={action.confirmed}>{action.label}</Button>)}
+              ? <BannerDestination {...action} disabled={disabled || action.disabled} />
+              : <Button size={size} variant="outline" onClick={action.onClick} disabled={disabled || action.disabled}
+                  loading={!disabled && action.loading} confirmed={!disabled && action.confirmed}>{action.label}</Button>)}
             {dismissible && <ActionButton action="close" variant="ghost" size={size}
-              aria-label="Chiudi banner" onClose={() => {
+              disabled={disabled} aria-label="Chiudi banner" onClose={() => {
                 if (visible === undefined) setDismissed(true)
                 onDismiss?.()
               }} />}
