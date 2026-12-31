@@ -48,7 +48,8 @@ export function Esempio({ surface = 'light', onDismiss }: Props) {
       <div className="banner-fields">
         <Input surface={surface} label="Titolo" placeholder={initialTitle} size="medium" value={title}
           onChange={e => setTitle(e.target.value)} />
-        <Input surface={surface} label="Descrizione" size="medium" value={description} onChange={e => setDescription(e.target.value)} />
+        <Input surface={surface} label="Descrizione" size="medium" placeholder="Es. Aperitivo in terrazza"
+          value={description} onChange={e => setDescription(e.target.value)} />
         <Select surface={surface} label="Dimensione" size="default" value={size} onValueChange={setSize}
           options={sizes.map(value => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} />
         <Select surface={surface} label="Azione" size="default" value={kind} options={actions} onValueChange={setKind} />

@@ -36,7 +36,7 @@ export function CursorPreviews({ surface = 'light' }: { surface?: 'light' | 'dar
       <Button type="button" size="large" onClick={() => setCount(n => n + 1)}>{`Premi · ${count}`}</Button>
     </Example>
     <Example kind="text" label="Testo" description="Scegli il punto di inserimento e modifica il nome.">
-      <Input surface={surface} label="Nome del cocktail" defaultValue="Vortice" autoComplete="off" />
+      <Input surface={surface} label="Nome del cocktail" defaultValue="Vortice" placeholder="Es. Vortice" autoComplete="off" />
     </Example>
     <Example kind="image" label="Immagine" description="Due angoli incorniciano il dettaglio.">
       <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />

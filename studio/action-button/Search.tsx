@@ -40,7 +40,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
       <Brace nativeFocus label="Cocktail" surface={surface}>
         <div className="action-bar">
           <Input ref={field} type="search" label="Cerca un cocktail" surface={surface} clearable autoComplete="off"
-            value={query ?? ''} onChange={event => setQuery(event.target.value)}
+            placeholder="Es. Luna" value={query ?? ''} onChange={event => setQuery(event.target.value)}
             onKeyDown={event => {
               if (event.key === 'Enter' && !event.nativeEvent.isComposing && results.length) choose(results[0])
             }} />

@@ -55,7 +55,7 @@
   cursor: not-allowed;
 }
 /* Share the disabled editor palette. A single blocked step affects only that button. */
-.loruni-field :is(.text-input:has(> input:disabled), .select-trigger[role="combobox"]:disabled, .loruni-textarea:disabled,
+.loruni-field :is(.text-input:has(> input:disabled), .select-trigger:disabled, .loruni-textarea:disabled,
     .input-split:has(input:disabled), .number-row:has(input:disabled), .number-step:disabled, .slider-row:has(input:disabled)) {
   --disabled-ink: var(--disabled-label);
   --field-inactive: var(--colori-base-neutral-100);

@@ -50,7 +50,7 @@ export async function distinguish(off, on, name) {
   const inactive = await paint(off)
   const available = await paint(on)
   // Compare the active value separately when a placeholder is visible.
-  const input = /^(?:text-input|number-input|select|textarea|combobox|multiselect|date-picker|time-picker)(?: |$)/.test(name)
+  const input = /^(?:text-input|number-input|select|textarea|combobox|multiselect|date-picker|time-picker|file-upload)(?: |$)/.test(name)
   const dark = input && await off.evaluate(el => el.closest('[data-surface]').dataset.surface === 'dark')
   const hint = input && await on.evaluate(el => el.matches(':placeholder-shown') && !!el.placeholder.trim())
   if (hint) {

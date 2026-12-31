@@ -406,6 +406,8 @@ Dopo la build esegui `node scripts/check-range-slider.mjs <percorso-playwright>`
 
 ## File Upload
 
+31 dicembre 2026 · #310. Confronta ciascuna delle tre modalità disabilitate con Input nei due temi, anche con colori forzati. Verifica icona, testo, contatore, istruzione e bordo tratteggiato di Deposito. In Validazione controlla il contrasto di «Campione» e della dimensione sul fondo della riga, anche se il selettore è bloccato. Verifica Error per Menu.pdf e Alba.webp. Rimuovi il PDF, controlla che sparisca il rifiuto e ripristina il campione. Il tasto Riprova è riservato ad Alba.
+
 Il 28 dicembre 2026 il titolare ha autorizzato la simulazione e il [contratto di sicurezza](FILE-UPLOAD.md). In `#componenti/file-upload` confronta Superficie, Deposito e Raccolta su entrambi i fondi. Prova Controlla a vuoto, aggiungi due immagini e rimuovine una. Trascina un file fuori e dentro Deposito. In Raccolta completa Aurora, riprova Alba e annulla. Verifica che il PDF rifiutato non si possa aprire né ritentare.
 
 Dopo `pnpm studio:deploy` (sola verifica locale) esegui `node scripts/check-file-upload.mjs <percorso-playwright>` con Chrome. Prova i due fondi a 1440 × 940, 390 × 844 e 320 × 740, tocco emulato e movimento ridotto a 320. Il test di policy è incluso in `pnpm check`. Verifica separatamente dispositivo fisico e lettore di schermo. Nessun test client certifica il server.

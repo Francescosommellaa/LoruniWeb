@@ -26,10 +26,11 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   const [only, setOnly] = useState(true)
   const [collapse, setCollapse] = useState(true)
   const isAlcoholFree = path === 'alcoholFree'
+  const defaultTitle = isAlcoholFree ? 'Rugiada' : 'Aurora'
   const items: BreadcrumbItem[] = [
     { ...home, icon: icons ? House : undefined, iconOnly: icons && only },
     ...(isAlcoholFree ? [menu, alcoholFree] : [cocktails]),
-    { label: title.trim() || (isAlcoholFree ? 'Rugiada' : 'Aurora') },
+    { label: title.trim() || defaultTitle },
   ]
 
   return (
@@ -43,7 +44,8 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
           setPath(value)
           setTitle(value === 'alcoholFree' ? 'Rugiada' : 'Aurora')
         }} />
-        <Input surface={surface} label="Pagina corrente" size="medium" value={title} onChange={event => setTitle(event.target.value)} />
+        <Input surface={surface} label="Pagina corrente" size="medium" placeholder={defaultTitle}
+          value={title} onChange={event => setTitle(event.target.value)} />
         <Select surface={surface} label="Dimensione" size="default" value={size} options={sizes.map(value => ({ value, label: value }))} onValueChange={setSize} />
         <NumberInput surface={surface} label="Livelli visibili" size="medium" min={2} max={drinks.length} value={limit}
           disabled={!collapse} onValueChange={setLimit} />

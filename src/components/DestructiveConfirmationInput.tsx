@@ -22,7 +22,8 @@ export function DestructiveConfirmationInput({
 
   return <div translate="no" className="destructive-confirmation-input notranslate">
     <Input {...{ id, name, ref, surface, readOnly, disabled, label, value, onChange, onBlur }}
-      aria-describedby={describedBy} autoComplete="off" autoCapitalize="none" autoCorrect="off"
+      placeholder={verificationPhrase} aria-describedby={describedBy}
+      autoComplete="off" autoCapitalize="none" autoCorrect="off"
       spellCheck={false} lang="zxx" dir="ltr"
       onKeyDown={event => {
         if (event.key === 'Enter' && (event.repeat || event.nativeEvent.isComposing)) event.preventDefault()
