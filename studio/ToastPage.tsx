@@ -49,8 +49,8 @@ export const toastGuide: ComponentGuide = {
       ...sample(Rimando, link),
     },
     {
-      id: 'persistente', title: 'Messaggio persistente',
-      description: 'Resta visibile finché lo chiudi con la X, premi Esc o apri un altro messaggio.',
+      id: 'persistente', title: 'Carte sovrapposte',
+      description: 'Premi tre volte il pulsante. Ogni nuova carta si aggiunge davanti alle altre. Prova a chiudere quella al centro.',
       ...sample(Persistente, persistente),
     },
     {
@@ -60,7 +60,7 @@ export const toastGuide: ComponentGuide = {
     },
     {
       id: 'annulla', title: 'Annullamento',
-      description: 'Rimuovi Luna dai preferiti. Hai otto secondi per annullare la modifica.',
+      description: 'Rimuovi Luna dai preferiti e scegli Annulla per aggiungerlo di nuovo.',
       ...sample(Annulla, annulla),
     },
     {
@@ -79,8 +79,8 @@ export const toastGuide: ComponentGuide = {
   practices: [
     { label: 'Quando usarlo', text: 'Mostra un solo messaggio a operazione conclusa. Lascia gli errori di compilazione vicino al campo e le istruzioni indispensabili nella pagina.' },
     { label: 'Testo', text: 'Nomina ciò che è cambiato. Se qualcosa va storto, indica il passo successivo. Scegli la variante in base all’esito per chi legge.' },
-    { label: 'Durata', text: <>Il messaggio dura cinque secondi. Regola <code>duration</code> in millisecondi o usa <code>preserve</code> per lasciare il tempo di leggere. Il conteggio si ferma durante il passaggio del puntatore o il focus.</> },
+    { label: 'Durata', text: 'Ogni notifica resta aperta finché la chiudi. La più recente è in primo piano. Se le carte superano lo spazio disponibile, scorri per ritrovare le precedenti.' },
     { label: 'Azione', text: 'Offri una sola azione facoltativa. Usa Annulla quando puoi ripristinare lo stato precedente. Lascia i percorsi principali sempre raggiungibili nella pagina.' },
-    { label: 'Accessibilità', text: 'Il messaggio viene annunciato senza spostare il focus. Con Tab raggiungi il link o l’azione e il pulsante di chiusura. Esc chiude la notifica.' },
+    { label: 'Accessibilità', text: 'Il messaggio viene annunciato senza spostare il focus. Con Tab raggiungi il link o l’azione e il pulsante di chiusura. Esc chiude la carta con il focus o, se sei fuori dalla pila, la più recente.' },
   ],
 }
