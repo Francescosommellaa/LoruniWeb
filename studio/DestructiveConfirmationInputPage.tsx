@@ -25,7 +25,7 @@ export const confirmationInputGuide: ComponentGuide = {
   examples: [
     {
       id: 'base', title: 'Base',
-      description: 'Scrivi Luna-07 per abilitare il pulsante. Puoi provare anche con Invio. La ricetta è di esempio.',
+      description: 'Scrivi Luna-07 per abilitare il pulsante. Cancella il nome per vedere l’errore, poi riscrivilo e premi Invio. La ricetta è di esempio.',
       ...sample(Base, base),
     },
     {
@@ -43,7 +43,7 @@ export const confirmationInputGuide: ComponentGuide = {
     { label: 'Quando usarlo', text: 'Usa il campo se devi mostrare anche un elenco di elementi coinvolti o un riepilogo. Per una conferma in una finestra usa Destructive Action Modal.' },
     { label: 'Testo da scrivere', text: <>Passa il nome completo a <code>verificationPhrase</code>. Usa <code>verificationLabel</code> per dire di quale nome si tratta. Se manca un nome univoco, scegli una breve frase con un verbo.</> },
     { label: 'Confronto', text: <>Gestisci <code>value</code> e <code>onChange</code> nella pagina. Scegli una frase non vuota su una sola riga. Verifica la corrispondenza esatta prima di abilitare il pulsante e al momento dell’invio. Spazi e maiuscole contano.</> },
-    { label: 'Errore', text: <>Indica in <code>error</code> quale nome correggere. Se conosci il messaggio, passalo anche a <code>reserveError</code> per riservargli spazio.</> },
+    { label: 'Errore', text: <>Quando cancelli il testo, la frase ricompare in corsivo. Usa <code>error</code> per segnalare la cancellazione e <code>reserveError</code> per riservare spazio al messaggio. Lascia il campo senza errori all’apertura e dopo la conferma.</> },
     { label: 'Focus', text: <>L’etichetta visibile dà il nome al campo. Usa <code>ref</code> per riportare il focus al testo. Con <code>readOnly</code> puoi ancora selezionarlo e copiarlo. Con <code>disabled</code> il campo resta fuori dall’invio.</> },
   ],
 }

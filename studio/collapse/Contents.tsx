@@ -9,7 +9,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
         <div className="recipe-card">
           <Brand variant="icon" tone={surface === 'dark' ? 'paper' : 'ink'} />
           <form onSubmit={event => event.preventDefault()}>
-            <Input label="Guarnizione" surface={surface} defaultValue="Menta" />
+            <Input label="Guarnizione" surface={surface} defaultValue="Menta" placeholder="Es. Menta" />
           </form>
           <Collapse size="small">
             <CollapseItem value="ricetta" title="Quantità per bicchiere">
