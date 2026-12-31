@@ -5,17 +5,13 @@
   min-width: 0;
 }
 .multiselect.floating-toggle { --menu-width: calc(8 * var(--dimensions-control-height-default)); }
-.multiselect .text-input:has(.multiselect-count) { --end: calc(8ch + var(--gap)); }
+.multiselect .text-input:has(.multiselect-total) { --end: calc(8ch + var(--gap)); }
 .multiselect .text-input:has(.multiselect-total[data-single-digit]) { --end: calc(6ch + var(--gap)); }
 .text-input-end > .multiselect-total {
   margin-inline-end: var(--dimensions-spacing-4);
   font: var(--font-ui-label-s);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--field-fixed);
-  pointer-events: auto;
-  cursor: not-allowed;
-  user-select: none;
 }
 .multiselect-values {
   position: absolute;
@@ -36,7 +32,7 @@
 .multiselect input:disabled ~ .multiselect-values { color: var(--field-muted); }
 .multiselect input:has(~ .multiselect-values) { caret-color: transparent; }
 @media (forced-colors: active) {
-  .text-input-end > .multiselect-total, .multiselect input:disabled ~ .multiselect-values { color: GrayText; }
+  .multiselect input:disabled ~ .multiselect-values { color: GrayText; }
 }
 .multiselect-menu {
   overflow: hidden;
