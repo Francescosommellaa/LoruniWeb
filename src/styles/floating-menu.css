@@ -30,7 +30,7 @@
   --menu-scheme: dark;
 }
 .floating-toggle { --menu-width: calc(4 * var(--dimensions-control-height-touch)); }
-.floating-trigger, .floating-menu :is(a, [role="option"]) {
+.floating-trigger, .floating-menu :is(a, [role="option"], .select-confirm-label) {
   display: flex;
   justify-content: space-between;
   align-items: center;

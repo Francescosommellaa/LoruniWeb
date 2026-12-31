@@ -8,6 +8,7 @@ import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
 import type { SelectProps } from './Select'
 import { SelectIcon, SelectItems, SelectOptions } from './SelectOptions'
+import { prepareSelection } from './select-motion'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import {
   flatten, search,
@@ -59,7 +60,7 @@ function useResults(options: ComboboxOptions, query: string, filter: ComboboxFil
 }
 
 export function Combobox({
-  id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
+  id, label, surface, disabled: unavailable, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = '', onValueChange, inputValue, onInputValueChange, filter, options, loadOptions,
   autoComplete = true, placeholder = 'Cerca nell’elenco', size = 'touch', icon = <Search />, fullWidth = true, clearable, loading,
   emptyMessage = 'Nessuna opzione disponibile.', noResultsMessage = 'Nessun risultato.',
@@ -74,9 +75,14 @@ export function Combobox({
   const [saved, setSaved] = useState<ComboboxOption>()
   const [draft, setDraft] = useState<{ text: string, prefix?: string }>()
   const [expanded, setExpanded] = useState(false)
+  const [closing, setClosing] = useState<Pick<ComponentPropsWithRef<typeof SelectOptions>, 'options' | 'ids' | 'renderLabel'>>()
   const [missing, setMissing] = useState(false)
+  // An explicit load locks the whole field. A pending lookup still accepts corrections.
+  const disabled = unavailable || loading
   const locked = disabled || segment?.readOnly
+  if (loading && expanded) setExpanded(false)
   const open = !locked && (controlledOpen ?? expanded)
+  if (open && closing) setClosing(undefined)
   if (segment && locked && (expanded || draft)) {
     setExpanded(false)
     setDraft(undefined)
@@ -139,6 +145,10 @@ export function Combobox({
   function choose(next: string, focus = true) {
     const item = enabled.find(option => option.value === next)
     if (locked || (next ? !item : !clearable) || input.current!.matches(':disabled')) return
+    // Resetting the input can reorder or discard the results under the moving choice.
+    if (focus && item && prepareSelection(ids.get(item)) && (query || loadOptions)) {
+      setClosing({ options: results, ids, renderLabel: highlight })
+    }
     if (focus) input.current!.focus({ preventScroll: true })
     setSaved(item)
     setDraft(undefined)
@@ -241,21 +251,22 @@ export function Combobox({
         inert={!open} aria-hidden={!open} onMouseDown={event => event.preventDefault()}
         onBeforeToggle={event => { if (event.newState === 'closed' && open) restore() }}>
         <SelectItems open={open} activeId={activeId}>
-          <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
+          <SelectOptions {...(closing ?? { options: results, ids, renderLabel: highlight })}
+            {...{ selected, active, choose }} message={closing ? '' : message} />
         </SelectItems>
       </div>
       <span className="select-info" role="status" aria-atomic="true" id={listId + '-info'}>
         {message || suggestion || (selected ? 'Selezione ' + selected.label : '')}
       </span>
-      <select hidden ref={select} {...{ name, form, disabled, required }}
+      <select hidden ref={select} {...{ name, form, disabled: unavailable, required }}
         value={selected?.value ?? ''} onChange={event => choose(event.target.value)}
         onInvalid={event => {
           event.preventDefault()
           setMissing(event.currentTarget.validity.valueMissing)
           input.current?.focus()
         }}>
-        <option value="" disabled={disabled} />
-        {selected && <option value={selected.value} disabled={disabled}>{confirmed}</option>}
+        <option value="" disabled={unavailable} />
+        {selected && <option value={selected.value} disabled={unavailable}>{confirmed}</option>}
       </select>
     </div>}
   </Field>

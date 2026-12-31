@@ -171,6 +171,7 @@ async function check(route, theme, width, height) {
     } else if (route === 'filtri') {
       await open(p.locator('[aria-labelledby="componenti/filtri/base"]').getByRole('button', { name: 'Aggiungi filtro' }))
       await row('Gusto').hover()
+      await settle()
       await aligned('Gusto')
       await row('Base').hover()
       await settle()

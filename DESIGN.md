@@ -179,7 +179,9 @@ La forma del simbolo dà significato a Icon Circle. In Feedback una faccina ross
 
 29 dicembre 2026 · [Shaker](src/components/Shaker.tsx) indica una breve attesa di durata incerta dopo un’azione. Usa le icone S, M, L e XL con `size` pari a `small`, `medium` (predefinita), `large` e `xl`. Riserva XL alla visualizzazione autonoma. Lo shaker Parisienne eredita il colore del testo. Usa `label` per descrivere l’operazione, oppure `decorative` se un messaggio di stato la annuncia già. In Button e Action Button usa `loading`, che mantiene le tre misure dei controlli, il nome, il focus e il blocco degli invii.
 
-29 dicembre 2026 · Nei campi Select, Combobox e MultiSelect lo shaker occupa il posto dell’icona iniziale durante il caricamento delle opzioni. Mantieni selezione, conteggio, apertura e messaggio di stato. In Selezionate la ricerca è locale. In File Upload mostra lo shaker durante la lettura della firma e, con `showProgress`, nel trasferimento simulato. Verifica richiede un comando, quindi lo shaker si ferma prima. Skeleton riserva lo spazio dei contenuti, Misura rappresenta un valore e il cursore Loading conserva la clessidra.
+31 dicembre 2026 · #308. Con `loading` esplicito in Select, Combobox e MultiSelect disabilita campo e freccia, chiudi il menu e impedisci la cancellazione. Mostra lo shaker al posto dell’icona iniziale. Mantieni dimensioni, selezione, conteggio, `aria-busy` e messaggio di stato accessibile. Riabilita il comando a caricamento finito se disponibile. Durante una ricerca remota avviata digitando in Combobox lascia correggere il testo e scarta le risposte superate.
+
+29 dicembre 2026 · In File Upload mostra lo shaker durante la lettura della firma e, con `showProgress`, nel trasferimento simulato. Verifica richiede un comando, quindi lo shaker si ferma prima. Skeleton riserva lo spazio dei contenuti, Misura rappresenta un valore e il cursore Loading conserva la clessidra.
 
 ## Empty State
 
@@ -498,11 +500,13 @@ Il fondo della scelta resta al passaggio, all’uscita del puntatore, con le fre
 | `loading`, `emptyMessage` | Annuncia il caricamento ed esclude le scelte finché dura. Con elenco vuoto mostra il messaggio senza voci fittizie. |
 | `ref`, `autoFocus`, `onFocus`, `onBlur` | Riguardano il controllo visibile. Il focus resta sul pulsante con ruolo combobox di sola selezione. La listbox usa aria-activedescendant sul controllo e aria-selected sulle opzioni. |
 
-Default mostra la superficie neutra. Hover e Active cambiano il bordo, Focus conserva Impulso Soft, Open ruota il chevron. Filled e Invalid restano leggibili anche a menu aperto. Disabled blocca scelta e cancellazione. Loading ed Empty mantengono consultabile il messaggio. Nella lista Default e Selected hanno fondo neutro. Hover e Active variano il fondo anche in Selected + Hover e Selected + Active. Il focus da tastiera contorna la voce esplorata. Le voci Disabled non ricevono il focus.
+Default mostra la superficie neutra. Hover e Active cambiano il bordo, Focus conserva Impulso Soft, Open ruota il chevron. Filled e Invalid restano leggibili anche a menu aperto. Disabled e Loading esplicito bloccano apertura, scelta e cancellazione. Empty mantiene consultabile il messaggio. Nella lista la scelta conserva il fondo invertito durante l’esplorazione. Il focus da tastiera contorna la voce esplorata. Le voci Disabled non ricevono il focus.
 
 Invio e Spazio aprono o confermano. Frecce, Home, Fine e iniziale spostano il riferimento attivo senza cambiare valore. Tab prosegue, Esc e il clic esterno chiudono. La scelta confermata chiude il menu. Per le prove vedi [Studio](docs/STUDIO.md#select).
 
 ### Scelta a due livelli
+
+31 dicembre 2026 · #308. Il comando predefinito di `NestedSelect` termina con il chevron verso il basso, che ruota in apertura. Conserva l’icona iniziale quando è indicata esplicitamente, come per «Aggiungi filtro». Al cambio di livello mantieni lo scorrimento verticale quando serve ed evita la comparsa di una barra orizzontale anche durante il movimento.
 
 30 dicembre 2026 · #299. Per scegliere prima un gruppo e poi uno o più valori, importa anche `NestedSelect` da `src/components/Select`. Passa `label` per il comando e `groups` per le voci. Ogni gruppo ha `key`, `label`, `options`, `value` e `onValueChange`. Usa chiavi univoche e valori non vuoti. La scelta singola restituisce una stringa e chiude subito. Con `multiple: true` passa un array di chiavi e aggiorna le scelte a ogni gesto. Il pannello resta aperto. La ricerca rimane locale a ciascun livello. Indietro o Esc dal secondo livello tornano al primo. Esc dal primo restituisce il focus al comando.
 

@@ -5,6 +5,7 @@ import {
 import { ChevronDown } from 'lucide-react'
 import { ActionButton } from './ActionButton'
 import { SelectIcon, SelectItems, SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
+import { prepareSelection } from './select-motion'
 import { Field, type FieldProps } from './Field'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import '../styles/floating-menu.css'
@@ -54,11 +55,12 @@ export function SelectTrigger({ icon, indicator, selectedLabel, placeholder, bus
 }
 
 export function Select({
-  id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
+  id, label, surface, disabled: unavailable, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = '', onValueChange, options, placeholder = 'Seleziona', size = 'touch',
   icon, fullWidth = true, clearable, loading, emptyMessage = 'Nessuna opzione disponibile.',
   ref, form, name, autoComplete, onBlur, ...button
 }: SelectProps) {
+  const disabled = unavailable || loading
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   const native = useRef<HTMLSelectElement>(null)
@@ -108,8 +110,10 @@ export function Select({
   }, [open, activeId, selectedId])
 
   function choose(next: string) {
-    if (disabled || loading || trigger.current!.matches(':disabled')) return
-    if (next && !enabled.some(item => item.value === next)) return
+    if (disabled || trigger.current!.matches(':disabled')) return
+    const item = enabled.find(option => option.value === next)
+    if (next && !item) return
+    if (item) prepareSelection(ids.get(item))
     menu.current!.hidePopover()
     trigger.current!.focus({ preventScroll: true })
     setMissing(false)
@@ -171,7 +175,7 @@ export function Select({
           if (!menu.current?.contains(event.relatedTarget)) menu.current?.hidePopover()
           onBlur?.(event)
         }} />
-      {clearable && selected && !disabled && !loading &&
+      {clearable && selected && !disabled &&
         <ActionButton action="remove" embedded className="select-clear" aria-label={'Cancella ' + label}
           onRemove={() => choose('')} />}
       <div ref={menu} id={listId} className="select-menu floating-menu brace" popover="auto"
@@ -187,7 +191,7 @@ export function Select({
         </SelectItems>
       </div>
       <span className="select-info" role="status" id={listId + '-info'}>{message}</span>
-      <select hidden ref={native} {...{ name, form, disabled, required, autoComplete }}
+      <select hidden ref={native} {...{ name, form, disabled: unavailable, required, autoComplete }}
         value={selected?.value ?? ''} onChange={event => choose(event.target.value)}
         onInvalid={event => {
           event.preventDefault()
