@@ -2,8 +2,11 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, Mail, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { Button } from './components/Button'
+import { CollapsePanel } from './components/Collapse'
 import { Link } from './components/Link'
 import { NavigationLink } from './components/NavigationLink'
+import { Separatore } from './components/Separatore'
+import { Topbar } from './components/Topbar'
 import { Cursor } from './components/cursor/Cursor'
 import { SmokeEffect } from './components/cursor/SmokeEffect'
 import { SiteFooter } from './components/SiteFooter'
@@ -61,7 +64,7 @@ function Navigation() {
     return () => observer.disconnect()
   }, [target])
   return (
-    <header
+    <div
       className="bar-header scroll-header"
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
@@ -73,118 +76,135 @@ function Navigation() {
         }
       }}
     >
-      <a href="#inizio" onClick={() => setOpen(false)}>
-        <Brand variant="wordmark" tone="paper" />
-      </a>
-      <Button
-        ref={toggle}
-        className="bar-toggle"
-        size="large"
-        variant="secondary"
-        icon={open ? <X /> : <Menu />}
-        iconPosition="only"
-        aria-label={open ? 'Chiudi menu' : 'Apri menu'}
-        aria-controls="bar-nav"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
+      <Topbar
+        identity={<>
+          <a href="#inizio" onClick={() => setOpen(false)}>
+            <Brand variant="wordmark" tone="paper" />
+          </a>
+          <Button
+            ref={toggle}
+            className="bar-toggle"
+            size="large"
+            variant="secondary"
+            rounded
+            icon={open ? <X /> : <Menu />}
+            iconPosition="only"
+            aria-label={open ? 'Chiudi menu' : 'Apri menu'}
+            aria-controls="bar-nav"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          />
+        </>}
+        navigation={
+          <nav
+            id="bar-nav" aria-label="Navigazione principale" data-open={open}
+            onClick={event => {
+              if (event.target instanceof Element && event.target.closest('a[href]')) setOpen(false)
+            }}
+            onMouseOver={event => {
+              if (event.target instanceof HTMLAnchorElement && event.target.matches('[href]:not(.bar-contact)')) setTarget(event.target)
+              else if (event.target !== event.currentTarget) setTarget(null)
+            }}
+            onMouseLeave={() => setTarget(null)}
+            onFocus={event => setTarget(event.target.matches('.bar-contact') ? null : event.target as HTMLAnchorElement)}
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setTarget(null) }}
+          >
+            <NavigationLink matchLocation href="#bar">Il bar</NavigationLink>
+            <NavigationLink matchLocation href="#cocktail">I cocktail</NavigationLink>
+            <NavigationLink matchLocation className="bar-contact" href="#contatti" surface="secondary"
+              icon={ArrowDown} iconPosition="end">Contattaci</NavigationLink>
+            <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
+          </nav>
+        }
       />
-      <nav
-        id="bar-nav" aria-label="Navigazione principale" data-open={open}
-        onClick={event => {
-          if (event.target instanceof Element && event.target.closest('a[href]')) setOpen(false)
-        }}
-        onMouseOver={event => {
-          if (event.target instanceof HTMLAnchorElement && event.target.matches('[href]:not(.bar-contact)')) setTarget(event.target)
-          else if (event.target !== event.currentTarget) setTarget(null)
-        }}
-        onMouseLeave={() => setTarget(null)}
-        onFocus={event => setTarget(event.target.matches('.bar-contact') ? null : event.target as HTMLAnchorElement)}
-        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setTarget(null) }}
-      >
-        <NavigationLink matchLocation href="#bar">Il bar</NavigationLink>
-        <NavigationLink matchLocation href="#cocktail">I cocktail</NavigationLink>
-        <NavigationLink matchLocation className="bar-contact" href="#contatti" surface="secondary"
-          icon={ArrowDown} iconPosition="end">Contattaci</NavigationLink>
-        <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
-      </nav>
-    </header>
+      <Separatore />
+    </div>
   )
 }
 
-function Gallery() {
-  const [current, setCurrent] = useState(0)
-  const count = profiles.length
-  function move(direction: number) {
-    setCurrent(previous => (previous + count + direction) % count)
-  }
-
+function Gallery({ current, move }: { current: number, move: (direction: number) => void }) {
   return (
     <>
-      <div className="bar-photos" aria-hidden="true">
-        {profiles.map(({ photo }, index) => (
-          <img
-            key={photo}
-            className={index === current ? 'is-current' : undefined}
-            src={`/home/${photo}.webp`}
-            alt=""
-            fetchPriority={index === 0 ? 'high' : 'low'}
-          />
-        ))}
+      <div className="bar-portrait" aria-hidden="true" data-enter>
+        <div className="bar-photos">
+          {profiles.map(({ photo }, index) => (
+            <img
+              key={photo}
+              className={index === current ? 'is-current' : undefined}
+              src={`/home/${photo}.webp`}
+              alt=""
+              draggable={false}
+              fetchPriority={index === 0 ? 'high' : 'low'}
+            />
+          ))}
+        </div>
       </div>
-      <div className="bar-gallery" role="group" aria-label="Fotografie dei cocktail">
+      <div className="bar-gallery dark-controls" role="group" aria-label="Fotografie dei cocktail">
+        <span className="bar-caption" aria-hidden="true">
+          {profiles.map(({ name }, index) => (
+            <span key={name} className={index === current ? 'is-current' : undefined}>{name}</span>
+          ))}
+        </span>
         <span className="bar-count" aria-live="polite" aria-atomic="true">
+          <span className="sr-only">{profiles[current].name}. </span>
           0{current + 1}
           <span className="bar-track" aria-hidden="true">
-            <span style={{ transform: `scaleX(${(current + 1) / count})` }} />
+            <span style={{ transform: `scaleX(${(current + 1) / profiles.length})` }} />
           </span>
-          <span className="sr-only"> di </span>0{count}
+          <span className="sr-only"> di </span>0{profiles.length}
           <span className="sr-only">. {profiles[current].alt}</span>
         </span>
-        <Button size="large" variant="secondary" icon={<ArrowLeft />} iconPosition="only"
+        <Button size="large" rounded variant="outline" icon={<ArrowLeft />} iconPosition="only"
           aria-label="Foto precedente" onClick={() => move(-1)} />
-        <Button size="large" icon={<ArrowRight />} iconPosition="only"
+        <Button size="large" rounded variant="outline" icon={<ArrowRight />} iconPosition="only"
           aria-label="Foto successiva" onClick={() => move(1)} />
       </div>
     </>
   )
 }
 
-function Cocktails() {
-  const [active, setActive] = useState<number | null>(1)
+type Choice = { index: number, expanded: boolean }
 
+function Cocktails({ choice, choose }: { choice: Choice, choose: (choice: Choice) => void }) {
   return (
     <section id="cocktail" data-surface="light" aria-labelledby="cocktail-title">
-      <div className="bar-tastes">
+      <div className="bar-question" data-enter>
         <p className="bar-label">I cocktail</p>
         <h2 id="cocktail-title">Di cosa hai <em>voglia?</em></h2>
         <p className="bar-copy">Partiamo da un gusto. Al resto pensiamo insieme, al bancone.</p>
-        {profiles.map(({ name, copy }, index) => (
-          <div className="bar-profile" key={name}>
-            <h3>
-              <Button
-                size="large"
-                variant="ghost"
-                fullWidth
-                icon={<Plus />}
-                iconPosition="end"
-                data-index={String(index + 1).padStart(2, '0')}
-                aria-expanded={active === index}
-                aria-controls={`gusto-${index}`}
-                onClick={() => setActive(active === index ? null : index)}
-              >
-                {name}
-              </Button>
-            </h3>
-            <div className="bar-description" id={`gusto-${index}`} inert={active !== index}>
-              <p className="bar-copy">{copy}</p>
-            </div>
-          </div>
+      </div>
+      <div className="bar-detail" data-enter>
+        {profiles.map(({ photo, alt }, index) => (
+          <img key={photo} src={`/home/${photo}.webp`} alt={alt} draggable={false} aria-hidden={index !== choice.index} />
         ))}
       </div>
-      <div className="bar-detail">
-        {profiles.map(({ photo, alt }, index) => (
-          <img key={photo} src={`/home/${photo}.webp`} alt={alt} draggable={false} aria-hidden={index !== (active ?? 1)} />
-        ))}
+      <div className="bar-tastes">
+        {profiles.map(({ name, copy }, index) => {
+          const expanded = choice.index === index && choice.expanded
+          return (
+            <div className="bar-profile" key={name}>
+              <h3>
+                <Button
+                  id={`profilo-${index}`}
+                  size="large"
+                  variant="ghost"
+                  fullWidth
+                  icon={<Plus />}
+                  iconPosition="end"
+                  data-index={String(index + 1).padStart(2, '0')}
+                  aria-expanded={expanded}
+                  aria-controls={`gusto-${index}`}
+                  onClick={() => choose({ index, expanded: !expanded })}
+                >
+                  {name}
+                </Button>
+              </h3>
+              <CollapsePanel id={`gusto-${index}`} aria-labelledby={`profilo-${index}`} expanded={expanded}>
+                <p className="bar-copy">{copy}</p>
+              </CollapsePanel>
+            </div>
+          )
+        })}
       </div>
       <SmokeEffect lightSurface />
     </section>
@@ -194,20 +214,51 @@ function Cocktails() {
 export default function Home() {
   const root = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotionPreference()
+  const skipEntrances = useRef(false)
+  const [choice, choose] = useState<Choice>({ index: 0, expanded: true })
+
+  function move(direction: number) {
+    choose(({ index }) => ({
+      index: (index + profiles.length + direction) % profiles.length,
+      expanded: true,
+    }))
+  }
 
   useGSAP(() => {
     if (reduced) {
+      skipEntrances.current = true
       root.current?.getAnimations({ subtree: true }).forEach(animation => animation.cancel())
       return
     }
-    gsap.from('[data-enter]', {
-      opacity: 0.48,
-      y: motionTokens.distance.reveal,
-      stagger: motionTokens.stagger,
-      duration: motionTokens.duration.entrance,
-      ease: motionTokens.ease.editorial,
-      clearProps: 'opacity,transform',
-    })
+    if (skipEntrances.current || !('IntersectionObserver' in window)) return
+
+    // Prepare each entrance inside the GSAP context. Scrolling only starts it once.
+    const entrances = new Map<Element, gsap.core.Tween>()
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        observer.unobserve(target)
+        entrances.get(target)?.play()
+      }
+    }, { rootMargin: '48px' })
+    for (const scene of root.current!.querySelectorAll('main > *')) {
+      const parts = scene.querySelectorAll('[data-enter]')
+      if (!parts.length) continue
+      entrances.set(scene, gsap.from(parts, {
+        paused: true,
+        opacity: 0.65,
+        y: motionTokens.distance.reveal,
+        stagger: motionTokens.stagger,
+        duration: motionTokens.duration.entrance,
+        ease: motionTokens.ease.editorial,
+        clearProps: 'opacity,transform',
+      }))
+      observer.observe(scene)
+    }
+    return () => {
+      observer.disconnect()
+      entrances.clear()
+    }
   }, { scope: root, dependencies: [reduced], revertOnUpdate: true })
 
   return (
@@ -217,9 +268,8 @@ export default function Home() {
         <Navigation />
         <main id="main" tabIndex={-1}>
           <div className="bar-hero">
-            <SmokeEffect />
             <div className="bar-intro">
-              <p className="bar-label" data-enter>Loruni Cocktail Bar</p>
+              <p className="bar-label" data-enter>Cocktail Bar</p>
               <h1>
                 <span data-enter>Cocktail seri.</span>{' '}
                 <em data-enter>Serate leggere<span>.</span></em>
@@ -229,29 +279,28 @@ export default function Home() {
                   icon={ArrowDownRight} iconPosition="end">Esplora i cocktail</NavigationLink>
               </div>
             </div>
-            <div className="bar-bottom">
-              <NavigationLink scia="plain" className="bar-scroll" href="#bar" icon={ArrowDown} iconPosition="start">Scorri</NavigationLink>
-              <Gallery />
-            </div>
+            <NavigationLink scia="plain" className="bar-scroll" href="#bar" icon={ArrowDown} iconPosition="start">Scorri</NavigationLink>
+            <Gallery current={choice.index} move={move} />
+            <SmokeEffect />
           </div>
           <section id="bar" aria-labelledby="bar-title">
-            <img className="bar-friends" src="/home/brindisi.webp" alt="Due amici ridono mentre brindano al bancone." loading="lazy" draggable={false} />
+            <img className="bar-friends" src="/home/brindisi.webp" alt="Due amici ridono mentre brindano al bancone." loading="lazy" draggable={false} data-enter />
             <SmokeEffect />
-            <div>
+            <div className="bar-story">
               <p className="bar-label">Il bar</p>
-              <h2 id="bar-title">Vieni come <em>sei.</em></h2>
-              <p className="bar-copy">
+              <h2 id="bar-title" data-enter>Vieni come <em>sei.</em></h2>
+              <p className="bar-copy" data-enter>
                 Ci piace misurare un cocktail al millilitro e perdere il conto delle ore a chiacchierare.
                 Che tu sappia già cosa bere o abbia solo voglia di sederti, da Loruni c’è posto per te.
               </p>
               <NavigationLink scia="underlined" className="bar-link" href="#cocktail" icon={ArrowDown}>Scegli il tuo gusto</NavigationLink>
             </div>
           </section>
-          <Cocktails />
+          <Cocktails choice={choice} choose={choose} />
           <section id="contatti" aria-labelledby="contact-title">
             <SmokeEffect />
-            <Brand tone="paper" variant="outline" decorative />
-            <h2 id="contact-title">Ci <em>sentiamo?</em></h2>
+            <div data-enter><Brand tone="paper" variant="outline" decorative /></div>
+            <h2 id="contact-title" data-enter>Ci <em>sentiamo?</em></h2>
             <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={Mail}>{legalConfig.controller.privacyEmail}</Link>
           </section>
         </main>

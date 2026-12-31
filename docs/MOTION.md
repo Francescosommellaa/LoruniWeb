@@ -336,6 +336,10 @@ Dopo entrambe le build esegui `node scripts/check-page-scroll.mjs <percorso-play
 
 ### Home e pagine del sito
 
+31 dicembre 2026 · La home apre con il ritratto di un cocktail, racconta il bar, permette di esplorare i tre gusti e termina con il recapito. La galleria e i pannelli condividono la scelta. Cambiando foto si aggiornano nome, avanzamento, luce di fondo e profilo aperto. «Esplora i cocktail» raggiunge quel profilo con l’ancora nativa. Scegliendo un altro gusto si aggiorna anche la galleria. Chiudendo la descrizione resta visibile l’ultima foto. Button mantiene il segno più o meno e CollapsePanel gestisce l’apertura, il rientro e lo stato inerte.
+
+Ogni sezione entra una volta con uno sfalsamento di 65 ms. Un solo IntersectionObserver avvia i tween GSAP locali. Testi e azioni restano disponibili durante l’ingresso. In movimento ridotto mostra subito lo stato finale, anche a gesto iniziato. Al ripristino tornano attive le interazioni senza ripetere gli ingressi. Dopo la build verifica anche con `node scripts/check-home-story.mjs <percorso-playwright>` a 1440, 390 e 320 px.
+
 Il 28 dicembre 2026 il titolare ha richiesto Cursor, SmokeEffect e Button sulla landing. Usare Cursor senza lente con puntatore fine e fumo al trascinamento nelle sezioni della home, grigio sul fondo chiaro. Escludere l’avvio della scia dai comandi, garantire scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati ripristinano il puntatore di sistema e fermano il fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
 
 Nella testata della home la linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
