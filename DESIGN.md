@@ -131,11 +131,13 @@ Nello Studio i comandi con sola icona mostrano il proprio nome con Tooltip. Lo s
 
 ## Toast
 
-29 dicembre 2026 · [Toast](src/components/Toast.tsx) conferma un esito senza interrompere la pagina. Segui gli [usi di Geist](https://vercel.com/geist/toast) con il materiale Fluttuante Menu di Loruni, testo Body M e un solo messaggio in basso a destra. Su schermi stretti lascia andare a capo testo e azione. Conferma, avviso ed errore abbinano il testo a un segno distinto nei colori semantici di stato. Usa Link per un riferimento, Button per un’azione facoltativa e Action Button per chiudere. Mantieni nella pagina le istruzioni indispensabili.
+31 dicembre 2026 · [Toast](src/components/Toast.tsx) conferma un esito senza interrompere la pagina. Ogni apertura, anche dallo stesso comando, aggiunge una carta in primo piano in basso a destra. Le precedenti risalgono e arretrano leggermente. Sovrapponi solo i bordi, lasciando leggibili i messaggi e raggiungibili tutti i comandi. Se manca spazio, consenti di scorrere la pila. Nessuna scadenza o sostituzione automatica. La X chiude solo la sua carta. Esc chiude quella con il focus o, in assenza di focus nella pila, la più recente. Mantieni la precedenza di menu e dialoghi.
+
+Usa il materiale Fluttuante Menu di Loruni e testo Body M. Su schermi stretti lascia andare a capo testo e azione. Conferma, avviso ed errore abbinano il testo a un segno distinto nei colori semantici di stato. Usa Link per un riferimento, Button per un’azione facoltativa e Action Button per chiudere. Mantieni nella pagina le istruzioni indispensabili.
 
 ## Error
 
-29 dicembre 2026 · [Error](src/components/Error.tsx) resta accanto alla risorsa che non si è caricata. Indica cosa manca e come proseguire. Per validare un campo usa Field. Per un esito temporaneo usa Toast. Il cerchio di avviso di Field e il testo condividono la tinta semantica Error, anche su scuro. Allinea il simbolo alla prima riga. A Body S, M e L corrispondono le icone S, M e L. La taglia predefinita è Medium.
+29 dicembre 2026 · [Error](src/components/Error.tsx) resta accanto alla risorsa che non si è caricata. Indica cosa manca e come proseguire. Per validare un campo usa Field. Per comunicare un esito usa Toast. Il cerchio di avviso di Field e il testo condividono la tinta semantica Error, anche su scuro. Allinea il simbolo alla prima riga. A Body S, M e L corrispondono le icone S, M e L. La taglia predefinita è Medium.
 
 L’etichetta iniziale «Errore» può indicare la sezione o essere omessa quando il messaggio basta. Per un errore di sistema passa un messaggio pubblico e un riferimento stabile in `error`. Mostra il riferimento solo su richiesta con Collapse Small. Lascia al contesto l’annuncio degli aggiornamenti e il comando per riprovare.
 

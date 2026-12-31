@@ -126,9 +126,9 @@ Dopo la build esegui `node scripts/check-split-button.mjs <percorso-playwright>`
 
 ## Toast
 
-29 dicembre 2026 · Apri `#componenti/toast` tra Fieldset ed Error. La [scheda](../studio/ToastPage.tsx) usa il template di Button per i dieci esempi di [Geist Toast](https://vercel.com/geist/toast). Le demo e il codice copiabile provengono dagli stessi moduli TSX. Prova il messaggio semplice, il testo su più righe, JSX, Link, la persistenza, un’azione, Annulla, conferma, avviso ed errore.
+31 dicembre 2026 · Apri `#componenti/toast` tra Fieldset ed Error. La [scheda](../studio/ToastPage.tsx) usa il template di Button per i dieci esempi ispirati a [Geist Toast](https://vercel.com/geist/toast). Le demo e il codice copiabile provengono dagli stessi moduli TSX. Prova il messaggio semplice, il testo su più righe, JSX, Link, le carte sovrapposte, un’azione, Annulla, conferma, avviso ed errore.
 
-Dopo la build esegui `node scripts/check-toast.mjs <percorso-playwright>`. Controlla che il messaggio lasci il focus sul pulsante iniziale, che Annulla ripristini Luna e che il riferimento alla carta resti nella demo. Verifica anche pausa e scadenza, Esc, cambio di messaggio, entrambi i temi e movimento ridotto.
+Dopo la build esegui `node scripts/check-toast.mjs <percorso-playwright>`. Controlla che il messaggio lasci il focus sul pulsante iniziale, che Annulla ripristini Luna e che il riferimento alla carta resti nella demo. Apri più notifiche, anche identiche. Verifica la permanenza oltre i vecchi tempi di lettura, l’ordine delle carte, la chiusura singola con X ed Esc, entrambi i temi e il movimento ridotto.
 
 ## Error
 
