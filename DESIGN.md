@@ -58,6 +58,8 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 ### Disabled
 
+31 dicembre 2026 · #310. Per File Upload interamente disabilitato usa la stessa palette e le stesse verifiche di Input definite in #297. Includi il testo del comando, le istruzioni, il contatore e le icone di Superficie, Deposito e Raccolta. Mantieni il bordo tratteggiato di Deposito con la tinta del testo disabilitato. Il limite di file e il controllo della firma sono stati distinti. Se è bloccata solo la scelta, mantieni leggibili i dati dei file e disponibili le azioni consentite.
+
 30 dicembre 2026 · #297. Il titolare estende la palette di Input e Number Input ai campi interamente disabilitati di Select, Textarea, Combobox, MultiSelect, Date Picker e Time Picker. La regola comune sostituisce la limitazione di #273. Confronta ciascun campo direttamente con Input, compresi valore, segnaposto, icone, frecce e contatori. Usa `--disabled-label` (#BDBDBE su chiaro, #454548 su scuro, GrayText in colori forzati) e gli stessi fondi (#F6F6F6 su chiaro e #252529 su scuro). Controlla tinte esatte, fondo meno marcato rispetto alla pagina e distinzione di almeno 3 a 1 dal valore attivo al posto delle soglie di 4,5 e 1,25 a 1 per lo stato interamente disabilitato. Mantieni almeno 4,5 a 1 sul valore attivo. Conserva le regole delle singole opzioni di menu, dei comandi bloccati separatamente, del caricamento e della sola lettura.
 
 30 dicembre 2026 · #290. Il titolare estende a Number Input interamente disabilitato la palette di Input. Valore, segnaposto, unità, divisori e comandi di entrambe le modalità usano `--disabled-label`, compreso GrayText nei colori forzati. Per il campo e i due pulsanti esterni del Contatore usa gli stessi fondi attenuati di Input. I comandi interni restano trasparenti. Per il campo interamente disabilitato le tinte esatte, il fondo meno marcato rispetto alla pagina e la distinzione di almeno 3 a 1 dal valore attivo sostituiscono le soglie di 4,5 e 1,25 a 1.
@@ -669,7 +671,9 @@ Per **entrambi gli slider** in Disabled conserva la palette condivisa del 28 dic
 
 ## File Upload
 
-28 dicembre 2026 · Il titolare ha approvato **Superficie** (campo e lista), **Deposito** (rilascio esteso) e **Raccolta** (griglia) solo come simulazione in Studio con contratto di sicurezza. Riusa Field, le superfici di Select, Button, Impulso Soft, il rimbalzo elastico e Brace sui due fondi. Disabled accanto all’esempio disponibile. Al limite mantieni la rimozione. Il deposito ha sempre un’alternativa da tastiera.
+28 dicembre 2026 · Il titolare ha approvato **Superficie** (campo e lista), **Deposito** (rilascio esteso) e **Raccolta** (griglia) solo come simulazione in Studio con contratto di sicurezza. Riusa Field, le superfici di Select, Button, Impulso Soft, il rimbalzo elastico e Brace sui due fondi. Al limite mantieni la rimozione. Il deposito ha sempre un’alternativa da tastiera.
+
+31 dicembre 2026 · #310. In Campi disabilitati mostra una volta ciascuna delle tre modalità, secondo la regola [Disabled](#disabled). Per il singolo file usa [Error](#error) Small accanto ai dati del file. Spiega il motivo del rifiuto una sola volta e offri Riprova solo per un errore temporaneo recuperabile. Per gli errori di selezione usa Field. Dopo la rimozione del file elimina anche il relativo errore.
 
 I file locali restano Selezionati, senza invio, anteprima, progresso o approvazione. Solo i campioni dichiarati possono mostrare gli stati successivi. La fine del trasferimento porta a Verifica. Solo dopo esito positivo si vede l’anteprima di esempio. Nessun PDF reale senza CDR. Vedi [contratto e condizioni per la produzione](docs/FILE-UPLOAD.md).
 
