@@ -1,94 +1,36 @@
-import { useState } from 'react'
-import { Button } from '../src/components/Button'
-import { Slider } from '../src/components/Slider'
-import { Cursor } from '../src/components/cursor/Cursor'
-import { DisabledComparison } from './DisabledComparison'
-import { ComponentsLink } from './ComponentsLink'
-import './text-input-page.css'
-import './select-page.css'
+import type { ComponentGuide } from './component-guide'
+import { fieldExample } from './FieldExample'
+import { Esempio as Dimensioni } from './slider/Dimensioni'
+import dimensioni from './slider/Dimensioni.tsx?raw'
+import { Esempio as Continuo } from './slider/Continuo'
+import continuo from './slider/Continuo.tsx?raw'
+import { Esempio as Disabilitato } from './slider/Disabilitato'
+import disabilitato from './slider/Disabilitato.tsx?raw'
+import { Esempio as Regolazioni } from './slider/Regolazioni'
+import regolazioni from './slider/Regolazioni.tsx?raw'
 import './slider-page.css'
 
-const percent = (n: number) => n + '%'
-const degrees = (n: number) => n.toLocaleString('it-IT') + ' °C'
-const sizes = [['compact', 0], ['default', 60], ['touch', 75], ['large', 100]] as const
-
-function Examples({ surface }: { surface: 'light' | 'dark' }) {
-  const title = 'slider-' + surface
-  const [intensity, setIntensity] = useState(50)
-  const [confirmed, setConfirmed] = useState(50)
-  const [result, setResult] = useState('')
-  return <section className="input-examples slider-examples" data-surface={surface} aria-labelledby={title}>
-    <h2 id={title}>{surface === 'dark' ? 'Fondo scuro' : 'Fondo chiaro'}</h2>
-    <div className="slider-sizes">
-      {sizes.map(([size, value]) => <Slider key={size} size={size} surface={surface}
-        label={size[0].toUpperCase() + size.slice(1)} defaultValue={value} formatValue={percent} />)}
-      <Slider label="Non disponibile" surface={surface} defaultValue={60} formatValue={percent} disabled />
-    </div>
-    <form className="select-example" onChange={() => setResult('')} onSubmit={event => {
-      event.preventDefault()
-      const data = new FormData(event.currentTarget)
-      setResult('Intensità ' + percent(Number(data.get('intensita'))) + ' · Temperatura ' + degrees(Number(data.get('temperatura'))))
-    }} onReset={() => {
-      setIntensity(50)
-      setConfirmed(50)
-      setResult('')
-    }}>
-      <h3>Regolazioni</h3>
-      <div>
-        <Slider label="Intensità" surface={surface} name="intensita" id={title + '-intensita'}
-          description="Tra una tacca e l’altra puoi scegliere ogni punto percentuale."
-          value={intensity} onValueChange={setIntensity} onValueCommit={setConfirmed}
-          formatValue={percent} marks={[0, 25, 50, 75, 100]} />
-        <p className="slider-confirmed">Ultima conferma <strong>{percent(confirmed)}</strong></p>
-      </div>
-      <Slider label="Temperatura" surface={surface} name="temperatura"
-        min={-10} max={10} step={0.1} defaultValue={-2.5} formatValue={degrees} showLimits />
-      <Slider label="Volume" surface={surface} name="volume" defaultValue={60} formatValue={percent} disabled />
-      <div className="select-actions">
-        <Button type="submit" size="small">Verifica</Button>
-        <Button type="reset" variant="secondary" size="small">Ripristina</Button>
-      </div>
-      <output>{result}</output>
-    </form>
-    <div className="slider-extra">
-      <h3>Continuo</h3>
-      <Slider label="Luce ambiente" surface={surface} step="any" defaultValue={65}
-        showValue={false} fullWidth={false} formatValue={n => percent(Math.round(n))} />
-    </div>
-  </section>
-}
-
-export function SliderPage() {
-  return <article className="components input-page">
-    <ComponentsLink />
-    <h1 id="titolo">Slider</h1>
-    <p className="lead">Superficie · Trascina il cursore o premi un punto della traccia. Il riempimento segue il gesto e il cursore si assesta al rilascio.</p>
-    <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
-    </Cursor>
-    <DisabledComparison>
-      {props => <Slider {...props} label="Livello" defaultValue={60} formatValue={percent} />}
-    </DisabledComparison>
-    <h2>Prova la regolazione</h2>
-    <p>In Intensità confronta il valore accanto alla traccia con l’ultima conferma. Tieni premuta una freccia e rilasciala. Con Home ed End raggiungi i due estremi.</p>
-    <p>Porta Temperatura sotto zero. Verifica mostra i valori del modulo e Ripristina riporta le regolazioni al punto di partenza. La prova rimane sul dispositivo.</p>
-    <h2>Proprietà e stati</h2>
-    <dl className="input-reference">
-      <dt>Valore</dt>
-      <dd>Intensità usa value e onValueChange per aggiornarsi a ogni variazione. onValueCommit conferma la scelta al termine del gesto. Temperatura parte da defaultValue e si regola a decimi di grado.</dd>
-      <dt>Scala</dt>
-      <dd>min e max fissano i limiti, step determina il passo. Con step impostato su “any” la corsa è continua. marks aggiunge tacche indipendenti dal passo. showLimits mostra gli estremi.</dd>
-      <dt>Dimensioni</dt>
-      <dd>size sceglie Compact (16 px), Default (20 px), Touch (24 px) o Large (32 px). Compact parte al minimo (Minimum), Large al massimo (Maximum). fullWidth estende la traccia allo spazio disponibile.</dd>
-      <dt>Testo e unità</dt>
-      <dd>label identifica il controllo, description lo descrive e surface adatta i colori al fondo. formatValue aggiunge l’unità anche per chi usa un lettore di schermo. Luce ambiente disattiva showValue e fullWidth.</dd>
-      <dt>Hover e Active</dt>
-      <dd>Al passaggio il riempimento si schiarisce. Premi e tieni fermo il cursore per vederlo comprimersi al 91%.</dd>
-      <dt>Dragging e Focus</dt>
-      <dd>Il cursore si allarga durante il trascinamento e si assesta in 340 ms. Tab attiva Impulso Soft. Con movimento ridotto rimane il contorno e il valore cambia subito.</dd>
-      <dt>Disabled e modulo</dt>
-      <dd>Confronta Non disponibile con Default allo stesso valore. disabled blocca Volume e lo esclude dal modulo. name identifica il dato numerico. form collega un modulo esterno. id, ref, eventi e attributi ARIA raggiungono l’input nativo.</dd>
-    </dl>
-  </article>
+export const sliderGuide: ComponentGuide = {
+  description: 'Usa Slider per regolare un valore tra un minimo e un massimo.',
+  examples: [
+    { id: 'dimensioni', title: 'Dimensioni',
+      description: 'Le tracce Compact, Default, Touch e Large misurano 16, 20, 24 e 32 px in altezza.',
+      ...fieldExample(Dimensioni, dimensioni) },
+    { id: 'continuo', title: 'Regolazione continua',
+      description: 'Trascina la presa senza scatti. Il valore resta accessibile anche quando la cifra è nascosta.',
+      ...fieldExample(Continuo, continuo) },
+    { id: 'disabled', title: 'Controlli disabilitati',
+      description: 'I valori restano visibili. Il trascinamento e la pressione sulla traccia non li modificano.',
+      ...fieldExample(Disabilitato, disabilitato, 'disabled') },
+    { id: 'regolazioni', title: 'Regolazioni',
+      description: 'Cambia l’intensità e osserva il valore confermato al rilascio. Prova anche i decimi di grado e ripristina le impostazioni.',
+      ...fieldExample(Regolazioni, regolazioni) },
+  ],
+  practices: [
+    { label: 'Scelta del campo', text: 'Per scegliere due estremi usa RangeSlider. Per inserire un numero preciso usa Number Input.' },
+    { label: 'Etichetta', text: <>Indica cosa regoli con <code>label</code>. Usa <code>formatValue</code> per mostrare e annunciare la stessa unità di misura.</> },
+    { label: 'Valore', text: <><code>step</code> imposta l’incremento. Le tacche di <code>marks</code> servono da riferimento e non impongono un passo.</> },
+    { label: 'Conferma', text: <>Aggiorna il valore con <code>onValueChange</code>. Per applicarlo alla fine del gesto usa <code>onValueCommit</code>. Il modulo riceve il numero senza unità.</> },
+    { label: 'Tastiera', text: 'Usa Tab per raggiungere il cursore, le frecce per regolarlo e Home o Fine per raggiungere gli estremi.' },
+  ],
 }

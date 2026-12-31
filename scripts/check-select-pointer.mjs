@@ -1,3 +1,4 @@
+import { fieldGuide, freshExample, setTheme } from './studio-theme.mjs'
 // Chrome normally runs headless with scrollbars hidden. Check the painted popup.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -45,7 +46,7 @@ async function pointer(panel) {
   await page.waitForTimeout(320)
 }
 
-async function brace(panel) {
+async function brace(panel, theme) {
   const field = panel.getByRole('combobox', { name: 'Fascia oraria' })
   await field.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
   await field.click()
@@ -90,7 +91,8 @@ async function brace(panel) {
     return rows
   }, [...shot])
   assert.ok(colors.includes('231,69,29'), 'Indicatore Vermilion visibile')
-  assert.ok(colors.includes('244,192,179'), 'Traccia percorsa visibile sulla superficie chiara')
+  assert.ok(colors.includes(theme === 'Fondo scuro' ? '118,47,31' : '244,192,179'),
+    'Traccia percorsa visibile · ' + theme)
   await page.mouse.move(x - 5, end.top + end.height - 40)
   await page.mouse.down()
   await page.mouse.move(x - 5, end.top + 20, { steps: 10 })
@@ -108,12 +110,14 @@ try {
   for (const test of [pointer, brace]) {
     for (const name of ['Fondo chiaro', 'Fondo scuro']) {
       await page.goto(url)
-      const panel = page.getByRole('region', { name })
+      if (/scuro|dark/.test(name)) await freshExample(page)
+      await setTheme(page, name)
+      const panel = fieldGuide(page, name)
       await panel.waitFor()
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(320)
       try {
-        await test(panel)
+        await test(panel, name)
         console.log(name, test.name, 'PASS')
       } catch (error) {
         console.error(name, test.name, error)

@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react'
-import { Button } from './Button'
+import { ActionButton } from './ActionButton'
 import { NavigationLink } from './NavigationLink'
 import './BackToTop.css'
 
@@ -19,6 +19,6 @@ export function BackToTop({ href, onReturn, atBottom = true, background = 'light
   return href !== undefined
     ? <NavigationLink className={classes} data-bottom={atBottom || undefined} href={href}
         aria-label="Torna in alto" surface={variant} icon={ArrowUp} iconPosition="only" />
-    : <Button className={classes} data-bottom={atBottom || undefined} size="large" variant={variant}
-        aria-label="Torna in alto" icon={<ArrowUp />} iconPosition="only" onClick={onReturn} />
+    : <ActionButton action="back-to-top" className={className} atBottom={atBottom} background={background}
+        aria-label="Torna in alto" onReturn={onReturn} />
 }

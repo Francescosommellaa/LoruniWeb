@@ -147,7 +147,9 @@ try {
         if (pressed) await page.mouse.down()
         await page.mouse.move(x, y, { steps: 6 })
       }
-      assert.equal(await page.getByRole('radio').count(), 0)
+      assert.equal(await page.locator('header [aria-label="Tema"]').getByRole('radio').count(), 3)
+      assert.equal(await page.getByRole('radio').count(), 3)
+      assert.equal(await page.locator('main').getByRole('radio').count(), 0)
       await move()
       const hasSmoke = () => smoke.evaluate(canvas => canvas.getContext('2d')
         .getImageData(0, 0, canvas.width, canvas.height).data.some((v, i) => i % 4 === 3 && v > 0))

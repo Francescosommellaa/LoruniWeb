@@ -1,3 +1,5 @@
+import { fieldGuide, setTheme } from './studio-theme.mjs'
+import { assertSelected } from './selected-option.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,7 +20,8 @@ async function check(width, height, surface) {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.setDefaultTimeout(5000)
   await page.goto(url + '#componenti/combobox')
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  await setTheme(page, surface)
+  const demo = fieldGuide(page, surface)
   const field = name => demo.getByRole('combobox', { name, exact: true })
   const prodotto = field('Prodotto')
   await prodotto.waitFor()
@@ -108,15 +111,19 @@ async function check(width, height, surface) {
   await page.waitForTimeout(320)
   assert.equal(await selected.getAttribute('aria-selected'), 'true')
   const color = await selected.evaluate(el => getComputedStyle(el).color)
-  assert.notEqual(color, await option('Spritz').evaluate(el => getComputedStyle(el).color))
+  await assertSelected(selected, surface)
+  assert.equal(await option('Spritz').evaluate(el => getComputedStyle(el).color),
+    surface === 'scuro' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)')
+  assert.equal(await option('Spritz').locator('svg.lucide-check').count(), 0)
   if (!touch) {
     await selected.hover()
     await page.mouse.down()
-    assert.ok(await selected.locator('svg.lucide-check').isVisible())
+    await assertSelected(selected, surface, true)
     assert.equal(await selected.evaluate(el => getComputedStyle(el).color), color)
     await option('Spritz').hover()
     await page.mouse.up()
     assert.equal(await selected.getAttribute('aria-selected'), 'true')
+    await assertSelected(selected, surface)
   }
   const disabled = option('Negroni')
   assert.ok(await disabled.isDisabled())
@@ -150,7 +157,7 @@ async function check(width, height, surface) {
   assert.equal(await prodotto.inputValue(), 'Americano')
   assert.equal(await prodotto.getAttribute('aria-expanded'), 'false')
   await prodotto.fill('spr')
-  await click(demo.locator('h2'))
+  await click(demo.locator('h2').first())
   assert.equal(await prodotto.inputValue(), 'Americano')
   await click(demo.getByRole('button', { name: 'Cancella Prodotto' }))
   assert.equal(await value(), '')
@@ -261,10 +268,12 @@ async function checkSurface() {
   try {
     const page = await chrome.newPage({ viewport: { width: 1440, height: 940 } })
     await page.goto(url + '#componenti/combobox')
-    await page.locator('.input-examples').first().waitFor()
+    await page.locator('.combobox-guide').first().waitFor()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(320)
-    for (const demo of await page.locator('.input-examples').all()) {
+    for (const surface of ['light', 'dark']) {
+      await setTheme(page, surface)
+      const demo = page.locator('.combobox-guide')
       const field = demo.getByRole('combobox', { name: 'Prodotto' })
       await field.fill('am')
       const ghost = demo.locator('.combobox-suggestion')

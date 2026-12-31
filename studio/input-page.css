@@ -1,0 +1,14 @@
+.input-guide .example-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: end;
+}
+.input-guide .example-row > * { min-width: 0; }
+.input-guide .example-row:has(.input-split) { align-items: start; }
+.input-guide .example-row:has(.input-split),
+.input-guide .example-row > [data-example] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--dimensions-spacing-16);
+}
+.input-guide .example-row > [data-example] { grid-column: 1 / -1; }

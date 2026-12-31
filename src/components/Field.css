@@ -1,7 +1,24 @@
+/* The hint is italic only while the available editor or picker is empty. */
+:root, [data-surface="light"] {
+  --field-placeholder: color-mix(in srgb, var(--colori-base-neutral-600) 95%, var(--colori-semantici-ui-text-primary));
+}
+[data-surface="dark"] { --field-placeholder: var(--colori-base-neutral-400); }
+:is(input, textarea):enabled::placeholder,
+.select-trigger:enabled:not([aria-busy="true"], [aria-disabled="true"]) .select-value[data-placeholder] {
+  color: var(--field-placeholder);
+  font-style: italic;
+  opacity: 1;
+}
+.loruni-field :is(input, textarea):disabled::placeholder {
+  color: var(--field-muted);
+  opacity: 1;
+}
+
 .loruni-field {
   --field-ink: var(--colori-semantici-ui-text-primary);
   --field-secondary: var(--colori-semantici-ui-text-secondary);
   --field-muted: var(--colori-semantici-ui-text-muted);
+  --field-fixed: var(--colori-base-neutral-500);
   --field-fill: var(--colori-semantici-ui-surface-subtle);
   --field-hover: var(--colori-semantici-ui-border-subtle);
   --field-error: var(--colori-semantici-ui-status-error-foreground);
@@ -19,6 +36,7 @@
   --field-ink: var(--colori-semantici-ui-text-inverse);
   --field-secondary: var(--colori-semantici-brand-surface);
   --field-muted: var(--colori-semantici-ui-border-subtle);
+  --field-fixed: color-mix(in srgb, var(--colori-base-neutral-500) 95%, var(--field-ink));
   --field-fill: color-mix(in srgb, var(--colori-semantici-brand-dominant), var(--colori-semantici-ui-text-secondary));
   --field-hover: var(--colori-semantici-ui-border-control);
   --field-error: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 75%, var(--colori-semantici-ui-status-error-foreground));
@@ -36,10 +54,20 @@
   color: var(--disabled-label);
   cursor: not-allowed;
 }
+/* Share the disabled editor palette. A single blocked step affects only that button. */
+.loruni-field :is(.text-input:has(> input:disabled), .select-trigger:disabled, .loruni-textarea:disabled,
+    .input-split:has(input:disabled), .number-row:has(input:disabled), .number-step:disabled, .slider-row:has(input:disabled)) {
+  --disabled-ink: var(--disabled-label);
+  --field-inactive: var(--colori-base-neutral-100);
+  .loruni-field[data-surface="dark"] & {
+    --field-inactive: color-mix(in srgb, var(--colori-semantici-brand-dominant) 80%, var(--colori-semantici-ui-text-secondary));
+  }
+}
 .loruni-field :is(.text-input:has(input:disabled), .select-trigger:disabled, .loruni-textarea:disabled,
     .loruni-select:not([aria-busy]) > .select-trigger[aria-disabled="true"]) {
   --field-fill: var(--field-inactive);
   --field-ink: var(--disabled-ink);
+  --field-fixed: var(--disabled-ink);
   --field-muted: var(--disabled-ink);
   --field-secondary: var(--disabled-ink);
   --field-hover: var(--disabled-edge);
@@ -51,9 +79,21 @@
   --inset: var(--dimensions-spacing-12);
   --gap: var(--dimensions-spacing-8);
   --field-border: var(--dimensions-border-default);
+  --divider: color-mix(in srgb, var(--field-hover) 65%, transparent);
   position: relative;
   min-width: 0;
   color: var(--field-secondary);
+}
+/* Attach the divider to the first action so it disappears with a hidden Clear. */
+.text-input-end > button:has(~ button) { position: relative; }
+.text-input-end > button:has(~ button)::after,
+.loruni-select .select-clear::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block: max(var(--gap), (var(--height) - var(--icon)) / 2);
+  border-inline-end: var(--field-border) solid var(--divider);
+  pointer-events: none;
 }
 .text-input[data-size="small"], .loruni-select[data-control-height="compact"] {
   --height: var(--dimensions-control-height-compact);

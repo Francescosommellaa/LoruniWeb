@@ -7,8 +7,11 @@ function atEnd(input: HTMLInputElement) {
 
 export function useAssistedSearch({
   results, busy, listId, open, query, autoComplete, editing, text, choose, toggle, edit, restore,
+  segment, candidate: customValue,
 }: {
   results: ComboboxOptions
+  segment?: boolean
+  candidate?: string
   busy?: boolean
   listId: string
   open: boolean
@@ -54,7 +57,9 @@ export function useAssistedSearch({
       case 'Enter':
         if (open || editing) {
           event.preventDefault()
-          if (active && !event.repeat) choose(active.value)
+          const match = segment && editing && enabled.length === 1 ? enabled[0].value : undefined
+          const next = active?.value ?? customValue ?? match
+          if (next && !event.repeat) choose(next)
         }
         break
       case 'ArrowDown':

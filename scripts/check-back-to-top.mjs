@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 // After both builds, pass the path to the existing Playwright installation.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -16,23 +17,30 @@ try {
     page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
     await page.goto(url)
     await page.getByRole('heading', { level: 1, name: 'Componenti' }).waitFor()
-    const entry = page.getByRole('link', { name: 'BackToTop', exact: true })
-    assert.equal(await entry.count(), 1, 'BackToTop nell’indice dei componenti')
+    assert.equal(await page.getByRole('link', { name: 'BackToTop', exact: true }).count(), 0)
+    const entry = page.getByRole('link', { name: 'Action Button', exact: true })
+    assert.equal(await entry.count(), 1, 'Action Button nell’indice dei componenti')
     if (touch) await entry.tap()
     else await entry.click()
-    await page.waitForURL(url + '/back-to-top')
-    await page.getByRole('heading', { level: 1, name: 'BackToTop' }).waitFor()
+    await page.waitForURL(url + '/action-button')
+    await page.getByRole('heading', { level: 1, name: 'Action Button' }).waitFor()
+    const heading = page.getByRole('heading', { level: 2, name: 'BackToTop', exact: true })
+    await heading.waitFor()
     await page.waitForTimeout(500)
-    const regions = page.locator('article [role=region]')
-    assert.equal(await regions.count(), 2)
+    const regions = page.locator('article .return-study [role=region]')
+    assert.equal(await regions.count(), 1)
     const positions = () => regions.evaluateAll(nodes => [scrollY, ...nodes.map(node => node.scrollTop)])
-    for (const i of [0, 1]) {
-      const region = regions.nth(i)
+    for (const surface of ['light', 'dark']) {
+      if (/scuro|dark/.test(surface)) await freshExample(page)
+      await setTheme(page, surface)
+      const region = regions
+      assert.equal(await region.getAttribute('data-surface'), surface)
+      await region.evaluate(el => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }))
       const button = region.getByRole('button', { name: 'Torna in alto' })
       await region.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
       await page.waitForTimeout(450)
       const before = await positions()
-      assert.ok(before[i + 1] > 0)
+      assert.ok(before[1] > 0)
       const shape = () => button.evaluate(el => {
         const style = getComputedStyle(el, '::after')
         return [parseFloat(style.width), parseFloat(style.height), Number(getComputedStyle(el.querySelector('.button-content')).opacity)]
@@ -47,11 +55,11 @@ try {
       if (touch) await button.tap()
       else await button.click()
       await page.waitForTimeout(110)
-      const middle = (await positions())[i + 1]
-      assert.ok(middle > 0 && middle < before[i + 1], 'risalita graduale')
+      const middle = (await positions())[1]
+      assert.ok(middle > 0 && middle < before[1], 'risalita graduale')
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.waitForTimeout(90)
-      before[i + 1] = 0
+      before[1] = 0
       assert.deepEqual(await positions(), before, 'solo la regione attivata torna in cima')
       assert.ok(await region.evaluate(el => el === document.activeElement))
       await page.keyboard.press('End')
@@ -62,10 +70,13 @@ try {
       await page.keyboard.press('Enter')
       await page.waitForTimeout(70)
       assert.deepEqual(await positions(), before, 'ritorno da tastiera')
-      assert.equal(page.url(), url + '/back-to-top')
+      assert.equal(page.url(), url + '/action-button')
       await page.emulateMedia({ reducedMotion: 'no-preference' })
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await page.goto(url + '/back-to-top')
+    await page.waitForFunction(() => document.activeElement?.id === 'componenti/action-button/back-to-top')
+    assert.ok(await heading.evaluate(el => el.getBoundingClientRect().top >= 0 && el.getBoundingClientRect().bottom <= innerHeight))
     assert.deepEqual(errors, [])
     console.log('BackToTop', width, 'chiaro, scuro, focus e movimento ridotto OK')
     await page.close()

@@ -1,0 +1,68 @@
+.loruni-status-dot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: var(--dimensions-spacing-8);
+  font: var(--font-ui-body-s);
+  white-space: nowrap;
+  --dot-ink: var(--colori-semantici-ui-text-muted);
+  --dot-tint: var(--colori-semantici-ui-text-inverse);
+}
+.loruni-status-dot[data-state="queued"] {
+  --dot-ink: var(--colori-semantici-ui-status-warning-foreground);
+  --dot-tint: var(--colori-semantici-ui-status-warning-background);
+}
+.loruni-status-dot[data-state="building"] {
+  --dot-ink: var(--colori-semantici-ui-status-info-foreground);
+  --dot-tint: var(--colori-semantici-ui-status-info-background);
+}
+.loruni-status-dot[data-state="ready"] {
+  --dot-ink: var(--colori-semantici-ui-status-success-foreground);
+  --dot-tint: var(--colori-semantici-ui-status-success-background);
+}
+.loruni-status-dot[data-state="error"] {
+  --dot-ink: var(--colori-semantici-ui-status-error-foreground);
+  --dot-tint: var(--colori-semantici-ui-status-error-background);
+}
+.loruni-status-dot[data-state="deleted"] {
+  --dot-ink: var(--colori-semantici-ui-text-primary);
+}
+.status-dot-mark {
+  position: relative;
+  flex: none;
+  width: var(--dimensions-spacing-8);
+  height: var(--dimensions-spacing-8);
+  color: var(--dot-ink);
+  background: currentColor;
+  border-radius: var(--dimensions-radius-full);
+}
+[data-surface="dark"] .status-dot-mark {
+  color: color-mix(in srgb, var(--dot-tint) 75%, var(--dot-ink));
+}
+.loruni-status-dot[data-state="deleted"] .status-dot-mark {
+  box-sizing: border-box;
+  background: transparent;
+  border: var(--dimensions-border-strong) solid;
+}
+.status-dot-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+}
+.loruni-status-dot[data-state="deleted"] .status-dot-wave {
+  inset: calc(-1 * var(--dimensions-border-strong));
+  background: transparent;
+  border: inherit;
+}
+@keyframes status-dot-pulse {
+  from { opacity: .42; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.5); }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .status-dot-wave { animation: status-dot-pulse 1120ms ease-in-out; }
+}
+@media (forced-colors: active) {
+  .status-dot-mark { background: CanvasText; }
+}

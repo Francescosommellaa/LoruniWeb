@@ -1,0 +1,54 @@
+.loruni-skeleton {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--dimensions-radius-m);
+}
+.loruni-skeleton[data-shape="pill"] { border-radius: var(--dimensions-radius-full); }
+.loruni-skeleton[data-shape="squared"] { border-radius: var(--dimensions-radius-none); }
+.loruni-skeleton[inert] {
+  position: relative;
+  overflow: clip;
+  background: var(--material-stroke);
+}
+.loruni-skeleton[inert]:has(> span:empty) { width: 100%; height: 1em; }
+.loruni-skeleton > span { border-radius: inherit; }
+.loruni-skeleton[inert] > span { opacity: 0; }
+
+.skeleton-smoke { display: none; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loruni-skeleton > .skeleton-smoke {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    /* Keep curls round and let the soft edges extend past the clip. */
+    width: auto;
+    min-width: calc(100% + var(--dimensions-spacing-4));
+    aspect-ratio: 1.8;
+    height: 100%;
+    filter: blur(.75px);
+    color: var(--material-stroke);
+    opacity: 0;
+    animation: skeleton-smoke 3700ms ease-in-out;
+  }
+  :is(.loruni-skeleton:nth-child(even), :nth-child(even) > .loruni-skeleton:only-child) > .skeleton-smoke {
+    animation-delay: -1850ms;
+  }
+  :is(.loruni-skeleton:nth-child(3n), :nth-child(3n) > .loruni-skeleton:only-child) > .skeleton-smoke {
+    animation-delay: -925ms;
+  }
+}
+/* The clock also gates the smoke when the user stops motion. */
+@keyframes skeleton-smoke {
+  0%, 100% { opacity: .93; }
+  50% { opacity: .91; }
+}
+@media (forced-colors: active) {
+  .loruni-skeleton[inert] {
+    outline: var(--dimensions-border-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--dimensions-border-default));
+  }
+}

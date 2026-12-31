@@ -29,7 +29,8 @@
 .number-editor input:not(:focus) { text-overflow: ellipsis; }
 .number-row[data-mode="contatore"] input {
   text-align: center;
-  padding-inline: max(var(--inset), var(--clear));
+  padding-inline: max(calc(var(--inset) + var(--input-prefix, 0px)),
+    var(--clear) + var(--inset) + var(--input-suffix, 0px));
 }
 .number-row .number-step {
   display: grid;
@@ -45,9 +46,9 @@
 }
 .number-row > .number-step {
   flex: none;
-  width: var(--touch);
-  height: var(--touch);
-  border-radius: var(--radius-touch);
+  width: var(--height);
+  height: var(--height);
+  border-radius: var(--control-radius);
 }
 .number-row .elastic-indicator {
   width: 100%;
@@ -57,7 +58,7 @@
   border-radius: inherit;
 }
 .number-row > .number-step:enabled .elastic-indicator { background: var(--field-fill); }
-.number-row > .number-step svg { width: var(--dimensions-icon-l); height: var(--dimensions-icon-l); }
+.number-row > .number-step svg { width: var(--glyph); height: var(--glyph); }
 .number-editor .text-input-end button {
   width: var(--action);
   height: var(--action);
@@ -75,7 +76,7 @@
   color: var(--disabled-ink);
 }
 .number-row > .number-step:disabled .elastic-indicator { background: var(--field-inactive); }
-.number-step:disabled .elastic-indicator, .number-row[data-step]:has(input:disabled) {
+.number-row[data-step]:has(input:disabled) {
   transition: none;
   animation: none;
 }
@@ -90,11 +91,10 @@
 @media (any-pointer: coarse) {
   .number-row .number-editor[data-size] {
     --height: var(--touch);
-    --control-radius: var(--radius-touch);
   }
+  .number-row .number-editor[data-size]:not([data-rounded]) { --control-radius: var(--radius-touch); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .number-step .elastic-indicator[data-press]:not([data-bounce]) { scale: var(--elastic-press); }
   .number-row[data-step] {
     --direction: 1;
     animation: number-step var(--elastic-hover-duration) ease-out;

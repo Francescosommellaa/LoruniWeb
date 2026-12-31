@@ -2,8 +2,21 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
-export const earth = [72, 52, 33]
+export const earth = [131, 104, 76]
+export const earthOnDark = [161, 140, 120]
 export const vermilion = [239, 141, 117]
+
+// Exercise real cross-origin navigation and history without contacting the W3C.
+export const colorsURL = 'https://www.w3.org/TR/css-color-4/'
+export const animationURL = 'https://www.w3.org/TR/css-animations-1/'
+export async function localReferences(page) {
+  await page.context().route('https://www.w3.org/**', route => {
+    const request = route.request()
+    assert.ok(request.isNavigationRequest())
+    assert.equal(request.headers().referer, undefined)
+    return route.fulfill({ contentType: 'text/html', body: '<h1>W3C</h1>' })
+  })
+}
 
 // Incognito does not paint :visited. Chrome creates and removes an empty profile per page.
 let context

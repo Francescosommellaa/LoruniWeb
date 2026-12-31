@@ -10,13 +10,15 @@
   initial-value: 0;
 }
 
-:where(.control-surface, .navigation-link, .loruni-link) {
+:where(.control-surface, .navigation-link, .loruni-link, .breadcrumbs, .loruni-banner) {
   --icon-motion: 210ms ease-in-out;
 }
-.control-surface {
+.control-surface, .number-step[data-size] {
   --height: var(--dimensions-control-height-default);
-  --inset: var(--dimensions-spacing-16);
   --glyph: var(--dimensions-icon-m);
+}
+.control-surface {
+  --inset: var(--dimensions-spacing-16);
   --gap-button: var(--dimensions-spacing-8);
   --fill: transparent;
   --text: var(--colori-semantici-ui-text-primary);
@@ -42,27 +44,33 @@
   touch-action: manipulation;
   cursor: pointer;
 }
-.control-surface[data-size="small"] {
+:is(.control-surface, .number-step)[data-size="small"] {
   --height: var(--dimensions-control-height-compact);
-  --inset: var(--dimensions-spacing-12);
   --glyph: var(--dimensions-icon-s);
+}
+.control-surface[data-size="small"] {
+  --inset: var(--dimensions-spacing-12);
   --gap-button: var(--dimensions-spacing-4);
   font: var(--font-ui-label-s);
 }
-.control-surface[data-size="large"] {
+:is(.control-surface, .number-step)[data-size="large"] {
   --height: var(--dimensions-control-height-touch);
-  --inset: var(--dimensions-spacing-20);
   --glyph: var(--dimensions-icon-l);
+}
+.control-surface[data-size="large"] {
+  --inset: var(--dimensions-spacing-20);
   font: var(--font-ui-label-l);
 }
 @media (any-pointer: coarse) {
-  .control-surface[data-size] { --height: var(--dimensions-control-height-touch); }
+  :is(.control-surface, .number-step)[data-size] { --height: var(--dimensions-control-height-touch); }
 }
 .control-surface[data-icon-only] {
   inline-size: var(--height);
   padding: 0;
 }
 .control-surface[data-full] { inline-size: 100%; }
+.loruni-button[data-rounded][data-size] { --control-radius: var(--dimensions-radius-full); }
+.loruni-button[data-rounded]:enabled:not([data-icon-only], [aria-disabled]:not([data-confirmed])) { box-shadow: var(--effect-shadow-low); }
 .control-surface .button-content, .control-surface > svg { grid-area: 1 / 1; }
 .control-surface .button-content {
   display: flex;
@@ -100,10 +108,10 @@
   --hover-text: var(--colori-base-earth-400);
   --pressed: var(--colori-semantici-ui-surface-subtle);
 }
-/* Keep light ink over both the wave and the exposed dark background. */
-.dark-controls > .control-surface:is(
+/* Light menus keep their own ink even when opened over a dark page. */
+:is(.dark-controls > *, :root[data-surface="dark"] *).control-surface:is(
   [data-variant="ghost"], [data-variant="outline"], .navigation-link:not([data-variant])
-):not(:disabled, [aria-disabled]) {
+):not(:disabled, [aria-disabled], :where(.floating-menu[data-surface="light"] *)) {
   --text: var(--colori-semantici-ui-text-inverse);
   --hover-text: var(--text);
   --hover: var(--colori-base-neutral-800);
@@ -138,28 +146,35 @@
   background: var(--feedback, var(--fill));
 }
 .control-surface:is(:focus-visible, [data-sample="focus"]) {
-  outline: var(--dimensions-border-strong) solid var(--colori-semantici-ui-action-primary);
+  outline: var(--dimensions-border-strong) solid var(--impulso-ink);
   outline-offset: var(--dimensions-spacing-2);
 }
 .control-surface:is(:disabled, [aria-disabled]):not([aria-busy], [data-confirmed]) {
-  --text: var(--disabled-action-ink);
+  --text: var(--link-disabled);
   cursor: not-allowed;
   box-shadow: none;
 
-  &[data-variant="outline"] { --stroke: var(--disabled-edge); }
-  &[data-variant="primary"], &[data-variant="secondary"] {
-    --text: var(--disabled-on-pale);
-    --fill: var(--disabled-pale);
+  &[data-variant="outline"] { --stroke: currentColor; }
+  &[data-variant="primary"] {
+    --text: var(--disabled-on-primary);
+    --fill: var(--disabled-primary);
   }
-  &[data-variant="primary"] { --fill: var(--disabled-primary); }
+  &[data-variant="secondary"] {
+    --text: var(--disabled-on-secondary);
+    --fill: var(--disabled-secondary);
+  }
 }
 .control-surface[aria-busy] { cursor: progress; }
-.button-shaker {
-  stroke-width: var(--dimensions-border-strong);
-  transform: rotate(-32deg);
-}
 .control-surface[data-confirmed] { cursor: default; }
 .control-surface:is([aria-busy], [data-confirmed]) .button-content { opacity: 0; }
+
+.loruni-button[data-loading-label] { --gap-button: var(--dimensions-spacing-8); }
+/* Reserve a shaker slot even when the resting label has no icon. */
+.loruni-button[data-loading-label] .button-label:only-child {
+  padding-inline: calc((var(--glyph) + var(--gap-button)) / 2);
+}
+.loruni-button[data-loading-label][aria-busy] .button-content { opacity: 1; }
+.loruni-button[data-loading-label][aria-busy] .button-glyph:last-child { visibility: hidden; }
 
 /* Cancel in-flight transitions when motion is reduced or the action becomes unavailable. */
 .control-surface, .control-surface .button-content, .control-surface .button-glyph,
@@ -249,21 +264,14 @@
     translate: var(--icon-shift, 0px) 0;
     transition: translate var(--icon-motion);
   }
+  .loruni-button[data-prefix-icon]:is(:not(:disabled, [aria-disabled]), [data-confirmed]) .button-glyph:first-child {
+    translate: calc(-1 * var(--icon-shift, 0px)) 0;
+    transition: translate var(--icon-motion);
+  }
   .control-surface[data-confirmed] > svg {
     animation: button-settle 320ms ease-in-out;
   }
   .control-surface[data-confirmed] > svg path { animation: button-draw 320ms ease-in-out; }
-  .button-shaker {
-    --swing: var(--dimensions-spacing-2);
-    --back: calc(-1 * var(--swing));
-    animation: button-shake 1400ms ease-in-out infinite;
-  }
-}
-@keyframes button-shake {
-  0%, 62%, 100% { transform: rotate(-32deg); }
-  10%, 32% { transform: translate(var(--back), var(--back)) rotate(-52deg); }
-  21%, 43% { transform: translate(var(--swing), var(--swing)) rotate(-24deg); }
-  53% { transform: rotate(-37deg); }
 }
 @keyframes button-flow {
   42% { transform: scaleY(1.13); }

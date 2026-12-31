@@ -1,5 +1,5 @@
 import { useMemo, useState, type KeyboardEvent } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import {
   allowed, availablePeriod, monthGrid, pad, shiftDay, shiftMonth, valid, yearLabel, type DateLimits,
 } from './calendar-date'
@@ -136,8 +136,8 @@ export function DateCalendar(props: CalendarProps) {
     className="select-menu floating-menu brace picker-menu date-calendar">
     <div className="select-items floating-caption">
       <div className="date-nav">
-        <button type="button" aria-label={unit + ' precedente'} disabled={!page(-1)}
-          onClick={() => turn(-1)}><ChevronLeft aria-hidden="true" /></button>
+        <ActionButton action="left" embedded aria-label={unit + ' precedente'} disabled={!page(-1)}
+          aria-controls={props.id + '-grid'} onStep={turn} />
         <button type="button" className="date-month" data-picker-fallback id={props.id + '-month'} aria-label="Scegli mese"
           aria-description={names.months[month - 1]} aria-pressed={view === 'months'}
           onClick={() => move(cursor, view === 'months' ? 'days' : 'months')}>
@@ -145,11 +145,11 @@ export function DateCalendar(props: CalendarProps) {
         </button>
         <button type="button" aria-label="Scegli anno" aria-description={yearLabel(year)} aria-pressed={years}
           onClick={() => move(cursor, years ? 'days' : 'years')}>{yearLabel(year)}</button>
-        <button type="button" aria-label={unit + ' successivo'} disabled={!page(1)}
-          onClick={() => turn(1)}><ChevronRight aria-hidden="true" /></button>
+        <ActionButton action="right" embedded aria-label={unit + ' successivo'} disabled={!page(1)}
+          aria-controls={props.id + '-grid'} onStep={turn} />
       </div>
       <span className="select-info" role="status" aria-atomic="true">{title}</span>
-      <div role="grid" aria-label={title} className="picker-grid" data-view={view}>
+      <div role="grid" id={props.id + '-grid'} aria-label={title} className="picker-grid" data-view={view}>
         {days && <div role="row" className="date-week">
           {names.weekdays.map((name, i) => <span key={i} role="columnheader" aria-label={names.full[i]}>{name}</span>)}
         </div>}

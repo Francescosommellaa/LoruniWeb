@@ -31,10 +31,10 @@ async function surface(page, button) {
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   await page.goto(url)
-  const button = page.locator('.button-preview button')
-  const count = page.locator('.button-preview output')
+  const button = page.locator('.button-wide button:first-child')
+  const count = page.locator('.button-wide output')
   const wait = ms => page.waitForTimeout(ms)
-  await page.getByLabel('Larghezza', { exact: true }).selectOption('full')
+  await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.evaluate(() => document.fonts.ready)
   await wait(400)
   const rest = await surface(page, button)

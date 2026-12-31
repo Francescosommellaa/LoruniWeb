@@ -1,0 +1,5 @@
+.banner-guide .example-row > :is(.loruni-banner, .banner-preview) { width: 100%; }
+/* Keep the gap inside the collapsing track so it follows the same reversal. */
+.banner-guide .example-row:has(.banner-preview) { row-gap: 0; }
+.banner-guide .banner-preview .banner-face { margin-block-end: var(--dimensions-spacing-16); }
+.banner-guide .disabled-pair { border: none; padding: var(--gap); }

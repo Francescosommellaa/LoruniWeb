@@ -8,7 +8,7 @@
     --gesture: image;
     cursor: var(--cursor-image), auto;
   }
-  [data-cursor] :is(button:enabled, [role="button"], [role="option"], summary, select, input[type="checkbox"], label[for], :where(label:has(input[type="checkbox"]))) {
+  [data-cursor] :is(button:enabled, [role="button"], [role="option"], summary, select, input[type="checkbox"], .choice-switch label, label[for], :where(label:has(input[type="checkbox"]))) {
     --gesture: button;
     cursor: var(--cursor-hover), pointer;
   }
@@ -28,7 +28,7 @@
   }
   [data-cursor]:active, [data-cursor] [data-image]:active { --gesture: press; cursor: var(--cursor-press), auto; }
   [data-cursor] [role="option"]:not([aria-disabled="true"]):active,
-  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, textarea, select, [draggable="true"]):active:where(:not(:disabled, [aria-disabled="true"])) {
+  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, .choice-switch label, textarea, select, [draggable="true"]):active:where(:not(:disabled, [aria-disabled="true"])) {
     --gesture: press;
     cursor: var(--cursor-press), pointer;
   }
@@ -39,5 +39,13 @@
   [data-cursor] :is(:disabled, [aria-disabled="true"]):not(fieldset) {
     --gesture: disabled;
     cursor: var(--cursor-disabled), not-allowed;
+  }
+  [data-cursor][data-button-states] .loruni-button[aria-busy="true"]:not(:disabled) {
+    --gesture: loading;
+    cursor: var(--cursor-loading), progress;
+  }
+  [data-cursor][data-button-states] .loruni-button[data-confirmed] {
+    --gesture: rest;
+    cursor: var(--cursor-rest), default;
   }
 }

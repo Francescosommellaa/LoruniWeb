@@ -1,3 +1,5 @@
+import { distinguish } from './disabled-contrast.mjs'
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,7 +20,8 @@ async function check(width, height, surface) {
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
   await page.goto(url)
-  const area = page.locator('.input-examples[data-surface=' + surface + ']')
+  await setTheme(page, surface)
+  const area = page.locator('html[data-surface=' + surface + '] .time-picker-guide')
   const form = area.locator('form').first()
   const field = form.getByRole('combobox')
   const popup = area.getByRole('dialog')
@@ -132,15 +135,16 @@ async function check(width, height, surface) {
 async function interactions(surface) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
   page.setDefaultTimeout(4500)
-  const area = page.locator('.input-examples[data-surface=' + surface + ']')
+  const area = page.locator('html[data-surface=' + surface + '] .time-picker-guide')
   const field = area.getByLabel('Turno notturno', { exact: true })
   const popup = area.getByRole('dialog')
   const cell = key => popup.locator('[data-time="' + key + '"]')
   await page.goto(url)
+  await setTheme(page, surface)
   await field.waitFor()
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(330)
-  const normal = area.getByRole('combobox').first()
+  const normal = area.getByRole('combobox', { name: 'Inizio serata', exact: true })
   const blocked = area.getByLabel('Orario archiviato', { exact: true })
   const paint = el => {
     const style = getComputedStyle(el)
@@ -158,8 +162,7 @@ async function interactions(surface) {
   }
   const ratio = (a, b) => Math.max(a, b) / Math.min(a, b)
   const off = await blocked.evaluate(paint)
-  assert.ok(ratio(off.fill, off.ink) >= 4.5)
-  assert.ok(ratio(off.fill, (await normal.evaluate(paint)).fill) >= 1.25)
+  await distinguish(blocked, normal, 'time-picker')
   for (const target of [blocked, area.getByText('Orario archiviato', { exact: true }), area.getByLabel('Apri orologio Orario archiviato')]) {
     await target.hover()
     await page.mouse.down()

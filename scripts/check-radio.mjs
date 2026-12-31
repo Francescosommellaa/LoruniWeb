@@ -1,3 +1,4 @@
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,7 +19,8 @@ async function check(width, height, surface) {
   page.on('request', r => { if (r.method() !== 'GET' || r.isNavigationRequest() && !r.url().endsWith('/')) errors.push(r.method()) })
   page.setDefaultTimeout(5000)
   await page.goto('http://127.0.0.1:4392/#componenti/radio-button')
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  await setTheme(page, surface)
+  const demo = fieldGuide(page, surface)
   const group = name => demo.getByRole('radiogroup', { name, exact: true })
   const option = name => demo.getByRole('radio', { name, exact: true })
   const action = name => demo.getByRole('button', { name })
@@ -157,8 +159,13 @@ async function check(width, height, surface) {
   }
   assert.equal(await ice.locator('input:checked').count(), 1)
   await click(action('Verifica'))
-  assert.ok((await demo.locator('output').innerText()).includes('senza') && await demo.locator('output').isVisible())
+  assert.ok(await none.isChecked() && await label(none).isVisible())
+  assert.deepEqual(await data(), [['ghiaccio', 'senza']])
+  assert.equal(await demo.locator('form output').count(), 0)
+  assert.ok(await action('Verifica').locator('.lucide-check').evaluate(el =>
+    el.checkVisibility({ opacityProperty: true }) && el.getBoundingClientRect().width > 0))
   await click(action('Ripristina'))
+  assert.equal(await action('Verifica').locator('.lucide-check').count(), 0)
   assert.deepEqual(await data(), [])
   assert.equal(await ice.getAttribute('aria-invalid'), null)
   assert.ok(await option('Corto').isChecked())

@@ -1,0 +1,95 @@
+@import '../styles/link-colors.css';
+
+.loruni-collapse {
+  --collapse-inset: 0;
+  --collapse-space: var(--dimensions-spacing-24);
+  --collapse-line: var(--colori-semantici-brand-surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+[data-surface="dark"] .loruni-collapse { --collapse-line: var(--colori-base-neutral-800); }
+.collapse-item > .loruni-separatore { border-color: var(--collapse-line); }
+.collapse-item:only-child > .loruni-separatore,
+.collapse-item:not(:last-child) > .loruni-separatore:last-child {
+  display: none;
+}
+.loruni-collapse[data-size="small"] {
+  --collapse-inset: var(--dimensions-spacing-8);
+  --collapse-space: var(--dimensions-spacing-8);
+  gap: var(--dimensions-spacing-4);
+}
+.collapse-trigger {
+  --collapse-icon: var(--dimensions-icon-m);
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  align-items: center;
+  gap: var(--dimensions-spacing-12);
+  border: none;
+  padding: var(--collapse-space) 0;
+  background: transparent;
+  color: inherit;
+  font: var(--font-ui-heading-l);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 40rem) {
+  .loruni-collapse[data-size="medium"] { --collapse-space: var(--dimensions-spacing-20); }
+  .collapse-trigger { font: var(--font-ui-heading-m); }
+}
+.collapse-trigger[data-control-height="compact"] {
+  --collapse-height: var(--dimensions-control-height-compact);
+  --collapse-icon: var(--dimensions-icon-s);
+  min-height: var(--collapse-height);
+  gap: var(--dimensions-spacing-8);
+  padding: var(--dimensions-spacing-4) var(--collapse-inset);
+  padding-inline-end: calc((var(--collapse-height) - var(--collapse-icon)) / 2);
+  font: var(--font-ui-label-m);
+}
+.collapse-trigger > span { flex: 1; }
+.collapse-trigger > svg { flex: none; width: var(--collapse-icon); height: var(--collapse-icon); }
+.collapse-trigger:disabled { cursor: not-allowed; color: var(--link-disabled); }
+@media (any-pointer: coarse) {
+  .collapse-trigger[data-control-height="compact"] {
+    --collapse-height: var(--dimensions-control-height-touch);
+    --control-radius: var(--radius-touch);
+  }
+}
+.collapse-trigger:enabled:active > .floating-chevron { color: var(--colori-semantici-ui-action-primary); }
+[data-surface="dark"] .collapse-trigger:enabled:active > .floating-chevron { color: var(--colori-base-vermilion-400); }
+@media (forced-colors: active) {
+  .collapse-trigger:disabled { color: GrayText; }
+}
+
+/* The zero-minimum row follows the intrinsic height, including nested transitions.
+   Release the clip once open so focus rings and overlays remain intact. */
+.collapse-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  transition: none;
+}
+.collapse-track { min-height: 0; transition: none; }
+.collapse-content {
+  display: flow-root;
+  padding: var(--collapse-inset) var(--collapse-inset) var(--collapse-space);
+}
+.collapse-panel[inert] {
+  grid-template-rows: 0fr;
+  overflow: clip;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collapse-panel {
+    transition: grid-template-rows 270ms ease-in-out, overflow 0s 270ms allow-discrete;
+  }
+  .collapse-panel[inert] {
+    transition: grid-template-rows 180ms ease-in-out, visibility 0s 180ms;
+  }
+  .collapse-track { transition: opacity 145ms ease-in-out 65ms; }
+  .collapse-panel[inert] > .collapse-track { opacity: 0; transition: opacity 85ms ease-in-out; }
+}

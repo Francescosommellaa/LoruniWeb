@@ -9,11 +9,10 @@ const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port
 const studio = await serve('studio', 4390)
 const site = await serve('.', 4391)
 const groups = {
-  'Azioni e navigazione': ['Button', 'Link', 'NavigationLink', 'BackToTop'],
-  'Campi di input': ['Text Input', 'Number Input', 'Textarea', 'Select', 'Combobox', 'MultiSelect',
-    'Date Picker', 'Time Picker', 'Checkbox', 'Radio Button', 'Switch', 'Slider', 'RangeSlider', 'File Upload'],
-  'Elementi visivi ed effetti': ['Brace', 'Cursor & Smoke Effect'],
-  'Fondamenti correlati': ['Raggi e bordi', 'Ombre', 'Dimensioni'],
+  'Azioni e navigazione': ['Button', 'Link', 'NavigationLink', 'Breadcrumbs', 'Action Button', 'Split Button', 'Switch'],
+  'Campi di input': ['Input', 'Label', 'Number Input', 'Textarea', 'Destructive Confirmation Input', 'Select', 'Combobox', 'MultiSelect', 'Filtri',
+    'Date Picker', 'Time Picker', 'Checkbox', 'Radio Button', 'Choicebox', 'Slider', 'RangeSlider', 'File Upload', 'Feedback', 'Fieldset'],
+  'Elementi visivi ed effetti': ['Toast', 'Error', 'Banner', 'Tooltip', 'Collapse', 'Mostra altro', 'Misura', 'Progress Bar', 'Griglia', 'Scroller', 'Separatore', 'Modal', 'Foglio', 'Destructive Action Modal', 'Skeleton', 'Empty State', 'Shaker', 'Badge', 'Icon Circle', 'Status Dot', 'Avatar', 'Video', 'Brace', 'Cursor & Smoke Effect'],
 }
 
 async function check(width, height) {
@@ -33,13 +32,19 @@ async function check(width, height) {
         style.borderTopWidth === '0px' && style.borderBottomWidth === '0px'))), path + ' · divisori o overflow')
     return rows
   }
-  async function states(rows) {
+  async function states(rows, centerPrivacyLink = false) {
     const first = rows.first()
     await rows.nth(1).focus()
     await page.keyboard.press('Shift+Tab')
     assert.ok(await first.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
     await page.keyboard.press('Tab')
     if (width < 700) return
+    if (centerPrivacyLink) {
+      // Center the settled link. During legal-enter its moving parent can trigger another scroll on hover.
+      await page.evaluate(() => Promise.all(document.getAnimations()
+        .filter(animation => animation.animationName === 'legal-enter').map(animation => animation.finished)))
+      await first.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    }
     const appearance = async () => {
       await first.evaluate(el => Promise.all(el.getAnimations().map(anim => anim.finished)))
       return first.evaluate(el => [getComputedStyle(el).backgroundColor, el.offsetWidth, el.offsetHeight,
@@ -49,6 +54,7 @@ async function check(width, height) {
     await first.hover()
     const hover = await appearance()
     await page.mouse.down()
+    if (centerPrivacyLink) assert.ok(await first.evaluate(el => el.matches(':active')), 'pressione sulla prima voce Privacy')
     const active = await appearance()
     assert.equal(new Set([rest[0], hover[0], active[0]]).size, 3)
     for (const state of [hover, active]) assert.deepEqual(state.slice(1), rest.slice(1))
@@ -73,26 +79,37 @@ async function check(width, height) {
     const section = page.locator('article section').filter({ has: page.getByRole('heading', { name: heading, exact: true }) })
     assert.deepEqual(await section.getByRole('link').allInnerTexts(), names)
   }
-  assert.ok(await entries.evaluateAll(nodes => new Set(nodes.map(a => a.hash)).size === 23 && nodes.every(a => {
+  assert.equal(await page.locator('article a').count(), 50)
+  assert.ok(await entries.evaluateAll(nodes => new Set(nodes.map(a => a.hash)).size === 50 && nodes.every(a => {
     const rect = a.getBoundingClientRect()
     const icon = a.querySelector('svg')
-    return a.checkVisibility({ opacityProperty: true }) && icon.checkVisibility({ opacityProperty: true }) &&
+    return a.hash.startsWith('#componenti/') && a.checkVisibility({ opacityProperty: true }) && icon.checkVisibility({ opacityProperty: true }) &&
       rect.height === 48 && getComputedStyle(a).borderRadius === '12px' &&
       rect.right - icon.getBoundingClientRect().right === 16 && a.scrollWidth <= a.clientWidth
   })))
   await states(entries)
+  await page.getByRole('link', { name: 'Fondamenti', exact: true }).click()
+  const foundations = page.getByRole('navigation', { name: 'Fondamenti' })
+  for (const [id, name] of [['raggi', 'Raggi e bordi'], ['materiali', 'Materiali'], ['dimensioni', 'Dimensioni']]) {
+    const link = foundations.getByRole('link', { name, exact: true })
+    if (width < 700) await link.tap()
+    else await link.press('Enter')
+    await page.getByRole('heading', { level: 1, name, exact: true }).waitFor()
+    assert.equal(new URL(page.url()).hash, '#fondamenti/' + id)
+    assert.equal(await link.getAttribute('aria-current'), 'page')
+  }
   await open('#fondamenti/spaziature', '.scale > div')
   await states(page.locator('.reader nav a'))
   await open('#fondamenti/tipografia', '.specimen')
   await open('#fondamenti/colori', 'summary')
   await page.locator('summary').first().click()
   await open('#fondamenti/colori', 'details[open] .variable')
-  await open('#componenti/button', '.button-sizes, .button-states section, .component-guide dl div, .component-pages')
-  await open('#componenti/text-input', '.input-reference dt, .input-reference dd')
+  await open('#componenti/button', '.button-sizes, .button-variants [role=group], .documentation-practices dl div, .button-loading-icon, .button-disabled [data-example=disabled], .component-pages')
+  await open('#componenti/input', '.input-guide .documentation-practices dt, .input-guide .documentation-practices dd')
   await open('#componenti/brace', '.brace-study li')
   await open('', '.bar-profile')
   await page.getByRole('button', { name: 'Rifiuta tutti' }).click()
-  await states(await open('privacy-policy', '.legal-toc a'))
+  await states(await open('privacy-policy', '.legal-toc a'), true)
   await open('cookie-policy', '.legal-table td')
   assert.deepEqual(errors, [])
   await page.close()

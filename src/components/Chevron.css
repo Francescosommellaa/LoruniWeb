@@ -1,0 +1,9 @@
+[data-chevron="right"][aria-expanded="true"] .floating-chevron { transform: rotate(90deg); }
+[data-chevron="down"][aria-expanded="true"] .floating-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-chevron]:enabled .floating-chevron {
+    transition: transform 170ms ease-in-out, rotate 140ms ease-in-out;
+  }
+  [data-chevron][data-anticipate]:enabled .floating-chevron { rotate: 18deg; }
+  [data-chevron][data-anticipate]:enabled[aria-expanded="true"] .floating-chevron { rotate: -18deg; }
+}

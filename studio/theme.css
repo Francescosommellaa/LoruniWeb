@@ -1,0 +1,116 @@
+:root[data-surface="dark"] {
+  color-scheme: dark;
+  --ink: var(--colori-semantici-ui-text-inverse);
+  --secondary: var(--colori-semantici-brand-surface);
+  --paper: var(--colori-semantici-brand-dominant);
+  --veil: color-mix(in srgb, var(--paper) 75%, var(--colori-base-neutral-800));
+  --line: var(--colori-base-neutral-800);
+  --action: var(--colori-base-vermilion-400);
+  --nebbia-surface: dark;
+  --brace-paper: var(--paper);
+  --brace-neutral: var(--line);
+  --brace-strength: 44%;
+}
+
+/* Artwork depicts specific colors, independent of the surrounding interface. */
+.hero, .cover, .smoke-stage {
+  --ink: var(--colori-semantici-ui-text-primary);
+  --paper: var(--colori-semantici-ui-surface-default);
+  --veil: var(--colori-semantici-ui-background-canvas);
+  --action: var(--colori-semantici-ui-action-primary);
+}
+:root[data-surface="dark"] .reader nav [aria-current] { --nebbia-surface: light; }
+@container studio (width <= 23rem) or (40rem < width <= 45rem) {
+  header .identity img { width: 3.75rem; }
+  .topbar-identity .switcher button {
+    padding-inline: var(--dimensions-spacing-4);
+    gap: var(--dimensions-spacing-4);
+  }
+  .topbar-actions .choice-switch {
+    --side: calc(var(--dimensions-icon-l) + var(--dimensions-spacing-4));
+    --switch-inset: calc(var(--dimensions-spacing-2) + var(--dimensions-border-default));
+  }
+}
+
+.theme-vapor { display: none; }
+:root[data-changing] .scroll-header { transition-property: translate; }
+/* Rasterize one soft smoke texture, then move its snapshot from the switch. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root[data-changing] .theme-vapor {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 320px;
+    height: 180px;
+    mask-image: radial-gradient(ellipse closest-side, black 20%, transparent);
+    pointer-events: none;
+    view-transition-name: vapor;
+    z-index: 4;
+  }
+  ::view-transition { pointer-events: none; }
+  /* Keep the moving disk live instead of crossfading a frozen copy of it. */
+  .topbar-actions .choice-switch { view-transition-name: theme-control; }
+  ::view-transition-group(theme-control) { z-index: 5; }
+  ::view-transition-old(theme-control) { display: none; }
+  ::view-transition-group(theme-control), ::view-transition-new(theme-control) { animation: none; }
+  ::view-transition-group(vapor) {
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: none;
+    /* Fade one fixed blur instead of recomputing its radius on each frame. */
+    backdrop-filter: blur(2px);
+    animation: theme-blur 560ms ease-in-out both;
+  }
+  ::view-transition-new(vapor) {
+    height: 100%;
+    transform-origin: var(--theme-origin);
+    animation: theme-smoke 560ms cubic-bezier(.22, .61, .36, 1) both;
+  }
+  ::view-transition-group(root) { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+  ::view-transition-new(root) { animation: theme-reveal 560ms ease-in-out both; }
+}
+@keyframes theme-smoke {
+  0% { filter: opacity(0); transform: scale(.12); }
+  32% { filter: opacity(.58); }
+  100% { filter: opacity(0); transform: translateY(-18%) scale(1.95); }
+}
+@keyframes theme-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes theme-blur {
+  0%, 100% { opacity: 0; }
+  46% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  ::view-transition-group(root), ::view-transition-image-pair(root),
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(root), ::view-transition-group(vapor) { display: none; animation: none; }
+}
+
+:root[data-surface="dark"] .index-entry {
+  --entry-ink: var(--ink);
+  --entry-paper: var(--paper);
+  --entry-hover: var(--veil);
+  --entry-pressed: var(--line);
+}
+:root[data-surface="dark"] .index-entry:where([href]:not([aria-current], :active)):focus-visible {
+  background-color: var(--entry-hover);
+}
+
+:root[data-surface="dark"] :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:hover,
+:root[data-surface="dark"] .vertical-menu:has(a[aria-current]:hover) .vertical-selection {
+  background: var(--colori-semantici-brand-surface);
+}
+:root[data-surface="dark"] :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:active,
+:root[data-surface="dark"] .vertical-menu:has(a[aria-current]:active) .vertical-selection {
+  background: var(--colori-base-vermilion-100);
+}
+:root[data-surface="dark"] :is(.switcher button, summary):active { background: var(--line); }
+:root[data-surface="dark"] :is(nav:where(.section-nav), .gallery) a:active { color: var(--colori-base-vermilion-200); }

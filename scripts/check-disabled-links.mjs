@@ -1,3 +1,6 @@
+import { navigationReference } from './navigation-reference.mjs'
+import { linkReference } from './link-reference.mjs'
+import { setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -73,13 +76,56 @@ try {
     page.on('popup', () => errors.push('Nuova scheda'))
     page.on('download', () => errors.push('Download'))
     for (const [slug, n] of [['link', 5], ['navigation-link', 10]]) {
-      const url = 'http://127.0.0.1:4329/#componenti/' + slug
+      let url = 'http://127.0.0.1:4329/#componenti/' + slug
       await page.goto(url)
+      if (slug === 'link') {
+        const links = page.locator('.link-disabled a')
+        await links.first().waitFor()
+        const variants = page.locator('.link-variants a')
+        assert.equal(await links.count(), 2)
+        assert.equal(await variants.count(), 2)
+        for (const theme of ['light', 'dark']) {
+          await setTheme(page, theme)
+          for (const [i, off] of (await links.all()).entries()) {
+            assert.deepEqual(await off.evaluate(shape), await variants.nth(i).evaluate(shape))
+            assert.ok(await off.isDisabled())
+            assert.deepEqual((await paint(off)).ink, theme === 'light' ? [189, 189, 190] : [69, 69, 72])
+            await exercise(page, off, touch)
+            assert.equal(page.url(), url)
+          }
+        }
+        await setTheme(page, 'light')
+        url = await linkReference(page)
+      } else {
+        const links = page.locator('.navigation-disabled a')
+        await links.first().waitFor()
+        const variants = page.locator('.navigation-surfaces a')
+        assert.equal(await links.count(), 3)
+        assert.equal(await variants.count(), 3)
+        for (const theme of ['light', 'dark']) {
+          await setTheme(page, theme)
+          for (const [i, off] of (await links.all()).entries()) {
+            const on = variants.nth(i)
+            assert.deepEqual(await off.evaluate(shape), await on.evaluate(shape))
+            assert.ok(await off.isDisabled())
+            await distinguish(off, on, await on.getAttribute('data-variant'))
+            await exercise(page, off, touch)
+            assert.equal(page.url(), url)
+          }
+        }
+        await setTheme(page, 'light')
+        url = await navigationReference(page)
+        const strokes = page.locator('.disabled-pair .scia')
+        assert.equal(await strokes.count(), 4)
+        assert.ok(await strokes.evaluateAll(nodes => nodes.every(s => s.textContent ===
+          (s.hasAttribute('data-underlined') ? 'Scegli il tuo gusto' : 'Scorri'))))
+      }
       await page.locator(slug === 'link' ? '.link-states' : '.navigation-states').waitFor()
       await page.evaluate(() => document.fonts.ready)
       await page.locator('article').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       for (const theme of ['light', 'dark']) {
+        await setTheme(page, theme)
         const pair = page.locator('.disabled-pair[data-surface=' + theme + ']')
         const available = pair.locator('[data-example=available] a[href]')
         const disabled = pair.locator('[data-example=disabled] a')
@@ -98,8 +144,19 @@ try {
             !a.querySelector('canvas') && getComputedStyle(a).opacity === '1' &&
             [...a.querySelectorAll('.scia')].every(s => getComputedStyle(s, '::before').content === 'none')))
           const variant = await off.getAttribute('data-variant') || 'ghost'
-          const colors = await distinguish(off, on, variant)
           const other = await paint(on)
+          const colors = slug === 'link' ? await paint(off) : await distinguish(off, on, variant)
+          if (slug === 'link') {
+            assert.ok(await off.isDisabled())
+            assert.deepEqual(colors.ink, theme === 'light' ? [189, 189, 190] : [69, 69, 72])
+            assert.deepEqual(colors.fill, other.fill)
+            assert.ok(ratio(other.ink, colors.ink) >= 3)
+            assert.ok(ratio(other.ink, other.fill) >= 4.5)
+            assert.deepEqual(await off.evaluate(a => {
+              const css = getComputedStyle(a)
+              return [css.backgroundColor, css.borderTopColor]
+            }), ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)'])
+          }
           legibility.push(ratio(colors.ink, colors.fill))
           if (variant === 'ghost') inks.push(ratio(colors.ink, other.ink))
           else fills.push(ratio(colors.fill, other.fill))
@@ -110,6 +167,7 @@ try {
         console.log(width, slug, theme, 'minimi testo, inchiostri, fondi',
           ...[legibility, inks, fills].map(list => list.length ? Math.min(...list).toFixed(2) : '—'))
       }
+      await setTheme(page, 'light')
       if (slug === 'link') {
         const toggle = page.getByLabel('Disabilita i tre link')
         const samples = page.locator('.link-preview a')
@@ -120,18 +178,17 @@ try {
         await toggle.evaluate(input => input.click())
         assert.equal(await page.locator('.link-preview [aria-disabled=true]:not([href],[target],:focus)').count(), 3)
         const neutral = await paint(page.locator('.disabled-pair[data-surface=light] [data-example=disabled] a').first())
-        // The approved exception applies only to these exact colors on this surface.
+        // Only disabled content links use the strongly attenuated neutrals.
         assert.equal(accents.length, 3)
         for (const [i, accent] of accents.entries()) {
           const inactive = await paint(samples.nth(i))
-          assert.deepEqual(accent, { ink: [179, 68, 31], fill: [250, 250, 250] })
-          assert.deepEqual(inactive, { ink: [109, 109, 111], fill: [250, 250, 250] })
+          assert.deepEqual(accent, { ink: [29, 29, 33], fill: [250, 250, 250] })
+          assert.deepEqual(inactive, { ink: [189, 189, 190], fill: [250, 250, 250] })
           assert.deepEqual(inactive.ink, neutral.ink)
           assert.ok(ratio(accent.ink, accent.fill) >= 4.5)
-          assert.ok(ratio(inactive.ink, inactive.fill) >= 4.5)
-          assert.ok(ratio(accent.ink, inactive.ink) >= 1.08)
+          assert.ok(ratio(accent.ink, inactive.ink) >= 3)
         }
-        console.log(width, 'Link terracotta su chiaro', ratio(accents[0].ink, neutral.ink).toFixed(2))
+        console.log(width, 'Link su chiaro', ratio(accents[0].ink, neutral.ink).toFixed(2))
         await toggle.uncheck()
         assert.deepEqual(await samples.evaluateAll(nodes => nodes.map(a => [a.href, a.target, a.ariaLabel])), original)
       }

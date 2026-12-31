@@ -1,6 +1,10 @@
+import { fieldGuide, setTheme } from './studio-theme.mjs'
+import { assertSelected } from './selected-option.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
+import { fixedContrast, fixedInk } from './disabled-reference.mjs'
+import { paint, ratio } from './disabled-contrast.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -17,7 +21,8 @@ async function check(width, height, surface) {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
   page.setDefaultTimeout(5000)
   await page.goto('http://127.0.0.1:4283/#componenti/multiselect')
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  await setTheme(page, surface)
+  const demo = fieldGuide(page, surface)
   const by = (role, name) => demo.getByRole(role, { name, exact: true })
   const field = name => by('combobox', name)
   const button = name => by('button', name)
@@ -63,7 +68,7 @@ async function check(width, height, surface) {
   assert.equal(await drinks.getAttribute('aria-expanded'), 'true')
   assert.equal(await drinks.getAttribute('aria-invalid'), null)
   const selected = option('Americano')
-  assert.ok(await selected.locator('svg.lucide-check').isVisible())
+  await assertSelected(selected, surface)
   if (!touch) {
     await selected.hover()
     await page.mouse.down()
@@ -74,6 +79,8 @@ async function check(width, height, surface) {
   await drinks.fill('bollicine')
   await click(button('Seleziona risultati (1)'))
   assert.deepEqual(await values(), ['americano', 'spritz'])
+  await assertSelected(option('Americano'), surface)
+  await assertSelected(option('Spritz'), surface)
   assert.equal(await drinks.inputValue(), '')
   assert.ok(await option('Menta e lime').isDisabled())
   assert.equal(await button('Seleziona risultati (4)').count(), 0)
@@ -129,6 +136,15 @@ async function check(width, height, surface) {
   const box = await many.boundingBox()
   assert.equal(box.height, 56)
   await many.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  const { ink } = await paint(count)
+  const { fill } = await paint(many)
+  assert.deepEqual(ink, fixedInk(surface))
+  assert.ok(ratio(ink, fill) >= fixedContrast(surface))
+  const chevron = many.locator('..').locator('.text-input-end button svg')
+  assert.notDeepEqual((await paint(chevron)).ink, ink)
+  await click(count)
+  assert.equal(await many.getAttribute('aria-expanded'), 'false')
+  assert.ok(await many.evaluate(el => document.activeElement !== el))
   await click(many)
   await page.waitForTimeout(330)
   assert.equal(await list.getByRole('option').count(), 300)
@@ -160,8 +176,12 @@ async function check(width, height, surface) {
   await click(option('Gin'))
   await spirits.press('Escape')
   await click(button('Pagina successiva'))
+  assert.ok(await spirits.isDisabled())
+  assert.equal(await spirits.getAttribute('aria-busy'), 'true')
+  assert.equal(await spirits.getAttribute('aria-expanded'), 'false')
+  await page.waitForFunction(el => !el.disabled, await spirits.elementHandle())
   await click(spirits)
-  await list.getByText('Caricamento in corso…').waitFor()
+  assert.equal(await spirits.getAttribute('aria-busy'), null)
   await click(option('Whisky'))
   await click(button('Selezionate'))
   assert.equal(await list.getByRole('option').count(), 2)
@@ -169,6 +189,50 @@ async function check(width, height, surface) {
   await click(button('Deseleziona tutte (2)'))
   assert.equal(await list.getByRole('option').count(), 0)
   await spirits.press('Escape')
+
+  await checkIce()
+
+  async function checkIce() {
+    const ice = field('Ghiaccio')
+    await ice.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await click(ice)
+    await panel.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)))
+    const layout = async () => [await panel.boundingBox(), await option('Tritato').boundingBox()]
+    const full = await layout()
+    const clear = n => button('Deseleziona tutte (' + n + ')')
+    const add = button('Seleziona risultati (3)')
+    const clearBox = await clear(3).boundingBox()
+    assert.equal(await add.count(), 0)
+    assert.ok(await panel.getByText('Tutte selezionate', { exact: true }).isVisible())
+    await assertSelected(option('Senza'), surface)
+    await assertSelected(option('Cubetti'), surface)
+    await assertSelected(option('Tritato'), surface)
+    await click(option('Tritato'))
+    assert.equal(await option('Tritato').getAttribute('aria-selected'), 'false')
+    assert.ok(await add.isVisible())
+    assert.deepEqual(await layout(), full, 'Ghiaccio non deve spostarsi alla rimozione')
+    assert.deepEqual(await clear(2).boundingBox(), clearBox)
+    assert.equal((await add.boundingBox()).y, clearBox.y, 'I comandi devono restare affiancati')
+    const rows = await list.getByRole('option').evaluateAll(items => items.map(el => el.getBoundingClientRect().toJSON()))
+    assert.ok(rows.every((row, i) => row.height >= 48 && (!i || row.top > rows[i - 1].bottom)),
+      'Le scelte adiacenti devono essere separate e conservare la superficie touch')
+    await click(add)
+    assert.equal(await add.count(), 0)
+    await assertSelected(option('Tritato'), surface)
+    assert.deepEqual(await layout(), full)
+    await click(clear(3))
+    assert.equal(await list.locator('[aria-selected=true]').count(), 0)
+    assert.ok(await add.isVisible())
+    assert.equal(await actions.count(), 1)
+    assert.deepEqual(await layout(), full)
+    if (!touch) {
+      await option('Senza').hover()
+      await page.mouse.move(rows[0].x + 24, (rows[0].bottom + rows[1].top) / 2)
+      assert.ok(await list.locator('.select-highlight').isVisible(), 'Esplorazione continua fra due voci')
+    }
+    assert.ok(await ice.evaluate(el => el === document.activeElement))
+    await ice.press('Escape')
+  }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   assert.deepEqual(errors, [])
   await page.close()

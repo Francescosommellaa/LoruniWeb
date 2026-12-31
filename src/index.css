@@ -29,7 +29,6 @@ a { color: inherit; text-underline-offset: 0.25em; }
 button:enabled { cursor: pointer; }
 .loruni-bar, .site-footer {
   --nebbia-surface: dark;
-  --visited-ink: var(--colori-base-vermilion-300);
 }
 .loruni-bar #cocktail { --nebbia-surface: light; }
 :focus-visible { outline: var(--dimensions-border-strong) solid currentColor; outline-offset: var(--dimensions-spacing-4); }

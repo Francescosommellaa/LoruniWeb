@@ -1,10 +1,9 @@
-.components.cursor-page, .cursor-page + .component-pages { max-width: 70rem; }
-.components.cursor-page {
-  margin-top: var(--dimensions-spacing-16);
+.components.cursor-guide, .cursor-guide + .component-pages { max-width: 70rem; }
+.components.cursor-guide {
   animation: none;
 }
-.cursor-page .lead { max-width: none; }
-.cursor-page h1 em, .scene-title em { font-family: var(--typography-brand-editorial-l-font-family), serif; }
+.scene-help { margin: 0 0 var(--dimensions-spacing-16); color: var(--secondary); }
+.scene-example { padding: var(--gap); }
 .smoke-stage {
   position: relative;
   isolation: isolate;
@@ -13,6 +12,7 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: start;
+  width: 100%;
   aspect-ratio: 1.75;
   min-height: 19rem;
   background: var(--ink);
@@ -62,13 +62,13 @@
 .scene-buttons button:focus-visible { outline-color: currentColor; box-shadow: 0 0 0 4px var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   /* Keep the interaction surface still during entry. */
-  .cursor-page { transition: opacity 210ms ease-in-out; }
+  .cursor-guide { transition: opacity 210ms ease-in-out; }
   @starting-style {
-    .cursor-page { opacity: .8; }
+    .cursor-guide { opacity: .8; }
   }
 }
 @media (max-width: 38rem) {
-  .cursor-page h1 { font-size: clamp(2.1rem, 8.6vw, 3rem); line-height: 1.1; }
+  .cursor-guide h1 { font-size: clamp(2.1rem, 8.6vw, 3rem); line-height: 1.1; }
   .smoke-stage { aspect-ratio: 1; }
   .scene-title em { font-size: 2rem; }
   .smoke-art { width: 115%; left: -9%; }

@@ -1,45 +1,27 @@
-import { Brace } from '../src/components/Brace'
-import { Brand } from '../src/components/Brand'
-import { ComponentsLink } from './ComponentsLink'
-import { markVariants, variants } from './marks'
+import type { ComponentGuide } from './component-guide'
+import { StudioSurface } from './theme'
+import { Esempio as Galleria } from './brace/Galleria'
+import galleria from './brace/Galleria.tsx?raw'
+import marks from './marks.ts?raw'
 import './brace-page.css'
 
-const samples = [
-  { surface: 'light', title: 'Fondo chiaro', tone: 'ink' },
-  { surface: 'dark', title: 'Fondo scuro', tone: 'paper' },
-] as const
+const code = (source: string) => source.replaceAll('../../src/components/', './components/')
+  .replace("import { markVariants, variants } from '../marks'", '\n' + marks.trim()).trim()
 
-export function BracePage() {
-  return (
-    <article className="components brace-page">
-      <ComponentsLink />
-      <h1 id="titolo">Brace</h1>
-      <p className="lead">Scorri le varianti del marchio. Il tratto Vermilion più tenue indica quanto hai già percorso.</p>
-      <div className="brace-study">
-        {samples.map(({ surface, title, tone }) => (
-          <section key={surface}>
-            <h2>{title}</h2>
-            <div className="brace-frame" data-surface={surface}>
-              <Brace surface={surface} label={'Varianti del marchio · ' + title}>
-                <ul>
-                  {markVariants.map(variant => (
-                    <li key={variant}>
-                      <Brand tone={tone} variant={variant} />
-                      <span>{variants[variant]}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Brace>
-            </div>
-          </section>
-        ))}
-      </div>
-      <h2>Selezione del testo</h2>
-      <p>Seleziona una didascalia e scorri la galleria. Il velo di Nebbia si ferma al bordo e ricompare quando riporti il testo in vista.</p>
-      <h2>Una presa più ampia</h2>
-      <p>Passa sulla barra e trascina l’indicatore. Il segno si allarga senza spostare le immagini. Con il movimento ridotto lo spessore cambia subito.</p>
-      <h2>Scorrimento nativo</h2>
-      <p>Usa Tab per scegliere una galleria, poi le frecce o Pagina su e Pagina giù per scorrerla. Su touch scorri con un dito. Il dispositivo può nascondere la barra a riposo o mostrarla nei colori di sistema.</p>
-    </article>
-  )
+export const braceGuide: ComponentGuide = {
+  description: 'Usa Brace per scorrere una parte della pagina e mostrare quanto contenuto resta da leggere.',
+  examples: [
+    { id: 'scorrimento', title: 'Scorrimento verticale',
+      description: 'Scorri le varianti del marchio. Il tratto Vermilion più tenue indica la parte già percorsa. Passa sulla barra per allargare la presa.',
+      demo: <div className="brace-study">
+        <StudioSurface.Consumer>{surface => <Galleria surface={surface} />}</StudioSurface.Consumer>
+      </div>,
+      code: code(galleria) },
+  ],
+  practices: [
+    { label: 'Dimensioni', text: 'Limita l’altezza della regione per lasciare visibile il resto della pagina. Su alcuni dispositivi la barra compare soltanto durante lo scorrimento.' },
+    { label: 'Etichetta', text: <>Descrivi il contenuto della regione con <code>label</code>. Scegli <code>surface</code> in base al fondo su cui compare la barra.</> },
+    { label: 'Selezione del testo', text: 'Seleziona una didascalia e scorri la galleria. Il velo di Nebbia si ferma al bordo e ricompare quando il testo torna in vista.' },
+    { label: 'Tastiera', text: 'Raggiungi la regione con Tab e scorri con le frecce o con Pagina su e Pagina giù. Su touch scorri con un dito.' },
+  ],
 }

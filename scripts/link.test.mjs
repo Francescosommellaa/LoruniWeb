@@ -19,7 +19,7 @@ function audit(source, file = 'sample.tsx') {
       const sharedLink = tag === 'Link' || tag === 'NavigationLink'
       const anchor = tag === 'a' || sharedLink
       const button = tag === 'button' || tag === 'Button'
-      const interactive = anchor || button || ['input', 'TextInput', 'select', 'textarea', 'summary', 'details', 'label', 'iframe'].includes(tag)
+      const interactive = anchor || button || ['input', 'TextInput', 'Input', 'select', 'textarea', 'summary', 'details', 'label', 'iframe'].includes(tag)
         || ['button', 'link', 'checkbox', 'switch', 'textbox'].includes(value('role'))
         || props.has('tabIndex') || props.has('contentEditable') || props.has('controls')
       if (parent && interactive) report(parent + ' contiene ' + tag)

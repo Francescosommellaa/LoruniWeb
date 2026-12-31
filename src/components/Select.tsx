@@ -2,8 +2,10 @@ import {
   useId, useImperativeHandle, useLayoutEffect, useRef, useState,
   type ComponentPropsWithRef, type KeyboardEvent, type ReactElement,
 } from 'react'
-import { ChevronDown, X } from 'lucide-react'
-import { SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
+import { ChevronDown } from 'lucide-react'
+import { ActionButton } from './ActionButton'
+import { SelectIcon, SelectItems, SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
+import { prepareSelection } from './select-motion'
 import { Field, type FieldProps } from './Field'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import '../styles/floating-menu.css'
@@ -11,6 +13,7 @@ import './Brace.css'
 import './Select.css'
 
 export type { SelectOption, SelectGroup } from './SelectOptions'
+export { NestedSelect, type NestedSelectGroup, type NestedSelectProps } from './NestedSelect'
 export type SelectProps = Omit<FieldProps, 'children' | 'validation' | 'helperText'> &
   Pick<ComponentPropsWithRef<'button'>, 'ref' | 'form' | 'name' | 'autoFocus' | 'onFocus' | 'onBlur'> & {
     value?: string
@@ -43,7 +46,7 @@ type TriggerProps = Pick<ComponentPropsWithRef<'button'>,
 
 export function SelectTrigger({ icon, indicator, selectedLabel, placeholder, busy, ...control }: TriggerProps) {
   return <button {...control} type="button" className="select-trigger" role="combobox" aria-busy={busy || undefined}>
-    {icon && <span aria-hidden="true">{icon}</span>}
+    <SelectIcon icon={icon} busy={busy} />
     <span className="select-value" data-placeholder={selectedLabel === undefined || undefined}>
       {selectedLabel ?? placeholder}
     </span>
@@ -52,11 +55,12 @@ export function SelectTrigger({ icon, indicator, selectedLabel, placeholder, bus
 }
 
 export function Select({
-  id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
+  id, label, surface, disabled: unavailable, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = '', onValueChange, options, placeholder = 'Seleziona', size = 'touch',
   icon, fullWidth = true, clearable, loading, emptyMessage = 'Nessuna opzione disponibile.',
   ref, form, name, autoComplete, onBlur, ...button
 }: SelectProps) {
+  const disabled = unavailable || loading
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   const native = useRef<HTMLSelectElement>(null)
@@ -106,8 +110,10 @@ export function Select({
   }, [open, activeId, selectedId])
 
   function choose(next: string) {
-    if (disabled || loading || trigger.current!.matches(':disabled')) return
-    if (next && !enabled.some(item => item.value === next)) return
+    if (disabled || trigger.current!.matches(':disabled')) return
+    const item = enabled.find(option => option.value === next)
+    if (next && !item) return
+    if (item) prepareSelection(ids.get(item))
     menu.current!.hidePopover()
     trigger.current!.focus({ preventScroll: true })
     setMissing(false)
@@ -159,7 +165,7 @@ export function Select({
       data-control-height={size}>
       <SelectTrigger {...button} id={control.id} ref={trigger} form={form} disabled={disabled}
         icon={icon} indicator={<ChevronDown className="floating-chevron" aria-hidden="true" />}
-        selectedLabel={selected?.label} placeholder={loading ? message : placeholder}
+        selectedLabel={selected?.label} placeholder={loading ? 'Caricamento…' : placeholder}
         popoverTarget={listId} aria-controls={listId}
         aria-expanded={open} aria-haspopup="listbox" aria-activedescendant={activeId}
         aria-required={required} aria-invalid={control['aria-invalid']} busy={loading}
@@ -169,11 +175,9 @@ export function Select({
           if (!menu.current?.contains(event.relatedTarget)) menu.current?.hidePopover()
           onBlur?.(event)
         }} />
-      {clearable && selected && !disabled && !loading &&
-        <button type="button" className="select-clear" aria-label={'Cancella ' + label}
-          onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
-          <X aria-hidden="true" />
-        </button>}
+      {clearable && selected && !disabled &&
+        <ActionButton action="remove" embedded className="select-clear" aria-label={'Cancella ' + label}
+          onRemove={() => choose('')} />}
       <div ref={menu} id={listId} className="select-menu floating-menu brace" popover="auto"
         role="listbox" aria-label={label} aria-busy={loading || undefined} inert={!open} aria-hidden={!open}
         onMouseDown={event => event.preventDefault()}
@@ -182,12 +186,12 @@ export function Select({
           setOpen(event.newState === 'open')
           setCursor(undefined)
         }}>
-        <div className="select-items">
+        <SelectItems open={open} activeId={activeId}>
           <SelectOptions {...{ options, selected, active, ids, choose, message }} />
-        </div>
+        </SelectItems>
       </div>
       <span className="select-info" role="status" id={listId + '-info'}>{message}</span>
-      <select hidden ref={native} {...{ name, form, disabled, required, autoComplete }}
+      <select hidden ref={native} {...{ name, form, disabled: unavailable, required, autoComplete }}
         value={selected?.value ?? ''} onChange={event => choose(event.target.value)}
         onInvalid={event => {
           event.preventDefault()

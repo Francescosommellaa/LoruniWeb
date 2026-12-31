@@ -18,10 +18,6 @@
   font: var(--font-ui-body-m);
   color: var(--field-ink);
 }
-.loruni-textarea::placeholder {
-  color: color-mix(in srgb, var(--field-muted), var(--field-secondary));
-  opacity: 1;
-}
 .loruni-textarea:read-only { color: var(--field-secondary); }
 .loruni-textarea:disabled {
   color: var(--field-muted);

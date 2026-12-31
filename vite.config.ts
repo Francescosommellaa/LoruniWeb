@@ -4,6 +4,14 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Keep the animation engine cacheable across changes to the landing.
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: { groups: [{ name: 'gsap', test: /[\\/]node_modules[\\/]gsap[\\/]/ }] },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

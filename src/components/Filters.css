@@ -1,0 +1,42 @@
+.loruni-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  min-width: 0;
+}
+.filter-fixed, .filter-chip {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.filter-fixed {
+  align-items: center;
+  min-height: var(--dimensions-control-height-default);
+  padding-inline: var(--dimensions-spacing-12);
+  gap: var(--dimensions-spacing-8);
+  font: var(--font-ui-label-m);
+  border: var(--dimensions-border-default) solid var(--colori-semantici-ui-border-subtle);
+}
+.filter-fixed svg {
+  flex: none;
+  width: var(--dimensions-icon-s);
+  height: var(--dimensions-icon-s);
+}
+@media (any-pointer: coarse) {
+  .filter-fixed { min-height: var(--dimensions-control-height-touch); }
+}
+.loruni-filters .filter-hint { border-style: dashed; }
+.filter-chip > .loruni-button:first-child {
+  min-width: 0;
+  padding-inline: var(--dimensions-spacing-12);
+}
+
+.filter-chip { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .filter-chip.split-button { transition: opacity 145ms ease-in-out, translate 210ms ease-in-out; }
+  @starting-style {
+    .filter-chip.split-button { opacity: 0; translate: 0 var(--dimensions-spacing-4); }
+  }
+}

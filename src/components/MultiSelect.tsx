@@ -1,9 +1,9 @@
-import { useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react'
+import { ActionButton } from './ActionButton'
 import { Button } from './Button'
 import type { ComboboxProps } from './Combobox'
 import { Field } from './Field'
-import { SelectOptions } from './SelectOptions'
+import { SelectIcon, SelectItems, SelectOptions } from './SelectOptions'
 import { flatten, search, type ComboboxOption, type ComboboxOptions } from './combobox-search'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import { useAssistedSearch } from './useAssistedSearch'
@@ -22,6 +22,8 @@ export type MultiSelectProps = Omit<ComboboxProps, 'value' | 'defaultValue' | 'o
   maxSelected?: number
   showSelectedFilter?: boolean
   selectAll?: boolean
+  /** A parent dialog can host the field and list in a single existing surface. */
+  renderInline?: (field: ReactElement, panel: ReactElement) => ReactElement
 }
 
 const empty: readonly string[] = []
@@ -43,12 +45,12 @@ function uniquePage(options: ComboboxOptions) {
 }
 
 export function MultiSelect({
-  id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
+  id, label, surface, disabled: unavailable, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = empty, onValueChange, inputValue, onInputValueChange, filter, options,
   autoComplete = true, placeholder = 'Cerca', size = 'touch', icon, fullWidth = true, clearable, loading,
   emptyMessage = 'Nessuna opzione disponibile.', noResultsMessage = 'Nessun risultato.',
   open: controlledOpen, onOpenChange, ref, form, name, minSelected = 0, maxSelected = Infinity,
-  showSelectedFilter = true, selectAll, ...native
+  showSelectedFilter = true, selectAll, renderInline, ...native
 }: MultiSelectProps) {
   const input = useRef<HTMLInputElement>(null)
   const menu = useRef<HTMLDivElement>(null)
@@ -61,10 +63,13 @@ export function MultiSelect({
   const [expanded, setExpanded] = useState(false)
   const [review, setReview] = useState(false)
   const [checked, setChecked] = useState(false)
-  const open = !disabled && (controlledOpen ?? expanded)
+  const inline = !!renderInline
+  const disabled = unavailable || loading
+  if (loading && expanded) setExpanded(false)
+  const open = !disabled && (controlledOpen ?? (inline || expanded))
   const text = inputValue ?? draft
   const onlySelected = showSelectedFilter && review
-  const busy = !onlySelected && loading
+  const busy = loading
   const { page, index } = useMemo(() => uniquePage(options), [options])
   const selected = useMemo(() => new Set((value ?? local).filter(Boolean)), [value, local])
   const count = selected.size
@@ -75,6 +80,10 @@ export function MultiSelect({
   const [saved, setSaved] = useState(new Map<string, ComboboxOption>())
   const choices = useMemo(() => [...selected].map(key =>
     index.get(key) ?? saved.get(key) ?? { value: key, label: key }), [selected, index, saved])
+  // Keep the search input empty and editable even immediately after Escape.
+  const preview = !open && !text && count
+    ? choices.slice(0, 3).map(item => item.label).join(', ') + (count > 3 ? '…' : '')
+    : ''
   if (saved.size !== count || choices.some(item => saved.get(item.value) !== item)) {
     setSaved(new Map(choices.map(item => [item.value, item])))
   }
@@ -104,7 +113,8 @@ export function MultiSelect({
   const error = invalid || (checked && problem)
   const canAdd = selectAll && !onlySelected && !busy && additions.length > 0 && !exceeds
   const canClear = clearable && count > 0 && minSelected === 0 && !locked
-  function selectionHint() {
+  const bulkActions = selectAll && clearable && minSelected === 0
+  function limitHint() {
     if (busy) return ''
     if (atMax) return 'Limite raggiunto (' + maxSelected + ').'
     if (selectAll && exceeds && !onlySelected) {
@@ -117,9 +127,12 @@ export function MultiSelect({
       const removable = !atMin && available.some(item => selected.has(item.value))
       return removable ? minimum + ' Tocca una voce per rimuoverla.' : minimum
     }
-    return all && !onlySelected ? 'Tutte le voci disponibili sono selezionate.' : ''
+    return ''
   }
-  const note = selectionHint()
+  const limit = limitHint()
+  const complete = !limit && !busy && !onlySelected && all
+  const note = complete ? 'Tutte le voci disponibili sono selezionate.' : limit
+  const showSummary = complete && canClear && selectAll
 
   function toggle(next: boolean) {
     if (open === next) return
@@ -165,6 +178,7 @@ export function MultiSelect({
   }
 
   useLayoutEffect(() => {
+    if (inline) return
     const popup = menu.current!
     const field = input.current!
     if (!open) {
@@ -176,14 +190,14 @@ export function MultiSelect({
       popup.showPopover()
     }
     return positionSelect(field, popup)
-  }, [open, results, message, note])
+  }, [inline, open, results, message, note])
 
   useLayoutEffect(() => {
     if (open) revealOption(list.current!, activeId)
   }, [open, activeId, text, onlySelected, message])
 
   useEffect(() => {
-    if (!open) return
+    if (inline || !open) return
     function outside(event: PointerEvent) {
       const target = event.target as Node
       if (!input.current!.parentElement!.contains(target) && !menu.current!.contains(target)) restore()
@@ -213,36 +227,64 @@ export function MultiSelect({
     return () => owner?.removeEventListener('reset', reset)
   }, [defaultValue, value, form, invalid, problem, feedback, setCursor])
 
-  return <Field {...{ id, label, surface, disabled, required }} helperText={description}
+  const panel = <div className="multiselect-panel" onMouseDown={inline ? event => event.preventDefault() : undefined}>
+    {!disabled && showSelectedFilter && <div className="multiselect-tools" role="group" aria-label="Mostra">
+      <Button size="small" variant={onlySelected ? 'ghost' : 'secondary'} aria-pressed={!onlySelected}
+        onClick={() => view(false)}>Tutte</Button>
+      <Button size="small" variant={onlySelected ? 'secondary' : 'ghost'} aria-pressed={onlySelected}
+        onClick={() => view(true)}>Selezionate</Button>
+    </div>}
+    <div ref={list} id={listId} className="brace brace-window" data-surface={surface} role="listbox" tabIndex={-1}
+      aria-label={label} aria-multiselectable="true" aria-busy={busy || undefined}>
+      <SelectItems open={open} activeId={activeId}>
+        <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
+      </SelectItems>
+    </div>
+    {note && !showSummary && <div className="floating-caption">{note}</div>}
+    {!disabled && (canAdd || canClear) && <div className="multiselect-tools multiselect-actions">
+      {showSummary && <span className="multiselect-summary">
+        {text.trim() ? 'Risultati selezionati' : 'Tutte selezionate'}
+      </span>}
+      {canAdd && <Button size="small" variant="ghost" aria-label={'Seleziona risultati (' + available.length + ')'}
+        onClick={() => commit([...keys, ...additions.map(item => item.value)])}>
+        Seleziona risultati
+      </Button>}
+      {canClear && <Button size="small" variant="ghost" aria-label={'Deseleziona tutte (' + count + ')'}
+        onClick={() => commit([])}>Deseleziona tutte</Button>}
+    </div>}
+  </div>
+
+  const field = <Field {...{ id, label, surface, disabled, required }} helperText={description}
     aria-describedby={describedBy} validation={error ? { state: 'error', message: feedback }
       : required || minSelected || invalid !== undefined || errorMessage ? { state: 'neutral' } : undefined}>
     {control => <div className="multiselect floating-toggle" onBlur={event => {
-      if (open && !event.currentTarget.contains(event.relatedTarget)) restore()
+      if (!inline && open && !event.currentTarget.contains(event.relatedTarget)) restore()
     }}>
       <div className="text-input loruni-select" data-full={fullWidth || undefined}
         data-control-height={size}>
         <input {...native} {...inputEvents} id={control.id} ref={input} form={form} type="text" autoComplete="off"
-          value={text} placeholder={placeholder} disabled={disabled} role="combobox"
+          value={text} placeholder={preview ? undefined : placeholder} disabled={disabled} role="combobox"
           aria-autocomplete={autoComplete ? 'both' : 'list'} aria-controls={listId}
           aria-expanded={open} aria-haspopup="listbox" aria-activedescendant={activeId}
           aria-required={required} aria-invalid={control['aria-invalid']} aria-busy={busy || undefined}
           aria-describedby={[control['aria-describedby'], listId + '-info'].filter(Boolean).join(' ')} />
+        {preview && <span className="text-input-line multiselect-values" data-label={preview} aria-hidden="true" />}
         {completion}
-        {icon && <span className="text-input-start" aria-hidden="true">{icon}</span>}
+        <SelectIcon icon={icon} busy={busy} editable />
         <div className="text-input-end">
-          {count > 0 && <span className="multiselect-count" aria-hidden="true">{count}</span>}
-          <button type="button" tabIndex={-1} aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
-            aria-controls={listId} aria-expanded={open} disabled={disabled}
-            onMouseDown={event => event.preventDefault()} onClick={() => {
+          {count > 0 && <span className="multiselect-total" data-single-digit={count < 10 || undefined} aria-hidden="true">
+            <span className="multiselect-count">{count}</span>{count === 1 ? ' scelta' : ' scelte'}
+          </span>}
+          {!inline && <ActionButton action="chevron" direction="down" embedded aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
+            aria-controls={listId} expanded={open} disabled={disabled} onExpandedChange={expanded => {
               focus()
-              if (open) restore()
-              else toggle(true)
-            }}>
-            <ChevronDown className="floating-chevron" aria-hidden="true" />
-          </button>
+              if (expanded) toggle(true)
+              else restore()
+            }} />}
         </div>
       </div>
-      <div ref={menu} className="select-menu floating-menu combobox-menu multiselect-menu" popover="manual"
+      {!inline && <div ref={menu} className="select-menu floating-menu combobox-menu multiselect-menu" popover="manual" data-surface={surface}
+        data-bulk={bulkActions || undefined}
         inert={!open} aria-hidden={!open} onMouseDown={event => event.preventDefault()}
         onBeforeToggle={event => { if (event.newState === 'closed' && open) restore() }}
         onKeyDown={event => {
@@ -252,35 +294,13 @@ export function MultiSelect({
             restore()
           }
         }}>
-        <div className="multiselect-panel">
-          {!disabled && showSelectedFilter && <div className="multiselect-tools" role="group" aria-label="Mostra">
-            <Button size="small" variant={onlySelected ? 'ghost' : 'secondary'} aria-pressed={!onlySelected}
-              onClick={() => view(false)}>Tutte</Button>
-            <Button size="small" variant={onlySelected ? 'secondary' : 'ghost'} aria-pressed={onlySelected}
-              onClick={() => view(true)}>Selezionate</Button>
-          </div>}
-          <div ref={list} id={listId} className="brace brace-window" role="listbox" tabIndex={-1}
-            aria-label={label} aria-multiselectable="true" aria-busy={busy || undefined}>
-            <div className="select-items">
-              <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
-            </div>
-          </div>
-          {note && <div className="floating-caption">{note}</div>}
-          {!disabled && (canAdd || canClear) && <div className="multiselect-tools">
-            {canAdd && <Button size="small" variant="secondary"
-              onClick={() => commit([...keys, ...additions.map(item => item.value)])}>
-              {'Seleziona risultati (' + available.length + ')'}
-            </Button>}
-            {canClear && <Button size="small" variant="ghost"
-              onClick={() => commit([])}>{'Deseleziona tutte (' + count + ')'}</Button>}
-          </div>}
-        </div>
-      </div>
+        {panel}
+      </div>}
       <span className="select-info" role="status" aria-atomic="true" id={listId + '-info'}>
-        {['Selezioni ' + count + '.', open && (message || suggestion || (items.length + ' risultati.')), open && note]
+        {['Selezioni ' + count + '.', preview, (open || busy) && (message || suggestion || (items.length + ' risultati.')), open && note]
           .filter(Boolean).join(' ')}
       </span>
-      <select hidden multiple ref={select} {...{ name, form, disabled, required }}
+      <select hidden multiple ref={select} {...{ name, form, disabled: unavailable, required }}
         value={keys} onChange={() => {}} onInvalid={event => {
           event.preventDefault()
           setChecked(true)
@@ -290,4 +310,5 @@ export function MultiSelect({
       </select>
     </div>}
   </Field>
+  return renderInline ? renderInline(field, panel) : field
 }

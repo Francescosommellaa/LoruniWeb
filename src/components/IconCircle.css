@@ -1,0 +1,69 @@
+/* Resolve the palette on the nearest material, including a light panel on dark. */
+:root, [data-surface="light"] {
+  --circle-light-ink: 0%;
+  --circle-light-fill: 80%;
+}
+[data-surface="dark"] {
+  --circle-light-ink: 75%;
+  --circle-light-fill: 0%;
+}
+
+.loruni-icon-circle {
+  --circle-symbol: var(--dimensions-icon-l);
+  --circle-space: var(--dimensions-spacing-8);
+  --circle-dark: var(--colori-semantici-ui-text-secondary);
+  --circle-light: var(--colori-semantici-ui-surface-subtle);
+  --circle-ink: color-mix(in srgb, var(--circle-light) var(--circle-light-ink), var(--circle-dark));
+  --circle-soft: color-mix(in srgb, var(--circle-ink) 8%, var(--material-fill));
+  --circle-fill: color-mix(in srgb, var(--circle-light) var(--circle-light-fill), var(--circle-soft));
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  width: var(--circle-symbol);
+  height: var(--circle-symbol);
+  /* Reserve the full disc while keeping the original SVG viewport intact. */
+  margin: var(--circle-space);
+  border-radius: var(--dimensions-radius-full);
+  color: var(--circle-ink);
+  background-color: var(--circle-fill);
+  box-shadow: 0 0 0 var(--circle-space) var(--circle-fill);
+  transition: none;
+}
+.icon-circle-small { --circle-symbol: var(--dimensions-icon-s); }
+.icon-circle-large { --circle-symbol: var(--dimensions-icon-xl); }
+.icon-circle-info {
+  --circle-dark: var(--colori-semantici-ui-status-info-foreground);
+  --circle-light: var(--colori-semantici-ui-status-info-background);
+}
+.icon-circle-success {
+  --circle-dark: var(--colori-semantici-ui-status-success-foreground);
+  --circle-light: var(--colori-semantici-ui-status-success-background);
+}
+.icon-circle-warning {
+  --circle-dark: var(--colori-semantici-ui-status-warning-foreground);
+  --circle-light: var(--colori-semantici-ui-status-warning-background);
+}
+.icon-circle-error {
+  --circle-dark: var(--colori-semantici-ui-status-error-foreground);
+  --circle-light: var(--colori-semantici-ui-status-error-background);
+}
+.icon-circle-solid {
+  --circle-fill: var(--circle-ink);
+  color: var(--material-fill);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .icon-circle-enter { transition: scale 210ms ease-in-out; }
+  @starting-style {
+    .icon-circle-enter { scale: .91; }
+  }
+}
+@media (forced-colors: active) {
+  .loruni-icon-circle {
+    color: CanvasText;
+    background: none;
+    box-shadow: none;
+    outline: var(--dimensions-border-default) solid CanvasText;
+    outline-offset: calc(var(--circle-space) - var(--dimensions-border-default));
+  }
+  .icon-circle-solid { outline-width: var(--dimensions-border-strong); }
+}

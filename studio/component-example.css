@@ -1,0 +1,30 @@
+.example-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-8);
+}
+.example-heading h2 { margin: 0; }
+.example-heading + p { margin-top: var(--dimensions-spacing-8); }
+.example-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-16);
+  padding: var(--gap);
+}
+.example-frame {
+  margin-top: var(--dimensions-spacing-16);
+  border: var(--rule);
+  border-radius: var(--edge);
+}
+/* The demo counter is announced but visually clipped. */
+.button-guide .example-frame output { user-select: none; }
+.example-frame > .loruni-collapse:last-child {
+  padding: var(--dimensions-spacing-8);
+  background: var(--veil);
+  border-radius: 0 0 var(--radius-card-inner) var(--radius-card-inner);
+}
+.example-frame > .loruni-collapse:last-child .collapse-trigger > span { user-select: text; }
+.example-frame > .loruni-collapse:last-child .studio-code { border-radius: var(--dimensions-radius-m); }

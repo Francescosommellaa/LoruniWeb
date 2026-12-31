@@ -1,87 +1,59 @@
-import { useState } from 'react'
-import { Button } from '../src/components/Button'
-import { Switch } from '../src/components/Switch'
-import { Cursor } from '../src/components/cursor/Cursor'
-import { DisabledComparison } from './DisabledComparison'
-import { ComponentsLink } from './ComponentsLink'
-import './text-input-page.css'
-import './select-page.css'
+import { Preview } from './switch/Preview'
+import type { ComponentGuide } from './component-guide'
+import { pixels } from './token-values'
+import { Esempio as Base } from './switch/Base'
+import base from './switch/Base.tsx?raw'
+import { Esempio as Tema } from './switch/Tema'
+import tema from './switch/Tema.tsx?raw'
+import { Esempio as Dimensioni } from './switch/Dimensioni'
+import dimensioni from './switch/Dimensioni.tsx?raw'
+import { Esempio as Etichetta } from './switch/Etichetta'
+import etichetta from './switch/Etichetta.tsx?raw'
+import { Esempio as Disabilitato } from './switch/Disabilitato'
+import disabilitato from './switch/Disabilitato.tsx?raw'
 import './switch-page.css'
 
-function Examples({ surface }: { surface: 'light' | 'dark' }) {
-  const title = 'switch-' + surface
-  const [alerts, setAlerts] = useState(false)
-  const [result, setResult] = useState('')
+const snippet = (source: string) => source.replaceAll('../../src/components/', './components/').trim()
 
-  return <section className="input-examples switch-examples" data-surface={surface} aria-labelledby={title}>
-    <h2 id={title}>{surface === 'dark' ? 'Fondo scuro' : 'Fondo chiaro'}</h2>
-    <div className="switch-sizes">
-      {(['Off', 'On'] as const).map(initial =>
-        <div key={initial} role="group" aria-label={'Stato iniziale ' + initial}>
-          {(['compact', 'default', 'touch', 'large'] as const).map(size => {
-            const name = size[0].toUpperCase() + size.slice(1)
-            return <Switch key={size} size={size} surface={surface} labelPosition="start"
-              label={initial === 'Off' ? name : name + ', inizialmente On'} defaultChecked={initial === 'On'} />
-          })}
-        </div>)}
-    </div>
-    <form className="select-example" onChange={() => setResult('')} onSubmit={event => {
-      event.preventDefault()
-      const data = new FormData(event.currentTarget)
-      const names = [data.has('avvisi') && 'Avvisi', data.has('suoni') && 'Suoni'].filter(Boolean)
-      setResult(names.join(', ') || 'Nessuna preferenza attiva')
-    }} onReset={() => {
-      setAlerts(false)
-      setResult('')
-    }}>
-      <h3>Preferenze</h3>
-      <Switch id={title + '-avvisi'} surface={surface} label="Avvisi" labelPosition="start"
-        checked={alerts} onCheckedChange={setAlerts} name="avvisi" value="si"
-        description="Mostra un avviso al termine di ogni preparazione." />
-      <Switch surface={surface} label="Suoni" defaultChecked name="suoni" value="si" />
-      <Switch surface={surface} label="Vibrazione" name="vibrazione" value="si" disabled />
-      <Switch surface={surface} label="Segnale luminoso" name="luce" value="si" disabled defaultChecked />
-      <div className="select-actions">
-        <Button type="submit" size="small">Verifica</Button>
-        <Button type="reset" variant="secondary" size="small">Ripristina</Button>
-      </div>
-      <output>{result}</output>
-    </form>
-  </section>
-}
-
-export function SwitchPage() {
-  return <article className="components input-page">
-    <ComponentsLink />
-    <h1 id="titolo">Switch</h1>
-    <p className="lead">Scatto · Il cursore scorre e il tratto ruota di un quarto di giro. Premi di nuovo durante la corsa per invertire la direzione.</p>
-    <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
-    </Cursor>
-    <DisabledComparison>
-      {props => <>
-        <Switch {...props} label="Promemoria" />
-        <Switch {...props} label="Notifiche" defaultChecked />
-      </>}
-    </DisabledComparison>
-    <h2>Prova i due stati</h2>
-    <p>La prima colonna parte in Off, la seconda in On. Ogni interruttore è indipendente. Premi sul testo o sulla capsula. Con Tab percorri le taglie di una colonna, con Spazio cambi lo stato.</p>
-    <p>In Preferenze cambia Avvisi e Suoni. Verifica mostra le scelte che entrano nel modulo. Ripristina riporta i valori iniziali. La prova rimane sul dispositivo.</p>
-    <h2>Proprietà e stati</h2>
-    <dl className="input-reference">
-      <dt>Off e On</dt>
-      <dd>In Off il cursore è a sinistra con un tratto orizzontale. In On è a destra con un tratto verticale. In Avvisi checked controlla la scelta e onCheckedChange riceve il nuovo valore. Suoni parte attivo con defaultChecked.</dd>
-      <dt>Dimensioni</dt>
-      <dd>size sceglie Compact (36 × 20 px), Default (44 × 24 px), Touch (48 × 28 px) o Large (56 × 32 px). L’area cliccabile comprende tutta la riga.</dd>
-      <dt>Testo e superficie</dt>
-      <dd>label identifica l’interruttore. labelPosition mette il testo prima (start) o dopo (end) la capsula. description aggiunge un’istruzione. surface adatta il controllo al fondo chiaro o scuro.</dd>
-      <dt>Hover, Active e Focus</dt>
-      <dd>Passa sulla riga. Il tratto ruota di 18° verso la prossima posizione, con il cursore fermo. Tieni premuto per comprimere solo il cursore al 91%. La capsula resta ferma. Al rilascio il cursore rimbalza come nello Slider e lo scatto si assesta in 340 ms. Tab attiva Impulso Soft. Con movimento ridotto il cambio è immediato.</dd>
-      <dt>Disabled</dt>
-      <dd>disabled blocca l’interazione. Confronta Vibrazione e Segnale luminoso con Avvisi e Suoni. Negli interruttori bloccati il bordo si fonde con il fondo e il testo si attenua. Posizione e tratto distinguono ancora Off e On.</dd>
-      <dt>Modulo</dt>
-      <dd>Solo gli interruttori attivi e disponibili trasmettono name e value. form collega un modulo esterno. id, ref, required, eventi e attributi ARIA raggiungono l’input nativo.</dd>
-    </dl>
-  </article>
+export const switchGuide: ComponentGuide = {
+  description: 'Attiva o disattiva un’impostazione con effetto immediato.',
+  examples: [
+    {
+      id: 'dimensioni', title: 'Dimensioni',
+      description: 'La prima colonna parte spenta, la seconda accesa. Inverti la direzione durante lo scatto.',
+      demo: <Preview Example={Dimensioni} />,
+      code: snippet(dimensioni),
+    },
+    {
+      id: 'base', title: 'Acceso e spento',
+      description: 'Premi la capsula. Il tratto passa da orizzontale a verticale all’accensione.',
+      demo: <Preview Example={Base} state="available" />,
+      code: snippet(base),
+    },
+    {
+      id: 'tema', title: 'Tre scelte',
+      description: 'Scegli una delle tre opzioni con un clic o con le frecce. In questo esempio puoi provare i temi senza cambiare lo Studio.',
+      demo: <Preview Example={Tema} />,
+      code: snippet(tema),
+    },
+    {
+      id: 'etichetta', title: 'Etichetta e descrizione',
+      description: 'Qui il testo precede la capsula. Accendi l’anteprima, poi spegnila per interrompere il caricamento simulato.',
+      demo: <Preview Example={Etichetta} />,
+      code: snippet(etichetta),
+    },
+    {
+      id: 'disabled', title: 'Disabilitato',
+      demo: <Preview Example={Disabilitato} state="disabled" />,
+      code: snippet(disabilitato),
+    },
+  ],
+  practices: [
+    { label: 'Scelta immediata', text: <>Usa <code>Switch</code> per una singola impostazione. Per selezionare più voci da confermare insieme usa Checkbox. Con <code>options</code> proponi tre scelte esclusive.</> },
+    { label: 'Testo', text: <>Assegna un nome accessibile con <code>aria-label</code>. Per mostrare il testo accanto allo Switch usa <code>label</code>. Usa <code>description</code> per chiarire l’effetto o spiegare perché il comando è bloccato.</> },
+    { label: 'Dimensioni', text: <>Usa <code>size</code> per scegliere la misura. L’altezza minima della riga va da {pixels('--dimensions-control-height-compact')} a {pixels('--dimensions-control-height-large')}. Su schermo tattile riserva almeno {pixels('--dimensions-control-height-touch')}.</> },
+    { label: 'Stato', text: <>Con <code>defaultChecked</code> imposti il valore iniziale. Per gestirlo dall’esterno usa <code>checked</code> e <code>onCheckedChange</code>. Usa <code>disabled</code> sullo Switch o sulle singole opzioni.</> },
+    { label: 'Attesa', text: <>Se la scelta avvia un caricamento, affianca lo Shaker Parisienne al messaggio. Lascia libero il cursore per invertire la scelta.</> },
+    { label: 'Tastiera', text: 'Raggiungi il comando con Tab. Usa Spazio per accendere o spegnere e le frecce per cambiare tema. Con movimento ridotto il cursore arriva subito a destinazione.' },
+  ],
 }

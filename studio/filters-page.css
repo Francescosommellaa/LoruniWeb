@@ -1,0 +1,27 @@
+.filters-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dimensions-spacing-16);
+  padding: var(--gap);
+}
+.filters-example output {
+  font: var(--font-ui-label-s);
+  color: var(--secondary);
+}
+.filters-example ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.filters-example li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-4) var(--dimensions-spacing-12);
+  padding-block: var(--dimensions-spacing-12);
+  border-top: var(--rule);
+}
+.filters-example li:last-child { padding-bottom: 0; }
+.filters-example li strong { font: var(--font-ui-label-l); }
+.filters-example li span { font: var(--font-ui-body-s); color: var(--secondary); }

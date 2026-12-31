@@ -1,0 +1,73 @@
+.loruni-choicebox {
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: 100%;
+  min-inline-size: 0;
+}
+.loruni-choicebox legend {
+  max-width: 100%;
+  padding: 0 0 var(--dimensions-spacing-12);
+  font: var(--font-ui-label-l);
+}
+.loruni-choicebox:disabled legend { color: var(--disabled-label); }
+.loruni-choicebox :is(.radio-options, .choicebox-options) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--dimensions-spacing-12);
+}
+.loruni-choicebox .elastic-choice > .loruni-field {
+  --tile-edge: color-mix(in srgb, var(--field-ink) 32%, transparent);
+  --tile-accent: var(--field-ink);
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  align-content: start;
+  gap: var(--dimensions-spacing-4);
+  padding: var(--dimensions-spacing-16);
+  border: var(--dimensions-border-default) solid var(--tile-edge);
+  border-radius: var(--radius-card);
+  transition: none;
+}
+.loruni-choicebox .elastic-choice .field-label {
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  padding: 0;
+}
+.loruni-choicebox .elastic-indicator { grid-area: 1 / 2; }
+.loruni-choicebox .elastic-choice .field-hint {
+  margin: 0;
+  text-wrap: pretty;
+}
+/* Extend the native label over the hint and padding, without a second click handler. */
+.loruni-choicebox .field-label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card-inner);
+}
+@media (hover: hover) {
+  .loruni-choicebox .loruni-field:has(input:enabled):hover {
+    border-color: var(--field-ink);
+    background-color: color-mix(in srgb, var(--field-ink) 4%, transparent);
+  }
+}
+.loruni-choicebox .elastic-choice .loruni-field:has(input:checked) {
+  border-color: var(--tile-accent);
+  background-color: color-mix(in srgb, var(--tile-accent) 6%, transparent);
+}
+.loruni-choicebox .elastic-choice .loruni-field:has(input:focus-visible) {
+  border-color: var(--impulso-ink);
+}
+.loruni-choicebox .elastic-choice .loruni-field:has(input:disabled) {
+  --tile-accent: var(--disabled-edge);
+  --tile-edge: color-mix(in srgb, var(--disabled-edge) 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loruni-choicebox .elastic-choice .loruni-field:has(input:enabled) {
+    transition: background-color var(--elastic-hover-duration) ease-in-out, border-color var(--elastic-hover-duration) ease-in-out;
+  }
+}
+@media (forced-colors: active) {
+  .loruni-choicebox .elastic-choice .loruni-field:has(input:checked) { border-color: Highlight; }
+  .loruni-choicebox .elastic-choice .loruni-field:has(input:disabled) { border-color: GrayText; }
+}

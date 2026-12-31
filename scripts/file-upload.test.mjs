@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { localPolicy, selectionError, inspectHeader, simulatedApproval } from '../studio/upload-policy.ts'
 
 const image = { name: 'Sera.JPG', type: 'image/jpeg', size: 10_000_000 }
@@ -78,7 +78,9 @@ test('contratto simulato chiuso senza autorizzazione, controlli o sanificazione'
 
 test('nessun canale per invio, persistenza o rendering di file locali', () => {
   assert.match(readFileSync('studio/_headers', 'utf8'), /form-action 'none'.*connect-src 'none'/)
-  for (const file of ['FileUpload.tsx', 'FileUploadPage.tsx', 'upload-policy.ts']) {
+  const examples = readdirSync('studio/file-upload').map(name => 'file-upload/' + name)
+  assert.ok(examples.length >= 5)
+  for (const file of ['FileUpload.tsx', 'FileUploadPage.tsx', 'upload-policy.ts', ...examples]) {
     assert.doesNotMatch(readFileSync('studio/' + file, 'utf8'),
       /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|createObjectURL|FileReader|localStorage|indexedDB|dangerouslySetInnerHTML|<(?:img|iframe|object|embed)\b/)
   }

@@ -27,11 +27,4 @@
   margin: 0 0 var(--dimensions-spacing-16);
   font: var(--font-ui-heading-s);
 }
-.disabled-pair[data-surface="dark"] {
-  --nebbia-surface: dark;
-  --visited-ink: var(--colori-base-vermilion-300);
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
-}
 .disabled-pair [data-example] > .loruni-button { justify-self: start; }

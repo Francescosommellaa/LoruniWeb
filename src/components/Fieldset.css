@@ -1,0 +1,75 @@
+.loruni-fieldset {
+  --fieldset-pad: var(--dimensions-spacing-20);
+  --fieldset-secondary: var(--colori-semantici-ui-text-secondary);
+  min-inline-size: 0;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  font: var(--font-ui-body-m);
+  overflow-wrap: anywhere;
+}
+.loruni-fieldset[data-surface="dark"] {
+  --fieldset-secondary: var(--colori-semantici-ui-border-subtle);
+}
+
+/* Keep the native legend inside the surface, clear of the border. */
+.loruni-fieldset > legend {
+  float: inline-start;
+  inline-size: 100%;
+  padding: var(--fieldset-pad) var(--fieldset-pad) 0;
+  font: var(--font-ui-heading-s);
+  color: inherit;
+}
+.fieldset-body {
+  clear: both;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dimensions-spacing-12);
+  padding: var(--fieldset-pad);
+}
+.loruni-fieldset > legend + .fieldset-body { padding-block-start: var(--dimensions-spacing-12); }
+.fieldset-description, .fieldset-note { color: var(--fieldset-secondary); }
+.fieldset-description { max-inline-size: 65ch; }
+.fieldset-footer, .fieldset-actions, .fieldset-message {
+  display: flex;
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+}
+.fieldset-footer {
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-12);
+  padding: var(--dimensions-spacing-12) var(--fieldset-pad);
+  border-block-start: var(--dimensions-border-default) solid var(--material-stroke);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background: color-mix(in srgb, currentColor 3%, transparent);
+  font: var(--font-ui-body-s);
+}
+.fieldset-note { flex: 1 1 12rem; }
+.fieldset-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+.fieldset-message {
+  align-items: flex-start;
+  font: var(--font-ui-label-m);
+  color: var(--colori-semantici-ui-status-warning-foreground);
+}
+.fieldset-message:empty { display: none; }
+.fieldset-message svg { flex: none; width: var(--dimensions-icon-m); height: 1lh; }
+.fieldset-message[data-tone="error"] { color: var(--colori-semantici-ui-status-error-foreground); }
+.loruni-fieldset[data-surface="dark"] .fieldset-message[data-tone="warning"] {
+  color: var(--colori-semantici-ui-status-warning-background);
+}
+.loruni-fieldset[data-surface="dark"] .fieldset-message[data-tone="error"] {
+  color: var(--colori-semantici-ui-status-error-background);
+}
+.loruni-fieldset:disabled {
+  --fieldset-secondary: var(--disabled-label);
+  color: var(--disabled-label);
+  box-shadow: none;
+}
+@media (max-width: 40rem) {
+  .loruni-fieldset { --fieldset-pad: var(--dimensions-spacing-16); }
+}

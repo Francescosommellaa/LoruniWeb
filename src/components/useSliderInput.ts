@@ -1,10 +1,12 @@
 import { useEffectEvent, useLayoutEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
 import type { SliderProps } from './Slider'
 
 const adjust = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'])
 
 export function useSliderInput(
-  { form, disabled, onKeyDown, onKeyUp, onBlur }: Pick<SliderProps, 'form' | 'disabled' | 'onKeyDown' | 'onKeyUp' | 'onBlur'>,
+  { form, disabled, onKeyDown, onKeyUp, onBlur, previewReset }:
+    Pick<SliderProps, 'form' | 'disabled' | 'onKeyDown' | 'onKeyUp' | 'onBlur'> & { previewReset?: (n: number) => void },
   onValueCommit?: (n: number) => void, onReset?: (input: HTMLInputElement) => void,
   position?: number,
 ) {
@@ -40,9 +42,17 @@ export function useSliderInput(
     if (keyboard.current) pending.current = field.valueAsNumber
     else onValueCommit?.(field.valueAsNumber)
   })
-  const restore = useEffectEvent(() => {
+  const preview = useEffectEvent((field: HTMLInputElement) => {
+    if (!previewReset) return
+    // Apply min, max and step without writing to the live input.
+    const initial = field.cloneNode() as HTMLInputElement
+    initial.value = field.defaultValue
+    previewReset(initial.valueAsNumber)
+  })
+  const restore = useEffectEvent((event: Event) => {
     const field = input.current
     if (!field) return
+    if (event.defaultPrevented) return previewReset?.(field.valueAsNumber)
     pending.current = null
     keyboard.current = false
     onReset?.(field)
@@ -50,16 +60,25 @@ export function useSliderInput(
   useLayoutEffect(() => {
     const field = input.current!
     const owner = field.form
+    let frame: number
     function reset(event: Event) {
-      // A reset button can run microtasks before the native reset action.
-      setTimeout(() => {
-        if (!event.defaultPrevented) restore()
-      }, 0)
+      queueMicrotask(() => {
+        if (event.defaultPrevented || input.current !== field || field.form !== owner) return
+        cancelAnimationFrame(frame)
+        // A reset button can run microtasks before the default action. Preview
+        // only the visual value until the browser has finished dispatching.
+        if (event.eventPhase === Event.NONE) return flushSync(() => restore(event))
+        flushSync(() => preview(field))
+        frame = requestAnimationFrame(() => {
+          if (field.form === owner) flushSync(() => restore(event))
+        })
+      })
     }
     // React onChange follows input. Native change ends a pointer gesture.
     field.addEventListener('change', commit)
     owner?.addEventListener('reset', reset)
     return () => {
+      cancelAnimationFrame(frame)
       field.removeEventListener('change', commit)
       owner?.removeEventListener('reset', reset)
     }

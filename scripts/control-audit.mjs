@@ -3,7 +3,7 @@ import { parseSync } from 'vite'
 import { incompatible, validDestination } from '../src/components/control-contract.ts'
 
 const controls = new Set(['Button', 'Link', 'NavigationLink', 'ButtonAnchor', 'a', 'button', 'summary', 'DatePicker', 'TimePicker',
-  'input', 'textarea', 'select', 'TextInput', 'Textarea', 'Select', 'Combobox', 'MultiSelect', 'Checkbox',
+  'input', 'textarea', 'select', 'TextInput', 'Input', 'Textarea', 'Select', 'NestedSelect', 'Combobox', 'MultiSelect', 'Checkbox',
   'RadioButton', 'RadioGroup', 'Switch', 'Slider', 'RangeSlider', 'FileUpload', 'details', 'label', 'iframe'])
 const roles = /^(button|link|checkbox|radio|switch|textbox|searchbox|combobox|listbox|option|menuitem\w*|tab|slider|spinbutton|treeitem)$/
 const children = node => Object.values(node).flat().filter(item => item?.type && typeof item.type === 'string')
@@ -101,8 +101,7 @@ export function audit(files) {
       if (ancestor.type !== 'JSXElement') continue
       const { name, attributes } = ancestor.openingElement
       if (name.name === 'nav' || attributes.some(attr =>
-        attr.name?.name === 'id' && attr.value?.value === 'destinations' ||
-        attr.name?.name === 'className' && attr.value?.value === 'navigation-states')) return true
+        attr.name?.name === 'id' && attr.value?.value === 'destinations')) return true
     }
     return false
   }
@@ -189,10 +188,12 @@ export function audit(files) {
           if (props.some(([k]) => k === 'matchLocation' || k === 'aria-current') && !menuContext(node)) report('Current fuori menu')
           if (props.some(([k]) => k === 'scia')) {
             const home = file === 'src/Home.tsx' && literal('className').some(c => c === 'bar-scroll' || c === 'bar-link')
-            const example = file === 'studio/NavigationLinkPage.tsx' && node.children.length === 1 && (
-              literal('scia').includes('plain') && node.children[0].value === 'Scorri' ||
-              literal('scia').includes('underlined') && node.children[0].value === 'Scegli il tuo gusto')
-            if (!home && !example) report('Scia fuori deroga')
+            const underlined = literal('scia').includes('underlined')
+            const reference = underlined && (file === 'src/components/SiteFooter.tsx' ||
+              file === 'src/components/Banner.tsx')
+            const cursor = file === 'studio/CursorPreviews.tsx' && (underlined && literal('href').includes('#ricetta') ||
+              literal('scia').includes('plain') && literal('href').includes('#aurora'))
+            if (!home && !reference && !cursor) report('Scia fuori deroga')
           }
         }
         for (const [key, value] of props) {

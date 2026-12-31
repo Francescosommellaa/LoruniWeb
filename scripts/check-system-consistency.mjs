@@ -1,3 +1,5 @@
+import { navigationReference } from './navigation-reference.mjs'
+import { freshExample, setTheme } from './studio-theme.mjs'
 // After pnpm studio:deploy. Keep the same frames and viewports for both revisions.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -31,12 +33,39 @@ async function check(width, height) {
   }
   const expect = (ok, message) => { if (!ok) failures.push(width + ' ' + message) }
   const activate = el => touch ? el.tap() : el.click()
-  const demo = surface => page.locator('.input-examples[data-surface=' + surface + ']')
+  const demo = surface => page.locator('html[data-surface=' + surface + '] article.component-documentation')
 
   await visit('')
   const entries = page.locator('article a[href^="#componenti/"]')
   const routes = await entries.evaluateAll(nodes => nodes.map(a => a.hash.split('/').pop()))
-  assert.equal(new Set(routes).size, 20)
+  assert.equal(new Set(routes).size, 50)
+  assert.ok(routes.includes('icon-circle'))
+  assert.ok(routes.includes('label'))
+  assert.ok(routes.includes('empty-state'))
+  assert.ok(routes.includes('error'))
+  assert.ok(routes.includes('badge'))
+  assert.ok(routes.includes('choicebox'))
+  assert.ok(routes.includes('avatar'))
+  assert.ok(routes.includes('video'))
+  assert.ok(routes.includes('filtri'))
+  assert.ok(routes.includes('mostra-altro'))
+  assert.ok(routes.includes('status-dot'))
+  assert.ok(routes.includes('tooltip'))
+  assert.ok(routes.includes('toast'))
+  assert.ok(routes.includes('split-button'))
+  assert.ok(routes.includes('shaker'))
+  assert.ok(routes.includes('skeleton'))
+  assert.ok(routes.includes('modal'))
+  assert.ok(routes.includes('foglio'))
+  assert.ok(routes.includes('destructive-action-modal'))
+  assert.ok(routes.includes('destructive-confirmation-input'))
+  assert.ok(routes.includes('separatore'))
+  assert.ok(routes.includes('griglia'))
+  assert.ok(routes.includes('scroller'))
+  assert.ok(routes.includes('misura'))
+  assert.ok(routes.includes('progress-bar'))
+  assert.ok(routes.includes('feedback'))
+  assert.ok(routes.includes('fieldset'))
   if (!touch) {
     const arrow = entries.first().locator('svg')
     await entries.first().hover()
@@ -59,7 +88,11 @@ async function check(width, height) {
       }))
     expect(!mismatches.length, route + ' icone misurate/attese ' + [...new Set(mismatches)].join(', '))
 
+    if (route === 'action-button') assert.equal(await page.locator('.brace-frame .back-to-top').count(), 1)
+    if (route === 'navigation-link' && !touch) await navigationReference(page)
     for (const surface of surfaces) {
+      if (route === 'checkbox' && surface === 'dark') await freshExample(page)
+      await setTheme(page, surface)
       const area = demo(surface)
       if (route === 'checkbox') {
         const form = area.locator('form')
@@ -78,7 +111,7 @@ async function check(width, height) {
           'Checkbox ' + surface + ' posizione Verifica ' + [start, invalid, end])
       }
       if (route === 'multiselect') {
-        const field = area.locator('.multiselect input').first()
+        const field = area.getByRole('combobox', { name: 'Cocktail', exact: true })
         await activate(field)
         const menu = area.locator('.multiselect-menu:popover-open')
         const frame = await menu.evaluate(el => {
@@ -98,7 +131,7 @@ async function check(width, height) {
       if (touch) continue
       if (route === 'button' && surface === 'dark') {
         for (const variant of ['ghost', 'outline']) {
-          const key = page.locator('.disabled-pair[data-surface=dark] [data-example=available] [data-variant=' + variant + ']')
+          const key = page.locator('.button-variants[data-surface=dark] [data-example=available] [data-variant=' + variant + ']')
           const ink = () => key.evaluate(el => getComputedStyle(el).color)
           const rest = await ink()
           await key.hover()
@@ -140,7 +173,7 @@ async function check(width, height) {
         checkbox: '.checkbox-square input', 'radio-button': '.radio-circle input',
         slider: '.slider-axis input', 'range-slider': '.range-hit',
       }[route]
-      if (!target && route !== 'back-to-top') continue
+      if (!target && route !== 'action-button') continue
       const control = target ? area.locator(target).first()
         : page.locator('.brace-frame[data-surface=' + surface + '] .back-to-top')
       await control.hover()

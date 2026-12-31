@@ -1,77 +1,51 @@
-.navigation-preview {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  border: var(--rule);
-  border-radius: var(--edge);
-}
-.navigation-preview section {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  place-items: center;
-  gap: var(--dimensions-spacing-16);
-  padding: var(--gap);
-}
-.navigation-preview h2 {
-  justify-self: start;
-  margin: 0;
-  font: var(--font-ui-heading-s);
-}
 .navigation-preview nav {
   display: grid;
   width: min(100%, 14rem);
-  gap: var(--dimensions-spacing-8);
-  font: var(--font-ui-label-m);
+  --menu-gap: var(--dimensions-spacing-8);
+  gap: var(--menu-gap);
 }
-.navigation-preview section:last-child {
-  border-radius: 0 var(--radius-card-inner) var(--radius-card-inner) 0;
-  background: var(--preview-grid);
-}
-.navigation-preview section:last-child h2 { background: var(--paper); }
-.navigation-preview section:last-child nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  width: 100%;
-}
-@media (max-width: 24rem) {
-  .navigation-preview section:last-child nav a { padding-inline: var(--dimensions-spacing-8); }
-}
-.navigation-preview nav a {
+.navigation-preview > div, .navigation-horizontal > div { display: contents; }
+.navigation-preview nav a, .navigation-horizontal nav a {
   min-inline-size: var(--dimensions-control-height-touch);
 }
-.navigation-states, .navigation-sizes, .navigation-surfaces {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
-  gap: var(--dimensions-spacing-16);
-  padding-block: var(--dimensions-spacing-20);
-  --cell: calc(var(--dimensions-spacing-96) * 2);
-}
-.navigation-states { --cell: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-40)); }
-:is(.navigation-states, .navigation-sizes, .navigation-surfaces) > div {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: var(--dimensions-spacing-12);
-}
-:is(.navigation-sizes, .navigation-surfaces) > div { grid-template-rows: minmax(var(--dimensions-control-height-touch), auto) auto; }
-:is(.navigation-states, .navigation-sizes, .navigation-surfaces) > div > span {
-  color: var(--secondary);
-  font: var(--font-ui-body-s);
-  text-transform: capitalize;
-}
-.navigation-width {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+.navigation-horizontal nav a { justify-content: center; }
+.navigation-arrows > div {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--dimensions-spacing-16);
+  gap: var(--dimensions-spacing-8);
 }
-@media (max-width: 48rem) {
-  .navigation-preview { grid-template-columns: minmax(0, 1fr); }
-  .navigation-preview section:last-child { border-radius: 0 0 var(--radius-card-inner) var(--radius-card-inner); }
-}
-@media (width > 24rem) {
-  .component-guide.navigation-guide dl div { grid-template-columns: calc(var(--dimensions-spacing-64) * 2) minmax(0, 1fr); }
-}
+.navigation-width > div, .navigation-directions nav { width: 100%; }
+.navigation-horizontal { justify-content: center; }
 @media (max-width: 24rem) {
-  .navigation-guide h1 { font: var(--font-brand-display-m); }
+  .navigation-arrows > div { flex-direction: column; flex: 1; }
+  .navigation-link-guide h1 { font: var(--font-brand-display-m); }
+  .navigation-horizontal, .navigation-directions { padding-inline: var(--dimensions-spacing-8); }
+}
+/* Clip the inverse labels and the fill together so text stays readable throughout the slide. */
+.vertical-menu { position: relative; grid-auto-rows: 1fr; }
+.vertical-selection {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  --step: calc((100% + var(--menu-gap)) / var(--rows));
+  clip-path: inset(calc(var(--step) * var(--row)) 0
+    calc(var(--step) * (var(--rows) - var(--row) - 1)) round var(--radius-touch));
+  grid-auto-rows: inherit;
+  gap: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+.vertical-selection > span {
+  display: flex;
+  align-items: center;
+  padding: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+  font: var(--font-ui-label-m);
+}
+@media (forced-colors: active) {
+  .vertical-menu .vertical-selection {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
 }

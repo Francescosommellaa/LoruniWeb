@@ -1,0 +1,259 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { preview } from 'vite'
+import { setTheme } from './studio-theme.mjs'
+import { paint, ratio } from './disabled-contrast.mjs'
+
+const sizes = ['dimensioni', 'Dimensioni']
+const disabled = ['disabled', 'Campi disabilitati']
+const validation = ['validazione', 'Validazione']
+const menus = [sizes, disabled, ['caricamento', 'Caricamento ed elenco vuoto'], validation]
+const sliders = [['continuo', 'Regolazione continua'], ['disabled', 'Controlli disabilitati'],
+  ['regolazioni', 'Regolazioni']]
+const sections = {
+  breadcrumbs: [['percorso', 'Percorso e dimensioni'], ['stati', 'Stati del link'],
+    ['pagina-corrente', 'Pagina corrente'], ['menu', 'Percorso compresso'], ['testo', 'Testo lungo']],
+  textarea: [sizes, disabled, ['indirizzo', 'Compilazione automatica'], validation, ['sola-lettura', 'Sola lettura']],
+  select: [sizes, ['due-livelli', 'Scelta a due livelli'], ...menus.slice(1)], combobox: menus, multiselect: menus,
+  'date-picker': [sizes, ['calendario', 'Date disponibili'], disabled, validation],
+  'time-picker': [sizes, ['orologio', 'Orari disponibili'], disabled, validation],
+  checkbox: [sizes, ['disabled', 'Opzioni disabilitate'], ['gruppo', 'Selezione collettiva'], validation],
+  'radio-button': [sizes, ['disabled', 'Gruppi disabilitati'], validation],
+  slider: [sizes, ...sliders],
+  'range-slider': [sizes, ['estremi', 'Estremi coincidenti'], ...sliders],
+  'file-upload': [['superficie', 'Superficie'], ['deposito', 'Deposito'], ['raccolta', 'Raccolta'], disabled, validation],
+  banner: [sizes, ['icona', 'Con icona'], ['azione', 'Con azione'], ['collegamento', 'Con collegamento'],
+    ['chiusura', 'Con chiusura'], ['disabled', 'Disabilitato']],
+  brace: [['scorrimento', 'Scorrimento verticale']],
+  'icon-circle': [sizes, ['colori', 'Colori'], ['evidenza', 'Fondo pieno'],
+    ['stato', 'Cambio di stato'], ['giudizio', 'Giudizio in Feedback']],
+  cursor: [['scena', 'Scia di fumo'], ['gesti', 'Gesti del cursore']],
+}
+
+function checkSections(results) {
+  let total = 0
+  for (const [slug, examples] of Object.entries(sections)) {
+    const page = '#componenti/' + slug
+    assert.equal(results.filter(([hash]) => hash === page).length, 1, page)
+    const expected = [...examples, ['guida', 'Buone pratiche']].map(([id, title]) => [page + '/' + id, title])
+    assert.deepEqual(results.filter(([hash]) => hash.startsWith(page + '/')), expected, page)
+    total += expected.length
+  }
+  assert.equal(total, 82)
+}
+
+const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
+const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4399, strictPort: true }, logLevel: 'error' })
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  for (const [width, height] of [[1440, 960], [390, 844], [320, 640]]) {
+    const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 700 })
+    page.setDefaultTimeout(4000)
+    await page.goto('http://127.0.0.1:4399/#componenti/button')
+    const open = page.locator('header').getByRole('button', { name: 'Cerca', exact: true })
+    assert.equal(await open.count(), 1)
+    assert.equal(await page.locator('.button-index').count(), 0)
+    const panel = page.getByRole('dialog', { name: 'Cerca nello Studio' })
+    const links = panel.getByRole('link')
+    const field = panel.getByRole('searchbox')
+    const focus = el => el.evaluate(node => node === document.activeElement)
+    const requests = []
+    const assets = await page.evaluate(() => Array.from(document.querySelectorAll('link[rel=icon]'), el => el.href))
+    page.on('request', r => requests.push({ url: r.url(), method: r.method(), type: r.resourceType() }))
+    for (const mode of ['light', 'dark']) {
+      await setTheme(page, mode)
+      if (width < 700) await open.tap()
+      else await open.click()
+      assert.ok(await focus(field))
+      assert.ok(await field.evaluate(el => el.matches(':placeholder-shown') &&
+        getComputedStyle(el, '::placeholder').fontStyle === 'italic'))
+      const placeholder = await paint(field)
+      assert.deepEqual(placeholder.ink, mode === 'dark' ? [189, 189, 190] : [105, 105, 107])
+      assert.ok(ratio(placeholder.ink, placeholder.fill) >= 4.5)
+      const separator = panel.locator(':scope > .loruni-separatore')
+      const line = () => separator.evaluate(el => getComputedStyle(el).borderTopColor)
+      const rest = await line()
+      const ink = mode === 'dark' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)'
+      const integrated = async (keyboard = false) => {
+        assert.ok(await focus(field))
+        assert.deepEqual(await field.evaluate(el => [getComputedStyle(el).outlineStyle,
+          el.getAnimations().some(a => a.animationName === 'impulso-soft')]), ['none', false])
+        assert.ok(await separator.isVisible())
+        assert.equal(await line(), keyboard ? ink : rest)
+      }
+      assert.notEqual(rest, ink)
+      await integrated()
+      assert.equal(await links.count(), 393)
+      assert.equal(await panel.locator('a[href="#componenti/split-button/disabled"]').innerText(), 'Disabilitato')
+      const results = await links.evaluateAll(nodes => nodes.map(a => [a.hash, a.innerText]))
+      checkSections(results)
+      assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/banner/chiusura')),
+        assert.AssertionError)
+      assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/icon-circle/giudizio')),
+        assert.AssertionError)
+      assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/select/disabled')),
+        assert.AssertionError)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/number-input"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/number-input', ...['dimensioni', 'contatore', 'affissi', 'valute', 'percentuali', 'arrotondati',
+          'ricetta', 'magazzino', 'disabled', 'validazione', 'sola-lettura', 'guida'].map(id => '#componenti/number-input/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-confirmation-input"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/destructive-confirmation-input', ...['base', 'disabled', 'errore', 'guida'].map(id => '#componenti/destructive-confirmation-input/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/input"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/input', ...['dimensioni', 'affissi', 'segmenti', 'ricerca', 'scorciatoia', 'etichetta',
+          'arrotondati', 'icone', 'password', 'disabled', 'validazione', 'sola-lettura',
+          'guida'].map(id => '#componenti/input/' + id)])
+      assert.equal(await panel.locator('a[href="#componenti/text-input"]').count(), 0)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/label"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/label', ...['base', 'campo', 'grafia', 'disabled',
+          'guida'].map(id => '#componenti/label/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/modal"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/modal', ...['base', 'scorrimento', 'singola', 'riquadro', 'focus', 'campo', 'mobile', 'combobox',
+          'toast', 'disabilitate', 'guida'].map(id => '#componenti/modal/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/empty-state"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/empty-state', ...['base', 'azione', 'risultati',
+          'guida'].map(id => '#componenti/empty-state/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/error"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/error', ...['dimensioni', 'base', 'etichetta', 'senza-etichetta', 'card', 'card-azione',
+          'riferimento', 'guida'].map(id => '#componenti/error/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/destructive-action-modal"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/destructive-action-modal', ...['irreversibile', 'reversibile',
+          'caricamento', 'errore', 'guida'].map(id => '#componenti/destructive-action-modal/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/choicebox"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/choicebox', ...['singola', 'multipla', 'opzione', 'gruppo',
+          'guida'].map(id => '#componenti/choicebox/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/video"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/video', ...['base', 'senza-ripetizione', 'senza-controlli',
+          'guida'].map(id => '#componenti/video/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/avatar"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/avatar', ...['foto', 'iniziali',
+          'recensione', 'valutazione', 'guida'].map(id => '#componenti/avatar/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/filtri"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/filtri', ...['base', 'multipli', 'lista', 'suggerimenti', 'permanenti', 'si-no', 'sola-lettura',
+          'guida'].map(id => '#componenti/filtri/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/fieldset"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/fieldset', ...['base', 'senza-piede', 'senza-titolo', 'gruppi', 'disabled', 'errore', 'avviso',
+          'guida'].map(id => '#componenti/fieldset/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/scroller"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/scroller', ...['verticale', 'orizzontale', 'libero',
+          'verticale-pulsanti', 'orizzontale-pulsanti', 'guida'].map(id => '#componenti/scroller/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/mostra-altro"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/mostra-altro', ...['base', 'aperto', 'senza-bordo',
+          'guida'].map(id => '#componenti/mostra-altro/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/badge"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/badge', ...['dimensioni', 'varianti', 'evidenza', 'icone', 'percorso', 'stato', 'guida'].map(id => '#componenti/badge/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/status-dot"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/status-dot', ...['base', 'etichetta', 'passaggi',
+          'guida'].map(id => '#componenti/status-dot/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/tooltip"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/tooltip', ...['posizione', 'immediato', 'allineamento',
+          'contenuto', 'stato', 'comando', 'aspetto', 'guida'].map(id => '#componenti/tooltip/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/toast"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/toast', ...['base', 'righe', 'jsx', 'link', 'persistente',
+          'azione', 'annulla', 'successo', 'avviso', 'errore', 'guida'].map(id => '#componenti/toast/' + id)])
+      assert.equal(await panel.locator('a[href="#componenti/switch/preferenze"]').count(), 0)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/switch"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/switch', ...['dimensioni', 'base', 'tema', 'etichetta', 'disabled', 'guida'].map(id => '#componenti/switch/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/split-button"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/split-button', ...['base', 'allineamento', 'icona', 'prefisso', 'disabled', 'guida'].map(id => '#componenti/split-button/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/shaker"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/shaker', ...['dimensioni', 'base', 'colore', 'pulsante', 'guida'].map(id => '#componenti/shaker/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/skeleton"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/skeleton', ...['dimensioni', 'contenuto', 'forme', 'statico',
+          'guida'].map(id => '#componenti/skeleton/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/foglio"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/foglio', ...['dettaglio', 'filtri', 'nota',
+          'guida'].map(id => '#componenti/foglio/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/separatore"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/separatore', ...['orizzontale', 'verticale', 'scheda',
+          'guida'].map(id => '#componenti/separatore/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/griglia"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/griglia', ...['guide', 'base', 'unite', 'responsive',
+          'unite-responsive', 'colonne', 'righe', 'sovrapposte', 'ritaglio', 'croci', 'tratteggio',
+          'pagina', 'guida'].map(id => '#componenti/griglia/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/misura"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/misura', ...['base', 'valore', 'scala', 'intervalli', 'secondario', 'archi', 'spicchio',
+          'spicchio-dimensioni', 'spicchio-colori', 'attesa', 'guida'].map(id => '#componenti/misura/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/progress-bar"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/progress-bar', ...['larghezze', 'spessori', 'base', 'massimo', 'soglie', 'colori', 'fasi', 'guida'].map(id => '#componenti/progress-bar/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/feedback"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/feedback', ...['base', 'in-linea', 'select', 'metadati',
+          'icone', 'guida'].map(id => '#componenti/feedback/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/action-button"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/action-button', ...['dimensioni', 'varianti', 'copia', 'menu', 'dots-menu', 'chiudi', 'password',
+          'contatore', 'cerca', 'calendario', 'orologio', 'comando', 'chevron', 'scorrimento',
+          'back-to-top', 'disabled', 'attesa', 'guida'].map(id => '#componenti/action-button/' + id)])
+      assert.equal(await panel.locator('a[href="#componenti/back-to-top"]').count(), 0)
+      assert.deepEqual(await panel.locator('a[href^="#componenti/navigation-link/"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash.split('/').pop())), ['dimensioni', 'varianti', 'icona', 'icone', 'larghezza',
+        'menu-verticale', 'menu-orizzontale', 'direzioni', 'disabled', 'guida'])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/collapse"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash)), ['#componenti/collapse', ...['dimensioni', 'default', 'multiple', 'stati', 'contenuti', 'disabled', 'guida'].map(id => '#componenti/collapse/' + id)])
+      assert.deepEqual(await panel.locator('a[href^="#componenti/link/"]').evaluateAll(nodes =>
+        nodes.map(a => a.hash.split('/').pop())), ['varianti', 'icone', 'testo', 'nuova-scheda', 'disabled', 'guida'])
+      assert.equal(await panel.locator('a[href^="#componenti/button/"]').count(), 9)
+      assert.equal(await panel.locator('a[href="#componenti/button/disabled"]').count(), 1)
+      assert.equal(await panel.locator('a[href="#componenti/button/stati"]').count(), 0)
+      assert.doesNotMatch(await panel.innerText(), /Varianti e stati|Quale controllo usare/)
+      assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().bottom <= innerHeight))
+      await field.fill('<img src=x onerror=alert(1)>')
+      assert.equal(await links.count(), 0)
+      assert.ok(await panel.getByText('Nessun risultato').isVisible())
+      assert.equal(await panel.locator('img').count(), 0)
+      await field.fill('Button caricamento')
+      assert.ok(await field.evaluate(el => !el.matches(':placeholder-shown') && getComputedStyle(el).fontStyle === 'normal'))
+      assert.notDeepEqual((await paint(field)).ink, placeholder.ink)
+      assert.equal(await links.count(), 1)
+      assert.equal(await links.first().innerText(), 'Caricamento')
+      await field.fill('Button load')
+      assert.equal(await links.count(), 1)
+      await page.keyboard.press('Escape')
+      assert.ok(await panel.isHidden())
+      assert.ok(await focus(open))
+      await page.keyboard.press('Control+k')
+      assert.ok(await focus(field))
+      assert.equal(await field.inputValue(), '')
+      await integrated()
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Shift+Tab')
+      await integrated(true)
+      await field.fill('button')
+      await page.keyboard.press('ArrowDown')
+      assert.ok(await focus(links.first()))
+      await page.keyboard.press('ArrowDown')
+      assert.ok(await focus(links.nth(1)))
+      await page.keyboard.press('ArrowUp')
+      assert.ok(await focus(links.first()))
+      assert.equal(await line(), rest)
+      assert.equal(await links.first().evaluate(el => getComputedStyle(el).outlineStyle), 'solid')
+      await page.keyboard.press('ArrowUp')
+      await integrated(true)
+      assert.equal(await field.inputValue(), 'button')
+      await page.keyboard.press('ArrowDown')
+      assert.ok(await focus(links.first()))
+      await page.keyboard.press('Escape')
+      await open.click()
+      await field.fill('button load')
+      if (width < 700) await links.first().tap()
+      else await page.keyboard.press('Enter')
+      await page.waitForURL('**/#componenti/button/loading')
+      assert.ok(await panel.isHidden())
+      assert.ok(await focus(page.locator('h2[id="componenti/button/loading"]')))
+    }
+    for (const { url, method, type } of requests) {
+      const asset = new URL(url)
+      assert.equal(asset.origin, 'http://127.0.0.1:4399')
+      assert.equal(method, 'GET')
+      if (assets.includes(url)) assert.ok(type === 'other' || type === 'image')
+      else {
+        assert.ok(type === 'image' || type === 'font')
+        assert.equal(asset.search, '')
+        assert.match(asset.pathname, /^\/(?:assets\/cursor-[\w-]+\.svg|brand\/wordmark-(?:ink|paper)\.svg|fonts\/[\w-]+\.ttf)$/)
+      }
+    }
+    console.log(width, 'ricerca, focus, tastiera, navigazione e filtraggio locale OK')
+    await page.close()
+  }
+} finally {
+  await browser.close()
+  await server.close()
+}

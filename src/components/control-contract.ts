@@ -1,8 +1,11 @@
-import type { ComponentPropsWithRef, MouseEvent } from 'react'
+import { createContext, type ComponentPropsWithRef, type MouseEvent } from 'react'
+
+// Native fieldset disabling doesn't remove anchor destinations or cancel JS feedback.
+export const FieldsetDisabled = createContext(false)
 
 const common = ['role', 'as', 'asChild', 'dangerouslySetInnerHTML', 'aria-busy', 'current', 'visited', 'data-visited', 'data-current', 'data-loading', 'data-disabled', 'data-confirmed', 'data-wave'] as const
 const command = [...common, 'href', 'target', 'download', 'aria-current', 'surface', 'matchLocation', 'inline', 'underlined', 'scia'] as const
-const anchor = [...common, 'loading', 'confirmed', 'aria-disabled', 'aria-pressed', 'aria-expanded',
+const anchor = [...common, 'rounded', 'prefixIcon', 'suffixIcon', 'showLabelWhileLoading', 'loading', 'confirmed', 'aria-disabled', 'aria-pressed', 'aria-expanded',
   'aria-checked', 'aria-selected', 'variant', 'onClick', 'onDoubleClick', 'onAuxClick', 'onContextMenu',
   'onKeyDown', 'onKeyUp', 'onKeyPress', 'onMouseDown', 'onMouseUp', 'onPointerDown', 'onPointerUp',
   'onTouchStart', 'onTouchEnd'] as const

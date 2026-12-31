@@ -1,0 +1,129 @@
+:root, [data-surface="light"] {
+  --banner-background: var(--colori-semantici-ui-surface-default);
+  --banner-detail: var(--colori-semantici-ui-text-secondary);
+  --banner-inactive: var(--colori-base-neutral-100);
+}
+[data-surface="dark"] {
+  --banner-background: var(--colori-semantici-brand-dominant);
+  --banner-detail: var(--colori-semantici-brand-surface);
+  --banner-inactive: color-mix(in srgb, var(--colori-semantici-brand-dominant) 80%, var(--colori-semantici-ui-text-secondary));
+}
+
+.loruni-banner {
+  display: grid;
+  grid-template-rows: 1fr;
+  min-inline-size: 0;
+  color: var(--material-ink);
+  transition: none;
+}
+.banner-clip {
+  container: banner / inline-size;
+  min-block-size: 0;
+  overflow: clip;
+}
+.banner-face.material-base {
+  --banner-padding: var(--dimensions-spacing-20);
+  --banner-title: var(--font-ui-heading-s);
+  --banner-body: var(--font-ui-body-s);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-16);
+  padding: var(--dimensions-spacing-16) var(--banner-padding);
+  border-radius: var(--radius-card);
+  background: var(--banner-background);
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+.banner-face[data-size="small"] {
+  --banner-padding: var(--dimensions-spacing-16);
+  --banner-title: var(--font-ui-label-l);
+  padding-block: var(--dimensions-spacing-12);
+}
+.banner-face[data-size="large"] {
+  --banner-padding: var(--dimensions-spacing-24);
+  --banner-title: var(--font-ui-heading-m);
+  --banner-body: var(--font-ui-body-m);
+  padding-block: var(--dimensions-spacing-20);
+}
+.banner-copy {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: var(--dimensions-spacing-2);
+}
+.banner-icon {
+  display: grid;
+  align-self: center;
+  grid-row: 1;
+  margin-inline-end: var(--dimensions-spacing-12);
+}
+@container banner (width >= 34rem) {
+  .banner-icon:has(~ .banner-description) { grid-row: 1 / span 2; }
+}
+.banner-title { grid-column: 2; align-self: center; font: var(--banner-title); }
+.banner-description { grid-column: 2; font: var(--banner-body); color: var(--banner-detail); }
+.banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-8);
+  margin-inline-start: auto;
+  align-items: center;
+  justify-content: flex-end;
+  max-inline-size: 100%;
+  font: var(--font-ui-label-m);
+}
+/* The surrounding material can have a different theme from the page. */
+.banner-actions .action-close:where(:enabled) { color: var(--material-ink); }
+@container banner (width < 34rem) {
+  .banner-face.material-base {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 0;
+    row-gap: var(--dimensions-spacing-12);
+    padding-inline: var(--dimensions-spacing-16);
+  }
+  .banner-copy {
+    grid-area: 1 / 1 / 2 / -1;
+    grid-template-columns: subgrid;
+    row-gap: var(--dimensions-spacing-8);
+  }
+  .banner-description { grid-column: 1 / -1; }
+  .banner-actions { display: contents; }
+  .banner-actions > .action-close {
+    grid-area: 1 / 3;
+    align-self: start;
+    margin-inline-end: calc(-1 * var(--dimensions-spacing-8));
+  }
+  .banner-actions > :not(.action-close) { grid-column: 1 / -1; }
+  .banner-actions > a { justify-self: start; }
+}
+.loruni-banner[aria-disabled="true"] {
+  color: var(--disabled-label);
+  cursor: not-allowed;
+  --banner-background: var(--banner-inactive);
+  --banner-detail: var(--disabled-label);
+}
+.loruni-banner[aria-disabled="true"] .banner-face {
+  color: inherit;
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.loruni-banner[aria-disabled="true"] .loruni-icon-circle {
+  --circle-ink: var(--disabled-label);
+  --circle-fill: var(--banner-background);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loruni-banner {
+    transition: opacity var(--icon-motion), grid-template-rows var(--icon-motion);
+  }
+  .loruni-banner[inert] { opacity: 0; grid-template-rows: 0fr; }
+  @starting-style {
+    .loruni-banner { opacity: 0; grid-template-rows: 0fr; }
+  }
+}
+@media (forced-colors: active) {
+  .banner-face.material-base { background: Canvas; border-color: CanvasText; }
+  .loruni-banner[aria-disabled="true"] .banner-face { border-color: GrayText; }
+  .loruni-banner[aria-disabled="true"] .loruni-icon-circle { color: GrayText; outline-color: GrayText; }
+}

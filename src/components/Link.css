@@ -1,3 +1,5 @@
+@import '../styles/link-colors.css';
+
 :is(.loruni-link[data-inline], p .loruni-link) { display: inline; }
 p .loruni-link .link-hit { display: none; }
 .link-inline { position: relative; }
@@ -16,12 +18,20 @@ p .loruni-link .link-hit { display: none; }
 .loruni-link[data-inline] svg:first-child { margin-inline-end: var(--dimensions-spacing-8); }
 .loruni-link[data-inline] svg:last-child { margin-inline-start: var(--dimensions-spacing-8); }
 
+.loruni-link { color: var(--link-rest); }
+
 /* Limit history styling to content. Structural anchors can share the same URL. */
 :is(.loruni-link, .legal-body a):is(:visited, [data-sample="visited"]):not(:where(
-  [aria-current], [download], [href^="mailto:" i], [href^="tel:" i], [data-sample]:not([data-sample="visited"])
+  [aria-disabled], [aria-current], [download], [href^="mailto:" i], [href^="tel:" i], [data-sample]:not([data-sample="visited"])
 )) {
-  color: var(--visited-ink, var(--colori-base-earth-700));
+  color: var(--link-visited);
+}
+@media (hover: hover) {
+  .loruni-link[href]:hover { color: var(--link-action); }
+}
+.loruni-link[href]:is(:active, [data-sample="hover"], [data-sample="active"]) {
+  color: var(--link-action);
 }
 @media (forced-colors: active) {
-  :is(.loruni-link, .legal-body a):not([aria-current]) { --visited-ink: VisitedText; }
+  :is(.loruni-link, .legal-body a) { --link-visited: VisitedText; }
 }

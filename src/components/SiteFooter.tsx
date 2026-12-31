@@ -1,5 +1,5 @@
 import { Brand } from './Brand'
-import { Link } from './Link'
+import { NavigationLink } from './NavigationLink'
 import { CookiePreferences } from './CookiePreferences'
 import { legalDocuments } from '../lib/legal-config'
 import { preparePage } from '../lib/prepare-page'
@@ -10,7 +10,7 @@ export function SiteFooter({ note = 'Un nuovo inizio.' }: { note?: string }) {
       <Brand variant="wordmark" tone="paper" className="footer-brand" />
       <nav className="footer-links dark-controls" aria-label="Informazioni legali e consenso" onMouseOver={preparePage} onFocus={preparePage}>
         {legalDocuments.map(document => (
-          <Link key={document.id} href={document.path} underlined>{document.title}</Link>
+          <NavigationLink key={document.id} href={document.path} scia="underlined">{document.title}</NavigationLink>
         ))}
         <CookiePreferences footer />
       </nav>

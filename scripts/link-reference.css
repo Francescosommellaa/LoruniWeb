@@ -1,0 +1,48 @@
+.link-preview, .link-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cell)), 1fr));
+  gap: var(--dimensions-spacing-16);
+  padding-block: var(--gap);
+}
+.link-preview {
+  --cell: 15rem;
+  border: var(--rule);
+  border-radius: var(--edge);
+  padding-inline: var(--dimensions-spacing-16);
+  background: var(--preview-grid);
+}
+.link-states {
+  --cell: 10rem;
+  margin-bottom: var(--dimensions-spacing-16);
+}
+:is(.link-preview, .link-states) > div {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--dimensions-spacing-8);
+}
+:is(.link-preview, .link-states) div > span {
+  color: var(--secondary);
+  font: var(--font-ui-body-s);
+  background: var(--paper);
+}
+:is(.link-preview, .link-states) a {
+  background: var(--paper);
+  font: var(--font-ui-label-m);
+}
+.link-preview a { font: var(--font-ui-heading-s); }
+.link-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--gap);
+  margin-top: var(--dimensions-spacing-8);
+}
+.link-copy, .link-states { padding: var(--dimensions-spacing-16); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.link-preview, .link-states) a:where([href]) > svg { transition: translate var(--icon-motion); }
+  :is(.link-preview, .link-states) a[data-sample="hover"] > svg { translate: var(--dimensions-spacing-4); }
+  @media (hover: hover) {
+    :is(.link-preview, .link-states) a:where([href]):hover:not(:active) > svg { translate: var(--dimensions-spacing-4); }
+  }
+}

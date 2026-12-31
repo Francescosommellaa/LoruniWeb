@@ -1,5 +1,36 @@
+/* Navigation indicators and option lists share the same slide. */
+:root {
+  --selection-duration: 400ms;
+  --selection-easing: ease-in-out;
+}
+
+/* Native popovers stay in the trigger's DOM tree, even in the top layer. */
+:root, [data-surface="light"] {
+  --menu-paper: var(--colori-semantici-ui-surface-default);
+  --menu-ink: var(--colori-semantici-ui-text-primary);
+  --menu-secondary: var(--colori-semantici-ui-text-secondary);
+  --menu-accent: var(--colori-semantici-ui-action-primary);
+  --menu-hover: var(--colori-semantici-ui-background-canvas);
+  --menu-pressed: var(--colori-semantici-ui-surface-subtle);
+  --option-pressed: var(--menu-pressed);
+  --choice-pressed: var(--colori-base-neutral-800);
+  --menu-outline: none;
+  --menu-scheme: light;
+}
+[data-surface="dark"] {
+  --menu-paper: var(--colori-semantici-brand-dominant);
+  --menu-ink: var(--colori-semantici-ui-text-inverse);
+  --menu-secondary: var(--colori-semantici-brand-surface);
+  --menu-accent: var(--colori-base-vermilion-200);
+  --menu-hover: var(--colori-base-neutral-800);
+  --menu-pressed: var(--colori-base-earth-800);
+  --option-pressed: var(--colori-base-neutral-600);
+  --choice-pressed: var(--colori-base-neutral-200);
+  --menu-outline: var(--dimensions-border-default) solid var(--colori-base-neutral-800);
+  --menu-scheme: dark;
+}
 .floating-toggle { --menu-width: calc(4 * var(--dimensions-control-height-touch)); }
-.floating-trigger, .floating-menu :is(a, [role="option"]) {
+.floating-trigger, .floating-menu :is(a, [role="option"], .select-confirm-label) {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -12,16 +43,44 @@
   border: none;
   border-radius: var(--dimensions-radius-xl);
   padding: var(--dimensions-spacing-8);
-  background: var(--colori-semantici-ui-surface-default);
-  color: var(--colori-semantici-ui-text-primary);
+  color-scheme: var(--menu-scheme);
+  background: var(--menu-paper);
+  color: var(--menu-ink);
   font: var(--font-ui-label-m);
   box-shadow: var(--effect-shadow-high);
 }
-.floating-menu :is(a[aria-current], [aria-selected="true"]) { color: var(--colori-semantici-ui-action-primary); }
+@media (forced-colors: none) {
+  .floating-menu:not(.material-menu) {
+    outline: var(--menu-outline);
+    outline-offset: calc(-1 * var(--dimensions-border-default));
+  }
+  /* The native scrollbar paints right up to the edge of a scrollable menu. */
+  .floating-menu.brace[data-scrollable] { outline-offset: 0; }
+}
+.floating-menu [role="gridcell"][aria-selected="true"] { color: var(--menu-accent); }
+/* The committed choice stays above the moving preview, including on pointer exit. */
+.floating-menu :is(a[aria-current], [role="option"][aria-selected="true"]) {
+  background: var(--menu-ink);
+  color: var(--menu-paper);
+  --option-pressed: var(--choice-pressed);
+}
+.floating-menu a[href]:active { background: var(--option-pressed); }
+/* A tap may leave :active on the newly selected row after the finger lifts. */
+@media (hover: none) {
+  :root, [data-surface] { --choice-pressed: var(--menu-ink); }
+}
+@media (forced-colors: active) {
+  .floating-menu :is(a[aria-current], [role="option"][aria-selected="true"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    --option-pressed: Highlight;
+  }
+}
 .floating-toggle:has(:popover-open) .floating-chevron { transform: rotate(180deg); }
 @media (hover: hover) {
-  .floating-menu :is(a, [role="option"]):not([aria-disabled="true"]):hover {
-    background: var(--colori-semantici-ui-background-canvas);
+  .floating-menu a:where(:not([aria-disabled="true"], [aria-current])):hover {
+    background: var(--menu-hover);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -41,14 +100,14 @@
     --menu-opening: transform 270ms ease-in-out;
     transition: var(--menu-opening);
   }
-  .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 0; transition: opacity 85ms ease-in-out; }
-  .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }
+  .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 0; transition: opacity 85ms ease-in-out; }
+  .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }
   @starting-style {
     .floating-menu:popover-open { transform: var(--folded); }
-    .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools) { opacity: 0; }
+    .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 0; }
   }
   .floating-chevron { transition: transform 170ms ease-in-out; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .floating-menu, .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools), .floating-chevron { transition: none; }
+  .floating-menu, .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options), .floating-chevron { transition: none; }
 }

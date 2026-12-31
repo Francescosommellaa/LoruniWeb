@@ -1,0 +1,86 @@
+/* Only the palette interpolates. A change of theme or emphasis swaps the
+   foreground and background together, without crossing through grey. */
+@property --badge-ink {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --badge-tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+.loruni-badge {
+  --badge-ink: var(--colori-semantici-ui-text-secondary);
+  --badge-tint: var(--colori-semantici-ui-surface-subtle);
+  --badge-icon: var(--dimensions-icon-s);
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: var(--dimensions-spacing-2) var(--dimensions-spacing-8);
+  gap: var(--dimensions-spacing-4);
+  border-radius: var(--dimensions-radius-full);
+  font: var(--font-ui-label-m);
+  overflow-wrap: anywhere;
+  color: var(--badge-ink);
+  background-color: var(--badge-tint);
+  transition: none;
+}
+.loruni-badge[data-size="small"] {
+  --badge-icon: var(--dimensions-spacing-12);
+  font: var(--font-ui-label-s);
+}
+.loruni-badge[data-size="large"] {
+  --badge-icon: var(--dimensions-icon-m);
+  padding: var(--dimensions-spacing-4) var(--dimensions-spacing-12);
+  font: var(--font-ui-label-l);
+}
+.loruni-badge > svg {
+  flex: none;
+  width: var(--badge-icon);
+  height: var(--badge-icon);
+}
+.loruni-badge[data-circular] > svg {
+  margin-inline-start: calc(-1 * var(--dimensions-spacing-4));
+}
+.loruni-badge[data-variant="accent"] {
+  --badge-ink: var(--colori-base-earth-300);
+  --badge-tint: var(--colori-base-vermilion-100);
+}
+.loruni-badge[data-variant="info"] {
+  --badge-ink: var(--colori-semantici-ui-status-info-foreground);
+  --badge-tint: var(--colori-semantici-ui-status-info-background);
+}
+.loruni-badge[data-variant="success"] {
+  --badge-ink: var(--colori-semantici-ui-status-success-foreground);
+  --badge-tint: var(--colori-semantici-ui-status-success-background);
+}
+.loruni-badge[data-variant="warning"] {
+  --badge-ink: var(--colori-semantici-ui-status-warning-foreground);
+  --badge-tint: var(--colori-semantici-ui-status-warning-background);
+}
+.loruni-badge[data-variant="error"] {
+  --badge-ink: var(--colori-semantici-ui-status-error-foreground);
+  --badge-tint: var(--colori-semantici-ui-status-error-background);
+}
+.loruni-badge[data-solid] {
+  color: var(--colori-semantici-ui-text-inverse);
+  background-color: var(--badge-ink);
+}
+[data-surface="dark"] .loruni-badge {
+  color: color-mix(in srgb, var(--badge-tint) 75%, var(--badge-ink));
+  background-color: color-mix(in srgb, var(--badge-ink) 45%, var(--colori-semantici-brand-dominant));
+}
+[data-surface="dark"] .loruni-badge[data-solid] {
+  color: var(--badge-ink);
+  background-color: var(--badge-tint);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loruni-badge { transition: --badge-ink 180ms ease-in-out, --badge-tint 180ms ease-in-out; }
+}
+@media (forced-colors: active) {
+  .loruni-badge { outline: var(--dimensions-border-default) solid CanvasText; }
+}

@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 // Playwright hides native scrollbars by default. Exercise the browser's real track.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -217,20 +218,26 @@ try {
   }
   const samples = page.locator('.brace-study .brace')
   console.log('Anteprime', await samples.count(), 'Barra pagina', await box(page.locator('html')))
-  assert.equal(await samples.count(), 2)
-  const [light, dark] = await samples.all()
-  for (const sample of [light, dark]) {
+  assert.equal(await samples.count(), 1)
+  const [light, dark] = ['light', 'dark'].map(theme => page.locator('.brace-study .brace[data-surface=' + theme + ']'))
+  const checkFrame = async sample => {
     assert.equal((await box(sample)).corner, 8)
     assert.equal(await sample.evaluate(el => el.parentElement.getBoundingClientRect().right
       - el.parentElement.clientLeft - el.getBoundingClientRect().right), 0, 'Barra a filo della cornice')
   }
+  await checkFrame(light)
   const a = await exercise(light, 'Chiaro')
-  const b = await exercise(dark, 'Scuro')
-  assert.ok(a.after[0] > b.after[0] + 90)
   await light.focus()
   await page.keyboard.press('Home')
   await page.waitForTimeout(400)
   assert.equal((await box(light)).top, 0)
+  await freshExample(page)
+  await setTheme(page, 'dark')
+  await checkFrame(dark)
+  const b = await exercise(dark, 'Scuro')
+  assert.ok(a.after[0] > b.after[0] + 90)
+  await dark.focus()
+  await page.keyboard.press('Shift+Tab')
   await page.keyboard.press('Tab')
   assert.ok(await dark.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
   await page.keyboard.press('PageUp')
@@ -242,11 +249,14 @@ try {
   await page.waitForTimeout(350)
   assert.equal((await box(dark)).top, d.top + 80)
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('header input[type=radio]:checked').focus()
+  await setTheme(page, 'light')
   const l = await box(light)
   await page.mouse.move(l.x + l.width + l.gutter - 1, l.y + 20)
   assert.equal((await pixels(await expandedBox(light, l))).thickness, 6)
   assert.equal(await light.evaluate(el => el.getAnimations().length), 0)
   await page.emulateMedia({ forcedColors: 'active' })
+  await setTheme(page, 'dark')
   assert.equal(await dark.evaluate(el => getComputedStyle(el).scrollbarColor), 'auto')
   await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' })
   await page.goto('http://127.0.0.1:4216/')

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
-import { closeProfile, freshPage, inkPixels, vermilion } from './link-browser.mjs'
+import { closeProfile, earthOnDark, freshPage, inkPixels, vermilion } from './link-browser.mjs'
 
 const site = await preview({ preview: { host: '127.0.0.1', port: 4294, strictPort: true }, logLevel: 'error' })
 try {
@@ -18,6 +18,7 @@ try {
       const touchAction = el => getComputedStyle(el).touchAction
       assert.equal(await link.evaluate(touchAction), await page.locator('#contatti .bar-link').evaluate(touchAction))
       assert.equal(await inkPixels(text, vermilion), 0)
+      assert.equal(await inkPixels(text, earthOnDark), 0)
       if (mobile) await link.tap()
       else {
         await link.hover()
@@ -35,6 +36,7 @@ try {
       await page.mouse.move(0, 0)
       await page.waitForTimeout(600)
       assert.equal(await inkPixels(text, vermilion), 0)
+      assert.equal(await inkPixels(text, earthOnDark), 0)
       assert.equal(await link.getAttribute('aria-current'), null)
       assert.equal(await link.getAttribute('data-visited'), null)
     }

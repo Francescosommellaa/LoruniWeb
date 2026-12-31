@@ -6,7 +6,7 @@ const duration = 168
 const gestures = Object.keys(cursorAssets) as Gesture[]
 const drawings = import.meta.glob<string>('./cursor-*.svg', { eager: true, query: '?raw', import: 'default' })
 
-// Only the nine bundled drawings supply markup. The first two circles are the
+// Only the bundled drawings supply markup. The first two circles are the
 // outline and stroke. Give each symbol its own ID while two marks overlap.
 const art = gestures.map(name => {
   const svg = drawings[`./cursor-${name}.svg`]
@@ -40,7 +40,7 @@ function draw(weights: number[]) {
 }
 
 // Change only the browser's image list, never the pointer position.
-export function animateCursor(host: HTMLElement) {
+export function animateCursor(host: HTMLElement, buttonStates = false) {
   let gesture: Gesture = 'rest'
   let visible = still(gesture)
   let current = cursorAssets[gesture]
@@ -72,7 +72,11 @@ export function animateCursor(host: HTMLElement) {
 
   function change(event: PointerEvent) {
     if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
-    const state = getComputedStyle(event.target).getPropertyValue('--gesture').trim()
+    update(event.target)
+  }
+
+  function update(target: Element) {
+    const state = getComputedStyle(target).getPropertyValue('--gesture').trim()
     const next = state === 'button' ? 'hover' : state
     if (!Object.hasOwn(cursorAssets, next) || next === gesture) return
 
@@ -120,11 +124,19 @@ export function animateCursor(host: HTMLElement) {
     step()
   }
 
+  // Loading and confirmation can end while the mouse is stationary.
+  const states = buttonStates ? new MutationObserver(records => {
+    for (const { target } of records) {
+      if (target instanceof Element && target.matches('.loruni-button:hover')) update(target)
+    }
+  }) : null
+  states?.observe(host, { subtree: true, attributeFilter: ['aria-busy', 'data-confirmed'] })
   const events = ['pointerover', 'pointerdown', 'pointerup'] as const
   for (const type of events) host.addEventListener(type, change, true)
   host.addEventListener('pointerleave', leave)
   host.addEventListener('pointercancel', leave)
   return () => {
+    states?.disconnect()
     settle()
     for (const type of events) host.removeEventListener(type, change, true)
     host.removeEventListener('pointerleave', leave)

@@ -1,0 +1,24 @@
+.split-demo {
+  display: grid;
+  padding: var(--gap);
+  gap: var(--dimensions-spacing-16);
+  align-items: center;
+  justify-items: start;
+}
+.split-demo:is([data-example="base"], [data-example="prefisso"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+}
+.split-demo:is([data-example="allineamento"], [data-example="disabled"]) {
+  display: flex;
+  flex-wrap: wrap;
+}
+.split-demo[data-example="allineamento"] {
+  justify-content: space-between;
+}
+.split-demo[data-example="allineamento"] .split-button ~ .split-button { margin-inline-start: auto; }
+@media (max-width: 44rem) {
+  .split-demo:is([data-example="base"], [data-example="prefisso"]) {
+    grid-template-columns: 1fr;
+  }
+}

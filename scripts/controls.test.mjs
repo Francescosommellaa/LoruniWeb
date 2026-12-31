@@ -27,7 +27,17 @@ test('anche passando props a runtime si rifiutano stati estranei e destinazioni 
       const render = props => renderToStaticMarkup(element(component, { ...(!button && { href: '#ok' }), ...props }, 'Prova'))
       assert.match(render({}), button ? /^<button / : /^<a /)
       const forbidden = [{ role: 'switch' }, { dangerouslySetInnerHTML: { __html: 'x' } }, { 'data-visited': true }]
-      if (button) forbidden.push({ href: '/' }, { variant: 'link' }, { 'data-current': true }, { 'aria-current': 'page' }, { visited: true })
+      if (button) {
+        forbidden.push({ href: '/' }, { variant: 'link' }, { 'data-current': true }, { 'aria-current': 'page' }, { visited: true },
+          { icon: element('svg'), suffixIcon: element('svg') }, { iconPosition: 'only', prefixIcon: element('svg') })
+        const html = render({ rounded: true, prefixIcon: element('svg'), suffixIcon: element('svg') })
+        assert.match(html, /data-rounded="true"/)
+        assert.match(html, /button-glyph.*<svg.*button-label.*Prova.*button-glyph.*<svg/)
+        assert.doesNotMatch(html, /prefixIcon|suffixIcon|showLabelWhileLoading/i)
+        assert.throws(() => renderToStaticMarkup(element(component, { prefixIcon: element('svg') })))
+        assert.throws(() => renderToStaticMarkup(element(component, { icon: element('svg'), iconPosition: 'only',
+          'aria-label': 'Prova', showLabelWhileLoading: true })))
+      }
       else {
         for (const href of [undefined, 1, '', '  ', ' # ', 'java\nscript:void(0)', 'data:text/plain,x', 'https://', 'http://[', 'https:', 'mailto:', 'tel: ']) {
           assert.throws(() => render({ href }), String(href))
@@ -42,7 +52,8 @@ test('anche passando props a runtime si rifiutano stati estranei e destinazioni 
         }
         assert.doesNotMatch(off, / (href|disabled|target|rel|download|ping|tabindex|autofocus|draggable|accesskey|contenteditable|aria-current|data-sample)=|nuova scheda|canvas/i)
         assert.throws(() => render({ disabled: true, href: '#' }))
-        forbidden.push({ disabled: 'false' }, { loading: true }, { confirmed: true }, { 'aria-pressed': false },
+        forbidden.push({ rounded: true }, { prefixIcon: element('svg') }, { suffixIcon: element('svg') },
+          { showLabelWhileLoading: true }, { disabled: 'false' }, { loading: true }, { confirmed: true }, { 'aria-pressed': false },
           { 'aria-disabled': true }, { 'aria-busy': true }, { onClick() {} }, { onMouseDown() {} }, { onKeyDown() {} }, { onPointerUpCapture() {} })
         const blank = render({ target: '_blank', rel: 'opener nofollow' })
         assert.match(blank, /rel="nofollow noopener"/)
@@ -132,6 +143,13 @@ test('il colore di visita resta confinato ai riferimenti di contenuto', () => {
   }
   for (const file of globSync(['src/**/*.css', 'studio/**/*.css'], { exclude: ['**/node_modules/**'] })) {
     assert.ok(allowed(file.replaceAll('\\', '/'), read(file)), file)
+  }
+})
+
+test('NestedSelect non può essere annidato in un comando o collegamento', async () => {
+  const { audit } = await import('./control-audit.mjs')
+  for (const source of ['<Button><NestedSelect/></Button>', '<Link href="/"><NestedSelect/></Link>']) {
+    assert.ok(audit({ 'view.tsx': source }).length, source)
   }
 })
 

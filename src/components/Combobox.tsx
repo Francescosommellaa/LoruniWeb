@@ -2,11 +2,13 @@ import {
   useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState,
   type ComponentPropsWithRef,
 } from 'react'
-import { ChevronDown, Search, X } from 'lucide-react'
+import { Search } from 'lucide-react'
+import { ActionButton } from './ActionButton'
 import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
 import type { SelectProps } from './Select'
-import { SelectOptions } from './SelectOptions'
+import { SelectIcon, SelectItems, SelectOptions } from './SelectOptions'
+import { prepareSelection } from './select-motion'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import {
   flatten, search,
@@ -22,6 +24,7 @@ export type { ComboboxOption, ComboboxGroup, ComboboxOptions } from './combobox-
 export type ComboboxProps = Omit<SelectProps, 'options' | 'ref' | 'onFocus' | 'onBlur' | 'autoComplete'> &
   Pick<ComponentPropsWithRef<'input'>, 'ref' | 'onFocus' | 'onBlur'> & {
     options: ComboboxOptions
+    segment?: { normalize?: (text: string) => string | undefined, readOnly?: boolean }
     inputValue?: string
     onInputValueChange?: (text: string) => void
     filter?: ComboboxFilter
@@ -57,11 +60,11 @@ function useResults(options: ComboboxOptions, query: string, filter: ComboboxFil
 }
 
 export function Combobox({
-  id, label, surface, disabled, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
+  id, label, surface, disabled: unavailable, required, description, invalid, errorMessage, 'aria-describedby': describedBy,
   value, defaultValue = '', onValueChange, inputValue, onInputValueChange, filter, options, loadOptions,
   autoComplete = true, placeholder = 'Cerca nell’elenco', size = 'touch', icon = <Search />, fullWidth = true, clearable, loading,
   emptyMessage = 'Nessuna opzione disponibile.', noResultsMessage = 'Nessun risultato.',
-  open: controlledOpen, onOpenChange, ref, form, name, onBlur, ...native
+  open: controlledOpen, onOpenChange, ref, form, name, onBlur, segment, ...native
 }: ComboboxProps) {
   const input = useRef<HTMLInputElement>(null)
   const menu = useRef<HTMLDivElement>(null)
@@ -72,23 +75,40 @@ export function Combobox({
   const [saved, setSaved] = useState<ComboboxOption>()
   const [draft, setDraft] = useState<{ text: string, prefix?: string }>()
   const [expanded, setExpanded] = useState(false)
+  const [closing, setClosing] = useState<Pick<ComponentPropsWithRef<typeof SelectOptions>, 'options' | 'ids' | 'renderLabel'>>()
   const [missing, setMissing] = useState(false)
-  const open = !disabled && (controlledOpen ?? expanded)
+  // An explicit load locks the whole field. A pending lookup still accepts corrections.
+  const disabled = unavailable || loading
+  const locked = disabled || segment?.readOnly
+  if (loading && expanded) setExpanded(false)
+  const open = !locked && (controlledOpen ?? expanded)
+  if (open && closing) setClosing(undefined)
+  if (segment && locked && (expanded || draft)) {
+    setExpanded(false)
+    setDraft(undefined)
+  }
   const key = value ?? local
   const source = useMemo(() => flatten(options), [options])
   const found = source.find(item => item.value === key)
-  const choice = found ?? ((loadOptions || filter === false) && saved?.value === key ? saved : undefined)
+  const custom = segment?.normalize?.(key)
+  const choice = found ?? (custom && custom === key ? { value: key, label: key } : undefined)
+    ?? ((loadOptions || filter === false) && saved?.value === key ? saved : undefined)
   const selected = choice?.value && !choice.disabled ? choice : undefined
-  const confirmed = selected?.label ?? ''
+  const confirmed = (segment ? selected?.value : selected?.label) ?? ''
   const text = inputValue ?? draft?.text ?? confirmed
   const query = draft !== undefined || text !== confirmed ? text : ''
   // Keep the accepted remote row available for Enter without a second request.
   const lookup = loadOptions && draft?.text === text ? draft.prefix ?? query : query
-  const { results, pending, failed } = useResults(options, lookup, filter, loadOptions, open)
+  const { results: matches, pending, failed } = useResults(options, lookup, filter, loadOptions, open)
+  const candidate = draft && segment?.normalize?.(query)
+  // Keep the full custom value available in the menu even after confirmation.
+  const extra = draft ? candidate : custom
+  const results = useMemo(() => extra && !source.some(item => item.value === extra)
+    ? [{ label: extra, value: extra }, ...matches] : matches, [extra, matches, source])
   const busy = loading || pending
   const { items, enabled, ids, active, activeId, highlight, inputEvents, completion, suggestion, setComposing, setCursor } =
     useAssistedSearch({ results, busy, listId, open, query, autoComplete, editing: draft !== undefined,
-      text, choose, toggle, edit, restore })
+      text, choose, toggle, edit, restore, segment: !!segment && !segment.normalize, candidate })
   const selectedRow = items.find(item => item.value === selected?.value)
   const targetId = activeId ?? (selectedRow && ids.get(selectedRow))
   const message = busy ? 'Caricamento in corso…' : failed ? 'Caricamento non riuscito.' :
@@ -117,17 +137,26 @@ export function Combobox({
     toggle(true)
   }
 
-  function choose(next: string) {
+  function finish() {
+    if (candidate && enabled.some(item => item.value === candidate)) choose(candidate, false)
+    else restore()
+  }
+
+  function choose(next: string, focus = true) {
     const item = enabled.find(option => option.value === next)
-    if ((next ? !item : !clearable) || input.current!.matches(':disabled')) return
-    input.current!.focus({ preventScroll: true })
+    if (locked || (next ? !item : !clearable) || input.current!.matches(':disabled')) return
+    // Resetting the input can reorder or discard the results under the moving choice.
+    if (focus && item && prepareSelection(ids.get(item)) && (query || loadOptions)) {
+      setClosing({ options: results, ids, renderLabel: highlight })
+    }
+    if (focus) input.current!.focus({ preventScroll: true })
     setSaved(item)
     setDraft(undefined)
     setCursor(undefined)
     setMissing(false)
     if (value === undefined) setLocal(next)
     if (next !== key) onValueChange?.(next)
-    onInputValueChange?.(item?.label ?? '')
+    onInputValueChange?.((segment ? item?.value : item?.label) ?? '')
     toggle(false)
   }
 
@@ -153,7 +182,7 @@ export function Combobox({
   useEffect(() => {
     if (!open) return
     function outside(event: PointerEvent) {
-      if (!input.current!.parentElement!.contains(event.target as Node)) restore()
+      if (!input.current!.parentElement!.contains(event.target as Node)) finish()
     }
     document.addEventListener('pointerdown', outside)
     return () => document.removeEventListener('pointerdown', outside)
@@ -184,54 +213,60 @@ export function Combobox({
     {control => <div className="text-input loruni-select floating-toggle" data-full={fullWidth || undefined}
       data-control-height={size}>
       <input {...native} id={control.id} ref={input} form={form} type="text" autoComplete="off"
-        value={text} placeholder={placeholder} disabled={disabled} role="combobox"
+        value={text} placeholder={placeholder} disabled={disabled} readOnly={segment?.readOnly} role="combobox"
+        spellCheck={segment ? false : undefined} autoCapitalize={segment ? 'none' : undefined}
         aria-autocomplete={autoComplete ? 'both' : 'list'} aria-controls={listId}
         aria-expanded={open} aria-haspopup="listbox" aria-activedescendant={activeId}
         aria-required={required} aria-invalid={control['aria-invalid']} aria-busy={busy || undefined}
         aria-describedby={[control['aria-describedby'], listId + '-info'].filter(Boolean).join(' ')}
-        {...inputEvents}
+        {...segment?.readOnly ? {} : inputEvents}
+        onFocus={event => {
+          if (segment && !draft) event.currentTarget.select()
+          native.onFocus?.(event)
+        }}
+        onClick={event => {
+          if (locked) return
+          if (segment && !open) event.currentTarget.select()
+          inputEvents.onClick?.(event)
+        }}
         onBlur={event => {
-          if (!menu.current?.contains(event.relatedTarget) && (open || draft !== undefined)) restore()
+          if (!menu.current?.contains(event.relatedTarget) && (open || draft !== undefined)) finish()
           onBlur?.(event)
         }} />
       {completion}
-      {icon && <span className="text-input-start" aria-hidden="true">{icon}</span>}
+      {!segment && <SelectIcon icon={icon} busy={busy} editable />}
       <div className="text-input-end">
         {clearable && (selected || text) && !disabled &&
-          <button type="button" className="text-input-clear" aria-label={'Cancella ' + label}
-            onMouseDown={event => event.preventDefault()} onClick={() => choose('')}>
-            <X aria-hidden="true" />
-          </button>}
-        <button type="button" tabIndex={-1} aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
-          aria-controls={listId} aria-expanded={open} disabled={disabled}
-          onMouseDown={event => event.preventDefault()} onClick={() => {
+          <ActionButton action="remove" embedded className="text-input-clear" aria-label={'Cancella ' + label}
+            onRemove={() => choose('')} />}
+        <ActionButton action="chevron" direction="down" embedded aria-label={(open ? 'Chiudi ' : 'Apri ') + label}
+          aria-controls={listId} expanded={open} disabled={locked} onExpandedChange={expanded => {
             input.current!.focus({ preventScroll: true })
-            if (open) restore()
-            else toggle(true)
-          }}>
-          <ChevronDown className="floating-chevron" aria-hidden="true" />
-        </button>
+            if (expanded) toggle(true)
+            else restore()
+          }} />
       </div>
       <div ref={menu} id={listId} className="select-menu floating-menu brace combobox-menu" popover="manual"
         role="listbox" aria-label={label} aria-busy={busy || undefined}
         inert={!open} aria-hidden={!open} onMouseDown={event => event.preventDefault()}
         onBeforeToggle={event => { if (event.newState === 'closed' && open) restore() }}>
-        <div className="select-items">
-          <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
-        </div>
+        <SelectItems open={open} activeId={activeId}>
+          <SelectOptions {...(closing ?? { options: results, ids, renderLabel: highlight })}
+            {...{ selected, active, choose }} message={closing ? '' : message} />
+        </SelectItems>
       </div>
       <span className="select-info" role="status" aria-atomic="true" id={listId + '-info'}>
-        {message || suggestion || (selected ? 'Selezione ' + confirmed : '')}
+        {message || suggestion || (selected ? 'Selezione ' + selected.label : '')}
       </span>
-      <select hidden ref={select} {...{ name, form, disabled, required }}
+      <select hidden ref={select} {...{ name, form, disabled: unavailable, required }}
         value={selected?.value ?? ''} onChange={event => choose(event.target.value)}
         onInvalid={event => {
           event.preventDefault()
           setMissing(event.currentTarget.validity.valueMissing)
           input.current?.focus()
         }}>
-        <option value="" />
-        {selected && <option value={selected.value}>{confirmed}</option>}
+        <option value="" disabled={unavailable} />
+        {selected && <option value={selected.value} disabled={unavailable}>{confirmed}</option>}
       </select>
     </div>}
   </Field>

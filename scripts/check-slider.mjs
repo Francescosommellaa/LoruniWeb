@@ -1,3 +1,4 @@
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,7 +19,8 @@ async function check(width, height, surface) {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.setDefaultTimeout(5000)
   await page.goto('http://127.0.0.1:4394/#componenti/slider')
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  await setTheme(page, surface)
+  const demo = fieldGuide(page, surface)
   const slider = name => demo.getByRole('slider', { name, exact: true })
   const root = input => input.locator('xpath=ancestor::div[contains(@class,"loruni-slider")]')
   const disk = input => root(input).locator('.slider-thumb')

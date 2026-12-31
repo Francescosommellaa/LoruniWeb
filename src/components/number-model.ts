@@ -118,6 +118,7 @@ export function numberModel({
     parse, shift, valid, places,
     serialize: (n: NumberValue) => n === null ? '' : plain(n),
     edit: (n: NumberValue) => n === null ? '' : decimal.format(n),
+    formatted: (n: NumberValue) => n === null ? '' : rendered.format(n),
     display: (n: NumberValue) => n === null ? '' : [prefix, rendered.format(n), suffix].filter(Boolean).join('\u00a0'),
   }
 }

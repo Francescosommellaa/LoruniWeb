@@ -1,0 +1,125 @@
+.search-bar, .search-bar button {
+  display: flex;
+  gap: var(--dimensions-spacing-8);
+  align-items: center;
+  font: var(--font-ui-label-m);
+  color: inherit;
+}
+.search-bar button {
+  min-height: var(--dimensions-control-height-touch);
+  min-width: var(--dimensions-control-height-touch);
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-touch);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.search-bar button:enabled:hover { background: var(--veil); }
+.search-bar kbd {
+  padding: var(--dimensions-spacing-2) var(--dimensions-spacing-4);
+  border: var(--rule);
+  border-radius: var(--dimensions-radius-s);
+  color: var(--secondary);
+  font: var(--font-ui-caption);
+}
+.studio-search {
+  --brace-corner: var(--dimensions-radius-xl);
+  padding: 0;
+  width: min(40rem, 94vw);
+  max-width: none;
+  max-height: 82dvh;
+  margin: min(12dvh, 7rem) auto auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--rule);
+  border-radius: var(--dimensions-radius-xl);
+  box-shadow: var(--effect-shadow-high);
+}
+.studio-search[open] { display: flex; flex-direction: column; }
+.studio-search::backdrop { background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 64%, transparent); }
+.search-bar {
+  flex: none;
+  padding: var(--dimensions-spacing-8) var(--dimensions-spacing-8) var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+}
+.studio-search > .loruni-separatore { border-color: var(--line); }
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.search-field .text-input-clear {
+  position: absolute;
+  inset-inline-end: 0;
+  touch-action: manipulation;
+}
+.search-field .text-input-clear svg { width: var(--dimensions-icon-m); height: var(--dimensions-icon-m); }
+.search-field .text-input-clear:disabled { visibility: hidden; opacity: 0; pointer-events: none; }
+.search-bar input {
+  width: 100%;
+  min-width: 0;
+  height: var(--dimensions-control-height-touch);
+  border: none;
+  border-radius: var(--dimensions-radius-m);
+  padding: var(--dimensions-spacing-8);
+  background: transparent;
+  font: var(--font-ui-body-m);
+  color: inherit;
+}
+.search-bar input::-webkit-search-cancel-button { display: none; }
+.search-bar input:not(:placeholder-shown) { padding-inline-end: var(--dimensions-control-height-touch); }
+/* The dialog frames the search. Reuse its rule when returning by keyboard. */
+@media (forced-colors: none) {
+  .search-bar input:focus {
+    outline: none !important;
+    animation: none;
+  }
+  .search-bar:has(input:focus-visible:not([data-field-pointer], [data-focus-entry])) + .loruni-separatore {
+    border-color: var(--impulso-ink);
+  }
+}
+.search-results {
+  --brace-corner: 0px var(--dimensions-radius-xl);
+  overscroll-behavior: contain;
+}
+.search-results > div { padding: var(--dimensions-spacing-8); }
+@media (hover: hover) {
+  .search-results > div { padding-right: calc(var(--dimensions-spacing-8) - var(--brace-gutter, 0px)); }
+}
+/* When a fixed search field would leave no room for results, scroll them together. */
+@media (height < 12rem) {
+  .studio-search.brace[open] { display: block; overscroll-behavior: contain; }
+  .studio-search .search-results { overflow: visible; }
+  @media (hover: hover) {
+    .studio-search.brace .search-bar { margin-right: var(--brace-space, 0px); }
+    .studio-search.brace .search-results { --brace-gutter: inherit; }
+  }
+}
+.search-results h2, .search-results p {
+  padding: var(--dimensions-spacing-12) var(--dimensions-spacing-16) var(--dimensions-spacing-8);
+  overflow-wrap: anywhere;
+}
+.search-results section + section { margin-block-start: var(--dimensions-spacing-16); }
+.search-results h2 { font: var(--font-ui-label-l); color: var(--ink); }
+.search-results p { font: var(--font-ui-body-s); color: var(--secondary); }
+.search-results .index-entry { display: flex; gap: var(--dimensions-spacing-12); }
+.search-results a[href]:focus-visible:not(:active),
+.studio-search:not(:has(a[href]:hover)) a[href]:focus:not(:active),
+.studio-search:not(:has(a[href]:hover, a:focus)) section:first-child a:nth-child(1 of a[href]) { background: var(--veil); }
+@media (prefers-reduced-motion: no-preference) {
+  .search-field .text-input-clear { transition: opacity 145ms ease-in-out; }
+  .search-field .text-input-clear:disabled { transition: opacity 145ms ease-in-out, visibility 0s 145ms; }
+  .studio-search[open] { animation: search-enter 210ms ease-in-out; }
+  @keyframes search-enter { from { opacity: 0; transform: translateY(-8px); } }
+}
+/* Keep the identity row in view when the browser scrolls to the search button below it. */
+@container studio (width < 20rem) {
+  .search-trigger { scroll-margin-block-start: var(--bar-row); }
+}
+@container studio (width < 17.5rem) {
+  .search-bar { padding: var(--dimensions-spacing-4); gap: var(--dimensions-spacing-4); }
+  .search-bar > svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
+  .search-bar input { padding-inline-start: var(--dimensions-spacing-4); }
+}

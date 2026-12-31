@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Use the existing Chrome installation after building both projects.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -83,6 +84,7 @@ try {
   assert.equal(await samples.count(), 2)
   let light
   for (const sample of await samples.all()) {
+    await setTheme(page, light === undefined ? 'light' : 'dark')
     const first = await drag(sample)
     const forward = await state()
     assert.ok(forward.glow > 0 && forward.boxes === 2 && !forward.reverse)
@@ -105,6 +107,7 @@ try {
     await page.waitForTimeout(60)
     assert.equal((await state()).boxes, 0)
   }
+  await setTheme(page, 'light')
   await drag(samples.first())
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const reduced = await state()

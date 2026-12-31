@@ -40,6 +40,12 @@
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep the endpoint's compositing stable when the adjacent glow fades.
+     Only the moving end needs a layer, even for a long selection. */
+  .nebbia:not([data-reverse]) > i:last-child,
+  .nebbia[data-reverse] > i:first-child {
+    will-change: transform;
+  }
   /* The moving tint starts outside the selected ink, in either direction. */
   .nebbia::after {
     filter: blur(var(--dimensions-spacing-2));

@@ -1,3 +1,4 @@
+import { fieldGuide, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -18,7 +19,8 @@ async function check(width, height, surface) {
   page.on('request', r => { if (r.method() !== 'GET' || r.isNavigationRequest() && !r.url().endsWith('/')) errors.push(r.method()) })
   page.setDefaultTimeout(5000)
   await page.goto('http://127.0.0.1:4293/#componenti/checkbox')
-  const demo = page.getByRole('region', { name: 'Fondo ' + surface })
+  await setTheme(page, surface)
+  const demo = fieldGuide(page, surface)
   const box = name => demo.getByRole('checkbox', { name, exact: true })
   const click = node => touch ? node.tap() : node.click()
   const form = demo.locator('form')
@@ -63,7 +65,7 @@ async function check(width, height, surface) {
   await click(submit)
   const group = demo.getByRole('group', { name: 'Guarnizioni' })
   assert.equal(await group.getAttribute('aria-invalid'), 'true')
-  assert.ok(await demo.getByText('Scegli almeno una guarnizione.').isVisible())
+  assert.ok(await form.getByText('Scegli almeno una guarnizione.', { exact: true }).isVisible())
   assert.equal(await group.locator('input[required], input[aria-invalid=true]').count(), 0)
   const required = form.locator('input[required]')
   assert.equal(await required.getAttribute('aria-invalid'), 'true')
@@ -77,8 +79,16 @@ async function check(width, height, surface) {
   await click(master)
   await click(submit)
   assert.equal(await group.getAttribute('aria-invalid'), null)
-  assert.ok(await form.getByText('Menta, Arancia').isVisible())
+  assert.deepEqual(await values(), [['guarnizione', 'menta'], ['guarnizione', 'arancia'], ['conferma', 'si']])
+  for (const option of [mint, orange]) {
+    assert.ok(await option.isChecked() && await label(option).isVisible())
+    assert.deepEqual(await mark(option), [true, false])
+  }
+  assert.equal(await form.locator('output').count(), 0)
+  assert.ok(await submit.locator('.lucide-check').evaluate(el =>
+    el.checkVisibility({ opacityProperty: true }) && el.getBoundingClientRect().width > 0))
   await click(demo.getByRole('button', { name: 'Ripristina' }))
+  assert.equal(await submit.locator('.lucide-check').count(), 0)
   assert.deepEqual(await values(), [['guarnizione', 'menta']])
   assert.deepEqual(await state(master), [false, true])
   await click(master)
@@ -108,7 +118,7 @@ async function check(width, height, surface) {
     const style = getComputedStyle(el)
     const pulse = el.getAnimations().find(a => a.id === 'impulso-soft')
     return [style.outlineColor, style.outlineOffset, pulse?.effect.getTiming().duration ?? 0]
-  }), ['rgb(231, 69, 29)', '2px', width === 320 ? 0 : 220])
+  }), [surface === 'scuro' ? 'rgb(250, 250, 250)' : 'rgb(29, 29, 33)', '2px', width === 320 ? 0 : 220])
   await page.keyboard.press('Space')
   assert.ok(await normal.isChecked())
   await finish(square(normal))

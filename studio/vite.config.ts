@@ -14,7 +14,19 @@ export default defineConfig({
   envPrefix: [],
   appType: 'mpa',
   publicDir: shared,
-  build: { outDir: '../dist-studio', emptyOutDir: true, copyPublicDir: false },
+  build: {
+    outDir: '../dist-studio', emptyOutDir: true, copyPublicDir: false,
+    // Pages can serve adjacent deployments during rollout. Both must resolve
+    // the same two entry URLs. Studio sends private, no-store on every response.
+    rolldownOptions: {
+      output: {
+        entryFileNames: 'assets/[name]-studio.js',
+        assetFileNames: asset => asset.names.includes('index.css')
+          ? 'assets/index-studio.css'
+          : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
   preview: {
     headers: Object.fromEntries(headers.trim().split('\n').slice(1).map(line => {
       const separator = line.indexOf(':')
@@ -25,6 +37,10 @@ export default defineConfig({
     react(),
     {
       name: 'studio-shared-assets',
+      // The bundled module replaces the original script tag and drops blocking.
+      transformIndexHtml(html) {
+        return html.replace('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin')
+      },
       generateBundle() {
         this.emitFile({ type: 'asset', fileName: '_headers', source: headers })
         for (const fileName of [

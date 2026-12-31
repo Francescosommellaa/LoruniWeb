@@ -19,16 +19,27 @@ function appearance(el) {
 try {
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 700 })
-    await page.goto('http://127.0.0.1:4283/#componenti/link')
-    const back = page.locator('.components-link')
+    await page.goto('http://127.0.0.1:4283/#componenti/navigation-link/icone')
+    const back = page.locator('.navigation-arrows [aria-label=Prefisso] a[data-size=medium]')
     await back.waitFor()
     await page.evaluate(() => document.fonts.ready)
     const rest = await back.evaluate(appearance)
     assert.equal(rest[0], 'ghost')
+    let hover
+    if (width === 1440) {
+      await back.hover()
+      await page.waitForTimeout(720)
+      hover = await back.evaluate(appearance)
+      assert.notEqual(hover[8], rest[8])
+      await page.mouse.move(0, 0)
+    }
+    await page.goto('http://127.0.0.1:4283/#componenti/breadcrumbs')
+    await page.locator('.breadcrumbs-guide').waitFor()
+    assert.equal(await page.locator('.components-link').count(), 0)
     const prev = page.locator('.component-pages a[rel=prev]')
     const next = page.locator('.component-pages a[rel=next]')
     for (const [link, label] of [[prev, 'Precedente'], [next, 'Successivo']]) {
-      assert.deepEqual(await link.evaluate(appearance), rest, label + ' come Componenti')
+      assert.deepEqual(await link.evaluate(appearance), rest, label + ' come NavigationLink Ghost')
       assert.equal(await link.locator('.button-wave canvas').count(), 1)
       assert.equal(await link.evaluate(el => {
         const caption = document.getElementById(el.getAttribute('aria-describedby'))
@@ -38,10 +49,6 @@ try {
       }), label)
     }
     if (width === 1440) {
-      await back.hover()
-      await page.waitForTimeout(720)
-      const hover = await back.evaluate(appearance)
-      assert.notEqual(hover[8], rest[8])
       for (const [link, direction] of [[prev, -1], [next, 1]]) {
         await link.scrollIntoViewIfNeeded()
         const arrow = link.locator('svg')
@@ -69,7 +76,7 @@ try {
       assert.equal(await prev.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
     }
     await page.close()
-    console.log(width, 'Precedente e Successivo come Componenti OK')
+    console.log(width, 'Precedente e Successivo come NavigationLink Ghost OK')
   }
 } finally {
   await browser.close()

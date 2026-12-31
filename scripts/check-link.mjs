@@ -1,5 +1,7 @@
+import { simulate } from './demo-actions.mjs'
+import { linkReference } from './link-reference.mjs'
 import assert from 'node:assert/strict'
-import { closeProfile, earth, freshPage, nativeVisit } from './link-browser.mjs'
+import { animationURL, closeProfile, colorsURL, earth, freshPage, localReferences, nativeVisit } from './link-browser.mjs'
 import { preview } from 'vite'
 
 const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port, strictPort: true }, logLevel: 'error' })
@@ -24,21 +26,26 @@ async function componentNavigation(page, touch) {
   await page.waitForURL(url + '#panoramica')
   await follow(sections.getByRole('link', { name: 'Componenti' }))
   await page.waitForURL(url + '#componenti')
-  for (const slug of ['button', 'link', 'text-input', 'brace', 'cursor']) {
+  for (const slug of ['button', 'link', 'input', 'brace', 'cursor']) {
     const href = '#componenti/' + slug
     const entry = main.locator('a[href="' + href + '"]')
     await follow(entry)
     await page.waitForURL(url + href)
-    const back = main.getByRole('link', { name: 'Componenti', exact: true })
+    const back = sections.getByRole('link', { name: 'Componenti', exact: true })
     await back.waitFor()
     assert.equal(await back.getAttribute('href'), '#componenti')
-    assert.equal(await back.locator('svg').count(), 1)
-    assert.ok(await back.locator('svg.lucide-arrow-left').isVisible())
+    assert.equal(await main.locator('a[href="#componenti"]').count(), 0)
+    assert.ok(await back.isVisible())
+    if (slug === 'brace' || slug === 'cursor') {
+      const previous = main.locator('.component-pages a[rel=prev]')
+      assert.equal(await previous.locator('svg').count(), 1)
+      assert.ok(await previous.locator('svg.lucide-arrow-left').isVisible())
+    }
     assert.equal(await back.evaluate(el => getComputedStyle(el, '::before').content), 'none', slug + ' senza doppia icona')
     assert.equal(await main.getByRole('button', { name: 'Componenti' }).count(), 0)
     await audit(page)
     if (slug === 'cursor' || slug === 'button') {
-      const action = main.getByRole('button', { name: slug === 'cursor' ? 'Cambia scena' : 'Ripristina', exact: true })
+      const action = (slug === 'button' ? main.locator('.button-types') : main).getByRole('button', { name: slug === 'cursor' ? 'Cambia scena' : 'Continua · Principale', exact: true })
       await follow(action)
       assert.equal(page.url(), url + href)
       assert.equal(await action.getAttribute('href'), null)
@@ -71,7 +78,12 @@ function frame(el) {
 
 async function motion(page, link) {
   const label = link.locator('.scia')
-  const sample = page.locator('.link-states [data-sample=active]')
+  const reference = await page.context().newPage()
+  await reference.goto(url)
+  await linkReference(reference)
+  const sample = reference.locator('.link-states [data-sample=active]')
+  await page.bringToFront()
+  await link.evaluate(a => a.scrollIntoView({ block: 'center', behavior: 'instant' }))
   const rest = await link.evaluate(frame)
   const bounds = await label.boundingBox()
   await link.hover()
@@ -115,7 +127,8 @@ async function motion(page, link) {
     assert.equal(await sample.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
     for (const key of ['center', 'ink', 'border', 'background', 'underline']) assert.equal(active[key], fixed[key], key)
     assert.equal(active.underline, '2px')
-    assert.notEqual(active.ink, end.ink)
+    assert.equal(active.ink, end.ink)
+    assert.equal(active.ink, 'rgb(179, 68, 31)')
     assert.deepEqual(await label.boundingBox(), bounds)
     await page.mouse.move(0, 0)
     await page.mouse.up()
@@ -123,6 +136,7 @@ async function motion(page, link) {
     assert.deepEqual(await link.evaluate(frame), rest)
     assert.equal(await link.getAttribute('data-visited'), null)
   }
+  await reference.close()
   await page.emulateMedia({ reducedMotion: 'no-preference' })
 }
 
@@ -132,6 +146,7 @@ try {
     const page = await freshPage({ viewport: { width, height }, hasTouch: touch })
     page.on('pageerror', e => errors.push(e.message))
     page.on('console', e => { if (e.type() === 'error') errors.push(e.text()) })
+    await localReferences(page)
     await page.goto(url + '#componenti')
     await componentNavigation(page, touch)
     const entry = page.getByRole('link', { name: 'Link', exact: true })
@@ -143,18 +158,37 @@ try {
     await page.waitForTimeout(500)
     await audit(page)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    const referenceURL = await linkReference(page)
     const states = page.locator('.link-states a')
     assert.deepEqual(await states.evaluateAll(nodes => nodes.map(n => n.dataset.sample)), ['default', 'hover', 'active', 'focus', 'visited'])
     for (const state of await states.all()) {
       assert.ok(await state.isVisible())
       assert.ok(await state.evaluate(el => el.offsetWidth <= el.parentElement.clientWidth))
     }
-    const links = page.locator('.link-preview a.loruni-link')
-    const link = links.first()
-    assert.equal(await link.getAttribute('href'), '#fondamenti/colori')
+    if (!touch) {
+      // Chrome opens a Ctrl+click outside popup interception. Keep this destination on loopback.
+      const [opened] = await Promise.all([
+        page.context().waitForEvent('page'),
+        page.locator('.link-copy a').click({ modifiers: ['Control'] }),
+      ])
+      assert.notEqual(opened, page)
+      assert.equal(page.context().pages().length, 2)
+      await opened.waitForURL(referenceURL + '#fondamenti/tipografia')
+      await opened.locator('h1:text-is("Tipografia")').waitFor()
+      assert.equal(await opened.evaluate(() => window.opener === null), true)
+      await opened.close()
+      assert.equal(page.url(), referenceURL)
+    }
+    await page.goto(url + '#componenti/link')
+    const links = page.locator('.link-preview a.loruni-link, .link-blank a.loruni-link')
+    const link = links.nth(1)
+    await link.waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(500)
+    assert.equal(await link.getAttribute('href'), 'https://example.invalid/ricetta')
     assert.equal(await links.last().getAttribute('target'), '_blank')
     assert.ok((await links.last().getAttribute('rel')).split(/\s+/).includes('noopener'))
-    assert.ok(await page.getByRole('link', { name: /Movimento.*nuova scheda/i }).isVisible())
+    assert.ok(await page.getByRole('link', { name: /Catalogo.*nuova scheda/i }).isVisible())
     if (!touch) {
       await motion(page, link)
       await link.evaluate(el => el.addEventListener('contextmenu', event => {
@@ -164,39 +198,53 @@ try {
       assert.equal(await link.getAttribute('data-menu'), 'true')
       await page.keyboard.press('Escape')
       await page.mouse.move(0, 0)
-      await links.last().focus()
+      await page.locator('.component-example:has(.link-variants)').getByRole('button', { name: 'Mostra codice', exact: true }).focus()
       await page.keyboard.press('Shift+Tab')
-      assert.ok(await page.locator('.link-preview a').nth(1).evaluate(el => el.matches(':focus-visible') && !el.querySelector('svg')))
-      await page.keyboard.press('Shift+Tab')
+      assert.ok(await page.locator('.link-variants a').nth(1).evaluate(el => el.matches(':focus-visible') && !el.querySelector('svg')))
+      await links.first().focus()
+      await page.keyboard.press('Tab')
       assert.ok(await link.evaluate(el => el.matches(':focus-visible') && el.getAnimations().some(a => a.id === 'impulso-soft')))
       await page.waitForTimeout(380)
       assert.equal(await link.evaluate(el => getComputedStyle(el).outlineWidth), '2px')
       assert.equal(await link.getAttribute('data-visited'), null)
-      await page.keyboard.press('Enter')
-    } else await link.tap()
-    await page.waitForURL(url + '#fondamenti/colori')
-    await page.goBack()
-    await link.waitFor()
-    await nativeVisit(link, earth)
-    assert.equal(await link.evaluate(el => getComputedStyle(el, '::before').content), 'none')
-    assert.equal(await link.getAttribute('data-visited'), null)
-    assert.equal(await link.locator('svg').count(), 1)
-    if (!touch) {
-      for (const [target, modifiers] of [[links.last(), []], [link, ['Control']]]) {
-        // Chrome reports Ctrl+click as a new tab without a popup opener.
-        const tab = modifiers.length ? page.context().waitForEvent('page') : page.waitForEvent('popup')
-        const [opened] = await Promise.all([tab, target.click({ modifiers })])
-        assert.notEqual(opened, page)
-        assert.equal(page.context().pages().length, 2)
-        await opened.waitForURL(url + await target.getAttribute('href'))
-        assert.equal(await opened.evaluate(() => window.opener === null), true)
-        await opened.close()
-        assert.equal(page.url(), url + '#componenti/link')
-      }
     }
-    for (const route of ['button', 'text-input', 'brace', 'cursor']) {
+    const activate = a => touch ? a.tap() : a.press('Enter')
+    await simulate(link, activate)
+    await simulate(links.last(), a => touch ? a.tap() : a.click())
+    await simulate(page.locator('.link-copy a'), activate)
+    await linkReference(page)
+    const native = page.locator('.link-preview a').first()
+    assert.equal(await native.getAttribute('href'), colorsURL)
+    await activate(native)
+    await page.waitForURL(colorsURL)
+    await page.goBack()
+    await native.waitFor()
+    await nativeVisit(native, earth)
+    assert.equal(await native.evaluate(el => getComputedStyle(el, '::before').content), 'none')
+    assert.equal(await native.getAttribute('data-visited'), null)
+    assert.equal(await native.locator('svg').count(), 1)
+    if (!touch) {
+      const [opened] = await Promise.all([page.waitForEvent('popup'), links.last().click()])
+      assert.notEqual(opened, page)
+      assert.equal(page.context().pages().length, 2)
+      await opened.waitForURL(animationURL)
+      await opened.locator('h1:text-is("W3C")').waitFor()
+      assert.equal(await opened.evaluate(() => window.opener === null), true)
+      await opened.close()
+      assert.equal(page.url(), referenceURL)
+    }
+    const inline = page.locator('.link-guide p a')
+    if (touch) await inline.tap()
+    else await inline.press('Enter')
+    await page.waitForURL('https://www.w3.org/TR/css-text-3/')
+    await page.locator('h1:text-is("W3C")').waitFor()
+    await page.goBack()
+    await page.waitForURL(referenceURL)
+    await inline.waitFor()
+    for (const route of ['button', 'input', 'brace', 'cursor']) {
       await page.goto(url + '#componenti/' + route)
-      await page.locator('article').getByRole('link', { name: 'Componenti', exact: true }).waitFor()
+      await page.locator('article h1').waitFor()
+      await page.locator('header').getByRole('link', { name: 'Componenti', exact: true }).waitFor()
       await audit(page)
     }
     await page.goto('http://127.0.0.1:4248/')

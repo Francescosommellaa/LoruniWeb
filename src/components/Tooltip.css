@@ -1,0 +1,94 @@
+.tooltip-anchor {
+  display: inline-flex;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+.loruni-tooltip {
+  --gap-tip: var(--dimensions-spacing-12);
+  --step: var(--dimensions-spacing-4);
+  --point: clamp(var(--gap-tip), var(--tip-point), 100% - var(--gap-tip));
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(18rem, 100% - 2 * var(--gap-tip));
+  margin: 0;
+  padding: var(--dimensions-spacing-8) var(--gap-tip);
+  overflow: visible;
+  overflow-wrap: anywhere;
+  font: var(--font-ui-body-s);
+  align-items: center;
+  gap: var(--dimensions-spacing-8);
+  opacity: 0;
+  transform: var(--origin);
+  pointer-events: none;
+  transition: opacity 180ms ease-in-out, transform 180ms ease-in-out,
+    display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.loruni-tooltip[data-side="top"] { --origin: translateY(var(--step)); --angle: 135deg; }
+.loruni-tooltip[data-side="bottom"] { --origin: translateY(calc(-1 * var(--step))); --angle: -45deg; }
+.loruni-tooltip[data-side="left"] { --origin: translateX(var(--step)); --angle: 45deg; }
+.loruni-tooltip[data-side="right"] { --origin: translateX(calc(-1 * var(--step))); --angle: 225deg; }
+
+.loruni-tooltip:popover-open {
+  display: flex;
+}
+.loruni-tooltip[data-measuring] { transition: none; }
+.loruni-tooltip[data-shown] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-duration: 270ms;
+}
+
+/* Keep the path from the control to the text hoverable, even at low speed. */
+.loruni-tooltip::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+}
+.loruni-tooltip[data-side="top"]::before { top: 100%; bottom: calc(-1px - var(--gap-tip)); }
+.loruni-tooltip[data-side="bottom"]::before { bottom: 100%; top: calc(-1px - var(--gap-tip)); }
+.loruni-tooltip[data-side="left"]::before { left: 100%; right: calc(-1px - var(--gap-tip)); }
+.loruni-tooltip[data-side="right"]::before { right: 100%; left: calc(-1px - var(--gap-tip)); }
+
+.loruni-tooltip[data-arrow]::after {
+  content: '';
+  position: absolute;
+  width: var(--dimensions-spacing-8);
+  height: var(--dimensions-spacing-8);
+  background: inherit;
+  border-top: inherit;
+  border-right: inherit;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+}
+.loruni-tooltip[data-side="top"]::after { top: 100%; left: var(--point); }
+.loruni-tooltip[data-side="bottom"]::after { top: 0; left: var(--point); }
+.loruni-tooltip[data-side="left"]::after { left: 100%; top: var(--point); }
+.loruni-tooltip[data-side="right"]::after { left: 0; top: var(--point); }
+
+.loruni-tooltip > svg {
+  flex: none;
+  width: var(--dimensions-icon-s);
+  height: auto;
+  color: var(--ink);
+}
+.loruni-tooltip[data-variant="success"] {
+  --ink: var(--colori-semantici-ui-status-success-foreground);
+  --tint: var(--colori-semantici-ui-status-success-background);
+}
+.loruni-tooltip[data-variant="warning"] {
+  --ink: var(--colori-semantici-ui-status-warning-foreground);
+  --tint: var(--colori-semantici-ui-status-warning-background);
+}
+.loruni-tooltip[data-variant="error"] {
+  --ink: var(--colori-semantici-ui-status-error-foreground);
+  --tint: var(--colori-semantici-ui-status-error-background);
+}
+[data-surface="dark"] .loruni-tooltip > svg { color: color-mix(in srgb, var(--tint) 75%, var(--ink)); }
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .loruni-tooltip, .loruni-tooltip[data-shown] { transition: none; }
+}

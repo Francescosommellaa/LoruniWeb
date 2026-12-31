@@ -1,67 +1,61 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowUpRight, Moon } from 'lucide-react'
+import { ArrowRight, Star } from 'lucide-react'
 import { Button } from '../src/components/Button'
-import { Link } from '../src/components/Link'
+import { NavigationLink } from '../src/components/NavigationLink'
 import { Slider } from '../src/components/Slider'
-import { TextInput } from '../src/components/TextInput'
+import { Input } from '../src/components/Input'
 import { Cursor } from '../src/components/cursor/Cursor'
 import type { cursorAssets } from '../src/components/cursor/cursor-assets'
-import './cursor-previews.css'
 
 type ExampleProps = {
   kind: keyof typeof cursorAssets
   label: string
   description: string
-  dark?: boolean
   children?: ReactNode
 }
 
-function Example({ kind, label, description, dark, children }: ExampleProps) {
+function Example({ kind, label, description, children }: ExampleProps) {
   return <figure data-preview={kind}>
-    <div className="preview-scene" data-dark={dark || undefined}>{children}</div>
+    <div className="preview-scene">{children}</div>
     <figcaption className="preview-caption">{label}
       <span>{description}</span>
     </figcaption>
   </figure>
 }
 
-export function CursorPreviews() {
-  const [dark, setDark] = useState(false)
+export function CursorPreviews({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
+  const [saved, setSaved] = useState(false)
   const [count, setCount] = useState(0)
   const [level, setLevel] = useState(50)
-  return <section className="cursor-examples" aria-labelledby="gestures-title">
-    <h2 id="gestures-title">Gesti del cursore</h2>
-    <p>Passa con il mouse sui controlli e provali. Con il tocco puoi usarli direttamente.</p>
-    <Cursor enabled className="cursor-previews">
-      <Example kind="rest" dark label="Riposo" description="Muovi il mouse sulle onde e segui il puntino." />
-      <Example kind="hover" label="Pulsante" dark={dark} description="L’anello si allarga sul pulsante.">
-        <Button type="button" size="large" icon={<Moon />} aria-pressed={dark} onClick={() => setDark(!dark)}>Fondo scuro</Button>
-      </Example>
-      <Example kind="press" label="Pressione" description="Tieni premuto. L’anello si stringe fino al rilascio.">
-        <Button type="button" size="large" onClick={() => setCount(n => n + 1)}>{`Premi · ${count}`}</Button>
-      </Example>
-      <Example kind="text" label="Testo" description="Scegli il punto di inserimento e modifica il nome.">
-        <TextInput label="Nome del cocktail" defaultValue="Vortice" autoComplete="off" />
-      </Example>
-      <Example kind="image" label="Immagine" description="Due angoli incorniciano il dettaglio.">
-        <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />
-      </Example>
-      <Example kind="card" label="Card" description="La freccia indica che puoi aprire la scheda.">
-        <Link data-card="" href="#componenti/button" icon={ArrowUpRight}>Pulsanti</Link>
-      </Example>
-      <Example kind="link" dark label="Link" description="La catena segnala un collegamento.">
-        <Link href="#componenti/link" underlined>Scopri Link</Link>
-      </Example>
-      <Example kind="drag" label="Trascinamento" description="Quando vedi le frecce, trascina la presa.">
-        <div className="preview-slider">
-          <Slider id="cursor-level" label="Percentuale" size="touch" step={5} value={level}
-            onValueChange={setLevel} showValue={false} aria-valuetext={level + '%'} />
-          <output htmlFor="cursor-level">{level}%</output>
-        </div>
-      </Example>
-      <Example kind="disabled" dark label="Non disponibile" description="La barra indica che il comando è bloccato.">
-        <Button type="button" size="large" disabled>Esaurito</Button>
-      </Example>
-    </Cursor>
-  </section>
+  return <Cursor enabled className="cursor-examples cursor-previews">
+    <Example kind="rest" label="Riposo" description="Muovi il mouse sulle onde e segui il puntino." />
+    <Example kind="hover" label="Pulsante" description="L’anello si allarga sul pulsante.">
+      <Button type="button" size="large" icon={<Star />} aria-pressed={saved} onClick={() => setSaved(!saved)}>Preferito</Button>
+    </Example>
+    <Example kind="press" label="Pressione" description="Tieni premuto. L’anello si stringe fino al rilascio.">
+      <Button type="button" size="large" onClick={() => setCount(n => n + 1)}>{`Premi · ${count}`}</Button>
+    </Example>
+    <Example kind="text" label="Testo" description="Scegli il punto di inserimento e modifica il nome.">
+      <Input surface={surface} label="Nome del cocktail" defaultValue="Vortice" placeholder="Es. Vortice" autoComplete="off" />
+    </Example>
+    <Example kind="image" label="Immagine" description="Due angoli incorniciano il dettaglio.">
+      <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />
+    </Example>
+    <Example kind="card" label="Card" description="La freccia indica una scheda di esempio.">
+      <NavigationLink scia="plain" data-card="" href="#aurora" icon={ArrowRight}>Aurora</NavigationLink>
+    </Example>
+    <Example kind="link" label="Link" description="La catena segnala un collegamento.">
+      <NavigationLink href="#ricetta" scia="underlined">Vedi ricetta</NavigationLink>
+    </Example>
+    <Example kind="drag" label="Trascinamento" description="Quando vedi le frecce, trascina la presa.">
+      <div className="preview-slider">
+        <Slider surface={surface} id="cursor-level" label="Percentuale" size="touch" step={5} value={level}
+          onValueChange={setLevel} showValue={false} aria-valuetext={level + '%'} />
+        <output htmlFor="cursor-level">{level}%</output>
+      </div>
+    </Example>
+    <Example kind="disabled" label="Non disponibile" description="La barra indica che il comando è bloccato.">
+      <Button type="button" variant="primary" size="large" disabled>Esaurito</Button>
+    </Example>
+  </Cursor>
 }

@@ -1,3 +1,4 @@
+import { freshExample, setTheme } from './studio-theme.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -21,7 +22,13 @@ try {
     await page.getByRole('heading', { name: 'Number Input', exact: true }).waitFor()
     await page.evaluate(() => document.fonts.ready)
     for (const surface of ['chiaro', 'scuro']) {
-      const area = page.getByRole('region', { name: 'Fondo ' + surface })
+      if (/scuro|dark/.test(surface)) await freshExample(page)
+      await setTheme(page, surface)
+      const area = page.locator('article.component-documentation.number-input-guide')
+      const theme = surface === 'scuro' ? 'dark' : 'light'
+      assert.equal(await page.locator('html').getAttribute('data-surface'), theme)
+      assert.ok(await area.locator('.loruni-field').evaluateAll((fields, color) =>
+        fields.length > 0 && fields.every(field => field.dataset.surface === color), theme))
       const field = name => area.getByRole('spinbutton', { name, exact: true })
       const button = name => area.getByRole('button', { name, exact: true })
       const price = field('Prezzo')

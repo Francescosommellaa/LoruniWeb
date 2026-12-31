@@ -1,97 +1,35 @@
-import { useState } from 'react'
-import { Button } from '../src/components/Button'
-import { DatePicker } from '../src/components/DatePicker'
-import { Cursor } from '../src/components/cursor/Cursor'
-import { DisabledComparison } from './DisabledComparison'
-import { ComponentsLink } from './ComponentsLink'
-import './text-input-page.css'
-import './select-page.css'
+import type { ComponentGuide } from './component-guide'
+import { fieldExample } from './FieldExample'
+import { Esempio as Dimensioni } from './date-picker/Dimensioni'
+import dimensioni from './date-picker/Dimensioni.tsx?raw'
+import { Esempio as Limiti } from './date-picker/Limiti'
+import limiti from './date-picker/Limiti.tsx?raw'
+import { Esempio as Disabilitato } from './date-picker/Disabilitato'
+import disabilitato from './date-picker/Disabilitato.tsx?raw'
+import { Esempio as Validazione } from './date-picker/Validazione'
+import validazione from './date-picker/Validazione.tsx?raw'
 
-const availability = {
-  defaultMonth: '2024-02', minDate: '2024-02-05', maxDate: '2024-03-15', showToday: false,
-  isDateDisabled: (date: string) => date === '2024-02-14',
-}
-
-function Examples({ surface }: { surface: 'light' | 'dark' }) {
-  const title = 'date-' + surface
-  const [value, setValue] = useState('')
-  const [open, setOpen] = useState(false)
-  const [result, setResult] = useState('')
-  const [review, setReview] = useState('2024-02-29')
-  return <section className="input-examples" data-surface={surface} aria-labelledby={title}>
-    <h2 id={title}>{surface === 'dark' ? 'Fondo scuro' : 'Fondo chiaro'}</h2>
-    <form className="select-example" onInput={() => setResult('')} onSubmit={event => {
-      event.preventDefault()
-      setResult(String(new FormData(event.currentTarget).get('data')))
-    }} onReset={() => {
-      setValue('')
-      setOpen(false)
-      setResult('')
-    }}>
-      <DatePicker id={title + '-event'} surface={surface} label="Data dell’evento" name="data" required clearable
-        description="Digita 29022024 oppure apri il calendario. Verifica mostra il valore del modulo."
-        value={value} onValueChange={next => { setValue(next); setResult('') }}
-        open={open} onOpenChange={setOpen} />
-      <div className="select-actions">
-        <Button type="submit" size="small" confirmed={!!result}>Verifica</Button>
-        <Button type="reset" variant="secondary" size="small">Ripristina</Button>
-      </div>
-      <output aria-label="Valore del modulo">{result}</output>
-    </form>
-    <DatePicker surface={surface} label="Data archiviata" defaultValue="2024-02-29" disabled />
-    <DatePicker {...availability} surface={surface} size="compact" label="Disponibilità" fullWidth={false}
-      selectionOnly description="Solo calendario. Dal 5 febbraio al 15 marzo 2024, escluso il 14 febbraio." />
-    <DatePicker surface={surface} size="default" label="Data da rivedere" value={review} onValueChange={setReview}
-      invalid={review === '2024-02-29'} errorMessage="Scegli una data diversa dal 29 febbraio." clearable />
-    <DatePicker surface={surface} size="large" label="Prima apertura" defaultValue="2024-03-01"
-      locale="en-GB" showOutsideDays={false} clearable
-      description="Calendario in inglese. Vedi solo i giorni del mese aperto." />
-    <DatePicker {...availability} surface={surface} size="compact" label="Data con limiti" fullWidth={false}
-      description="Digita una data con gli stessi limiti di Disponibilità." />
-  </section>
-}
-
-export function DatePickerPage() {
-  return <article className="components input-page">
-    <ComponentsLink />
-    <h1 id="titolo">Date Picker</h1>
-    <p className="lead">Navigatore Assistito · Scrivi una data o sceglila dal calendario. Premi il mese o l’anno per raggiungere una data lontana.</p>
-    <Cursor enabled className="input-study">
-      <Examples surface="light" />
-      <Examples surface="dark" />
-    </Cursor>
-    <DisabledComparison>
-      {props => <>
-        <DatePicker {...props} label="Data di apertura" defaultValue="2024-02-29" />
-        <DatePicker {...props} label="Dal calendario" selectionOnly defaultValue="2024-02-29" />
-      </>}
-    </DisabledComparison>
-    <h2>Prova le tre griglie</h2>
-    <p>Apri il calendario con il pulsante o con ↓. Cambia mese con le frecce in alto. Premi l’anno e scegline uno, poi fai lo stesso con il mese. Solo la scelta del giorno cambia il valore.</p>
-    <p>Con le frecce sposti il focus. Home e Fine raggiungono i bordi della riga. Pagina su e Pagina giù cambiano pagina. Nella vista dei giorni aggiungi Maiusc per saltare di un anno. Invio o Spazio confermano e Tab passa al comando successivo.</p>
-    <h2>Stati interattivi</h2>
-    <dl className="input-reference">
-      <dt>Default, Hover, Active e Focus</dt>
-      <dd>Confronta le superfici a riposo, al passaggio, durante la pressione e con il focus da tastiera. Ripeti su giorni, mesi e anni.</dd>
-      <dt>Typing, Filled e Invalid</dt>
-      <dd>Incolla 29/02/2024 e premi Invio. Sostituisci solo l’anno con 2023 e lascia il campo. Esc nel campo ripristina la data confermata.</dd>
-      <dt>Open, Selected e Today</dt>
-      <dd>Premi Oggi e riapri. Il bordo indica la scelta, la sottolineatura il periodo corrente. Prova il passaggio e la pressione sulla scelta.</dd>
-      <dt>Outside Month e Disabled</dt>
-      <dd>I giorni dei mesi vicini hanno testo attenuato. Confronta Data archiviata e i giorni, mesi e anni indisponibili in Disponibilità. La prova rimane sul dispositivo.</dd>
-    </dl>
-    <h2>Proprietà</h2>
-    <dl className="input-reference">
-      <dt>Valore</dt>
-      <dd>value controlla la data. defaultValue inizializza il campo autonomo. onValueChange riceve YYYY-MM-DD o una stringa vuota. clearable aggiunge Cancella.</dd>
-      <dt>Calendario</dt>
-      <dd>Con selectionOnly premi il campo per scegliere dal calendario. open e onOpenChange controllano l’apertura. defaultMonth indica il mese iniziale a campo vuoto. minDate e maxDate includono gli estremi. isDateDisabled esclude singoli giorni.</dd>
-      <dt>Presentazione</dt>
-      <dd>label identifica il campo, placeholder suggerisce il formato e description spiega i vincoli. size offre compact, default, touch e large. fullWidth usa lo spazio disponibile. surface sceglie il fondo.</dd>
-      <dt>Lingua e giorni</dt>
-      <dd>locale cambia i nomi del calendario. La digitazione resta GG/MM/AAAA. showToday mostra Oggi e showOutsideDays i giorni dei mesi vicini.</dd>
-      <dt>Modulo</dt>
-      <dd>id collega il campo all’etichetta. name identifica il valore confermato. required rende obbligatoria la scelta. disabled esclude il campo dal modulo. invalid blocca l’invio ed errorMessage indica come correggere la data.</dd>
-    </dl>
-  </article>
+export const datePickerGuide: ComponentGuide = {
+  description: 'Usa Date Picker per scrivere una data o sceglierla dal calendario.',
+  examples: [
+    { id: 'dimensioni', title: 'Dimensioni',
+      description: 'Compact, Default, Touch e Large misurano 32, 40, 48 e 56 px in altezza. Touch è la misura predefinita.',
+      ...fieldExample(Dimensioni, dimensioni) },
+    { id: 'calendario', title: 'Date disponibili',
+      description: 'Prova il 14 febbraio 2024. Il primo campo accetta solo la scelta dal calendario, il secondo anche la digitazione.',
+      ...fieldExample(Limiti, limiti) },
+    { id: 'disabled', title: 'Campi disabilitati',
+      description: 'Tab salta i campi e i comandi del calendario. La data resta visibile anche nella modalità di sola selezione.',
+      ...fieldExample(Disabilitato, disabilitato, 'disabled') },
+    { id: 'validazione', title: 'Validazione',
+      description: 'Nel campo obbligatorio prova il 29 febbraio di un anno bisestile e verifica la scelta. Correggi poi la data da rivedere.',
+      ...fieldExample(Validazione, validazione) },
+  ],
+  practices: [
+    { label: 'Scelta del campo', text: <>Usa <code>selectionOnly</code> se le date disponibili si capiscono meglio nel calendario. Con <code>locale</code> puoi cambiare la lingua dei nomi.</> },
+    { label: 'Valore', text: <>Mostra il giorno prima del mese. Usa <code>YYYY-MM-DD</code> per <code>value</code> e <code>defaultValue</code>, senza conversioni di fuso orario.</> },
+    { label: 'Limiti', text: <><code>minDate</code> e <code>maxDate</code> includono gli estremi. Escludi i singoli giorni con <code>isDateDisabled</code>.</> },
+    { label: 'Modulo', text: <>Solo una data valida e confermata partecipa al modulo. Usa <code>required</code> se serve una scelta ed <code>errorMessage</code> per spiegarne i vincoli.</> },
+    { label: 'Tastiera', text: 'Apri con la freccia giù. Usa mese e anno per spostarti, poi scegli il giorno. Invio conferma il testo valido ed Esc ripristina la data precedente.' },
+  ],
 }

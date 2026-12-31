@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Build site and Studio first. Pass Playwright and optionally the published Studio origin.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -95,6 +96,7 @@ try {
     await page.setViewportSize({ width, height })
     await page.waitForTimeout(450)
     for (const surface of ['light', 'dark']) {
+      await setTheme(page, surface)
       const area = page.locator('.brace-study .brace[data-surface="' + surface + '"]')
       await test(page, area, area.locator('li span').first(), 'y', surface === 'dark')
     }

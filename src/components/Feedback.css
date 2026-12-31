@@ -1,0 +1,109 @@
+.feedback-trigger .button-glyph { --icon-shift: 0px; }
+
+.feedback-inline, .feedback-panel {
+  box-sizing: border-box;
+  width: min(100%, 26rem);
+  border-radius: var(--dimensions-radius-xl);
+  padding: var(--dimensions-spacing-16);
+  font: var(--font-ui-label-m);
+}
+.feedback-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: var(--dimensions-spacing-8);
+  max-height: var(--available, 100dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--material-fill);
+  color: var(--material-ink);
+  box-shadow: var(--material-high);
+  border: var(--dimensions-border-default) solid var(--material-stroke);
+}
+.feedback-panel[data-above] { --fold-offset: var(--dimensions-spacing-8); }
+.feedback-panel > form { padding: var(--dimensions-spacing-8); }
+/* The dark field fill and the raised material have nearly identical luminance. */
+.feedback-form .loruni-field[data-surface="dark"] {
+  --field-fill: var(--colori-semantici-brand-dominant);
+}
+.feedback-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dimensions-spacing-16);
+}
+.feedback-question, .feedback-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-8);
+}
+.feedback-footer [role="status"] { flex: 1; font: var(--font-ui-body-s); }
+.feedback-ratings.elastic-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dimensions-spacing-4);
+  --side: var(--dimensions-control-height-default);
+}
+.feedback-ratings label {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.feedback-ratings input {
+  grid-area: 1 / 1;
+  appearance: none;
+  width: var(--area);
+  height: var(--area);
+  margin: 0;
+  background: transparent;
+  border-radius: var(--dimensions-radius-full);
+  border: none;
+  cursor: inherit;
+}
+.feedback-ratings .elastic-indicator {
+  grid-area: 1 / 1;
+  margin: 0;
+  place-items: center;
+}
+.feedback-ratings svg { stroke-width: 1.75; }
+@media (any-pointer: coarse) {
+  .feedback-ratings.elastic-choice { --area: var(--dimensions-control-height-touch); }
+}
+@media (hover: hover) {
+  .feedback-ratings .elastic-indicator { position: relative; }
+  .feedback-ratings input:enabled:not(:checked) + span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--dimensions-border-default) solid currentColor;
+    border-radius: var(--dimensions-radius-full);
+    opacity: 0;
+    transition: none;
+  }
+  .feedback-ratings input:enabled:not(:checked):hover + span::after { opacity: .5; }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .feedback-ratings input:enabled:not(:checked) + span::after {
+      transition: opacity var(--elastic-hover-duration) ease-in-out;
+    }
+  }
+}
+.feedback-question:has(.feedback-ratings input:disabled) { color: var(--disabled-label); }
+.feedback-ratings label:has(input:disabled) { cursor: not-allowed; }
+.feedback-ratings input:is(:disabled, :not(:checked)) + span { animation: none; }
+.feedback-ratings input:disabled + span { transition: none; }
+.feedback-ratings input:disabled + span svg { color: inherit; background: none; box-shadow: none; }
+.feedback-ratings input:disabled:checked { background: var(--disabled-deep); }
+.feedback-ratings input:disabled:checked + span { color: var(--disabled-on-deep); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .feedback-ratings input:enabled:active + span { animation: none; scale: var(--elastic-press); }
+}
+@media (forced-colors: active) {
+  .feedback-ratings input + .elastic-indicator { animation: none; transition: none; }
+  .feedback-ratings input + span svg { color: inherit; outline: none; }
+  .feedback-ratings input:checked { border: var(--dimensions-border-strong) solid Highlight; }
+  .feedback-ratings input:checked + span { color: Highlight; }
+  .feedback-ratings input:disabled:checked { border-color: GrayText; }
+  .feedback-ratings input:disabled:checked + span { color: GrayText; }
+}

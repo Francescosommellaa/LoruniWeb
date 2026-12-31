@@ -1,0 +1,10 @@
+.show-more-demo {
+  padding: var(--gap);
+}
+.show-more-demo > div {
+  max-width: 52ch;
+  margin-inline: auto;
+}
+.show-more-demo .loruni-show-more {
+  margin-top: var(--dimensions-spacing-8);
+}

@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import { CircleAlert, CircleCheck } from 'lucide-react'
+import { Label } from './Label'
 import './Field.css'
 
 export type FieldValidation =
@@ -47,7 +48,7 @@ export function Field({
       {input}<span>{label}{marker}</span>
     </label> : <>
       <div className="field-label">
-        <label htmlFor={control}>{label}</label>
+        <Label htmlFor={control}>{label}</Label>
         {marker}
       </div>
       {input}

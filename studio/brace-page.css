@@ -1,11 +1,4 @@
-.components.brace-page { margin-top: var(--dimensions-spacing-16); }
-.brace-study {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--gap);
-}
-.brace-study section { min-width: 0; }
-.brace-study h2 { font: var(--font-ui-label-m); margin: 0 0 var(--dimensions-spacing-12); }
+.brace-study { padding: var(--gap); }
 .brace-frame {
   --frame-inset: var(--dimensions-spacing-8);
   --brace-corner: var(--dimensions-radius-m);
@@ -14,13 +7,7 @@
   border: var(--rule);
   border-radius: calc(var(--brace-corner) + var(--frame-inset) + var(--dimensions-border-default));
 }
-.brace-frame[data-surface="dark"] {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
-}
 .brace-study .brace {
-  max-height: 18rem;
   border-radius: var(--brace-corner);
 }
 .brace-study .brace:focus-visible {

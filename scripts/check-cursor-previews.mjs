@@ -1,3 +1,4 @@
+import { simulate } from './demo-actions.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -78,11 +79,10 @@ try {
   assert.doesNotMatch(await target('hover').evaluate(el => getComputedStyle(el).cursor), /url\(/)
   assert.equal(await target('text').inputValue(), 'Agrumi')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  for (const [kind, hash] of [['card', '#componenti/button'], ['link', '#componenti/link']]) {
-    const destination = new URL(hash, url).href
-    await target(kind).click()
-    await page.waitForURL(destination)
-    await page.goBack()
+  for (const [kind, hash] of [['card', '#aurora'], ['link', '#ricetta']]) {
+    assert.equal(await target(kind).getAttribute('href'), hash)
+    await simulate(target(kind), a => a.click())
+    assert.equal(await target('text').inputValue(), 'Agrumi')
     await tiles.first().waitFor()
   }
   for (const width of [390, 320]) {

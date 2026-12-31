@@ -1,3 +1,4 @@
+import { setTheme } from './studio-theme.mjs'
 // Exercise Chrome's native autofill with a synthetic address in a fresh context.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -13,10 +14,19 @@ try {
   for (const surface of ['light', 'dark']) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
     await page.goto(base + '#componenti/text-input')
-    const selector = '.input-examples[data-surface="' + surface + '"]'
+    await setTheme(page, surface)
+    const selector = '.input-guide:has(.example-row[data-surface="' + surface + '"])'
     const area = page.locator(selector)
     const name = area.locator('input[autocomplete="given-name"]')
-    const email = area.locator('input[type=email]')
+    const email = area.locator('input[type=email]:enabled')
+    const assertNeutral = async () => {
+      const status = '.field-status[role=status]'
+      assert.equal(await area.locator(status).count(), 3)
+      for (const label of ['Email', 'Sito web', 'Cocktail']) {
+        const field = area.locator('.loruni-field').filter({ has: page.getByLabel(label, { exact: true }) })
+        assert.equal(await field.locator(status).innerText(), '', label)
+      }
+    }
     await name.focus()
     await page.evaluate(() => document.fonts.ready)
     const size = () => name.evaluate(node => [node.offsetWidth, node.offsetHeight])
@@ -35,11 +45,11 @@ try {
     assert.ok(await name.evaluate(el => el.matches(':autofill')))
     assert.equal(await name.inputValue(), 'Aurora')
     assert.deepEqual(await size(), initial)
-    assert.equal(await area.getByRole('status').innerText(), '')
+    await assertNeutral()
     await area.getByRole('button', { name: 'Cancella Nome' }).click()
     assert.equal(await name.inputValue(), '')
     assert.equal(await email.inputValue(), 'aurora@example.org')
-    assert.equal(await area.getByRole('status').innerText(), '')
+    await assertNeutral()
     assert.equal(await page.locator('input:autofill').count(), 1)
     await page.close()
     console.log(surface, 'PASS · Autofill nativo, Clear e isolamento dei campi')

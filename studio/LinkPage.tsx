@@ -1,85 +1,61 @@
-import { useState } from 'react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Link } from '../src/components/Link'
-import { Checkbox } from '../src/components/Checkbox'
-import { DisabledComparison } from './DisabledComparison'
-import { ControlChoice } from './ControlChoice'
-import { ComponentsLink } from './ComponentsLink'
+import type { ReactNode } from 'react'
+import { Cursor } from '../src/components/cursor/Cursor'
+import type { ComponentGuide } from './component-guide'
+import { Esempio as Variants } from './link/Variants'
+import variantsCode from './link/Variants.tsx?raw'
+import { Esempio as Icons } from './link/Icons'
+import iconsCode from './link/Icons.tsx?raw'
+import { Esempio as Inline } from './link/Inline'
+import inlineCode from './link/Inline.tsx?raw'
+import { Esempio as NewTab } from './link/NewTab'
+import newtabCode from './link/NewTab.tsx?raw'
+import { Esempio as Disabled } from './link/Disabled'
+import disabledCode from './link/Disabled.tsx?raw'
 import './link-page.css'
 
-const states = [
-  ['Default', 'Spaziature', 'spaziature'],
-  ['Hover', 'Dimensioni', 'dimensioni'],
-  ['Active', 'Ombre', 'ombre'],
-  ['Focus', 'Raggi e bordi', 'raggi'],
-  ['Visited', 'Gradienti', 'gradienti'],
-]
+function example(name: string, demo: ReactNode, source: string) {
+  return {
+    demo: <Cursor enabled className={'example-row link-' + name}>{demo}</Cursor>,
+    code: source.replace('../../src/components/Link', './components/Link').trim(),
+  }
+}
 
-export function LinkPage() {
-  const [unavailable, setUnavailable] = useState(false)
-  const [start, setStart] = useState(false)
-  const [underlined, setUnderlined] = useState(false)
-  const position = start ? 'start' : 'end'
-  return (
-    <article className="components component-guide">
-      <ComponentsLink />
-      <h1 id="titolo">Link</h1>
-      <p className="lead">Un link porta a un contenuto. Prova i tre esempi con Tab e Invio, poi torna indietro.</p>
-      <section className="link-preview" aria-label="Anteprima">
-        <div>
-          <span>Con icona</span>
-          <Link disabled={unavailable} href="#fondamenti/colori" icon={ArrowRight} iconPosition={position}
-            underlined={underlined}>Colori del marchio</Link>
-        </div>
-        <div>
-          <span>Senza icona</span>
-          <Link disabled={unavailable} href="#fondamenti/dimensioni" underlined>Dimensioni</Link>
-        </div>
-        <div>
-          <span>In una nuova scheda</span>
-          <Link disabled={unavailable} href="#fondamenti/movimento" target="_blank" icon={ArrowUpRight}
-            iconPosition={position} underlined={underlined}>Movimento</Link>
-        </div>
-      </section>
-      <div className="link-options" role="group" aria-label="Opzioni dell’anteprima">
-        <Checkbox label="Icona a sinistra" size="touch" checked={start} onCheckedChange={setStart} />
-        <Checkbox label="Sottolineatura a riposo" size="touch" checked={underlined} onCheckedChange={setUnderlined} />
-        <Checkbox label="Disabilita i tre link" size="touch" checked={unavailable} onCheckedChange={setUnavailable} />
-      </div>
-      <h2>Nel testo</h2>
-      <p className="link-copy">Per scegliere il carattere e l’interlinea, consulta la <Link inline href="#fondamenti/tipografia">guida alla tipografia e alle dimensioni del testo</Link>. Il link segue le righe del paragrafo e resta sottolineato.</p>
-      <h2>Stati</h2>
-      <p>Al passaggio Scia disegna la linea. Tieni premuto per vederla più spessa. Con la tastiera Impulso Soft lascia un contorno nitido.</p>
-      <div className="link-states">
-        {states.map(([state, title, slug]) => (
-          <div key={state}>
-            <span>{state}</span>
-            <Link href={'#fondamenti/' + slug} data-sample={state.toLowerCase()} icon={ArrowRight}>{title}</Link>
-          </div>
-        ))}
-      </div>
-      <p>Visited è un esempio di colore. Nei link reali decide la cronologia del browser. La freccia e la sottolineatura restano le stesse.</p>
-      <DisabledComparison>
-        {({ disabled }) => <>
-          <Link disabled={disabled} href="#fondamenti/colori">Colori del marchio</Link>
-          <Link disabled={disabled} href="#fondamenti/dimensioni" underlined>Dimensioni</Link>
-          <Link disabled={disabled} href="#fondamenti/spaziature" icon={ArrowRight} iconPosition="start">Spaziature</Link>
-          <Link disabled={disabled} href="#fondamenti/gradienti" target="_blank" underlined icon={ArrowUpRight}>Gradienti</Link>
-          <p>Consulta la <Link disabled={disabled} inline href="#fondamenti/tipografia">guida alla tipografia e alle dimensioni del testo</Link>.</p>
-        </>}
-      </DisabledComparison>
-      <p>In Disabled la linea a riposo rimane visibile. Scia si ferma e la cronologia non cambia il colore del testo.</p>
-      <h2>Proprietà</h2>
-      <dl>
-        <div><dt>href</dt><dd>Indirizzo obbligatorio. Accetta URL, frammenti, mailto: e tel:.</dd></div>
-        <div><dt>disabled</dt><dd>Mantieni un indirizzo valido nelle proprietà. Finché il link è disabilitato, il browser lo espone senza destinazione e Tab lo salta.</dd></div>
-        <div><dt>children</dt><dd>Testo che identifica la destinazione anche fuori dal paragrafo.</dd></div>
-        <div><dt>target, rel</dt><dd>Con _blank il link annuncia la nuova scheda e aggiunge noopener. Gli altri valori di rel restano validi, tranne opener.</dd></div>
-        <div><dt>icon</dt><dd>Con iconPosition scegli start o end per affiancare l’icona al testo.</dd></div>
-        <div><dt>inline</dt><dd>Nel testo eredita il carattere e mantiene la linea anche su più righe.</dd></div>
-        <div><dt>underlined</dt><dd>Mostra la linea a riposo sui link autonomi. Scia interessa solo il testo.</dd></div>
-      </dl>
-      <ControlChoice />
-    </article>
-  )
+export const linkGuide: ComponentGuide = {
+  description: 'Rimanda a una risorsa esterna, a un recapito o a una pagina citata nel testo. Qui il clic mostra il colore di visita senza aprire la destinazione.',
+  examples: [
+    {
+      id: 'varianti', title: 'Varianti',
+      description: 'Usa underlined per mantenere la sottolineatura a riposo.',
+      ...example('variants', <Variants />, variantsCode),
+    },
+    {
+      id: 'icone', title: 'Prefisso e suffisso',
+      description: 'Con iconPosition="start" l’icona precede il testo. Di default lo segue.',
+      ...example('preview', <Icons />, iconsCode),
+    },
+    {
+      id: 'testo', title: 'Nel testo',
+      description: 'Con inline il link eredita il carattere del paragrafo e resta sottolineato su più righe.',
+      ...example('copy', <Inline />, inlineCode),
+    },
+    {
+      id: 'nuova-scheda', title: 'Nuova scheda',
+      description: 'Con target="_blank" il link annuncia l’apertura e aggiunge noopener. Nella demo la scheda resta chiusa.',
+      ...example('blank', <NewTab />, newtabCode),
+    },
+    {
+      id: 'disabled', title: 'Disabilitato',
+      description: <>Con <code>disabled</code> testo, icona e sottolineatura usano <code>--link-disabled</code>. Scegli la tinta in base al fondo su cui appare il link. Su chiaro usa Border Subtle (#BDBDBE), su scuro Text Secondary (#454548). In colori forzati usa GrayText.</>,
+      ...example('disabled', <Disabled />, disabledCode),
+    },
+  ],
+  practices: [
+    { label: 'Disabilitato', text: <>Mantieni <code>href</code> nelle proprietà. Il link conserva il nome e il ruolo, espone <code>aria-disabled="true"</code> e rimuove la destinazione dal documento. Tab salta il link. Passaggio e pressione non avviano animazioni, visite o aperture.</> },
+    { label: 'Aspetto', text: 'Mantieni la sottolineatura permanente, le dimensioni e il fondo trasparente. Non abbassare l’opacità del gruppo. Anche NavigationLink senza riempimento e i testi esterni dei controlli disabilitati seguono questa regola. Per esempio, un campo usa la stessa tinta per etichetta e suggerimento. Primary e Secondary conservano le proprie tinte disabilitate.' },
+    { label: 'Confronto', text: 'Confronta il link disponibile e quello disabilitato sullo stesso fondo. Tra i due colori del testo mantieni un contrasto di almeno 3 a 1. Per il testo disabilitato verifica la tinta esatta, anche quando il contrasto con il fondo scende sotto 4,5 a 1.' },
+    { label: 'Destinazione', text: 'Scegli un testo comprensibile anche fuori contesto. Usa un URL, un frammento nel testo, mailto: o tel:.' },
+    { label: 'Navigazione', text: 'Usa NavigationLink per i percorsi interni e Button per le azioni. Evita controlli annidati.' },
+    { label: 'Tastiera', text: 'Verifica il focus con Tab e apri il link con Invio. Lascia al browser il menu contestuale e la gestione delle schede.' },
+    { label: 'Interazione', text: 'Al passaggio Scia sottolinea il testo e alla pressione il tratto si ispessisce. Il colore di visita dipende dalla cronologia del browser.' },
+  ],
 }

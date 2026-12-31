@@ -22,10 +22,10 @@
 }
 [data-surface="dark"] .slider-row { --edge-color: var(--colori-semantici-ui-border-subtle); }
 .slider-row:has(:disabled) {
-  --rail: var(--disabled-track);
-  --edge-color: var(--disabled-track);
-  --progress-ink: var(--disabled-mark);
-  --disk: var(--disabled-track);
+  --rail: var(--field-inactive);
+  --edge-color: var(--rail);
+  --progress-ink: var(--disabled-ink);
+  --disk: var(--rail);
   color: var(--field-muted);
   --field-secondary: var(--field-muted);
 }
@@ -158,8 +158,12 @@
     --disk: Canvas;
   }
   .slider-row:has(:disabled) { --progress-ink: GrayText; --edge-color: GrayText; }
+  .slider-row:has(:disabled) .slider-track {
+    outline: var(--dimensions-border-default) solid var(--edge-color);
+    outline-offset: calc(-1 * var(--dimensions-border-default));
+  }
   .slider-track, .slider-mark::before { forced-color-adjust: none; }
-  .slider-mark::before { background: CanvasText; }
+  .slider-mark::before { background: var(--progress-ink); }
 }
 
 .range-hit {

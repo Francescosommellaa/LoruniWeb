@@ -32,7 +32,7 @@ function Now({ limits, choose, open }: { limits: TimeLimits, choose: (value: str
   return <button type="button" disabled={!timeAllowed(time, limits)} onClick={() => choose(localTime())}>Adesso</button>
 }
 
-function TimeGrid(props: PickerPanelProps & TimeLimits & { showNow: boolean }) {
+export function TimeGrid(props: PickerPanelProps & TimeLimits & { showNow: boolean }) {
   const { open, text, selected, minTime, maxTime, minuteStep, allowOvernight, isTimeDisabled, preview, choose } = props
   const { dialog, requestGridFocus } = usePickerMenu(props)
   const [view, setView] = useState<Step>('Ore')
