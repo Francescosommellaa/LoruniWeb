@@ -4,6 +4,7 @@ import { Feedback } from '../src/components/Feedback'
 import { Fieldset } from '../src/components/Fieldset'
 import { Switch } from '../src/components/Switch'
 import { themes } from '../src/components/theme-options'
+import { BannerReference } from './banner-reference'
 
 // Keep the pending submission and the reactivation controls out of the public examples.
 export function Embedded() {
@@ -22,4 +23,9 @@ export function Embedded() {
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<Embedded />)
+const banner = document.getElementById('banner-reference')
+const root = createRoot(banner ?? document.getElementById('root')!, { identifierPrefix: 'probe-' })
+if (banner || location.hash === '#banner') {
+  banner?.addEventListener('dispose', () => root.unmount(), { once: true })
+  root.render(<BannerReference />)
+} else root.render(<Embedded />)

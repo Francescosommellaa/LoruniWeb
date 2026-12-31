@@ -1,21 +1,5 @@
-.banner-lab { padding: var(--gap); }
-.banner-lab .link-options {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--dimensions-spacing-16);
-  margin-top: var(--dimensions-spacing-16);
-}
-.banner-tools {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--dimensions-spacing-12);
-  margin-block: var(--dimensions-spacing-16) var(--gap);
-}
-.banner-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--dimensions-spacing-96) * 2)), 1fr));
-  gap: var(--dimensions-spacing-16);
-}
-.banner-fields > * { min-inline-size: 0; }
+.banner-guide .example-row > :is(.loruni-banner, .banner-preview) { width: 100%; }
+/* Keep the gap inside the collapsing track so it follows the same reversal. */
+.banner-guide .example-row:has(.banner-preview) { row-gap: 0; }
+.banner-guide .banner-preview .banner-face { margin-block-end: var(--dimensions-spacing-16); }
 .banner-guide .disabled-pair { border: none; padding: var(--gap); }

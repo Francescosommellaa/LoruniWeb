@@ -1,4 +1,5 @@
 import { simulate } from './demo-actions.mjs'
+import { bannerReference } from './mount-banner.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
@@ -22,14 +23,26 @@ async function check(width, height, theme) {
   await page.waitForSelector('article h1')
   assert.equal(await page.locator('article h1').innerText(), 'Banner')
   await page.evaluate(() => document.fonts.ready)
-  const preview = page.locator('.banner-preview')
+  const demo = id => page.locator('[aria-labelledby="componenti/banner/' + id + '"]')
+  const guide = page.locator('article.banner-guide')
+  assert.deepEqual(await guide.locator('.example-heading h2').allTextContents(),
+    ['Dimensioni', 'Con icona', 'Con azione', 'Con collegamento', 'Con chiusura', 'Disabilitato'])
+  assert.equal(await guide.locator('input,select,textarea,[role=combobox],.banner-lab,.banner-fields').count(), 0)
+  const sizes = demo('dimensioni').locator('.banner-face')
+  assert.deepEqual(await sizes.evaluateAll(nodes => nodes.map(e => e.dataset.size)), ['small', 'medium', 'large'])
+  assert.equal(new Set(await sizes.allInnerTexts()).size, 1)
+  assert.equal(await sizes.locator('button, a, svg').count(), 0)
+  assert.ok(await demo('icona').locator('.banner-icon svg').isVisible())
+  const preview = demo('chiusura').locator('.banner-preview')
   const banner = preview.locator('.loruni-banner')
-  const face = banner.locator('.banner-face')
+  const face = demo('azione').locator('.banner-face')
   const close = banner.getByRole('button', { name: 'Chiudi banner' })
-  const action = banner.getByRole('button', { name: 'Cambia icona' })
-  const toggle = page.locator('.banner-visibility')
+  const action = face.locator('button[data-variant=outline]')
+  const program = demo('collegamento').getByRole('link', { name: 'Vedi programma' })
+  const toggle = demo('chiusura').getByRole('button', { name: /^(Nascondi|Mostra) banner$/ })
   const activate = el => touch ? el.tap() : el.click()
-  const settle = () => banner.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)))
+  const settle = () => guide.evaluate(el => Promise.all([...el.querySelectorAll('.loruni-banner')]
+    .flatMap(note => note.getAnimations({ subtree: true }).map(a => a.finished))))
   const checkFit = async () => assert.ok(await page.evaluate(() => {
     function buttonFits(button) {
       const box = button.getBoundingClientRect()
@@ -67,9 +80,13 @@ async function check(width, height, theme) {
     const on = dark ? { fill: ink, ink: paper } : { fill: paper, ink }
     const off = dark ? { fill: [37, 37, 41], ink: [69, 69, 72] }
       : { fill: [246, 246, 246], ink: [189, 189, 190] }
-    assert.equal(await page.locator('.banner-face').count(), 3)
-    assert.deepEqual(await paint(face), on)
-    await flat(face)
+    assert.equal(await guide.locator('.banner-face').count(), 9)
+    const active = guide.locator('.loruni-banner:not([aria-disabled]) .banner-face')
+    assert.equal(await active.count(), 7)
+    for (const panel of await active.all()) {
+      assert.deepEqual(await paint(panel), on)
+      await flat(panel)
+    }
     assert.equal(await blocked.count(), 2)
     for (const panel of await blocked.all()) {
       await flat(panel)
@@ -84,7 +101,7 @@ async function check(width, height, theme) {
     }
     assert.ok(ratio(on.ink, off.ink) >= 3)
     assert.ok(ratio(on.ink, on.fill) >= 4.5)
-    const disabled = page.locator('.banner-actions a[aria-disabled=true]')
+    const disabled = blocked.locator('.banner-actions a[aria-disabled=true]')
     assertDisabledAction(await paint(disabled), 'ghost', expected)
   }
   await checkTheme(theme)
@@ -103,8 +120,10 @@ async function check(width, height, theme) {
     })
     assert.ok(pointer.includes('/cursor-' + gesture + '-') && pointer.includes('12 12,'), pointer)
   }
-  assert.equal(await page.locator('.banner-guide [data-cursor]').count(), touch ? 0 : 2)
+  assert.equal(await guide.locator('.component-example:has([data-cursor])').count(), touch ? 0 : 6)
   assert.equal(await page.locator('.banner-guide [data-cursor] .loruni-collapse').count(), 0)
+  assert.equal(await program.getAttribute('href'), '#programma')
+  await simulate(program, activate)
   const icon = () => face.locator('.banner-icon').evaluate(el => el.outerHTML)
   const first = await icon()
   await activate(face.locator('.banner-title'))
@@ -144,7 +163,8 @@ async function check(width, height, theme) {
     await page.mouse.move(0, 0)
     await settle()
     await stable()
-    await checkCursor(face.locator('.banner-title'), 'rest')
+    for (const id of ['dimensioni', 'icona', 'azione']) await checkCursor(demo(id).locator('.banner-title').first(), 'rest')
+    await checkCursor(program, 'link')
     await checkCursor(action, 'hover')
     await checkCursor(close, 'hover')
     for (const panel of await blocked.all()) {
@@ -156,16 +176,19 @@ async function check(width, height, theme) {
       assert.ok(before.equals(await panel.screenshot()), 'Risposta del banner disabilitato')
       await page.mouse.up()
     }
-    await close.focus()
+    await demo('azione').locator('.collapse-trigger').focus()
     await page.keyboard.press('Shift+Tab')
     assert.ok(await action.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
     await page.keyboard.press('Enter')
   }
   assert.notEqual(await icon(), first)
+  await activate(action)
+  assert.equal(await icon(), first)
   const full = (await banner.boundingBox()).height
   if (touch) await close.tap()
   else {
-    await page.keyboard.press('Tab')
+    await toggle.focus()
+    await page.keyboard.press('Shift+Tab')
     assert.ok(await close.evaluate(el => el.matches(':focus-visible')))
     await page.keyboard.press('Space')
   }
@@ -177,7 +200,7 @@ async function check(width, height, theme) {
   const half = () => toggle.evaluate(async button => {
     button.click()
     await new Promise(resolve => requestAnimationFrame(resolve))
-    const el = document.querySelector('.banner-preview .loruni-banner')
+    const el = button.closest('.component-example').querySelector('.banner-preview .loruni-banner')
     const transitions = el.getAnimations()
     for (const a of transitions) {
       a.pause()
@@ -198,34 +221,44 @@ async function check(width, height, theme) {
   await activate(toggle)
   assert.equal(await banner.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
   assert.match(await page.locator('article output').innerText(), /onDismiss.*1/)
+  const reference = await bannerReference(page)
+  const sample = reference.locator('.banner-face')
+  const command = sample.locator('button[data-variant=outline]')
+  const cross = sample.locator('.action-close')
+  await cross.focus()
+  await page.keyboard.press('Shift+Tab')
+  assert.ok(await command.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
+  await page.keyboard.press('Tab')
+  assert.ok(await cross.evaluate(el => el.matches(':focus-visible')))
   const choose = async (label, name) => {
-    await activate(page.getByRole('combobox', { name: label }))
-    await activate(page.getByRole('option', { name, exact: true }))
+    await activate(reference.getByRole('combobox', { name: label }))
+    await activate(reference.getByRole('option', { name, exact: true }))
   }
-  await page.getByLabel('Titolo', { exact: true }).fill('X'.repeat(80))
-  await page.getByLabel('Descrizione', { exact: true }).fill('')
+  await reference.getByLabel('Titolo', { exact: true }).fill('X'.repeat(80))
+  await reference.getByLabel('Descrizione', { exact: true }).fill('')
   for (const next of [theme === 'light' ? 'dark' : 'light', theme]) {
     const name = next === 'light' ? 'Chiaro' : 'Scuro'
     await page.locator('header').getByRole('radio', { name, exact: true }).press('Space')
     await page.waitForFunction(t => document.documentElement.dataset.surface === t, next)
     await checkTheme(next)
-    assert.equal(await face.locator('.banner-title').innerText(), 'X'.repeat(80))
-    assert.equal(await face.locator('.banner-description').count(), 0)
+    assert.deepEqual(await paint(sample), await paint(face))
+    assert.equal(await sample.locator('.banner-title').innerText(), 'X'.repeat(80))
+    assert.equal(await sample.locator('.banner-description').count(), 0)
     assert.match(await page.locator('article output').innerText(), /onDismiss.*1/)
   }
   for (const size of ['Small', 'Large', 'Medium']) {
     await choose('Dimensione', size)
-    assert.equal(await face.getAttribute('data-size'), size.toLowerCase())
+    assert.equal(await sample.getAttribute('data-size'), size.toLowerCase())
     await checkFit()
   }
   await choose('Azione', 'Nessuna')
-  for (const name of ['Icona', 'Chiusura']) await activate(page.getByText(name, { exact: true }).first())
-  assert.equal(await face.locator('button, a, svg, .banner-description').count(), 0)
-  assert.equal(await face.innerText(), 'X'.repeat(80))
+  for (const name of ['Icona', 'Chiusura']) await activate(reference.getByText(name, { exact: true }))
+  assert.equal(await sample.locator('button, a, svg, .banner-description').count(), 0)
+  assert.equal(await sample.innerText(), 'X'.repeat(80))
   await choose('Azione', 'NavigationLink')
-  const link = face.getByRole('link')
+  const link = sample.getByRole('link')
   const available = await paint(link)
-  await activate(page.getByText('Disabled', { exact: true }).first())
+  await activate(reference.getByText('Disabled', { exact: true }))
   assert.ok(await link.evaluate(a => a.matches('.navigation-link') && a.querySelector('.scia[data-underlined]')))
   assert.ok(await link.isDisabled())
   assert.equal(await link.getAttribute('href'), null)
@@ -237,7 +270,7 @@ async function check(width, height, theme) {
     ctx.fillRect(0, 0, 1, 1)
     return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
   })
-  const png = await face.screenshot()
+  const png = await sample.screenshot()
   const backdrop = await link.evaluate(async (el, data) => {
     const img = await createImageBitmap(new Blob([Uint8Array.fromBase64(data)], { type: 'image/png' }))
     const ctx = document.createElement('canvas').getContext('2d')
@@ -252,20 +285,25 @@ async function check(width, height, theme) {
   assert.ok(ratio(available.ink, backdrop) >= 4.5, JSON.stringify({ available, backdrop }))
   assert.ok(ratio(ink, available.ink) >= 3)
   await choose('Azione', 'Button')
-  assert.ok(await action.isDisabled())
-  assert.equal(await action.getAttribute('data-variant'), 'outline')
-  const partial = await paint(action)
+  assert.ok(await command.isDisabled())
+  assert.equal(await command.getAttribute('data-variant'), 'outline')
+  const partial = await paint(command)
   assertDisabledAction(partial, 'outline', theme)
   assert.deepEqual(partial.fill, active.fill)
   assert.ok(ratio(partial.ink, active.ink) >= 3)
-  assert.ok(await action.evaluate(el => {
+  assert.ok(await command.evaluate(el => {
     const style = getComputedStyle(el)
     return style.borderTopColor === style.color && style.backgroundColor === 'rgba(0, 0, 0, 0)'
   }))
   await choose('Azione', 'NavigationLink')
-  await activate(page.getByText('Disabled', { exact: true }).first())
+  await activate(reference.getByText('Disabled', { exact: true }))
   assert.equal(await link.getAttribute('href'), '#programma')
-  await simulate(link, activate)
+  await activate(reference.getByText('Chiusura', { exact: true }))
+  await activate(reference.getByText('Disabled', { exact: true }))
+  assert.ok(await link.isDisabled() && await cross.isEnabled())
+  await activate(cross)
+  assert.equal(await sample.count(), 0)
+  await simulate(program, activate)
   assert.deepEqual(errors, [])
   console.log(width, 'px ·', theme, '· Banner OK · contrasto NavigationLink Disabled', ratio(ink, backdrop).toFixed(2))
   await page.close()

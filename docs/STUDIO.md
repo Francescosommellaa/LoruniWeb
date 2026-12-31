@@ -10,7 +10,7 @@ Mantieni lo stesso percorso di lettura tra componenti simili. Parti dalle dimens
 
 30 dicembre 2026 · #296. Nelle altre 34 schede applica lo stesso ordine anche in Cerca. In Button mostra Larghezza completa prima degli stati. In Progress Bar le dimensioni sono Larghezze e Spessori. In Misura confronta prima le misure dell’anello e raggruppa le varianti dello spicchio prima dell’attesa. Mantieni i gesti che spiegano un blocco parziale. In Switch restano disponibili le opzioni ai lati di quella bloccata. In Modal lascia sempre attivo Annulla mentre la scelta abilita Aggiungi.
 
-Dopo la build esegui `node scripts/check-catalog-guides.mjs <percorso-playwright>`. La prova verifica struttura, ordine di lettura, ancore e corrispondenza tra ogni scheda e la ricerca. Per le 15 schede migrate in #293 verifica anche focus, pannelli, copia consentita e negata, larghezza e compilazione degli esempi in `src/`. Con `node scripts/check-studio-search.mjs <percorso-playwright>` controlla le 389 destinazioni e, per le 15 schede migrate e Icon Circle, anche ordine, titolo e percorso dei 62 esempi e delle 16 sezioni Buone pratiche.
+Dopo la build esegui `node scripts/check-catalog-guides.mjs <percorso-playwright>`. La prova verifica struttura, ordine di lettura, ancore e corrispondenza tra ogni scheda e la ricerca. Per le 15 schede migrate in #293 verifica anche focus, pannelli, copia consentita e negata, larghezza e compilazione degli esempi in `src/`. Con `node scripts/check-studio-search.mjs <percorso-playwright>` controlla le 393 destinazioni e, per le 15 schede migrate e Icon Circle, anche ordine, titolo e percorso dei 66 esempi e delle 16 sezioni Buone pratiche.
 
 1. Registra la scheda una volta in `componentGroups` di [Studio](../studio/Studio.tsx). Il catalogo fornisce nome, percorso e ordine. Scrivi una frase che spieghi quando usare il componente. Usa «Componenti» nella barra per tornare all’indice. Evita frecce di ritorno duplicate e rimandi ai Fondamenti nel corpo della scheda.
 2. Dopo il divisore, prepara almeno un esempio con identificatore stabile, titolo, eventuale frase di aiuto, demo interattiva e modulo TSX copiabile. Usa il componente ufficiale con i suoi token e gli stessi parametri nella demo e nel codice. Lascia i contatori di collaudo nello Studio.
@@ -254,7 +254,9 @@ Dopo la build esegui `node scripts/check-misura.mjs <percorso-playwright>` a 144
 
 ## Banner Immersiva
 
-Apri `#componenti/banner`. Modifica titolo, descrizione, icona, taglia e azione. Nella prima anteprima Disabled blocca soltanto l’azione. Nella seconda il blocco riguarda tutto il Banner, compresi icona e testo. Verifica Cursor nelle due anteprime e il fondo uniforme a riposo e al passaggio. Il conteggio annunciato di `onDismiss` cambia solo con la chiusura dal banner. Dopo la build esegui `node scripts/check-banner.mjs <percorso-playwright>`.
+31 dicembre 2026 · #329. In `#componenti/banner` segui il template di Button senza configuratore. In Dimensioni confronta Small, Medium e Large a parità di messaggio. Seguono Con icona, Con azione, Con collegamento, Con chiusura e Disabilitato. Ogni esempio ha un’ancora, Cursor e il proprio modulo TSX copiabile. Mantieni le destinazioni `dimensioni`, `disabled` e `guida`. La chiusura riporta il focus al comando di visibilità. Solo la croce incrementa il conteggio annunciato di `onDismiss`.
+
+In Disabilitato mostra soltanto avvisi interamente bloccati, inclusi icona, testo e comandi. Prova a parte i contenuti variabili, i campi vuoti e il blocco della sola azione con chiusura disponibile. Dopo la build esegui `node scripts/check-banner.mjs <percorso-playwright>` e i controlli del catalogo.
 
 ## Input
 

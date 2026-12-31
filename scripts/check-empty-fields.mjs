@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
+import { bannerReference } from './mount-banner.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = process.argv[3] ? null : await preview({
@@ -132,12 +133,18 @@ async function check(width, height, theme) {
     ['cursor', 'Nome del cocktail', 'Vortice'],
   ]) {
     await guide(route)
-    const input = page.getByRole('textbox', { name, exact: true })
+    const scope = route === 'banner' ? await bannerReference(page) : page
+    const input = scope.getByRole('textbox', { name, exact: true })
     await erase(input, value)
     await input.press('Tab')
     await empty(input, route + ' · ' + name, Boolean(required))
+    if (route === 'banner') assert.equal(await scope.locator('.banner-description').count(), 0)
     await input.fill(value)
     assert.equal(await input.getAttribute('aria-invalid'), null)
+    if (route === 'banner') {
+      assert.equal(await scope.locator('.banner-description').innerText(), value)
+      await scope.evaluate(el => { el.dispatchEvent(new Event('dispose')); el.remove() })
+    }
   }
 
   await guide('action-button')
