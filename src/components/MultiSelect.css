@@ -64,13 +64,15 @@
   background: linear-gradient(var(--brace-neutral) 0 0) center / calc(100% - 2 * var(--inset)) var(--dimensions-border-default) no-repeat;
   opacity: 0;
 }
-.multiselect-panel :is(.multiselect-sign, .multiselect-lock) {
+.multiselect-panel .multiselect-sign {
   flex: none;
   width: var(--dimensions-icon-s);
   height: var(--dimensions-icon-s);
   rotate: 0deg;
 }
 .multiselect-panel [aria-selected="true"] .multiselect-sign { rotate: 45deg; }
+/* Keep the label and its mask together while the highlight slides underneath. */
+.multiselect-panel [role="option"][aria-disabled] { isolation: isolate; }
 .multiselect-panel [aria-selected="true"][aria-disabled]::before {
   content: "";
   position: absolute;
@@ -137,7 +139,7 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .multiselect-panel .multiselect-sign { transition: rotate 210ms ease-in-out; }
+    .multiselect-panel [role="option"]:not([aria-disabled]) > .multiselect-sign { transition: rotate 210ms ease-in-out; }
     .multiselect-panel [role="option"]:not([aria-disabled])::before {
       transition: opacity 210ms ease-in-out, translate 210ms ease-in-out, clip-path 210ms ease-in-out,
         background-color 145ms ease-in-out;

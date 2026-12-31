@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type PointerEvent, type ReactElement, type ReactNode } from 'react'
-import { LockKeyhole, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { Shaker } from './Shaker'
 import { nearestChoice } from './select-motion'
 
@@ -143,9 +143,7 @@ export function SelectOptions({ options, selected, active, ids, choose, message,
       onClick={() => { if (!item.disabled) choose(item.value) }}>
       {item.icon && <span aria-hidden="true">{item.icon}</span>}
       <span className="select-label">{renderLabel ? renderLabel(item.label) : item.label}</span>
-      {multiple && (item.disabled
-        ? checked && <LockKeyhole className="multiselect-lock" aria-hidden="true" />
-        : <Plus className="multiselect-sign" aria-hidden="true" />)}
+      {multiple && <Plus className="multiselect-sign" aria-hidden="true" />}
     </div>
   }
 

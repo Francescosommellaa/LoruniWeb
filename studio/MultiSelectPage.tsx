@@ -22,7 +22,7 @@ export const multiSelectGuide: ComponentGuide = {
       description: 'Scegli un distillato per pagina e apri Selezionate per ritrovarli insieme. Abbinamenti mostra un elenco vuoto.',
       ...fieldExample(Pagine, pagine) },
     { id: 'validazione', title: 'Validazione',
-      description: 'Correggi la scelta dei bicchieri. In Cocktail prova a superare il limite di due voci, poi verifica e ripristina.',
+      description: 'Aggiungi un bicchiere per poter togliere Coppa. In Cocktail scegli due voci. Il + si attenua sulle voci che non puoi aggiungere. Verifica e ripristina.',
       ...fieldExample(Validazione, validazione) },
   ],
   practices: [
