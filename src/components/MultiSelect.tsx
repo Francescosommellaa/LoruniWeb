@@ -109,7 +109,8 @@ export function MultiSelect({
   const error = invalid || (checked && problem)
   const canAdd = selectAll && !onlySelected && !busy && additions.length > 0 && !exceeds
   const canClear = clearable && count > 0 && minSelected === 0 && !locked
-  function selectionHint() {
+  const bulkActions = selectAll && clearable && minSelected === 0
+  function limitHint() {
     if (busy) return ''
     if (atMax) return 'Limite raggiunto (' + maxSelected + ').'
     if (selectAll && exceeds && !onlySelected) {
@@ -122,9 +123,12 @@ export function MultiSelect({
       const removable = !atMin && available.some(item => selected.has(item.value))
       return removable ? minimum + ' Tocca una voce per rimuoverla.' : minimum
     }
-    return all && !onlySelected ? 'Tutte le voci disponibili sono selezionate.' : ''
+    return ''
   }
-  const note = selectionHint()
+  const limit = limitHint()
+  const complete = !limit && !busy && !onlySelected && all
+  const note = complete ? 'Tutte le voci disponibili sono selezionate.' : limit
+  const showSummary = complete && canClear && selectAll
 
   function toggle(next: boolean) {
     if (open === next) return
@@ -232,13 +236,16 @@ export function MultiSelect({
         <SelectOptions {...{ options: results, selected, active, ids, choose, message }} renderLabel={highlight} />
       </SelectItems>
     </div>
-    {note && <div className="floating-caption">{note}</div>}
-    {!disabled && (canAdd || canClear) && <div className="multiselect-tools">
-      {canAdd && <Button size="small" variant="secondary"
+    {note && !showSummary && <div className="floating-caption">{note}</div>}
+    {!disabled && (canAdd || canClear) && <div className="multiselect-tools multiselect-actions">
+      {showSummary && <span className="multiselect-summary">
+        {text.trim() ? 'Risultati selezionati' : 'Tutte selezionate'}
+      </span>}
+      {canAdd && <Button size="small" variant="outline"
         onClick={() => commit([...keys, ...additions.map(item => item.value)])}>
         {'Seleziona risultati (' + available.length + ')'}
       </Button>}
-      {canClear && <Button size="small" variant="ghost"
+      {canClear && <Button size="small" variant="outline"
         onClick={() => commit([])}>{'Deseleziona tutte (' + count + ')'}</Button>}
     </div>}
   </div>
@@ -270,6 +277,7 @@ export function MultiSelect({
         </div>
       </div>
       {!inline && <div ref={menu} className="select-menu floating-menu combobox-menu multiselect-menu" popover="manual" data-surface={surface}
+        data-bulk={bulkActions || undefined}
         inert={!open} aria-hidden={!open} onMouseDown={event => event.preventDefault()}
         onBeforeToggle={event => { if (event.newState === 'closed' && open) restore() }}
         onKeyDown={event => {
