@@ -15,7 +15,7 @@ type Props = { surface?: 'light' | 'dark', onDismiss?: () => void }
 
 export function Esempio({ surface = 'light', onDismiss }: Props) {
   const [title, setTitle] = useState(initialTitle)
-  const [description, setDescription] = useState('Sposta il puntatore sul banner per seguire la luce.')
+  const [description, setDescription] = useState('Prova entrambi i temi.')
   const [size, setSize] = useState('medium')
   const [kind, setKind] = useState('Button')
   const [icon, setIcon] = useState(true)

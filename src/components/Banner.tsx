@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type PointerEvent } from 'rea
 import type { LucideIcon } from 'lucide-react'
 import { ActionButton } from './ActionButton'
 import { Button, type ButtonProps, type ButtonSize } from './Button'
+import { IconCircle } from './IconCircle'
 import { Link, type LinkProps } from './Link'
 import { NavigationLink } from './NavigationLink'
 import './Banner.css'
@@ -55,7 +56,7 @@ function BannerDestination({ href, target, rel, disabled, label }: BannerAction 
 }
 
 export function Banner({
-  title, description, icon: Icon, size = 'medium', action, dismissible, visible, onDismiss,
+  title, description, icon, size = 'medium', action, dismissible, visible, onDismiss,
 }: BannerProps) {
   const name = useId()
   const root = useRef<HTMLDivElement>(null)
@@ -85,16 +86,14 @@ export function Banner({
   return (
     <div className="loruni-banner" ref={root} inert={!open} role="note" aria-labelledby={name}>
       <div className="banner-clip">
-        <div className="banner-face" data-size={size} data-surface="dark"
+        <div className="banner-face material-base" data-size={size}
           ref={watchLight} onPointerEnter={illuminate} onPointerMove={illuminate} onPointerLeave={dim} onPointerCancel={dim}>
-          <div className="banner-message">
-            {Icon && <Icon aria-hidden="true" className="banner-icon" />}
-            <div className="banner-copy">
-              <strong className="banner-title" id={name}>{title}</strong>
-              {description && <span className="banner-description">{description}</span>}
-            </div>
+          <div className="banner-copy">
+            {icon && <span className="banner-icon"><IconCircle icon={icon} size={size} /></span>}
+            <strong className="banner-title" id={name}>{title}</strong>
+            {description && <span className="banner-description">{description}</span>}
           </div>
-          {(action || dismissible) && <div className="banner-actions dark-controls">
+          {(action || dismissible) && <div className="banner-actions">
             {action && (action.href !== undefined
               ? <BannerDestination {...action} />
               : <Button size={size} variant="secondary" onClick={action.onClick} disabled={action.disabled}

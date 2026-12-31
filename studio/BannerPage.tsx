@@ -12,7 +12,7 @@ export const bannerGuide: ComponentGuide = {
   description: 'Usa Banner per dare risalto a un avviso e offrire un’azione legata al messaggio.',
   examples: [
     { id: 'dimensioni', title: 'Dimensioni e azioni',
-      description: 'Scegli Small, Medium o Large. Prova il comando, sostituiscilo con un collegamento e chiudi il banner. Puoi riaprirlo qui.',
+      description: 'Scegli Small, Medium o Large e prova un pulsante o un collegamento. Il banner segue il tema dello Studio. Con il mouse puoi spostare la luce sull’avviso.',
       demo: <Preview />,
       code: code(anteprima) },
     { id: 'disabled', title: 'Azioni disabilitate',
