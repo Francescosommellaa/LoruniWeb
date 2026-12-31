@@ -142,7 +142,7 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 ### Banner Immersiva
 
-29 dicembre 2026 · Usa il ritmo condiviso di 210 ms con `ease-in-out` per ingresso, uscita e intensità della luce. Il centro segue il puntatore sulla superficie. In uscita conserva l’ultima posizione e sfuma la luce. Testo, icona e comandi restano fermi. La chiusura esclude subito i controlli, dissolve il contenuto e libera lo spazio senza deformarlo. Una riapertura inverte il gesto in corso. In movimento ridotto rimuovi la luce e applica subito la visibilità finale, anche durante il gesto.
+31 dicembre 2026 · #325. In entrambi i temi il fondo resta fermo e uniforme, senza luce al passaggio del puntatore. Solo i comandi disponibili rispondono al gesto. Le due anteprime dello Studio usano Cursor, inclusi testo, collegamento e stato Disabled. Escludi documentazione e codice e conserva i fallback nativi. Per ingresso e uscita usa 210 ms con `ease-in-out`. La chiusura esclude subito i controlli, dissolve il contenuto e libera lo spazio senza deformarlo. Una riapertura inverte il gesto in corso. In movimento ridotto applica subito la visibilità finale, anche durante il gesto.
 
 ### Badge
 
