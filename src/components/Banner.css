@@ -1,28 +1,39 @@
+:root, [data-surface="light"] {
+  --banner-background: var(--colori-semantici-ui-surface-default);
+  --banner-detail: var(--colori-semantici-ui-text-secondary);
+  --banner-light: 12%;
+}
+[data-surface="dark"] {
+  --banner-shade: var(--colori-semantici-brand-dominant);
+  --banner-background:
+    linear-gradient(to right, color-mix(in srgb, var(--banner-shade) 85%, transparent), var(--banner-shade) 72%),
+    var(--gradient-gradients-linear-2) var(--banner-shade);
+  --banner-detail: var(--colori-semantici-brand-surface);
+  --banner-light: 24%;
+}
+
 .loruni-banner {
   display: grid;
   grid-template-rows: 1fr;
   min-inline-size: 0;
   transition: none;
 }
-.banner-clip { min-block-size: 0; overflow: clip; }
-.banner-face {
-  --banner-padding: var(--dimensions-spacing-24);
-  --banner-gap: var(--dimensions-spacing-16);
-  --banner-icon: var(--dimensions-icon-l);
+.banner-clip {
+  container: banner / inline-size;
+  min-block-size: 0;
+  overflow: clip;
+}
+.banner-face.material-base {
+  --banner-padding: var(--dimensions-spacing-20);
   --banner-title: var(--font-ui-heading-m);
   --banner-body: var(--font-ui-body-m);
-  --banner-shade: var(--colori-semantici-brand-dominant);
-  --banner-veil: color-mix(in srgb, var(--banner-shade) 80%, transparent);
-  --nebbia-surface: dark;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--banner-gap);
+  gap: var(--dimensions-spacing-16);
   padding: var(--banner-padding);
   border-radius: var(--radius-card);
-  color: var(--colori-semantici-ui-text-inverse);
-  background: linear-gradient(to right, color-mix(in srgb, var(--banner-shade) 62%, transparent), var(--banner-veil)),
-    var(--gradient-gradients-linear-2) var(--banner-shade);
+  background: var(--banner-background);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -30,30 +41,33 @@
 }
 .banner-face[data-size="small"] {
   --banner-padding: var(--dimensions-spacing-16);
-  --banner-gap: var(--dimensions-spacing-12);
-  --banner-icon: var(--dimensions-icon-m);
   --banner-title: var(--font-ui-heading-s);
   --banner-body: var(--font-ui-body-s);
 }
 .banner-face[data-size="large"] {
-  --banner-padding: var(--dimensions-spacing-32);
-  --banner-gap: var(--dimensions-spacing-20);
-  --banner-icon: var(--dimensions-icon-xl);
+  --banner-padding: var(--dimensions-spacing-24);
   --banner-title: var(--font-ui-heading-l);
   --banner-body: var(--font-ui-body-l);
 }
-.banner-message {
-  flex: 1 1 calc(var(--dimensions-spacing-96) * 3);
+.banner-copy {
+  flex: 1 1 16rem;
   min-inline-size: 0;
-  display: flex;
-  gap: var(--banner-gap);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: var(--dimensions-spacing-4);
 }
-.banner-icon { width: var(--banner-icon); height: var(--banner-icon); flex: none; }
-.banner-copy { display: grid; gap: var(--dimensions-spacing-4); min-inline-size: 0; }
-.banner-title { font: var(--banner-title); }
-.banner-description { font: var(--banner-body); }
+.banner-icon {
+  display: grid;
+  align-self: center;
+  grid-row: 1;
+  margin-inline-end: var(--dimensions-spacing-12);
+}
+@container banner (width >= 34rem) {
+  .banner-icon:has(~ .banner-description) { grid-row: 1 / span 2; }
+}
+.banner-title { grid-column: 2; align-self: center; font: var(--banner-title); }
+.banner-description { grid-column: 2; font: var(--banner-body); color: var(--banner-detail); }
 .banner-actions {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--dimensions-spacing-8);
@@ -63,27 +77,29 @@
   max-inline-size: 100%;
   font: var(--font-ui-label-m);
 }
-/* Blend into the gradient while keeping the control area on the official dark ground. */
-.banner-actions::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: 0;
-  background: var(--banner-shade);
-  box-shadow: 0 0 0 calc(var(--banner-gap) * 3) var(--banner-shade);
-  filter: blur(var(--banner-gap));
+/* The surrounding material can have a different theme from the page. */
+.banner-actions .action-close:where(:enabled) { color: var(--material-ink); }
+@container banner (width < 34rem) {
+  .banner-face.material-base { padding: var(--dimensions-spacing-16); }
+  .banner-description { grid-column: 1 / -1; }
+  .banner-copy { flex-basis: 0; row-gap: var(--dimensions-spacing-8); }
+  .banner-actions:has(> .action-close:only-child) { align-self: flex-start; }
+  .banner-actions:has(> :not(.action-close)) {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  .banner-actions > button:not(.action-close) { flex: 1 1 auto; }
 }
 .banner-face::before {
   content: "";
   position: absolute;
-  z-index: -2;
+  z-index: -1;
   inset: 0;
   pointer-events: none;
   opacity: 0;
   transition: none;
   background: radial-gradient(circle calc(var(--dimensions-spacing-96) * 2) at var(--banner-x) var(--banner-y),
-    color-mix(in srgb, var(--colori-base-vermilion-500), transparent), transparent);
+    color-mix(in srgb, var(--colori-base-vermilion-500) var(--banner-light), transparent), transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .loruni-banner {
@@ -99,5 +115,5 @@
   }
 }
 @media (forced-colors: active) {
-  .banner-face { border: var(--dimensions-border-default) solid CanvasText; }
+  .banner-face.material-base { background: Canvas; border-color: CanvasText; }
 }
