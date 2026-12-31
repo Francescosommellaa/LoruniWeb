@@ -12,6 +12,9 @@
 .multiselect-menu {
   overflow: hidden;
 }
+/* Size for both actions even when only one is available. The popover
+   positioner still bounds this by the field and the visual viewport. */
+.multiselect-menu[data-bulk] { width: calc(8 * var(--dimensions-control-height-default)); }
 .multiselect-panel {
   display: flex;
   max-height: calc(min(var(--available, 100dvh), var(--menu-limit)) - 2 * var(--gap));
@@ -20,6 +23,18 @@
 }
 .multiselect-panel > .floating-caption { contain: inline-size; text-wrap: pretty; }
 .multiselect-menu .brace-window { position: relative; overscroll-behavior: contain; }
+.multiselect-panel [role="option"] + [role="option"] {
+  --separation: var(--dimensions-spacing-4);
+  position: relative;
+  margin-block-start: var(--separation);
+}
+/* Keep the pointer over an option as it crosses the visual gap, so
+   the moving highlight can continue from its current position. */
+.multiselect-panel [role="option"] + [role="option"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--separation)) 0 100%;
+}
 .multiselect-tools {
   display: flex;
   flex-wrap: wrap;
@@ -28,3 +43,17 @@
   flex: none;
 }
 .multiselect-tools button { flex: auto; }
+.multiselect-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-block-start: var(--dimensions-border-default) solid var(--brace-neutral);
+  padding-block-start: var(--gap);
+}
+.multiselect-actions button[data-size] { padding-inline: var(--gap); }
+.multiselect-summary {
+  align-self: center;
+  padding-inline-start: var(--inset);
+  font: var(--font-ui-label-s);
+  color: var(--menu-secondary);
+}
