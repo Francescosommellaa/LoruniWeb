@@ -1,3 +1,4 @@
+import { Cursor } from '../src/components/cursor/Cursor'
 import type { ComponentGuide } from './component-guide'
 import { StudioSurface } from './theme'
 import { Preview } from './banner/Preview'
@@ -13,16 +14,16 @@ export const bannerGuide: ComponentGuide = {
   examples: [
     { id: 'dimensioni', title: 'Dimensioni e azioni',
       description: 'Scegli Small, Medium o Large e prova un pulsante o un collegamento. Il banner segue il tema dello Studio. Con il mouse puoi spostare la luce sull’avviso.',
-      demo: <Preview />,
+      demo: <Cursor enabled><Preview /></Cursor>,
       code: code(anteprima) },
     { id: 'disabled', title: 'Azioni disabilitate',
       description: 'L’avviso resta leggibile. Il pulsante e il collegamento sono bloccati.',
       demo: <StudioSurface.Consumer>{surface => (
-        <div className="disabled-comparison">
+        <Cursor enabled className="disabled-comparison">
           <div className="disabled-pair" data-surface={surface}>
             <div data-example="disabled"><Disabilitato /></div>
           </div>
-        </div>
+        </Cursor>
       )}</StudioSurface.Consumer>,
       code: code(disabilitato) },
   ],
