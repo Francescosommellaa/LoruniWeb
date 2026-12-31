@@ -8,6 +8,8 @@ import { DestructiveConfirmationInput } from './DestructiveConfirmationInput'
 import '../styles/materials.css'
 import './DestructiveActionModal.css'
 
+const missingPhrase = 'Scrivi il testo indicato.'
+
 export type DestructiveActionModalProps = {
   open: boolean
   /** Verb and object, also used on the confirm button. */
@@ -73,7 +75,8 @@ export function DestructiveActionModal({
               <p id={id + '-description'}>{description}</p>
             </div>
             <DestructiveConfirmationInput ref={field} surface={surface} verificationPhrase={verificationPhrase}
-              value={entry?.value ?? ''} readOnly={loading} error={error}
+              value={entry?.value ?? ''} readOnly={loading} reserveError={missingPhrase}
+              error={entry?.value === '' ? missingPhrase : error}
               onChange={event => setEntry({ title, phrase: verificationPhrase, value: event.currentTarget.value })} />
             <div className="destructive-actions">
               <Button variant="secondary" disabled={loading} onClick={dismiss}>{cancelLabel}</Button>
