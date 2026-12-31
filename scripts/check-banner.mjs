@@ -52,23 +52,59 @@ async function check(width, height, theme) {
   await settle()
   await checkFit()
   assert.equal(await page.locator('.loruni-banner :is(a,button) :is(a,button)').count(), 0)
+  const flat = async panel => {
+    const layers = await panel.evaluate(el => [null, '::before', '::after'].map(pseudo => {
+      const style = getComputedStyle(el, pseudo)
+      return [style.backgroundImage, pseudo ? style.content : null]
+    }))
+    assert.deepEqual(layers, [['none', null], ['none', 'none'], ['none', 'none']])
+  }
+  const blocked = page.locator('.disabled-pair .banner-face')
   const checkTheme = async expected => {
     const dark = expected === 'dark'
     const paper = [250, 250, 250]
     const ink = [29, 29, 33]
-    const panels = await page.locator('.banner-face').all()
-    assert.equal(panels.length, 3)
-    for (const panel of panels) {
-      assert.deepEqual(await paint(panel), dark ? { fill: ink, ink: paper } : { fill: paper, ink }, expected)
-      const image = await panel.evaluate(el => getComputedStyle(el).backgroundImage)
-      if (dark) assert.ok(image.includes('linear-gradient'))
-      else assert.equal(image, 'none')
+    const on = dark ? { fill: ink, ink: paper } : { fill: paper, ink }
+    const off = dark ? { fill: [37, 37, 41], ink: [69, 69, 72] }
+      : { fill: [246, 246, 246], ink: [189, 189, 190] }
+    assert.equal(await page.locator('.banner-face').count(), 3)
+    assert.deepEqual(await paint(face), on)
+    await flat(face)
+    assert.equal(await blocked.count(), 2)
+    for (const panel of await blocked.all()) {
+      await flat(panel)
+      assert.deepEqual(await paint(panel), off)
+      assert.equal(await panel.locator('button:enabled, a[href]').count(), 0)
+      for (const part of await panel.locator('.banner-title, .banner-description, .banner-icon svg, button, a').all()) {
+        assert.deepEqual((await paint(part)).ink, off.ink)
+      }
+      const control = panel.locator('button,a')
+      assert.ok(await control.isDisabled())
+      assert.deepEqual(await paint(control), off)
     }
+    assert.ok(ratio(on.ink, off.ink) >= 3)
+    assert.ok(ratio(on.ink, on.fill) >= 4.5)
     const disabled = page.locator('.banner-actions a[aria-disabled=true]')
     assertDisabledAction(await paint(disabled), 'ghost', expected)
   }
   await checkTheme(theme)
   assert.ok(await action.isVisible() && await close.isVisible())
+  assert.equal(await action.getAttribute('data-variant'), 'outline')
+  const active = await paint(action)
+  assert.ok(ratio(active.ink, active.fill) >= 4.5)
+  const inactive = await paint(blocked.locator('button'))
+  assert.ok(ratio(active.ink, inactive.ink) >= 3)
+  const checkCursor = async (target, gesture) => {
+    await target.hover()
+    await page.waitForTimeout(210)
+    const pointer = await target.evaluate(el => {
+      const hit = [...document.querySelectorAll(':hover')].at(-1)
+      return el.contains(hit) ? getComputedStyle(hit).cursor : ''
+    })
+    assert.ok(pointer.includes('/cursor-' + gesture + '-') && pointer.includes('12 12,'), pointer)
+  }
+  assert.equal(await page.locator('.banner-guide [data-cursor]').count(), touch ? 0 : 2)
+  assert.equal(await page.locator('.banner-guide [data-cursor] .loruni-collapse').count(), 0)
   const icon = () => face.locator('.banner-icon').evaluate(el => el.outerHTML)
   const first = await icon()
   await activate(face.locator('.banner-title'))
@@ -77,39 +113,49 @@ async function check(width, height, theme) {
   if (touch) {
     for (const button of [action, close]) assert.ok((await button.boundingBox()).height >= 48)
     await action.tap()
-    assert.equal(await face.evaluate(el => getComputedStyle(el, '::before').opacity), '0')
+    await flat(face)
   } else {
     await page.mouse.move(0, 0)
     await settle()
     const boxes = () => face.evaluate(el => [el, ...el.querySelectorAll('.banner-icon, .banner-title, .banner-description, button')]
       .map(node => node.getBoundingClientRect().toJSON()))
     const rest = await boxes()
-    const light = () => face.evaluate(el => {
-      const css = getComputedStyle(el, '::before')
-      return [Number(css.opacity), css.backgroundImage, css.transitionTimingFunction]
-    })
-    assert.equal((await light())[0], 0)
-    await face.hover({ position: { x: 25, y: 25 } })
-    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.banner-preview .banner-face'), '::before').opacity) > 0)
-    assert.deepEqual(await boxes(), rest)
-    await settle()
-    const lit = await light()
-    assert.equal(lit[2], 'ease-in-out')
-    await face.hover({ position: { x: 180, y: 55 } })
-    assert.notEqual((await light())[1], lit[1])
-    assert.deepEqual(await boxes(), rest)
+    const normal = await face.screenshot()
+    const stable = async () => {
+      await flat(face)
+      assert.deepEqual(await boxes(), rest)
+      assert.ok(normal.equals(await face.screenshot()), 'Il passaggio altera il banner')
+    }
+    for (const position of [{ x: 25, y: 25 }, { x: 180, y: 55 }]) {
+      await face.hover({ position })
+      await stable()
+      await settle()
+      await stable()
+    }
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    assert.equal((await light())[0], 0)
+    await stable()
+    assert.equal(await page.locator('.banner-guide [data-cursor]').count(), 0)
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await settle()
-    assert.equal((await light())[0], 0, 'Nessun replay al ripristino')
+    await stable()
     await face.hover({ position: { x: 200, y: 50 } })
     await settle()
-    assert.equal((await light())[0], lit[0])
+    await stable()
     await page.mouse.move(0, 0)
     await settle()
-    assert.equal((await light())[0], 0)
-    assert.deepEqual(await boxes(), rest)
+    await stable()
+    await checkCursor(face.locator('.banner-title'), 'rest')
+    await checkCursor(action, 'hover')
+    await checkCursor(close, 'hover')
+    for (const panel of await blocked.all()) {
+      await panel.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      const before = await panel.screenshot()
+      await checkCursor(panel.locator('button,a'), 'disabled')
+      await page.mouse.down()
+      await flat(panel)
+      assert.ok(before.equals(await panel.screenshot()), 'Risposta del banner disabilitato')
+      await page.mouse.up()
+    }
     await close.focus()
     await page.keyboard.press('Shift+Tab')
     assert.ok(await action.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
@@ -201,13 +247,21 @@ async function check(width, height, theme) {
     return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
   }, png.toString('base64'))
   if (theme === 'light') assert.deepEqual(backdrop, [250, 250, 250])
-  else assert.ok(Math.max(...backdrop) < 100)
+  else assert.deepEqual(backdrop, [29, 29, 33])
   assertDisabledAction({ ink, fill: backdrop }, 'ghost', theme)
   assert.ok(ratio(available.ink, backdrop) >= 4.5, JSON.stringify({ available, backdrop }))
   assert.ok(ratio(ink, available.ink) >= 3)
   await choose('Azione', 'Button')
   assert.ok(await action.isDisabled())
-  assertDisabledAction(await paint(action), 'secondary', theme)
+  assert.equal(await action.getAttribute('data-variant'), 'outline')
+  const partial = await paint(action)
+  assertDisabledAction(partial, 'outline', theme)
+  assert.deepEqual(partial.fill, active.fill)
+  assert.ok(ratio(partial.ink, active.ink) >= 3)
+  assert.ok(await action.evaluate(el => {
+    const style = getComputedStyle(el)
+    return style.borderTopColor === style.color && style.backgroundColor === 'rgba(0, 0, 0, 0)'
+  }))
   await choose('Azione', 'NavigationLink')
   await activate(page.getByText('Disabled', { exact: true }).first())
   assert.equal(await link.getAttribute('href'), '#programma')

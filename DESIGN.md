@@ -149,9 +149,11 @@ L’etichetta iniziale «Errore» può indicare la sezione o essere omessa quand
 
 ## Banner · Immersiva
 
-31 dicembre 2026 · #316. Su richiesta del titolare Banner segue la superficie locale, anche negli esempi disabilitati. In chiaro usa il bianco dello Studio (Surface Default, #FAFAFA) e Text Primary. In scuro mantieni Linear 2 attenuato con Brand Dominant e testo inverso. Usa un bordo sottile, Radius Card e la luce al passaggio in entrambi i temi. Il cambio di tema conserva contenuto, visibilità e stato dei comandi.
+31 dicembre 2026 · #325 aggiorna #316. Su richiesta del titolare usa fondi pieni in entrambi i temi. In chiaro usa Surface Default (#FAFAFA) e Text Primary, in scuro Brand Dominant (#1D1D21) e testo inverso. Bordo sottile e Radius Card. Il fondo rimane uniforme al passaggio del puntatore. Il cambio di tema conserva contenuto, visibilità e stato dei comandi.
 
-Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Icon Circle neutro per distinguere il simbolo dal testo. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta l’azione su una riga propria quando manca spazio.
+Con `disabled` sul Banner blocca anche la chiusura. L’intera nota segue Input disabilitato. Usa #F6F6F6 con #BDBDBE sul chiaro e #252529 con #454548 sullo scuro. Applica la tinta del testo anche a icona, comandi e collegamenti. Verifica almeno 3 a 1 rispetto al testo attivo corrispondente e GrayText in colori forzati. Nella demo dedicata mostra questo blocco completo. Con il solo `action.disabled` applica le regole del comando, lasciando leggibili i contenuti e disponibile la chiusura.
+
+Il Banner è una nota con titolo obbligatorio. Descrizione, icona decorativa, azione e chiusura sono facoltative. Usa Icon Circle neutro per distinguere il simbolo dal testo. Per il comando usa Button Outline in entrambi i temi, anche in Disabled. Small, Medium (predefinita) e Large seguono le taglie di Button. Lascia andare a capo il contenuto e porta l’azione su una riga propria quando manca spazio.
 
 Solo i comandi ricevono il gesto. Usa Button per un’azione, NavigationLink per un percorso interno e Link per una destinazione esterna, anche in Disabled. La chiusura è un ActionButton indipendente con `action="close"`. Senza `visible` il Banner gestisce la propria chiusura. Con `visible` il chiamante aggiorna la visibilità e gestisce il ritorno del focus. Solo il comando di chiusura invoca `onDismiss`. Nessun timer.
 

@@ -254,7 +254,7 @@ Dopo la build esegui `node scripts/check-misura.mjs <percorso-playwright>` a 144
 
 ## Banner Immersiva
 
-Apri `#componenti/banner`. Modifica titolo, descrizione, icona, taglia e azione. Prova il comando e il collegamento di esempio al programma anche in Disabled. Il conteggio annunciato di `onDismiss` cambia solo con la chiusura dal banner. Dopo la build esegui `node scripts/check-banner.mjs <percorso-playwright>`.
+Apri `#componenti/banner`. Modifica titolo, descrizione, icona, taglia e azione. Nella prima anteprima Disabled blocca soltanto l’azione. Nella seconda il blocco riguarda tutto il Banner, compresi icona e testo. Verifica Cursor nelle due anteprime e il fondo uniforme a riposo e al passaggio. Il conteggio annunciato di `onDismiss` cambia solo con la chiusura dal banner. Dopo la build esegui `node scripts/check-banner.mjs <percorso-playwright>`.
 
 ## Input
 
