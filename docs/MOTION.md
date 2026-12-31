@@ -46,6 +46,8 @@ Indicazioni del titolare del 26 dicembre 2026 per LoruniWeb. Durante la progetta
 
 ### Select Sospesa
 
+31 dicembre 2026 · #319 aggiorna #305 e #308 nella sola MultiSelect, anche nei Filtri. Conferma subito e mantieni l’ordine delle righe. In 210 ms con `ease-in-out` fai scorrere brevemente il fondo leggero e uniscilo alle scelte adiacenti. Il + ruota di 45° intorno al centro e diventa ×. Alla rimozione separa le superfici e ripristina gli angoli esposti. Inverti dal punto visibile. Il passaggio scurisce leggermente la scelta e non cambia lo stato. Conserva il movimento del fondo di esplorazione sulle altre voci. Con movimento ridotto o colori forzati applica subito il risultato senza replay.
+
 31 dicembre 2026 · #308. Al primo passaggio o spostamento da tastiera, fai partire il fondo tenue dalla scelta visibile più vicina e portalo sulla voce esplorata in 400 ms. Conserva il fondo invertito della scelta. Se manca una scelta visibile, fai comparire il fondo tenue direttamente sulla voce in 145 ms. Con movimento ridotto o colori forzati posizionalo subito.
 
 31 dicembre 2026 · #321. In tutte le liste della famiglia Select, quando il mouse lascia le voci disponibili, fai tornare il fondo tenue sotto la scelta visibile più vicina in 400 ms. Se manca una scelta visibile, dissolvilo in 145 ms. Nascondilo alla fine del movimento. Se il puntatore rientra o cambia direzione prima dell’arrivo, riparti dalla posizione e dall’opacità raggiunte. Intestazioni e voci disabilitate restano prive di hover anche quando il fondo le attraversa. Mantieni fermi il contenuto e la scelta confermata. La chiusura del menu interrompe l’esplorazione. Con movimento ridotto o colori forzati togli subito il fondo tenue e non ripetere il gesto al ripristino.

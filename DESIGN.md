@@ -492,7 +492,7 @@ La pagina controlla valore, errore ed esecuzione. Scegli un nome univoco non vuo
 
 28 dicembre 2026 · Il titolare ha scelto **Sospesa**. Usa Select per scelte singole e circoscritte, come ruolo e aliquota IVA. Il controllo non è editabile. Una lettera sposta il focus per iniziale senza filtrare l’elenco. Usa Field e Superficie con le quattro altezze geometriche. Condividi con Studio/Sito web la superficie flottante, l’ombra High, il passaggio, il fondo della scelta, i raggi concentrici e il movimento reversibile. Riserva i link alla navigazione. Nessun campo di ricerca, testo libero o selezione multipla.
 
-30 dicembre 2026 · #305 precisa #299. In Select, NestedSelect, Filtri, Combobox, MultiSelect e Studio/Sito web la scelta confermata ha il fondo a contrasto invertito del menu verticale di NavigationLink. Usa il colore del testo del menu per il fondo e il colore della superficie per testo e icone. Niente spunta o arancione. Mantieni `aria-selected` sulle opzioni e `aria-current` sulla destinazione corrente. Ogni scelta multipla mantiene il fondo fino alla rimozione. Distingui le scelte bloccate e conserva le regole proprie dei picker.
+30 dicembre 2026 · #305 precisa #299. In Select, Combobox, Studio/Sito web e nei livelli a scelta singola di NestedSelect e Filtri la scelta confermata ha il fondo a contrasto invertito del menu verticale di NavigationLink. Usa il colore del testo del menu per il fondo e il colore della superficie per testo e icone. Niente spunta o arancione. Mantieni `aria-selected` sulle opzioni e `aria-current` sulla destinazione corrente. Per più scelte segui [MultiSelect](#multiselect) dal 31 dicembre 2026 (#319). Conserva le regole proprie dei picker.
 
 Il fondo della scelta resta al passaggio, all’uscita del puntatore, con le frecce e alla riapertura. Solo la conferma cambia il valore. Il fondo tenue segue il mouse o le frecce dietro le altre voci. Il contorno segue subito il focus da tastiera anche sulla scelta confermata. Apertura, errore e valore possono coesistere. Nessuna variazione di ingombro durante il gesto. Il menu si adatta allo spazio e scorre al proprio interno. La demo rimane locale allo Studio.
 
@@ -538,6 +538,10 @@ Filtri usa lo stesso componente. Per un criterio già aperto alla modifica passa
 Prova [Assistita nello Studio](docs/STUDIO.md#combobox). Testo libero, selezione multipla, azioni e destinazioni restano fuori dal componente.
 
 ## MultiSelect
+
+31 dicembre 2026 · #319 sostituisce il fondo invertito di #305 per la sola scelta multipla, inclusi Filtri e NestedSelect. Il titolare ha scelto di conservare l’ordine originale e unire solo le scelte adiacenti con un fondo leggero. Le righe mantengono l’area di 48 px, un divisore sottile e gli angoli esterni arrotondati. La voce disponibile mostra +, la scelta rimovibile ×. Il simbolo appartiene alla riga. Una scelta bloccata resta sul fondo del menu con lucchetto e tinta Disabled. Nessun segno di aggiunta su una voce bloccata. Conserva il contorno di sistema sulle scelte in colori forzati.
+
+A campo chiuso mostra i primi nomi confermati in ordine di selezione e abbrevia le liste lunghe. Esprimi il totale in scelte anche durante la ricerca. Lascia libero il testo digitabile e mantieni le sole chiavi nel modulo. Separa i comandi collettivi dalla lista e lascia i conteggi nei nomi accessibili dei comandi.
 
 28 dicembre 2026 · Il titolare ha approvato **Assistita** per più scelte. Campo Superficie, Field, completamento e opzioni di Combobox, geometria e movimento di Select Sospesa. Un contatore resta a destra della ricerca senza aumentare l’altezza. Niente chip. Solo la lista scorre con Brace. Filtri e azioni sono pulsanti esterni alla listbox multiselezione.
 
