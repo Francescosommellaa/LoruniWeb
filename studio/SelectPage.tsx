@@ -24,7 +24,7 @@ export const selectGuide: ComponentGuide = {
       description: 'La lingua resta visibile. Il menu non si apre e Tab salta il campo.',
       ...fieldExample(Disabilitato, disabilitato, 'disabled') },
     { id: 'caricamento', title: 'Caricamento ed elenco vuoto',
-      description: 'Apri Sede durante l’attesa, poi mostra le opzioni. In Reparto puoi leggere perché l’elenco è vuoto.',
+      description: 'Il campo Sede resta disabilitato durante il caricamento. Mostra le opzioni e scegli una sede. Apri Reparto per leggere perché l’elenco è vuoto.',
       ...fieldExample(Stati, stati) },
     { id: 'validazione', title: 'Validazione',
       description: 'Cambia turno per correggere l’errore. Premi Verifica senza scegliere un ruolo, poi selezionane uno. Con le frecce salti Responsabile. Ripristina cancella la scelta.',

@@ -321,7 +321,9 @@ async function check(width, height) {
       const area = fieldGuide(page, surface)
       const off = area.locator('.loruni-slider:has(input:disabled)').first()
       const on = area.locator('.loruni-slider:has(input:enabled)').first()
-      const { fill: rail, disk: fill, label: text, minimum: limit } = tracks[surface]
+      const theme = surface === 'scuro' ? 'dark' : 'light'
+      const { fill: rail, ink: fill } = palette[theme]
+      const text = disabledInk(theme)
       const sample = async () => ({
         rail: (await paint(off.locator('.slider-track'))).fill,
         fill: (await paint(off.locator('.slider-fill'))).fill,
@@ -331,10 +333,11 @@ async function check(width, height) {
       })
       const state = await sample()
       assert.deepEqual(state, { rail, fill, disks: route === 'slider' ? [rail] : [rail, rail], label: text, value: text })
-      const background = ratio(rail, (await paint(on.locator('.slider-track'))).fill)
-      assert.ok(background >= limit && ratio(rail, fill) >= 4.5)
+      const paper = theme === 'dark' ? [29, 29, 33] : [250, 250, 250]
+      const active = (await paint(on.locator('.slider-track'))).fill
+      assert.ok(ratio(rail, paper) < ratio(active, paper), route + ' · traccia attenuata')
       await checkDisabledText(off.locator('.field-label'), on.locator('.field-label'), surface)
-      console.log(width, route, surface, 'fondo', background.toFixed(2), 'cursore', ratio(rail, fill).toFixed(2))
+      console.log(width, route, surface, 'come Input', rail.join('/'), fill.join('/'), 'cursore', ratio(rail, fill).toFixed(2))
       await off.locator('.slider-track').scrollIntoViewIfNeeded()
       const box = await off.locator('.slider-track').boundingBox()
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)

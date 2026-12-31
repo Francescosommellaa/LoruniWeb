@@ -60,6 +60,8 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 
 31 dicembre 2026 · #310. Per File Upload interamente disabilitato usa la stessa palette e le stesse verifiche di Input definite in #297. Includi il testo del comando, le istruzioni, il contatore e le icone di Superficie, Deposito e Raccolta. Mantieni il bordo tratteggiato di Deposito con la tinta del testo disabilitato. Il limite di file e il controllo della firma sono stati distinti. Se è bloccata solo la scelta, mantieni leggibili i dati dei file e disponibili le azioni consentite.
 
+31 dicembre 2026 · #311. Per [Slider e RangeSlider](#rangeslider-superficie) disabilitati usa il fondo di Input per traccia e cursori e la tinta di Link Disabled per il riempimento. Vale anche per Slider in Video. Le tinte esatte sostituiscono le soglie di contrasto tra tracce e tra riempimento e cursori solo per questi stati. Restano valide le verifiche di testi, valori esterni e Switch.
+
 30 dicembre 2026 · #297. Il titolare estende la palette di Input e Number Input ai campi interamente disabilitati di Select, Textarea, Combobox, MultiSelect, Date Picker e Time Picker. La regola comune sostituisce la limitazione di #273. Confronta ciascun campo direttamente con Input, compresi valore, segnaposto, icone, frecce e contatori. Usa `--disabled-label` (#BDBDBE su chiaro, #454548 su scuro, GrayText in colori forzati) e gli stessi fondi (#F6F6F6 su chiaro e #252529 su scuro). Controlla tinte esatte, fondo meno marcato rispetto alla pagina e distinzione di almeno 3 a 1 dal valore attivo al posto delle soglie di 4,5 e 1,25 a 1 per lo stato interamente disabilitato. Mantieni almeno 4,5 a 1 sul valore attivo. Conserva le regole delle singole opzioni di menu, dei comandi bloccati separatamente, del caricamento e della sola lettura.
 
 30 dicembre 2026 · #290. Il titolare estende a Number Input interamente disabilitato la palette di Input. Valore, segnaposto, unità, divisori e comandi di entrambe le modalità usano `--disabled-label`, compreso GrayText nei colori forzati. Per il campo e i due pulsanti esterni del Contatore usa gli stessi fondi attenuati di Input. I comandi interni restano trasparenti. Per il campo interamente disabilitato le tinte esatte, il fondo meno marcato rispetto alla pagina e la distinzione di almeno 3 a 1 dal valore attivo sostituiscono le soglie di 4,5 e 1,25 a 1.
@@ -83,7 +85,7 @@ Per uno stile completo usa ad esempio `className="type-ui-label-m"` (Arimo) o `c
 - Azioni trasparenti · Usa [Link Disabled](#link) su testo, icone, eventuale linea e bordo Outline. Mantieni almeno 3 a 1 fra testo disponibile e disabilitato. Verifica la trasparenza e l’assenza del bordo su Ghost.
 - Azioni piene · Primary usa Vermilion 100 sul fondo e una miscela sRGB di Earth 200 al 40% e Neutral 400 al 60% per testo e icone. Secondary usa Neutral 400 sul fondo e Neutral 500 al 75% con Neutral 600 al 25% per testo e icone. Mantieni almeno 1,25 a 1 tra i riempimenti disponibili e attenuati.
 
-Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Per i contenuti interni dei campi e i segni, salvo i campi e gli stati esplicitamente elencati sopra, mantieni almeno 4,5 a 1 sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch e slider valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
+Dopo la build esegui `node scripts/check-disabled-colors.mjs <percorso-playwright>` e `node scripts/check-disabled-pointer.mjs <percorso-playwright>`. Per i contenuti interni dei campi e i segni, salvo i campi e gli stati esplicitamente elencati sopra, mantieni almeno 4,5 a 1 sul fondo effettivo, 1,25 a 1 tra riempimenti disponibili e attenuati. Per le opzioni mantieni almeno 3,5 a 1 sul fondo e 4 a 1 rispetto alla voce disponibile. Per Switch valgono anche le soglie specifiche. Confronta visivamente i componenti e segnala al titolare le ambiguità prima di introdurre eccezioni.
 
 ## Materiali
 
@@ -181,7 +183,9 @@ La forma del simbolo dà significato a Icon Circle. In Feedback una faccina ross
 
 29 dicembre 2026 · [Shaker](src/components/Shaker.tsx) indica una breve attesa di durata incerta dopo un’azione. Usa le icone S, M, L e XL con `size` pari a `small`, `medium` (predefinita), `large` e `xl`. Riserva XL alla visualizzazione autonoma. Lo shaker Parisienne eredita il colore del testo. Usa `label` per descrivere l’operazione, oppure `decorative` se un messaggio di stato la annuncia già. In Button e Action Button usa `loading`, che mantiene le tre misure dei controlli, il nome, il focus e il blocco degli invii.
 
-29 dicembre 2026 · Nei campi Select, Combobox e MultiSelect lo shaker occupa il posto dell’icona iniziale durante il caricamento delle opzioni. Mantieni selezione, conteggio, apertura e messaggio di stato. In Selezionate la ricerca è locale. In File Upload mostra lo shaker durante la lettura della firma e, con `showProgress`, nel trasferimento simulato. Verifica richiede un comando, quindi lo shaker si ferma prima. Skeleton riserva lo spazio dei contenuti, Misura rappresenta un valore e il cursore Loading conserva la clessidra.
+31 dicembre 2026 · #308. Con `loading` esplicito in Select, Combobox e MultiSelect disabilita campo e freccia, chiudi il menu e impedisci la cancellazione. Mostra lo shaker al posto dell’icona iniziale. Mantieni dimensioni, selezione, conteggio, `aria-busy` e messaggio di stato accessibile. Riabilita il comando a caricamento finito se disponibile. Durante una ricerca remota avviata digitando in Combobox lascia correggere il testo e scarta le risposte superate.
+
+29 dicembre 2026 · In File Upload mostra lo shaker durante la lettura della firma e, con `showProgress`, nel trasferimento simulato. Verifica richiede un comando, quindi lo shaker si ferma prima. Skeleton riserva lo spazio dei contenuti, Misura rappresenta un valore e il cursore Loading conserva la clessidra.
 
 ## Empty State
 
@@ -500,11 +504,13 @@ Il fondo della scelta resta al passaggio, all’uscita del puntatore, con le fre
 | `loading`, `emptyMessage` | Annuncia il caricamento ed esclude le scelte finché dura. Con elenco vuoto mostra il messaggio senza voci fittizie. |
 | `ref`, `autoFocus`, `onFocus`, `onBlur` | Riguardano il controllo visibile. Il focus resta sul pulsante con ruolo combobox di sola selezione. La listbox usa aria-activedescendant sul controllo e aria-selected sulle opzioni. |
 
-Default mostra la superficie neutra. Hover e Active cambiano il bordo, Focus conserva Impulso Soft, Open ruota il chevron. Filled e Invalid restano leggibili anche a menu aperto. Disabled blocca scelta e cancellazione. Loading ed Empty mantengono consultabile il messaggio. Nella lista Default e Selected hanno fondo neutro. Hover e Active variano il fondo anche in Selected + Hover e Selected + Active. Il focus da tastiera contorna la voce esplorata. Le voci Disabled non ricevono il focus.
+Default mostra la superficie neutra. Hover e Active cambiano il bordo, Focus conserva Impulso Soft, Open ruota il chevron. Filled e Invalid restano leggibili anche a menu aperto. Disabled e Loading esplicito bloccano apertura, scelta e cancellazione. Empty mantiene consultabile il messaggio. Nella lista la scelta conserva il fondo invertito durante l’esplorazione. Il focus da tastiera contorna la voce esplorata. Le voci Disabled non ricevono il focus.
 
 Invio e Spazio aprono o confermano. Frecce, Home, Fine e iniziale spostano il riferimento attivo senza cambiare valore. Tab prosegue, Esc e il clic esterno chiudono. La scelta confermata chiude il menu. Per le prove vedi [Studio](docs/STUDIO.md#select).
 
 ### Scelta a due livelli
+
+31 dicembre 2026 · #308. Il comando predefinito di `NestedSelect` termina con il chevron verso il basso, che ruota in apertura. Conserva l’icona iniziale quando è indicata esplicitamente, come per «Aggiungi filtro». Al cambio di livello mantieni lo scorrimento verticale quando serve ed evita la comparsa di una barra orizzontale anche durante il movimento.
 
 30 dicembre 2026 · #299. Per scegliere prima un gruppo e poi uno o più valori, importa anche `NestedSelect` da `src/components/Select`. Passa `label` per il comando e `groups` per le voci. Ogni gruppo ha `key`, `label`, `options`, `value` e `onValueChange`. Usa chiavi univoche e valori non vuoti. La scelta singola restituisce una stringa e chiude subito. Con `multiple: true` passa un array di chiavi e aggiorna le scelte a ogni gesto. Il pannello resta aperto. La ricerca rimane locale a ciascun livello. Indietro o Esc dal secondo livello tornano al primo. Esc dal primo restituisce il focus al comando.
 
@@ -667,7 +673,7 @@ Usa `value` con `onValueChange` oppure `defaultValue`. `onValueCommit` conferma 
 
 `value`, `defaultValue`, `onValueChange` e `onValueCommit` usano una coppia di numeri. Il modulo contiene due valori con lo stesso `name`, leggibili con `FormData.getAll`. Ogni estremo ha nome accessibile, limiti aggiornati, descrizione e valore formattato. Il primo usa `id`, il secondo aggiunge `-max`.
 
-Per **entrambi gli slider** in Disabled conserva la palette condivisa del 28 dicembre (neutri 400 e 800 sul chiaro, coppia inversa sullo scuro). La traccia e il cursore usano il neutro del fondo bloccato, il riempimento quello del segno. Mantieni il contrasto tra riempimento e cursore, applica a etichetta e valore esterno la [regola generale Disabled](#disabled). Niente ombre o risposta alla pressione. Confronta nelle prove isolate a parità di posizione su entrambi i fondi.
+31 dicembre 2026 · #311. Il titolare approva la variante A per **entrambi gli slider** disabilitati. Traccia e cursori riprendono il fondo di Input disabilitato (#F6F6F6 su chiaro, #252529 su scuro). Per il tratto selezionato, l’etichetta, la scala e il valore esterno usa `--disabled-label` (#BDBDBE su chiaro, #454548 su scuro). In colori forzati usa Canvas per traccia e cursori, GrayText per il profilo completo della traccia, il riempimento e i testi. Conserva geometria e posizione senza ombre o risposta al gesto. Confronta le tinte esatte nei due temi secondo la [regola Disabled](#disabled).
 
 ## File Upload
 
