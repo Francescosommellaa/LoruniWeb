@@ -24,7 +24,8 @@ async function open(width) {
   return page
 }
 
-const fallback = { hover: 'pointer', press: 'pointer', disabled: 'not-allowed', loading: 'progress' }
+const fallback = { hover: 'pointer', press: 'pointer', disabled: 'not-allowed', loading: 'progress',
+  expand: 'pointer', collapse: 'pointer' }
 
 async function settled(button, name) {
   await button.page().waitForTimeout(200)
@@ -49,11 +50,23 @@ try {
   assert.equal(await frames.count(), 8)
   const codeButtons = frames.locator(':scope > .loruni-collapse:last-child button')
   assert.equal(await codeButtons.count(), 16)
-  assert.ok(await codeButtons.evaluateAll(buttons => buttons.every(b => !b.closest('[data-cursor]'))))
+  assert.ok(await codeButtons.evaluateAll(buttons => buttons.every(b => b.closest('[data-cursor]') &&
+    getComputedStyle(b).cursor.includes('/cursor-' + (b.hasAttribute('aria-expanded') ? 'expand' : 'hover') + '-'))))
   assert.equal(await frames.locator('button:not(:scope > .loruni-collapse:last-child button):not([data-cursor] button)').count(), 0)
   const toggles = frames.getByRole('button', { name: 'Mostra codice', exact: true })
   assert.equal(await toggles.count(), 8)
-  assert.equal(await toggles.evaluateAll(items => items.some(el => el.closest('[data-cursor]'))), false)
+  assert.ok(await toggles.evaluateAll(items => items.every(el => el.closest('[data-cursor]'))))
+  for (const toggle of await toggles.all()) {
+    await toggle.hover()
+    await settled(toggle, 'expand')
+    await toggle.click()
+    await settled(toggle, 'collapse')
+    const copy = toggle.locator('xpath=ancestor::section[1]').getByRole('button', { name: /^Copia codice/ })
+    await copy.hover()
+    await settled(copy, 'hover')
+    await toggle.click()
+    await settled(toggle, 'expand')
+  }
   const sample = page.locator('.button-loading-text button').first()
   await sample.hover()
   await settled(sample, 'loading')
@@ -66,7 +79,8 @@ try {
   for (const frame of await frames.all()) {
     const buttons = frame.locator('[data-cursor] button')
     assert.ok(await buttons.evaluateAll(items => items.length && items.every(el => {
-      const expected = el.ariaBusy === 'true' ? 'loading' : el.disabled ? 'disabled' : 'hover'
+      const expected = el.ariaBusy === 'true' ? 'loading' : el.disabled ? 'disabled' :
+        el.hasAttribute('aria-expanded') ? 'expand' : 'hover'
       return getComputedStyle(el).cursor.includes('/cursor-' + expected + '-')
     })))
     const button = buttons.first()
