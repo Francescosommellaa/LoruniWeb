@@ -314,14 +314,76 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
   gap: clamp(var(--gap), 7vw, var(--dimensions-spacing-96));
   padding-top: var(--dimensions-spacing-48);
 }
-.reader nav {
+.reader > nav {
+  --nav-lift: var(--dimensions-spacing-16);
   position: sticky;
   top: calc(var(--dimensions-spacing-64) + var(--dimensions-spacing-20));
   align-self: start;
-  display: grid;
-  gap: var(--dimensions-spacing-4);
+  z-index: 2;
+  transition: none;
 }
-:is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) [aria-current],
+.reader > .vertical-menu {
+  display: grid;
+  --menu-gap: var(--dimensions-spacing-4);
+  gap: var(--menu-gap);
+}
+.studio-shell[data-descending] > .scroll-header:not(:has(:focus-visible, :popover-open)) ~ main .reader > nav {
+  translate: 0 calc(-1 * var(--nav-lift));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader > nav { transition: translate 300ms ease-in-out; }
+}
+.reader > .compact-nav {
+  --nav-lift: var(--dimensions-spacing-64);
+  top: var(--nav-lift);
+  padding-block: var(--dimensions-spacing-8);
+  background: var(--paper);
+  margin-bottom: var(--dimensions-spacing-16);
+}
+.compact-nav button {
+  width: 100%;
+  font: var(--font-ui-label-m);
+  color: var(--ink);
+  background: var(--veil);
+  border: var(--dimensions-border-default) solid transparent;
+  border-radius: var(--radius-touch);
+  cursor: pointer;
+}
+.compact-nav button:is(:active, [aria-expanded="true"]) { border-color: var(--secondary); }
+.compact-nav svg { width: var(--dimensions-icon-s); height: var(--dimensions-icon-s); }
+.compact-nav .select-menu {
+  --gap: var(--dimensions-spacing-8);
+  --menu-limit: 100dvh;
+}
+.compact-nav .select-menu:popover-open a {
+  scroll-margin-block: var(--dimensions-spacing-8);
+}
+@supports (position-area: bottom) {
+  .compact-nav .select-menu {
+    position-area: bottom;
+    width: anchor-size(width);
+    max-height: calc(100% - 2 * var(--gap));
+    margin-block: var(--gap);
+    transform-origin: top;
+  }
+  @media (height < 15rem) {
+    .compact-nav .select-menu {
+      position-area: none;
+      inset: 0;
+      margin: auto;
+      max-height: calc(100dvh - 2 * var(--gap));
+    }
+  }
+}
+@container studio (width <= 40rem) {
+  .reader {
+    --reader-header: calc(var(--bar-rows, 2) * var(--bar-row, var(--dimensions-control-height-touch)) + var(--dimensions-spacing-8));
+  }
+  .reader > .compact-nav { --nav-lift: var(--reader-header); }
+  .reader > .compact-nav + article :focus-visible {
+    scroll-margin-top: calc(var(--reader-header) + var(--dimensions-control-height-touch) + var(--dimensions-spacing-24));
+  }
+}
 .vertical-menu .vertical-selection { background: var(--ink); color: var(--paper); }
 article { max-width: 56rem; }
 .components { margin: var(--dimensions-spacing-48) auto; }
@@ -557,11 +619,9 @@ summary {
 @media (hover: hover) {
   .switcher button:hover, summary:hover { background: var(--veil); }
   .gallery a:where([href]):hover { color: var(--action); }
-  :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:hover,
   .vertical-menu:has(a[aria-current]:hover) .vertical-selection { background: var(--colori-base-neutral-800); }
   .hero-link:where([href]):hover { background: var(--colori-base-vermilion-100); }
 }
-:is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:active,
 .vertical-menu:has(a[aria-current]:active) .vertical-selection { background: var(--colori-base-earth-800); }
 .switcher button:active, summary:active { background: var(--colori-semantici-ui-surface-subtle); }
 nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active { color: var(--colori-base-earth-600); }
@@ -705,7 +765,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
 }
 
 @media (max-height: 36rem) {
-  .reader nav { position: static; }
+  .reader > .vertical-menu { position: relative; top: auto; --nav-lift: 0px; }
 }
 @media (min-width: 40.01rem) and (max-width: 78rem) {
   .hero::after { background: linear-gradient(90deg, var(--ink), color-mix(in srgb, var(--ink) 82%, transparent) 45%, transparent 72%); }
@@ -720,13 +780,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
 }
 @media (max-width: 50rem) {
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reader { display: block; padding-top: var(--dimensions-spacing-16); }
-  .reader nav {
-    position: static;
-    grid-template-columns: repeat(3, 1fr);
-    margin-bottom: var(--dimensions-spacing-32);
-  }
-  .reader nav a { justify-content: center; text-align: center; padding-inline: var(--dimensions-spacing-4); }
+  .reader { display: block; padding-top: 0; }
   nav:where(.section-nav) { gap: var(--dimensions-spacing-20); }
   .hero h1 { font: var(--font-brand-display-m); }
 }
@@ -808,7 +862,4 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   .scale span { grid-area: 1 / 2; }
   .marks > div { min-height: 11rem; }
   .marks:is(.vertical, .badge, .icon, .outline) img { width: min(50%, 5rem); }
-}
-@media (max-width: 22rem) {
-  .reader nav a { font: var(--font-ui-label-s); }
 }

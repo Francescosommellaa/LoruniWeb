@@ -16,6 +16,7 @@ import { markVariants } from './marks'
 import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
 import { SectionNav } from './navigation-link/SectionNav'
+import { TopicNav } from './navigation-link/TopicNav'
 import { breadcrumbsGuide } from './BreadcrumbsPage'
 import { StudioSearch } from './StudioSearch'
 import { demoActions } from './demo-actions'
@@ -184,13 +185,8 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
   const next = topics[(topics.indexOf(topic) + 1) % topics.length]
   return (
     <div className="reader">
-      <nav aria-label="Fondamenti">
-        {topics.map(item => (
-          <NavigationLink className="index-entry" key={item.id} href={link(item.id)} {...prepare(item.id)} aria-current={item === topic ? 'page' : undefined}>
-            {item.title}
-          </NavigationLink>
-        ))}
-      </nav>
+      <TopicNav label="Fondamenti" current={link(topic.id)}
+        items={topics.map(({ id, title }) => ({ title, href: link(id), ...prepare(id) }))} />
       <article key={topic.id} className={topic.guide && 'guide-layout foundation-documentation'}>
         {topic.guide
           ? <FoundationDocumentation path={link(topic.id).slice(1)} title={topic.title} guide={topic.guide} />

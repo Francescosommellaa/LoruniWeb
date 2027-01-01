@@ -258,6 +258,8 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### NavigationLink
 
+1 gennaio 2027 · In Fondamenti il menu laterale condivide con la demo Menu verticale lo scorrimento della selezione e il contrasto delle etichette. Quando la testata esce, solleva il menu di Spacing 16. Al ritorno riportalo in posizione. Segui i 300 ms della testata anche al cambio di direzione. Su mobile la seconda barra resta a portata di mano e segue il bordo inferiore della testata. Usa l’apertura di Select e la sua freccia. Con movimento ridotto applica subito la posizione finale. Verifica entrambe le disposizioni con `node scripts/check-foundations-nav.mjs <percorso-playwright>`.
+
 1 gennaio 2027 · Al passaggio nel menu orizzontale la linea chiara parte dalla voce corrente e segue il puntatore. Usa la stessa griglia e la stessa transizione della linea attiva. Durante un’inversione riparti dalla posizione visibile. All’uscita rientra verso la selezione. Con movimento ridotto applica subito lo stato finale, anche a metà corsa. Prova testata ed esempio con `node scripts/check-section-hover.mjs <percorso-playwright>`.
 
 29 dicembre 2026 · Nella testata dello Studio e nel Menu orizzontale di NavigationLink, la linea occupa la stessa colonna della voce corrente. Solo il cambio di voce anima la linea per 400 ms con `ease-in-out`. Se cambia la larghezza della finestra durante il gesto, elimina lo spostamento precedente già al primo layout. Con font tardivi segui i bordi aggiornati della voce. Prova anche l’inversione a metà percorso, la cronologia e il passaggio da 390 a 320 px con `node scripts/check-section-nav.mjs <percorso-playwright>` dopo la build.
