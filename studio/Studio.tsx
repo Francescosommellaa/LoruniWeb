@@ -13,7 +13,7 @@ import { Vapor } from '../src/components/Vapor'
 import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Separatore } from '../src/components/Separatore'
-import { Scale, Motion, Marks } from './foundations'
+import { Motion, Marks } from './foundations'
 import { FoundationDocumentation } from './FoundationDocumentation'
 import { colorsGuide } from './ColorsGuide'
 import { typographyGuide } from './TypographyGuide'
@@ -21,6 +21,7 @@ import { gradientsGuide } from './GradientsGuide'
 import { spacingGuide } from './SpacingGuide'
 import { radiiGuide } from './RadiiGuide'
 import { materialsGuide } from './MaterialsGuide'
+import { dimensionsGuide } from './DimensionsGuide'
 import { markVariants } from './marks'
 import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
@@ -89,7 +90,7 @@ const topics = [
   { id: 'spaziature', title: 'Spaziature', guide: spacingGuide },
   { id: 'raggi', title: 'Raggi e bordi', guide: radiiGuide },
   { id: 'materiali', title: 'Materiali', guide: materialsGuide },
-  { id: 'dimensioni', title: 'Dimensioni', intro: 'Distingui la dimensione dell’icona dall’area che risponde al tocco. Nei controlli touch usa l’altezza dedicata.', content: () => <><h2>Altezza dei controlli</h2><Scale kind="control-height" /><h2>Icone</h2><Scale kind="icon" /></> },
+  { id: 'dimensioni', title: 'Dimensioni', guide: dimensionsGuide },
   { id: 'movimento', title: 'Movimento', intro: `Prova quattro animazioni condivise e ${gestureCount} gesti nei componenti. Apri «Riusa il movimento» per applicare lo stesso effetto a un altro controllo.`, content: () => <Motion catalog={componentPages} /> },
   { id: 'marchio', title: 'Marchio', intro: 'Per gli spazi piccoli scegli il logotipo o il pittogramma. Riserva il logo completo ai formati grandi.', content: Marks },
 ]
