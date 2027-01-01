@@ -130,7 +130,7 @@ export function Filters({ filters, label = 'Filtri', surface = 'light', value, d
       continue
     }
     const caption = toggle ? name : name + ' · ' + (selectionLabel(filter, values[key]) || (permanent && filter.emptyLabel) || 'Tutti')
-    const chip = <div key={key} className={permanent ? 'filter-chip' : 'filter-chip split-button'}>
+    const chip = <div key={key} className={permanent ? 'filter-chip' : 'filter-chip split-button motion-rise motion-fade'}>
       {toggle ? <Button variant="secondary" icon={<Check />} aria-pressed onClick={() => remove(key)}>{name}</Button>
         : <NestedSelect label={caption} group={group(filter, true)} surface={surface} />}
       {!permanent && <ActionButton action="remove" variant="secondary"

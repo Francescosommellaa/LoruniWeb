@@ -1,3 +1,4 @@
+import { motionMedia } from '../../src/motion/runtime'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ActionButton } from '../../src/components/ActionButton'
 
@@ -10,7 +11,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
   useLayoutEffect(() => {
     const pane = region.current!
     pane.scrollTo({ top: pane.scrollHeight, behavior: 'instant' })
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const reduced = matchMedia(motionMedia.reduced)
     function finish() {
       if (returning.current && reduced.matches) pane.scrollTo({ top: 0, behavior: 'instant' })
     }
@@ -22,7 +23,7 @@ export function Esempio({ surface = 'light' }: { surface?: 'light' | 'dark' }) {
     const pane = region.current!
     returning.current = true
     pane.focus({ preventScroll: true })
-    pane.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    pane.scrollTo({ top: 0, behavior: matchMedia(motionMedia.reduced).matches ? 'instant' : 'smooth' })
   }
 
   return (

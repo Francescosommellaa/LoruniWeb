@@ -8,7 +8,7 @@ import { useAssistedSearch } from './useAssistedSearch'
 import { Field } from './Field'
 import type { SelectProps } from './Select'
 import { SelectIcon, SelectItems, SelectOptions } from './SelectOptions'
-import { prepareSelection } from './select-motion'
+import { prepareSelection } from '../motion/selection'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import {
   flatten, search,

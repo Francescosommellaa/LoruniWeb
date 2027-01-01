@@ -109,10 +109,13 @@
 .studio-search:not(:has(a[href]:hover)) a[href]:focus:not(:active),
 .studio-search:not(:has(a[href]:hover, a:focus)) section:first-child a:nth-child(1 of a[href]) { background: var(--veil); }
 @media (prefers-reduced-motion: no-preference) {
-  .search-field .text-input-clear { transition: opacity 145ms ease-in-out; }
-  .search-field .text-input-clear:disabled { transition: opacity 145ms ease-in-out, visibility 0s 145ms; }
-  .studio-search[open] { animation: search-enter 210ms ease-in-out; }
-  @keyframes search-enter { from { opacity: 0; transform: translateY(-8px); } }
+  .search-field .text-input-clear { transition: opacity var(--motion-fade); }
+  .search-field .text-input-clear:disabled { transition: opacity var(--motion-fade), visibility var(--motion-instant-time) var(--motion-fade-time); }
+  .studio-search[open] {
+    --entry-direction: -1;
+    --entry-opacity: 0;
+    animation: enter var(--motion-detail);
+  }
 }
 /* Keep the identity row in view when the browser scrolls to the search button below it. */
 @container studio (width < 20rem) {

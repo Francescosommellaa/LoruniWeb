@@ -1,3 +1,4 @@
+import { motionMedia, motion } from '../src/motion/runtime'
 import { createContext, useContext, useInsertionEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
@@ -79,7 +80,7 @@ export function useStudioTheme() {
     } catch {
       // Storage can be blocked even when the page itself is usable.
     }
-    const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)')
+    const reduced = matchMedia(motionMedia.static)
     cancel()
     const root = document.documentElement
     if (!document.startViewTransition || reduced.matches || next === surface) {
@@ -104,7 +105,7 @@ export function useStudioTheme() {
       transition.skipTransition()
       clearTransition()
       setSurface(next)
-    }, 180)
+    }, motion.themeFallback)
     const stop = () => transition.skipTransition()
     // CSS can cancel the effect before the media-query change event is dispatched.
     void transition.ready.then(() => {

@@ -64,7 +64,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .loruni-choicebox .elastic-choice .loruni-field:has(input:enabled) {
-    transition: background-color var(--elastic-hover-duration) ease-in-out, border-color var(--elastic-hover-duration) ease-in-out;
+    transition: background-color var(--elastic-hover-duration) var(--motion-ease), border-color var(--elastic-hover-duration) var(--motion-ease);
   }
 }
 @media (forced-colors: active) {

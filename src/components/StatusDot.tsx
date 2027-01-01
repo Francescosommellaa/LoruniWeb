@@ -1,3 +1,4 @@
+import { repeatOnEntry } from '../motion/runtime'
 import { ControlHint } from './ControlHint'
 import './StatusDot.css'
 
@@ -18,9 +19,7 @@ export type StatusDotProps = {
 // motion after a media change must not replay a previous state.
 function pulseOnEntry(node: HTMLSpanElement | null) {
   if (!node) return
-  const [wave] = node.getAnimations()
-  wave?.effect?.updateTiming({ iterations: Infinity })
-  node.style.animationIterationCount = '0'
+  repeatOnEntry(node)
 }
 
 export function StatusDot({ state, label = false, decorative = false }: StatusDotProps) {

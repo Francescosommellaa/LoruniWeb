@@ -65,7 +65,7 @@ export function Foglio({ trigger, title, side = 'right', variant = 'inset', surf
       }}>{trigger}</Button>
     {createPortal(
       <dialog ref={panel} id={id} aria-labelledby={id + '-title'}
-        className="loruni-foglio material-modal" data-side={side} data-variant={variant} data-surface={surface}
+        className="loruni-foglio motion-panel motion-edge material-modal" data-side={side} data-variant={variant} data-surface={surface}
         onCancel={event => { event.preventDefault(); close() }}
         onClose={event => { if (!event.currentTarget.open) setOpen(false) }}>
         <div className="foglio-heading">

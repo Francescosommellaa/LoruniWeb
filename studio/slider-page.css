@@ -2,7 +2,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .components:is(.slider-guide, .range-slider-guide) { animation-name: slider-enter; }
 }
-@keyframes slider-enter { from { opacity: .8; } }
 
 .slider-sizes {
   display: grid;

@@ -1,3 +1,4 @@
+import '../src/motion/index.css'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { Studio } from './Studio'

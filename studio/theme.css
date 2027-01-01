@@ -60,19 +60,19 @@
     transform: none;
     /* Fade one fixed blur instead of recomputing its radius on each frame. */
     backdrop-filter: blur(2px);
-    animation: theme-blur 560ms ease-in-out both;
+    animation: theme-blur var(--motion-wave) both;
   }
   ::view-transition-new(vapor) {
     height: 100%;
     transform-origin: var(--theme-origin);
-    animation: theme-smoke 560ms cubic-bezier(.22, .61, .36, 1) both;
+    animation: theme-smoke var(--motion-wave-time) var(--motion-vapor) both;
   }
   ::view-transition-group(root) { animation: none; }
   ::view-transition-old(root), ::view-transition-new(root) {
     mix-blend-mode: normal;
     animation: none;
   }
-  ::view-transition-new(root) { animation: theme-reveal 560ms ease-in-out both; }
+  ::view-transition-new(root) { animation: theme-reveal var(--motion-wave) both; }
 }
 @keyframes theme-smoke {
   0% { filter: opacity(0); transform: scale(.12); }
@@ -100,7 +100,7 @@
   --entry-hover: var(--veil);
   --entry-pressed: var(--line);
 }
-:root[data-surface="dark"] .index-entry:where([href]:not([aria-current], :active)):focus-visible {
+:root[data-surface="dark"] .index-entry:where([href]:not([aria-current], :active, .vertical-menu a, .compact-nav a)):focus-visible {
   background-color: var(--entry-hover);
 }
 

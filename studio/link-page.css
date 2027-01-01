@@ -1,10 +1,3 @@
 .link-guide .example-row > .loruni-link { font: var(--font-ui-heading-s); }
 .link-guide .example-row > .loruni-link[href] { background: var(--paper); }
 .link-guide .example-row > p { margin: 0; }
-
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :is(.link-preview, .link-blank) a:where([href]) > svg { transition: translate var(--icon-motion); }
-  @media (hover: hover) {
-    :is(.link-preview, .link-blank) a:where([href]):hover:not(:active) > svg { translate: var(--dimensions-spacing-4); }
-  }
-}

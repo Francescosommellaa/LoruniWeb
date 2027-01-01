@@ -20,11 +20,8 @@
   font: var(--font-ui-body-s);
   align-items: center;
   gap: var(--dimensions-spacing-8);
-  opacity: 0;
-  transform: var(--origin);
+  --panel-origin: var(--origin);
   pointer-events: none;
-  transition: opacity 180ms ease-in-out, transform 180ms ease-in-out,
-    display 180ms allow-discrete, overlay 180ms allow-discrete;
 }
 
 .loruni-tooltip[data-side="top"] { --origin: translateY(var(--step)); --angle: 135deg; }
@@ -37,10 +34,7 @@
 }
 .loruni-tooltip[data-measuring] { transition: none; }
 .loruni-tooltip[data-shown] {
-  opacity: 1;
-  transform: none;
   pointer-events: auto;
-  transition-duration: 270ms;
 }
 
 /* Keep the path from the control to the text hoverable, even at low speed. */
@@ -88,7 +82,3 @@
   --tint: var(--colori-semantici-ui-status-error-background);
 }
 [data-surface="dark"] .loruni-tooltip > svg { color: color-mix(in srgb, var(--tint) 75%, var(--ink)); }
-
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .loruni-tooltip, .loruni-tooltip[data-shown] { transition: none; }
-}

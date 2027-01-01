@@ -16,6 +16,10 @@ Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per
 
 29 dicembre 2026 · Il titolare ha fornito [140 SVG per azioni, contatti e social](src/icons/README.md). Usa il file originale della variante scelta e `createLoruniIcon` per integrarla nei controlli o nelle pagine. Mantieni i colori dell’illustrazione anche in `mono`. Scegli una variante leggibile sul fondo e in tutti gli stati previsti. Per un’icona decorativa lascia il nome al controllo. Per un’immagine autonoma significativa usa `aria-label`. Il marchio resta affidato a `Brand`.
 
+## Motion System
+
+1 gennaio 2027 · Regola permanente del titolare. Ogni animazione del Design System usa le [primitive e i parametri comuni](docs/MOTION.md#motion-system). Lo Studio mostra gli stessi componenti del prodotto. Le varianti conservano scopo, direzione, enfasi e tempi approvati. Documenta le differenze deliberate e controlla i fotogrammi durante l’interazione.
+
 ## Stili condivisi
 
 1 gennaio 2027 · Prima di scrivere stili per il sito o per lo Studio, verifica se esiste già un componente o un comportamento approvato. A parità di funzione riusalo, inclusi stati, animazioni e microinterazioni. Chiedi prima il permesso esplicito del titolare per simularlo con stili locali, modificarlo, sostituirlo o crearne una variante. La richiesta di una nuova pagina o di un esempio non autorizza queste eccezioni.
@@ -324,6 +328,8 @@ Taglie small, medium e large sulla scala Label e Icon dei comandi. Conserva il n
 Su richiesta del titolare, solo in Breadcrumbs usa esclusivamente neutri anche per link, icone, tre punti e Impulso Soft. Su chiaro usa Neutral 800 a riposo, la miscela uniforme fra 800 e 950 al passaggio e Neutral 950 in pressione e per il focus. Su scuro usa rispettivamente 300, la miscela fra 300 e 50 e 50. Current conserva Disabled. Escludi Scia e variazioni legate alle visite. Solo i tre punti hanno il gesto di Dots Menu. Icone dei link e separatori restano fermi. Vedi [Movimento](docs/MOTION.md#breadcrumbs-essenziale) e la [prova in Studio](docs/STUDIO.md).
 
 ## NavigationLink
+
+1 gennaio 2027 · In Menu verticale, nell’indice di Fondamenti, nel suo elenco compatto e in Studio/Sito web fai partire il fondo tenue dalla voce corrente come in Select. Lascia leggibile la scelta confermata. Al cambio di direzione riparti dal punto visibile e all’uscita rientra sotto la selezione. Mantieni i link nativi, il contorno da tastiera e la pressione. Il tocco seleziona direttamente. Gli indici senza selezione persistente conservano la risposta locale.
 
 1 gennaio 2027 · In Fondamenti usa il Menu verticale di NavigationLink per le nove destinazioni. Fino a 50 rem mostra una seconda barra sotto la testata. Il pulsante indica la pagina aperta e una freccia verso il basso. Al tocco espandi l’elenco come in Select. Ogni voce resta un NavigationLink con indirizzo nativo. Conserva una sola pagina corrente, anche quando si entra dalla ricerca o si torna indietro. Chiudi alla scelta, con Esc o all’uscita. Mantieni accessibili tutte le voci anche in una finestra bassa.
 

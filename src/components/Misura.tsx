@@ -32,7 +32,7 @@ function Pie({ value, size, width, height, color, 'aria-label': label }: PieProp
   const percent = Number.isFinite(value) ? clamp(value) : 0
   const style = { width: width ?? size, height: height ?? size, color, '--misura-value': percent }
   return (
-    <svg className="misura-pie" style={style as CSSProperties} viewBox="0 0 16 16"
+    <svg className="misura-pie motion-progress" style={style as CSSProperties} viewBox="0 0 16 16"
       fill="none" stroke="currentColor" role={label ? 'img' : undefined}
       aria-hidden={label ? undefined : true} aria-label={label ? label + ' · ' + percent + '%' : undefined}>
       <circle cx="8" cy="8" r="6.25" strokeWidth="1.5" />
@@ -62,7 +62,7 @@ export function Misura(props: MisuraProps) {
     percent === undefined ? 'currentColor' : color(percent)
 
   return (
-    <span className="loruni-misura" role="progressbar" aria-labelledby={label}
+    <span className="loruni-misura motion-progress" role="progressbar" aria-labelledby={label}
       aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}
       data-size={size} data-surface={surface} data-arc={arc} data-pending={pending || undefined}
       style={{ '--misura-value': percent ?? 25, '--misura-ink': ink, '--misura-track': secondaryColor } as CSSProperties}>

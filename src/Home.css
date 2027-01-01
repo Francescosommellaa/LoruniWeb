@@ -278,33 +278,29 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 
 /* Cancel transitions before the media change reaches React. */
 @media (prefers-reduced-motion: reduce) {
-  .loruni-bar * { transition-property: none; }
+  .loruni-bar *, .bar-hero::before, .loruni-bar #contatti::before { transition-property: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .bar-indicator { transition: opacity 160ms ease-in-out; }
-  .bar-indicator.moving { transition: opacity 160ms ease-in-out, transform 380ms ease-in-out; }
-  .bar-hero::before { transition: opacity 580ms ease-in-out, transform 980ms ease-in-out; }
+  .bar-indicator { transition: opacity var(--motion-quick); }
+  .bar-indicator.moving { transition: opacity var(--motion-quick), transform var(--motion-glide); }
+  .bar-hero::before { transition: opacity var(--motion-scene), transform var(--motion-zoom); }
   .bar-photos {
     clip-path: inset(0 round var(--dimensions-radius-full));
-    transition: clip-path 850ms ease-in-out;
+    transition: clip-path var(--motion-cover);
   }
-  .bar-photos img { transition: opacity 580ms ease-in-out, transform 980ms ease-in-out; }
+  .bar-photos img { transition: opacity var(--motion-scene), transform var(--motion-zoom); }
   @starting-style {
     .bar-photos { clip-path: inset(9% 5% round var(--dimensions-radius-full)); }
     .bar-photos img.is-current { transform: scale(1.065); }
   }
-  .loruni-bar #contatti::before { transition: transform 720ms ease-in-out; }
+  .loruni-bar #contatti::before { transition: transform var(--motion-scene-enter); }
   .loruni-bar #contatti:has(.bar-link:is(:hover, :focus-visible))::before { transform: translate(6%, -6%); }
-  .bar-caption > span { transition: opacity 145ms ease-in-out, visibility 0s 145ms, transform 270ms ease-in-out; }
-  .bar-caption .is-current { transition-delay: 145ms, 0s, 65ms; }
-  .bar-detail img { transition: opacity 460ms ease-in-out, filter 450ms ease-in-out, transform 580ms ease-in-out; }
-  .bar-profile svg path { transition: transform 170ms ease-in-out; }
-  .bar-track span { transition: transform 380ms ease-in-out; }
-  #bar .bar-link svg, .bar-scroll svg, .bar-gallery svg { transition: transform var(--icon-motion); }
-  #bar .bar-link:is(:hover, :focus-visible) svg, .bar-scroll:is(:hover, :focus-visible) svg { transform: translateY(var(--dimensions-spacing-4)); }
-  .bar-gallery button:first-of-type:is(:hover, :focus-visible) svg { transform: translateX(calc(-1 * var(--dimensions-spacing-4))); }
-  .bar-gallery button:last-of-type:is(:hover, :focus-visible) svg { transform: translateX(var(--dimensions-spacing-4)); }
+  .bar-caption > span { transition: opacity var(--motion-fade), visibility var(--motion-instant-time) var(--motion-fade-time), transform var(--motion-open); }
+  .bar-caption .is-current { transition-delay: var(--motion-fade-time), var(--motion-instant-time), var(--motion-content-delay-time); }
+  .bar-detail img { transition: opacity var(--motion-diffuse), filter var(--motion-reveal), transform var(--motion-scene); }
+  .bar-profile svg path { transition: transform var(--motion-detail-fast); }
+  .bar-track span { transition: transform var(--motion-glide); }
 }
 
 @media (max-width: 960px) {
@@ -345,11 +341,11 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .bar-header nav {
-      transition: clip-path 330ms ease-in-out, transform 330ms ease-in-out, opacity 150ms ease-in-out, visibility 330ms;
+      transition: clip-path var(--motion-drawer), transform var(--motion-drawer), opacity var(--motion-reveal-delay), visibility var(--motion-drawer-time);
     }
-    .bar-header nav[data-open=false] { opacity: 0; transition-delay: 0s, 0s, 150ms, 0s; }
-    .bar-header nav a { transition: opacity 160ms ease-in-out 110ms; }
-    .bar-header nav[data-open=false] a { opacity: 0; transition-delay: 0s; }
+    .bar-header nav[data-open=false] { opacity: 0; transition-delay: var(--motion-instant-time), var(--motion-instant-time), var(--motion-reveal-delay-time), var(--motion-instant-time); }
+    .bar-header nav a { transition: opacity var(--motion-quick) var(--motion-menu-delay-time); }
+    .bar-header nav[data-open=false] a { opacity: 0; transition-delay: var(--motion-instant-time); }
   }
   .bar-header nav a { width: 100%; justify-content: center; }
   .bar-header nav a:where([href]):not(.control-surface):is(:active, :focus-visible) {

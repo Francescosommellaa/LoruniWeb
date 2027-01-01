@@ -28,7 +28,7 @@
   .loruni-shaker {
     --swing: var(--dimensions-spacing-2);
     --back: calc(-1 * var(--swing));
-    animation: shaker-parisienne 1400ms ease-in-out infinite;
+    animation: shaker-parisienne var(--motion-shaker) infinite;
   }
 }
 @keyframes shaker-parisienne {

@@ -1,9 +1,9 @@
 .elastic-choice {
-  --elastic-duration: 340ms;
-  --elastic-easing: ease-in-out;
+  --elastic-duration: var(--motion-bounce-time);
+  --elastic-easing: var(--motion-ease);
   --elastic-peak: 1.11;
   --elastic-press: .91;
-  --elastic-hover-duration: 140ms;
+  --elastic-hover-duration: var(--motion-anticipate-time);
   --side: var(--dimensions-icon-m);
   --area: var(--dimensions-control-height-default);
   --label-gap: var(--dimensions-spacing-12);
@@ -86,9 +86,9 @@
     .elastic-fill, .radio-core, .checkbox-square svg) { transition: none; }
 @media (prefers-reduced-motion: no-preference) {
   :is(.elastic-indicator, .elastic-frame) input:enabled, .slider-axis:has(input:enabled) .elastic-fill {
-    transition: background-color var(--elastic-hover-duration) var(--choice-easing, ease-out);
+    transition: background-color var(--elastic-hover-duration) var(--choice-easing, var(--motion-out));
   }
-  .elastic-indicator { transition: scale 90ms var(--choice-easing, ease-out); }
+  .elastic-indicator { transition: scale var(--motion-compress-time) var(--choice-easing, var(--motion-out)); }
   .elastic-indicator[data-bounce] {
     /* Explicitly cancel any release transition still running underneath. */
     transition: none;
@@ -105,12 +105,7 @@
   transition: none;
   animation: none;
 }
-@keyframes elastic-bounce {
-  from { scale: var(--from-scale); }
-  20% { scale: .76; }
-  58% { scale: var(--elastic-peak); }
-  to { scale: 1; }
-}
+
 @media (forced-colors: active) {
   .elastic-choice :is(.elastic-indicator, .elastic-frame) input { background: Canvas; border-color: CanvasText; }
   .elastic-choice :is(.elastic-indicator, .elastic-frame) input:disabled { border-color: GrayText; }

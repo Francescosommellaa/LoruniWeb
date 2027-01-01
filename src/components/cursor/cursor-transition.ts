@@ -1,8 +1,9 @@
+import { motion } from '../../motion/runtime'
 import { easeInOut } from 'motion'
 import { cursorAssets } from './cursor-assets'
 
 type Gesture = keyof typeof cursorAssets
-const duration = 168
+const duration = motion.cursor
 const gestures = Object.keys(cursorAssets) as Gesture[]
 const drawings = import.meta.glob<string>('./cursor-*.svg', { eager: true, query: '?raw', import: 'default' })
 

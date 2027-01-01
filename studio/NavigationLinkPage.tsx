@@ -23,7 +23,7 @@ import './navigation-link-page.css'
 function example(name: string, demo: ReactNode, source: string) {
   return {
     demo: <Cursor enabled className={'example-row navigation-' + name}>{demo}</Cursor>,
-    code: source.replace('../../src/components/NavigationLink', './components/NavigationLink').trim(),
+    code: source.replaceAll('../../src/', './').trim(),
   }
 }
 
@@ -63,7 +63,7 @@ export const navigationGuide: ComponentGuide = {
     },
     {
       id: 'menu-verticale', title: 'Menu verticale',
-      description: 'Scegli una voce per spostare lo sfondo di selezione.',
+      description: 'Il fondo chiaro parte dalla voce corrente e segue il puntatore. Esci dal menu per farlo rientrare oppure scegli una voce per spostare la selezione.',
       ...example('preview', <Menu />, verticalCode),
     },
     {

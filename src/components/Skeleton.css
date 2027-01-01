@@ -32,13 +32,13 @@
     filter: blur(.75px);
     color: var(--material-stroke);
     opacity: 0;
-    animation: skeleton-smoke 3700ms ease-in-out;
+    animation: skeleton-smoke var(--motion-flow);
   }
   :is(.loruni-skeleton:nth-child(even), :nth-child(even) > .loruni-skeleton:only-child) > .skeleton-smoke {
-    animation-delay: -1850ms;
+    animation-delay: calc(var(--motion-flow-time) / -2);
   }
   :is(.loruni-skeleton:nth-child(3n), :nth-child(3n) > .loruni-skeleton:only-child) > .skeleton-smoke {
-    animation-delay: -925ms;
+    animation-delay: calc(var(--motion-flow-time) / -4);
   }
 }
 /* The clock also gates the smoke when the user stops motion. */

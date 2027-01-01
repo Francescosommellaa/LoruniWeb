@@ -115,7 +115,7 @@ export function Modal({ trigger, title, children, actions, initialFocus, onOpen,
   return <>
     <Button ref={opener} aria-haspopup="dialog" aria-controls={id} onClick={open}>{trigger}</Button>
     {createPortal(
-      <dialog ref={panel} id={id} aria-labelledby={id + '-title'} className="loruni-modal material-modal brace" data-surface={surface}
+      <dialog ref={panel} id={id} aria-labelledby={id + '-title'} className="loruni-modal motion-panel motion-backdrop material-modal brace" data-surface={surface}
         onToggle={event => setVisible(event.currentTarget.open)}
         onKeyDown={wrapFocus}
         onCancel={event => { event.preventDefault(); close() }}

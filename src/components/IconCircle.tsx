@@ -16,7 +16,7 @@ export function IconCircle({
 }: IconCircleProps) {
   const name = label?.trim() || undefined
   const classes = ['loruni-icon-circle', 'icon-circle-' + size, 'icon-circle-' + variant,
-    solid && 'icon-circle-solid', enter && 'icon-circle-enter']
+    solid && 'icon-circle-solid', enter && 'icon-circle-enter motion-scale']
   return <Icon className={classes.filter(Boolean).join(' ')} role={name ? 'img' : undefined}
     aria-label={name} aria-hidden={!name} focusable="false" />
 }

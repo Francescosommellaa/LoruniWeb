@@ -40,11 +40,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .radio-circle input:enabled + .radio-core {
-    transition: scale 180ms ease-out;
+    transition: scale var(--motion-exit-time) var(--motion-out);
   }
   .radio-circle input:enabled:checked + .radio-core {
     transition-duration: var(--elastic-duration);
-    transition-timing-function: linear(0, .2 20%, 1.1 58%, 1.04 76%, 1);
+    transition-timing-function: var(--motion-nucleus);
   }
 }
 @media (forced-colors: active) {

@@ -79,7 +79,7 @@
   background-color: var(--badge-tint);
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-badge { transition: --badge-ink 180ms ease-in-out, --badge-tint 180ms ease-in-out; }
+  .loruni-badge { transition: --badge-ink var(--motion-exit), --badge-tint var(--motion-exit); }
 }
 @media (forced-colors: active) {
   .loruni-badge { outline: var(--dimensions-border-default) solid CanvasText; }

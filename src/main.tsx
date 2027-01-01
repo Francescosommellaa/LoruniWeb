@@ -1,3 +1,4 @@
+import './motion/index.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { MotionProvider } from './components/MotionProvider'

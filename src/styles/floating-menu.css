@@ -1,9 +1,3 @@
-/* Navigation indicators and option lists share the same slide. */
-:root {
-  --selection-duration: 400ms;
-  --selection-easing: ease-in-out;
-}
-
 /* Native popovers stay in the trigger's DOM tree, even in the top layer. */
 :root, [data-surface="light"] {
   --menu-paper: var(--colori-semantici-ui-surface-default);
@@ -79,35 +73,13 @@
 }
 .floating-toggle:has(:popover-open) .floating-chevron { transform: rotate(180deg); }
 @media (hover: hover) {
-  .floating-menu a:where(:not([aria-disabled="true"], [aria-current])):hover {
+  .floating-menu:where(:not(:has(.motion-highlight))) a:where(:not([aria-disabled="true"], [aria-current])):hover {
     background: var(--menu-hover);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Start at the trigger edge. Keep the text hidden while the surface unfolds. */
-  .floating-menu {
-    --folded: translateY(var(--fold-offset, calc(-1 * var(--dimensions-spacing-8)))) scale(var(--trigger-ratio), .06);
-    transform: var(--folded);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 180ms ease-in-out, opacity 80ms ease-in-out 100ms,
-      display 180ms allow-discrete, overlay 180ms allow-discrete;
-  }
-  .floating-menu:popover-open {
-    transform: none;
-    opacity: 1;
-    pointer-events: auto;
-    --menu-opening: transform 270ms ease-in-out;
-    transition: var(--menu-opening);
-  }
-  .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 0; transition: opacity 85ms ease-in-out; }
-  .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 1; transition: opacity 145ms ease-in-out 65ms; }
-  @starting-style {
-    .floating-menu:popover-open { transform: var(--folded); }
-    .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 0; }
-  }
-  .floating-chevron { transition: transform 170ms ease-in-out; }
+  .floating-chevron { transition: transform var(--motion-detail-fast); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .floating-menu, .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options), .floating-chevron { transition: none; }
+  .floating-chevron { transition: none; }
 }

@@ -5,6 +5,7 @@
 }
 
 .scia {
+  --progress-property: --scia-progress;
   position: relative;
   display: inline-block;
   --scia-progress: var(--scia-target, 0);
@@ -30,7 +31,6 @@
   background-position-x: calc((1 - var(--scia-progress)) * 100%);
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .scia { transition: --scia-progress 320ms ease-in-out; }
   /* The same reversible progress drives the leading edge and its fading trail. */
   .scia::before {
     content: "";
@@ -84,7 +84,4 @@
 }
 .scia-anchor:where([href]):is(:active, [data-sample="active"]) .scia::after {
   height: var(--dimensions-border-strong);
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .scia-anchor:where([href]) .scia::after { transition: height 170ms ease-in-out; }
 }

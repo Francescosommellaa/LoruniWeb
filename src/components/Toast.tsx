@@ -1,3 +1,4 @@
+import { afterFade } from '../motion/runtime'
 import { useId, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { CircleAlert, CircleCheck, TriangleAlert } from 'lucide-react'
 import { ActionButton } from './ActionButton'
@@ -57,14 +58,7 @@ function Card({ notice, depth, update }: { notice: Notice, depth: number, update
 
     // Removal follows the visual exit, including a switch to reduced motion mid-flight.
     const remove = () => update(cards => cards.filter(card => card.id !== id))
-    const exit = node.getAnimations().find(a => a instanceof CSSTransition && a.transitionProperty === 'opacity')
-    if (!exit) return remove()
-    exit.addEventListener('finish', remove)
-    exit.addEventListener('cancel', remove)
-    return () => {
-      exit.removeEventListener('finish', remove)
-      exit.removeEventListener('cancel', remove)
-    }
+    return afterFade(node, remove)
   }, [children, id, leaving, source, update])
 
   function restoreFocus() {
@@ -173,7 +167,7 @@ export function Toast({ trigger, children, variant, action }: ToastProps) {
   return <>
     {trigger(show, dismissLast)}
     <span id={source} className="toast-announcement" role="status" aria-live="polite" aria-atomic="true" />
-    <div ref={panel} popover="manual" className="loruni-toast" data-variant={latest?.variant}
+    <div ref={panel} popover="manual" className="loruni-toast motion-panel" data-variant={latest?.variant}
       role="region" aria-label="Notifiche">
       {items}
     </div>

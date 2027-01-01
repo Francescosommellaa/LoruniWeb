@@ -72,7 +72,7 @@
 .scene-buttons button:focus-visible { outline-color: currentColor; box-shadow: 0 0 0 4px var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   /* Keep the interaction surface still during entry. */
-  .cursor-guide { transition: opacity 210ms ease-in-out; }
+  .cursor-guide { transition: opacity var(--motion-detail); }
   @starting-style {
     .cursor-guide { opacity: .8; }
   }

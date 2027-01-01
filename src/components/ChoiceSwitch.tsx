@@ -1,3 +1,4 @@
+import { motionMedia } from '../motion/runtime'
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { FieldsetDisabled } from './control-contract'
@@ -72,7 +73,7 @@ export function ChoiceSwitch<T extends string>({
           }}
           onPointerEnter={event => {
             if (locked || unavailable || event.pointerType !== 'mouse' || event.buttons) return
-            const motion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none)')
+            const motion = matchMedia(motionMedia.hoverVisual)
             if (motion.matches) setHover(motion)
           }}
           onPointerLeave={center}>

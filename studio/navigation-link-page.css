@@ -1,8 +1,6 @@
 .navigation-preview nav {
-  display: grid;
   width: min(100%, 14rem);
   --menu-gap: var(--dimensions-spacing-8);
-  gap: var(--menu-gap);
 }
 .navigation-preview > div, .navigation-horizontal > div { display: contents; }
 .navigation-preview nav a, .navigation-horizontal nav a {
@@ -21,31 +19,4 @@
   .navigation-arrows > div { flex-direction: column; flex: 1; }
   .navigation-link-guide h1 { font: var(--font-brand-display-m); }
   .navigation-horizontal, .navigation-directions { padding-inline: var(--dimensions-spacing-8); }
-}
-/* Clip the inverse labels and the fill together so text stays readable throughout the slide. */
-.vertical-menu { position: relative; grid-auto-rows: 1fr; }
-.vertical-selection {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  --step: calc((100% + var(--menu-gap)) / var(--rows));
-  clip-path: inset(calc(var(--step) * var(--row)) 0
-    calc(var(--step) * (var(--rows) - var(--row) - 1)) round var(--radius-touch));
-  grid-auto-rows: inherit;
-  gap: inherit;
-  pointer-events: none;
-  user-select: none;
-}
-.vertical-selection > span {
-  display: flex;
-  align-items: center;
-  padding: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
-  font: var(--font-ui-label-m);
-}
-@media (forced-colors: active) {
-  .vertical-menu .vertical-selection {
-    forced-color-adjust: none;
-    color: HighlightText;
-    background: Highlight;
-  }
 }

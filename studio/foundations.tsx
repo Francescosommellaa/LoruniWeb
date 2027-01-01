@@ -1,3 +1,4 @@
+import { MotionLibrary } from './MotionLibrary'
 import { demoActions } from './demo-actions'
 import { useSurface } from './theme'
 import { useRef, useState } from 'react'
@@ -151,6 +152,7 @@ export function Motion() {
   return (
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
+      <MotionLibrary />
       <h2>Cambio di tema</h2>
       <p>Accanto a Studio scegli Sistema, Chiaro o Scuro. Il cerchio scatta tra le icone con lo stesso rimbalzo dello Switch. Quando cambia il fondo, un velo di fumo sfuma nel nuovo colore e lascia il testo a fuoco. Puoi invertire il gesto in qualsiasi momento.</p>
       <h2>Scia</h2>

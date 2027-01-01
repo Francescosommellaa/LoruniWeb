@@ -6,7 +6,7 @@
   --cc-secondary-color: var(--colori-semantici-ui-text-secondary);
   --cc-modal-border-radius: var(--radius-card);
   --cc-btn-border-radius: var(--radius-touch);
-  --cc-modal-transition-duration: 160ms;
+  --cc-modal-transition-duration: var(--motion-quick-time);
   --cc-btn-primary-bg: var(--colori-semantici-ui-text-primary);
   --cc-btn-primary-color: var(--colori-semantici-ui-surface-default);
   --cc-btn-primary-border-color: var(--colori-semantici-ui-text-primary);
@@ -57,6 +57,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #cc-main { --cc-modal-transition-duration: 0s; }
+  #cc-main { --cc-modal-transition-duration: var(--motion-instant-time); }
   #cc-main *, #cc-main *::before, #cc-main *::after { transition: none !important; animation: none !important; }
 }

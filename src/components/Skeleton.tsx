@@ -1,3 +1,4 @@
+import { repeatOnEntry } from '../motion/runtime'
 import type { CSSProperties, ReactNode } from 'react'
 import { Vapor } from './Vapor'
 import { followSmoke } from './skeleton-smoke'
@@ -18,10 +19,7 @@ export type SkeletonProps = {
 function startSmoke(node: HTMLSpanElement | null) {
   if (!node) return
   const layer = node.querySelector<SVGSVGElement>(':scope > .skeleton-smoke')!
-  const [flow] = layer.getAnimations()
-  flow?.effect?.updateTiming({ iterations: Infinity })
-  // The explicit timing above takes precedence for this instance only.
-  layer.style.animationIterationCount = '0'
+  const flow = repeatOnEntry(layer)
   if (flow) return followSmoke(layer, flow)
 }
 

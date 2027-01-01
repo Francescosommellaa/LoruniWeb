@@ -23,7 +23,6 @@
   width: var(--error-icon);
   height: var(--error-icon);
   margin-block-start: calc((1lh - var(--error-icon)) / 2);
-  transition: none;
 }
 .loruni-error strong {
   display: inline;
@@ -73,10 +72,4 @@
 }
 @media (forced-colors: active) {
   .loruni-error[data-variant="card"] { border-color: CanvasText; }
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-error[data-size] > svg { transition: scale 210ms ease-in-out; }
-  @starting-style {
-    .loruni-error[data-size] > svg { scale: .91; }
-  }
 }

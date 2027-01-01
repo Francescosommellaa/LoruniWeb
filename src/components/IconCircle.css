@@ -27,7 +27,6 @@
   color: var(--circle-ink);
   background-color: var(--circle-fill);
   box-shadow: 0 0 0 var(--circle-space) var(--circle-fill);
-  transition: none;
 }
 .icon-circle-small { --circle-symbol: var(--dimensions-icon-s); }
 .icon-circle-large { --circle-symbol: var(--dimensions-icon-xl); }
@@ -50,12 +49,6 @@
 .icon-circle-solid {
   --circle-fill: var(--circle-ink);
   color: var(--material-fill);
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .icon-circle-enter { transition: scale 210ms ease-in-out; }
-  @starting-style {
-    .icon-circle-enter { scale: .91; }
-  }
 }
 @media (forced-colors: active) {
   .loruni-icon-circle {

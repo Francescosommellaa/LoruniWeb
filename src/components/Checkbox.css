@@ -33,7 +33,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .checkbox-square input:enabled ~ svg { transition: opacity 120ms ease-out, scale 180ms ease-out; }
+  .checkbox-square input:enabled ~ svg { transition: opacity var(--motion-press-time) var(--motion-out), scale var(--motion-exit-time) var(--motion-out); }
 }
 @media (forced-colors: active) {
   .checkbox-square svg { color: CanvasText; }

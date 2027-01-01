@@ -1,3 +1,4 @@
+import { Exploration } from '../../src/motion/Exploration'
 import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { positionSelect, prepareSelect } from '../../src/components/select-position'
@@ -85,6 +86,7 @@ function CompactNav({ items, current, label }: MenuProps) {
           <NavigationLink key={href} className="index-entry" href={href} {...events}
             aria-current={href === current ? 'page' : undefined}>{title}</NavigationLink>
         ))}
+        <Exploration open={open} />
       </div>
     </nav>
   )

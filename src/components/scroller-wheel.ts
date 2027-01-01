@@ -1,9 +1,10 @@
+import { motionMedia, motion } from '../motion/runtime'
 import { cancelFrame, easeInOut, easeOut, frame } from 'motion'
 
 // Only translate vertical wheel input. Touch, the native grip and horizontal
 // trackpad gestures keep the browser's own position and momentum.
 export function horizontalWheel(area: HTMLElement) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const reduced = matchMedia(motionMedia.reduced)
   const events = new AbortController()
   const options = { signal: events.signal }
   let target = 0
@@ -28,7 +29,7 @@ export function horizontalWheel(area: HTMLElement) {
     const now = performance.now()
     elapsed += Math.min(now - previous, 1000 / 60)
     previous = now
-    const progress = elapsed / 180
+    const progress = elapsed / motion.wheel
     if (progress >= 1) return finish()
     area.scrollLeft = start + (target - start) * ease(progress)
     last = area.scrollLeft

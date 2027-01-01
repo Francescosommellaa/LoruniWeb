@@ -1,3 +1,4 @@
+import { motion } from '../../motion/runtime'
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { cancelFrame, frame } from 'motion'
 import { useSceneMotion } from './pointer-surface'
@@ -228,7 +229,7 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
   }
 }
 
-const defaults = { intensity: 80, blur: 3, spread: 100, duration: 850 }
+const defaults = motion.smoke
 
 export function SmokePhoto({ src, alt, style }: { src: string, alt: string, style: CSSProperties }) {
   return <span className="smoke-photo" style={style}>

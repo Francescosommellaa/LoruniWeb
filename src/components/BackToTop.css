@@ -37,10 +37,10 @@
   scale: var(--arrow, 0);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .back-to-top.control-surface::after { transition: width 360ms ease-in-out, height 360ms ease-in-out; }
-  .back-to-top.control-surface .button-wave { transition: clip-path 360ms ease-in-out; }
+  .back-to-top.control-surface::after { transition: width var(--motion-gather), height var(--motion-gather); }
+  .back-to-top.control-surface .button-wave { transition: clip-path var(--motion-gather); }
   .back-to-top.control-surface .button-content {
-    transition: opacity 300ms ease-in-out, translate 360ms ease-in-out, scale 360ms ease-in-out;
+    transition: opacity var(--motion-scroll), translate var(--motion-gather), scale var(--motion-gather);
   }
 }
 @media (forced-colors: active) {
