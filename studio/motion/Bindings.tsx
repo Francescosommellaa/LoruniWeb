@@ -97,7 +97,7 @@ export function Chiudi({ close }: { close: () => void }) {
 
 export function Occhio({ visible, toggle }: { visible: boolean, toggle: () => void }) {
   return <button type="button" className="action-button action-password"
-    aria-label={visible ? 'Nascondi password' : 'Mostra password'} onClick={toggle}>
+    aria-label={(visible ? 'Nascondi' : 'Mostra') + ' password'} onClick={toggle}>
     <span className="button-glyph"><Eye visible={visible} /></span>
   </button>
 }
