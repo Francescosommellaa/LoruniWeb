@@ -4,9 +4,6 @@
     --gesture: rest;
     cursor: var(--cursor-rest), auto;
   }
-  /* Match the wave's clip on the canvas itself. A separate rounded mask
-     can stall the first paints of the native cursor on a cold hover. */
-  [data-cursor] .button-wave canvas { border-radius: inherit; }
   [data-cursor] :is([data-image], img:not([aria-hidden="true"]), [role="img"], video) {
     --gesture: image;
     cursor: var(--cursor-image), auto;
