@@ -35,8 +35,14 @@ async function verifyButton(variant) {
   // Button.tsx forwards variant only as data-variant. Keep the wide demo's real
   // canvas, handlers, contents and geometry for the historical Primary fixture.
   if (variant === 'primary') await button.evaluate(el => { el.dataset.variant = 'primary' })
-  await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
-  await page.evaluate(() => document.fonts.ready)
+  // Center the settled article. Its entry transform otherwise changes scrollY
+  // by a different fraction of a pixel on each of the two page loads.
+  await button.evaluate(async el => {
+    await document.fonts.ready
+    const entry = el.closest('article').getAnimations().filter(a => a.animationName === 'enter')
+    await Promise.all(entry.map(a => a.finished))
+    el.scrollIntoView({ block: 'center', behavior: 'instant' })
+  })
   await page.waitForTimeout(420)
 
   const bounds = await button.boundingBox()
