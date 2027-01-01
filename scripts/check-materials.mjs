@@ -27,15 +27,19 @@ async function check(width, height) {
   const heading = page.getByRole('heading', { name: 'Materiali', level: 1 })
   await heading.waitFor()
   await page.evaluate(() => document.fonts.ready)
-  assert.deepEqual(await page.locator('article h2').allTextContents(), ['Superficie', 'Fluttuante'])
+  assert.deepEqual(await page.locator('article h2').allTextContents(),
+    ['Scheda e suggerimento', 'Superficie', 'Fluttuante', 'Buone pratiche'])
   assert.equal(await page.locator('.reader nav [aria-current=page]').innerText(), 'Materiali')
   assert.equal(await page.locator('a[href="#fondamenti/ombre"]').count(), 0)
   for (const [i, title] of ['Superficie', 'Fluttuante'].entries()) {
     const group = page.locator('article section').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
-    assert.deepEqual(await group.locator('code').allTextContents(), levels.slice(i * 4, i * 4 + 4).map(id => 'material-' + id))
+    assert.deepEqual(await group.locator('figcaption code').allTextContents(),
+      levels.slice(i * 4, i * 4 + 4).map(id => 'material-' + id))
   }
   const styles = await page.evaluate(levels => levels.map(id => {
-    const el = document.querySelector('article .material-' + id)
+    const samples = document.querySelectorAll('article .material-grid .material-stage .material-' + id)
+    if (samples.length !== 1) throw Error('Campioni material-' + id + ': ' + samples.length)
+    const el = samples[0]
     const style = getComputedStyle(el)
     const rect = el.getBoundingClientRect()
     return {
