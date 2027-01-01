@@ -1,4 +1,4 @@
-import { motionMedia } from '../motion/runtime'
+import { motionMedia } from './runtime'
 import { useLayoutEffect, useState, type PointerEvent } from 'react'
 
 // Anticipate once per mouse entry. Don't replay after a press or a motion

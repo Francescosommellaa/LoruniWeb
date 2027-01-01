@@ -64,32 +64,7 @@
 @media (forced-colors: active) {
   .collapse-trigger:disabled { color: GrayText; }
 }
-
-/* The zero-minimum row follows the intrinsic height, including nested transitions.
-   Release the clip once open so focus rings and overlays remain intact. */
-.collapse-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr;
-  transition: none;
-}
-.collapse-track { min-height: 0; transition: none; }
 .collapse-content {
   display: flow-root;
   padding: var(--collapse-inset) var(--collapse-inset) var(--collapse-space);
-}
-.collapse-panel[inert] {
-  grid-template-rows: 0fr;
-  overflow: clip;
-  visibility: hidden;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .collapse-panel {
-    transition: grid-template-rows var(--motion-open), overflow var(--motion-instant-time) var(--motion-open-time) allow-discrete;
-  }
-  .collapse-panel[inert] {
-    transition: grid-template-rows var(--motion-exit), visibility var(--motion-instant-time) var(--motion-exit-time);
-  }
-  .collapse-track { transition: var(--motion-content-in); }
-  .collapse-panel[inert] > .collapse-track { opacity: 0; transition: var(--motion-content-out); }
 }

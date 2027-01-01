@@ -60,7 +60,6 @@
   min-width: 0;
   overflow-wrap: anywhere;
   background-color: var(--cella-fill);
-  transition: none;
 }
 .griglia-cella[data-solid] { --cella-fill: var(--griglia-paper); }
 .griglia-cella:focus-within {
@@ -72,9 +71,6 @@
   .griglia-cella:hover {
     background-color: var(--cella-highlight);
   }
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .griglia-cella { transition: background-color var(--motion-detail); }
 }
 
 .griglia-croci {

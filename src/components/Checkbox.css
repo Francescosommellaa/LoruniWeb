@@ -9,13 +9,6 @@
   height: 80%;
   color: var(--colori-semantici-ui-text-inverse);
   stroke-width: 3;
-  opacity: 0;
-  scale: .6;
-}
-.checkbox-square input:checked:not(:indeterminate) + svg,
-.checkbox-square input:indeterminate ~ svg:last-child {
-  opacity: 1;
-  scale: 1;
 }
 @media (hover: hover) {
   .loruni-checkbox .field-label:hover input:enabled:is(:checked, :indeterminate) {
@@ -30,10 +23,6 @@
 }
 .loruni-checkbox .checkbox-square input[aria-invalid="true"] {
   border: var(--dimensions-border-strong) solid var(--field-error);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .checkbox-square input:enabled ~ svg { transition: opacity var(--motion-press-time) var(--motion-out), scale var(--motion-exit-time) var(--motion-out); }
 }
 @media (forced-colors: active) {
   .checkbox-square svg { color: CanvasText; }

@@ -20,6 +20,20 @@
 | Direzione | Le frecce orizzontali di Button, Link negli esempi e NavigationLink usano Spacing 4 in 210 ms. Mantieni i rispettivi gesti di pressione e focus. Le icone fisse, le diagonali e i passi dello Scroller restano distinti. |
 | Interruzione | Banner, Toast e Action Button aspettano la fine o la cancellazione della dissolvenza. Status Dot e Skeleton ripetono solo il ciclo nato al montaggio. Il ripristino del movimento non riavvia i cicli interrotti. |
 
+### Primitive riutilizzabili
+
+1 gennaio 2027 · [#357](https://github.com/Francescosommellaa/LoruniWeb/issues/357). In ogni famiglia di Movimento scegli un gesto. La demo conserva il componente reale. **Riusa il movimento** mostra la chiamata alla primitiva, gli stati che la comandano e un esempio da copiare sotto `src/`. Le ricette di pagina coprono anche effetti privi di un comando dedicato. Una primitiva può servire più gesti e più componenti.
+
+| Funzione | Punti di ingresso in [src/motion](../src/motion/) | Responsabilità del chiamante |
+| --- | --- | --- |
+| Pressione, selezione, numero | `Wave`, `useWave`, `choicePress`, `rebound`, `snapSwitch`, `stepNumber` | Stato, valore, bersaglio e direzione. Usa Button e NavigationLink per le superfici interattive. |
+| Comandi, simboli, tinte | `MotionGlyph`, `Eye`, `Cross`, `motion-swap`, `motion-palette`, `motion-surface`, `motion-crossfade` | Stato accessibile, simbolo visibile e colori della variante. |
+| Menu e pannelli | `Exploration`, `useSectionLine`, `useChevron`, `Reveal`, `motion-panel`, `motion-dismiss` | Elemento selezionato, apertura, posizione, focus e momento dello smontaggio. |
+| Stato e attesa | `motion-rise`, `motion-scale`, `motion-progress`, `Pulse`, `Shimmer`, `motion-shake` | Percorso, intensità, visibilità, attivazione e identità del ciclo. |
+| Pagina e contenuti | `usePageScroll`, `scrollToStep`, `horizontalWheel`, `useThemeTransition`, `Cover`, `ImpulsoSoft`, `Nebbia`, `animateCursor`, `SmokeEffect` | Un solo gestore per superficie, destinazione e pulizia al cambio di pagina. |
+
+Per aggiungere un uso, importa la primitiva nel controllo e associa l’esempio compilabile in [Bindings](../studio/motion/Bindings.tsx) alla [ricetta](../studio/motion/recipes.ts). Tieni le dimensioni, la semantica e i colori finali nel controllo. Per la verifica esegui i [controlli di audit](DESIGN-SYSTEM-AUDIT.md).
+
 ## Famiglie di movimento
 
 29 dicembre 2026 · I riferimenti descrivono i gesti già presenti nel Design System. Si applicano alla proprietà animata. Nello stesso Button convivono l’Onda organica, la direzione dell’icona e il focus funzionale. L’attivazione resta immediata. Non attendere l’ultimo fotogramma per aggiornare il valore, seguire un indirizzo o escludere un comando.
@@ -27,7 +41,7 @@
 | Famiglia | Gesto e riferimento | Ritorno e interruzione |
 | --- | --- | --- |
 | Organica | Onda dal centro, fronte in 560 ms e rientro in 320 ms con `ease-in-out`. In tenuta il taglio si ferma al 60% della larghezza. SmokeEffect lascia una traccia di 850 ms solo durante il trascinamento. Nebbia segue l’estremo mobile della selezione. | Riparti dal fronte visibile. Al rilascio il fumo già emesso si dissipa e il margine di Nebbia sfuma in 180 ms. La selezione rimane nitida. |
-| Elastica | `elastic-choice.css` fissa la pressione al 91% in 90 ms e l’assestamento in 340 ms, con minimo 76% al 20% e picco 111% al 58%. | Comprimi solo l’indicatore attivo. Lascia fermi etichetta e bersaglio. Radio contrae il nucleo uscente. Switch limita il superamento entro il bordo. I valori degli slider seguono la presa senza interpolazione. |
+| Elastica | `src/motion/choices.css` fissa la pressione al 91% in 90 ms e l’assestamento in 340 ms, con minimo 76% al 20% e picco 111% al 58%. | Comprimi solo l’indicatore attivo. Lascia fermi etichetta e bersaglio. Radio contrae il nucleo uscente. Switch limita il superamento entro il bordo. I valori degli slider seguono la presa senza interpolazione. |
 | Spaziale | Le frecce orizzontali equivalenti di comandi, link dimostrativi, ritorni e indici usano Spacing 4 e `--icon-motion` (210 ms, `ease-in-out`). Sospesa si apre in 270 ms. Il rientro dura 270 ms nella famiglia Select, 180 ms negli altri pannelli. BackToTop raccoglie la linea in 360 ms. | La direzione dipende dal percorso. L’icona torna una sola volta e il testo resta fermo. Inverti dal punto visibile. Conserva il movimento diagonale delle copertine e i gesti specifici della home. |
 | Funzionale | Impulso Soft mostra subito il contorno e dissolve l’impulso in 220 ms. Scia accompagna il testo in 320 ms, il suo spessore cambia in 170 ms. Brace espande la presa in 210 ms. Cursor mantiene immediati il centro e il gesto. | Lascia al browser focus, selezione, posizione del puntatore e scorrimento. Al cambio di stato conserva il segno necessario alla lettura. Un’interruzione non deve accodare un secondo gesto. |
 
@@ -96,7 +110,7 @@ Dal 28 dicembre 2026 Select e Studio/Sito web usano la stessa superficie in `src
 
 ### Collapse
 
-29 dicembre 2026 · [Collapse](../src/components/Collapse.css) segue Select Sospesa nel flusso della pagina. La riga della griglia passa da 0fr a 1fr in 270 ms e rientra in 180 ms. Il contenuto compare in 145 ms dopo 65 ms e scompare in 85 ms. La classe condivisa `floating-chevron` ruota la freccia in 170 ms a partire dallo stesso cambio di stato. Tutti i passaggi usano `ease-in-out`.
+29 dicembre 2026 · [Reveal](../src/motion/disclosure.css) segue Select Sospesa nel flusso della pagina. La riga della griglia passa da 0fr a 1fr in 270 ms e rientra in 180 ms. Il contenuto compare in 145 ms dopo 65 ms e scompare in 85 ms. La classe condivisa `floating-chevron` ruota la freccia in 170 ms a partire dallo stesso cambio di stato. Tutti i passaggi usano `ease-in-out`.
 
 La griglia segue l’altezza intrinseca anche se cambia una sezione interna. Durante il gesto limita il disegno al pannello, poi libera il contorno dei controlli. Inverti dal fotogramma corrente. La chiusura rende subito inerte il contenuto. Con movimento ridotto applica lo stato finale anche a metà transizione, senza replay al ripristino.
 
@@ -178,7 +192,7 @@ Nel RangeSlider solo il cursore afferrato si comprime, si deforma e rimbalza. Im
 
 ### Avatar
 
-29 dicembre 2026 · [Avatar](../src/components/Avatar.css) incrocia le opacità di foto e iniziali in 210 ms con `ease-in-out` dopo il caricamento. Alla rimozione della foto torna alle iniziali con lo stesso ritmo. Inverti dal punto visibile solo per la stessa persona. Lascia fermi cerchio e nome. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay.
+29 dicembre 2026 · [Avatar](../src/motion/interaction.css) incrocia le opacità di foto e iniziali in 210 ms con `ease-in-out` dopo il caricamento. Alla rimozione della foto torna alle iniziali con lo stesso ritmo. Inverti dal punto visibile solo per la stessa persona. Lascia fermi cerchio e nome. Con movimento ridotto o colori forzati applica subito lo stato finale senza replay.
 
 ### Video
 
@@ -302,7 +316,7 @@ In tenuta il colore si ripiega anche dentro l’onda. Le correnti hanno tempi e 
 
 Il 28 dicembre 2026 il titolare ha precisato la sequenza dopo un esito confermato. L’onda del clic raggiunge i bordi e il fondo resta nel colore di riposo finché la spunta è visibile. Ignorare le attivazioni successive senza riavviare la conferma. Solo quando riappare il contenuto, se il puntatore è ancora sul pulsante, far riaffiorare l’hover dal centro senza uno stacco uniforme. Se il puntatore è uscito o il gesto era un tocco senza hover, lasciare il fondo a riposo.
 
-29 dicembre 2026 · Durante Loading si muove soltanto lo shaker Parisienne. [Shaker.css](../src/components/Shaker.css) definisce un unico ciclo di 1400 ms per Shaker, Button, Action Button, campi di scelta e File Upload. Durante il trasferimento simulato conserva il progresso nativo accessibile e lascia visibile solo lo shaker come indicatore animato. Due scosse diagonali con una lieve rotazione del polso, poi una pausa. Al termine del caricamento rimuovere lo shaker. Con movimento ridotto conservare la sagoma ferma anche al cambio di preferenza durante il gesto.
+29 dicembre 2026 · Durante Loading si muove soltanto lo shaker Parisienne. [motion-shake](../src/motion/cycles.css) definisce un unico ciclo di 1400 ms per Shaker, Button, Action Button, campi di scelta e File Upload. Durante il trasferimento simulato conserva il progresso nativo accessibile e lascia visibile solo lo shaker come indicatore animato. Due scosse diagonali con una lieve rotazione del polso, poi una pausa. Al termine del caricamento rimuovere lo shaker. Con movimento ridotto conservare la sagoma ferma anche al cambio di preferenza durante il gesto.
 
 Nello Studio la spunta conferma la registrazione di una prova locale o la copia riuscita del codice. Il semplice confronto delle taglie non mostra spunte. Mantenere nome, focus e dimensioni. Ripetere con tocco, Invio e Spazio, annullamento, azioni rapide e attivazione di movimento ridotto durante il gesto. In modalità ridotta mostrare subito i cambi di stato senza movimento.
 

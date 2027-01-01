@@ -42,9 +42,6 @@ button:enabled { cursor: pointer; }
   border: var(--dimensions-border-default) solid currentColor;
   transform: translateY(-200%);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .skip-link { transition: transform var(--motion-exit); }
-}
 .skip-link:focus { transform: translateY(0); }
 #main:focus { outline: none; }
 

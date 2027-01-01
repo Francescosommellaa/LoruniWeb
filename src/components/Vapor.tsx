@@ -1,10 +1,10 @@
-import { useId } from 'react'
+import { useId, type Ref } from 'react'
 
 // The theme uses the full texture. Skeleton reveals it along two soft trails.
-export function Vapor({ className, tinted = false }: { className: string, tinted?: boolean }) {
+export function Vapor({ className, tinted = false, ref }: { className: string, tinted?: boolean, ref?: Ref<SVGSVGElement> }) {
   const id = useId()
   return (
-    <svg className={className} aria-hidden="true" width="320" height="180"
+    <svg ref={ref} className={className} aria-hidden="true" width="320" height="180"
       viewBox={tinted ? '0 0 160 60' : '0 0 320 180'} preserveAspectRatio={tinted ? 'none' : 'xMidYMid slice'}>
       <filter id={id} colorInterpolationFilters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency=".014 .036" numOctaves="4" seed="23" />

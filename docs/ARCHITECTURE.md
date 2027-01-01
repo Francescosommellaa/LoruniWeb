@@ -24,6 +24,12 @@ Per provenienza e manutenzione delle skill seguire [la guida del sito](SKILLS.md
 
 Node 24 consigliato (`.nvmrc`), minimo 22.12; pnpm fissato nel campo `packageManager`, lockfile versionato. Avvio `pnpm dev`, produzione `pnpm build`, preview `pnpm preview`. La CI ripete `pnpm check` da un'installazione frozen-lockfile.
 
+## Libreria di movimento
+
+`src/motion/` raccoglie sequenze, transizioni, componenti, hook e funzioni di movimento. I punti di ingresso caricano `motion/index.css` e il foglio specifico `motion/site.css` o `motion/studio.css`. Un effetto con grafica propria importa il foglio associato. I controlli possiedono stato semantico, geometria e gestione degli eventi. Per le proprietà animate delegano alla libreria, con un solo gestore per proprietà.
+
+In Studio `motion/recipes.ts` collega i gesti agli esempi TypeScript in `motion/Bindings.tsx`. Il codice copiabile viene estratto dagli stessi esempi compilati e usa import relativi a `src`. Il componente nella demo continua a usare le primitive direttamente, senza dipendere da Studio. Vedi [Movimento](MOTION.md#primitive-riutilizzabili).
+
 ## Studio del Design System
 
 30 dicembre 2026 · [Topbar](../src/components/Topbar.tsx) accetta tre contenuti React. Passa il marchio e l’eventuale menu in `identity`, la navigazione già etichettata in `navigation` e i comandi in `actions`. Solo l’identità è obbligatoria. Inserisci la barra in un contenitore con `container-type: inline-size` per adattarla allo spazio disponibile. Lo Studio compone i tre gruppi e gestisce tema, destinazioni, ricerca e scorrimento. Il componente condiviso non importa il catalogo o la configurazione dello Studio.

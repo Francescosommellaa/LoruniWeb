@@ -1,8 +1,3 @@
-/* Keep the axis stationary even when a drag begins during page entry. */
-@media (prefers-reduced-motion: no-preference) {
-  .components:is(.slider-guide, .range-slider-guide) { animation-name: slider-enter; }
-}
-
 .slider-sizes {
   display: grid;
   gap: var(--dimensions-spacing-12);

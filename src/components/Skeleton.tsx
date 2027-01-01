@@ -1,7 +1,6 @@
 import { repeatOnEntry } from '../motion/runtime'
 import type { CSSProperties, ReactNode } from 'react'
-import { Vapor } from './Vapor'
-import { followSmoke } from './skeleton-smoke'
+import { Shimmer } from '../motion/Cycles'
 import '../styles/materials.css'
 import './Skeleton.css'
 
@@ -14,24 +13,15 @@ export type SkeletonProps = {
   animated?: boolean
 }
 
-// Repeat only the CSS animation created at mount. A media query can cancel it
-// and switch back before the browser delivers a single change event.
-function startSmoke(node: HTMLSpanElement | null) {
-  if (!node) return
-  const layer = node.querySelector<SVGSVGElement>(':scope > .skeleton-smoke')!
-  const flow = repeatOnEntry(layer)
-  if (flow) return followSmoke(layer, flow)
-}
-
 export function Skeleton({
   children, loading = children == null, width, height, shape = 'rounded', animated = true,
 }: SkeletonProps) {
   const smoke = loading && animated
   return (
     <span className="loruni-skeleton" data-shape={shape} style={{ width, height }}
-      inert={loading} aria-hidden={loading || undefined} ref={smoke ? startSmoke : undefined}>
+      inert={loading} aria-hidden={loading || undefined}>
       <span>{children}</span>
-      {smoke && <Vapor className="skeleton-smoke" tinted />}
+      {smoke && <Shimmer play={repeatOnEntry} />}
     </span>
   )
 }

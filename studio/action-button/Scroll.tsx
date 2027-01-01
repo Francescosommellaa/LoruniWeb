@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { scrollPage } from '../../src/components/action-scroll'
+import { scrollPage } from '../../src/motion/action-scroll'
 import { ActionButton } from '../../src/components/ActionButton'
 
 export function Esempio() {

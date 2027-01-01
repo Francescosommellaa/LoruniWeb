@@ -1,3 +1,4 @@
+import { Pulse } from '../motion/Cycles'
 import { repeatOnEntry } from '../motion/runtime'
 import { ControlHint } from './ControlHint'
 import './StatusDot.css'
@@ -15,13 +16,6 @@ export type StatusDotProps = {
   state: keyof typeof labels
 } & ({ label?: boolean, decorative?: false } | { label?: false, decorative: true })
 
-// As in Skeleton, only the animation created on entry can run. Restoring
-// motion after a media change must not replay a previous state.
-function pulseOnEntry(node: HTMLSpanElement | null) {
-  if (!node) return
-  repeatOnEntry(node)
-}
-
 export function StatusDot({ state, label = false, decorative = false }: StatusDotProps) {
   const name = labels[state]
   const standalone = !label && !decorative
@@ -30,7 +24,7 @@ export function StatusDot({ state, label = false, decorative = false }: StatusDo
       role={standalone ? 'img' : undefined} aria-label={standalone ? name : undefined}
       title={standalone ? name : undefined} aria-hidden={decorative || undefined}>
       <span className="status-dot-mark" aria-hidden="true">
-        <span key={state} className="status-dot-wave" ref={pulseOnEntry} />
+        <Pulse key={state} className="status-dot-wave" play={repeatOnEntry} />
       </span>
       {label && name}
     </span>

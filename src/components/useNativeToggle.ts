@@ -1,5 +1,5 @@
 import { useEffectEvent, useImperativeHandle, useLayoutEffect, useState, type ComponentPropsWithRef, type RefObject } from 'react'
-import type { ChoiceSize } from './elastic-choice'
+import type { ChoiceSize } from '../motion/elastic-choice'
 import type { FieldProps } from './Field'
 
 export type NativeToggleProps = Omit<ComponentPropsWithRef<'input'>,

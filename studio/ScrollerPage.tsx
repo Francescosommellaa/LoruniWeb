@@ -33,7 +33,7 @@ function sample(Example: typeof Verticale, source: string) {
     demo: <Cursor enabled buttonStates style={{ padding: 'var(--gap)' }}>
       <StudioSurface.Consumer>{surface => <Example foto={foto} surface={surface} />}</StudioSurface.Consumer>
     </Cursor>,
-    code: source.replaceAll('../../src/components/', './components/').trim(),
+    code: source.replaceAll('../../src/', './').trim(),
   }
 }
 

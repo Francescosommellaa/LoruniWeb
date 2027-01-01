@@ -8,7 +8,7 @@ export type ShakerProps = {
 
 export function Shaker({ size = 'medium', decorative, label = 'Caricamento', className }: ShakerProps) {
   const shaker = (
-    <svg className={className ? 'loruni-shaker ' + className : 'loruni-shaker'} data-shaker-size={size}
+    <svg className={className ? 'loruni-shaker motion-shake ' + className : 'loruni-shaker motion-shake'} data-shaker-size={size}
       viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 5V2.8a.8.8 0 0 1 .8-.8h4.4a.8.8 0 0 1 .8.8V5" />

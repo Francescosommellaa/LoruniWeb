@@ -12,7 +12,7 @@ import { cursorAssets } from '../src/components/cursor/cursor-assets'
 import './cursor-previews.css'
 import './cursor-page.css'
 
-const code = (source: string) => source.replaceAll(/(?:\.\.\/)+src\/components\//g, './components/')
+const code = (source: string) => source.replaceAll(/(?:\.\.\/)+src\//g, './')
   .replace("from '../SmokeArtwork'", "from '../studio/SmokeArtwork'").trim()
 
 export const cursorGuide: ComponentGuide = {

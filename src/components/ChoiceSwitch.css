@@ -66,7 +66,6 @@
   cursor: not-allowed;
 }
 .choice-switch .switch-track label[aria-disabled] svg {
-  transition: none;
   color: var(--link-disabled);
 }
 .choice-switch .switch-track[aria-disabled] {
@@ -79,14 +78,6 @@
 }
 .choice-switch .switch-track[aria-disabled] label input + svg { color: var(--disabled-mark); }
 .choice-switch .switch-track[aria-disabled] label input:checked + svg { color: var(--disabled-track); }
-
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .choice-switch .switch-thumb[data-press] {
-    animation: none;
-    scale: var(--elastic-press);
-  }
-  .choice-switch svg { transition: rotate var(--elastic-hover-duration) var(--elastic-easing); }
-}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .choice-switch [data-anticipate] label:hover:not([aria-disabled]) svg {
     rotate: var(--switch-hover-angle);
@@ -97,7 +88,6 @@
 }
 @media (forced-colors: active) {
   .choice-switch .switch-track { outline: var(--dimensions-border-default) solid CanvasText; }
-  .choice-switch .switch-track, .choice-switch .switch-thumb { animation: none; transition: none; }
   .choice-switch .switch-thumb { background: CanvasText; box-shadow: none; }
   .choice-switch .switch-track label svg { forced-color-adjust: none; color: CanvasText; }
   .choice-switch .switch-track label :checked + svg { color: Canvas; }

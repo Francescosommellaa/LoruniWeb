@@ -4,8 +4,8 @@ import { ActionButton } from '../../src/components/ActionButton'
 import { Button } from '../../src/components/Button'
 import { Cursor } from '../../src/components/cursor/Cursor'
 import { cursorAssets } from '../../src/components/cursor/cursor-assets'
-import { SmokeEffect } from '../../src/components/cursor/SmokeEffect'
-import { useSceneMotion } from '../../src/components/cursor/pointer-surface'
+import { SmokeEffect } from '../../src/motion/SmokeEffect'
+import { useSceneMotion } from '../../src/motion/pointer-surface'
 import { SmokeArtwork } from '../SmokeArtwork'
 
 const scenes = ['Tramonto', 'Eclissi', 'Chiaro', 'Scuro']

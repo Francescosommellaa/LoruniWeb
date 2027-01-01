@@ -4,7 +4,7 @@ import {
 } from 'react'
 import { CircleAlert } from 'lucide-react'
 import { Field, type FieldProps } from './Field'
-import { choicePress, rebound, type ChoiceSize } from './elastic-choice'
+import { choicePress, rebound, type ChoiceSize } from '../motion/elastic-choice'
 import './RadioButton.css'
 
 type OptionText = Pick<FieldProps, 'label'> & { description?: string }
@@ -138,7 +138,7 @@ export function RadioButton({
             if (event.currentTarget.checked) group.select(value)
             onChange?.(event)
           }} />
-        <span className="radio-core" aria-hidden="true" />
+        <span className="radio-core motion-core" aria-hidden="true" />
       </span>}
     </Field>
   </div>

@@ -1,0 +1,84 @@
+.motion-shake { transform: rotate(-32deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-shake {
+    --swing: var(--shake-distance, var(--dimensions-spacing-2));
+    --back: calc(-1 * var(--swing));
+    animation: shaker-parisienne var(--motion-shaker) infinite;
+  }
+}
+
+@keyframes shaker-parisienne {
+  0%, 62%, 100% { transform: rotate(-32deg); }
+  10%, 32% { transform: translate(var(--back), var(--back)) rotate(-52deg); }
+  21%, 43% { transform: translate(var(--swing), var(--swing)) rotate(-24deg); }
+  53% { transform: rotate(-37deg); }
+}
+.motion-shimmer { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-shimmer {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    /* Keep curls round and let the soft edges extend past the clip. */
+    width: auto;
+    min-width: calc(100% + var(--dimensions-spacing-4));
+    aspect-ratio: 1.8;
+    height: 100%;
+    filter: blur(.75px);
+    color: var(--material-stroke);
+    opacity: 0;
+    animation: skeleton-smoke var(--motion-flow);
+  }
+  :is(.loruni-skeleton:nth-child(even), :nth-child(even) > .loruni-skeleton:only-child) > .motion-shimmer {
+    animation-delay: calc(var(--motion-flow-time) / -2);
+  }
+  :is(.loruni-skeleton:nth-child(3n), :nth-child(3n) > .loruni-skeleton:only-child) > .motion-shimmer {
+    animation-delay: calc(var(--motion-flow-time) / -4);
+  }
+}
+/* The clock also gates the smoke when the user stops motion. */
+@keyframes skeleton-smoke {
+  0%, 100% { opacity: .93; }
+  50% { opacity: .91; }
+}
+.motion-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+}
+
+@keyframes status-dot-pulse {
+  from { opacity: .42; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.5); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-pulse { animation: status-dot-pulse var(--motion-status); }
+}
+.loruni-misura {
+  transition: none;
+}
+.loruni-misura svg {
+  transition: none;
+}
+.misura-fill {
+  transition: none;
+}
+.misura-pie {
+  transition: none;
+}
+.motion-progress[data-pending] svg { rotate: 2turn; }
+
+@starting-style {
+  .motion-progress[data-pending] svg { rotate: 0turn; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-progress[data-pending] svg { transition: rotate var(--motion-turn); }
+}

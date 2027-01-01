@@ -40,8 +40,6 @@
   display: grid;
   flex: none;
   grid-template-rows: 1fr;
-  transition: grid-template-rows var(--motion-open), margin var(--motion-open),
-    opacity var(--motion-open), transform var(--motion-open);
 }
 
 .toast-slot[data-behind] {
@@ -55,7 +53,6 @@
   align-items: center;
   gap: var(--dimensions-spacing-12);
   padding: var(--dimensions-spacing-12) var(--dimensions-spacing-12) var(--dimensions-spacing-12) var(--inset);
-  transition: padding-bottom var(--motion-open);
 }
 .toast-slot[data-behind] .toast-card { padding-bottom: var(--dimensions-spacing-24); }
 
@@ -64,16 +61,6 @@
   margin-bottom: 0;
   opacity: 0;
   transform: translateY(var(--inset));
-  transition-duration: var(--motion-exit-time);
-}
-.loruni-toast:has(.toast-slot[data-leaving]) :is(.toast-slot, .toast-card) { transition-duration: var(--motion-exit-time); }
-
-@starting-style {
-  .toast-slot:first-child:not(:only-child) {
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transform: translateY(var(--inset));
-  }
 }
 
 .toast-content {
@@ -99,7 +86,4 @@
 @media (width < 48rem), (height < 36rem) {
   .loruni-toast { max-height: 44dvh; }
   .loruni-modal .loruni-toast { max-height: 36dvh; }
-}
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .toast-slot, .toast-card { transition: none; }
 }

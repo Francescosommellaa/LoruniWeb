@@ -3,7 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { MotionProvider } from './components/MotionProvider'
 import { SiteNebbia } from './components/SiteNebbia'
-import { ImpulsoSoft } from './components/ImpulsoSoft'
+import { ImpulsoSoft } from './motion/ImpulsoSoft'
 import './index.css'
 import './components/Brace.css'
 import 'vanilla-cookieconsent/dist/cookieconsent.css'
@@ -14,6 +14,7 @@ import PrivacyPolicy from './pages/legal/PrivacyPolicy'
 import CookiePolicy from './pages/legal/CookiePolicy'
 import { getLegalDocument } from './lib/legal-config'
 import { applyLegalMetadata } from './lib/legal-metadata'
+import './motion/site.css'
 
 const legalDocument = getLegalDocument(window.location.pathname)
 if (legalDocument) applyLegalMetadata(legalDocument)

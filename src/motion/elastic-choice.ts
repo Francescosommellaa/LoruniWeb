@@ -1,5 +1,5 @@
 import type { HTMLAttributes, SyntheticEvent } from 'react'
-import './elastic-choice.css'
+import '../components/elastic-choice.css'
 
 export type ChoiceSize = 'compact' | 'default' | 'touch' | 'large'
 

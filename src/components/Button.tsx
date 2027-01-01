@@ -1,4 +1,5 @@
-import { useContext, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
+import { useWave } from '../motion/useWave'
+import { useContext, useRef, type ReactElement, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { Shaker } from './Shaker'
 import { ControlHint } from './ControlHint'
@@ -49,34 +50,12 @@ export function ButtonBody({ input, feedback }: {
     throw Error('Button richiede testo per showLabelWhileLoading')
   }
   const blocked = loading || unavailable === true || unavailable === 'true'
-  const [phase, setPhase] = useState<'contact' | 'release' | 'return'>()
-  const surface = useRef<HTMLSpanElement>(null)
   const suppressedPress = useRef(false)
   const wave = !blocked && !disabled
   const showCheck = confirmed && !blocked && !disabled
   const locked = disabled || blocked || showCheck
-  if (!wave && phase) setPhase(undefined)
   const only = iconPosition === 'only'
-
-  // Arm the return for asynchronous success too. The caller decides when
-  // the check disappears, independently of the preceding press.
-  if (wave && showCheck && phase !== 'return') setPhase('return')
-  const gesture = showCheck ? 'confirmed' : phase
-
-  useLayoutEffect(() => {
-    if (gesture !== 'release' && gesture !== 'return') return
-    // Both completion and cancellation (e.g. live reduced motion) clear the same gesture.
-    const release = surface.current?.parentElement?.getAnimations().find(a =>
-      a instanceof CSSAnimation && a.animationName === 'button-release')
-    const finish = () => setPhase(undefined)
-    if (!release) return finish()
-    release.addEventListener('finish', finish)
-    release.addEventListener('cancel', finish)
-    return () => {
-      release.removeEventListener('finish', finish)
-      release.removeEventListener('cancel', finish)
-    }
-  }, [gesture, wave])
+  const { phase, setPhase, gesture, surface } = useWave(wave, showCheck)
 
   const shaker = loading ? <Shaker decorative className="button-shaker" size={size} /> : undefined
   const withLabel = loading && showLabelWhileLoading

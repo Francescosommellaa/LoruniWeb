@@ -1,0 +1,187 @@
+/* The zero-minimum row follows the intrinsic height, including nested transitions.
+   Release the clip once open so focus rings and overlays remain intact. */
+.motion-reveal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  transition: none;
+}
+.motion-track { min-height: 0; transition: none; }
+.motion-reveal[inert] {
+  grid-template-rows: 0fr;
+  overflow: clip;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-reveal {
+    transition: grid-template-rows var(--motion-open), overflow var(--motion-instant-time) var(--motion-open-time) allow-discrete;
+  }
+  .motion-reveal[inert] {
+    transition: grid-template-rows var(--motion-exit), visibility var(--motion-instant-time) var(--motion-exit-time);
+  }
+  .motion-track { transition: var(--motion-content-in); }
+  .motion-reveal[inert] > .motion-track { opacity: 0; transition: var(--motion-content-out); }
+}
+[data-chevron="right"][aria-expanded="true"] .floating-chevron { transform: rotate(90deg); }
+[data-chevron="down"][aria-expanded="true"] .floating-chevron { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-chevron]:enabled .floating-chevron {
+    transition: transform var(--motion-detail-fast), rotate var(--motion-anticipate);
+  }
+  [data-chevron][data-anticipate]:enabled .floating-chevron { rotate: 18deg; }
+  [data-chevron][data-anticipate]:enabled[aria-expanded="true"] .floating-chevron { rotate: -18deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-chevron { transition: transform var(--motion-detail-fast); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-chevron { transition: none; }
+}
+
+/* Only the inset is animated. The engine owns both track pieces and the thumb. */
+@property --brace-inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@media (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    /* Over the native gutter the scroller is hovered but its content is not. */
+    @media (hover: hover) {
+      :where(html, .brace):hover:not(:disabled, :has(> :hover)) { --brace-inset: 0px; }
+    }
+    :where(html, .brace) {
+      transition: none;
+    }
+    @media (hover: hover) {
+      @media (prefers-reduced-motion: no-preference) {
+        :where(html, .brace) {
+          --brace-transition: --brace-inset var(--motion-detail);
+          transition: var(--brace-transition);
+        }
+      }
+    }
+  }
+}
+
+@supports selector(::-webkit-scrollbar) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .select-menu.brace[data-scrollable]:popover-open {
+      transition: var(--menu-opening), var(--brace-transition);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .select-menu:not(:popover-open):has(.select-confirm) {
+    --choice-wait: calc(var(--selection-duration) - var(--motion-overlap-time));
+  }
+  /* Fade the two inks together so the text underneath never bleeds through. */
+  .select-menu:not(:popover-open) .select-options:has(.select-confirm) {
+    opacity: 0;
+    transition: opacity var(--motion-fade) var(--choice-wait);
+  }
+  .select-menu:not(:popover-open) .select-options:has(.select-confirm) :is([role="option"], .floating-caption) {
+    opacity: 1;
+    transition: none;
+  }
+  .select-menu:not(:popover-open):has(.select-confirm) [role="option"][aria-selected="true"] {
+    color: var(--menu-ink);
+    background: transparent;
+  }
+  .select-menu:not(:popover-open) .select-confirm {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    background: var(--menu-ink);
+    color: var(--menu-paper);
+    animation: select-confirm var(--selection-duration) var(--selection-easing) both;
+  }
+}
+
+@media (forced-colors: active) {
+  .select-menu:not(:popover-open):has(.select-confirm) { transition: none; }
+}
+
+@media (forced-colors: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    .multiselect-panel [role="option"]:not([aria-disabled]) > .multiselect-sign { transition: rotate var(--motion-detail); }
+    .multiselect-panel [role="option"]:not([aria-disabled])::before {
+      transition: opacity var(--motion-detail), translate var(--motion-detail), clip-path var(--motion-detail),
+        background-color var(--motion-fade);
+    }
+    .multiselect-panel [role="option"]::after { transition: opacity var(--motion-detail); }
+  }
+}
+
+@media (forced-colors: none) {
+  .filter-menu[data-pointer] input:focus {
+    animation: none;
+  }
+}
+.filter-search, .filter-search .loruni-field { transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .filter-search .loruni-field { transition: margin-inline-start var(--motion-detail-fast); }
+  .filter-search .filter-back[data-size] { transition: var(--motion-content-out), box-shadow var(--motion-detail); }
+  .filter-panel[data-nested] .filter-back[data-size] { transition: var(--motion-content-in), box-shadow var(--motion-detail); }
+  /* Move the viewport inside the menu padding. Translating its contents adds a horizontal rail. */
+  .filter-menu:popover-open .brace-window {
+    transition: translate var(--motion-detail-fast), var(--brace-transition, --brace-inset var(--motion-instant-time));
+  }
+  .filter-search { opacity: 0; transition: var(--motion-content-out); }
+  .filter-menu:popover-open .filter-search { opacity: 1; transition: var(--motion-content-in); }
+  @starting-style {
+    .filter-menu:popover-open [data-nested] .loruni-field { margin-inline-start: 0; }
+    .filter-menu:popover-open [data-nested] .filter-back { opacity: 0; }
+    .filter-menu:popover-open .brace-window { translate: calc(-1 * var(--dimensions-spacing-4)) 0; }
+    .filter-menu:popover-open [data-nested] .brace-window { translate: var(--dimensions-spacing-4) 0; }
+    .filter-menu:popover-open .filter-search { opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loruni-modal[open] { transition-property: opacity, transform; }
+}
+.toast-slot {
+  transition: grid-template-rows var(--motion-open), margin var(--motion-open),
+    opacity var(--motion-open), transform var(--motion-open);
+}
+.toast-card {
+  transition: padding-bottom var(--motion-open);
+}
+.toast-slot[data-leaving] {
+  transition-duration: var(--motion-exit-time);
+}
+.loruni-toast:has(.toast-slot[data-leaving]) :is(.toast-slot, .toast-card) { transition-duration: var(--motion-exit-time); }
+
+@starting-style {
+  .toast-slot:first-child:not(:only-child) {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(var(--inset));
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .toast-slot, .toast-card { transition: none; }
+}
+.motion-dismiss {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-dismiss {
+    transition: opacity var(--icon-motion), grid-template-rows var(--icon-motion);
+  }
+  .motion-dismiss[inert] { opacity: 0; grid-template-rows: 0fr; }
+  @starting-style {
+    .motion-dismiss { opacity: 0; grid-template-rows: 0fr; }
+  }
+}

@@ -9,7 +9,6 @@
   min-height: var(--dimensions-control-height-touch);
   max-inline-size: 100%;
   overflow-wrap: anywhere;
-  transition: none;
 }
 .navigation-link:not(.control-surface)[data-full] { inline-size: 100%; }
 .navigation-link.control-surface[data-full] {
@@ -59,7 +58,4 @@
 .index-entry:where([href]):active {
   background-color: var(--entry-pressed, var(--colori-semantici-ui-surface-subtle));
   color: var(--entry-ink);
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :where(.navigation-link:not(.control-surface, .scia-anchor)) { transition: background-color var(--motion-exit), color var(--motion-exit); }
 }

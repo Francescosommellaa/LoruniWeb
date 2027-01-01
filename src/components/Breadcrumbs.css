@@ -90,7 +90,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: none;
 }
 .breadcrumbs [data-crumb-icon-only] > span {
   position: absolute;
@@ -106,6 +105,3 @@
   .breadcrumbs :is(a.navigation-link, button):hover { color: var(--crumb-hover); }
 }
 .breadcrumbs :is(a.navigation-link, button):active { color: var(--crumb-pressed); }
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .breadcrumbs :is(a.navigation-link, button) { transition: color var(--icon-motion); }
-}

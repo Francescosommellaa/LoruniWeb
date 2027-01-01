@@ -1,0 +1,74 @@
+.motion-crossfade > [data-visible="false"] { opacity: 0; }
+.motion-crossfade > [data-visible] { transition: none; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-crossfade > [data-visible] {
+    transition: opacity var(--icon-motion);
+  }
+}
+/* Only the palette interpolates. A change of theme or emphasis swaps the
+   foreground and background together, without crossing through grey. */
+@property --badge-ink {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --badge-tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+.motion-palette {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-palette { transition: --badge-ink var(--motion-exit), --badge-tint var(--motion-exit); }
+}
+.breadcrumbs :is(.breadcrumb-label, [aria-current] > span) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .breadcrumbs :is(a.navigation-link, button) { transition: color var(--icon-motion); }
+}
+.motion-surface {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-surface { transition: background-color var(--motion-detail); }
+}
+:where(.navigation-link:not(.control-surface, .scia-anchor)) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :where(.navigation-link:not(.control-surface, .scia-anchor)) { transition: background-color var(--motion-exit), color var(--motion-exit); }
+}
+.scroll-header {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-header { transition: translate var(--motion-scroll), background-color var(--motion-draw); }
+}
+.motion-swap { display: grid; }
+.motion-swap svg {
+  transition: none;
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(var(--motion-scale-from));
+}
+.motion-swap svg[data-visible="true"],
+.motion-swap[data-playing="false"][data-ended="false"] .lucide-play,
+.motion-swap[data-playing="true"] .lucide-pause,
+.motion-swap[data-ended="true"] .lucide-rotate-ccw {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-swap svg { transition: opacity var(--motion-exit), transform var(--icon-motion); }
+}

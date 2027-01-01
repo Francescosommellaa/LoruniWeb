@@ -45,7 +45,7 @@ function sample(demo: ReactNode, source: string) {
   return {
     demo: <Cursor enabled buttonStates className="example-row action-demo">{demo}</Cursor>,
     code: source.replace("import { useExamplePicker } from './useExamplePicker'", pickerCode.trim())
-      .replaceAll('../../src/components/', './components/').trim(),
+      .replaceAll('../../src/', './').trim(),
   }
 }
 

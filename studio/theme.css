@@ -32,68 +32,6 @@
   }
 }
 
-.theme-vapor { display: none; }
-:root[data-changing] .scroll-header { transition-property: translate; }
-/* Rasterize one soft smoke texture, then move its snapshot from the switch. */
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :root[data-changing] .theme-vapor {
-    display: block;
-    position: fixed;
-    inset: 0;
-    width: 320px;
-    height: 180px;
-    mask-image: radial-gradient(ellipse closest-side, black 20%, transparent);
-    pointer-events: none;
-    view-transition-name: vapor;
-    z-index: 4;
-  }
-  ::view-transition { pointer-events: none; }
-  /* Keep the moving disk live instead of crossfading a frozen copy of it. */
-  .topbar-actions .choice-switch { view-transition-name: theme-control; }
-  ::view-transition-group(theme-control) { z-index: 5; }
-  ::view-transition-old(theme-control) { display: none; }
-  ::view-transition-group(theme-control), ::view-transition-new(theme-control) { animation: none; }
-  ::view-transition-group(vapor) {
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    transform: none;
-    /* Fade one fixed blur instead of recomputing its radius on each frame. */
-    backdrop-filter: blur(2px);
-    animation: theme-blur var(--motion-wave) both;
-  }
-  ::view-transition-new(vapor) {
-    height: 100%;
-    transform-origin: var(--theme-origin);
-    animation: theme-smoke var(--motion-wave-time) var(--motion-vapor) both;
-  }
-  ::view-transition-group(root) { animation: none; }
-  ::view-transition-old(root), ::view-transition-new(root) {
-    mix-blend-mode: normal;
-    animation: none;
-  }
-  ::view-transition-new(root) { animation: theme-reveal var(--motion-wave) both; }
-}
-@keyframes theme-smoke {
-  0% { filter: opacity(0); transform: scale(.12); }
-  32% { filter: opacity(.58); }
-  100% { filter: opacity(0); transform: translateY(-18%) scale(1.95); }
-}
-@keyframes theme-reveal {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes theme-blur {
-  0%, 100% { opacity: 0; }
-  46% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  ::view-transition-group(root), ::view-transition-image-pair(root),
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  ::view-transition-old(root), ::view-transition-group(vapor) { display: none; animation: none; }
-}
-
 :root[data-surface="dark"] .index-entry {
   --entry-ink: var(--ink);
   --entry-paper: var(--paper);
@@ -103,7 +41,6 @@
 :root[data-surface="dark"] .index-entry:where([href]:not([aria-current], :active, .vertical-menu a, .compact-nav a)):focus-visible {
   background-color: var(--entry-hover);
 }
-
 :root[data-surface="dark"] .vertical-menu:has(a[aria-current]:hover) .vertical-selection {
   background: var(--colori-semantici-brand-surface);
 }

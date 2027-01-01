@@ -2,8 +2,8 @@ import { motionMedia } from '../motion/runtime'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ChoiceSwitch, type ChoiceSwitchProps } from './ChoiceSwitch'
 import { Field } from './Field'
-import { rebound } from './elastic-choice'
-import { snapSwitch, stillMoving } from './switch-motion'
+import { rebound } from '../motion/elastic-choice'
+import { snapSwitch, stillMoving } from '../motion/switch-motion'
 import { useNativeToggle, type NativeToggleProps } from './useNativeToggle'
 import './Switch.css'
 
@@ -76,7 +76,7 @@ function BinarySwitch(options: BinarySwitchProps) {
     onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
     <Field inline id={id} label={label ?? ''} surface={surface} required={required} disabled={disabled}
       helperText={description} aria-describedby={describedBy}>
-      {control => <span className="switch-track elastic-frame" data-anticipate={hover ? '' : undefined}>
+      {control => <span className="switch-track elastic-frame motion-snap" data-anticipate={hover ? '' : undefined}>
         <input {...props} {...control} {...native} type="checkbox" role="switch" onChange={event => {
           const next = event.currentTarget.checked
           const disk = thumb.current!

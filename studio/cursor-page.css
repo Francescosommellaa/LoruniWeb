@@ -1,7 +1,4 @@
 .components.cursor-guide, .cursor-guide + .component-pages { max-width: 70rem; }
-.components.cursor-guide {
-  animation: none;
-}
 .cursor-guide .scene-help {
   max-width: none;
   min-height: var(--dimensions-control-height-compact);
@@ -70,13 +67,6 @@
 .smoke-lab[data-cursor] .scene-buttons .button-wave canvas,
 .cursor-previews[data-cursor] .button-wave canvas { border-radius: inherit; }
 .scene-buttons button:focus-visible { outline-color: currentColor; box-shadow: 0 0 0 4px var(--ink); }
-@media (prefers-reduced-motion: no-preference) {
-  /* Keep the interaction surface still during entry. */
-  .cursor-guide { transition: opacity var(--motion-detail); }
-  @starting-style {
-    .cursor-guide { opacity: .8; }
-  }
-}
 @media (max-width: 38rem) {
   .cursor-guide h1 { font-size: clamp(2.1rem, 8.6vw, 3rem); line-height: 1.1; }
   .smoke-stage { aspect-ratio: 1; }

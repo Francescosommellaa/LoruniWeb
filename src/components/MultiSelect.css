@@ -138,14 +138,6 @@
       background: var(--multi-over);
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .multiselect-panel [role="option"]:not([aria-disabled]) > .multiselect-sign { transition: rotate var(--motion-detail); }
-    .multiselect-panel [role="option"]:not([aria-disabled])::before {
-      transition: opacity var(--motion-detail), translate var(--motion-detail), clip-path var(--motion-detail),
-        background-color var(--motion-fade);
-    }
-    .multiselect-panel [role="option"]::after { transition: opacity var(--motion-detail); }
-  }
 }
 .multiselect-tools {
   display: flex;

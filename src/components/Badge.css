@@ -1,16 +1,3 @@
-/* Only the palette interpolates. A change of theme or emphasis swaps the
-   foreground and background together, without crossing through grey. */
-@property --badge-ink {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: transparent;
-}
-@property --badge-tint {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: transparent;
-}
-
 .loruni-badge {
   --badge-ink: var(--colori-semantici-ui-text-secondary);
   --badge-tint: var(--colori-semantici-ui-surface-subtle);
@@ -27,7 +14,6 @@
   overflow-wrap: anywhere;
   color: var(--badge-ink);
   background-color: var(--badge-tint);
-  transition: none;
 }
 .loruni-badge[data-size="small"] {
   --badge-icon: var(--dimensions-spacing-12);
@@ -77,9 +63,6 @@
 [data-surface="dark"] .loruni-badge[data-solid] {
   color: var(--badge-ink);
   background-color: var(--badge-tint);
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-badge { transition: --badge-ink var(--motion-exit), --badge-tint var(--motion-exit); }
 }
 @media (forced-colors: active) {
   .loruni-badge { outline: var(--dimensions-border-default) solid CanvasText; }

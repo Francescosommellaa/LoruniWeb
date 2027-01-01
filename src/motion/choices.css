@@ -1,0 +1,192 @@
+.elastic-choice {
+  --elastic-duration: var(--motion-bounce-time);
+  --elastic-easing: var(--motion-ease);
+  --elastic-peak: 1.11;
+  --elastic-press: .91;
+  --elastic-hover-duration: var(--motion-anticipate-time);
+}
+.motion-core { scale: 0; }
+input:checked + .motion-core { scale: 1; }
+.motion-tick svg {
+  opacity: 0;
+  scale: .6;
+}
+.motion-tick input:checked:not(:indeterminate) + svg,
+.motion-tick input:indeterminate ~ svg:last-child {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Removing a duration alone leaves an existing transition on the default "all". */
+:where(.elastic-indicator, .elastic-frame input, .elastic-indicator input,
+    .elastic-fill, .motion-core, .motion-tick svg) { transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.elastic-indicator, .elastic-frame) input:enabled, .slider-axis:has(input:enabled) .elastic-fill {
+    transition: background-color var(--elastic-hover-duration) var(--choice-easing, var(--motion-out));
+  }
+  .elastic-indicator { transition: scale var(--motion-compress-time) var(--choice-easing, var(--motion-out)); }
+  .elastic-indicator[data-bounce] {
+    /* Explicitly cancel any release transition still running underneath. */
+    transition: none;
+    animation: elastic-bounce var(--elastic-duration) var(--elastic-easing);
+    &[data-bounce="running"] { animation-iteration-count: 0; }
+  }
+  .elastic-choice[data-press] .field-label:has(:enabled) > .elastic-indicator,
+  .elastic-frame input:enabled[data-press] + .elastic-indicator {
+    animation: none;
+    scale: var(--elastic-press);
+  }
+}
+.elastic-choice :is(.elastic-indicator, .elastic-frame):has(input:disabled) {
+  transition: none;
+  animation: none;
+}
+/* One progress value keeps the mark and disk in phase, including reversals. */
+@property --switch-position {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+/* Only the hover angle transitions. The snap follows the disk without delay. */
+@property --switch-anticipation {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-snap[data-bounce] {
+    animation: switch-snap var(--elastic-duration) var(--elastic-easing);
+    &[data-bounce="running"] { animation-iteration-count: 0; }
+  }
+  .switch-thumb > span { transition: --switch-anticipation var(--elastic-hover-duration) var(--elastic-easing); }
+  .field-label:hover .switch-track[data-anticipate] input:enabled + .switch-thumb > span {
+    --switch-anticipation: var(--switch-hover-angle);
+  }
+  .field-label:hover .switch-track[data-anticipate] input:enabled:checked + .switch-thumb > span {
+    --switch-anticipation: calc(-1 * var(--switch-hover-angle));
+  }
+}
+.switch-track input:disabled + .switch-thumb,
+.switch-track input:disabled + .switch-thumb > span { transition: none; animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Cancel a running release even when the preference changes mid-press. */
+  .switch-thumb, .switch-thumb > span, .switch-track input { transition: none; }
+}
+
+@keyframes switch-snap {
+  from { --switch-position: var(--switch-from); }
+  58% {
+    --switch-position: clamp(
+      -1 * var(--limit),
+      var(--switch-from) + (var(--switch-end) - var(--switch-from)) * var(--elastic-peak),
+      1 + var(--limit)
+    );
+  }
+  to { --switch-position: var(--switch-end); }
+}
+.choice-switch .switch-track label[aria-disabled] svg {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .choice-switch .switch-thumb[data-press] {
+    animation: none;
+    scale: var(--elastic-press);
+  }
+  .choice-switch svg { transition: rotate var(--elastic-hover-duration) var(--elastic-easing); }
+}
+
+@media (forced-colors: active) {
+  .choice-switch .switch-track, .choice-switch .switch-thumb { animation: none; transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-tick input:enabled ~ svg { transition: opacity var(--motion-press-time) var(--motion-out), scale var(--motion-exit-time) var(--motion-out); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .radio-circle input:enabled + .motion-core {
+    transition: scale var(--motion-exit-time) var(--motion-out);
+  }
+  .radio-circle input:enabled:checked + .motion-core {
+    transition-duration: var(--elastic-duration);
+    transition-timing-function: var(--motion-nucleus);
+  }
+}
+.loruni-choicebox .elastic-choice > .loruni-field {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loruni-choicebox .elastic-choice .loruni-field:has(input:enabled) {
+    transition: background-color var(--elastic-hover-duration) var(--motion-ease), border-color var(--elastic-hover-duration) var(--motion-ease);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slider-axis input:enabled[data-press] + .slider-track .slider-thumb,
+  .range-hit:has(input:first-child[data-press]) + .slider-track .slider-thumb:first-child,
+  .range-hit:has(input:last-child[data-press]) + .slider-track .slider-thumb:last-child {
+    animation: none;
+    scale: var(--elastic-press);
+  }
+  .slider-axis input:enabled[data-press="dragging"] + .slider-track .slider-thumb,
+  .range-hit:has(input:first-child[data-press="dragging"]) + .slider-track .slider-thumb:first-child,
+  .range-hit:has(input:last-child[data-press="dragging"]) + .slider-track .slider-thumb:last-child {
+    scale: var(--elastic-peak) var(--elastic-press);
+  }
+}
+.slider-axis:has(input:disabled) :is(.slider-track, .slider-thumb) {
+  animation: none;
+  transition: none;
+}
+
+@media (hover: hover) {
+  .feedback-ratings input:enabled:not(:checked) + span::after {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .feedback-ratings input:enabled:not(:checked) + span::after {
+      transition: opacity var(--elastic-hover-duration) var(--motion-ease);
+    }
+  }
+}
+.feedback-ratings input:is(:disabled, :not(:checked)) + span { animation: none; }
+.feedback-ratings input:disabled + span { transition: none; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .feedback-ratings input:enabled:active + span { animation: none; scale: var(--elastic-press); }
+}
+
+@media (forced-colors: active) {
+  .feedback-ratings input + .elastic-indicator { animation: none; transition: none; }
+}
+
+@property --number-shift {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.motion-number input, .motion-number [data-digit] {
+  padding-block: max(0px, var(--number-shift)) max(0px, -1 * var(--number-shift));
+}
+.motion-number[data-step]:has(input:disabled) {
+  transition: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-number[data-step] {
+    --direction: 1;
+    animation: number-step var(--elastic-hover-duration) var(--motion-out);
+  }
+  .motion-number[data-step="down"] { --direction: -1; }
+}
+
+@keyframes number-step {
+  from { --number-shift: calc(var(--direction) * var(--dimensions-spacing-4)); }
+  to { --number-shift: 0px; }
+}

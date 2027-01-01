@@ -17,7 +17,7 @@ export function Avatar({ name, src, decorative = false }: AvatarProps) {
   const photo = src && /^\/(?!\/)[^\\\s]+$/.test(src) ? src : undefined
 
   return (
-    <span className="loruni-avatar" role={decorative ? undefined : 'img'}
+    <span className="loruni-avatar motion-crossfade" role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : label} aria-hidden={decorative || undefined}>
       <Portrait key={label} src={photo} letters={letters} />
     </span>

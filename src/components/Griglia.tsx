@@ -49,7 +49,7 @@ export function Griglia({
 export function Cella({ column = 'auto', row = 'auto', solid, className = '', style, children }: CellaProps) {
   const placement = { ...tracks('--cella-col', column), ...tracks('--cella-row', row) }
   return (
-    <div className={('griglia-cella ' + className).trim()} style={{ ...placement, ...style }}
+    <div className={('griglia-cella motion-surface ' + className).trim()} style={{ ...placement, ...style }}
       data-solid={solid || undefined}>
       {children}
     </div>

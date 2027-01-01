@@ -1,7 +1,7 @@
 import { useImperativeHandle, useLayoutEffect, useState,
   type ComponentPropsWithRef, type CSSProperties, type ReactNode } from 'react'
 import { Field, type FieldProps } from './Field'
-import { rebound, type ChoiceSize } from './elastic-choice'
+import { rebound, type ChoiceSize } from '../motion/elastic-choice'
 import { useSliderInput } from './useSliderInput'
 import './Slider.css'
 
