@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { ActionButton } from '../../src/components/ActionButton'
 import { Button } from '../../src/components/Button'
 import { Cursor } from '../../src/components/cursor/Cursor'
+import { cursorAssets } from '../../src/components/cursor/cursor-assets'
 import { SmokeEffect } from '../../src/components/cursor/SmokeEffect'
 import { useSceneMotion } from '../../src/components/cursor/pointer-surface'
 import { SmokeArtwork } from '../SmokeArtwork'
@@ -17,12 +18,15 @@ export function Esempio() {
   return (
     <>
       <p className="scene-help" role="status">{available
-        ? 'Tieni premuto e trascina sulla scena per creare il fumo.'
-        : 'Gli effetti sono disattivati su questo dispositivo. Puoi comunque cambiare scena.'}</p>
+        ? <><span className="gesture-key" aria-hidden="true"><img alt="" src={cursorAssets.draw} /></span>
+          Tieni premuto e trascina sull’immagine. Al rilascio la scia svanisce.</>
+        : 'La scia è disattivata. Puoi comunque cambiare scena.'}</p>
       <Cursor className="smoke-lab" enabled={available}>
         <div className="smoke-stage" data-scene={scenes[scene]}>
-          <div id={sceneId} className="scene-image" data-image={scene < 2 || undefined}><SmokeArtwork scene={scenes[scene]} /></div>
-          <SmokeEffect lightSurface={scenes[scene] === 'Chiaro'} />
+          <div id={sceneId} className="scene-image" data-image="">
+            <SmokeArtwork scene={scenes[scene]} />
+            <SmokeEffect key={scene} lightSurface={scenes[scene] === 'Chiaro'} />
+          </div>
           <div className="scene-title" aria-live="polite" aria-atomic="true">
             <span>0{scene + 1} / 04</span>
             <em>{scenes[scene]}</em>

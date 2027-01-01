@@ -201,4 +201,24 @@
   [data-cursor] .range-hit { --gesture: drag; cursor: var(--cursor-drag), grab; }
   [data-cursor] .range-hit:active { --gesture: press; cursor: var(--cursor-press), pointer; }
   [data-cursor] .range-hit:has(input:disabled) { --gesture: disabled; cursor: var(--cursor-disabled), not-allowed; }
+
+  /* The mouse can leave the track while the browser keeps dragging. Only
+     suppress its free cursor while a live, enabled thumb paints the grip. */
+  :root:has([data-cursor] .slider-axis[data-gripping] input:enabled[data-press]),
+  :root:has([data-cursor] .slider-axis[data-gripping] input:enabled[data-press]) * {
+    cursor: none !important;
+  }
+  [data-cursor] .slider-axis[data-gripping] {
+    > input:enabled[data-press] + .slider-track .slider-thumb::after,
+    .range-hit:has(input:enabled:first-child[data-press]) + .slider-track .slider-thumb:first-child::after,
+    .range-hit:has(input:enabled:last-child[data-press]) + .slider-track .slider-thumb:last-child::after {
+      content: "";
+      place-self: center;
+      width: var(--dimensions-spacing-4);
+      height: var(--dimensions-spacing-4);
+      border-radius: var(--dimensions-radius-full);
+      background: var(--colori-semantici-brand-dominant);
+      box-shadow: 0 0 0 var(--dimensions-border-default) var(--colori-semantici-ui-surface-default);
+    }
+  }
 }

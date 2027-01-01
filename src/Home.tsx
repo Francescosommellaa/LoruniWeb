@@ -137,6 +137,7 @@ function Gallery({ current, move }: { current: number, move: (direction: number)
               fetchPriority={index === 0 ? 'high' : 'low'}
             />
           ))}
+          <SmokeEffect key={current} />
         </div>
       </div>
       <div className="bar-gallery dark-controls" role="group" aria-label="Fotografie dei cocktail">
@@ -155,9 +156,9 @@ function Gallery({ current, move }: { current: number, move: (direction: number)
           <span className="sr-only">. {profiles[current].alt}</span>
         </span>
         <Button size="large" rounded variant="outline" icon={<ArrowLeft />} iconPosition="only"
-          aria-label="Foto precedente" onClick={() => move(-1)} />
+          data-cursor-action="previous" aria-label="Foto precedente" onClick={() => move(-1)} />
         <Button size="large" rounded variant="outline" icon={<ArrowRight />} iconPosition="only"
-          aria-label="Foto successiva" onClick={() => move(1)} />
+          data-cursor-action="next" aria-label="Foto successiva" onClick={() => move(1)} />
       </div>
     </>
   )
@@ -177,6 +178,7 @@ function Cocktails({ choice, choose }: { choice: Choice, choose: (choice: Choice
         {profiles.map(({ photo, alt }, index) => (
           <img key={photo} src={`/home/${photo}.webp`} alt={alt} draggable={false} aria-hidden={index !== choice.index} />
         ))}
+        <SmokeEffect key={choice.index} />
       </div>
       <div className="bar-tastes">
         {profiles.map(({ name, copy }, index) => {
@@ -206,7 +208,6 @@ function Cocktails({ choice, choose }: { choice: Choice, choose: (choice: Choice
           )
         })}
       </div>
-      <SmokeEffect lightSurface />
     </section>
   )
 }
@@ -281,11 +282,12 @@ export default function Home() {
             </div>
             <NavigationLink scia="plain" className="bar-scroll" href="#bar" icon={ArrowDown} iconPosition="start">Scorri</NavigationLink>
             <Gallery current={choice.index} move={move} />
-            <SmokeEffect />
           </div>
           <section id="bar" aria-labelledby="bar-title">
-            <img className="bar-friends" src="/home/brindisi.webp" alt="Due amici ridono mentre brindano al bancone." loading="lazy" draggable={false} data-enter />
-            <SmokeEffect />
+            <div className="bar-background" data-enter>
+              <img className="bar-friends" src="/home/brindisi.webp" alt="Due amici ridono mentre brindano al bancone." loading="lazy" draggable={false} />
+              <SmokeEffect />
+            </div>
             <div className="bar-story">
               <p className="bar-label">Il bar</p>
               <h2 id="bar-title" data-enter>Vieni come <em>sei.</em></h2>
@@ -298,7 +300,6 @@ export default function Home() {
           </section>
           <Cocktails choice={choice} choose={choose} />
           <section id="contatti" aria-labelledby="contact-title">
-            <SmokeEffect />
             <div data-enter><Brand tone="paper" variant="outline" decorative /></div>
             <h2 id="contact-title" data-enter>Ci <em>sentiamo?</em></h2>
             <Link className="bar-link" href={`mailto:${legalConfig.controller.privacyEmail}`} underlined icon={Mail}>{legalConfig.controller.privacyEmail}</Link>

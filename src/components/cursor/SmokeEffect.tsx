@@ -15,14 +15,21 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
   const ctx = context
   const path: Sample[] = []
   let previous: PointerEvent | null = null
+  let drawing: Element | null = null
+  let skipVideoClick = false
   let scale = 0, arc = 0
   let x0 = 0, y0 = 0, x1 = 0, y1 = 0
   let density: Float32Array, pixels: ImageData
 
+  function stop() {
+    drawing?.removeAttribute('data-drawing')
+    drawing = null
+    previous = null
+  }
   function clear() {
     cancelFrame(draw)
     path.length = 0
-    previous = null
+    stop()
     ctx.clearRect(0, 0, canvas.width, canvas.height)
   }
   function resize() {
@@ -42,22 +49,48 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
     // Allocate the transparent layer before the first gesture.
     ctx.putImageData(pixels, 0, 0)
   }
+  // Only an explicitly equipped media frame can host smoke. Hit-test again
+  // during touch capture so that crossing text or a control ends the stroke.
+  function mediaAt(event: PointerEvent) {
+    const target = document.elementFromPoint(event.clientX, event.clientY)
+    if (!target || target.closest('a, button, [role="button"], [contenteditable]')) return null
+    if (target.parentElement === host && target instanceof HTMLVideoElement) return target
+    if (Math.min(host.clientWidth, host.clientHeight) < 128) return null
+    if (target.parentElement === host && target instanceof HTMLImageElement && target.naturalWidth &&
+      target.clientWidth >= host.clientWidth && target.clientHeight >= host.clientHeight) return target
+    if (target === host && host.matches('[data-image]') && host.querySelector(':scope > svg[role="img"]')) return host
+    return null
+  }
   function start(event: PointerEvent) {
     if (!event.isPrimary || event.button !== 0 || !['mouse', 'touch'].includes(event.pointerType)) return
-    if ((event.target as Element).closest('button, a, input, textarea, select, [role="button"], [contenteditable]')) return
+    skipVideoClick = false
+    const media = mediaAt(event)
+    if (!media) return
     previous = event
+    // On still images a press can already advertise drawing. No ink until movement.
+    if (!(media instanceof HTMLVideoElement)) {
+      drawing = media
+      media.setAttribute('data-drawing', '')
+    }
   }
   function finish(event: PointerEvent) {
-    if (previous?.pointerId === event.pointerId) previous = null
+    if (previous?.pointerId === event.pointerId) stop()
   }
   function move(event: PointerEvent) {
     const from = previous
     if (!from || event.pointerId !== from.pointerId) return
     if (!(event.buttons & 1)) return finish(event)
-    previous = event
+    const media = mediaAt(event)
+    if (!media || (drawing && drawing !== media)) return stop()
     const vx = event.clientX - from.clientX, vy = event.clientY - from.clientY
     const distance = Math.hypot(vx, vy)
-    if (!distance) return
+    if (!distance || (!drawing && distance < 5)) return
+    if (!drawing) {
+      drawing = media
+      drawing.setAttribute('data-drawing', '')
+      skipVideoClick = true
+    }
+    previous = event
     const rect = host.getBoundingClientRect()
     if (event.clientX < rect.left || event.clientX >= rect.right ||
         event.clientY < rect.top || event.clientY >= rect.bottom) return finish(event)
@@ -171,6 +204,11 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
   const options = { signal: events.signal, passive: true }
   host.addEventListener('pointerdown', start, options)
   host.addEventListener('pointermove', move, options)
+  host.addEventListener('click', event => {
+    if (!skipVideoClick || !event.detail || !(event.target instanceof HTMLVideoElement)) return
+    skipVideoClick = false
+    event.stopPropagation()
+  }, { ...options, capture: true })
   for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'] as const) {
     host.addEventListener(type, finish, options)
   }

@@ -134,6 +134,8 @@ La corsa orizzontale e il quarto di giro seguono un unico avanzamento. In 340 ms
 
 ### Slider Superficie
 
+1 gennaio 2027 · #334. Dentro Cursor, durante la sola pressione primaria del mouse, il centro visibile del puntatore coincide con quello della presa attiva. Nascondi il puntatore libero finché c’è presa, anche se il mouse esce verticalmente dalla traccia. Il punto segue il valore effettivo, inclusi passi, limiti e inversioni. Nessun blocco del mouse di sistema. Rilascia su fine, annullamento, perdita della cattura o della finestra, disabilitazione e disattivazione di Cursor. Non modificare la presa da tastiera o touch.
+
 29 dicembre 2026 · Al ripristino del modulo riallinea subito il cursore, il riempimento, il valore visibile e quello annunciato. Verifica il valore nativo prima del fotogramma successivo. Se il modulo annulla il ripristino, conserva il valore corrente.
 
 28 dicembre 2026 · Al passaggio schiarisci lievemente il riempimento. Comprimi il cursore al 91% in pressione, allargalo durante il trascinamento e riusa il rimbalzo della Checkbox al rilascio. Una nuova pressione interrompe l’assestamento. Posizione, lunghezza del riempimento e valore cambiano insieme senza transizioni, anche invertendo direzione. Impulso Soft resta sul controllo nativo. Con movimento ridotto annulla la deformazione e il rimbalzo senza ripeterli al ripristino.
@@ -308,6 +310,13 @@ Il pannello di Dots Menu e le sue azioni usano gli stessi tempi, origine e inter
 
 ### Cursor e SmokeEffect nello Studio
 
+1 gennaio 2027 · #334. Il titolare estende i gesti e limita la scia alle grandi immagini e ai video. Le regole seguenti aggiornano le scelte del 28 e 29 dicembre.
+
+- Il puntatore resta nativo, con la sola eccezione della [presa dello slider](#slider-superficie). Usa i 17 originali condivisi da 24 px con centro (12, 12). Il fondo inerte resta a riposo anche premendo. Mostra la barra sui comandi indisponibili, la clessidra durante l’attesa e il gesto dell’azione possibile al ritorno. Apri e Chiudi seguono lo stato del pannello, le frecce indicano la direzione e Riproduci e Pausa seguono il lettore. A mouse fermo aggiorna il gesto quando cambia il controllo.
+- Anello e simboli condividono una dissolvenza di 168 ms con curva ease-in-out e scala dei segni dal 91%. Se il gesto si inverte prima dell’arrivo, riduci la durata in base alla distanza visibile da recuperare. Mantieni il limite di 200 ms, centro e fallback immediati.
+- Solo il trascinamento primario iniziato sul media può disegnare. Il pennino segnala il tratto. Ritaglia la scia al media e termina l’emissione anche passando sopra un controllo. Sono esclusi gli sfondi della pagina, i testi, le miniature, i marchi e i comandi. Distinguere il clic che controlla il video da un trascinamento. Non alterare gli effetti propri dei componenti.
+- Nella scheda, alle quattro illustrazioni grandi seguono dodici prove reali con i simboli e le istruzioni visibili anche su touch, poi il filmato con i comandi esterni. Le azioni della demo rimangono locali. Verifica anche con `scripts/check-cursor-media.mjs` e `scripts/check-cursor-slider.mjs`.
+
 Il 28 dicembre 2026, dopo il confronto fra tre prove, il titolare ha chiesto di concentrarsi su una sola. Nello Studio resta Vortice. La successiva adozione nella landing è descritta sotto.
 
 Il browser muove Cursor dal primo gesto. Il 28 dicembre 2026 il titolare ha rimosso la lente su sito e Studio e uniformato tutti e nove gli SVG a 24 × 24 px con centro attivo (12, 12). Conservare il segno centrale di ciascun gesto. L’anello si apre sul comando e si stringe alla pressione. Con i suggerimenti di compilazione automatica aperti, passando dal campo al fondo dell’anteprima si deve vedere Rest e al rientro Text. Il menu nativo resta sotto il controllo del browser. Lasciare sempre disponibile il puntatore di sistema fin dal caricamento delle immagini. Non nasconderlo e non sostituirlo con un elemento aggiornato da JavaScript.
@@ -342,7 +351,7 @@ Dopo entrambe le build esegui `node scripts/check-page-scroll.mjs <percorso-play
 
 Ogni sezione entra una volta con uno sfalsamento di 65 ms. Un solo IntersectionObserver avvia i tween GSAP locali. Testi e azioni restano disponibili durante l’ingresso. In movimento ridotto mostra subito lo stato finale, anche a gesto iniziato. Al ripristino tornano attive le interazioni senza ripetere gli ingressi. Dopo la build verifica anche con `node scripts/check-home-story.mjs <percorso-playwright>` a 1440, 390 e 320 px.
 
-Il 28 dicembre 2026 il titolare ha richiesto Cursor, SmokeEffect e Button sulla landing. Usare Cursor senza lente con puntatore fine e fumo al trascinamento nelle sezioni della home, grigio sul fondo chiaro. Escludere l’avvio della scia dai comandi, garantire scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati ripristinano il puntatore di sistema e fermano il fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
+1 gennaio 2027 · #334. Nella home il fumo segue solo le tre fotografie grandi, nella galleria, sul brindisi e nel dettaglio dei gusti. Lascia liberi Contatti, margini e testo sovrapposto. Mantieni Cursor senza lente, scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati ripristinano il puntatore di sistema e fermano il fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
 
 Nella testata della home la linea accompagna il passaggio e il focus fra i due link testuali, senza suggerire che una sezione sia selezionata in modo permanente. Su mobile il menu si espande dal bordo destro del pulsante e si richiude lì. Esc riporta il focus al comando.
 

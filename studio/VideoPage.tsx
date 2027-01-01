@@ -17,7 +17,7 @@ function example(id: string, title: string, description: string, mode: 'loop' | 
     demo: <Cursor enabled buttonStates className="example-row">
       <StudioSurface.Consumer>{surface => external
         ? <Video {...clip} surface={surface} controls={false}>
-          {({ action, toggle }) => <Button onClick={toggle}>{action}</Button>}
+          {({ action, playing, toggle }) => <Button data-cursor-action={playing ? 'pause' : 'play'} onClick={toggle}>{action}</Button>}
         </Video>
         : <Video {...clip} surface={surface} loop={mode === 'loop'} />}
       </StudioSurface.Consumer>
@@ -28,7 +28,7 @@ export function Esempio({ src, poster, surface }: { src: string, poster: string,
   return (
     <Video src={src} poster={poster} surface={surface}${options}
       label="${label}"${external ? `>
-      {({ action, toggle }) => <Button onClick={toggle}>{action}</Button>}
+      {({ action, playing, toggle }) => <Button data-cursor-action={playing ? 'pause' : 'play'} onClick={toggle}>{action}</Button>}
     </Video>` : ' />'}
   )
 }`,
@@ -39,7 +39,7 @@ export const videoGuide: ComponentGuide = {
   description: 'Mostra un breve filmato senza audio e lascia a chi guarda la scelta di avviarlo.',
   examples: [
     example('base', 'Riproduzione in loop',
-      'Vermilion dura 12 secondi. Premi Riproduci per avviarlo e sposta il cursore per scegliere un punto.', 'loop'),
+      'Fai clic sul video per avviare o mettere in pausa i 12 secondi di Vermilion. Trascina sul fotogramma per disegnare la scia o sulla barra per scegliere un punto.', 'loop'),
     example('senza-ripetizione', 'Senza ripetizione',
       'Il filmato si ferma sull’ultimo fotogramma. Premi Rivedi per tornare all’inizio.', 'once'),
     example('senza-controlli', 'Senza controlli integrati',

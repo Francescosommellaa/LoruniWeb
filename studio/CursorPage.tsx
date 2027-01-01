@@ -4,6 +4,11 @@ import { Esempio as Scena } from './cursor/Scena'
 import scena from './cursor/Scena.tsx?raw'
 import { CursorPreviews as Gesti } from './CursorPreviews'
 import gesti from './CursorPreviews.tsx?raw'
+import { Esempio as Filmato } from './cursor/Filmato'
+import filmato from './cursor/Filmato.tsx?raw'
+import film from './vermilion.mp4'
+import poster from './vermilion.webp'
+import { cursorAssets } from '../src/components/cursor/cursor-assets'
 import './cursor-previews.css'
 import './cursor-page.css'
 
@@ -11,20 +16,25 @@ const code = (source: string) => source.replaceAll(/(?:\.\.\/)+src\/components\/
   .replace("from '../SmokeArtwork'", "from '../studio/SmokeArtwork'").trim()
 
 export const cursorGuide: ComponentGuide = {
-  description: 'Usa Cursor per indicare i gesti disponibili e Smoke Effect per disegnare una scia durante il trascinamento.',
+  description: 'Il cursore indica le azioni disponibili. Sulle immagini grandi e sui video puoi disegnare con il fumo.',
   examples: [
     { id: 'scena', title: 'Scia di fumo',
-      description: 'Cambia scena per provare le due illustrazioni e i fondi chiaro e scuro.',
       demo: <div className="scene-example"><Scena /></div>,
       code: code(scena) },
     { id: 'gesti', title: 'Gesti del cursore',
-      description: 'Passa con il mouse sui controlli e provali. Con il tocco puoi usarli direttamente.',
+      description: 'Confronta il simbolo accanto al titolo con quello sotto il mouse. Puoi provare i comandi anche con il tocco o la tastiera.',
       demo: <StudioSurface.Consumer>{surface => <Gesti surface={surface} />}</StudioSurface.Consumer>,
       code: code(gesti) },
+    { id: 'video', title: 'Riproduci e metti in pausa',
+      description: <span className="video-help"><span className="gesture-key" aria-hidden="true">
+        <img alt="" src={cursorAssets.play} /><img alt="" src={cursorAssets.pause} />
+      </span>Premi il pulsante sotto il video. Il simbolo cambia anche se tieni fermo il mouse. Trascina sul filmato per disegnare senza interromperlo.</span>,
+      demo: <Filmato src={film} poster={poster} />,
+      code: code(filmato) },
   ],
   practices: [
     { label: 'Gesti', text: 'Scegli il cursore in base all’azione disponibile. Mantieni sempre visibili l’etichetta e lo stato del controllo, anche quando il puntatore cambia.' },
-    { label: 'Trascinamento', text: <>Limita la scia alla scena. Lascia liberi i pulsanti e mantieni lo zoom a due dita. Adatta il colore del fumo al fondo con <code>lightSurface</code>.</> },
+    { label: 'Trascinamento', text: <>Usa <code>SmokeEffect</code> solo nel riquadro di una grande immagine. Video lo include già. Lascia fuori dal riquadro testo, comandi e miniature. Mantieni lo zoom a due dita.</> },
     { label: 'Accessibilità', text: 'Rendi i comandi utilizzabili anche con la tastiera. Con movimento ridotto o colori forzati conserva il puntatore di sistema e disattiva la scia.' },
   ],
 }

@@ -9,5 +9,13 @@ import link from './cursor-link.svg?no-inline'
 import drag from './cursor-drag.svg?no-inline'
 import disabled from './cursor-disabled.svg?no-inline'
 import loading from './cursor-loading.svg?no-inline'
+import expand from './cursor-expand.svg?no-inline'
+import collapse from './cursor-collapse.svg?no-inline'
+import previous from './cursor-previous.svg?no-inline'
+import next from './cursor-next.svg?no-inline'
+import draw from './cursor-draw.svg?no-inline'
+import play from './cursor-play.svg?no-inline'
+import pause from './cursor-pause.svg?no-inline'
 
-export const cursorAssets = { rest, hover, press, text, image, card, link, drag, disabled, loading }
+export const commonCursors = { rest, hover, press, text, image, card, link, drag, disabled }
+export const cursorAssets = { ...commonCursors, loading, expand, collapse, previous, next, draw, play, pause }
