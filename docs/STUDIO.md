@@ -40,7 +40,7 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 
 ## Modello dei Fondamenti
 
-1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx), [Tipografia](../studio/TypographyGuide.tsx), [Gradienti](../studio/GradientsGuide.tsx) e [Spaziature](../studio/SpacingGuide.tsx) usano lo stesso modello. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche.
+1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx), [Tipografia](../studio/TypographyGuide.tsx), [Gradienti](../studio/GradientsGuide.tsx), [Spaziature](../studio/SpacingGuide.tsx) e [Raggi e bordi](../studio/RadiiGuide.tsx) usano lo stesso modello. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche.
 
 1 gennaio 2027 · #350. In fondo a ogni guida usa [PageDirections](../studio/navigation-link/PageDirections.tsx) dei Componenti. Precedente e Successivo seguono l’ordine dell’indice dei Fondamenti, con NavigationLink Ghost e le stesse frecce. Colori offre solo Successivo e Marchio solo Precedente. Verifica le nove guide con `node scripts/check-foundation-directions.mjs <percorso-playwright>` e il passaggio da Materiali a Dimensioni con `scripts/check-materials.mjs`.
 
@@ -48,6 +48,8 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 2. Apri con un esempio che mostri il principio in uso. Per Colori il tramonto usa i cinque ruoli del marchio. Per Tipografia la voce di una carta mostra insieme etichetta, titolo, enfasi e testo. Adatta il campione alla domanda della guida e conserva la cornice comune.
 3. Passa dall’esempio ai riferimenti. Ogni sezione ha un identificatore stabile, un titolo, un’eventuale frase d’uso e un campione. Lascia visibili i valori che servono al confronto. Se esistono dichiarazioni pertinenti, passa `css` per ottenere «Variabili CSS» con copia. Leggi valori e riferimenti dal [foglio condiviso](../studio/token-values.ts). Il tema cambia la pagina e conserva le tinte rappresentate.
 4. Chiudi con indicazioni brevi per scegliere, combinare e verificare. Evita di ripetere l’elenco dei valori.
+
+1 gennaio 2027 · #355. In [Raggi e bordi](../studio/RadiiGuide.tsx) il profilo 2XL racchiude XL a distanza Spacing 8 su tutti i lati. Usa la stessa scala di Spaziature per gli otto raggi e i due spessori. Sui campioni alti 64 px si distinguono 2XL e Full. Le Buone pratiche conservano la [geometria dei controlli](../DESIGN.md#geometria). Dopo la build esegui `node scripts/check-foundation-radii.mjs <percorso-playwright>`. Verifica nei due temi le misure al 100% e al 200%, i tre pannelli Variabili CSS, la copia consentita e negata e il passaggio a Materiali.
 
 1 gennaio 2027 · #353. In [Spaziature](../studio/SpacingGuide.tsx) la carta riprende il campione di Tipografia. A 16 px di base, 8 px separano il nome dagli ingredienti e 32 px separano le voci. Usa `Scale` per confrontare tutte le 14 distanze, compreso lo zero. I pannelli mostrano prima le due variabili dell’esempio e poi la scala completa. Dopo la build esegui `node scripts/check-foundation-spacing.mjs <percorso-playwright>`. Verifica nei due temi le distanze effettive al 100% e al 200%, i pannelli indipendenti, la copia consentita e negata e il passaggio a Raggi e bordi.
 

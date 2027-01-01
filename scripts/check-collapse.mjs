@@ -14,9 +14,27 @@ const server = process.argv[3] ? null : await preview({
 })
 const url = (process.argv[3] || 'http://127.0.0.1:4427/') + '#componenti/collapse'
 // Hosted controls own their own motion, including interrupted and infinite waves.
-const settle = el => el.evaluate(node => Promise.all(node.getAnimations({ subtree: true })
-  .filter(a => a.effect.target.matches('.collapse-panel, .collapse-track, .collapse-trigger > .floating-chevron'))
-  .map(a => a.finished)))
+const settle = (el, returningTitle) => el.evaluate(async (node, title) => {
+  const arrow = title && [...node.querySelectorAll('.collapse-trigger')]
+    .find(button => button.innerText.trim() === title).querySelector('.floating-chevron')
+  const rotation = () => arrow.getAnimations().find(a => a.transitionProperty === 'rotate')
+  await Promise.all(node.getAnimations({ subtree: true })
+    .filter(a => a.effect.target.matches('.collapse-panel, .collapse-track, .collapse-trigger > .floating-chevron'))
+    .map(a => {
+      if (a.effect.target !== arrow || a.transitionProperty !== 'rotate') return a.finished
+      return a.finished.catch(error => {
+        const back = rotation()
+        if (error.name !== 'AbortError' || !back || back === a ||
+            a.effect.getKeyframes().at(-1).rotate !== '18deg' ||
+            back.effect.getKeyframes().at(-1).rotate !== 'none') throw error
+        return back.finished
+      })
+    }))
+  if (arrow) {
+    await rotation()?.finished
+    if (getComputedStyle(arrow).rotate !== 'none') throw Error(title + ' non è tornato a riposo')
+  }
+}, returningTitle)
 
 function compile(modules) {
   const files = []
@@ -238,7 +256,8 @@ async function check(width, height, theme) {
   await second.press('Shift+Tab')
   assert.ok(await first.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
   await first.press('Enter')
-  await settle(group)
+  // Reopening Base moves Ghiaccio under the stationary pointer and back out.
+  await settle(group, 'Ghiaccio')
   assert.deepEqual(await expanded(group), [true, false, false])
   assert.ok(await triggers(guide).evaluateAll(nodes => nodes.every(el => {
     const panel = document.getElementById(el.getAttribute('aria-controls'))

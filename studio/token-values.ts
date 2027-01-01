@@ -3,6 +3,7 @@ export const value = (name: string) => styles.getPropertyValue(name).trim()
 
 export const pixels = (name: string) => {
   const size = value(name)
+  if (size.endsWith('px')) return parseFloat(size) + ' px'
   return size.endsWith('rem') ? parseFloat(size) * 16 + ' px' : size
 }
 
