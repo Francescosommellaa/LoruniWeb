@@ -9,6 +9,7 @@ import { Brand } from '../src/components/Brand'
 import { Vapor } from '../src/components/Vapor'
 import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
+import { Separatore } from '../src/components/Separatore'
 import { Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
 import { FoundationDocumentation } from './FoundationDocumentation'
 import { colorsGuide } from './ColorsGuide'
@@ -18,6 +19,7 @@ import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
 import { SectionNav } from './navigation-link/SectionNav'
 import { TopicNav } from './navigation-link/TopicNav'
+import { PageDirections } from './navigation-link/PageDirections'
 import { breadcrumbsGuide } from './BreadcrumbsPage'
 import { StudioSearch } from './StudioSearch'
 import { demoActions } from './demo-actions'
@@ -87,6 +89,7 @@ const topics = [
 
 const sections = ['Panoramica', 'Fondamenti', 'Componenti']
 const link = (id: string) => '#fondamenti/' + id
+const foundationPages = topics.map(({ id, title }) => ({ title, href: link(id), warm: id }))
 
 // All views share one bundle. Only the artwork and the italic face can still be cold.
 function prepare(id: string) {
@@ -183,20 +186,21 @@ function Overview() {
 }
 
 function Foundations({ topic }: { topic: typeof topics[number] }) {
-  const next = topics[(topics.indexOf(topic) + 1) % topics.length]
+  const current = link(topic.id)
   return (
     <div className="reader">
-      <TopicNav label="Fondamenti" current={link(topic.id)}
-        items={topics.map(({ id, title }) => ({ title, href: link(id), ...prepare(id) }))} />
+      <TopicNav label="Fondamenti" current={current}
+        items={foundationPages.map(({ title, href, warm }) => ({ title, href, ...prepare(warm) }))} />
       <article key={topic.id} className={topic.guide && 'guide-layout foundation-documentation'}>
         {topic.guide
-          ? <FoundationDocumentation path={link(topic.id).slice(1)} title={topic.title} guide={topic.guide} />
+          ? <FoundationDocumentation path={current.slice(1)} title={topic.title} guide={topic.guide} />
           : <>
             <h1 id="titolo">{topic.title}</h1>
             <p className="lead">{topic.intro}</p>
             <topic.content />
+            <Separatore />
           </>}
-        <NavigationLink className="index-entry next" href={link(next.id)} {...prepare(next.id)} icon={ArrowRight}>{next.title}</NavigationLink>
+        <PageDirections label="Sfoglia i fondamenti" current={current} catalog={foundationPages} prepare={prepare} />
       </article>
     </div>
   )
@@ -272,7 +276,7 @@ const componentPages = componentGroups.flatMap(group => group.pages)
 
 const searchGroups = [
   { title: 'Studio', pages: [{ title: 'Panoramica', href: '#panoramica' }, { title: 'Componenti', href: '#componenti' }] },
-  { title: 'Fondamenti', pages: topics.map(topic => ({ title: topic.title, href: link(topic.id) })) },
+  { title: 'Fondamenti', pages: foundationPages },
   ...componentGroups,
   ...componentPages.flatMap(guideSections),
 ]

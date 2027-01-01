@@ -40,7 +40,9 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 
 ## Modello dei Fondamenti
 
-1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx) e [Tipografia](../studio/TypographyGuide.tsx) usano lo stesso modello. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche. L’indice dei Fondamenti e il collegamento al tema successivo restano nel lettore dello Studio.
+1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx) e [Tipografia](../studio/TypographyGuide.tsx) usano lo stesso modello. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche.
+
+1 gennaio 2027 · #350. In fondo a ogni guida usa [PageDirections](../studio/navigation-link/PageDirections.tsx) dei Componenti. Precedente e Successivo seguono l’ordine dell’indice dei Fondamenti, con NavigationLink Ghost e le stesse frecce. Colori offre solo Successivo e Marchio solo Precedente. Verifica le nove guide con `node scripts/check-foundation-directions.mjs <percorso-playwright>` e il passaggio da Materiali a Dimensioni con `scripts/check-materials.mjs`.
 
 1. Registra la guida in `topics` di [Studio](../studio/Studio.tsx) con `id`, `title` e `guide`. [FoundationDocumentation](../studio/FoundationDocumentation.tsx) riceve una descrizione breve, una o più sezioni e le buone pratiche. Il nome e l’ordine provengono dal catalogo.
 2. Apri con un esempio che mostri il principio in uso. Per Colori il tramonto usa i cinque ruoli del marchio. Per Tipografia la voce di una carta mostra insieme etichetta, titolo, enfasi e testo. Adatta il campione alla domanda della guida e conserva la cornice comune.

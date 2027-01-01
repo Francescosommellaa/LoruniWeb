@@ -410,7 +410,11 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
 @container studio (width < 22rem) or (40rem < width < 47rem) {
   .index-group .index-entry { font: var(--font-ui-label-m); }
 }
-.reader .next { margin-top: var(--dimensions-spacing-48); }
+.reader article:not(.guide-layout) > .loruni-separatore {
+  margin-top: var(--dimensions-spacing-32);
+  border-color: var(--line);
+}
+.reader .page-directions { margin-top: var(--section-space, var(--dimensions-spacing-32)); }
 .page-directions {
   display: flex;
   max-width: 56rem;
