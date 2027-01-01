@@ -4,7 +4,7 @@ import { linkReference } from './link-reference.mjs'
 import assert from 'node:assert/strict'
 import { closeProfile, colorsURL, earth, earthOnDark, freshPage, inkPixels, localReferences, nativeVisit } from './link-browser.mjs'
 import { preview } from 'vite'
-import { openFoundations } from './foundations-nav.mjs'
+import { openFoundations, openFoundationsForTap } from './foundations-nav.mjs'
 
 const serve = (root, port) => preview({ root, preview: { host: '127.0.0.1', port, strictPort: true }, logLevel: 'error' })
 const studio = await serve('studio', 4255)
@@ -83,9 +83,9 @@ try {
     const menu = page.locator('header nav')
     await follow(menu.locator('[href="#fondamenti"]'))
     const topics = page.locator('.reader nav')
-    if (touch) await openFoundations(page)
+    if (touch) await openFoundationsForTap(page)
     await follow(topics.locator('[href="#fondamenti/colori"]'))
-    if (touch) await openFoundations(page)
+    if (touch) await openFoundationsForTap(page)
     await follow(topics.locator('[href="#fondamenti/materiali"]'))
     await page.waitForURL(url + '#fondamenti/materiali')
     await page.waitForSelector('h1:text-is("Materiali")')
@@ -102,7 +102,7 @@ try {
     await page.waitForTimeout(500)
     assert.ok(await inkPixels(content, earth) > 0)
     await follow(menu.locator('[href="#fondamenti"]'))
-    if (touch) await openFoundations(page)
+    if (touch) await openFoundationsForTap(page)
     await follow(topics.locator('[href="#fondamenti/materiali"]'))
     await page.waitForURL(url + '#fondamenti/materiali')
     await page.waitForSelector('h1:text-is("Materiali")')
