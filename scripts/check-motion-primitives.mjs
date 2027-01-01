@@ -21,7 +21,7 @@ try {
       await page.locator('.motion-family').first().waitFor()
       await page.evaluate(() => document.fonts.ready)
       assert.ok(await page.locator('.motion-family .motion-reuse').count() >= 6, 'Mancano le primitive')
-      const use = async button => {
+      const activate = async button => {
         await button.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
         if (touch) await button.tap()
         else await button.press('Enter')
@@ -30,10 +30,10 @@ try {
       for (const family of await page.locator('.motion-family').all()) {
         const panel = family.locator('.motion-reuse')
         const trigger = panel.locator('.collapse-trigger')
-        await use(trigger)
+        await activate(trigger)
         await panel.locator('.collapse-panel').evaluate(n => Promise.all(n.getAnimations().map(a => a.finished)))
         for (const choice of await family.locator('.motion-choices button').all()) {
-          await use(choice)
+          await activate(choice)
           const name = await choice.innerText()
           const example = await family.locator('.example-heading h2').getAttribute('id')
           assert.equal(await panel.getAttribute('data-example'), example, name)
@@ -47,7 +47,7 @@ try {
           assert.ok(await panel.evaluate(n => n.scrollWidth <= n.clientWidth && document.documentElement.scrollWidth <= innerWidth), name)
           paths.add(example)
         }
-        await use(trigger)
+        await activate(trigger)
         assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
       }
       assert.ok(paths.size >= 34)
