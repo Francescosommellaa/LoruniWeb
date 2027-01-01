@@ -90,7 +90,7 @@ async function check(width, height) {
   })))
   await states(entries)
   await page.getByRole('link', { name: 'Fondamenti', exact: true }).click()
-  const foundations = page.getByRole('navigation', { name: 'Fondamenti' })
+  const foundations = page.getByRole('navigation', { name: 'Fondamenti', exact: true })
   if (width < 700) await openFoundations(page)
   for (const [id, name] of [['raggi', 'Raggi e bordi'], ['materiali', 'Materiali'], ['dimensioni', 'Dimensioni']]) {
     const link = foundations.getByRole('link', { name, exact: true })
