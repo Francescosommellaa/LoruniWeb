@@ -1,4 +1,4 @@
-import { motionMedia } from '../motion/runtime'
+import { motionMedia } from './runtime'
 // Opposite arrows can interrupt the same rail. Only the latest destination
 // should finish when reduced motion changes mid-scroll.
 const activeScrolls = new WeakMap<HTMLElement, { controller: AbortController, target: number }>()

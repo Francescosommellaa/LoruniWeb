@@ -2,8 +2,8 @@ import { motionMedia } from '../motion/runtime'
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { FieldsetDisabled } from './control-contract'
-import { rebound, type ChoiceSize } from './elastic-choice'
-import { snapSwitch, stillMoving } from './switch-motion'
+import { rebound, type ChoiceSize } from '../motion/elastic-choice'
+import { snapSwitch, stillMoving } from '../motion/switch-motion'
 import { ControlHint } from './ControlHint'
 import './ChoiceSwitch.css'
 
@@ -53,7 +53,7 @@ export function ChoiceSwitch<T extends string>({
   }, [position, locked])
 
   return <div className="loruni-switch elastic-choice choice-switch" data-size={size}>
-    <div className="switch-track" role="radiogroup" aria-label={title} aria-disabled={locked || undefined} data-surface={surface}
+    <div className="switch-track motion-snap" role="radiogroup" aria-label={title} aria-disabled={locked || undefined} data-surface={surface}
       data-anticipate={hover && !locked ? '' : undefined}
       onPointerLeave={event => { if (event.pointerType === 'mouse') release() }}
       onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}

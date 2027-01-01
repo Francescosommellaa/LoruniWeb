@@ -1,0 +1,53 @@
+@media (prefers-reduced-motion: reduce) {
+  .loruni-bar *, .bar-hero::before, .loruni-bar #contatti::before { transition-property: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .bar-hero::before { transition: opacity var(--motion-scene), transform var(--motion-zoom); }
+  .bar-photos {
+    clip-path: inset(0 round var(--dimensions-radius-full));
+    transition: clip-path var(--motion-cover);
+  }
+  .bar-photos img { transition: opacity var(--motion-scene), transform var(--motion-zoom); }
+  @starting-style {
+    .bar-photos { clip-path: inset(9% 5% round var(--dimensions-radius-full)); }
+    .bar-photos img.is-current { transform: scale(1.065); }
+  }
+  .loruni-bar #contatti::before { transition: transform var(--motion-scene-enter); }
+  .loruni-bar #contatti:has(.bar-link:is(:hover, :focus-visible))::before { transform: translate(6%, -6%); }
+  .bar-caption > span { transition: opacity var(--motion-fade), visibility var(--motion-instant-time) var(--motion-fade-time), transform var(--motion-open); }
+  .bar-caption .is-current { transition-delay: var(--motion-fade-time), var(--motion-instant-time), var(--motion-content-delay-time); }
+  .bar-detail img { transition: opacity var(--motion-diffuse), filter var(--motion-reveal), transform var(--motion-scene); }
+  .bar-profile svg path { transition: transform var(--motion-detail-fast); }
+  .bar-track span { transition: transform var(--motion-glide); }
+}
+
+@media (max-width: 699px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bar-header nav {
+      transition: clip-path var(--motion-drawer), transform var(--motion-drawer), opacity var(--motion-reveal-delay), visibility var(--motion-drawer-time);
+    }
+    .bar-header nav[data-open=false] { opacity: 0; transition-delay: var(--motion-instant-time), var(--motion-instant-time), var(--motion-reveal-delay-time), var(--motion-instant-time); }
+    .bar-header nav a { transition: opacity var(--motion-quick) var(--motion-menu-delay-time); }
+    .bar-header nav[data-open=false] a { opacity: 0; transition-delay: var(--motion-instant-time); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link { transition: transform var(--motion-exit); }
+}
+#cc-main {
+  --cc-modal-transition-duration: var(--motion-quick-time);
+}
+#cc-main .toggle__icon, #cc-main .pm__close-btn {
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cc-main { --cc-modal-transition-duration: var(--motion-instant-time); }
+  #cc-main *, #cc-main *::before, #cc-main *::after { transition: none !important; animation: none !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .legal-main { animation: legal-enter var(--motion-detail); }
+}

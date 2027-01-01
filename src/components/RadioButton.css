@@ -31,22 +31,10 @@
   width: 50%;
   aspect-ratio: 1;
   background: var(--choice-ink);
-  scale: 0;
 }
-.radio-circle input:checked + .radio-core { scale: 1; }
 .loruni-radio .radio-circle { --field-inactive: var(--disabled-pale); }
 .radio-circle input:disabled + .radio-core { background: var(--disabled-on-pale); }
 .radio-group[aria-invalid="true"] legend { color: var(--field-error); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .radio-circle input:enabled + .radio-core {
-    transition: scale var(--motion-exit-time) var(--motion-out);
-  }
-  .radio-circle input:enabled:checked + .radio-core {
-    transition-duration: var(--elastic-duration);
-    transition-timing-function: var(--motion-nucleus);
-  }
-}
 @media (forced-colors: active) {
   .loruni-radio .radio-circle input { border-color: CanvasText; }
   .radio-core { forced-color-adjust: none; background: CanvasText; }

@@ -1,4 +1,4 @@
-import { motion } from '../../motion/runtime'
+import { motion } from './runtime'
 import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { cancelFrame, frame } from 'motion'
 import { useSceneMotion } from './pointer-surface'

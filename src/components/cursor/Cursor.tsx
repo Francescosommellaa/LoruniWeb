@@ -1,13 +1,10 @@
 /// <reference types="vite/client" />
-import { createContext, useContext, useImperativeHandle, useLayoutEffect, useRef, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useContext, useImperativeHandle, useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react'
 import { preload } from 'react-dom'
 import { commonCursors, cursorAssets } from './cursor-assets'
-import { animateCursor } from './cursor-transition'
-import { usePointerEffects } from './pointer-surface'
+import { animateCursor, cursorStyle } from '../../motion/cursor-transition'
+import { usePointerEffects } from '../../motion/pointer-surface'
 import './cursor.css'
-
-const cursors = Object.fromEntries(Object.entries(cursorAssets).map(([name, src]) =>
-  [`--cursor-${name}`, `url("${src}") 12 12`])) as CSSProperties
 
 type CursorProps = ComponentProps<'div'> & { enabled: boolean, buttonStates?: boolean }
 
@@ -21,13 +18,13 @@ export function DocumentCursor({ children, changesPage }: { children: ReactNode,
     const root = document.documentElement
     root.dataset.cursor = 'true'
     root.dataset.buttonStates = 'true'
-    for (const [name, value] of Object.entries(cursors)) root.style.setProperty(name, value)
+    for (const [name, value] of Object.entries(cursorStyle)) root.style.setProperty(name, value)
     const dispose = animateCursor(root, changesPage)
     return () => {
       dispose()
       delete root.dataset.cursor
       delete root.dataset.buttonStates
-      for (const name of Object.keys(cursors)) root.style.removeProperty(name)
+      for (const name of Object.keys(cursorStyle)) root.style.removeProperty(name)
     }
   }, [active, changesPage])
   if (active) for (const href of Object.values(cursorAssets)) preload(href, { as: 'image' })
@@ -54,7 +51,7 @@ function LocalCursor({ enabled, buttonStates, ref, style, children, ...props }: 
     if (buttonStates) preload(cursorAssets.loading, { as: 'image' })
   }
   return <div {...props} ref={host} data-cursor={active || undefined}
-    data-button-states={buttonStates || undefined} style={{ ...style, ...cursors }}>
+    data-button-states={buttonStates || undefined} style={{ ...style, ...cursorStyle }}>
     {children}
   </div>
 }

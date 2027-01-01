@@ -40,6 +40,23 @@ async function check(width, height, theme) {
     const action = [side, side, 0, 0, [16, 20, 24][i], true]
     return [side, action, action]
   })
+  // A translated article can give slightly different rounding at its two edges.
+  // Check layout through the entry, then keep the exact viewport measurements.
+  const frames = await rows.evaluateAll(async items => {
+    const entry = items[0].closest('article').getAnimations().filter(a => a.animationName === 'enter')
+    const layout = () => items.map(row =>
+      [row.querySelector('input'), ...row.querySelectorAll(':scope > button.action-step')].map(el => el.offsetHeight))
+    const samples = [layout()]
+    const finished = Promise.all(entry.map(a => a.finished))
+    while (entry.some(a => a.pending || a.playState === 'running')) {
+      await new Promise(requestAnimationFrame)
+      samples.push(layout())
+    }
+    await finished
+    return samples
+  })
+  const heights = expected.map(([side]) => [side, side, side])
+  for (const frame of frames) assert.deepEqual(frame, heights, 'Altezze durante l’ingresso')
   const before = await sizes()
   const hit = el => touch ? el.tap() : el.click()
   for (const [label, limit, up, counter] of [

@@ -1,3 +1,4 @@
+import { Cover } from '../src/motion/Cover'
 import { gestureCount } from './motion/gestures'
 import { Exploration } from '../src/motion/Exploration'
 import { Cursor, DocumentCursor } from '../src/components/cursor/Cursor'
@@ -89,7 +90,7 @@ const topics = [
   { id: 'raggi', title: 'Raggi e bordi', guide: radiiGuide },
   { id: 'materiali', title: 'Materiali', guide: materialsGuide },
   { id: 'dimensioni', title: 'Dimensioni', intro: 'Distingui la dimensione dell’icona dall’area che risponde al tocco. Nei controlli touch usa l’altezza dedicata.', content: () => <><h2>Altezza dei controlli</h2><Scale kind="control-height" /><h2>Icone</h2><Scale kind="icon" /></> },
-  { id: 'movimento', title: 'Movimento', intro: `Esplora quattro animazioni condivise e ${gestureCount} gesti nei componenti. Ogni esempio include il codice per riutilizzarlo.`, content: () => <Motion catalog={componentPages} /> },
+  { id: 'movimento', title: 'Movimento', intro: `Prova quattro animazioni condivise e ${gestureCount} gesti nei componenti. Apri «Riusa il movimento» per applicare lo stesso effetto a un altro controllo.`, content: () => <Motion catalog={componentPages} /> },
   { id: 'marchio', title: 'Marchio', intro: 'Per gli spazi piccoli scegli il logotipo o il pittogramma. Riserva il logo completo ai formati grandi.', content: Marks },
 ]
 
@@ -122,50 +123,6 @@ function prepare(id: string) {
   return { onMouseEnter: warm, onFocus: warm }
 }
 
-function Corners() {
-  // All arcs share the same centre. The light travels on the exact stroke it reveals.
-  return (
-    <svg viewBox="0 0 100 50" preserveAspectRatio="xMidYMin slice" fill="none">
-      <defs>
-        <linearGradient id="corner-light" x1="0" y1="1" x2="1" y2="0">
-          <stop stopColor="var(--accent)" />
-          <stop offset=".45" stopColor="var(--colori-base-vermilion-100)" />
-          <stop offset="1" stopColor="var(--accent)" />
-        </linearGradient>
-      </defs>
-      {[22, 16, 10].map(radius => {
-        const d = `M${49 - radius} 52 V33.5 A${radius} ${radius} 0 0 1 49 ${33.5 - radius} H102`
-        return (
-          <g key={radius}>
-            <path d={d} pathLength="1" className="glow" stroke="url(#corner-light)" />
-            <path d={d} pathLength="1" className="stroke" />
-          </g>
-        )
-      })}
-    </svg>
-  )
-}
-
-function Artwork({ id }: { id: string }) {
-  switch (id) {
-    case 'marchio': return <Brand variant="wordmark" tone="paper" decorative />
-    case 'tipografia': return <div className="letters"><span>Aa</span><em>Aa</em></div>
-    case 'raggi': return <Corners />
-    case 'materiali': return <><i data-surface="light" className="material-base" /><i data-surface="light" className="material-menu" /></>
-    default: return <><i /><i /><i /><i /><i /></>
-  }
-}
-
-function Cover({ id }: { id: string }) {
-  return (
-    <div className={'cover ' + id} aria-hidden="true">
-      {id === 'movimento' ? <div className="trail" /> :
-        id === 'gradienti' ? <div className="halo"><div className="art" /></div> :
-        <div className="art"><Artwork id={id} /></div>}
-    </div>
-  )
-}
-
 function Overview() {
   return (
     <>
@@ -181,7 +138,7 @@ function Overview() {
       <h2 className="index-title">Fondamenti</h2>
       <div className="gallery">
         {topics.map(({ id, title }) => (
-          <NavigationLink href={link(id)} key={id} {...prepare(id)}>
+          <NavigationLink className="motion-cover" href={link(id)} key={id} {...prepare(id)}>
             <Cover id={id} />
             <span>{title}<ArrowRight aria-hidden="true" /></span>
           </NavigationLink>

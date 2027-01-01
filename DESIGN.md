@@ -129,7 +129,7 @@ Usa elementi interattivi nativi e un nome accessibile. Per tutti i campi segui l
 
 Alla prima apertura della ricerca integrata, la finestra e il cursore indicano già dove scrivere. Mantieni il focus senza una cornice interna aggiuntiva. Al ritorno con Tab o le frecce indica il campo solo con il colore neutro del separatore già presente sotto la barra, senza cornice o impulso. Mantieni il contorno sui comandi e sui risultati. In colori forzati usa Highlight anche sul campo. I titoli di sezione raggiunti da un collegamento ricevono il focus per la lettura senza apparire comandi. L’apertura del banner cookie rispetta la navigazione già iniziata tra i suoi pulsanti.
 
-Lo stile condiviso di `src/components/ImpulsoSoft.css` segue `:focus-visible` e distingue l’attivazione da puntatore nei campi. `ImpulsoSoft` si monta una volta per applicazione. Non richiede una classe sui singoli controlli. Vedi [Movimento](docs/MOTION.md#impulso-soft) per durata, interruzione e alternative accessibili.
+Lo stile condiviso di `src/motion/ImpulsoSoft.css` segue `:focus-visible` e distingue l’attivazione da puntatore nei campi. `ImpulsoSoft` si monta una volta per applicazione. Non richiede una classe sui singoli controlli. Vedi [Movimento](docs/MOTION.md#impulso-soft) per durata, interruzione e alternative accessibili.
 
 ## Tooltip
 

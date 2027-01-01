@@ -1,16 +1,20 @@
-import { motion } from '../../motion/runtime'
+import type { CSSProperties } from 'react'
+import { motion } from './runtime'
 import { easeInOut } from 'motion'
-import { cursorAssets } from './cursor-assets'
+import { cursorAssets } from '../components/cursor/cursor-assets'
+
+export const cursorStyle = Object.fromEntries(Object.entries(cursorAssets).map(([name, src]) =>
+  [`--cursor-${name}`, `url("${src}") 12 12`])) as CSSProperties
 
 type Gesture = keyof typeof cursorAssets
 const duration = motion.cursor
 const gestures = Object.keys(cursorAssets) as Gesture[]
-const drawings = import.meta.glob<string>('./cursor-*.svg', { eager: true, query: '?raw', import: 'default' })
+const drawings = import.meta.glob<string>('../components/cursor/cursor-*.svg', { eager: true, query: '?raw', import: 'default' })
 
 // Only the bundled drawings supply markup. The first two circles are the
 // outline and stroke. Give each symbol its own ID while two marks overlap.
 const art = gestures.map(name => {
-  const svg = drawings[`./cursor-${name}.svg`]
+  const svg = drawings[`../components/cursor/cursor-${name}.svg`]
   const [, ring, mark] = svg.match(/<svg[^>]*>\s*((?:<circle[^>]*\/>\s*){2})([\s\S]*)<\/svg>/)!
   const dot = Number(mark.match(/<circle .*? r="([\d.]+)"/)?.[1] ?? 0)
   return { ring, radius: Number(ring.match(/ r="([\d.]+)"/)![1]), mark: mark.replaceAll('mark', name), dot }

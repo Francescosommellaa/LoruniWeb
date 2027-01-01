@@ -1,7 +1,4 @@
 .site-shell { min-height: 100svh; }
-@media (prefers-reduced-motion: no-preference) {
-  .legal-main { animation: legal-enter var(--motion-detail); }
-}
 .legal-main { padding: var(--dimensions-spacing-48) var(--page-gutter) var(--dimensions-spacing-96); max-width: 1360px; margin-inline: auto; }
 .legal-heading { max-width: 48rem; margin-bottom: var(--dimensions-spacing-40); }
 .legal-eyebrow { margin: 0 0 var(--dimensions-spacing-16); color: var(--colori-semantici-ui-text-secondary); font: var(--font-ui-body-s); text-transform: uppercase; }

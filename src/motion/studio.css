@@ -1,0 +1,72 @@
+.components.cursor-guide {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the interaction surface still during entry. */
+  .cursor-guide { transition: opacity var(--motion-detail); }
+  @starting-style {
+    .cursor-guide { opacity: .8; }
+  }
+}
+.upload-trigger[aria-disabled] .elastic-indicator { transition: none; animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .upload-trigger:enabled:not([aria-disabled]):active .elastic-indicator {
+    animation: none;
+    scale: var(--elastic-press);
+  }
+  .upload-trigger[data-drag] .elastic-indicator { scale: var(--elastic-peak); }
+}
+
+@media (forced-colors: none) {
+  .search-bar input:focus {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search-field .text-input-clear { transition: opacity var(--motion-fade); }
+  .search-field .text-input-clear:disabled { transition: opacity var(--motion-fade), visibility var(--motion-instant-time) var(--motion-fade-time); }
+  .studio-search[open] {
+    --entry-direction: -1;
+    --entry-opacity: 0;
+    animation: enter var(--motion-detail);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the axis stationary even when a drag begins during page entry. */
+  .components:is(.slider-guide, .range-slider-guide) { animation-name: slider-enter; }
+}
+.reader > nav {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reader > nav { transition: translate var(--motion-scroll); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  article, .hero, .gallery, .index-title { animation: enter var(--motion-detail); }
+  .hero::after {
+    /* Reveal the light by moving the veil, keeping the large blur static. */
+    transform-origin: left center;
+    animation: sweep var(--motion-progress);
+  }
+  .motion-study .trail { animation: dash var(--motion-trail); }
+  .gallery a > span svg, .hero-link { transition: transform var(--motion-pulse); }
+  .hero-link:where([href]):active { transform: scale(.98); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .gallery a:where([href]):hover > span svg { transform: translate(2px, -2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a svg, .hero-link { transition: none; }
+}
+
+@keyframes sweep {
+  from { transform: scaleX(1.32); }
+}

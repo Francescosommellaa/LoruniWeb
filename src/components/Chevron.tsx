@@ -1,6 +1,5 @@
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import '../styles/floating-menu.css'
-import './Chevron.css'
 
 export type ChevronDirection = 'right' | 'down'
 

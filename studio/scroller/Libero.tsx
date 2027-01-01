@@ -1,5 +1,5 @@
 import { Scroller } from '../../src/components/Scroller'
-import { SmokePhoto } from '../../src/components/cursor/SmokeEffect'
+import { SmokePhoto } from '../../src/motion/SmokeEffect'
 
 type Foto = { src: string, nome: string, nota: string }
 

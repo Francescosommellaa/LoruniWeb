@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Check, Minus } from 'lucide-react'
 import { Field } from './Field'
-import { choicePress, rebound } from './elastic-choice'
+import { choicePress, rebound } from '../motion/elastic-choice'
 import { useNativeToggle, type NativeToggleProps } from './useNativeToggle'
 import './Checkbox.css'
 
@@ -40,7 +40,7 @@ export function Checkbox({
       helperText={description} aria-describedby={describedBy}
       validation={error ? { state: 'error', message: feedback }
         : required || invalid !== undefined || errorMessage ? { state: 'neutral', reserve: feedback } : undefined}>
-      {control => <span className="checkbox-square elastic-indicator">
+      {control => <span className="checkbox-square elastic-indicator motion-tick">
         <input {...props} {...control} {...native} type="checkbox"
           onInvalid={event => {
             setMissing(event.currentTarget.validity.valueMissing)

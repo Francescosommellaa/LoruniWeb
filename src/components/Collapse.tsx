@@ -1,6 +1,7 @@
-import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
+import { Reveal } from '../motion/Reveal'
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { useChevron } from './use-chevron'
+import { useChevron } from '../motion/use-chevron'
 import { Chevron } from './Chevron'
 import { Separatore } from './Separatore'
 import './Collapse.css'
@@ -87,18 +88,9 @@ export function CollapseItem({ value, title, icon: Icon, disabled, children, 'ar
       <span>{title}</span>
       <Chevron direction={direction} />
     </button>
-    <CollapsePanel ref={panel} id={id + '-panel'} aria-labelledby={id} expanded={expanded}>{children}</CollapsePanel>
+    <Reveal ref={panel} id={id + '-panel'} aria-labelledby={id} expanded={expanded}>{children}</Reveal>
     {!group.small && <Separatore />}
   </div>
 }
 
-export function CollapsePanel({ expanded, children, ...props }: {
-  id: string, expanded: boolean, children: ReactNode, ref?: Ref<HTMLDivElement>,
-  'aria-labelledby'?: string, 'aria-label'?: string
-}) {
-  return <div {...props} role="group" aria-hidden={!expanded} inert={!expanded} className="collapse-panel">
-    <div className="collapse-track">
-      <div className="collapse-content">{children}</div>
-    </div>
-  </div>
-}
+export { Reveal as CollapsePanel }

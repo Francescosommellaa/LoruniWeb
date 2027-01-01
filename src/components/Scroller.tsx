@@ -1,8 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Brace } from './Brace'
 import { ActionButton } from './ActionButton'
-import { scrollPosition, scrollToStep } from './action-scroll'
-import { horizontalWheel } from './scroller-wheel'
+import { scrollPosition, scrollToStep } from '../motion/action-scroll'
+import { horizontalWheel } from '../motion/scroller-wheel'
 import './Scroller.css'
 
 type ScrollerProps = {

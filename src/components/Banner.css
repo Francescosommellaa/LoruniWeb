@@ -10,11 +10,8 @@
 }
 
 .loruni-banner {
-  display: grid;
-  grid-template-rows: 1fr;
   min-inline-size: 0;
   color: var(--material-ink);
-  transition: none;
 }
 .banner-clip {
   container: banner / inline-size;
@@ -112,15 +109,6 @@
 .loruni-banner[aria-disabled="true"] .loruni-icon-circle {
   --circle-ink: var(--disabled-label);
   --circle-fill: var(--banner-background);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .loruni-banner {
-    transition: opacity var(--icon-motion), grid-template-rows var(--icon-motion);
-  }
-  .loruni-banner[inert] { opacity: 0; grid-template-rows: 0fr; }
-  @starting-style {
-    .loruni-banner { opacity: 0; grid-template-rows: 0fr; }
-  }
 }
 @media (forced-colors: active) {
   .banner-face.material-base { background: Canvas; border-color: CanvasText; }

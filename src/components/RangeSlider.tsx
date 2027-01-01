@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { Field } from './Field'
-import { rebound } from './elastic-choice'
+import { rebound } from '../motion/elastic-choice'
 import { useSliderInput } from './useSliderInput'
 import { SliderRow, type SliderProps } from './Slider'
 

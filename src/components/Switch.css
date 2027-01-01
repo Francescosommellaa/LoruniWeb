@@ -1,17 +1,3 @@
-/* One progress value keeps the mark and disk in phase, including reversals. */
-@property --switch-position {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-/* Only the hover angle transitions. The snap follows the disk without delay. */
-@property --switch-anticipation {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 .loruni-switch {
   --switch-hover-angle: 18deg;
   --choice-fill: var(--colori-semantici-ui-surface-default);
@@ -122,37 +108,6 @@
 }
 .switch-track input:disabled + .switch-thumb > span {
   background: var(--disabled-track);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .switch-track[data-bounce] {
-    animation: switch-snap var(--elastic-duration) var(--elastic-easing);
-    &[data-bounce="running"] { animation-iteration-count: 0; }
-  }
-  .switch-thumb > span { transition: --switch-anticipation var(--elastic-hover-duration) var(--elastic-easing); }
-  .field-label:hover .switch-track[data-anticipate] input:enabled + .switch-thumb > span {
-    --switch-anticipation: var(--switch-hover-angle);
-  }
-  .field-label:hover .switch-track[data-anticipate] input:enabled:checked + .switch-thumb > span {
-    --switch-anticipation: calc(-1 * var(--switch-hover-angle));
-  }
-}
-.switch-track input:disabled + .switch-thumb,
-.switch-track input:disabled + .switch-thumb > span { transition: none; animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  /* Cancel a running release even when the preference changes mid-press. */
-  .switch-thumb, .switch-thumb > span, .switch-track input { transition: none; }
-}
-@keyframes switch-snap {
-  from { --switch-position: var(--switch-from); }
-  58% {
-    --switch-position: clamp(
-      -1 * var(--limit),
-      var(--switch-from) + (var(--switch-end) - var(--switch-from)) * var(--elastic-peak),
-      1 + var(--limit)
-    );
-  }
-  to { --switch-position: var(--switch-end); }
 }
 
 @media (forced-colors: active) {

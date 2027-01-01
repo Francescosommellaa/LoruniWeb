@@ -41,18 +41,6 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 .bar-header img { width: clamp(6.7rem, 9.5vw, 7.5rem); }
 .bar-header nav { gap: clamp(var(--dimensions-spacing-32), 3.2vw, var(--dimensions-spacing-64)); }
 .bar-header nav a:not(.control-surface) { font: var(--font-ui-label-l); }
-.bar-indicator {
-  position: absolute;
-  left: 0;
-  top: calc(50% + var(--dimensions-spacing-16));
-  width: 1px;
-  height: var(--dimensions-border-strong);
-  transform-origin: left;
-  background: var(--colori-semantici-brand-accent);
-  opacity: 0;
-  pointer-events: none;
-}
-.bar-indicator[data-visible=true] { opacity: 1; }
 
 @media (min-width: 700px) {
   .bar-header .bar-toggle { display: none; }
@@ -277,31 +265,6 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 .loruni-bar .footer-brand { width: 9rem; }
 
 /* Cancel transitions before the media change reaches React. */
-@media (prefers-reduced-motion: reduce) {
-  .loruni-bar *, .bar-hero::before, .loruni-bar #contatti::before { transition-property: none; }
-}
-
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .bar-indicator { transition: opacity var(--motion-quick); }
-  .bar-indicator.moving { transition: opacity var(--motion-quick), transform var(--motion-glide); }
-  .bar-hero::before { transition: opacity var(--motion-scene), transform var(--motion-zoom); }
-  .bar-photos {
-    clip-path: inset(0 round var(--dimensions-radius-full));
-    transition: clip-path var(--motion-cover);
-  }
-  .bar-photos img { transition: opacity var(--motion-scene), transform var(--motion-zoom); }
-  @starting-style {
-    .bar-photos { clip-path: inset(9% 5% round var(--dimensions-radius-full)); }
-    .bar-photos img.is-current { transform: scale(1.065); }
-  }
-  .loruni-bar #contatti::before { transition: transform var(--motion-scene-enter); }
-  .loruni-bar #contatti:has(.bar-link:is(:hover, :focus-visible))::before { transform: translate(6%, -6%); }
-  .bar-caption > span { transition: opacity var(--motion-fade), visibility var(--motion-instant-time) var(--motion-fade-time), transform var(--motion-open); }
-  .bar-caption .is-current { transition-delay: var(--motion-fade-time), var(--motion-instant-time), var(--motion-content-delay-time); }
-  .bar-detail img { transition: opacity var(--motion-diffuse), filter var(--motion-reveal), transform var(--motion-scene); }
-  .bar-profile svg path { transition: transform var(--motion-detail-fast); }
-  .bar-track span { transition: transform var(--motion-glide); }
-}
 
 @media (max-width: 960px) {
   .loruni-bar { --header-inset: var(--dimensions-spacing-12); }
@@ -338,14 +301,6 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
     interactivity: inert;
     clip-path: inset(0 0 calc(100% - var(--dimensions-control-height-touch)) calc(100% - var(--dimensions-control-height-touch)) round var(--dimensions-radius-2xl));
     transform: translateY(calc(-1 * (var(--header-inset) + var(--dimensions-control-height-touch))));
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .bar-header nav {
-      transition: clip-path var(--motion-drawer), transform var(--motion-drawer), opacity var(--motion-reveal-delay), visibility var(--motion-drawer-time);
-    }
-    .bar-header nav[data-open=false] { opacity: 0; transition-delay: var(--motion-instant-time), var(--motion-instant-time), var(--motion-reveal-delay-time), var(--motion-instant-time); }
-    .bar-header nav a { transition: opacity var(--motion-quick) var(--motion-menu-delay-time); }
-    .bar-header nav[data-open=false] a { opacity: 0; transition-delay: var(--motion-instant-time); }
   }
   .bar-header nav a { width: 100%; justify-content: center; }
   .bar-header nav a:where([href]):not(.control-surface):is(:active, :focus-visible) {

@@ -1,4 +1,4 @@
-import { motionMedia, motion } from '../motion/runtime'
+import { motionMedia, motion } from './runtime'
 import { cancelFrame, easeInOut, easeOut, frame } from 'motion'
 
 // Only translate vertical wheel input. Touch, the native grip and horizontal

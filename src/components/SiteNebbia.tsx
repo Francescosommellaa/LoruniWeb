@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react'
-import { Nebbia } from './Nebbia'
+import { Nebbia } from '../motion/Nebbia'
 
 // Keep the site's smoke gesture separate from native text selection.
 // Only the initial press on the text must stop before it reaches the scene.

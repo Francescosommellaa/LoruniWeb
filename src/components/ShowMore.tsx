@@ -2,7 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Separatore } from './Separatore'
 import { Chevron } from './Chevron'
 import { CollapsePanel } from './Collapse'
-import { useChevron } from './use-chevron'
+import { useChevron } from '../motion/use-chevron'
 import './ShowMore.css'
 
 export type ShowMoreProps = {

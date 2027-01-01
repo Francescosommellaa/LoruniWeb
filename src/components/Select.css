@@ -82,13 +82,6 @@
   margin: calc(-1 * var(--gap)) 0 calc(-1 * var(--gap)) calc(-1 * var(--gap));
   padding: var(--gap) max(0px, var(--gap) - var(--brace-gutter, 0px)) var(--gap) var(--gap);
 }
-@supports selector(::-webkit-scrollbar) {
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .select-menu.brace[data-scrollable]:popover-open {
-      transition: var(--menu-opening), var(--brace-transition);
-    }
-  }
-}
 .select-menu :is(.floating-caption, .select-confirm-caption) {
   padding: var(--gap) var(--inset);
   font: var(--font-ui-body-s);
@@ -115,36 +108,6 @@
   inset: 0;
   z-index: -1;
   background: var(--menu-paper);
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .select-menu:not(:popover-open):has(.select-confirm) {
-    --choice-wait: calc(var(--selection-duration) - var(--motion-overlap-time));
-  }
-  /* Fade the two inks together so the text underneath never bleeds through. */
-  .select-menu:not(:popover-open) .select-options:has(.select-confirm) {
-    opacity: 0;
-    transition: opacity var(--motion-fade) var(--choice-wait);
-  }
-  .select-menu:not(:popover-open) .select-options:has(.select-confirm) :is([role="option"], .floating-caption) {
-    opacity: 1;
-    transition: none;
-  }
-  .select-menu:not(:popover-open):has(.select-confirm) [role="option"][aria-selected="true"] {
-    color: var(--menu-ink);
-    background: transparent;
-  }
-  .select-menu:not(:popover-open) .select-confirm {
-    display: block;
-    position: absolute;
-    pointer-events: none;
-    background: var(--menu-ink);
-    color: var(--menu-paper);
-    animation: select-confirm var(--selection-duration) var(--selection-easing) both;
-  }
-}
-@media (forced-colors: active) {
-  /* Cancel the delayed fold too, so restoring colors cannot replay a transfer. */
-  .select-menu:not(:popover-open):has(.select-confirm) { transition: none; }
 }
 .select-menu [role="option"] {
   cursor: pointer;

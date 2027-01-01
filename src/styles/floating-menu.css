@@ -77,9 +77,3 @@
     background: var(--menu-hover);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .floating-chevron { transition: transform var(--motion-detail-fast); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .floating-chevron { transition: none; }
-}

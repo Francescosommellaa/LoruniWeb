@@ -1,0 +1,124 @@
+@property --button-cut {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --button-front {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.button-wave { display: none; }
+.button-wave canvas { color: var(--hover); }
+.control-surface[data-sample="active"] .button-wave canvas { --button-cut: 0.36; }
+.control-surface[data-variant="outline"][data-sample="active"] .button-wave canvas { color: var(--pressed); }
+
+/* Cancel in-flight transitions when motion is reduced or the action becomes unavailable. */
+.control-surface, .control-surface .button-content, .control-surface .button-glyph,
+.control-surface > svg { transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .control-surface:not(:disabled, [aria-disabled]), .control-surface[data-confirmed] {
+    transition: box-shadow var(--motion-detail);
+  }
+  .control-surface:has(> .button-wave) {
+    isolation: isolate;
+  }
+  /* The two fronts share a surface. A second press reverses the cut
+     from its current value, including partway through a release. */
+  .button-wave {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--control-inner-radius);
+    overflow: hidden;
+  }
+  /* Filled variants paint through the transparent border, including during a hold. */
+  .control-surface:is([data-variant="primary"], [data-variant="secondary"]) .button-wave {
+    inset: calc(-1 * var(--dimensions-border-default));
+    border-radius: inherit;
+  }
+  .button-wave canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--fill);
+    /* On exit the receding smoke alone carries the colour back to rest. */
+    opacity: min(1, calc(var(--button-front) * 18));
+    transition: --button-front var(--motion-progress);
+  }
+  @media (hover: hover) {
+    .control-surface:hover:has(> .button-wave) {
+      transition: box-shadow var(--motion-detail),
+        background-color var(--motion-tint) calc(-1 * var(--motion-overlap-time));
+    }
+    .control-surface:where(:not([data-sample="active"])):hover .button-wave canvas {
+      --button-front: 1;
+      opacity: min(1, calc(var(--button-front) * 18), calc((1 - var(--button-front)) * 12));
+      transition-duration: var(--motion-wave-time);
+    }
+  }
+  .control-surface[data-sample="hover"] .button-wave canvas { --button-front: 1; }
+  .control-surface[data-variant="outline"] .button-wave canvas {
+    --outline-ink: max(0, 1 - var(--button-cut) / 0.36, (var(--button-cut) - 0.36) / 0.64);
+    color: color-mix(in srgb, var(--pressed), var(--hover) calc(100% * var(--button-front) * var(--outline-ink)));
+  }
+  .control-surface:is(:active, [data-wave="contact"], [data-sample="active"]):has(> .button-wave) {
+    background-color: var(--fill);
+    transition: box-shadow var(--motion-press);
+  }
+  .control-surface:is(:active, [data-wave], [data-sample="active"]) .button-wave canvas {
+    opacity: 1;
+    --button-cut: 0.36;
+  }
+  .control-surface:is(:active, [data-wave="contact"]) .button-wave canvas {
+    animation: button-flow var(--motion-flow) infinite;
+    transition: --button-front var(--motion-wave), --button-cut var(--motion-progress);
+  }
+  .control-surface[data-wave="confirmed"] .button-wave canvas {
+    animation: button-flow var(--motion-flow) infinite paused;
+    --button-cut: 0.68;
+    transition: --button-front var(--motion-wave), --button-cut var(--motion-glide);
+  }
+  .control-surface:is([data-wave="release"], [data-wave="return"]):has(> .button-wave) {
+    --release-time: var(--motion-release-time);
+    transition: box-shadow var(--motion-detail);
+    animation: button-release var(--release-time) var(--motion-linear) forwards;
+  }
+  .control-surface[data-wave="return"]:has(> .button-wave) { --release-time: var(--motion-progress-time); }
+  .control-surface[data-wave="return"]:not(:hover, [data-sample="hover"]) { animation: none; }
+  @media (hover: none) {
+    .control-surface[data-wave="return"]:has(> .button-wave) { animation: none; }
+  }
+  .control-surface:is([data-wave="release"], [data-wave="return"]) .button-wave canvas {
+    animation: button-flow var(--motion-flow) infinite paused;
+    --button-cut: 1;
+    transition: --button-front var(--motion-wave), --button-cut var(--release-time) var(--motion-ease);
+  }
+  .control-surface[data-confirmed] > svg {
+    animation: button-settle var(--motion-progress);
+  }
+  .control-surface[data-confirmed] > svg path { animation: button-draw var(--motion-progress); }
+}
+
+@keyframes button-flow {
+  42% { transform: scaleY(1.13); }
+  78% { transform: scaleY(1.04); }
+}
+
+@keyframes button-release {
+  from, to { background-color: var(--fill); }
+}
+
+@keyframes button-settle {
+  from { transform: translateY(var(--dimensions-spacing-4)); }
+  65% { transform: translateY(calc(-1 * var(--dimensions-spacing-2))); }
+}
+
+@keyframes button-draw {
+  from { stroke-dasharray: 0 var(--dimensions-spacing-48); }
+  to { stroke-dasharray: var(--dimensions-spacing-48) 0; }
+}

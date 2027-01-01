@@ -1,5 +1,11 @@
 @import './tokens.css';
 @import './panels.css';
+@import './wave.css';
+@import './choices.css';
+@import './commands.css';
+@import './disclosure.css';
+@import './interaction.css';
+@import './cycles.css';
 @import './feedback.css';
 @import './selection.css';
 @import './direction.css';

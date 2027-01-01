@@ -1,5 +1,5 @@
 import type { ReactElement, Ref } from 'react'
-import { buttonLiquid } from './button-liquid'
+import { Wave } from '../motion/Wave'
 import './ControlSurface.css'
 
 export type ControlVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
@@ -19,9 +19,7 @@ export function ControlSurface({ icon, iconPosition, suffixIcon, children, wave,
 }) {
   const glyph = icon && <span className="button-glyph" aria-hidden="true">{icon}</span>
   return <>
-    {wave && <span className="button-wave" ref={surface} aria-hidden="true">
-      <canvas width="1" height="1" ref={buttonLiquid} />
-    </span>}
+    {wave && <Wave ref={surface} />}
     <span className="button-content">
       {iconPosition !== 'end' && glyph}
       {children}

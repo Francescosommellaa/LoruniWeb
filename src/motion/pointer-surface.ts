@@ -1,4 +1,4 @@
-import { motionMedia } from '../../motion/runtime'
+import { motionMedia } from './runtime'
 import { useSyncExternalStore } from 'react'
 
 const fine = matchMedia(motionMedia.fine)

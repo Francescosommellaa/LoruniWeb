@@ -132,22 +132,7 @@
     background: color-mix(in srgb, var(--progress-ink) 90%, var(--disk));
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .slider-axis input:enabled[data-press] + .slider-track .slider-thumb,
-  .range-hit:has(input:first-child[data-press]) + .slider-track .slider-thumb:first-child,
-  .range-hit:has(input:last-child[data-press]) + .slider-track .slider-thumb:last-child {
-    animation: none;
-    scale: var(--elastic-press);
-  }
-  .slider-axis input:enabled[data-press="dragging"] + .slider-track .slider-thumb,
-  .range-hit:has(input:first-child[data-press="dragging"]) + .slider-track .slider-thumb:first-child,
-  .range-hit:has(input:last-child[data-press="dragging"]) + .slider-track .slider-thumb:last-child {
-    scale: var(--elastic-peak) var(--elastic-press);
-  }
-}
 .slider-axis:has(input:disabled) :is(.slider-track, .slider-thumb) {
-  animation: none;
-  transition: none;
   box-shadow: none;
 }
 @media (forced-colors: active) {

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { Maximize, Minimize, Pause, Play, RotateCcw } from 'lucide-react'
 import { Button } from './Button'
 import { Slider } from './Slider'
-import { SmokeEffect } from './cursor/SmokeEffect'
+import { SmokeEffect } from '../motion/SmokeEffect'
 import './Video.css'
 
 type Playback = { action: string, playing: boolean, toggle: () => void }
@@ -124,7 +124,7 @@ function Player({ src, poster, label, loop = true, surface = 'light', children: 
       <div className="video-controls" data-surface={controlsSurface}>
         <Button rounded iconPosition="only" aria-label={action} onClick={toggle}
           data-cursor-action={playing ? 'pause' : 'play'}
-          icon={<span className="video-symbol" data-playing={playing} data-ended={ended}>
+          icon={<span className="video-symbol motion-swap" data-playing={playing} data-ended={ended}>
             <Play /><Pause /><RotateCcw />
           </span>} />
         <Slider label="Posizione nel video" surface={controlsSurface} size="compact" showValue={false} min={0} step={0.1}

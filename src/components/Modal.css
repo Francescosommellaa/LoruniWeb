@@ -23,9 +23,6 @@
 }
 .loruni-modal::backdrop { background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 64%, transparent); }
 .loruni-modal[open] { display: flex; }
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-modal[open] { transition-property: opacity, transform; }
-}
 .loruni-modal:not([open]), .loruni-modal:not([open])::backdrop { pointer-events: none; }
 
 .modal-heading, .modal-actions {

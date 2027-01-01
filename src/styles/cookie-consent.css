@@ -6,7 +6,6 @@
   --cc-secondary-color: var(--colori-semantici-ui-text-secondary);
   --cc-modal-border-radius: var(--radius-card);
   --cc-btn-border-radius: var(--radius-touch);
-  --cc-modal-transition-duration: var(--motion-quick-time);
   --cc-btn-primary-bg: var(--colori-semantici-ui-text-primary);
   --cc-btn-primary-color: var(--colori-semantici-ui-surface-default);
   --cc-btn-primary-border-color: var(--colori-semantici-ui-text-primary);
@@ -46,17 +45,9 @@
 #cc-main .pm__close-btn { min-width: var(--dimensions-control-height-touch); min-height: var(--dimensions-control-height-touch); }
 /* The focus indicator belongs to the visible switch, never the input behind it. */
 #cc-main .section__toggle:focus-visible { outline: none; }
-#cc-main .toggle__icon, #cc-main .pm__close-btn {
-  transition-property: background-color, border-color, color, box-shadow;
-}
 #cc-main .cm__footer a, #cc-main .pm__section-desc a { display: inline-block; min-height: var(--dimensions-spacing-24); padding-block: var(--dimensions-spacing-4); text-decoration: underline; }
 
 @media (max-width: 640px) {
   #cc-main .cm .cm__btns .cm__btn-group { display: grid !important; grid-template-columns: 1fr; }
   #cc-main .cm__btn + .cm__btn { margin: 0 !important; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #cc-main { --cc-modal-transition-duration: var(--motion-instant-time); }
-  #cc-main *, #cc-main *::before, #cc-main *::after { transition: none !important; animation: none !important; }
 }

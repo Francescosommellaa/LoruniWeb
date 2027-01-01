@@ -55,7 +55,7 @@ export function Banner({
   if (action && !action.label.trim()) throw Error('L’azione del Banner richiede un testo')
   if (!mounted) return null
   return (
-    <div className="loruni-banner" ref={root} inert={!open} role="note" aria-labelledby={name}
+    <div className="loruni-banner motion-dismiss" ref={root} inert={!open} role="note" aria-labelledby={name}
       aria-disabled={disabled || undefined}>
       <div className="banner-clip">
         <div className="banner-face material-base" data-size={size}>

@@ -1,9 +1,0 @@
-[data-chevron="right"][aria-expanded="true"] .floating-chevron { transform: rotate(90deg); }
-[data-chevron="down"][aria-expanded="true"] .floating-chevron { transform: rotate(180deg); }
-@media (prefers-reduced-motion: no-preference) {
-  [data-chevron]:enabled .floating-chevron {
-    transition: transform var(--motion-detail-fast), rotate var(--motion-anticipate);
-  }
-  [data-chevron][data-anticipate]:enabled .floating-chevron { rotate: 18deg; }
-  [data-chevron][data-anticipate]:enabled[aria-expanded="true"] .floating-chevron { rotate: -18deg; }
-}

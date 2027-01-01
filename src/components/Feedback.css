@@ -80,27 +80,15 @@
     border: var(--dimensions-border-default) solid currentColor;
     border-radius: var(--dimensions-radius-full);
     opacity: 0;
-    transition: none;
   }
   .feedback-ratings input:enabled:not(:checked):hover + span::after { opacity: .5; }
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .feedback-ratings input:enabled:not(:checked) + span::after {
-      transition: opacity var(--elastic-hover-duration) var(--motion-ease);
-    }
-  }
 }
 .feedback-question:has(.feedback-ratings input:disabled) { color: var(--disabled-label); }
 .feedback-ratings label:has(input:disabled) { cursor: not-allowed; }
-.feedback-ratings input:is(:disabled, :not(:checked)) + span { animation: none; }
-.feedback-ratings input:disabled + span { transition: none; }
 .feedback-ratings input:disabled + span svg { color: inherit; background: none; box-shadow: none; }
 .feedback-ratings input:disabled:checked { background: var(--disabled-deep); }
 .feedback-ratings input:disabled:checked + span { color: var(--disabled-on-deep); }
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .feedback-ratings input:enabled:active + span { animation: none; scale: var(--elastic-press); }
-}
 @media (forced-colors: active) {
-  .feedback-ratings input + .elastic-indicator { animation: none; transition: none; }
   .feedback-ratings input + span svg { color: inherit; outline: none; }
   .feedback-ratings input:checked { border: var(--dimensions-border-strong) solid Highlight; }
   .feedback-ratings input:checked + span { color: Highlight; }

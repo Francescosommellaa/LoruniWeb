@@ -14,7 +14,7 @@ export function Badge({
   children, variant = 'neutral', size = 'medium', solid = false, icon: Icon, circularIcon = false,
 }: BadgeProps) {
   return (
-    <span className="loruni-badge" data-variant={variant} data-size={size}
+    <span className="loruni-badge motion-palette" data-variant={variant} data-size={size}
       data-solid={solid || undefined} data-circular={circularIcon || undefined}>
       {Icon && <Icon aria-hidden="true" />}
       {children}

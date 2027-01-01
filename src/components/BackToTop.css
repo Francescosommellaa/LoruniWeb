@@ -9,7 +9,6 @@
 }
 .back-to-top.control-surface[data-bottom][data-icon-only] { pointer-events: auto; }
 .back-to-top.control-surface::after {
-  transition: none;
   content: "";
   position: absolute;
   inset: auto 0 calc(-1 * var(--dimensions-border-default));
@@ -35,13 +34,6 @@
   opacity: var(--arrow, 0);
   translate: 0 calc((1 - var(--arrow, 0)) * var(--dimensions-spacing-20));
   scale: var(--arrow, 0);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .back-to-top.control-surface::after { transition: width var(--motion-gather), height var(--motion-gather); }
-  .back-to-top.control-surface .button-wave { transition: clip-path var(--motion-gather); }
-  .back-to-top.control-surface .button-content {
-    transition: opacity var(--motion-scroll), translate var(--motion-gather), scale var(--motion-gather);
-  }
 }
 @media (forced-colors: active) {
   .back-to-top.control-surface::after { background: ButtonText; }

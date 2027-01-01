@@ -79,3 +79,16 @@
   .motion-demo { padding: var(--dimensions-spacing-12); }
   .motion-values { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 }
+
+.motion-reuse {
+  margin-top: var(--dimensions-spacing-8);
+  padding: var(--dimensions-spacing-8);
+  border-radius: var(--edge);
+  background: var(--veil);
+}
+.motion-shared { margin-top: var(--dimensions-spacing-32); }
+:is(.motion-reuse, .motion-shared) .collapse-content > p {
+  margin-block: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+  font: var(--font-ui-body-s);
+}
+:is(.motion-reuse, .motion-shared) .studio-code { border-radius: var(--radius-card-inner); }

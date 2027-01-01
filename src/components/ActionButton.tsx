@@ -1,10 +1,11 @@
+import { MotionGlyph, Eye, Cross } from '../motion/MotionGlyph'
 import { motion, afterFade } from '../motion/runtime'
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
-import { ArrowUp, ChevronLeft, ChevronRight, Copy, Minus, Plus } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react'
 import { ButtonBody, type ButtonProps } from './Button'
 import { ControlHint } from './ControlHint'
-import { scrollToStep } from './action-scroll'
-import { useChevron } from './use-chevron'
+import { scrollToStep } from '../motion/action-scroll'
+import { useChevron } from '../motion/use-chevron'
 import { useNumberStep } from './use-number-step'
 import { Chevron, type ChevronDirection } from './Chevron'
 import { useActionMenu, type Command } from './useActionMenu'
@@ -58,26 +59,6 @@ type Embedded = Common & { embedded: true } & (
 )
 export type ActionButtonProps = (Action & Surface) | ChevronProps | CrossProps | PasswordProps | StepProps | Embedded
 
-function Glyph({ action }: { action: Exclude<Action['action'], 'dialog' | 'command'> }) {
-  if (action === 'back-to-top') return <ArrowUp />
-  if (action === 'copy') return <Copy />
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {action === 'dots' ? <>
-      <path d="M4 12h16" />
-      <path d="M4 12h16" />
-      <path d="M4 12h16" />
-    </> : action === 'menu' ? <>
-      <path d="M3 6h18" />
-      <path d="M3 12h18" />
-      <path d="M3 18h18" />
-    </> : <>
-      <path d="M4 12h15" />
-      <path d="m12 5 7 7-7 7" />
-    </>}
-  </svg>
-}
-
 // Keep the outgoing check or shaker until the actual transition ends, including cancellation.
 function Feedback({ icon }: { icon?: ReactElement }) {
   const [last, setLast] = useState(icon)
@@ -129,13 +110,7 @@ function PasswordAction(props: PasswordProps) {
     'aria-label': visible ? 'Nascondi password' : 'Mostra password',
     onClick: () => onVisibilityChange(!visible),
   }
-  const icon = <svg className="action-eye" data-revealed={visible || undefined} aria-hidden="true"
-    viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-    <g className="eye-upper"><path d="M2 12C6 3 18 3 22 12" /></g>
-    <g className="eye-lower"><path d="M2 12C6 21 18 21 22 12" /></g>
-    <circle cx="12" cy="12" r="3" />
-    <g className="eye-lashes"><path d="M5 12.4 3.3 14.6M9.5 13.9 9 17M14.5 13.9 15 17M19 12.4 20.7 14.6" /></g>
-  </svg>
+  const icon = <Eye visible={visible} />
   if (props.embedded) return <ControlHint><button type="button" {...control}
     onMouseDown={event => event.preventDefault()}>{icon}</button></ControlHint>
   return <ButtonBody input={{
@@ -151,12 +126,7 @@ function CrossAction(props: CrossProps) {
   const onClick = action === 'close' ? props.onClose : cancel ?? props.onRemove
   const className = 'action-button action-' + action
   // Keep the same button and diagonal when an upload switches to cancellation.
-  const icon = <svg className="action-cross" data-cancel={cancel ? '' : undefined}
-    viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <path d="M6 6 18 18" />
-    <path d="M18 6 6 18" />
-    {action === 'remove' && !props.embedded && <circle cx="12" cy="12" r="10" pathLength="1" />}
-  </svg>
+  const icon = <Cross cancel={!!cancel} removable={action === 'remove' && !props.embedded} />
   if (props.embedded) return <ControlHint><button type="button" ref={ref} className={className + ' ' + props.className}
     disabled={disabled} aria-label={label} onMouseDown={event => event.preventDefault()} onClick={onClick}>{icon}</button></ControlHint>
   return <ButtonBody input={{
@@ -215,7 +185,7 @@ function EmbeddedAction(props: Embedded) {
   </button></ControlHint>
   if (action === 'dots') return <ControlHint><button type="button" {...control} aria-expanded={props.expanded}
     onKeyDown={props.onKeyDown} onClick={() => props.onExpandedChange(!props.expanded)}>
-    <span className="button-glyph" aria-hidden="true"><Glyph action="dots" /></span>
+    <span className="button-glyph" aria-hidden="true"><MotionGlyph action="dots" /></span>
   </button></ControlHint>
   const Icon = action === 'left' ? ChevronLeft : ChevronRight
   return <ControlHint><button type="button" {...control} onClick={() => props.onStep(action === 'left' ? -1 : 1)}>
@@ -227,7 +197,7 @@ function DotsMenu({ action, items, ...common }: Extract<Action & Surface, { acti
   const { control, panel } = useActionMenu({ ...common, items })
   return <>
     <ButtonBody input={{ ...common, ...control, className: 'action-button action-dots',
-      iconPosition: 'only', icon: <Glyph action={action} />,
+      iconPosition: 'only', icon: <MotionGlyph action={action} />,
     }} feedback={icon => <Feedback icon={icon} />} />
     {panel}
   </>
@@ -291,7 +261,7 @@ function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
     <ButtonBody input={{
       className: ['action-button', top ? 'back-to-top' : 'action-' + action, className].filter(Boolean).join(' '),
       ...(top && { 'data-bottom': top.atBottom !== false || undefined }),
-      icon: 'icon' in props ? props.icon : <Glyph action={props.action} />, iconPosition: 'only',
+      icon: 'icon' in props ? props.icon : <MotionGlyph action={props.action} />, iconPosition: 'only',
       'aria-haspopup': action === 'dialog' ? 'dialog' : undefined,
       'aria-keyshortcuts': action === 'dialog' ? props['aria-keyshortcuts'] : undefined,
       'aria-label': label, 'aria-controls': controls, 'aria-expanded': expanded,

@@ -1,3 +1,4 @@
+import { stepNumber } from '../motion/step'
 import { useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ActionButton } from './ActionButton'
 import { Field } from './Field'
@@ -141,15 +142,7 @@ export function NumberInput({
       input.current!.focus({ preventScroll: true })
     }
     commit(next)
-    row.dataset.step = direction > 0 ? 'up' : 'down'
-    const animation = row.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === 'number-step')
-    if (!animation) {
-      delete row.dataset.step
-      return
-    }
-    animation.currentTime = 0
-    const clear = () => { if (!row.getAnimations().includes(animation)) delete row.dataset.step }
-    animation.finished.then(clear, clear)
+    stepNumber(row, direction)
   }
 
   function button(direction: Direction, controls: string) {
@@ -165,7 +158,7 @@ export function NumberInput({
       {control => {
         const affix = affixes(control)
         return <>
-          <div className="number-row elastic-choice" data-mode={mode}>
+          <div className="number-row elastic-choice motion-number" data-mode={mode}>
             {counter && button(-1, control.id)}
             <div className="text-input input-control number-editor" data-size={size}
               data-rounded={rounded || undefined} data-dividers={dividers || undefined}>

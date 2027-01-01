@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, type ButtonHTMLAttributes } from 'react'
-import { rebound } from './elastic-choice'
+import { rebound } from '../motion/elastic-choice'
 
 const holdDelay = 450
 const holdInterval = 110

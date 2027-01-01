@@ -23,13 +23,6 @@
   height: 100%;
   object-fit: cover;
 }
-.loruni-avatar > [data-visible] { transition: none; }
-.loruni-avatar > [data-visible="false"] { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-avatar > [data-visible] {
-    transition: opacity var(--icon-motion);
-  }
-}
 @media (forced-colors: active) {
   .loruni-avatar { outline: var(--dimensions-border-default) solid CanvasText; }
 }

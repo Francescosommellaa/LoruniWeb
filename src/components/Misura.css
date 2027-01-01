@@ -24,7 +24,6 @@
   vertical-align: middle;
   color: var(--colori-semantici-ui-text-primary);
   font: var(--font-ui-heading-m);
-  transition: none;
 }
 .loruni-misura[data-surface="dark"] {
   --misura-low: color-mix(in srgb, var(--colori-semantici-ui-status-error-background) 75%, var(--colori-semantici-ui-status-error-foreground));
@@ -54,7 +53,6 @@
   grid-area: 1 / 1;
   width: 100%;
   height: 100%;
-  transition: none;
   /* Distribute the two gaps around noon and the value. Close them at the endpoints. */
   --space: min(var(--gap-size), var(--misura-value), 100 - var(--misura-value));
   --start: calc(var(--gap-portion) * var(--space));
@@ -69,7 +67,6 @@
   --misura-length: calc(var(--misura-value) - 2 * var(--start));
   stroke-dashoffset: calc(-1 * var(--start));
   opacity: clamp(0, var(--misura-value), 1);
-  transition: none;
 }
 .misura-rest {
   stroke: var(--misura-track, color-mix(in srgb, currentColor 18%, transparent));
@@ -86,20 +83,12 @@
   flex: none;
   width: var(--dimensions-icon-s);
   height: var(--dimensions-icon-s);
-  transition: none;
 }
 .misura-sector {
   /* The stroke spans the radius of the disk, from its centre to its edge. */
   stroke-dasharray: var(--misura-value) 100;
 }
-.loruni-misura[data-pending] svg { rotate: 2turn; }
 .loruni-misura, .misura-pie { --progress-property: --misura-value; }
-@starting-style {
-  .loruni-misura[data-pending] svg { rotate: 0turn; }
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-misura[data-pending] svg { transition: rotate var(--motion-turn); }
-}
 @media (forced-colors: active) {
   .misura-pie { stroke: CanvasText; }
   .misura-fill { stroke: Highlight; }

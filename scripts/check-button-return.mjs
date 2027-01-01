@@ -1,3 +1,4 @@
+import { checkWideButtons } from './wide-button.mjs'
 // The return to hover must follow the click across the surface, even with no mouse movement.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -10,14 +11,7 @@ const server = process.argv[3] ? null : await preview({
 })
 const url = (process.argv[3] || 'http://127.0.0.1:4199/') + '#componenti/button'
 
-try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
-  await page.goto(url)
-  const button = page.locator('.button-wide button:first-child')
-  await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
-  await page.evaluate(() => document.fonts.ready)
-  await page.waitForTimeout(420)
-
+async function verify(page, button, { channel }) {
   // Seek the return only once the check has disappeared.
   async function sample(ms) {
     if (ms !== undefined) await button.evaluate(async (el, time) => {
@@ -29,14 +23,14 @@ try {
       for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
     }, ms)
     const png = await page.screenshot({ clip: await button.boundingBox() })
-    return page.evaluate(async bytes => {
+    return page.evaluate(async ([bytes, offset]) => {
       const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }))
       const { width, height } = bitmap
       const ctx = new OffscreenCanvas(width, height).getContext('2d')
       ctx.drawImage(bitmap, 0, 0)
       const row = ctx.getImageData(0, Math.floor(height / 2), width, 1).data
-      return [0.38, 0.08].map(x => row[Math.floor(x * width) * 4])
-    }, Array.from(png))
+      return [0.38, 0.08].map(x => row[Math.floor(x * width) * 4 + offset])
+    }, [Array.from(png), channel])
   }
 
   const rest = await sample()
@@ -51,7 +45,7 @@ try {
     await page.waitForTimeout(670)
     assert.ok(await check.isVisible())
     const during = await sample()
-    assert.ok(during.every((red, i) => Math.abs(red - rest[i]) < 8), 'fondo stabile con la spunta')
+    assert.ok(during.every((value, i) => Math.abs(value - rest[i]) < 8), 'fondo stabile con la spunta')
     assert.equal(await button.getAttribute('aria-disabled'), 'true')
     await check.waitFor({ state: 'detached', timeout: 1600 })
     assert.ok(await button.isEnabled())
@@ -61,7 +55,7 @@ try {
     assert.ok(frames.some(([, edge]) => Math.abs(edge - rest[1]) < 8), 'il clic raggiunge il bordo')
     assert.ok(frames.filter(([center, edge]) => edge - center >= 10).length >= 2,
       'l’hover riaffiora al centro mentre il bordo conserva il colore del clic')
-    assert.ok(frames.at(-1).every((red, i) => Math.abs(red - hover[i]) < 3), 'nessuno stacco alla fine')
+    assert.ok(frames.at(-1).every((value, i) => Math.abs(value - hover[i]) < 3), 'nessuno stacco alla fine')
     await button.evaluate(el => {
       for (const a of el.getAnimations({ subtree: true })) {
         if (a.effect.getTiming().iterations !== Infinity) a.play()
@@ -81,6 +75,10 @@ try {
   assert.deepEqual(await sample(), rest)
   assert.match(await page.locator('.button-wide output').innerText(), /\b3\b/)
   console.log('Ritorno continuo in hover dopo clic e tenuta OK', url)
+}
+
+try {
+  await checkWideButtons(browser, url, 420, verify)
 } finally {
   await browser.close()
   await server?.close()

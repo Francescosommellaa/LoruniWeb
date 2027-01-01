@@ -1,42 +1,4 @@
-.action-button .button-glyph svg { overflow: visible; }
-.action-button .button-glyph :is(path, rect) { transform-origin: 12px 12px; transition: none; }
-.action-menu[aria-expanded="true"] path:first-child { transform: rotate(45deg) translateY(6px); }
-.action-menu[aria-expanded="true"] path:last-child { transform: rotate(-45deg) translateY(-6px); }
-:is(.action-menu, .action-dots)[aria-expanded="true"] .button-glyph path:nth-child(2) { transform: scaleX(0); opacity: 0; }
-.action-dots .button-glyph path { vector-effect: non-scaling-stroke; stroke-width: 3; transform: scaleX(.04); }
-.action-dots .button-glyph { display: flex; }
-.action-dots .button-glyph path:first-child { transform: translateX(-7px) rotate(0deg) scaleX(.04); }
-.action-dots .button-glyph path:last-child { transform: translateX(7px) rotate(0deg) scaleX(.04); }
-.action-dots[aria-expanded="true"] .button-glyph path:first-child { transform: translateX(0) rotate(45deg) scaleX(1); }
-.action-dots[aria-expanded="true"] .button-glyph path:last-child { transform: translateX(0) rotate(-45deg) scaleX(1); }
-.action-dots[aria-expanded="true"] .button-glyph path { stroke-width: 2; }
-.action-cross circle { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-.action-cross[data-cancel] circle { stroke-dashoffset: 0; opacity: 1; }
-.action-cross[data-cancel] path:nth-child(2) { transform: scale(0); opacity: 0; }
-.action-cross[data-cancel] path:first-child { transform: scale(1.17); }
-/* The lids meet on the same curve. Keep the stroke intact as the upper lid crosses the centre. */
-.action-eye path {
-  vector-effect: non-scaling-stroke;
-  stroke-width: calc(var(--glyph, var(--icon)) / 12);
-}
-.action-eye :is(g, circle) { transform-origin: 12px 12px; transition: none; }
-.action-eye .eye-lashes { transform: translateY(3px) scaleY(.25); opacity: 0; }
-.action-eye[data-revealed] .eye-upper { transform: translateY(-2px) scaleY(-.6); }
-.action-eye[data-revealed] .eye-lower { transform: translateY(-2px) scaleY(.6); }
-.action-eye[data-revealed] circle { transform: translateY(2px) scale(.5, 0); opacity: 0; }
-.action-eye[data-revealed] .eye-lashes { transform: none; opacity: 1; }
-.action-left .button-glyph svg { transform: scaleX(-1); }
-.action-dialog svg:not(.button-shaker), .action-command .button-glyph svg { transition: none; }
-.action-dialog .lucide-clock path { transform-origin: 12px 12px; transition: none; }
-.action-dialog[aria-expanded="true"] .lucide-clock path { transform: rotate(90deg); }
-.action-dialog[aria-expanded="true"] .lucide-calendar-days { translate: 0 -2px; }
-.action-dialog[aria-expanded="true"] .lucide-search { scale: 1.12; }
 .action-step.control-surface .elastic-indicator { width: var(--glyph); height: var(--glyph); margin: 0; }
-.action-step:is(:disabled, [aria-disabled]) .elastic-indicator { transition: none; animation: none; }
-.action-step .elastic-indicator svg { overflow: visible; transition: none; }
-.action-step .elastic-indicator path { transform-origin: 12px 12px; transition: none; }
-.action-increment { --step-shift: -3px; }
-.action-decrement { --step-shift: 3px; }
 .action-status {
   position: absolute;
   clip-path: inset(50%);
@@ -45,16 +7,11 @@
   overflow: hidden;
 }
 .action-feedback {
-  transition: none;
   display: flex;
   grid-area: 1 / 1;
   pointer-events: none;
   z-index: 1;
 }
-.action-feedback[data-leaving] { opacity: 0; transform: scale(.65); }
-.action-button:is([aria-busy], [data-confirmed]) .button-content { transform: scale(.65); }
-.action-copy[data-confirmed] .lucide-copy rect { transform: translate(-3px, -3px); }
-.action-copy[data-confirmed] .lucide-copy path { transform: translate(3px, 3px); }
 :root[data-surface="dark"] .action-button:is([aria-busy], [data-confirmed]):is([data-variant="ghost"], [data-variant="outline"]) {
   color: var(--colori-semantici-ui-text-inverse);
 }
@@ -75,85 +32,4 @@
   --hover-text: var(--text);
   --hover: var(--menu-hover);
   --pressed: var(--menu-pressed);
-}
-/* Keep the end state under a stationary pointer when motion is restored. */
-.action-cross, .action-cross circle { transition: none; }
-@media (hover: hover) and (pointer: fine) {
-  .action-dialog[aria-expanded="false"]:enabled:not([aria-disabled], :active, [data-wave="contact"]):hover {
-    .lucide-clock path { transform: rotate(30deg); }
-    .lucide-calendar-days { translate: 0 -1px; }
-    .lucide-search { scale: 1.08; }
-  }
-  .action-step:enabled:not([aria-disabled]):hover .elastic-indicator:not([data-press]) {
-    .lucide-plus path:last-child { transform: scaleY(1.2); }
-    .lucide-minus path { transform: scaleX(1.2); }
-  }
-  .action-password:enabled:not([aria-disabled], :active):hover .action-eye:not([data-revealed]) circle {
-    transform: translateY(0) scale(1.14);
-  }
-  .action-dots[aria-expanded="false"]:enabled:not([aria-disabled]):hover .button-glyph path:nth-child(2) {
-    transform: translateY(-3px) scaleX(.04);
-  }
-  .action-button:enabled:not([aria-disabled]):hover .action-cross:not([data-cancel]) { rotate: 90deg; }
-}
-.action-button:enabled:not([aria-disabled]):is(:active, [data-wave="contact"]) .action-cross { scale: .82; }
-.action-button:is(.action-dialog, .action-command):enabled:not([aria-disabled]):is(:active, [data-wave="contact"]) svg {
-  scale: .86;
-}
-@media (prefers-reduced-motion: no-preference) {
-  :is(.action-dialog, .action-command):enabled:not([aria-disabled]) svg:not(.button-shaker) {
-    transition: translate var(--icon-motion), scale var(--motion-anticipate);
-  }
-  .action-dialog:enabled:not([aria-disabled]) .lucide-clock path {
-    transition: transform var(--icon-motion);
-  }
-  .action-step:enabled:not([aria-disabled]) .elastic-indicator {
-    &[data-press]:not([data-bounce]) { scale: var(--elastic-press); }
-    svg { transition: transform var(--elastic-hover-duration) var(--elastic-easing); }
-    path { transition: transform var(--icon-motion); }
-    &[data-bounce] svg { transform: translateY(var(--step-shift)); }
-  }
-  .action-password:enabled:not([aria-disabled]) .action-eye :is(g, circle) {
-    transition: transform var(--icon-motion), opacity var(--icon-motion);
-  }
-  .action-button:enabled:not([aria-disabled]) .action-cross {
-    transition: rotate var(--icon-motion), scale var(--motion-anticipate);
-  }
-  .action-cross circle { transition: stroke-dashoffset var(--icon-motion), opacity var(--motion-fade); }
-  .action-button .button-glyph :is(path, rect) {
-    transition: transform var(--icon-motion), stroke-width var(--icon-motion), opacity var(--motion-fade);
-  }
-  .action-button:not(.back-to-top) .button-content, .action-feedback {
-    transition: opacity var(--motion-fade), transform var(--motion-exit);
-  }
-  @starting-style {
-    .action-feedback { opacity: 0; transform: scale(.65); }
-  }
-  .action-feedback .lucide-check path {
-    stroke-dasharray: 24;
-    transition: stroke-dashoffset var(--motion-draw);
-    @starting-style { stroke-dashoffset: -24; }
-  }
-  .action-button:is(.action-left, .action-right)[data-wave="release"] .button-glyph path {
-    animation: action-step var(--motion-nudge);
-  }
-  @keyframes action-step {
-    0%, 100% { translate: 0; }
-    45% { translate: 2px; }
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .action-button.control-surface:hover:enabled:not(:active, [aria-disabled]) {
-      &:is(.action-copy, .action-command) .lucide-copy rect { transform: translate(1px, 1px); }
-      &:is(.action-copy, .action-command) .lucide-copy path { transform: translate(-1px, -1px); }
-      &.action-menu[aria-expanded="false"] path:nth-child(2) { transform: scaleX(.72); }
-      &:is(.action-left, .action-right) path:first-child { transform: translateX(1px) scaleX(1.13); }
-      &:is(.action-left, .action-right) path:last-child { transform: translateX(2px); }
-    }
-  }
-  .action-button.control-surface:is(.action-left, .action-right):is(:active, [data-wave="contact"]):enabled:not([aria-disabled]) path {
-    transform: translateX(-2px);
-  }
-}
-@media (forced-colors: active) {
-  .breadcrumbs .action-dots .button-glyph path { transition: none; }
 }
