@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { cancelFrame, frame } from 'motion'
 import { useSceneMotion } from './pointer-surface'
 import './smoke.css'
@@ -51,8 +51,9 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
   function mediaAt(event: PointerEvent) {
     const target = document.elementFromPoint(event.clientX, event.clientY)
     if (!target || target.closest('a, button, [role="button"], [contenteditable]')) return null
-    if (target.parentElement === host && target instanceof HTMLVideoElement) return target
     if (Math.min(host.clientWidth, host.clientHeight) < 128) return null
+    if (target.parentElement === host && target instanceof HTMLVideoElement &&
+      Math.min(target.clientWidth, target.clientHeight) >= 128) return target
     if (target.parentElement === host && target instanceof HTMLImageElement && target.naturalWidth &&
       target.clientWidth >= host.clientWidth && target.clientHeight >= host.clientHeight) return target
     if (target === host && host.matches('[data-image]') && host.querySelector(':scope > svg[role="img"]')) return host
@@ -228,6 +229,13 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
 }
 
 const defaults = { intensity: 80, blur: 3, spread: 100, duration: 850 }
+
+export function SmokePhoto({ src, alt, style }: { src: string, alt: string, style: CSSProperties }) {
+  return <span className="smoke-photo" style={style}>
+    <img src={src} alt={alt} draggable={false} />
+    <SmokeEffect />
+  </span>
+}
 
 export function SmokeEffect({ settings = defaults }: { settings?: SmokeSettings }) {
   const enabled = useSceneMotion() && 'CanvasRenderingContext2D' in window

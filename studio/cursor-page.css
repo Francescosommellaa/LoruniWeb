@@ -67,7 +67,8 @@
 .scene-buttons { position: relative; display: flex; gap: var(--dimensions-spacing-8); }
 /* Match the wave's clip on the canvas itself. A separate rounded mask
    can stall the first paints of the native cursor on a cold hover. */
-.smoke-lab[data-cursor] .scene-buttons .button-wave canvas { border-radius: inherit; }
+.smoke-lab[data-cursor] .scene-buttons .button-wave canvas,
+.cursor-previews[data-cursor] .button-wave canvas { border-radius: inherit; }
 .scene-buttons button:focus-visible { outline-color: currentColor; box-shadow: 0 0 0 4px var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   /* Keep the interaction surface still during entry. */

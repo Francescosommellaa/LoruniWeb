@@ -41,7 +41,7 @@ function draw(weights: number[]) {
 
 // Resolve relative paths and absolute URLs through the actual anchor. A card
 // or a filled link can still be an ordinary jump within the document.
-function destination(link: HTMLAnchorElement): Gesture {
+function destination(link: HTMLAnchorElement, changesPage?: (hash: string) => boolean): Gesture {
   if (link.protocol === 'mailto:') return 'email'
   if (link.protocol === 'tel:') return 'phone'
   if (link.hasAttribute('download') && link.origin === location.origin) return 'download'
@@ -49,15 +49,12 @@ function destination(link: HTMLAnchorElement): Gesture {
   if (target && !['_self', '_parent', '_top'].includes(target)) return 'card'
   if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return 'card'
 
-  // A hash router may identify a page and its sections in the same URL.
-  const page = link.closest<HTMLElement>('[data-cursor-page]')?.dataset.cursorPage
-  if (page && link.hash.startsWith(page.split('/')[0] + '/') &&
-    link.hash !== page && !link.hash.startsWith(page + '/')) return 'card'
-  return 'link'
+  return changesPage?.(link.hash) ? 'card' : 'link'
 }
 
 // Change only the browser's image list, never the pointer position.
-export function animateCursor(host: HTMLElement) {
+export function animateCursor(host: HTMLElement, changesPage?: (hash: string) => boolean) {
+  let scope = host
   let gesture: Gesture = 'rest'
   let visible = still(gesture)
   let current = cursorAssets[gesture]
@@ -70,9 +67,13 @@ export function animateCursor(host: HTMLElement) {
   function cancel() {
     cancelAnimationFrame(tick)
     clearTimeout(deadline)
-    if (pending) URL.revokeObjectURL(pending)
+    // Let decode release an interrupted frame once the browser has read it.
     pending = ''
-    host.style.setProperty(`--cursor-${gesture}`, `url("${cursorAssets[gesture]}") 12 12`)
+    if (scope === host) host.style.setProperty(`--cursor-${gesture}`, `url("${cursorAssets[gesture]}") 12 12`)
+    else {
+      scope.style.removeProperty(`--cursor-${gesture}`)
+      scope.removeAttribute('data-cursor-return')
+    }
   }
 
   function settle() {
@@ -118,18 +119,29 @@ export function animateCursor(host: HTMLElement) {
     update(event.target)
   }
 
-  function update(target: Element) {
+  function update(target: Element, initial = false) {
     const link = target.closest<HTMLAnchorElement>('a[href]')
     if (anchor !== link) anchor?.removeAttribute('data-cursor-destination')
     anchor = link
-    if (link) link.dataset.cursorDestination = destination(link)
+    if (link) link.dataset.cursorDestination = destination(link, changesPage)
     const state = getComputedStyle(target).getPropertyValue('--gesture').trim()
     const next = state === 'button' ? 'hover' : state
     if (!Object.hasOwn(cursorAssets, next) || next === gesture) return
+    if (initial) {
+      gesture = next as Gesture
+      return settle()
+    }
 
     cancel()
+    // Keep changing images local to the hit area, not every control in a long guide.
+    if (changesPage) {
+      scope = target.closest<HTMLElement>('button, a, label, summary, [role="option"], input, textarea, pre') ??
+        (target instanceof HTMLElement ? target : host)
+    }
     gesture = next as Gesture
     if (current === cursorAssets[gesture]) return
+    // Rest is normally inherited. Resolve the animated variable at the hit area.
+    if (gesture === 'rest' && scope !== host) scope.setAttribute('data-cursor-return', '')
     let progress = 0
     const from = visible
     const to = still(gesture)
@@ -137,9 +149,9 @@ export function animateCursor(host: HTMLElement) {
     const span = duration * Math.sqrt(1 - from[gestures.indexOf(gesture)])
     const start = performance.now()
     const property = `--cursor-${gesture}`
-    const fallback = host.style.getPropertyValue(property)
+    const fallback = `url("${cursorAssets[gesture]}") 12 12`
     function show() {
-      host.style.setProperty(property, `url("${current}") 12 12, ${fallback}`)
+      scope.style.setProperty(property, `url("${current}") 12 12, ${fallback}`)
     }
     function step() {
       const elapsed = performance.now() - start
@@ -156,7 +168,7 @@ export function animateCursor(host: HTMLElement) {
       pending = url
       image.src = url
       image.decode().then(() => {
-        if (pending !== url) return
+        if (pending !== url) return URL.revokeObjectURL(url)
         pending = ''
         if (current.startsWith('blob:')) URL.revokeObjectURL(current)
         progress = t
@@ -164,6 +176,7 @@ export function animateCursor(host: HTMLElement) {
         current = url
         show()
       }, () => {
+        URL.revokeObjectURL(url)
         if (pending === url) settle()
       })
     }
@@ -174,18 +187,27 @@ export function animateCursor(host: HTMLElement) {
   }
 
   // A click can change the next action without moving the mouse.
+  const hovered = () => Array.from(host.querySelectorAll(':hover')).at(-1) ?? host
+  const refresh = () => update(hovered())
   const states = new MutationObserver(records => {
     if (!host.matches(':hover') || !records.some(({ target }) => target instanceof Element && target.matches(':hover'))) return
-    update(Array.from(host.querySelectorAll(':hover')).at(-1) ?? host)
+    refresh()
   })
   states.observe(host, { subtree: true, attributeFilter: ['aria-busy', 'data-confirmed', 'aria-expanded',
-    'aria-disabled', 'disabled', 'aria-haspopup', 'href', 'target', 'download', 'data-cursor-action', 'data-drawing'] })
+    'aria-disabled', 'disabled', 'aria-haspopup', 'href', 'target', 'download', 'open', 'data-cursor-action', 'data-drawing'] })
+  if (changesPage) {
+    window.addEventListener('hashchange', refresh)
+    host.addEventListener('toggle', refresh, true)
+    update(hovered(), true)
+  }
   const events = ['pointerover', 'pointerdown', 'pointerup'] as const
   for (const type of events) host.addEventListener(type, change, true)
   host.addEventListener('pointerleave', leave)
   host.addEventListener('pointercancel', leave)
   return () => {
     states.disconnect()
+    window.removeEventListener('hashchange', refresh)
+    host.removeEventListener('toggle', refresh, true)
     releaseGrip?.()
     leave()
     for (const type of events) host.removeEventListener(type, change, true)

@@ -1,6 +1,7 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-cursor]:not(:root) { position: relative; }
+  :where([data-cursor-return]) { cursor: var(--cursor-rest), auto; }
   [data-cursor] {
-    position: relative;
     --gesture: rest;
     cursor: var(--cursor-rest), auto;
   }
@@ -8,7 +9,7 @@
     --gesture: image;
     cursor: var(--cursor-image), auto;
   }
-  [data-cursor] :is(button:enabled, [role="button"], [role="option"], summary, select, input[type="checkbox"], input[type="radio"], .choice-switch label, label[for], :where(label:has(input[type="checkbox"]))) {
+  [data-cursor] :is(button:enabled, [role="button"], [role="option"], summary, select, input[type="checkbox"], input[type="radio"], .choice-switch label, label[for], label:has(:where(input[type="checkbox"], input[type="radio"]))) {
     --gesture: button;
     cursor: var(--cursor-hover), pointer;
   }
@@ -17,7 +18,7 @@
   [data-cursor] a[data-cursor-destination="email"] { --gesture: email; cursor: var(--cursor-email), pointer; }
   [data-cursor] a[data-cursor-destination="phone"] { --gesture: phone; cursor: var(--cursor-phone), pointer; }
   [data-cursor] a[data-cursor-destination="download"] { --gesture: download; cursor: var(--cursor-download), pointer; }
-  [data-cursor] :is(input[type="text"], input:not([type]), input[type="search"], textarea, [contenteditable="true"]) {
+  [data-cursor] :is(input[type="text"], input:not([type]), input[type="search"], input[type="password"], input[type="tel"], input[type="email"], input[type="url"], textarea, [contenteditable="true"], pre) {
     --gesture: text;
     cursor: var(--cursor-text), text;
   }
@@ -29,11 +30,18 @@
     --gesture: inherit;
     cursor: inherit;
   }
+  [data-cursor] details:not([open]) > summary:not(:active),
+  [data-cursor] button[popovertarget]:where(:enabled:not(:active, [aria-expanded], [aria-disabled="true"])):not(:has(+ :popover-open)),
+  [data-cursor] .loruni-scroller[data-direction="vertical"] .action-right:where(:enabled:not(:active, [aria-disabled="true"])),
   [data-cursor] button[aria-expanded="false"]:where(:enabled:not(:active, [aria-disabled="true"], [aria-haspopup], [role="combobox"])) {
     --gesture: expand;
     cursor: var(--cursor-expand), pointer;
   }
-  [data-cursor] button[aria-expanded="true"]:where(:enabled:not(:active, [aria-disabled="true"], [aria-haspopup], [role="combobox"])) {
+  [data-cursor] details[open] > summary:not(:active),
+  [data-cursor] button[popovertarget]:where(:enabled:not(:active, [aria-expanded], [aria-disabled="true"])):has(+ :popover-open),
+  [data-cursor] .loruni-scroller[data-direction="vertical"] .action-left:where(:enabled:not(:active, [aria-disabled="true"])),
+  [data-cursor] button.back-to-top:where(:enabled:not(:active, [aria-disabled="true"])),
+  [data-cursor] button[aria-expanded="true"]:where(:enabled:not(:active, [aria-disabled="true"], [role="combobox"])) {
     --gesture: collapse;
     cursor: var(--cursor-collapse), pointer;
   }
@@ -55,7 +63,7 @@
   }
   [data-cursor] video[data-cursor-action]:where(:active:not([data-drawing])),
   [data-cursor] [role="option"]:not([aria-disabled="true"]):active,
-  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input[type="checkbox"], input[type="radio"], .choice-switch label, select, [draggable="true"]):active:where(:not(:disabled, [aria-disabled="true"])) {
+  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input[type="checkbox"], input[type="radio"], label[for], label:has(:where(input[type="checkbox"], input[type="radio"])), select, [draggable="true"]):active:where(:not(:disabled, [aria-disabled="true"])) {
     --gesture: press;
     cursor: var(--cursor-press), pointer;
   }
@@ -63,6 +71,7 @@
     --gesture: draw;
     cursor: var(--cursor-draw), crosshair;
   }
+  [data-cursor] label:has(input:disabled),
   [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label,
   [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label label,
   [data-cursor] .loruni-field :is(button, input, textarea):disabled,
