@@ -27,7 +27,7 @@ try {
     rest: '.preview-scene', hover: 'button', press: 'button', text: 'input', image: '[role="img"]',
     card: 'a[data-card]', link: 'a', drag: 'input[type=range]', disabled: 'button:disabled',
   }
-  assert.equal(await tiles.count(), 9)
+  assert.equal(await tiles.count(), 12)
   assert.equal(await page.locator('.preview-point, .preview-symbol, [data-playing]').count(), 0)
   const target = kind => page.locator('[data-preview="' + kind + '"]').locator(targets[kind])
   for (const [i, kind] of Object.keys(targets).entries()) {
@@ -60,6 +60,7 @@ try {
   await target('hover').focus()
   await page.keyboard.press('Enter')
   assert.equal(await target('hover').getAttribute('aria-pressed'), 'true')
+  assert.ok(await target('hover').locator('.lucide-star').evaluate(el => getComputedStyle(el).fill !== 'none'))
   await page.keyboard.press('Tab')
   await page.keyboard.press('Space')
   assert.match(await target('press').innerText(), /2/)
@@ -82,9 +83,48 @@ try {
   for (const [kind, hash] of [['card', '#aurora'], ['link', '#ricetta']]) {
     assert.equal(await target(kind).getAttribute('href'), hash)
     await simulate(target(kind), a => a.click())
+    assert.ok(await page.locator('[data-preview="' + kind + '"] [role=status]').innerText())
     assert.equal(await target('text').inputValue(), 'Agrumi')
     await tiles.first().waitFor()
   }
+  const checkIcon = async (control, name) => {
+    await page.waitForTimeout(200)
+    const cursor = await control.evaluate(el => {
+      const hovered = [...document.querySelectorAll(':hover')].at(-1)
+      if (!el.contains(hovered)) throw Error('Bersaglio sotto il mouse cambiato')
+      return getComputedStyle(hovered).cursor
+    })
+    assert.ok(cursor.includes('/cursor-' + name + '-') && cursor.includes(') 12 12, '), cursor)
+    assert.ok(!cursor.includes('blob:'), cursor)
+  }
+  const load = page.locator('[data-preview=loading] button')
+  await load.click()
+  await checkIcon(load, 'loading')
+  assert.equal(await load.getAttribute('aria-busy'), 'true')
+  await load.press('Enter')
+  await page.locator('[data-preview=loading] button:not([aria-busy])').waitFor()
+  await checkIcon(load, 'hover')
+  assert.ok(await page.locator('[data-preview=loading] [role=status]').innerText())
+  const details = page.locator('[data-preview=expand] button')
+  await details.hover()
+  for (const expanded of [true, false]) {
+    await checkIcon(details, expanded ? 'expand' : 'collapse')
+    await details.click()
+    assert.equal(await details.getAttribute('aria-expanded'), String(expanded))
+    await checkIcon(details, expanded ? 'collapse' : 'expand')
+  }
+  const previous = page.locator('[data-preview=previous] .action-left')
+  const nextDrink = page.locator('[data-preview=previous] .action-right')
+  const name = page.locator('[data-preview=previous] output')
+  const original = await name.innerText()
+  await previous.hover()
+  await checkIcon(previous, 'previous')
+  await previous.click()
+  assert.notEqual(await name.innerText(), original)
+  await nextDrink.hover()
+  await checkIcon(nextDrink, 'next')
+  await nextDrink.click()
+  assert.equal(await name.innerText(), original)
   for (const width of [390, 320]) {
     const mobile = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true })
     await mobile.goto(url)
@@ -101,7 +141,7 @@ try {
     await mobile.close()
   }
   assert.deepEqual(errors, [])
-  console.log('Cursor PASS, nove gesti nativi, azioni, tastiera, movimento ridotto e touch emulato')
+  console.log('Cursor PASS, dodici esempi, azioni, tastiera, movimento ridotto e touch emulato')
 } finally {
   await browser.close()
   await server?.close()

@@ -80,7 +80,8 @@ try {
     assert.equal(await page.locator('input[type=range]').count(), 1)
     assert.ok(await page.locator('[data-preview="drag"] input[type=range]').isVisible())
     assert.equal(await page.getByRole('button', { name: 'Originale' }).count(), 0)
-    assert.equal(await page.locator('[data-preview]').count(), 9)
+    assert.deepEqual(await page.locator('[data-preview]').evaluateAll(nodes => nodes.map(n => n.dataset.preview)),
+      ['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled', 'loading', 'expand', 'previous'])
     for (const name of ['Tramonto', 'Eclissi', 'Chiaro', 'Scuro']) {
       assert.ok(await stage.getByText(name, { exact: true }).isVisible(), name)
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
