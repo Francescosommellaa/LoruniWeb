@@ -73,6 +73,19 @@ test('Combobox non può essere annidato in un comando o collegamento', async () 
   }
 })
 
+test('Scia semplice in CursorPreviews solo per Video in una nuova scheda', async () => {
+  const { audit } = await import('./control-audit.mjs')
+  const check = (href, target = '') => audit({
+    'studio/CursorPreviews.tsx': `<NavigationLink scia="plain" href="${href}" ${target}>Video</NavigationLink>`,
+  })
+  const blank = 'target="_blank"'
+  for (const [href, target] of [['#aurora', blank], ['#componenti/link', blank],
+    ['#componenti/video', ''], ['#componenti/video', 'target="_self"']]) {
+    assert.ok(check(href, target).some(message => message.endsWith('Scia fuori deroga')), href + ' ' + target)
+  }
+  assert.deepEqual(check('#componenti/video', blank), [])
+})
+
 test('analisi oltre il singolo tag JSX', async () => {
   const { audit } = await import('./control-audit.mjs')
   const check = source => audit({ 'view.tsx': source })
