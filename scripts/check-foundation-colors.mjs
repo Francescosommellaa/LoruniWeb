@@ -4,6 +4,7 @@ import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { openFoundations } from './foundations-nav.mjs'
 import { setTheme } from './studio-theme.mjs'
+import { codeToggle, expectCode } from './studio-code-panel.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = process.argv[3] ? null : await preview({
@@ -49,6 +50,52 @@ function inspectColors() {
   return { issues, count: names.length }
 }
 
+// Compare the real controls, including transitions in both directions.
+async function interaction(page, toggle, touch) {
+  const states = []
+  async function capture(expanded) {
+    await expectCode(toggle, expanded)
+    states.push(await toggle.evaluate(button => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'))
+      const arrow = getComputedStyle(button.querySelector('.floating-chevron'))
+      const style = getComputedStyle(button)
+      return {
+        height: button.offsetHeight, padding: style.padding, font: style.font,
+        background: style.backgroundColor, color: arrow.color, angle: parseFloat(arrow.rotate) || 0,
+        transform: arrow.transform, rotation: arrow.transition, expansion: getComputedStyle(panel).transition,
+        fade: getComputedStyle(panel.querySelector('.collapse-track')).transition,
+      }
+    }))
+  }
+  if (!touch) await page.mouse.move(0, 0)
+  await capture(false)
+  if (touch) await toggle.tap()
+  else {
+    await toggle.hover()
+    await capture(false)
+    assert.equal(states.at(-1).angle, 18)
+    await page.mouse.down()
+    await capture(false)
+    assert.equal(states.at(-1).angle, 0)
+    assert.notEqual(states.at(-1).color, states[0].color)
+    await page.mouse.up()
+  }
+  await capture(true)
+  assert.equal(states.at(-1).angle, 0)
+  if (!touch) {
+    await page.mouse.move(0, 0)
+    await toggle.hover()
+    await capture(true)
+    assert.equal(states.at(-1).angle, -18)
+    await page.mouse.move(0, 0)
+    await capture(true)
+    assert.equal(states.at(-1).angle, 0)
+  }
+  await toggle.press('Space')
+  await capture(false)
+  return states
+}
+
 try {
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
     const touch = width < 700
@@ -83,15 +130,20 @@ try {
       const { issues, count } = await page.evaluate(inspectColors)
       assert.deepEqual(issues, [])
       assert.equal(count, 58)
-      const toggles = article.locator('summary')
+      const toggles = article.getByRole('button', { name: 'Variabili CSS', exact: true })
       assert.equal(await toggles.count(), 6)
+      assert.equal(await article.locator('summary, details').count(), 0)
+      for (const toggle of await toggles.all()) await expectCode(toggle, false)
       await activate(toggles.first())
+      await expectCode(toggles.first(), true)
       await activate(toggles.nth(1))
-      assert.equal(await article.locator('details[open] pre:visible').count(), 2)
+      await expectCode(toggles.nth(1), true)
+      assert.equal(await article.locator('.collapse-panel:not([inert]) pre:visible').count(), 2)
       if (!touch) assert.ok(await toggles.nth(1).evaluate(el =>
         el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2))
       await toggles.nth(1).press('Space')
-      assert.equal(await article.locator('details[open] pre:visible').count(), 1)
+      await expectCode(toggles.nth(1), false)
+      assert.equal(await article.locator('.collapse-panel:not([inert]) pre:visible').count(), 1)
       for (const size of ['100%', '200%', '100%']) {
         await page.evaluate(value => { document.documentElement.style.fontSize = value }, size)
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + ' · ' + size)
@@ -100,11 +152,18 @@ try {
       assert.ok(await article.locator('.status-sample').evaluateAll(nodes =>
         nodes.length === 4 && nodes.every(el => el.checkVisibility() && getComputedStyle(el).color !== getComputedStyle(el).backgroundColor)))
       await toggles.first().press('Space')
-      assert.equal(await article.locator('details[open]').count(), 0)
+      await expectCode(toggles.first(), false)
+      assert.equal(await article.locator('.collapse-panel:not([inert])').count(), 0)
       await page.emulateMedia({ forcedColors: 'none', reducedMotion: width === 320 ? 'reduce' : 'no-preference' })
+      const colors = await interaction(page, toggles.first(), touch)
       await activate(article.getByRole('link', { name: 'Tipografia', exact: true }))
       await page.getByRole('heading', { name: 'Tipografia', level: 1 }).waitFor()
-      assert.equal(await article.locator('summary, .color-chip, .documentation-practices').count(), 0)
+      assert.equal(await article.locator('summary, .loruni-collapse, .color-chip, .documentation-practices').count(), 0)
+      await page.goto(base + '#componenti/button')
+      await setTheme(page, theme)
+      assert.deepEqual(colors, await interaction(page, codeToggle(article).first(), touch))
+      await page.goto(base + '#fondamenti/tipografia')
+      await page.getByRole('heading', { name: 'Tipografia', level: 1 }).waitFor()
       assert.deepEqual(errors, [])
       console.log(width, theme, count, 'colori, ruoli, stati, pannelli indipendenti, testo 200%, navigazione OK')
     }

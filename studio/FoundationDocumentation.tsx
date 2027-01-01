@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { Collapse, CollapseItem } from '../src/components/Collapse'
 import type { Practice } from './component-guide'
 import { Code } from './Code'
 import { GuideLayout } from './GuideLayout'
@@ -27,16 +27,17 @@ export function FoundationDocumentation({ path, title, guide }: Props) {
       {guide.sections.map(section => {
         const id = path + '/' + section.id
         return (
-          <section key={id} aria-labelledby={id}>
+          <section key={id} className="component-example" aria-labelledby={id}>
             <div className="example-heading"><h2 id={id} tabIndex={-1}>{section.title}</h2></div>
             {section.description && <p>{section.description}</p>}
             <div className="example-frame">
               {section.sample}
               {section.css && (
-                <details>
-                  <summary aria-describedby={id}>Variabili CSS<ChevronDown className="floating-chevron" aria-hidden="true" /></summary>
-                  <Code language="css" title={section.title} code={section.css} />
-                </details>
+                <Collapse size="small">
+                  <CollapseItem value="code" title="Variabili CSS" aria-describedby={id}>
+                    <Code language="css" title={section.title} code={section.css} />
+                  </CollapseItem>
+                </Collapse>
               )}
             </div>
           </section>

@@ -18,6 +18,8 @@ Il 26 dicembre 2026 il titolare ha scelto l’export Figma e i loghi forniti per
 
 ## Stili condivisi
 
+1 gennaio 2027 · Prima di scrivere stili per il sito o per lo Studio, verifica se esiste già un componente o un comportamento approvato. A parità di funzione riusalo, inclusi stati, animazioni e microinterazioni. Chiedi prima il permesso esplicito del titolare per simularlo con stili locali, modificarlo, sostituirlo o crearne una variante. La richiesta di una nuova pagina o di un esempio non autorizza queste eccezioni.
+
 Il nome della famiglia cromatica è **Vermilion**. Mantieni questo nome anche nei testi in italiano.
 
 ### Gerarchia dei colori per i nuovi componenti
