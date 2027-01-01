@@ -16,7 +16,7 @@ const code = (source: string) => source.replaceAll(/(?:\.\.\/)+src\/components\/
   .replace("from '../SmokeArtwork'", "from '../studio/SmokeArtwork'").trim()
 
 export const cursorGuide: ComponentGuide = {
-  description: 'Il cursore indica le azioni disponibili. Sulle immagini grandi e sui video puoi disegnare con il fumo.',
+  description: 'Il cursore indica le azioni disponibili in tutto lo Studio. Trascina sulle foto e sui video grandi per disegnare con il fumo.',
   examples: [
     { id: 'scena', title: 'Scia di fumo',
       demo: <div className="scene-example"><Scena /></div>,

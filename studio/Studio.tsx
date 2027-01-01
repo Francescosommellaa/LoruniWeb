@@ -1,4 +1,4 @@
-import { Cursor } from '../src/components/cursor/Cursor'
+import { Cursor, DocumentCursor } from '../src/components/cursor/Cursor'
 import { ThemeSwitch } from '../src/components/ThemeSwitch'
 import { Topbar } from '../src/components/Topbar'
 import { StudioSurface, useStudioTheme } from './theme'
@@ -328,18 +328,36 @@ function subscribe(update: () => void) {
   }
 }
 
-export function Studio() {
-  const theme = useStudioTheme()
-  const route = useSyncExternalStore(subscribe, () => location.hash)
+function resolvePage(route: string) {
   const hash = route === '#componenti/back-to-top' ? '#componenti/action-button/back-to-top'
     : route === '#componenti/text-input' ? '#componenti/input' : route
-  const previous = useRef(hash)
   const [page, slug] = hash.slice(1).split('/')
   const section = sections.find(item => item.toLowerCase() === page) ?? sections[0]
   const topicId = slug === 'ombre' ? 'materiali' : slug
   const topic = topics.find(item => item.id === topicId) ?? topics[0]
   const component = componentPages.find(item => item.href === hash ||
     hash.startsWith(item.href + '/'))
+  return { hash, section, topic, component }
+}
+
+function changesPage(hash: string) {
+  // Anchors inside a sample, such as #ricetta, are local to that sample.
+  if (!sections.some(name => name.toLowerCase() === hash.slice(1).split('/')[0])) return false
+  const current = resolvePage(location.hash)
+  const next = resolvePage(hash)
+  return current.section !== next.section || current.component !== next.component ||
+    (next.section === 'Fondamenti' && current.topic !== next.topic)
+}
+
+export function Studio() {
+  return <DocumentCursor changesPage={changesPage}><StudioShell /></DocumentCursor>
+}
+
+function StudioShell() {
+  const theme = useStudioTheme()
+  const route = useSyncExternalStore(subscribe, () => location.hash)
+  const { hash, section, topic, component } = resolvePage(route)
+  const previous = useRef(hash)
   const subsection = component && hash !== component.href
   const title = component ? component.title + ' · Componenti'
     : section === 'Fondamenti' ? topic.title + ' · Fondamenti'
@@ -394,7 +412,7 @@ export function Studio() {
             </Cursor>
             <StudioSearch groups={searchGroups} />
           </>} />
-        <main {...(component && demoActions)} data-cursor-page={component?.href} id="contenuto" tabIndex={-1} aria-labelledby="titolo">
+        <main {...(component && demoActions)} id="contenuto" tabIndex={-1} aria-labelledby="titolo">
           {section === 'Fondamenti' ? <Foundations topic={topic} />
             : component ? <ComponentDocumentation key={component.href} current={component} catalog={componentPages} prepare={prepare} />
             : section === 'Componenti' ? <Components /> : <Overview />}

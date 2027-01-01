@@ -3,6 +3,21 @@
   user-select: none;
   -webkit-touch-callout: none;
 }
+.smoke-photo {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--dimensions-radius-m);
+}
+.smoke-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Let the gallery own native touch scrolling along both axes. */
+  touch-action: auto;
+}
 .smoke-field {
   position: absolute;
   inset: 0;

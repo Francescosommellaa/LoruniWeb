@@ -1,4 +1,5 @@
 import { Scroller } from '../../src/components/Scroller'
+import { SmokePhoto } from '../../src/components/cursor/SmokeEffect'
 
 type Foto = { src: string, nome: string, nota: string }
 
@@ -9,9 +10,7 @@ export function Esempio({ foto, surface }: { foto: Foto[], surface: 'light' | 'd
         display: 'grid', gridTemplateColumns: 'repeat(3, 20rem)', gap: 'var(--dimensions-spacing-8)',
       }}>
         {foto.map(({ src, nome, nota }) =>
-          <img key={src} src={src} alt={nome + ' · ' + nota} style={{
-            width: '100%', height: '12rem', objectFit: 'cover', borderRadius: 'var(--dimensions-radius-m)',
-          }} />)}
+          <SmokePhoto key={src} src={src} alt={nome + ' · ' + nota} style={{ width: '100%', height: '12rem' }} />)}
       </div>
     </Scroller>
   )
