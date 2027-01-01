@@ -8,7 +8,7 @@ type Sample = { x: number, y: number, time: number, dx: number, dy: number, spee
 
 // Integrate along distance, independent of the mouse polling rate. Each part of
 // the path keeps its own direction and lifetime, even after a reversal.
-function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, spread }: SmokeSettings, tone: number) {
+function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, spread }: SmokeSettings) {
   const host = canvas.parentElement!
   const context = canvas.getContext('2d')
   if (!context) return
@@ -43,9 +43,6 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
     canvas.height = h
     density = new Float32Array(w * h)
     pixels = new ImageData(w, h)
-    for (let i = 0; i < pixels.data.length; i += 4) {
-      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = tone
-    }
     // Allocate the transparent layer before the first gesture.
     ctx.putImageData(pixels, 0, 0)
   }
@@ -193,7 +190,13 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
         const lower = density[next] * (1 - xMix) + density[next + step] * xMix
         const warped = upper * (1 - yMix) + lower * yMix
         const d = (base * .18 + warped * .82) * Math.min(1, base * 50)
-        pixels.data[index * 4 + 3] = intensity * 1.85 * d / (.85 + d)
+        // White in difference mode vanishes on 50% gray. Ease from gray
+        // filaments to a white core so their contrast never vanishes together.
+        const t = Math.min(1, Math.max(0, (d - .1) / .2))
+        const tone = 128 + 127 * t * t * (3 - 2 * t)
+        const offset = index * 4
+        pixels.data[offset] = pixels.data[offset + 1] = pixels.data[offset + 2] = tone
+        pixels.data[offset + 3] = intensity * 1.85 * d / (.85 + d)
       }
     }
     ctx.clearRect(0, 0, w, h)
@@ -226,14 +229,14 @@ function animateField(canvas: HTMLCanvasElement, { intensity, blur, duration, sp
 
 const defaults = { intensity: 80, blur: 3, spread: 100, duration: 850 }
 
-export function SmokeEffect({ settings = defaults, lightSurface = false }: { settings?: SmokeSettings, lightSurface?: boolean }) {
+export function SmokeEffect({ settings = defaults }: { settings?: SmokeSettings }) {
   const enabled = useSceneMotion() && 'CanvasRenderingContext2D' in window
   const field = useRef<HTMLCanvasElement>(null)
   const { intensity, blur, spread, duration } = settings
   useLayoutEffect(() => {
     const canvas = field.current
-    if (canvas && intensity) return animateField(canvas, { intensity, blur, spread, duration }, lightSurface ? 144 : 255)
-  }, [enabled, intensity, blur, duration, spread, lightSurface])
+    if (canvas && intensity) return animateField(canvas, { intensity, blur, spread, duration })
+  }, [enabled, intensity, blur, duration, spread])
 
   if (!enabled || !intensity) return null
   return <canvas className="smoke-field" aria-hidden="true" ref={field} />

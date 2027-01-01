@@ -25,7 +25,7 @@ export function Esempio() {
         <div className="smoke-stage" data-scene={scenes[scene]}>
           <div id={sceneId} className="scene-image" data-image="">
             <SmokeArtwork scene={scenes[scene]} />
-            <SmokeEffect key={scene} lightSurface={scenes[scene] === 'Chiaro'} />
+            <SmokeEffect key={scene} />
           </div>
           <div className="scene-title" aria-live="polite" aria-atomic="true">
             <span>0{scene + 1} / 04</span>

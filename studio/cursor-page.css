@@ -36,6 +36,7 @@
 /* Rasterize the illustration independently of the moving backdrop. */
 .smoke-art {
   position: absolute;
+  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -44,7 +45,7 @@
   pointer-events: none;
   cursor: auto;
 }
-.smoke-stage:is([data-scene="Tramonto"], [data-scene="Eclissi"])::after {
+.smoke-stage:is([data-scene="Tramonto"], [data-scene="Eclissi"]) .scene-image::before {
   content: "";
   position: absolute;
   inset: 0 auto auto 0;
@@ -80,7 +81,7 @@
   .smoke-stage { aspect-ratio: 1; }
   .scene-title em { font-size: 2rem; }
   .smoke-art { width: 115%; left: -9%; }
-  .smoke-stage:is([data-scene="Tramonto"], [data-scene="Eclissi"])::after {
+  .smoke-stage:is([data-scene="Tramonto"], [data-scene="Eclissi"]) .scene-image::before {
     width: 72%;
     height: 45%;
     background: radial-gradient(ellipse 100% 100% at top left, #1d1118cc 48%, transparent);

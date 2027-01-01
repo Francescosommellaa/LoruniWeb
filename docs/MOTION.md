@@ -310,6 +310,8 @@ Il pannello di Dots Menu e le sue azioni usano gli stessi tempi, origine e inter
 
 ### Cursor e SmokeEffect nello Studio
 
+1 gennaio 2027 · #336. Su richiesta del titolare, adatta il colore della scia alla luce locale di foto, illustrazioni e filmati. Un solo tratto deve schiarire le zone scure e scurire quelle chiare, anche quando il filmato si muove sotto il fumo già emesso. Mantieni visibili i filamenti sui mezzitoni. Il passaggio è continuo, senza commutare l’intera scia a una soglia di luminosità. Conserva la trasparenza, i tempi di Vortice e i limiti di emissione di #334. Verifica Tramonto e un gradiente con grigio medio con `scripts/check-cursor-contrast.mjs`, oltre alle prove di Chiaro e Scuro.
+
 1 gennaio 2027 · #334. Il titolare estende i gesti e limita la scia alle grandi immagini e ai video. Le regole seguenti aggiornano le scelte del 28 e 29 dicembre.
 
 - Il puntatore resta nativo, con la sola eccezione della [presa dello slider](#slider-superficie). Usa i 17 originali condivisi da 24 px con centro (12, 12). Il fondo inerte resta a riposo anche premendo. Mostra la barra sui comandi indisponibili, la clessidra durante l’attesa e il gesto dell’azione possibile al ritorno. Apri e Chiudi seguono lo stato del pannello, le frecce indicano la direzione e Riproduci e Pausa seguono il lettore. A mouse fermo aggiorna il gesto quando cambia il controllo.

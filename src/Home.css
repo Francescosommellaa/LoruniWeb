@@ -190,13 +190,13 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
   isolation: isolate;
 }
 .bar-background { position: absolute; inset: 0; z-index: -2; }
-.bar-friends { object-position: 78% 45%; }
-.loruni-bar #bar::before {
+.bar-friends { object-position: 78% 45%; z-index: -1; }
+/* The smoke blends with the shaded photograph, below the story. */
+.bar-background::before {
   content: '';
   pointer-events: none;
   position: absolute;
   inset: 0;
-  z-index: -1;
   background: linear-gradient(90deg, var(--night), color-mix(in srgb, var(--night) 72%, transparent) 32%, transparent 70%);
 }
 .bar-story { position: relative; width: 48%; }
@@ -400,7 +400,7 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
     min-height: 0;
   }
   .bar-background { height: 85vw; }
-  .loruni-bar #bar::before {
+  .bar-background::before {
     background: linear-gradient(transparent 35vw, var(--night) 85vw);
   }
   .bar-story { width: 100%; }
