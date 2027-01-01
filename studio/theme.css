@@ -104,11 +104,9 @@
   background-color: var(--entry-hover);
 }
 
-:root[data-surface="dark"] :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:hover,
 :root[data-surface="dark"] .vertical-menu:has(a[aria-current]:hover) .vertical-selection {
   background: var(--colori-semantici-brand-surface);
 }
-:root[data-surface="dark"] :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:active,
 :root[data-surface="dark"] .vertical-menu:has(a[aria-current]:active) .vertical-selection {
   background: var(--colori-base-vermilion-100);
 }
