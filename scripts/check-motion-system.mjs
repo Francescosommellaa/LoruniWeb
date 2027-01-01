@@ -54,11 +54,19 @@ for (const name of ['IconCircle', 'Error']) {
 }
 // Check references as well as definitions. A missing variable silently drops the
 // entire CSS declaration, including unrelated transitions in the same list.
-const sheets = [...files.filter(file => style.test(file)), 'src/Home.css', 'src/index.css', 'src/pages/legal/legal.css',
+const pages = ['src/Home.css', 'src/index.css', 'src/pages/legal/legal.css']
+for (const page of pages) {
+  if (localTiming(page, read(page))) errors.push(page + ' · definizione locale del movimento')
+}
+const invalidName = /--var\(|var\(\s*var\(/
+assert.ok(invalidName.test('--var(--motion-out): ease-out'))
+assert.ok(!invalidName.test('opacity var(--motion-detail)'))
+const sheets = [...files.filter(file => style.test(file)), ...pages,
   ...readdirSync('src/motion').filter(file => style.test(file)).map(file => 'src/motion/' + file)]
 const declared = new Set([...read('src/motion/tokens.css').matchAll(/(--motion-[\w-]+):/g)].map(m => m[1]))
 for (const file of sheets) {
   const css = read(file)
+  if (invalidName.test(css)) errors.push(file + ' · nome di variabile non valido')
   for (const [, token] of css.matchAll(/var\((--motion-[\w-]+)/g)) {
     if (!declared.has(token)) errors.push(file + ' · token mancante ' + token)
   }
@@ -76,4 +84,4 @@ for (const entry of ['src/main.tsx', 'studio/main.tsx']) {
   if (!read(entry).includes('/motion/index.css')) errors.push(entry + ' · stili comuni mancanti')
 }
 assert.deepEqual(errors, [], 'Motion System · verificare le primitive in src/motion')
-console.log('Motion System · ' + files.length + ' sorgenti esaminate, riuso e prove negative OK')
+console.log('Motion System · ' + (files.length + pages.length) + ' sorgenti esaminate, riuso e prove negative OK')
