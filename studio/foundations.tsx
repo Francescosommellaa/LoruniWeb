@@ -7,74 +7,9 @@ import { Input } from '../src/components/Input'
 import { Link } from '../src/components/Link'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
-import { pixels, value } from './token-values'
+import { css, cssBlock, group, label, pixels, value } from './token-values'
 import { Code } from './Code'
 import '../src/styles/materials.css'
-
-// Keep the order and names of the shared stylesheet. Resolve aliases only for the displayed values.
-const sheet = document.querySelector<HTMLLinkElement>('link[href="/design-system.css"]')?.sheet
-const root = Array.from(sheet?.cssRules ?? []).find(rule => rule instanceof CSSStyleRule && rule.selectorText === ':root')
-const tokens = root instanceof CSSStyleRule ? root.style : undefined
-const names = tokens ? Array.from(tokens) : []
-const group = (prefix: string) => names.filter(name => name.startsWith('--' + prefix + '-'))
-const css = (name: string) => 'var(' + name + ')'
-const label = (name: string, prefix: string) => name.slice(prefix.length + 3).replaceAll('-', ' ')
-
-function cssBlock(properties: string[]) {
-  const declarations = properties.map(name => {
-    const raw = tokens!.getPropertyValue(name).trim()
-    const formatted = name.startsWith('--gradient-')
-      ? raw.replace('(', '(\n    ').replaceAll(', ', ',\n    ').replace(/\)$/, '\n  )')
-      : raw
-    return '  ' + name + ': ' + formatted + ';'
-  })
-  return [':root {', ...declarations, '}'].join('\n')
-}
-
-function Swatches({ prefix, title }: { prefix: string, title: string }) {
-  const colors = group(prefix)
-  return (
-    <section>
-      <h2>{title}</h2>
-      <div className="swatches">
-        {colors.map(name => (
-          <div key={name}>
-            <div className="chip" style={{ backgroundColor: css(name) }} />
-            <strong>{label(name, prefix)}</strong>
-            <code>{value(name).replace(/^(#[\da-f]{6})ff$/i, '$1').toUpperCase()}</code>
-          </div>
-        ))}
-      </div>
-      <details>
-        <summary>Variabili CSS</summary>
-        <Code language="css" title={title} code={cssBlock(colors)} />
-      </details>
-    </section>
-  )
-}
-
-export function Colors() {
-  return (
-    <>
-      <Swatches title="Marchio" prefix="colori-semantici-brand" />
-      <p>Usa Neutral per la base della pagina ed Earth 500 come supporto. Riserva Vermilion 500 agli accenti che servono davvero. Mantienili entro circa il 10% della pagina.</p>
-      <p>Se più comandi sono visibili insieme, parti da Secondary. Usa Primary per quello che deve emergere. Considera anche i gradienti e il tono caldo di Earth 200, usato da Action Primary.</p>
-      <Swatches title="Interfaccia" prefix="colori-semantici-ui" />
-      <h2>Stati</h2>
-      <p>Abbina testo e fondo dello stesso stato. Rendi il significato esplicito anche a chi non distingue i colori.</p>
-      <div className="statuses">
-        {Object.entries({success: 'Confermato', error: 'Errore', warning: 'Attenzione', info: 'Informazione'}).map(([id, text]) => (
-          <span key={id} style={{color: css('--colori-semantici-ui-status-' + id + '-foreground'),
-            background: css('--colori-semantici-ui-status-' + id + '-background')}}>{text}</span>
-        ))}
-      </div>
-      <Swatches title="Neutral" prefix="colori-base-neutral" />
-      <Swatches title="Vermilion" prefix="colori-base-vermilion" />
-      <Swatches title="Earth" prefix="colori-base-earth" />
-      <Swatches title="Colori di stato" prefix="colori-base-status" />
-    </>
-  )
-}
 
 export function Typography() {
   return (

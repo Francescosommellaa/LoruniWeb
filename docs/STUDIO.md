@@ -38,6 +38,17 @@ Seleziona il codice e chiudi il pannello con Spazio. Il velo di Nebbia deve spar
 
 Verifica dopo la build con `node scripts/check-component-documentation.mjs <percorso-playwright>` per Button e `node scripts/check-component-pages.mjs <percorso-playwright>` per il catalogo. Per ogni migrazione verifica anche le demo, le ancore, l’apertura con Invio e Spazio, la copia esatta e negata, la compilazione degli esempi e i due temi a 1440, 390 e 320 px.
 
+## Modello dei Fondamenti in prova su Colori
+
+1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx) è la prima applicazione del modello. Le altre otto guide conservano la presentazione attuale. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche. L’indice dei Fondamenti e il collegamento al tema successivo restano nel lettore dello Studio.
+
+1. Registra la guida in `topics` di [Studio](../studio/Studio.tsx) con `id`, `title` e `guide`. [FoundationDocumentation](../studio/FoundationDocumentation.tsx) riceve una descrizione breve, una o più sezioni e le buone pratiche. Il nome e l’ordine provengono dal catalogo.
+2. Apri con un esempio che mostri il principio in uso. Per Colori il tramonto usa i cinque ruoli del marchio. Per Tipografia potrebbe essere un titolo accanto al testo, per Spaziature un gruppo di elementi. Adatta il campione alla domanda della guida e conserva la cornice comune.
+3. Passa dall’esempio ai riferimenti. Ogni sezione ha un identificatore stabile, un titolo, un’eventuale frase d’uso e un campione. Lascia visibili i valori che servono al confronto. Se esistono dichiarazioni pertinenti, passa `css` per ottenere il pannello nativo «Variabili CSS» con copia. Leggi valori e riferimenti dal [foglio condiviso](../studio/token-values.ts). Il tema cambia la pagina e conserva le tinte rappresentate.
+4. Chiudi con indicazioni brevi per scegliere, combinare e verificare. Evita di ripetere l’elenco dei valori.
+
+In `#fondamenti/colori` confronta il marchio, i ruoli dell’interfaccia, le quattro coppie di testo e fondo e le scale Neutral, Earth e Vermilion. Dopo la build esegui `node scripts/check-foundation-colors.mjs <percorso-playwright>` e `node scripts/check-code-css.mjs <percorso-playwright>`. Controlla nei due temi le 58 variabili, i sei pannelli indipendenti, copia consentita e negata, tastiera, tocco e navigazione verso Tipografia. A 320 px con testo al 200% verifica anche che le fasce restino allineate e i codici esadecimali su una riga.
+
 ## Testata e ingrandimento del testo
 
 30 dicembre 2026 · Su desktop la Topbar centra Panoramica, Fondamenti e Componenti tra il gruppo Loruni e Studio a sinistra e i comandi del tema e di ricerca a destra. Fino a 40 rem le sezioni occupano la seconda riga. Verifica le quattro icone da 16 px a riposo e l’area touch di Cerca con `node scripts/check-topbar.mjs <percorso-playwright>` nei due temi.

@@ -395,24 +395,6 @@ summary {
   border-radius: var(--radius-touch);
   width: fit-content;
 }
-.swatches, .statuses {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-  gap: var(--dimensions-spacing-20) var(--dimensions-spacing-12);
-}
-.chip {
-  height: var(--dimensions-spacing-96);
-  border-radius: var(--dimensions-radius-l);
-  margin-bottom: var(--dimensions-spacing-8);
-  border: var(--dimensions-border-default) solid color-mix(in srgb, var(--ink) 10%, transparent);
-}
-.swatches strong { text-transform: capitalize; }
-.statuses span {
-  text-align: center;
-  padding: var(--dimensions-spacing-12);
-  border-radius: var(--dimensions-radius-m);
-  font: var(--font-ui-label-m);
-}
 .specimen, .scale > div {
   padding-block: var(--dimensions-spacing-16);
   display: flex;
@@ -758,7 +740,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   .studio-shell { width: calc(100% - var(--dimensions-spacing-32)); }
   header nav:where(.section-nav) { width: min(100%, 23rem); justify-content: space-between; gap: var(--dimensions-spacing-4); }
   .identity img { width: 4.75rem; }
-  .component-documentation h2[id] {
+  .guide-layout h2[id] {
     scroll-margin-block-start: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-24));
   }
   #destinations {
@@ -789,7 +771,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
     margin: 0 auto;
     width: min(12rem, 94vw);
   }
-  .scroll-header ~ main :focus-visible, main .component-documentation h2[id] {
+  .scroll-header ~ main :focus-visible, main .guide-layout h2[id] {
     scroll-margin-block-start: calc(var(--bar-rows) * var(--bar-row) + var(--dimensions-spacing-16));
   }
 }
@@ -826,7 +808,6 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   .scale span { grid-area: 1 / 2; }
   .marks > div { min-height: 11rem; }
   .marks:is(.vertical, .badge, .icon, .outline) img { width: min(50%, 5rem); }
-  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 22rem) {
   .reader nav a { font: var(--font-ui-label-s); }

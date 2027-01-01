@@ -1,0 +1,75 @@
+/* Keep the existing native disclosures and code selection in the Fondamenti reader. */
+.foundation-documentation .example-frame {
+  container: foundation / inline-size;
+}
+.foundation-documentation details {
+  margin: 0;
+  padding: var(--dimensions-spacing-8);
+  background: var(--veil);
+  border-radius: 0 0 var(--radius-card-inner) var(--radius-card-inner);
+}
+.foundation-documentation summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dimensions-spacing-8);
+  width: 100%;
+  min-height: var(--dimensions-control-height-compact);
+  padding: var(--dimensions-spacing-4) var(--dimensions-spacing-8);
+  border-radius: var(--dimensions-radius-m);
+  list-style: none;
+}
+.foundation-documentation summary::-webkit-details-marker { display: none; }
+.foundation-documentation summary svg {
+  width: var(--dimensions-icon-s);
+  height: var(--dimensions-icon-s);
+}
+.foundation-documentation details[open] .floating-chevron { transform: rotate(180deg); }
+.reader .foundation-documentation .studio-code {
+  border-radius: var(--dimensions-radius-m);
+  border: none;
+}
+.reader .foundation-documentation .next { margin-top: var(--section-space); }
+
+@media (hover: hover) {
+  .foundation-documentation summary:hover { background: var(--paper); }
+}
+@media (any-pointer: coarse) {
+  .foundation-documentation summary { min-height: var(--dimensions-control-height-touch); }
+}
+@media (forced-colors: active) {
+  .foundation-documentation .floating-chevron { transition: none; }
+}
+@container foundation (width < 22rem) {
+  .foundation-documentation .code-actions { flex-wrap: wrap; }
+}
+
+/* Reflow the plain index on text enlargement. A menu with its own layout stays independent. */
+.reader:has(> nav > .index-entry):has(> .foundation-documentation) {
+  @container studio (width <= 50rem) {
+    display: block;
+    padding-top: var(--dimensions-spacing-16);
+    > nav {
+      position: static;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: var(--dimensions-spacing-32);
+    }
+    > nav a {
+      justify-content: center;
+      text-align: center;
+      padding-inline: var(--dimensions-spacing-4);
+    }
+  }
+  @container studio (width < 20rem) {
+    > nav {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+      --dimensions-control-height-touch: max(48px, 1.75rem);
+    }
+  }
+}
+@container studio (width <= 50rem) {
+  .foundation-documentation .documentation-practices dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dimensions-spacing-4);
+  }
+}
