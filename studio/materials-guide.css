@@ -40,6 +40,12 @@
 }
 @container foundation (width < 22rem) {
   .material-grid { grid-template-columns: minmax(0, 1fr); }
+  .material-study .material-medium {
+    padding-inline: var(--dimensions-spacing-8);
+    column-gap: var(--dimensions-spacing-8);
+  }
+}
+@container foundation (width < 17.5rem) {
   .material-study .material-medium { flex-direction: column; text-align: center; }
 }
 @container foundation (width < 14rem) {

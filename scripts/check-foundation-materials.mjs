@@ -85,7 +85,9 @@ async function check(width, height, theme) {
   assert.ok(await tip.evaluate(async el => {
     await Promise.all(el.getAnimations().map(a => a.finished))
     const b = el.getBoundingClientRect()
-    return el.innerText.includes('pompelmo rosa') && getComputedStyle(el).boxShadow ===
+    const text = el.closest('.material-medium').firstElementChild.getBoundingClientRect()
+    const clear = b.bottom <= text.top || b.top >= text.bottom || b.right <= text.left || b.left >= text.right
+    return clear && el.innerText.includes('pompelmo rosa') && getComputedStyle(el).boxShadow ===
       getComputedStyle(document.querySelector('.material-grid .material-tooltip')).boxShadow &&
       b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight &&
       el.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2))
