@@ -1,0 +1,26 @@
+.dimension-study {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: var(--gap);
+  padding: var(--dimensions-spacing-48) var(--gap);
+  text-align: center;
+}
+.dimension-study strong {
+  margin-top: var(--dimensions-spacing-4);
+  font: var(--font-ui-heading-m);
+}
+@container foundation (width < 30rem) {
+  .dimension-study { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dimension-study a { grid-area: 1 / 1 / 2 / -1; }
+}
+@container foundation (width < 14rem) {
+  .dimension-study {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--dimensions-spacing-24) var(--dimensions-spacing-4);
+  }
+}
+@media (forced-colors: active) {
+  .scale.control-height i, .scale.icon i { background: CanvasText; }
+}
