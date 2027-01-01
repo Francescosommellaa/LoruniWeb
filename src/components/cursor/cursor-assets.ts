@@ -16,6 +16,9 @@ import next from './cursor-next.svg?no-inline'
 import draw from './cursor-draw.svg?no-inline'
 import play from './cursor-play.svg?no-inline'
 import pause from './cursor-pause.svg?no-inline'
+import email from './cursor-email.svg?no-inline'
+import phone from './cursor-phone.svg?no-inline'
+import download from './cursor-download.svg?no-inline'
 
 export const commonCursors = { rest, hover, press, text, image, card, link, drag, disabled }
-export const cursorAssets = { ...commonCursors, loading, expand, collapse, previous, next, draw, play, pause }
+export const cursorAssets = { ...commonCursors, loading, expand, collapse, previous, next, draw, play, pause, email, phone, download }

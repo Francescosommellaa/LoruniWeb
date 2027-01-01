@@ -39,6 +39,23 @@ function draw(weights: number[]) {
     ring, ...marks, '</svg>'], { type: 'image/svg+xml' })
 }
 
+// Resolve relative paths and absolute URLs through the actual anchor. A card
+// or a filled link can still be an ordinary jump within the document.
+function destination(link: HTMLAnchorElement): Gesture {
+  if (link.protocol === 'mailto:') return 'email'
+  if (link.protocol === 'tel:') return 'phone'
+  if (link.hasAttribute('download') && link.origin === location.origin) return 'download'
+  const target = link.target.toLowerCase()
+  if (target && !['_self', '_parent', '_top'].includes(target)) return 'card'
+  if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return 'card'
+
+  // A hash router may identify a page and its sections in the same URL.
+  const page = link.closest<HTMLElement>('[data-cursor-page]')?.dataset.cursorPage
+  if (page && link.hash.startsWith(page.split('/')[0] + '/') &&
+    link.hash !== page && !link.hash.startsWith(page + '/')) return 'card'
+  return 'link'
+}
+
 // Change only the browser's image list, never the pointer position.
 export function animateCursor(host: HTMLElement) {
   let gesture: Gesture = 'rest'
@@ -48,6 +65,7 @@ export function animateCursor(host: HTMLElement) {
   let deadline = 0
   let pending = ''
   let releaseGrip: (() => void) | undefined
+  let anchor: HTMLAnchorElement | null = null
 
   function cancel() {
     cancelAnimationFrame(tick)
@@ -65,6 +83,8 @@ export function animateCursor(host: HTMLElement) {
   }
 
   function leave() {
+    anchor?.removeAttribute('data-cursor-destination')
+    anchor = null
     settle()
     gesture = 'rest'
     visible = still(gesture)
@@ -99,6 +119,10 @@ export function animateCursor(host: HTMLElement) {
   }
 
   function update(target: Element) {
+    const link = target.closest<HTMLAnchorElement>('a[href]')
+    if (anchor !== link) anchor?.removeAttribute('data-cursor-destination')
+    anchor = link
+    if (link) link.dataset.cursorDestination = destination(link)
     const state = getComputedStyle(target).getPropertyValue('--gesture').trim()
     const next = state === 'button' ? 'hover' : state
     if (!Object.hasOwn(cursorAssets, next) || next === gesture) return
@@ -155,7 +179,7 @@ export function animateCursor(host: HTMLElement) {
     update(Array.from(host.querySelectorAll(':hover')).at(-1) ?? host)
   })
   states.observe(host, { subtree: true, attributeFilter: ['aria-busy', 'data-confirmed', 'aria-expanded',
-    'aria-disabled', 'disabled', 'data-cursor-action', 'data-drawing'] })
+    'aria-disabled', 'disabled', 'aria-haspopup', 'href', 'target', 'download', 'data-cursor-action', 'data-drawing'] })
   const events = ['pointerover', 'pointerdown', 'pointerup'] as const
   for (const type of events) host.addEventListener(type, change, true)
   host.addEventListener('pointerleave', leave)
@@ -163,7 +187,7 @@ export function animateCursor(host: HTMLElement) {
   return () => {
     states.disconnect()
     releaseGrip?.()
-    settle()
+    leave()
     for (const type of events) host.removeEventListener(type, change, true)
     host.removeEventListener('pointerleave', leave)
     host.removeEventListener('pointercancel', leave)

@@ -13,7 +13,10 @@
     cursor: var(--cursor-hover), pointer;
   }
   [data-cursor] a[href] { --gesture: link; cursor: var(--cursor-link), pointer; }
-  [data-cursor] :is(button, a)[data-card] { --gesture: card; cursor: var(--cursor-card), pointer; }
+  [data-cursor] a[data-cursor-destination="card"] { --gesture: card; cursor: var(--cursor-card), pointer; }
+  [data-cursor] a[data-cursor-destination="email"] { --gesture: email; cursor: var(--cursor-email), pointer; }
+  [data-cursor] a[data-cursor-destination="phone"] { --gesture: phone; cursor: var(--cursor-phone), pointer; }
+  [data-cursor] a[data-cursor-destination="download"] { --gesture: download; cursor: var(--cursor-download), pointer; }
   [data-cursor] :is(input[type="text"], input:not([type]), input[type="search"], textarea, [contenteditable="true"]) {
     --gesture: text;
     cursor: var(--cursor-text), text;
@@ -38,7 +41,7 @@
     --gesture: previous;
     cursor: var(--cursor-previous), pointer;
   }
-  [data-cursor] button:is(.action-right, [data-cursor-action="next"]):where(:enabled:not(:active, [aria-disabled="true"])) {
+  [data-cursor] button:is(.action-right, [data-cursor-action="next"], [data-card], [aria-haspopup="dialog"]):where(:enabled:not(:active, [aria-disabled="true"], [aria-expanded="true"], [role="combobox"])) {
     --gesture: next;
     cursor: var(--cursor-next), pointer;
   }

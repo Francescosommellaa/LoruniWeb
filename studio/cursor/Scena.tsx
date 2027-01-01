@@ -34,7 +34,7 @@ export function Esempio() {
           <div className="scene-buttons">
             <ActionButton action="left" aria-controls={sceneId} aria-label="Scena precedente" variant="secondary" size="large"
               onStep={step => setScene(i => (i + scenes.length + step) % scenes.length)} />
-            <Button icon={<ArrowRight />} iconPosition="end" size="large"
+            <Button icon={<ArrowRight />} iconPosition="end" size="large" data-cursor-action="next"
               onClick={() => setScene(i => (i + 1) % scenes.length)}>Cambia scena</Button>
           </div>
         </div>

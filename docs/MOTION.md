@@ -310,14 +310,16 @@ Il pannello di Dots Menu e le sue azioni usano gli stessi tempi, origine e inter
 
 ### Cursor e SmokeEffect nello Studio
 
+1 gennaio 2027 · #336. Il simbolo segue la [destinazione](../DESIGN.md#link) anche se cambia a mouse fermo. I 20 gesti e le 15 prove aggiornano il catalogo di #334. Esegui `scripts/check-cursor-destinations.mjs` per collegamenti relativi e assoluti, nuova scheda, contatti, download, modali e stati indisponibili. Usa i tempi e il centro comuni anche sul comando Cambia scena.
+
 1 gennaio 2027 · #336. Su richiesta del titolare, adatta il colore della scia alla luce locale di foto, illustrazioni e filmati. Un solo tratto deve schiarire le zone scure e scurire quelle chiare, anche quando il filmato si muove sotto il fumo già emesso. Mantieni visibili i filamenti sui mezzitoni. Il passaggio è continuo, senza commutare l’intera scia a una soglia di luminosità. Conserva la trasparenza, i tempi di Vortice e i limiti di emissione di #334. Verifica Tramonto e un gradiente con grigio medio con `scripts/check-cursor-contrast.mjs`, oltre alle prove di Chiaro e Scuro.
 
 1 gennaio 2027 · #334. Il titolare estende i gesti e limita la scia alle grandi immagini e ai video. Le regole seguenti aggiornano le scelte del 28 e 29 dicembre.
 
-- Il puntatore resta nativo, con la sola eccezione della [presa dello slider](#slider-superficie). Usa i 17 originali condivisi da 24 px con centro (12, 12). Il fondo inerte resta a riposo anche premendo. Mostra la barra sui comandi indisponibili, la clessidra durante l’attesa e il gesto dell’azione possibile al ritorno. Apri e Chiudi seguono lo stato del pannello, le frecce indicano la direzione e Riproduci e Pausa seguono il lettore. A mouse fermo aggiorna il gesto quando cambia il controllo.
+- Il puntatore resta nativo, con la sola eccezione della [presa dello slider](#slider-superficie). Usa i 20 originali condivisi da 24 px con centro (12, 12). Il fondo inerte resta a riposo anche premendo. Mostra la barra sui comandi indisponibili, la clessidra durante l’attesa e il gesto dell’azione possibile al ritorno. Apri e Chiudi seguono lo stato del pannello, le frecce indicano la direzione e Riproduci e Pausa seguono il lettore. A mouse fermo aggiorna il gesto quando cambia il controllo.
 - Anello e simboli condividono una dissolvenza di 168 ms con curva ease-in-out e scala dei segni dal 91%. Se il gesto si inverte prima dell’arrivo, riduci la durata in base alla distanza visibile da recuperare. Mantieni il limite di 200 ms, centro e fallback immediati.
 - Solo il trascinamento primario iniziato sul media può disegnare. Il pennino segnala il tratto. Ritaglia la scia al media e termina l’emissione anche passando sopra un controllo. Sono esclusi gli sfondi della pagina, i testi, le miniature, i marchi e i comandi. Distinguere il clic che controlla il video da un trascinamento. Non alterare gli effetti propri dei componenti.
-- Nella scheda, alle quattro illustrazioni grandi seguono dodici prove reali con i simboli e le istruzioni visibili anche su touch, poi il filmato con i comandi esterni. Le azioni della demo rimangono locali. Verifica anche con `scripts/check-cursor-media.mjs` e `scripts/check-cursor-slider.mjs`.
+- Nella scheda, alle quattro illustrazioni grandi seguono quindici prove reali con i simboli e le istruzioni visibili anche su touch, poi il filmato con i comandi esterni. Le azioni della demo rimangono locali. Verifica anche con `scripts/check-cursor-media.mjs` e `scripts/check-cursor-slider.mjs`.
 
 Il 28 dicembre 2026, dopo il confronto fra tre prove, il titolare ha chiesto di concentrarsi su una sola. Nello Studio resta Vortice. La successiva adozione nella landing è descritta sotto.
 

@@ -22,7 +22,7 @@ export const cursorGuide: ComponentGuide = {
       demo: <div className="scene-example"><Scena /></div>,
       code: code(scena) },
     { id: 'gesti', title: 'Gesti del cursore',
-      description: 'Confronta il simbolo accanto al titolo con quello sotto il mouse. Puoi provare i comandi anche con il tocco o la tastiera.',
+      description: 'Prova i comandi con il mouse, il tocco o la tastiera. I link, le chiamate e i download sono simulati.',
       demo: <StudioSurface.Consumer>{surface => <Gesti surface={surface} />}</StudioSurface.Consumer>,
       code: code(gesti) },
     { id: 'video', title: 'Riproduci e metti in pausa',
@@ -33,6 +33,7 @@ export const cursorGuide: ComponentGuide = {
       code: code(filmato) },
   ],
   practices: [
+    { label: 'Destinazioni', text: 'La freccia obliqua indica un’altra pagina o scheda. La catena rimanda a un punto della pagina. La freccia a destra apre una finestra qui o fa avanzare, come in Cambia scena.' },
     { label: 'Gesti', text: 'Scegli il cursore in base all’azione disponibile. Mantieni sempre visibili l’etichetta e lo stato del controllo, anche quando il puntatore cambia.' },
     { label: 'Trascinamento', text: <>Usa <code>SmokeEffect</code> solo nel riquadro di una grande immagine. Video lo include già. Lascia fuori dal riquadro testo, comandi e miniature. Mantieni lo zoom a due dita.</> },
     { label: 'Accessibilità', text: 'Rendi i comandi utilizzabili anche con la tastiera. Con movimento ridotto o colori forzati conserva il puntatore di sistema e disattiva la scia.' },

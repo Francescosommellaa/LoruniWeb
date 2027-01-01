@@ -1,8 +1,9 @@
 import { useEffect, useId, useState, type ReactNode } from 'react'
-import { ArrowRight, Star } from 'lucide-react'
+import { ArrowUpRight, Download, Mail, Phone, Star } from 'lucide-react'
 import { ActionButton } from '../src/components/ActionButton'
 import { Button } from '../src/components/Button'
 import { Collapse, CollapseItem } from '../src/components/Collapse'
+import { Link } from '../src/components/Link'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Slider } from '../src/components/Slider'
 import { Input } from '../src/components/Input'
@@ -30,13 +31,17 @@ function Example({ kind, reverse, label, description, children }: ExampleProps) 
   </figure>
 }
 
-function Destination({ children, result }: { children: ReactNode, result: string }) {
+function Destination({ children, result, id }: { children: ReactNode, result: string, id?: string }) {
   const [visible, setVisible] = useState(false)
-  return <div className="preview-result" onClick={event => {
-    if (event.target instanceof Element && event.target.closest('a')) setVisible(true)
+  return <div className="preview-result" onAuxClick={event => {
+    if (event.button === 1) event.preventDefault()
+  }} onClick={event => {
+    if (!(event.target instanceof Element && event.target.closest('a'))) return
+    event.preventDefault()
+    setVisible(true)
   }}>
     {children}
-    <span role="status">{visible && result}</span>
+    <span role="status" id={id}>{visible && result}</span>
   </div>
 }
 
@@ -76,13 +81,13 @@ export function CursorPreviews({ surface = 'light' }: { surface?: 'light' | 'dar
     <Example kind="image" label="Miniatura" description="I due angoli indicano un’immagine. Qui il trascinamento non lascia scia.">
       <div className="preview-sunset" role="img" aria-label="Sole al tramonto" />
     </Example>
-    <Example kind="card" label="Apri la scheda" description="La freccia indica che puoi premere l’intera scheda per leggere il profilo.">
-      <Destination result="Aurora · Fresco e agrumato">
-        <NavigationLink scia="plain" data-card="" href="#aurora" icon={ArrowRight}>Aurora</NavigationLink>
+    <Example kind="card" label="Apri un’altra pagina" description="La freccia obliqua indica un cambio di pagina. Qui il link aprirebbe una nuova scheda.">
+      <Destination result="Si aprirebbe la pagina Video in una nuova scheda.">
+        <NavigationLink scia="plain" data-card="" href="#componenti/video" target="_blank" icon={ArrowUpRight}>Video</NavigationLink>
       </Destination>
     </Example>
-    <Example kind="link" label="Segui il link" description="La catena indica un collegamento. In questa prova la ricetta appare qui.">
-      <Destination result="Pompelmo rosa, lime e soda">
+    <Example kind="link" label="Resta sulla pagina" description="La catena porta a un punto di questa pagina. Segui il link per leggere la ricetta qui sotto.">
+      <Destination id="ricetta" result="Pompelmo rosa, lime e soda">
         <NavigationLink href="#ricetta" scia="underlined">Vedi ricetta</NavigationLink>
       </Destination>
     </Example>
@@ -104,12 +109,27 @@ export function CursorPreviews({ surface = 'light' }: { surface?: 'light' | 'dar
         <CollapseItem title="Ingredienti" value="ingredienti">Arancia, salvia e tonica.</CollapseItem>
       </Collapse>
     </Example>
-    <Example kind="previous" reverse="next" label="Sfoglia" description="La freccia anticipa la direzione. Passa al cocktail precedente o al successivo.">
+    <Example kind="previous" reverse="next" label="Sfoglia" description="La freccia a destra apre il prossimo cocktail qui. Quella a sinistra torna al precedente.">
       <div className="preview-directions">
         <ActionButton action="left" aria-controls={drinkId} aria-label="Cocktail precedente" onStep={step} />
         <output id={drinkId}>{drinks[drink]}</output>
         <ActionButton action="right" aria-controls={drinkId} aria-label="Cocktail successivo" onStep={step} />
       </div>
+    </Example>
+    <Example kind="email" label="Scrivi un’email" description="La busta indica che si aprirà un nuovo messaggio nell’app di posta.">
+      <Destination result="Prova di composizione · Nessun invio">
+        <Link href="mailto:bar@example.invalid" icon={Mail} iconPosition="start" underlined>Scrivi al bar</Link>
+      </Destination>
+    </Example>
+    <Example kind="phone" label="Telefona" description="La cornetta indica che il dispositivo proporrà di chiamare il numero.">
+      <Destination result="Prova di chiamata · Nessuna telefonata">
+        <Link href="tel:+12025550123" icon={Phone} iconPosition="start" underlined>Chiama il bar</Link>
+      </Destination>
+    </Example>
+    <Example kind="download" label="Scarica un file" description="La freccia sulla base indica un download. Qui puoi provarlo senza salvare il file.">
+      <Destination result="Icona del sito · Formato ICO">
+        <NavigationLink href="/favicon.ico" download="loruni.ico" icon={Download} iconPosition="start">Scarica l’icona</NavigationLink>
+      </Destination>
     </Example>
   </Cursor>
 }

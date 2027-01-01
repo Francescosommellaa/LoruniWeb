@@ -59,7 +59,7 @@
   text-align: center;
 }
 .preview-result > :first-child { grid-row: 2; }
-.preview-result [role="status"] { align-self: start; padding: var(--dimensions-spacing-8); }
+.preview-result [role="status"] { grid-row: 3; align-self: start; padding: var(--dimensions-spacing-8); }
 .preview-directions output { width: 7ch; text-align: center; font: var(--font-ui-label-l); }
 [data-preview="rest"] .preview-scene {
   background-image: repeating-radial-gradient(ellipse at 70% 140%, transparent 0 9px, color-mix(in srgb, currentColor 20%, transparent) 10px, transparent 11px);
@@ -69,7 +69,7 @@
     radial-gradient(ellipse at 70% 100%, #ffad52, #df461e 48%, #521c21 88%);
 }
 .preview-sunset { place-self: stretch; border-radius: inherit; }
-.preview-scene .navigation-link {
+.preview-scene :is(.navigation-link, .loruni-link) {
   min-height: var(--dimensions-control-height-touch);
   font: var(--font-ui-heading-s);
   color: var(--ink);

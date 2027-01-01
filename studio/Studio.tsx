@@ -388,7 +388,7 @@ export function Studio() {
             </Cursor>
             <StudioSearch groups={searchGroups} />
           </>} />
-        <main {...(component && demoActions)} id="contenuto" tabIndex={-1} aria-labelledby="titolo">
+        <main {...(component && demoActions)} data-cursor-page={component?.href} id="contenuto" tabIndex={-1} aria-labelledby="titolo">
           {section === 'Fondamenti' ? <Foundations topic={topic} />
             : component ? <ComponentDocumentation key={component.href} current={component} catalog={componentPages} prepare={prepare} />
             : section === 'Componenti' ? <Components /> : <Overview />}
