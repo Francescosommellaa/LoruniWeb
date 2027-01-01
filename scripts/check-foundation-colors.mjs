@@ -158,7 +158,14 @@ try {
       const colors = await interaction(page, toggles.first(), touch)
       await activate(article.getByRole('link', { name: 'Tipografia', exact: true }))
       await page.getByRole('heading', { name: 'Tipografia', level: 1 }).waitFor()
-      assert.equal(await article.locator('summary, .loruni-collapse, .color-chip, .documentation-practices').count(), 0)
+      assert.equal(await article.locator('summary, .color-chip, .status-sample, [id^="fondamenti/colori/"]').count(), 0)
+      assert.deepEqual(await article.locator('h2').allTextContents(), ['Gerarchia', 'Instrument Serif', 'Arimo', 'Buone pratiche'])
+      assert.equal(await article.locator('.documentation-practices[aria-labelledby="fondamenti/tipografia/guida"] dt:visible').count(), 4)
+      const typePanels = article.locator('.loruni-collapse')
+      assert.equal(await typePanels.count(), 3)
+      for (const panel of await typePanels.all()) {
+        await expectCode(panel.getByRole('button', { name: 'Variabili CSS', exact: true }), false)
+      }
       await page.goto(base + '#componenti/button')
       await setTheme(page, theme)
       assert.deepEqual(colors, await interaction(page, codeToggle(article).first(), touch))

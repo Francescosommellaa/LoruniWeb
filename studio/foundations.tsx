@@ -11,32 +11,6 @@ import { css, cssBlock, group, label, pixels, value } from './token-values'
 import { Code } from './Code'
 import '../src/styles/materials.css'
 
-export function Typography() {
-  return (
-    <>
-      {(['brand', 'ui'] as const).map(family => (
-        <section key={family}>
-          <h2>{family === 'brand' ? 'Instrument Serif' : 'Arimo'}</h2>
-          <p>{family === 'brand' ? 'Titoli e passaggi editoriali. Usa il corsivo per dare enfasi.' : 'Titoli funzionali, testi di lettura, etichette e didascalie.'}</p>
-          {group('font-' + family).map(name => {
-            const style = name.slice('--font-'.length)
-            const prefix = '--typography-' + style
-            return (
-              <div className="specimen" key={name}>
-                <span className={'type-' + style}>{family === 'brand' ? 'Dopo le sei' : 'Carta dei cocktail'}</span>
-                <div>
-                  <code>.type-{style}</code>
-                  <small>{pixels(prefix + '-font-size')} / {pixels(prefix + '-line-height')} · {value(prefix + '-font-weight')}</small>
-                </div>
-              </div>
-            )
-          })}
-        </section>
-      ))}
-    </>
-  )
-}
-
 const gradientTitle = (name: string) => label(name, 'gradient-gradients').replace('linear', 'Lineare').replace('radial', 'Radiale')
 
 export function Gradients() {
