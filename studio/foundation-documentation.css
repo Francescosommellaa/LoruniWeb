@@ -1,10 +1,12 @@
 .foundation-documentation .example-frame {
   container: foundation / inline-size;
 }
-.reader .foundation-documentation .next { margin-top: var(--section-space); }
 
 @container foundation (width < 22rem) {
   .foundation-documentation .code-actions { flex-wrap: wrap; }
+}
+@container studio (width < 20rem) {
+  .reader .page-directions { flex-wrap: wrap; }
 }
 
 /* Reflow the plain index on text enlargement. A menu with its own layout stays independent. */

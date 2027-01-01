@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { settledRow } from './painted-row.mjs'
-import { openFoundations } from './foundations-nav.mjs'
+import { openFoundations, openFoundationsForTap } from './foundations-nav.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -92,15 +92,15 @@ async function check(width, height) {
   })))
   await states(entries)
   await page.getByRole('link', { name: 'Fondamenti', exact: true }).click()
-  const foundations = page.getByRole('navigation', { name: 'Fondamenti' })
-  if (width < 700) await openFoundations(page)
+  const foundations = page.getByRole('navigation', { name: 'Fondamenti', exact: true })
+  if (width < 700) await openFoundationsForTap(page)
   for (const [id, name] of [['raggi', 'Raggi e bordi'], ['materiali', 'Materiali'], ['dimensioni', 'Dimensioni']]) {
     const link = foundations.getByRole('link', { name, exact: true })
     if (width < 700) await link.tap()
     else await link.press('Enter')
     await page.getByRole('heading', { level: 1, name, exact: true }).waitFor()
     assert.equal(new URL(page.url()).hash, '#fondamenti/' + id)
-    if (width < 700) await openFoundations(page)
+    if (width < 700) await openFoundationsForTap(page)
     assert.equal(await link.getAttribute('aria-current'), 'page')
   }
   await open('#fondamenti/spaziature', '.scale > div')

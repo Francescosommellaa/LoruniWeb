@@ -40,8 +40,8 @@ p { color: var(--secondary); max-width: 64ch; text-wrap: pretty; }
 img { display: block; height: auto; }
 a { color: inherit; text-decoration: none; }
 svg { width: var(--dimensions-icon-m); height: var(--dimensions-icon-m); stroke-width: 1.75; flex: none; }
-a, summary, button { touch-action: manipulation; }
-:is(a, summary, button):focus-visible { outline: var(--dimensions-border-strong) solid var(--impulso-ink); outline-offset: var(--dimensions-spacing-4); }
+a, button { touch-action: manipulation; }
+:is(a, button):focus-visible { outline: var(--dimensions-border-strong) solid var(--impulso-ink); outline-offset: var(--dimensions-spacing-4); }
 main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-spacing-24); }
 /* Container queries use the current rem, including text-only enlargement. */
 #root { container: studio / inline-size; }
@@ -49,7 +49,7 @@ main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-
 .skip { position: absolute; z-index: 3; top: var(--dimensions-spacing-8); background: var(--paper); padding: var(--dimensions-spacing-12); }
 .skip:not(:focus) { transform: translateY(-150%); }
 
-.identity, nav:where(.section-nav) a, .gallery a > span, .hero-link, .next {
+.identity, nav:where(.section-nav) a, .gallery a > span, .hero-link {
   display: flex;
   align-items: center;
 }
@@ -374,12 +374,15 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
   margin: 0 0 var(--dimensions-spacing-8);
   text-wrap: balance;
 }
-.next { justify-content: space-between; font: var(--font-ui-heading-s); }
 /* Use NavigationLink's compact label when a single column or a pair is narrow. */
 @container studio (width < 22rem) or (40rem < width < 47rem) {
   .index-group .index-entry { font: var(--font-ui-label-m); }
 }
-.reader .next { margin-top: var(--dimensions-spacing-48); }
+.reader article:not(.guide-layout) > .loruni-separatore {
+  margin-top: var(--dimensions-spacing-32);
+  border-color: var(--line);
+}
+.reader .page-directions { margin-top: var(--section-space, var(--dimensions-spacing-32)); }
 .page-directions {
   display: flex;
   max-width: 56rem;
@@ -408,24 +411,7 @@ strong, code, small { display: block; font: var(--font-ui-label-m); }
 .modal-body p strong { display: inline; font: var(--font-ui-label-l); }
 code, small { color: var(--secondary); font: var(--font-ui-body-s); font-variant-numeric: tabular-nums; }
 code { user-select: all; }
-details { margin-top: var(--dimensions-spacing-8); }
-/* Closed details can still yield Range rectangles for invisible text. */
-details:not([open]) > :not(summary) { display: none; }
-.reader details .studio-code {
-  margin-top: var(--dimensions-spacing-8);
-  border: var(--rule);
-  border-radius: var(--edge);
-}
 article section + p { margin-top: var(--dimensions-spacing-16); }
-summary {
-  color: var(--ink);
-  font: var(--font-ui-label-m);
-  cursor: pointer;
-  padding: var(--dimensions-spacing-12) var(--dimensions-spacing-16);
-  min-height: var(--dimensions-control-height-touch);
-  border-radius: var(--radius-touch);
-  width: fit-content;
-}
 .scale > div {
   padding-block: var(--dimensions-spacing-16);
   display: flex;
@@ -434,7 +420,6 @@ summary {
   justify-content: space-between;
   gap: var(--dimensions-spacing-12);
 }
-.gradient { height: clamp(10rem, 24vw, 18rem); border-radius: var(--edge); margin-bottom: var(--dimensions-spacing-12); }
 .scale > div { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 5rem; }
 .scale span { text-align: right; font: var(--font-ui-label-m); font-variant-numeric: tabular-nums; }
 .scale i { display: block; background: var(--ink); height: var(--dimensions-spacing-16); }
@@ -585,13 +570,13 @@ summary {
 }
 
 @media (hover: hover) {
-  .switcher button:hover, summary:hover { background: var(--veil); }
+  .switcher button:hover { background: var(--veil); }
   .gallery a:where([href]):hover { color: var(--action); }
   .vertical-menu:has(a[aria-current]:hover) .vertical-selection { background: var(--colori-base-neutral-800); }
   .hero-link:where([href]):hover { background: var(--colori-base-vermilion-100); }
 }
 .vertical-menu:has(a[aria-current]:active) .vertical-selection { background: var(--colori-base-earth-800); }
-.switcher button:active, summary:active { background: var(--colori-semantici-ui-surface-subtle); }
+.switcher button:active { background: var(--colori-semantici-ui-surface-subtle); }
 nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active { color: var(--colori-base-earth-600); }
 @media (prefers-reduced-motion: no-preference) {
   article, .hero, .gallery, .index-title { animation: enter var(--motion-detail); }

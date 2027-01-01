@@ -27,11 +27,9 @@ async function check(width) {
   })
   for (const [topic, count] of [['colori', 6], ['gradienti', 3]]) {
     await page.goto(origin + '#fondamenti/' + topic)
-    const colors = topic === 'colori'
-    const groups = page.locator(colors ? 'article ' + codePanel : 'article details')
-    const trigger = group => colors ? group.getByRole('button', { name: 'Variabili CSS', exact: true }) : group.locator('summary')
-    if (colors) await page.getByRole('heading', { name: 'Colori', level: 1 }).waitFor()
-    else await groups.first().waitFor()
+    const groups = page.locator('article ' + codePanel)
+    const trigger = group => group.getByRole('button', { name: 'Variabili CSS', exact: true })
+    await page.getByRole('heading', { name: topic === 'colori' ? 'Colori' : 'Gradienti', level: 1 }).waitFor()
     assert.equal(await groups.count(), count)
     for (const theme of ['light', 'dark']) {
       await setTheme(page, theme)
@@ -39,10 +37,9 @@ async function check(width) {
       for (const group of await groups.all()) {
         const toggle = trigger(group)
         const code = group.locator('pre code[data-language=css]')
-        if (colors) await expectCode(toggle, false)
-        else assert.equal(await group.getAttribute('open'), null)
+        await expectCode(toggle, false)
         await toggle.press('Enter')
-        if (colors) await expectCode(toggle, true)
+        await expectCode(toggle, true)
         assert.ok(await code.isVisible(), topic + ' · blocco Code visibile')
         const source = await code.innerText()
         assert.ok(await code.locator('[data-syntax=prop]').first().isVisible())
@@ -69,7 +66,7 @@ async function check(width) {
         }, source))
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
         await toggle.press('Space')
-        if (colors) await expectCode(toggle, false)
+        await expectCode(toggle, false)
         assert.ok(await code.isHidden())
       }
       const expected = await page.evaluate(prefix => {
@@ -84,8 +81,8 @@ async function check(width) {
     await page.evaluate(() => { window.deny = true })
     const last = groups.last()
     await trigger(last).press('Enter')
-    if (colors) await expectCode(trigger(last), true)
-    const copy = colors ? last.getByRole('button', { name: /^Copia codice/ }) : last.locator('button')
+    await expectCode(trigger(last), true)
+    const copy = last.getByRole('button', { name: /^Copia codice/ })
     await copy.click()
     await last.getByText(/Copia manualmente/).waitFor()
     assert.ok(await copy.locator('.lucide-check').isHidden())

@@ -40,18 +40,24 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 
 ## Modello dei Fondamenti
 
-1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx) e [Tipografia](../studio/TypographyGuide.tsx) usano lo stesso modello. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche. L’indice dei Fondamenti e il collegamento al tema successivo restano nel lettore dello Studio.
+1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx), [Tipografia](../studio/TypographyGuide.tsx), [Gradienti](../studio/GradientsGuide.tsx) e [Spaziature](../studio/SpacingGuide.tsx) usano lo stesso modello. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche.
+
+1 gennaio 2027 · #350. In fondo a ogni guida usa [PageDirections](../studio/navigation-link/PageDirections.tsx) dei Componenti. Precedente e Successivo seguono l’ordine dell’indice dei Fondamenti, con NavigationLink Ghost e le stesse frecce. Colori offre solo Successivo e Marchio solo Precedente. Verifica le nove guide con `node scripts/check-foundation-directions.mjs <percorso-playwright>` e il passaggio da Materiali a Dimensioni con `scripts/check-materials.mjs`.
 
 1. Registra la guida in `topics` di [Studio](../studio/Studio.tsx) con `id`, `title` e `guide`. [FoundationDocumentation](../studio/FoundationDocumentation.tsx) riceve una descrizione breve, una o più sezioni e le buone pratiche. Il nome e l’ordine provengono dal catalogo.
 2. Apri con un esempio che mostri il principio in uso. Per Colori il tramonto usa i cinque ruoli del marchio. Per Tipografia la voce di una carta mostra insieme etichetta, titolo, enfasi e testo. Adatta il campione alla domanda della guida e conserva la cornice comune.
 3. Passa dall’esempio ai riferimenti. Ogni sezione ha un identificatore stabile, un titolo, un’eventuale frase d’uso e un campione. Lascia visibili i valori che servono al confronto. Se esistono dichiarazioni pertinenti, passa `css` per ottenere «Variabili CSS» con copia. Leggi valori e riferimenti dal [foglio condiviso](../studio/token-values.ts). Il tema cambia la pagina e conserva le tinte rappresentate.
 4. Chiudi con indicazioni brevi per scegliere, combinare e verificare. Evita di ripetere l’elenco dei valori.
 
+1 gennaio 2027 · #353. In [Spaziature](../studio/SpacingGuide.tsx) la carta riprende il campione di Tipografia. A 16 px di base, 8 px separano il nome dagli ingredienti e 32 px separano le voci. Usa `Scale` per confrontare tutte le 14 distanze, compreso lo zero. I pannelli mostrano prima le due variabili dell’esempio e poi la scala completa. Dopo la build esegui `node scripts/check-foundation-spacing.mjs <percorso-playwright>`. Verifica nei due temi le distanze effettive al 100% e al 200%, i pannelli indipendenti, la copia consentita e negata e il passaggio a Raggi e bordi.
+
 1 gennaio 2027 · #342. Applica la [regola di riuso](../DESIGN.md#stili-condivisi). Per «Variabili CSS» usa lo stesso `Collapse` Small a sezione singola di «Mostra codice» in [ComponentExample](../studio/ComponentExample.tsx), nella stessa cornice. Cambiano solo etichetta, linguaggio e contenuto. Lascia al componente [movimento e microinterazioni](MOTION.md#collapse), senza stili locali per il comando o la freccia.
 
 In `#fondamenti/colori` confronta il marchio, i ruoli dell’interfaccia, le quattro coppie di testo e fondo e le scale Neutral, Earth e Vermilion. Dopo la build esegui `node scripts/check-foundation-colors.mjs <percorso-playwright>` e `node scripts/check-code-css.mjs <percorso-playwright>`. Controlla nei due temi le 58 variabili, i sei pannelli indipendenti, copia consentita e negata, tastiera, tocco e navigazione verso Tipografia. A 320 px con testo al 200% verifica anche che le fasce restino allineate e i codici esadecimali su una riga.
 
 1 gennaio 2027 · #348. In `#fondamenti/tipografia` confronta la stessa frase nei nove stili di Instrument Serif e nei tredici di Arimo. Applica le classi `.type-*` del foglio condiviso anche nell’esempio iniziale. Mostra la classe, il corpo, l’interlinea su base 16 px e il peso. I pannelli conservano gli alias `--font-*` e i riferimenti `--typography-*` di `design-system.css`. Dopo la build esegui `node scripts/check-foundation-typography.mjs <percorso-playwright>` e la prova di Colori. Verifica sui due temi i caratteri caricati, le misure effettive anche al 200%, la copia e il passaggio a Gradienti.
+
+1 gennaio 2027 · #350. In `#fondamenti/gradienti` applica le tre variabili originali come sfondo. Sul lato scuro di Lineare 1 usa il pittogramma chiaro a contorno di Brand. Leggi dal foglio angoli, posizioni e colori. Arrotonda gli angoli soltanto nella legenda e mantieni il centro CSS di Radiale 1. Dopo la build esegui `node scripts/check-foundation-gradients.mjs <percorso-playwright>` e la prova `check-code-css`. Nei due temi verifica le 14 posizioni, le tre composizioni copiate, la copia negata, i pannelli indipendenti e il testo al 200%.
 
 ## Testata e ingrandimento del testo
 
