@@ -8,13 +8,19 @@ web
 
 ## Stack
 
-React, Vite, TypeScript, Tailwind CSS, GSAP e Motion, richiesti dall'utente il 2026-11-05. Repository privata `Francescosommellaa/LoruniWeb`, cartella `A:/LoruniWeb`, pnpm.
+React, Vite, TypeScript, Tailwind CSS, GSAP e Motion, richiesti dall'utente il 2026-11-05. Repository `Francescosommellaa/LoruniWeb`, cartella `A:/LoruniWeb`, pnpm.
+
+Il titolare ha approvato l’hosting statico su Cloudflare Pages il 10 dicembre 2026, senza servizi a pagamento né strumenti statistici Vercel. Per le due build separate e i relativi domini vedi [docs/STUDIO.md](docs/STUDIO.md).
 
 ## Product Purpose
 
-LORUNI è un cocktail bar. Il sito previsto è una landing informativa, senza pagamenti, account o prenotazioni online, come confermato dal titolare l’8 novembre 2026. La home corrente è la landing locale in `src/Home.tsx`; Privacy/Cookie Policy e consenso sono già implementati. Non introdurre funzionalità ecommerce, form, newsletter o nuovi trattamenti per supposizione.
+Il [sito di LORUNI](https://loruni.it/) e lo [Studio del Design System](https://studio.loruni.it/) sono pubblici e consultabili senza autenticazione.
 
-Le decisioni privacy proporzionate sono in `src/lib/privacy-policy.ts` e `docs/PRIVACY-OPERATIONS.md`: le funzionalità future devono applicare scadenza/cancellazione prima di raccogliere dati. Le condizioni effettive dei fornitori restano distinte dalle decisioni del titolare e dalla pubblicazione tecnica.
+Il sito presenta il cocktail bar LORUNI. La home (`src/Home.tsx`) è una landing informativa, senza pagamenti, account o prenotazioni online, come confermato dal titolare l’8 novembre 2026. Il sito include le informative Privacy e Cookie e la gestione del consenso. Non introdurre funzionalità ecommerce, form, newsletter o nuovi trattamenti per supposizione.
+
+Lo Studio illustra i fondamenti e i componenti del Design System con guide ed esempi interattivi. La direttiva `noindex` riguarda solo l’indicizzazione. Escludere dai file pubblicati credenziali, procedure interne e note di revisione.
+
+Le decisioni sulla privacy sono in `src/lib/privacy-policy.ts` e `docs/PRIVACY-OPERATIONS.md`. Prima di raccogliere dati, le funzionalità future devono applicare le regole di scadenza e cancellazione. Google Analytics mantiene il consenso esistente. Identità e recapiti del titolare sono confermati e centralizzati in `src/lib/legal-config.ts`. Le condizioni effettive dei fornitori restano distinte dalle decisioni del titolare e dalla pubblicazione tecnica.
 
 ## Brand Commitments
 
@@ -30,4 +36,6 @@ GSAP per coreografie e scene scroll; Motion per feedback e stato discreto; React
 
 ## Open Decisions
 
-Pubblico principale, obiettivi di conversione, architettura commerciale delle pagine, contenuti definitivi e riferimenti visivi da definire nel brief del sito. Hosting statico Cloudflare Pages approvato dal titolare il 2026-12-10, senza servizi a pagamento né strumenti statistici Vercel; Google Analytics mantiene il consenso esistente; identità e recapiti del titolare confermati nella task informative e centralizzati in `src/lib/legal-config.ts`. Privacy/Cookie Policy implementate, ancora in revisione dei trattamenti prima della pubblicazione definitiva. Non inventare clienti, servizi, recensioni o altri dati per colmare i campi aperti.
+Restano da definire nel brief del sito il pubblico di riferimento, gli obiettivi di conversione, l’architettura commerciale delle pagine, i contenuti definitivi e i riferimenti visivi. Non inventare clienti, servizi, recensioni o altri dati per colmare i campi aperti.
+
+Le informative Privacy e Cookie sono pubbliche. La revisione dei trattamenti resta aperta.
