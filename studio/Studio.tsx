@@ -9,7 +9,9 @@ import { Brand } from '../src/components/Brand'
 import { Vapor } from '../src/components/Vapor'
 import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
-import { Colors, Typography, Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
+import { Typography, Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
+import { FoundationDocumentation } from './FoundationDocumentation'
+import { colorsGuide } from './ColorsGuide'
 import { markVariants } from './marks'
 import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
@@ -70,7 +72,7 @@ import { Brace } from '../src/components/Brace'
 import { cursorGuide } from './CursorPage'
 
 const topics = [
-  { id: 'colori', title: 'Colori', intro: 'Parti da Neutral per testi e superfici. Scegli quali dettagli evidenziare guardando la pagina nel suo insieme.', content: Colors },
+  { id: 'colori', title: 'Colori', guide: colorsGuide },
   { id: 'tipografia', title: 'Tipografia', intro: 'Due famiglie, una per la voce del marchio e una per l’interfaccia. Ogni campione indica corpo, interlinea e peso.', content: Typography },
   { id: 'gradienti', title: 'Gradienti', intro: 'Due sfumature lineari e una radiale. Usa le zone più scure per il testo chiaro e lascia libera la parte luminosa.', content: Gradients },
   { id: 'spaziature', title: 'Spaziature', intro: 'Avvicina gli elementi che appartengono allo stesso gruppo. Aumenta lo spazio tra gruppi e sezioni. Le misure in pixel sono riferite a una base di 16 px.', content: () => <Scale kind="spacing" /> },
@@ -189,10 +191,14 @@ function Foundations({ topic }: { topic: typeof topics[number] }) {
           </NavigationLink>
         ))}
       </nav>
-      <article key={topic.id}>
-        <h1 id="titolo">{topic.title}</h1>
-        <p className="lead">{topic.intro}</p>
-        <topic.content />
+      <article key={topic.id} className={topic.guide && 'guide-layout foundation-documentation'}>
+        {topic.guide
+          ? <FoundationDocumentation path={link(topic.id).slice(1)} title={topic.title} guide={topic.guide} />
+          : <>
+            <h1 id="titolo">{topic.title}</h1>
+            <p className="lead">{topic.intro}</p>
+            <topic.content />
+          </>}
         <NavigationLink className="index-entry next" href={link(next.id)} {...prepare(next.id)} icon={ArrowRight}>{next.title}</NavigationLink>
       </article>
     </div>

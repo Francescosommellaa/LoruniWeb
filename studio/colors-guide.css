@@ -1,0 +1,161 @@
+/* A single application of the five brand roles, kept true to the swatches in both themes. */
+.palette-landscape {
+  position: relative;
+  aspect-ratio: 4.5;
+  background: var(--colori-semantici-brand-light);
+  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
+  overflow: hidden;
+}
+.palette-landscape img {
+  position: absolute;
+  width: 21%;
+  left: 8%;
+  top: 41%;
+  translate: 0 -50%;
+}
+.palette-landscape::before {
+  content: '';
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  left: 65%;
+  top: 21%;
+  background: var(--colori-semantici-brand-accent);
+  border-radius: var(--round);
+}
+.palette-landscape svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.color-palette {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  gap: var(--dimensions-spacing-16);
+}
+.color-palette li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--dimensions-spacing-12);
+  align-items: center;
+}
+.color-palette :is(strong, small), .status-palette h3 { text-transform: capitalize; }
+.color-chip {
+  grid-row: 1 / 4;
+  width: var(--dimensions-spacing-40);
+  aspect-ratio: 1;
+  border-radius: var(--dimensions-radius-l);
+  box-shadow: inset 0 0 0 var(--dimensions-border-default) color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.brand-palette .color-palette {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: var(--gap);
+}
+.interface-palette, .status-palette {
+  display: grid;
+  gap: var(--dimensions-spacing-32);
+  padding: var(--gap);
+}
+:is(.interface-palette, .status-palette) h3 {
+  font: var(--font-ui-label-l);
+  margin: 0 0 var(--dimensions-spacing-16);
+}
+.interface-palette .color-palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@container foundation (width >= 51rem) {
+  .interface-palette .color-palette:has(li:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.status-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.status-sample {
+  display: block;
+  padding: var(--dimensions-spacing-12);
+  margin-bottom: var(--dimensions-spacing-16);
+  text-align: center;
+  font: var(--font-ui-label-m);
+  border-radius: var(--dimensions-radius-m);
+}
+.status-palette .color-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.color-scale .color-palette {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: var(--gap);
+}
+.color-scale li {
+  display: block;
+  text-align: center;
+}
+.color-scale .color-chip {
+  display: block;
+  width: 100%;
+  height: var(--dimensions-spacing-64);
+  margin-bottom: var(--dimensions-spacing-12);
+  border-radius: 0;
+}
+.color-scale li:first-child .color-chip { border-radius: var(--dimensions-radius-m) 0 0 var(--dimensions-radius-m); }
+.color-scale li:last-child .color-chip { border-radius: 0 var(--dimensions-radius-m) var(--dimensions-radius-m) 0; }
+
+@container foundation (width < 51rem) {
+  .brand-palette .color-palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .status-palette { grid-template-columns: 1fr; }
+  .color-scale .color-palette {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+  .color-scale li {
+    display: grid;
+    grid-template-columns: 1fr 3rem 5rem;
+    text-align: end;
+  }
+  .color-scale .color-chip {
+    grid-row: auto;
+    margin: 0;
+    height: var(--dimensions-spacing-40);
+    aspect-ratio: auto;
+  }
+  .color-scale li:first-child .color-chip { border-radius: var(--dimensions-radius-m) var(--dimensions-radius-m) 0 0; }
+  .color-scale li:last-child .color-chip { border-radius: 0 0 var(--dimensions-radius-m) var(--dimensions-radius-m); }
+}
+@container foundation (width < 42rem) {
+  .interface-palette .color-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container foundation (width < 32rem) {
+  .palette-landscape { aspect-ratio: 2.6; }
+  .palette-landscape img { width: 27%; }
+  .palette-landscape::before { width: 19%; left: 62%; }
+  .brand-palette .color-palette, .interface-palette .color-palette, .status-palette .color-palette {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .color-palette:not(.color-scale ul) li {
+    grid-template-columns: auto 1fr auto;
+    column-gap: var(--dimensions-spacing-8);
+  }
+  .color-palette:not(.color-scale ul) code { grid-area: 1 / 3 / 3; }
+  .color-chip { grid-row: 1 / 3; }
+}
+@container foundation (width < 17rem) {
+  .color-palette:not(.color-scale ul) li { grid-template-columns: auto 1fr; }
+  .color-palette:not(.color-scale ul) code { grid-area: auto; }
+  .color-chip { grid-row: 1 / 4; width: var(--dimensions-spacing-32); }
+  .color-scale li { grid-template-columns: 1fr 2rem 4.5rem; }
+}
+@container foundation (width < 12rem) {
+  .color-palette:not(.color-scale ul) li {
+    grid-template-columns: 1fr;
+  }
+  .color-chip {
+    grid-row: auto;
+    width: 100%;
+    height: var(--dimensions-spacing-24);
+    aspect-ratio: auto;
+    border-radius: var(--dimensions-radius-m);
+  }
+  .color-scale li { grid-template-columns: 1fr 4.5rem; }
+  .color-scale .color-chip { grid-row: 1 / 3; height: 100%; }
+}
+@media (forced-colors: active) {
+  .palette-landscape, .color-chip { forced-color-adjust: none; }
+  .status-sample { border: var(--dimensions-border-default) solid CanvasText; }
+}

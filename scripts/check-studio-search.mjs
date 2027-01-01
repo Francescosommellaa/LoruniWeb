@@ -27,10 +27,11 @@ const sections = {
   brace: [['scorrimento', 'Scorrimento verticale']],
   'icon-circle': [sizes, ['colori', 'Colori'], ['evidenza', 'Fondo pieno'],
     ['stato', 'Cambio di stato'], ['giudizio', 'Giudizio in Feedback']],
-  cursor: [['scena', 'Scia di fumo'], ['gesti', 'Gesti del cursore']],
+  cursor: [['scena', 'Scia di fumo'], ['gesti', 'Gesti del cursore'], ['video', 'Riproduci e metti in pausa']],
 }
 
 function checkSections(results) {
+  assert.equal(new Set(results.map(([hash]) => hash)).size, results.length, 'Destinazioni univoche')
   let total = 0
   for (const [slug, examples] of Object.entries(sections)) {
     const page = '#componenti/' + slug
@@ -39,7 +40,7 @@ function checkSections(results) {
     assert.deepEqual(results.filter(([hash]) => hash.startsWith(page + '/')), expected, page)
     total += expected.length
   }
-  assert.equal(total, 82)
+  assert.equal(total, 83)
 }
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -83,10 +84,14 @@ try {
       }
       assert.notEqual(rest, ink)
       await integrated()
-      assert.equal(await links.count(), 393)
+      assert.equal(await links.count(), 394)
       assert.equal(await panel.locator('a[href="#componenti/split-button/disabled"]').innerText(), 'Disabilitato')
       const results = await links.evaluateAll(nodes => nodes.map(a => [a.hash, a.innerText]))
       checkSections(results)
+      const video = '#componenti/cursor/video'
+      const gestures = results.find(([hash]) => hash === '#componenti/cursor/gesti')
+      assert.throws(() => checkSections(results.filter(([hash]) => hash !== video)), assert.AssertionError)
+      assert.throws(() => checkSections(results.map(row => row[0] === video ? gestures : row)), assert.AssertionError)
       assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/banner/chiusura')),
         assert.AssertionError)
       assert.throws(() => checkSections(results.filter(([hash]) => hash !== '#componenti/icon-circle/giudizio')),

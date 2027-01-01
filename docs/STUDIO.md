@@ -10,7 +10,7 @@ Mantieni lo stesso percorso di lettura tra componenti simili. Parti dalle dimens
 
 30 dicembre 2026 · #296. Nelle altre 34 schede applica lo stesso ordine anche in Cerca. In Button mostra Larghezza completa prima degli stati. In Progress Bar le dimensioni sono Larghezze e Spessori. In Misura confronta prima le misure dell’anello e raggruppa le varianti dello spicchio prima dell’attesa. Mantieni i gesti che spiegano un blocco parziale. In Switch restano disponibili le opzioni ai lati di quella bloccata. In Modal lascia sempre attivo Annulla mentre la scelta abilita Aggiungi.
 
-Dopo la build esegui `node scripts/check-catalog-guides.mjs <percorso-playwright>`. La prova verifica struttura, ordine di lettura, ancore e corrispondenza tra ogni scheda e la ricerca. Per le 15 schede migrate in #293 verifica anche focus, pannelli, copia consentita e negata, larghezza e compilazione degli esempi in `src/`. Con `node scripts/check-studio-search.mjs <percorso-playwright>` controlla le 393 destinazioni e, per le 15 schede migrate e Icon Circle, anche ordine, titolo e percorso dei 66 esempi e delle 16 sezioni Buone pratiche.
+Dopo la build esegui `node scripts/check-catalog-guides.mjs <percorso-playwright>`. La prova verifica struttura, ordine di lettura, ancore e corrispondenza tra ogni scheda e la ricerca. Per le 15 schede migrate in #293 verifica anche focus, pannelli, copia consentita e negata, larghezza e compilazione degli esempi in `src/`. Con `node scripts/check-studio-search.mjs <percorso-playwright>` controlla le 394 destinazioni e, per le 15 schede migrate e Icon Circle, anche ordine, titolo e percorso dei 67 esempi e delle 16 sezioni Buone pratiche. Per Cursor includi «Riproduci e metti in pausa» tra «Gesti del cursore» e «Buone pratiche». La prova rifiuta sia la voce mancante sia una destinazione duplicata al suo posto.
 
 1. Registra la scheda una volta in `componentGroups` di [Studio](../studio/Studio.tsx). Il catalogo fornisce nome, percorso e ordine. Scrivi una frase che spieghi quando usare il componente. Usa «Componenti» nella barra per tornare all’indice. Evita frecce di ritorno duplicate e rimandi ai Fondamenti nel corpo della scheda.
 2. Dopo il divisore, prepara almeno un esempio con identificatore stabile, titolo, eventuale frase di aiuto, demo interattiva e modulo TSX copiabile. Usa il componente ufficiale con i suoi token e gli stessi parametri nella demo e nel codice. Lascia i contatori di collaudo nello Studio.
@@ -37,6 +37,17 @@ La scheda fornisce solo dati e demo. Non ricreare titoli di pagina, spaziature, 
 Seleziona il codice e chiudi il pannello con Spazio. Il velo di Nebbia deve sparire senza modificare la selezione nativa. Solo lo Studio indica a Nebbia i pannelli «Mostra codice» di cui osservare l’attributo `inert` durante una selezione. Verifica con `node scripts/check-code-selection.mjs <percorso-playwright>`.
 
 Verifica dopo la build con `node scripts/check-component-documentation.mjs <percorso-playwright>` per Button e `node scripts/check-component-pages.mjs <percorso-playwright>` per il catalogo. Per ogni migrazione verifica anche le demo, le ancore, l’apertura con Invio e Spazio, la copia esatta e negata, la compilazione degli esempi e i due temi a 1440, 390 e 320 px.
+
+## Modello dei Fondamenti in prova su Colori
+
+1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx) è la prima applicazione del modello. Le altre otto guide conservano la presentazione attuale. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche. L’indice dei Fondamenti e il collegamento al tema successivo restano nel lettore dello Studio.
+
+1. Registra la guida in `topics` di [Studio](../studio/Studio.tsx) con `id`, `title` e `guide`. [FoundationDocumentation](../studio/FoundationDocumentation.tsx) riceve una descrizione breve, una o più sezioni e le buone pratiche. Il nome e l’ordine provengono dal catalogo.
+2. Apri con un esempio che mostri il principio in uso. Per Colori il tramonto usa i cinque ruoli del marchio. Per Tipografia potrebbe essere un titolo accanto al testo, per Spaziature un gruppo di elementi. Adatta il campione alla domanda della guida e conserva la cornice comune.
+3. Passa dall’esempio ai riferimenti. Ogni sezione ha un identificatore stabile, un titolo, un’eventuale frase d’uso e un campione. Lascia visibili i valori che servono al confronto. Se esistono dichiarazioni pertinenti, passa `css` per ottenere il pannello nativo «Variabili CSS» con copia. Leggi valori e riferimenti dal [foglio condiviso](../studio/token-values.ts). Il tema cambia la pagina e conserva le tinte rappresentate.
+4. Chiudi con indicazioni brevi per scegliere, combinare e verificare. Evita di ripetere l’elenco dei valori.
+
+In `#fondamenti/colori` confronta il marchio, i ruoli dell’interfaccia, le quattro coppie di testo e fondo e le scale Neutral, Earth e Vermilion. Dopo la build esegui `node scripts/check-foundation-colors.mjs <percorso-playwright>` e `node scripts/check-code-css.mjs <percorso-playwright>`. Controlla nei due temi le 58 variabili, i sei pannelli indipendenti, copia consentita e negata, tastiera, tocco e navigazione verso Tipografia. A 320 px con testo al 200% verifica anche che le fasce restino allineate e i codici esadecimali su una riga.
 
 ## Testata e ingrandimento del testo
 

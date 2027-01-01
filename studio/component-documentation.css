@@ -1,17 +1,19 @@
-.components.component-documentation {
+.guide-layout {
   --section-space: var(--dimensions-spacing-32);
+}
+.components.component-documentation {
   margin-block: var(--dimensions-spacing-16) var(--section-space);
 }
-.component-documentation > .loruni-separatore { border-color: var(--line); }
-.component-documentation .lead { max-width: none; margin-bottom: var(--section-space); }
-.component-documentation > section {
+.guide-layout > .loruni-separatore { border-color: var(--line); }
+.guide-layout .lead { max-width: none; margin-bottom: var(--section-space); }
+.guide-layout > section {
   padding-block: var(--section-space);
 }
-.component-documentation h2[id] {
+.guide-layout h2[id] {
   margin: 0;
   scroll-margin-block-start: var(--dimensions-spacing-96);
 }
-.component-documentation h2:focus-visible { outline-offset: var(--dimensions-spacing-4); }
+.guide-layout h2:focus-visible { outline-offset: var(--dimensions-spacing-4); }
 .documentation-practices h3 {
   margin: var(--dimensions-spacing-32) 0 0;
   font: var(--font-ui-heading-m);
@@ -34,8 +36,8 @@
   color: var(--ink);
 }
 @media (max-width: 40rem) {
-  .components.component-documentation { --section-space: var(--dimensions-spacing-24); }
-  .component-documentation h2[id] {
+  .guide-layout { --section-space: var(--dimensions-spacing-24); }
+  .guide-layout h2[id] {
     scroll-margin-block-start: calc(var(--dimensions-spacing-96) + var(--dimensions-spacing-24));
   }
   .documentation-practices dl > div {
