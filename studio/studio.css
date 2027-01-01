@@ -426,36 +426,6 @@ article section + p { margin-top: var(--dimensions-spacing-16); }
 .scale i { display: block; background: var(--ink); height: var(--dimensions-spacing-16); }
 .scale.radius i { height: var(--dimensions-spacing-64); }
 .icon i { height: auto; aspect-ratio: 1; }
-.material-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--gap);
-}
-.material-grid figure { margin: 0; }
-.material-stage {
-  display: grid;
-  place-items: center;
-  height: 11rem;
-  border-radius: var(--edge);
-  background: var(--veil);
-  margin-bottom: var(--dimensions-spacing-16);
-}
-.material-stage span {
-  display: grid;
-  place-items: center;
-  width: 72%;
-  height: var(--dimensions-spacing-80);
-  padding-inline: var(--dimensions-spacing-4);
-  font: var(--font-ui-label-m);
-  text-align: center;
-  text-wrap: balance;
-}
-.material-grid code { color: var(--ink); font: var(--font-ui-label-m); }
-.material-grid p { margin-top: var(--dimensions-spacing-8); font: var(--font-ui-body-s); }
-@media (max-width: 70rem) {
-  .material-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .material-stage span { max-width: 10rem; }
-}
 .marks > div { display: grid; place-items: center; min-height: 15rem; background: var(--veil); border-radius: var(--edge); }
 .marks img { width: min(78%, 16rem); }
 .marks:is(.vertical, .badge, .icon, .outline) img { width: min(50%, 7rem); }
