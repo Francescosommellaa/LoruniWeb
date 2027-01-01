@@ -457,7 +457,7 @@ summary {
   border-radius: var(--radius-touch);
   width: fit-content;
 }
-.specimen, .scale > div {
+.scale > div {
   padding-block: var(--dimensions-spacing-16);
   display: flex;
   align-items: center;
@@ -465,7 +465,6 @@ summary {
   justify-content: space-between;
   gap: var(--dimensions-spacing-12);
 }
-.specimen > div { width: min(100%, 13rem); }
 .gradient { height: clamp(10rem, 24vw, 18rem); border-radius: var(--edge); margin-bottom: var(--dimensions-spacing-12); }
 .scale > div { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 5rem; }
 .scale span { text-align: right; font: var(--font-ui-label-m); font-variant-numeric: tabular-nums; }

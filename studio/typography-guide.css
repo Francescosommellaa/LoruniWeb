@@ -1,0 +1,70 @@
+.type-menu-sample {
+  --nebbia-surface: dark;
+  display: grid;
+  justify-items: center;
+  gap: var(--dimensions-spacing-12);
+  padding: var(--dimensions-spacing-48) var(--gap);
+  text-align: center;
+  text-wrap: balance;
+  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
+  background: var(--colori-semantici-brand-dominant);
+  color: var(--colori-semantici-brand-light);
+}
+.type-menu-sample em { color: var(--colori-base-vermilion-400); }
+
+.type-roles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--dimensions-spacing-16);
+  margin: 0;
+  padding: var(--gap);
+}
+.type-roles dt { font: var(--font-ui-label-m); }
+.type-roles dd { margin: 0; font: var(--font-ui-body-s); color: var(--secondary); }
+@container foundation (width >= 50rem) {
+  .type-roles dd span::before { content: '· '; }
+}
+
+.type-specimens {
+  display: grid;
+  gap: var(--dimensions-spacing-32);
+  list-style: none;
+  padding: var(--gap);
+  margin: 0;
+}
+.specimen {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 12rem 11rem;
+  gap: var(--dimensions-spacing-16);
+}
+.specimen small { text-align: end; text-wrap: balance; }
+.specimen code { text-wrap: balance; }
+
+@container foundation (width < 50rem) {
+  .type-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type-roles dd span { display: block; }
+}
+@container foundation (width < 46rem) {
+  .specimen {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    row-gap: 0;
+  }
+  .specimen > span { grid-row: span 2; }
+  .specimen small { text-align: start; }
+}
+@container foundation (width < 34rem) {
+  .specimen { grid-template-columns: minmax(0, 1fr); }
+  .specimen > span { grid-row: auto; margin-bottom: var(--dimensions-spacing-8); }
+}
+@container foundation (width < 23rem) {
+  .type-menu-sample { padding-block: var(--dimensions-spacing-32); }
+}
+@container foundation (width < 18rem) {
+  .type-roles { grid-template-columns: minmax(0, 1fr); }
+}
+/* Allow the largest unscaled word to fill the frame with text at 200%. */
+@container foundation (width < 10rem) {
+  .type-specimens { padding-inline: 0; text-align: center; }
+  .specimen small { text-align: center; }
+}

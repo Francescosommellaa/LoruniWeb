@@ -9,9 +9,10 @@ import { Brand } from '../src/components/Brand'
 import { Vapor } from '../src/components/Vapor'
 import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
-import { Typography, Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
+import { Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
 import { FoundationDocumentation } from './FoundationDocumentation'
 import { colorsGuide } from './ColorsGuide'
+import { typographyGuide } from './TypographyGuide'
 import { markVariants } from './marks'
 import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
@@ -74,7 +75,7 @@ import { cursorGuide } from './CursorPage'
 
 const topics = [
   { id: 'colori', title: 'Colori', guide: colorsGuide },
-  { id: 'tipografia', title: 'Tipografia', intro: 'Due famiglie, una per la voce del marchio e una per l’interfaccia. Ogni campione indica corpo, interlinea e peso.', content: Typography },
+  { id: 'tipografia', title: 'Tipografia', guide: typographyGuide },
   { id: 'gradienti', title: 'Gradienti', intro: 'Due sfumature lineari e una radiale. Usa le zone più scure per il testo chiaro e lascia libera la parte luminosa.', content: Gradients },
   { id: 'spaziature', title: 'Spaziature', intro: 'Avvicina gli elementi che appartengono allo stesso gruppo. Aumenta lo spazio tra gruppi e sezioni. Le misure in pixel sono riferite a una base di 16 px.', content: () => <Scale kind="spacing" /> },
   { id: 'raggi', title: 'Raggi e bordi', intro: 'Per le superfici annidate mantieni, quando possibile, lo stesso centro di curvatura.', content: Radii },
