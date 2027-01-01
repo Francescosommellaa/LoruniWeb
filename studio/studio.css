@@ -49,7 +49,7 @@ main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-
 .skip { position: absolute; z-index: 3; top: var(--dimensions-spacing-8); background: var(--paper); padding: var(--dimensions-spacing-12); }
 .skip:not(:focus) { transform: translateY(-150%); }
 
-.identity, nav:where(.section-nav) a, .gallery a > span, .hero-link {
+.identity, nav:where(.section-nav) a, .gallery a > span, .hero-link, .next {
   display: flex;
   align-items: center;
 }
@@ -374,6 +374,7 @@ article h2 + p { margin-bottom: var(--dimensions-spacing-16); }
   margin: 0 0 var(--dimensions-spacing-8);
   text-wrap: balance;
 }
+.next { justify-content: space-between; font: var(--font-ui-heading-s); }
 /* Use NavigationLink's compact label when a single column or a pair is narrow. */
 @container studio (width < 22rem) or (40rem < width < 47rem) {
   .index-group .index-entry { font: var(--font-ui-label-m); }

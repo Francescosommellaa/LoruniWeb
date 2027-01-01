@@ -13,6 +13,14 @@
 }
 .motion-choices button[aria-pressed=true] { border-color: var(--ink); }
 .motion-family .example-frame, .motion-live { min-width: 0; }
+/* Keep the reference on its own line when the instruction wraps on mobile. */
+@container studio (width < 44rem) {
+  .motion-family .example-heading + p > .loruni-link[data-inline] {
+    display: block;
+    width: fit-content;
+    margin-block-start: var(--dimensions-spacing-4);
+  }
+}
 /* Keep the real hit areas when large text leaves less than a row of space. */
 @container studio (width < 18rem) {
   .motion-live :is(.action-bar:has(.action-step), .preview-directions) {

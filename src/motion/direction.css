@@ -8,9 +8,9 @@
     translate: calc(var(--glyph-direction, 1) * var(--icon-shift, 0px)) 0;
     transition: translate var(--icon-motion);
   }
-  .hero-link svg { transition: transform var(--icon-motion); }
+  :is(.next, .hero-link) svg { transition: transform var(--icon-motion); }
   @media (hover: hover) {
-    .hero-link:where([href]):is(:hover, :focus-visible):not(:active) svg {
+    :is(.next, .hero-link):where([href]):is(:hover, :focus-visible):not(:active) svg {
       transform: translateX(var(--motion-distance));
     }
   }
