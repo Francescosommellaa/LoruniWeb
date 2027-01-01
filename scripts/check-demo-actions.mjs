@@ -10,12 +10,29 @@ const server = process.argv[3] ? null : await preview({
 const base = process.argv[3] || 'http://127.0.0.1:4491/'
 const browser = await chromium.launch({ channel: 'chrome' })
 
+function checkDestinations(route, entries) {
+  if (route === '#componenti/cursor') {
+    assert.deepEqual(entries, [
+      ['card', '#componenti/video', '_blank', null],
+      ['link', '#ricetta', null, null],
+      ['email', 'mailto:bar@example.invalid', null, null],
+      ['phone', 'tel:+12025550123', null, null],
+      ['download', '/favicon.ico', null, 'loruni.ico'],
+    ])
+    return
+  }
+  for (const [, href] of entries) {
+    assert.match(href, /^(#(?!componenti|fondamenti|panoramica).+|https:\/\/example\.invalid\/.+)$/)
+  }
+}
+
 try {
   for (const [width, height] of [[1440, 960], [390, 844], [320, 740]]) {
     const touch = width < 700
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
+    page.on('download', () => errors.push('Download'))
     page.context().on('page', () => errors.push('Nuova scheda'))
     await page.context().route('**/*', route => {
       const url = new URL(route.request().url())
@@ -75,6 +92,7 @@ try {
         assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.hash)), ['#cocktail', '#analcolici'])
       }
       if (await links.count()) covered.push(route)
+      const destinations = []
       for (const link of await links.all()) {
         await simulate(link, a => touch ? a.tap() : a.click())
         await simulate(link, a => a.press('Enter'))
@@ -83,7 +101,20 @@ try {
           await simulate(link, a => a.click({ modifiers: ['Shift'] }))
           await simulate(link, a => a.click({ button: 'middle' }))
         }
-        assert.match(await link.getAttribute('href'), /^(#(?!componenti|fondamenti|panoramica).+|https:\/\/example\.invalid\/.+)$/)
+        destinations.push(await link.evaluate(a => [
+          a.closest('[data-preview]')?.dataset.preview, a.getAttribute('href'), a.getAttribute('target'), a.getAttribute('download'),
+        ]))
+      }
+      checkDestinations(route, destinations)
+      if (route === '#componenti/cursor') {
+        assert.throws(() => checkDestinations(route, destinations.slice(0, -1)), assert.AssertionError)
+        for (const [index, entry] of destinations.entries()) {
+          const wrong = destinations.with(index, [entry[0], '#altra-destinazione', entry[2], entry[3]])
+          assert.throws(() => checkDestinations(route, wrong), assert.AssertionError)
+          if (entry[0] !== 'link') {
+            assert.throws(() => checkDestinations('#componenti/link', [entry]), assert.AssertionError)
+          }
+        }
       }
       assert.equal(page.url(), base + route)
       assert.deepEqual(errors, [])
