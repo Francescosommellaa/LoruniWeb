@@ -40,7 +40,7 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 
 ## Modello dei Fondamenti
 
-1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx), [Tipografia](../studio/TypographyGuide.tsx) e [Gradienti](../studio/GradientsGuide.tsx) usano lo stesso modello. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche.
+1 gennaio 2027 · [Colori](../studio/ColorsGuide.tsx), [Tipografia](../studio/TypographyGuide.tsx), [Gradienti](../studio/GradientsGuide.tsx) e [Spaziature](../studio/SpacingGuide.tsx) usano lo stesso modello. [GuideLayout](../studio/GuideLayout.tsx) condivide con Button titolo, introduzione, separatori, spaziatura e Buone pratiche.
 
 1 gennaio 2027 · #350. In fondo a ogni guida usa [PageDirections](../studio/navigation-link/PageDirections.tsx) dei Componenti. Precedente e Successivo seguono l’ordine dell’indice dei Fondamenti, con NavigationLink Ghost e le stesse frecce. Colori offre solo Successivo e Marchio solo Precedente. Verifica le nove guide con `node scripts/check-foundation-directions.mjs <percorso-playwright>` e il passaggio da Materiali a Dimensioni con `scripts/check-materials.mjs`.
 
@@ -48,6 +48,8 @@ Verifica dopo la build con `node scripts/check-component-documentation.mjs <perc
 2. Apri con un esempio che mostri il principio in uso. Per Colori il tramonto usa i cinque ruoli del marchio. Per Tipografia la voce di una carta mostra insieme etichetta, titolo, enfasi e testo. Adatta il campione alla domanda della guida e conserva la cornice comune.
 3. Passa dall’esempio ai riferimenti. Ogni sezione ha un identificatore stabile, un titolo, un’eventuale frase d’uso e un campione. Lascia visibili i valori che servono al confronto. Se esistono dichiarazioni pertinenti, passa `css` per ottenere «Variabili CSS» con copia. Leggi valori e riferimenti dal [foglio condiviso](../studio/token-values.ts). Il tema cambia la pagina e conserva le tinte rappresentate.
 4. Chiudi con indicazioni brevi per scegliere, combinare e verificare. Evita di ripetere l’elenco dei valori.
+
+1 gennaio 2027 · #353. In [Spaziature](../studio/SpacingGuide.tsx) la carta riprende il campione di Tipografia. A 16 px di base, 8 px separano il nome dagli ingredienti e 32 px separano le voci. Usa `Scale` per confrontare tutte le 14 distanze, compreso lo zero. I pannelli mostrano prima le due variabili dell’esempio e poi la scala completa. Dopo la build esegui `node scripts/check-foundation-spacing.mjs <percorso-playwright>`. Verifica nei due temi le distanze effettive al 100% e al 200%, i pannelli indipendenti, la copia consentita e negata e il passaggio a Raggi e bordi.
 
 1 gennaio 2027 · #342. Applica la [regola di riuso](../DESIGN.md#stili-condivisi). Per «Variabili CSS» usa lo stesso `Collapse` Small a sezione singola di «Mostra codice» in [ComponentExample](../studio/ComponentExample.tsx), nella stessa cornice. Cambiano solo etichetta, linguaggio e contenuto. Lascia al componente [movimento e microinterazioni](MOTION.md#collapse), senza stili locali per il comando o la freccia.
 
