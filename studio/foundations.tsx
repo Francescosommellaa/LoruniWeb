@@ -158,15 +158,15 @@ export function Motion({ catalog }: { catalog: ComponentPage[] }) {
       <MotionCatalog catalog={catalog} />
       <h2>Cambio di tema</h2>
       <p>Accanto a Studio scegli Sistema, Chiaro o Scuro. Il cerchio scatta tra le icone con lo stesso rimbalzo dello Switch. Quando cambia il fondo, un velo di fumo sfuma nel nuovo colore e lascia il testo a fuoco. Puoi invertire il gesto in qualsiasi momento.</p>
+      <h2>Gesti del cursore</h2>
+      <p>Il simbolo indica l’azione disponibile sotto il mouse. Quando passi da un comando all’altro, il segno cambia in 168 ms. Se torni indietro a metà, il passaggio si accorcia. Mentre regoli uno slider, il punto resta al centro della presa. Trascinando sulle immagini grandi o sui video lasci una scia di fumo. Il fumo si schiarisce nelle ombre e si scurisce sulle zone luminose. Con movimento ridotto o colori forzati restano i comandi e il puntatore di sistema.</p>
       <h2>Scia</h2>
       <p>Passa sui link o raggiungili con Tab. Il testo resta fermo. La linea segue il colore del testo e si disegna da sinistra a destra. Una lieve sfumatura segue la punta e svanisce. Prova a invertire il gesto a metà. Con il movimento ridotto la linea appare subito.</p>
+      <p>Attiva un link per vedere il colore di visita. La prova si azzera quando lasci questa pagina.</p>
       <div className="scia-study" {...demoActions}>
         <Link href="https://example.invalid/carta" rel="noreferrer" icon={ArrowRight}>Carta serale</Link>
         <Link data-surface={surface} href="https://example.invalid/ricette" rel="noreferrer" icon={ArrowRight}>Ricette estive</Link>
       </div>
-      <p>Attiva un link per vedere il colore di visita. La prova si azzera quando lasci questa pagina.</p>
-      <h2>Gesti del cursore</h2>
-      <p>Il simbolo indica l’azione disponibile sotto il mouse. Quando passi da un comando all’altro, il segno cambia in 168 ms. Se torni indietro a metà, il passaggio si accorcia. Mentre regoli uno slider, il punto resta al centro della presa. Trascinando sulle immagini grandi o sui video lasci una scia di fumo. Il fumo si schiarisce nelle ombre e si scurisce sulle zone luminose. Con movimento ridotto o colori forzati restano i comandi e il puntatore di sistema.</p>
       <h2>Impulso Soft</h2>
       <div className="impulso-study">
         <div>
