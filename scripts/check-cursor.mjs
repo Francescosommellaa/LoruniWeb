@@ -36,7 +36,7 @@ async function checkCursor(target, state, fallback) {
   assert.ok(first.endsWith(') 12 12, ' + fallback) && first.includes('/cursor-' + state + '-'), first)
   assert.equal(first.split('url(').length - 1, first.split(') 12 12,').length - 1, first)
   assert.ok(elapsed <= 200, elapsed)
-  const match = /^url\("([^"]+\/cursor-(rest|hover|press)-[\w-]+\.svg)"\) 12 12, (auto|pointer)$/.exec(css)
+  const match = /^url\("([^"]+\/cursor-(rest|hover|press|next)-[\w-]+\.svg)"\) 12 12, (auto|pointer)$/.exec(css)
   assert.equal(match?.[2], state, css)
   assert.equal(match[3], fallback)
   const { size, center, ring } = await target.evaluate(async (_, src) => {
@@ -81,7 +81,8 @@ try {
     assert.ok(await page.locator('[data-preview="drag"] input[type=range]').isVisible())
     assert.equal(await page.getByRole('button', { name: 'Originale' }).count(), 0)
     assert.deepEqual(await page.locator('[data-preview]').evaluateAll(nodes => nodes.map(n => n.dataset.preview)),
-      ['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled', 'loading', 'expand', 'previous'])
+      ['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled', 'loading', 'expand', 'previous',
+        'email', 'phone', 'download'])
     for (const name of ['Tramonto', 'Eclissi', 'Chiaro', 'Scuro']) {
       assert.ok(await stage.getByText(name, { exact: true }).isVisible(), name)
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -168,7 +169,7 @@ try {
       await move()
       const ring = await checkCursor(stage, 'rest', 'auto')
       await next.hover()
-      assert.ok(await checkCursor(next, 'hover', 'pointer') < ring)
+      assert.ok(await checkCursor(next, 'next', 'pointer') < ring)
       await page.mouse.down()
       assert.ok(await checkCursor(next, 'press', 'pointer') > ring)
       await page.mouse.move(0, 0)
@@ -190,6 +191,9 @@ try {
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       await move()
       await checkCursor(stage, 'rest', 'auto')
+      const toggle = page.locator('[data-preview=hover] button')
+      await toggle.hover()
+      assert.ok(await checkCursor(toggle, 'hover', 'pointer') < ring)
       await page.goBack()
       await entry.waitFor()
       assert.equal(await stage.count(), 0)

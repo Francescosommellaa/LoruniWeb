@@ -90,7 +90,11 @@ async function inspect() {
       count('.button-loading-text button[aria-busy=true][aria-disabled=true]', 3)
     }
     if (location.hash === '#componenti/cursor') {
-      count('.preview-scene a[data-card][href="#aurora"]:not([target]) .lucide-arrow-right', 1)
+      count('.preview-scene a[data-card][href="#componenti/video"][target="_blank"][rel~="noopener"] .lucide-arrow-up-right', 1)
+      count('.preview-scene a[href="#ricetta"]:not([target])', 1)
+      count('.preview-scene a[href^="mailto:"]', 1)
+      count('.preview-scene a[href^="tel:"]', 1)
+      count('.preview-scene a[download]', 1)
       count('.preview-scene a.navigation-link .scia[data-underlined]', 1)
       count('.preview-scene a.navigation-link[data-card] .scia:not([data-underlined])', 1)
     }

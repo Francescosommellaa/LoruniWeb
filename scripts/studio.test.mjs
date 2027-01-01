@@ -12,11 +12,11 @@ const film = { mp4: readFileSync('studio/vermilion.mp4'), webp: readFileSync('st
 
 function checkCursors(root) {
   const cursors = new Set(['rest', 'hover', 'press', 'text', 'image', 'card', 'link', 'drag', 'disabled', 'loading',
-    'expand', 'collapse', 'previous', 'next', 'draw', 'play', 'pause'])
+    'expand', 'collapse', 'previous', 'next', 'draw', 'play', 'pause', 'email', 'phone', 'download'])
   for (const file of files(root)) {
     const path = file.replaceAll('\\', '/').slice(root.length + 1)
-    if (!/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading|expand|collapse|previous|next|draw|play|pause)-/.test(path) && !/^assets\/cursor-.*\.svg$/.test(path)) continue
-    const cursor = /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading|expand|collapse|previous|next|draw|play|pause)-[\w-]+\.svg$/.exec(path)
+    if (!/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading|expand|collapse|previous|next|draw|play|pause|email|phone|download)-/.test(path) && !/^assets\/cursor-.*\.svg$/.test(path)) continue
+    const cursor = /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading|expand|collapse|previous|next|draw|play|pause|email|phone|download)-[\w-]+\.svg$/.exec(path)
     assert.ok(cursor, path)
     assert.ok(cursors.delete(cursor[1]), 'Stato Cursor duplicato')
     assert.ok(readFileSync(file).equals(readFileSync('src/components/cursor/cursor-' + cursor[1] + '.svg')), path)
@@ -45,7 +45,7 @@ test('lo Studio mantiene un ingresso distinto e distribuisce solo asset condivis
     const path = file.replaceAll('\\', '/').slice('dist-studio/'.length)
     assert.doesNotMatch(path, /message-circle-circle-color/, 'Feedback usa il fumetto nel colore del testo')
     if (/^assets\/cursor-.*\.svg$/.test(path)) {
-      assert.match(path, /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading|expand|collapse|previous|next|draw|play|pause)-[\w-]+\.svg$/)
+      assert.match(path, /^assets\/cursor-(rest|hover|press|text|image|card|link|drag|disabled|loading|expand|collapse|previous|next|draw|play|pause|email|phone|download)-[\w-]+\.svg$/)
       continue
     }
     if (/^assets\/bookmark-outline-color-[\w-]+\.svg$/.test(path)) {

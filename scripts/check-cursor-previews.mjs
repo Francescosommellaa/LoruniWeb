@@ -27,7 +27,7 @@ try {
     rest: '.preview-scene', hover: 'button', press: 'button', text: 'input', image: '[role="img"]',
     card: 'a[data-card]', link: 'a', drag: 'input[type=range]', disabled: 'button:disabled',
   }
-  assert.equal(await tiles.count(), 12)
+  assert.equal(await tiles.count(), 15)
   assert.equal(await page.locator('.preview-point, .preview-symbol, [data-playing]').count(), 0)
   const target = kind => page.locator('[data-preview="' + kind + '"]').locator(targets[kind])
   for (const [i, kind] of Object.keys(targets).entries()) {
@@ -80,8 +80,9 @@ try {
   assert.doesNotMatch(await target('hover').evaluate(el => getComputedStyle(el).cursor), /url\(/)
   assert.equal(await target('text').inputValue(), 'Agrumi')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  for (const [kind, hash] of [['card', '#aurora'], ['link', '#ricetta']]) {
+  for (const [kind, hash] of [['card', '#componenti/video'], ['link', '#ricetta']]) {
     assert.equal(await target(kind).getAttribute('href'), hash)
+    assert.equal(await target(kind).getAttribute('target'), kind === 'card' ? '_blank' : null)
     await simulate(target(kind), a => a.click())
     assert.ok(await page.locator('[data-preview="' + kind + '"] [role=status]').innerText())
     assert.equal(await target('text').inputValue(), 'Agrumi')
@@ -125,6 +126,18 @@ try {
   await checkIcon(nextDrink, 'next')
   await nextDrink.click()
   assert.equal(await name.innerText(), original)
+  const downloads = []
+  page.on('download', item => downloads.push(item.suggestedFilename()))
+  for (const kind of ['email', 'phone', 'download']) {
+    const tile = page.locator('[data-preview=' + kind + ']')
+    const control = tile.getByRole('link')
+    await control.hover()
+    await checkIcon(control, kind)
+    assert.ok(await tile.locator('.gesture-key img').isVisible())
+    await simulate(control, link => link.press('Enter'))
+    assert.ok(await tile.getByRole('status').innerText())
+  }
+  assert.deepEqual(downloads, [])
   for (const width of [390, 320]) {
     const mobile = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: true })
     await mobile.goto(url)
@@ -141,7 +154,7 @@ try {
     await mobile.close()
   }
   assert.deepEqual(errors, [])
-  console.log('Cursor PASS, dodici esempi, azioni, tastiera, movimento ridotto e touch emulato')
+  console.log('Cursor PASS, quindici esempi, azioni, tastiera, movimento ridotto e touch emulato')
 } finally {
   await browser.close()
   await server?.close()
