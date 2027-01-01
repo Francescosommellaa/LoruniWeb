@@ -68,7 +68,7 @@ export const navigationGuide: ComponentGuide = {
     },
     {
       id: 'menu-orizzontale', title: 'Menu orizzontale',
-      description: 'Scegli una voce per spostare la linea.',
+      description: 'La linea chiara segue il puntatore. Scegli una voce per spostare la linea attiva.',
       ...example('horizontal', <Menu sections={sections} />,
         sectionNavCode + `
 export function Esempio() {

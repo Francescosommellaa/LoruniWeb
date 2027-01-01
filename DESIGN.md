@@ -319,6 +319,8 @@ Su richiesta del titolare, solo in Breadcrumbs usa esclusivamente neutri anche p
 
 ## NavigationLink
 
+1 gennaio 2027 · Nella testata dello Studio e nell’esempio Menu orizzontale usa lo stesso `SectionNav`. Al passaggio mantieni il colore del testo e fai scorrere una linea Vermilion 200 sotto la voce indicata. Ha lo stesso spessore e allineamento della linea Brand Accent, che resta sulla pagina corrente. Al ritorno sulla voce corrente o all’uscita lascia visibile solo la linea attiva. Il tocco seleziona direttamente. Mantieni distinti pressione e focus da tastiera.
+
 30 dicembre 2026 · Per le righe di indice (`index-entry`), compresi i risultati di Cerca, il titolare chiede di aumentare l’enfasi al passaggio. A riposo mescola in sRGB il 60% del testo pieno del tema con il 40% del neutro Disabled locale. Al passaggio, al focus visibile e in pressione usa Text Primary su chiaro o Text Inverse su scuro. Testo e icona cambiano insieme. Mantieni il contorno del focus e l’indicatore della pagina corrente. In Disabled resta solo il neutro attenuato di [Link](#disabled), senza risposta al gesto.
 
 29 dicembre 2026 · La scheda usa il template di Button e Link. Mostra le tre superfici senza icone anche in Disabilitato. Riusa la barra dello Studio con il suo indicatore e le direzioni di catalogo con frecce e diciture cliccabili. Le direzioni di esempio usano nomi fittizi. Ogni menu dimostrativo aggiorna il proprio indicatore senza cambiare pagina. Le direzioni finali appartengono invece alla scheda aperta. Conserva una sola voce corrente in ciascun menu anche quando la ricerca apre una sezione.

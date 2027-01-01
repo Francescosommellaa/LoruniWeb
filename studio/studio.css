@@ -121,8 +121,8 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
   inherits: false;
   initial-value: 1;
 }
-.indicator.moving { --section-slide: 0; }
-.indicator {
+.section-line.moving { --section-slide: 0; }
+.section-line {
   pointer-events: none;
   position: absolute;
   grid-column: var(--section-track) / span 1;
@@ -132,8 +132,16 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
   height: var(--dimensions-border-strong);
   background: var(--accent);
 }
+.section-hover {
+  background: var(--colori-base-vermilion-200);
+  opacity: 0;
+}
+@media (hover: hover) {
+  .section-hover[data-hover] { opacity: 1; }
+}
 @media (forced-colors: active) {
   .indicator { background: Highlight; }
+  .section-hover { background: CanvasText; }
 }
 .hero {
   position: relative;
@@ -566,7 +574,7 @@ summary {
 
 @media (hover: hover) {
   .switcher button:hover, summary:hover { background: var(--veil); }
-  nav:where(.section-nav) a:where([href]):hover, .gallery a:where([href]):hover { color: var(--action); }
+  .gallery a:where([href]):hover { color: var(--action); }
   :is(.reader, .navigation-preview) nav:where(:not(.vertical-menu)) a[aria-current]:hover,
   .vertical-menu:has(a[aria-current]:hover) .vertical-selection { background: var(--colori-base-neutral-800); }
   .hero-link:where([href]):hover { background: var(--colori-base-vermilion-100); }
@@ -576,11 +584,11 @@ summary {
 .switcher button:active, summary:active { background: var(--colori-semantici-ui-surface-subtle); }
 nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active { color: var(--colori-base-earth-600); }
 @media (prefers-reduced-motion: no-preference) {
-  .indicator.moving, .vertical-selection {
+  .section-line.moving, .section-hover, .vertical-selection {
     transition-duration: var(--selection-duration);
     transition-timing-function: var(--selection-easing);
   }
-  .indicator.moving {
+  .section-line.moving {
     transition-property: --section-slide;
     --travel: var(--section-slide);
     /* A new viewport or text size can lay out before the old slide is cancelled. */
@@ -592,6 +600,9 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
     transform: translate(calc(var(--travel) * var(--slide-x)), calc(var(--travel) * var(--slide-y)))
       scaleX(calc(1 + var(--travel) * var(--slide-scale)));
   }
+  .section-hover { transition-property: opacity; }
+  .section-hover.moving { transition-property: opacity, --section-slide; }
+  .section-hover[data-hover] { transition-duration: 180ms, var(--selection-duration); }
   .vertical-selection {
     transition-property: clip-path, background-color;
     transition-duration: var(--selection-duration), 180ms;
@@ -659,7 +670,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .indicator.moving, .vertical-selection, a svg, .hero-link { transition: none; }
+  .section-line.moving, .vertical-selection, a svg, .hero-link { transition: none; }
 }
 @keyframes sweep {
   from { transform: scaleX(1.32); }
@@ -791,7 +802,7 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
     gap: 0;
   }
   header .section-nav a { justify-content: center; }
-  header .indicator { grid-area: var(--section-track) / 1 / span 1 / span 1; }
+  header .section-line { grid-area: var(--section-track) / 1 / span 1 / span 1; }
 }
 @media (max-width: 40rem) {
   .index-group { grid-template-columns: minmax(0, 1fr); }

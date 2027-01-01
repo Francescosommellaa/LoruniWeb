@@ -256,6 +256,8 @@ Con movimento ridotto mostrare subito il risultato, anche se la preferenza cambi
 
 ### NavigationLink
 
+1 gennaio 2027 · Al passaggio nel menu orizzontale la linea chiara parte dalla voce corrente e segue il puntatore. Usa la stessa griglia e la stessa transizione della linea attiva. Durante un’inversione riparti dalla posizione visibile. All’uscita rientra verso la selezione. Con movimento ridotto applica subito lo stato finale, anche a metà corsa. Prova testata ed esempio con `node scripts/check-section-hover.mjs <percorso-playwright>`.
+
 29 dicembre 2026 · Nella testata dello Studio e nel Menu orizzontale di NavigationLink, la linea occupa la stessa colonna della voce corrente. Solo il cambio di voce anima la linea per 400 ms con `ease-in-out`. Se cambia la larghezza della finestra durante il gesto, elimina lo spostamento precedente già al primo layout. Con font tardivi segui i bordi aggiornati della voce. Prova anche l’inversione a metà percorso, la cronologia e il passaggio da 390 a 320 px con `node scripts/check-section-nav.mjs <percorso-playwright>` dopo la build.
 
 29 dicembre 2026 · Nella demo Menu verticale lo sfondo passa dalla voce corrente alla nuova con la stessa transizione della linea orizzontale (400 ms, ease-in-out). Le etichette restano ferme e cambiano contrasto solo sotto lo sfondo. Aggiorna subito aria-current. Una nuova scelta riparte dalla posizione visibile. Con movimento ridotto termina subito sulla voce scelta, senza replay.
