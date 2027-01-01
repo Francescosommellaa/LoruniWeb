@@ -424,36 +424,8 @@ article section + p { margin-top: var(--dimensions-spacing-16); }
 .scale > div { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 5rem; }
 .scale span { text-align: right; font: var(--font-ui-label-m); font-variant-numeric: tabular-nums; }
 .scale i { display: block; background: var(--ink); height: var(--dimensions-spacing-16); }
-.radius i { height: var(--dimensions-spacing-48); }
+.scale.radius i { height: var(--dimensions-spacing-64); }
 .icon i { height: auto; aspect-ratio: 1; }
-.geometry {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--veil);
-  border-radius: var(--dimensions-radius-2xl);
-  padding: var(--dimensions-spacing-32);
-  margin-bottom: var(--dimensions-spacing-16);
-  gap: var(--gap);
-}
-.geometry strong { font: var(--font-ui-heading-m); margin-bottom: var(--dimensions-spacing-8); }
-.outer {
-  flex: none;
-  background: var(--colori-base-neutral-500);
-  --frame-inset: var(--dimensions-spacing-8);
-  padding: var(--frame-inset);
-  border-radius: calc(var(--edge) + var(--frame-inset));
-}
-.outer div {
-  display: grid;
-  place-content: center;
-  width: 10rem;
-  height: 7rem;
-  font: var(--font-ui-label-l);
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: var(--edge);
-}
 .material-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -699,7 +671,6 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
 @media (max-width: 64rem) {
   :root { --gap: var(--dimensions-spacing-16); }
   .reader { grid-template-columns: 10rem minmax(0, 1fr); gap: var(--dimensions-spacing-32); }
-  .geometry { flex-direction: column; align-items: start; padding: var(--gap); }
   .hero h1 { font: var(--font-brand-display-l); }
   .hero p { font: var(--font-ui-body-m); }
   .hero img { width: 14%; }

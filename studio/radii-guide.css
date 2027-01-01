@@ -1,0 +1,36 @@
+.geometry {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gap);
+  padding: var(--gap);
+}
+.geometry strong { font: var(--font-ui-heading-m); margin-bottom: var(--dimensions-spacing-8); }
+.geometry .outer {
+  width: min(100%, 11rem);
+  background: var(--colori-base-neutral-500);
+  padding: var(--dimensions-spacing-8);
+  border-radius: var(--dimensions-radius-2xl);
+}
+.geometry .outer div {
+  display: grid;
+  place-content: center;
+  height: 7rem;
+  font: var(--font-ui-label-l);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--dimensions-radius-xl);
+}
+@container foundation (width < 32rem) {
+  .geometry { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .geometry .outer { justify-self: center; }
+}
+@media (forced-colors: active) {
+  .geometry .outer {
+    background: transparent;
+    padding: 0;
+    border: var(--dimensions-spacing-8) solid CanvasText;
+  }
+  .geometry .outer div { background: transparent; color: CanvasText; }
+  .scale.radius i, .scale.border i { background: CanvasText; }
+}
