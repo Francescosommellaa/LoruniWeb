@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { useImperativeHandle, useLayoutEffect, useRef, type ComponentProps, type CSSProperties } from 'react'
 import { preload } from 'react-dom'
-import { cursorAssets } from './cursor-assets'
+import { commonCursors, cursorAssets } from './cursor-assets'
 import { animateCursor } from './cursor-transition'
 import { usePointerEffects } from './pointer-surface'
 import './cursor.css'
@@ -17,12 +17,11 @@ export function Cursor({ enabled, buttonStates, ref, style, children, ...props }
   const available = usePointerEffects()
   const active = enabled && available
   useLayoutEffect(() => {
-    if (active) return animateCursor(host.current!, buttonStates)
-  }, [active, buttonStates])
+    if (active) return animateCursor(host.current!)
+  }, [active])
   if (active) {
-    for (const [name, href] of Object.entries(cursorAssets)) {
-      if (name !== 'loading' || buttonStates) preload(href, { as: 'image' })
-    }
+    for (const href of Object.values(commonCursors)) preload(href, { as: 'image' })
+    if (buttonStates) preload(cursorAssets.loading, { as: 'image' })
   }
   return <div {...props} ref={host} data-cursor={active || undefined}
     data-button-states={buttonStates || undefined} style={{ ...style, ...cursors }}>

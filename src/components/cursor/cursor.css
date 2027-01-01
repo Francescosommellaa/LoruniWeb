@@ -4,11 +4,14 @@
     --gesture: rest;
     cursor: var(--cursor-rest), auto;
   }
-  [data-cursor] :is([data-image], img, [role="img"]) {
+  /* Match the wave's clip on the canvas itself. A separate rounded mask
+     can stall the first paints of the native cursor on a cold hover. */
+  [data-cursor] .button-wave canvas { border-radius: inherit; }
+  [data-cursor] :is([data-image], img:not([aria-hidden="true"]), [role="img"], video) {
     --gesture: image;
     cursor: var(--cursor-image), auto;
   }
-  [data-cursor] :is(button:enabled, [role="button"], [role="option"], summary, select, input[type="checkbox"], .choice-switch label, label[for], :where(label:has(input[type="checkbox"]))) {
+  [data-cursor] :is(button:enabled, [role="button"], [role="option"], summary, select, input[type="checkbox"], input[type="radio"], .choice-switch label, label[for], :where(label:has(input[type="checkbox"]))) {
     --gesture: button;
     cursor: var(--cursor-hover), pointer;
   }
@@ -26,11 +29,39 @@
     --gesture: inherit;
     cursor: inherit;
   }
-  [data-cursor]:active, [data-cursor] [data-image]:active { --gesture: press; cursor: var(--cursor-press), auto; }
+  [data-cursor] button[aria-expanded="false"]:where(:enabled:not(:active, [aria-disabled="true"], [aria-haspopup], [role="combobox"])) {
+    --gesture: expand;
+    cursor: var(--cursor-expand), pointer;
+  }
+  [data-cursor] button[aria-expanded="true"]:where(:enabled:not(:active, [aria-disabled="true"], [aria-haspopup], [role="combobox"])) {
+    --gesture: collapse;
+    cursor: var(--cursor-collapse), pointer;
+  }
+  [data-cursor] button:is(.action-left, [data-cursor-action="previous"]):where(:enabled:not(:active, [aria-disabled="true"])) {
+    --gesture: previous;
+    cursor: var(--cursor-previous), pointer;
+  }
+  [data-cursor] button:is(.action-right, [data-cursor-action="next"]):where(:enabled:not(:active, [aria-disabled="true"])) {
+    --gesture: next;
+    cursor: var(--cursor-next), pointer;
+  }
+  [data-cursor] :is(video, button)[data-cursor-action="play"]:where(:not(:disabled, :active, [aria-disabled="true"])) {
+    --gesture: play;
+    cursor: var(--cursor-play), pointer;
+  }
+  [data-cursor] :is(video, button)[data-cursor-action="pause"]:where(:not(:disabled, :active, [aria-disabled="true"])) {
+    --gesture: pause;
+    cursor: var(--cursor-pause), pointer;
+  }
+  [data-cursor] video[data-cursor-action]:where(:active:not([data-drawing])),
   [data-cursor] [role="option"]:not([aria-disabled="true"]):active,
-  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input, .choice-switch label, textarea, select, [draggable="true"]):active:where(:not(:disabled, [aria-disabled="true"])) {
+  [data-cursor] :is(button:enabled, [role="button"], summary, a[href], input[type="checkbox"], input[type="radio"], .choice-switch label, select, [draggable="true"]):active:where(:not(:disabled, [aria-disabled="true"])) {
     --gesture: press;
     cursor: var(--cursor-press), pointer;
+  }
+  [data-cursor] :is(img, video, [data-image])[data-drawing] {
+    --gesture: draw;
+    cursor: var(--cursor-draw), crosshair;
   }
   [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label,
   [data-cursor] .loruni-field:has(:is(input, textarea, .select-trigger):disabled) > .field-label label,

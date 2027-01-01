@@ -251,6 +251,8 @@ export function Motion() {
         <Link data-surface={surface} href="https://example.invalid/ricette" rel="noreferrer" icon={ArrowRight}>Ricette estive</Link>
       </div>
       <p>Attiva un link per vedere il colore di visita. La prova si azzera quando lasci questa pagina.</p>
+      <h2>Gesti del cursore</h2>
+      <p>Il simbolo indica l’azione disponibile sotto il mouse. Quando passi da un comando all’altro, il segno cambia in 168 ms. Se torni indietro a metà, il passaggio si accorcia. Mentre regoli uno slider, il punto resta al centro della presa. Trascinando sulle immagini grandi o sui video puoi lasciare una scia di fumo. Con movimento ridotto o colori forzati restano i comandi e il puntatore di sistema.</p>
       <h2>Impulso Soft</h2>
       <div className="impulso-study">
         <div>

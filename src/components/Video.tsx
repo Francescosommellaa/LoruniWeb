@@ -2,9 +2,10 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { Maximize, Minimize, Pause, Play, RotateCcw } from 'lucide-react'
 import { Button } from './Button'
 import { Slider } from './Slider'
+import { SmokeEffect } from './cursor/SmokeEffect'
 import './Video.css'
 
-type Playback = { action: string, toggle: () => void }
+type Playback = { action: string, playing: boolean, toggle: () => void }
 
 export type VideoProps = {
   /** Root-relative paths to a silent film and its cover. */
@@ -77,11 +78,16 @@ function Player({ src, poster, label, loop = true, surface = 'light', children: 
 
   const toggle = () => {
     const video = media.current!
-    if (!video.paused) return video.pause()
-    void video.play().catch(error => {
-      // A quick second activation can cancel play before its promise resolves.
-      if (error.name !== 'AbortError') setFailed(true)
-    })
+    if (!video.paused) video.pause()
+    else {
+      void video.play().catch(error => {
+        // A quick second activation can cancel play before its promise resolves.
+        if (error.name !== 'AbortError') setFailed(true)
+      })
+    }
+    // paused changes synchronously. The play event may arrive much later on a cold start.
+    setPlaying(!video.paused)
+    if (!video.paused) setEnded(false)
   }
   const action = playing ? 'Pausa' : ended ? 'Rivedi' : elapsed ? 'Riprendi' : 'Riproduci'
   const toggleScreen = () => {
@@ -95,22 +101,28 @@ function Player({ src, poster, label, loop = true, surface = 'light', children: 
   }
 
   return <div className="loruni-video" role="group" aria-label={label} ref={panel}>
-    {/* Keep the poster's intrinsic width inside the player even if the stylesheet fails. */}
-    <video ref={media} src={local(src) ? src : undefined} poster={local(poster) ? poster : undefined}
-      style={{ maxWidth: '100%' }}
-      preload="none" muted playsInline loop={loop && animated} aria-label={label}
-      onClick={failed || Controls ? undefined : toggle}
-      onPlay={() => { setPlaying(true); setEnded(false) }}
-      onPause={() => setPlaying(false)}
-      onEnded={() => setEnded(true)}
-      onError={() => setFailed(true)}
-      onLoadedMetadata={event => {
-        if (Number.isFinite(event.currentTarget.duration)) setDuration(event.currentTarget.duration)
-      }}
-      onTimeUpdate={event => setElapsed(event.currentTarget.currentTime)} />
-    {failed ? <span role="status">Video non disponibile.</span> : Controls ? <Controls action={action} toggle={toggle} /> :
+    <div className="video-window">
+      <div className="video-frame">
+        <video ref={media} src={local(src) ? src : undefined} poster={local(poster) ? poster : undefined}
+          style={{ maxWidth: '100%' }}
+          preload="none" muted playsInline loop={loop && animated} aria-label={label}
+          data-cursor-action={failed || Controls ? undefined : playing ? 'pause' : 'play'}
+          onClick={failed || Controls ? undefined : toggle}
+          onPlay={event => { setPlaying(!event.currentTarget.paused); setEnded(false) }}
+          onPause={event => setPlaying(!event.currentTarget.paused)}
+          onEnded={() => setEnded(true)}
+          onError={() => setFailed(true)}
+          onLoadedMetadata={event => {
+            if (Number.isFinite(event.currentTarget.duration)) setDuration(event.currentTarget.duration)
+          }}
+          onTimeUpdate={event => setElapsed(event.currentTarget.currentTime)} />
+        {!failed && <SmokeEffect />}
+      </div>
+    </div>
+    {failed ? <span role="status">Video non disponibile.</span> : Controls ? <Controls action={action} playing={playing} toggle={toggle} /> :
       <div className="video-controls" data-surface={controlsSurface}>
         <Button rounded iconPosition="only" aria-label={action} onClick={toggle}
+          data-cursor-action={playing ? 'pause' : 'play'}
           icon={<span className="video-symbol" data-playing={playing} data-ended={ended}>
             <Play /><Pause /><RotateCcw />
           </span>} />

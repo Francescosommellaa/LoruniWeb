@@ -18,7 +18,7 @@ const art = gestures.map(name => {
 const still = (name: Gesture) => gestures.map(key => Number(key === name))
 
 function symbol(mark: string, opacity: number) {
-  return `<g opacity="${opacity}" transform="translate(16 16) scale(${.8 + .2 * opacity}) translate(-16 -16)">${mark}</g>`
+  return `<g opacity="${opacity}" transform="translate(16 16) scale(${.91 + .09 * opacity}) translate(-16 -16)">${mark}</g>`
 }
 
 function draw(weights: number[]) {
@@ -40,13 +40,14 @@ function draw(weights: number[]) {
 }
 
 // Change only the browser's image list, never the pointer position.
-export function animateCursor(host: HTMLElement, buttonStates = false) {
+export function animateCursor(host: HTMLElement) {
   let gesture: Gesture = 'rest'
   let visible = still(gesture)
   let current = cursorAssets[gesture]
   let tick = 0
   let deadline = 0
   let pending = ''
+  let releaseGrip: (() => void) | undefined
 
   function cancel() {
     cancelAnimationFrame(tick)
@@ -70,8 +71,30 @@ export function animateCursor(host: HTMLElement, buttonStates = false) {
     current = cursorAssets[gesture]
   }
 
+  // The range owns capture and value changes. Mirror its active thumb only
+  // for a mouse, and restore the free pointer even on a release outside.
+  function grip(target: Element) {
+    releaseGrip?.()
+    const axis = target.closest('input[type="range"], .range-hit')?.closest('.slider-axis')
+    if (!axis?.querySelector('input:enabled')) return
+    const controller = new AbortController()
+    const { signal } = controller
+    axis.setAttribute('data-gripping', '')
+    releaseGrip = () => {
+      axis.removeAttribute('data-gripping')
+      controller.abort()
+      releaseGrip = undefined
+    }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      window.addEventListener(type, releaseGrip, { signal, capture: true })
+    }
+    window.addEventListener('blur', releaseGrip, { signal })
+    document.addEventListener('visibilitychange', releaseGrip, { signal })
+  }
+
   function change(event: PointerEvent) {
     if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return
+    if (event.type === 'pointerdown' && event.isPrimary && event.button === 0) grip(event.target)
     update(event.target)
   }
 
@@ -86,6 +109,8 @@ export function animateCursor(host: HTMLElement, buttonStates = false) {
     let progress = 0
     const from = visible
     const to = still(gesture)
+    // When reversing a short press, cover only the distance still visible.
+    const span = duration * Math.sqrt(1 - from[gestures.indexOf(gesture)])
     const start = performance.now()
     const property = `--cursor-${gesture}`
     const fallback = host.style.getPropertyValue(property)
@@ -94,13 +119,13 @@ export function animateCursor(host: HTMLElement, buttonStates = false) {
     }
     function step() {
       const elapsed = performance.now() - start
-      if (elapsed >= duration) return settle()
+      if (elapsed >= span) return settle()
       tick = requestAnimationFrame(step)
       if (pending) return
       // Prepare for the next paint, allowing half a 60 Hz frame for decoding.
       // A late paint can skip the entire cross-fade. Limit each advance from
       // the last decoded frame, keeping the original deadline and easing.
-      const t = Math.min(progress + 0.4, easeInOut(Math.min(1, (elapsed + 8) / duration)))
+      const t = Math.min(progress + 0.35, easeInOut(Math.min(1, (elapsed + 8) / span)))
       const weights = from.map((w, i) => w + (to[i] - w) * t)
       const image = new Image()
       const url = URL.createObjectURL(draw(weights))
@@ -120,23 +145,24 @@ export function animateCursor(host: HTMLElement, buttonStates = false) {
     }
     show()
     // Finish even if rendering stalls or the tab stops receiving frames.
-    deadline = window.setTimeout(settle, duration)
+    deadline = window.setTimeout(settle, span)
     step()
   }
 
-  // Loading and confirmation can end while the mouse is stationary.
-  const states = buttonStates ? new MutationObserver(records => {
-    for (const { target } of records) {
-      if (target instanceof Element && target.matches('.loruni-button:hover')) update(target)
-    }
-  }) : null
-  states?.observe(host, { subtree: true, attributeFilter: ['aria-busy', 'data-confirmed'] })
+  // A click can change the next action without moving the mouse.
+  const states = new MutationObserver(records => {
+    if (!host.matches(':hover') || !records.some(({ target }) => target instanceof Element && target.matches(':hover'))) return
+    update(Array.from(host.querySelectorAll(':hover')).at(-1) ?? host)
+  })
+  states.observe(host, { subtree: true, attributeFilter: ['aria-busy', 'data-confirmed', 'aria-expanded',
+    'aria-disabled', 'disabled', 'data-cursor-action', 'data-drawing'] })
   const events = ['pointerover', 'pointerdown', 'pointerup'] as const
   for (const type of events) host.addEventListener(type, change, true)
   host.addEventListener('pointerleave', leave)
   host.addEventListener('pointercancel', leave)
   return () => {
-    states?.disconnect()
+    states.disconnect()
+    releaseGrip?.()
     settle()
     for (const type of events) host.removeEventListener(type, change, true)
     host.removeEventListener('pointerleave', leave)

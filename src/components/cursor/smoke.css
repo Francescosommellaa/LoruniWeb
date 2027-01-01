@@ -1,3 +1,8 @@
+:where(:has(> .smoke-field)) > :is(img, video) {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 .smoke-field {
   position: absolute;
   inset: 0;

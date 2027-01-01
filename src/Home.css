@@ -20,7 +20,7 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 }
 
 .loruni-bar main > * { position: relative; }
-.loruni-bar main > :has(> .smoke-field) { touch-action: pan-y pinch-zoom; }
+.bar-photos img:not(.is-current), .bar-detail img[aria-hidden=true] { pointer-events: none; }
 .bar-photos, .loruni-bar .control-surface { user-select: none; }
 .bar-gallery, .bar-count, .bar-label, .bar-link, .bar-scroll, .bar-header nav, .bar-header .topbar-identity a {
   display: flex;
@@ -189,9 +189,11 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
   overflow: clip;
   isolation: isolate;
 }
-.bar-friends { object-position: 78% 45%; z-index: -2; }
+.bar-background { position: absolute; inset: 0; z-index: -2; }
+.bar-friends { object-position: 78% 45%; }
 .loruni-bar #bar::before {
   content: '';
+  pointer-events: none;
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -397,7 +399,7 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
     padding-top: 68vw;
     min-height: 0;
   }
-  .bar-friends { height: 85vw; }
+  .bar-background { height: 85vw; }
   .loruni-bar #bar::before {
     background: linear-gradient(transparent 35vw, var(--night) 85vw);
   }
