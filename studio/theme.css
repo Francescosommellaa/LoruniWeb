@@ -110,5 +110,5 @@
 :root[data-surface="dark"] .vertical-menu:has(a[aria-current]:active) .vertical-selection {
   background: var(--colori-base-vermilion-100);
 }
-:root[data-surface="dark"] :is(.switcher button, summary):active { background: var(--line); }
+:root[data-surface="dark"] .switcher button:active { background: var(--line); }
 :root[data-surface="dark"] :is(nav:where(.section-nav), .gallery) a:active { color: var(--colori-base-vermilion-200); }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
 import { setTheme } from './studio-theme.mjs'
@@ -43,13 +44,89 @@ function checkSections(results) {
   assert.equal(total, 83)
 }
 
+// Compare the decoded frame with the local artwork. Only the radius, blend
+// weights and scale vary while Cursor interpolates between its own glyphs.
+const cursorDir = new URL('../src/components/cursor/', import.meta.url)
+const normalize = svg => svg.replace(/>\s+</g, '><').replace(/ r="[\d.e+-]+"/g, ' r="*"')
+const glyphs = new Set()
+const outline = /^(<svg[^>]*>\s*(?:<circle[^>]*\/>\s*){2})([\s\S]+)<\/svg>\s*$/
+const artwork = file => normalize(readFileSync(new URL(file, cursorDir), 'utf8')).match(outline)
+const [, ring] = artwork('cursor-rest.svg')
+for (const file of readdirSync(cursorDir)) {
+  const name = file.match(/^cursor-([\w-]+)\.svg$/)?.[1]
+  if (name) glyphs.add(artwork(file)[2].replaceAll('mark', name))
+}
+
+function cursorRequest(url, type) {
+  const asset = new URL(url)
+  return type === 'image' && asset.protocol === 'blob:' && asset.origin === 'http://127.0.0.1:4399' &&
+    !asset.search && !asset.hash && /^http:\/\/127\.0\.0\.1:4399\/[\da-f-]{36}$/.test(asset.pathname)
+}
+const frame = 'blob:http://127.0.0.1:4399/00000000-0000-4000-8000-000000000001'
+assert.ok(cursorRequest(frame, 'image'))
+assert.ok(!cursorRequest(frame, 'script'))
+assert.ok(!cursorRequest(frame.replace('4399', '4400'), 'image'))
+assert.ok(!cursorRequest(frame + '?query', 'image'))
+
+// A local URL with matching artwork alone cannot distinguish a File from a generated frame.
+function observeFrames() {
+  const create = URL.createObjectURL
+  const frames = new Set()
+  URL.createObjectURL = function (blob) {
+    const url = create.call(URL, blob)
+    if (blob instanceof Blob && !(blob instanceof File) && blob.type === 'image/svg+xml') frames.add(url)
+    return url
+  }
+  window.cursorFrames = () => [...frames]
+}
+
+async function checkCursor(request, registered) {
+  assert.ok(cursorRequest(request.url(), request.resourceType()))
+  assert.ok(registered.has(request.url()), 'Fotogramma non generato nella pagina')
+  const response = await request.response()
+  assert.equal(response?.status(), 200)
+  assert.equal(response.headers()['content-type'], 'image/svg+xml')
+  const svg = normalize(await response.text())
+  const parsed = svg.match(outline)
+  assert.ok(parsed, 'SVG estraneo a Cursor')
+  const [, header, contents] = parsed
+  assert.equal(header, ring)
+  const groups = contents.split(/(?=<g opacity=")/)
+  for (const group of groups) {
+    const symbol = group.match(/^<g opacity="[\d.e+-]+" transform="translate\(16 16\) scale\([\d.e+-]+\) translate\(-16 -16\)">([\s\S]+)<\/g>$/)
+    assert.ok(symbol && glyphs.has(symbol[1]), 'disegno SVG estraneo a Cursor')
+  }
+}
+
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const server = await preview({ root: 'studio', preview: { host: '127.0.0.1', port: 4399, strictPort: true }, logLevel: 'error' })
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
+  const probe = await browser.newPage()
+  await probe.goto('http://127.0.0.1:4399/')
+  await probe.evaluate(observeFrames)
+  const [images, file, generated] = await probe.evaluate(() => {
+    const type = { type: 'image/svg+xml' }
+    const file = URL.createObjectURL(new File(['<svg/>'], 'cursor.svg', type))
+    const generated = URL.createObjectURL(new Blob(['<svg/>'], type))
+    const images = window.cursorFrames()
+    URL.revokeObjectURL(file)
+    URL.revokeObjectURL(generated)
+    return [images, file, generated]
+  })
+  assert.deepEqual(images, [generated])
+  const request = url => ({ url: () => url, resourceType: () => 'image' })
+  for (const url of [file, frame]) {
+    await assert.rejects(checkCursor(request(url), new Set(images)), /Fotogramma non generato/)
+  }
+  await assert.rejects(checkCursor({ ...request(generated), response: () => ({
+    status: () => 200, headers: () => ({ 'content-type': 'image/svg+xml' }), text: () => '<svg/>',
+  }) }, new Set(images)), /SVG estraneo/)
+  await probe.close()
   for (const [width, height] of [[1440, 960], [390, 844], [320, 640]]) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 700 })
     page.setDefaultTimeout(4000)
+    await page.addInitScript(observeFrames)
     await page.goto('http://127.0.0.1:4399/#componenti/button')
     const open = page.locator('header').getByRole('button', { name: 'Cerca', exact: true })
     assert.equal(await open.count(), 1)
@@ -60,7 +137,7 @@ try {
     const focus = el => el.evaluate(node => node === document.activeElement)
     const requests = []
     const assets = await page.evaluate(() => Array.from(document.querySelectorAll('link[rel=icon]'), el => el.href))
-    page.on('request', r => requests.push({ url: r.url(), method: r.method(), type: r.resourceType() }))
+    page.on('request', request => requests.push(request))
     for (const mode of ['light', 'dark']) {
       await setTheme(page, mode)
       if (width < 700) await open.tap()
@@ -244,11 +321,16 @@ try {
       assert.ok(await panel.isHidden())
       assert.ok(await focus(page.locator('h2[id="componenti/button/loading"]')))
     }
-    for (const { url, method, type } of requests) {
+    for (const request of requests) {
+      const url = request.url(), method = request.method(), type = request.resourceType()
       const asset = new URL(url)
       assert.equal(asset.origin, 'http://127.0.0.1:4399')
       assert.equal(method, 'GET')
-      if (assets.includes(url)) assert.ok(type === 'other' || type === 'image')
+      if (asset.protocol === 'blob:') {
+        // Cursor can still generate frames while earlier responses are being checked.
+        const registered = new Set(await page.evaluate(() => window.cursorFrames()))
+        await checkCursor(request, registered)
+      } else if (assets.includes(url)) assert.ok(type === 'other' || type === 'image')
       else {
         assert.ok(type === 'image' || type === 'font')
         assert.equal(asset.search, '')

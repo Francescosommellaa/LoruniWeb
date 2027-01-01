@@ -1,0 +1,32 @@
+.gradient-sample {
+  display: flex;
+  align-items: center;
+  height: clamp(6rem, 17cqi, 9rem);
+  border-radius: var(--radius-card-inner) var(--radius-card-inner) 0 0;
+  forced-color-adjust: none;
+}
+.gradient-sample img {
+  height: 66%;
+  width: auto;
+  margin-left: 8%;
+}
+.gradient-key {
+  padding: var(--gap);
+}
+.gradient-key > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--dimensions-spacing-4) var(--dimensions-spacing-16);
+  margin-bottom: var(--dimensions-spacing-16);
+}
+@container foundation (width >= 32rem) {
+  .gradient-key .color-palette {
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    column-gap: var(--dimensions-spacing-8);
+  }
+}
+@container foundation (17rem <= width < 32rem) {
+  .gradient-key li strong { grid-row: 1 / 3; }
+}
