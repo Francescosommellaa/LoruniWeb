@@ -1,0 +1,49 @@
+.material-study {
+  display: grid;
+  justify-items: center;
+  padding: var(--dimensions-spacing-48) var(--gap);
+}
+.material-study .material-medium {
+  width: min(100%, 30rem);
+  justify-content: space-between;
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: var(--gap);
+}
+.material-grid figure { margin: 0; }
+.material-stage {
+  display: grid;
+  place-items: center;
+  height: 11rem;
+  border-radius: var(--edge);
+  background: var(--veil);
+  margin-bottom: var(--dimensions-spacing-16);
+}
+.material-stage span {
+  display: grid;
+  place-items: center;
+  width: min(72%, 10rem);
+  height: var(--dimensions-spacing-80);
+  padding-inline: var(--dimensions-spacing-8);
+  font: var(--font-ui-label-m);
+  text-align: center;
+  text-wrap: balance;
+}
+.material-grid code { color: var(--ink); font: var(--font-ui-label-m); }
+.material-grid p { margin-top: var(--dimensions-spacing-8); font: var(--font-ui-body-s); }
+@container foundation (width < 46rem) {
+  .material-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container foundation (width < 22rem) {
+  .material-grid { grid-template-columns: minmax(0, 1fr); }
+  .material-study .material-medium { flex-direction: column; text-align: center; }
+}
+@container foundation (width < 14rem) {
+  .material-grid, .material-study, .material-study .material-medium {
+    --gap: var(--dimensions-spacing-8);
+  }
+}
