@@ -11,7 +11,6 @@ import { Link } from '../src/components/Link'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
 import { css, group, label, pixels, value } from './token-values'
-import '../src/styles/materials.css'
 
 export function Scale({ kind }: { kind: 'spacing' | 'radius' | 'control-height' | 'border' | 'icon' }) {
   const prefix = 'dimensions-' + kind
@@ -30,50 +29,6 @@ export function Scale({ kind }: { kind: 'spacing' | 'radius' | 'control-height' 
       ))}
     </div>
   )
-}
-
-const materials = [
-  {
-    title: 'Superficie',
-    intro: 'Per i contenuti che occupano spazio nella pagina.',
-    levels: [
-      ['base', 'Base', 'Un bordo senza ombra delimita il contenuto.', 'm'],
-      ['small', 'Piccola', 'Un rilievo leggero separa le voci di un elenco.', 'm'],
-      ['medium', 'Media', 'Una scheda si distingue dal fondo della pagina.', 'l'],
-      ['large', 'Grande', 'Una scheda in evidenza emerge tra le altre.', 'xl'],
-    ],
-  },
-  {
-    title: 'Fluttuante',
-    intro: 'Per gli elementi che si aprono sopra la pagina.',
-    levels: [
-      ['tooltip', 'Tooltip', 'Un suggerimento vicino al comando.', 'm'],
-      ['menu', 'Menu', 'Un elenco di opzioni sopra il contenuto.', 'xl'],
-      ['modal', 'Modale', 'Una finestra di dialogo in primo piano.', 'xl'],
-      ['fullscreen', 'Schermo intero', 'Un pannello che copre tutta la vista.', '2xl'],
-    ],
-  },
-]
-
-export function Materials() {
-  return materials.map(({ title, intro, levels }) => (
-    <section key={title}>
-      <h2>{title}</h2>
-      <p>{intro}</p>
-      <div className="material-grid">
-        {levels.map(([id, name, use, radius]) => (
-          <figure key={id}>
-            <div className="material-stage"><span className={'material-' + id}>{name}</span></div>
-            <figcaption>
-              <code>material-{id}</code>
-              <small>Raggio {pixels('--dimensions-radius-' + radius)}</small>
-              <p>{use}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  ))
 }
 
 const nebbiaSamples = ['ui-body-l', 'ui-body-s', 'brand-heading-s', 'brand-editorial-m', 'brand-heading-l']
