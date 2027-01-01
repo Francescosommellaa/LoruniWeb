@@ -1,3 +1,5 @@
+import type { ComponentPage } from './component-guide'
+import { MotionCatalog } from './MotionCatalog'
 import { MotionLibrary } from './MotionLibrary'
 import { demoActions } from './demo-actions'
 import { useSurface } from './theme'
@@ -146,13 +148,14 @@ function NebbiaStudy() {
   )
 }
 
-export function Motion() {
+export function Motion({ catalog }: { catalog: ComponentPage[] }) {
   const surface = useSurface()
   const field = useRef<HTMLInputElement>(null)
   return (
     <>
       <div className="motion-study" aria-hidden="true"><div className="trail" /></div>
       <MotionLibrary />
+      <MotionCatalog catalog={catalog} />
       <h2>Cambio di tema</h2>
       <p>Accanto a Studio scegli Sistema, Chiaro o Scuro. Il cerchio scatta tra le icone con lo stesso rimbalzo dello Switch. Quando cambia il fondo, un velo di fumo sfuma nel nuovo colore e lascia il testo a fuoco. Puoi invertire il gesto in qualsiasi momento.</p>
       <h2>Scia</h2>

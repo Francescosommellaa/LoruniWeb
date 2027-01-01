@@ -1,3 +1,37 @@
+.motion-family {
+  margin-top: var(--dimensions-spacing-32);
+  padding-top: var(--dimensions-spacing-32);
+  border-top: var(--rule);
+}
+.motion-family .example-heading { align-items: flex-start; flex-direction: column; }
+.motion-choices {
+  display: flex;
+  gap: var(--dimensions-spacing-4);
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin-block: var(--dimensions-spacing-8);
+}
+.motion-choices button[aria-pressed=true] { border-color: var(--ink); }
+.motion-family .example-frame, .motion-live { min-width: 0; }
+/* Keep the real hit areas when large text leaves less than a row of space. */
+@container studio (width < 18rem) {
+  .motion-live :is(.action-bar:has(.action-step), .preview-directions) {
+    flex-direction: column;
+    align-items: center;
+  }
+  .motion-live .preview-result {
+    min-width: 0;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .motion-live .misura-row .loruni-misura {
+    max-inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+  .motion-live:has(.multiselect) { overflow-x: auto; }
+  .motion-live .field-demo:has(.multiselect) { min-inline-size: 15rem; }
+}
 .motion-library { container-type: inline-size; }
 .motion-sample {
   display: grid;

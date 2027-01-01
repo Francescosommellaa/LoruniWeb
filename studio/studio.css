@@ -771,14 +771,14 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
 }
 @container studio (width < 17.5rem) {
   .studio-shell { --bar-rows: 5; }
-  header nav.section-nav {
+  header nav.section-nav, .motion-live .navigation-horizontal nav.section-nav {
     grid-auto-flow: row;
     grid-template-columns: max-content;
     justify-content: center;
     gap: 0;
   }
   header .section-nav a { justify-content: center; }
-  header .section-line { grid-area: var(--section-track) / 1 / span 1 / span 1; }
+  header .section-line, .motion-live .navigation-horizontal .section-line { grid-area: var(--section-track) / 1 / span 1 / span 1; }
 }
 @media (max-width: 40rem) {
   .index-group { grid-template-columns: minmax(0, 1fr); }

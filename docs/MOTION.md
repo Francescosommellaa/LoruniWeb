@@ -8,7 +8,7 @@
 
 1 gennaio 2027 · Regola permanente del titolare, [#347](https://github.com/Francescosommellaa/LoruniWeb/issues/347). Prima di aggiungere un movimento confronta origine, destinazione, bersaglio, interruzione e gesto di ritorno. Per comportamenti equivalenti, anche simulati, usa la stessa primitiva. Mantieni nei controlli le geometrie specifiche e gli eventi che ne esprimono la funzione. Una corrispondenza di durata da sola non basta per accorpare due effetti. Per cambiare in modo sostanziale un effetto approvato serve una decisione esplicita del titolare.
 
-[Parametri CSS](../src/motion/tokens.css) e [condizioni JS](../src/motion/runtime.ts) definiscono tempi, curve e condizioni. Gli esempi reali si trovano in Fondamenti → Movimento. Verifica riuso e differenze deliberate a ogni audit.
+[Parametri CSS](../src/motion/tokens.css) e [condizioni JS](../src/motion/runtime.ts) definiscono tempi, curve e condizioni. In Fondamenti → Movimento i quattro esempi di riuso sono affiancati dai gesti di pressione e selezione, icone di comando, apertura e contenuto, messaggi, attesa e orientamento. Per ogni gesto usa la stessa demo e il codice dell’esempio in `ComponentGuide`. Il collegamento testuale apre la guida corrispondente. Mantieni locale la navigazione simulata dentro le demo. Includi `scripts/check-motion-catalog.mjs` nelle verifiche. Verifica riuso e differenze deliberate a ogni audit.
 
 | Gesto | Riuso e differenze deliberate |
 | --- | --- |
