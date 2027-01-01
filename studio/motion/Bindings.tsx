@@ -15,6 +15,9 @@ import { useChevron } from '../../src/motion/use-chevron'
 import { afterFade, repeatOnEntry } from '../../src/motion/runtime'
 import { Pulse, Shimmer } from '../../src/motion/Cycles'
 import { stepNumber } from '../../src/motion/step'
+import { useTargetLine } from '../../src/motion/useTargetLine'
+import { useSceneEntrance } from '../../src/motion/useSceneEntrance'
+import { useReducedMotionPreference } from '../../src/components/MotionProvider'
 import { useSectionLine } from '../../src/motion/useSectionLine'
 import { cursorStyle, animateCursor } from '../../src/motion/cursor-transition'
 import { usePointerEffects } from '../../src/motion/pointer-surface'
@@ -350,4 +353,36 @@ export function Tinta({ ink, tint, label }: { ink: string, tint: string, label: 
     '--badge-ink': ink, '--badge-tint': tint,
     backgroundColor: 'var(--badge-tint)', color: 'var(--badge-ink)'
   } as CSSProperties}>{label}</span>
+}
+
+export function Tratto({ links }: { links: { href: string, label: string }[] }) {
+  const [target, setTarget] = useState<HTMLAnchorElement | null>(null)
+  const indicator = useTargetLine(target)
+  return <nav style={{ display: 'flex', position: 'relative', gap: '1rem' }}
+    onMouseLeave={() => setTarget(null)}
+    onMouseOver={event => {
+      if (event.target instanceof HTMLAnchorElement) setTarget(event.target)
+    }}
+    onFocus={event => {
+      if (event.target instanceof HTMLAnchorElement) setTarget(event.target)
+    }}
+    onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setTarget(null)
+    }}>
+    {links.map(({ href, label }) =>
+      <NavigationLink key={href} href={href}>{label}</NavigationLink>)}
+    <span ref={indicator} className="motion-target-line" data-visible={!!target} aria-hidden="true" />
+  </nav>
+}
+
+export function Sequenza({ title, children }: { title: string, children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotionPreference()
+  useSceneEntrance(root, reduced, 'section')
+  return <div ref={root}>
+    <section>
+      <h2 data-enter>{title}</h2>
+      <div data-enter>{children}</div>
+    </section>
+  </div>
 }

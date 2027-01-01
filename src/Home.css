@@ -41,18 +41,6 @@ html:has(.loruni-bar:not([data-gliding])) { scroll-behavior: auto; }
 .bar-header img { width: clamp(6.7rem, 9.5vw, 7.5rem); }
 .bar-header nav { gap: clamp(var(--dimensions-spacing-32), 3.2vw, var(--dimensions-spacing-64)); }
 .bar-header nav a:not(.control-surface) { font: var(--font-ui-label-l); }
-.bar-indicator {
-  position: absolute;
-  left: 0;
-  top: calc(50% + var(--dimensions-spacing-16));
-  width: 1px;
-  height: var(--dimensions-border-strong);
-  transform-origin: left;
-  background: var(--colori-semantici-brand-accent);
-  opacity: 0;
-  pointer-events: none;
-}
-.bar-indicator[data-visible=true] { opacity: 1; }
 
 @media (min-width: 700px) {
   .bar-header .bar-toggle { display: none; }

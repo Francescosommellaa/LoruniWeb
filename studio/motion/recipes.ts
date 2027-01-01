@@ -43,6 +43,8 @@ const usage: Record<string, Usage> = {
 }
 
 export const shared: Record<string, Usage> = {
+  'Linea a larghezza variabile': ['Tratto', 'La navigazione del sito segue la larghezza del link sotto il puntatore o a fuoco. Il primo ingresso sfuma in posizione. Per le colonne di una griglia usa invece useSectionLine.'],
+  'Ingresso in sequenza': ['Sequenza', 'Nella Home i contenuti data-enter entrano in ordine alla prima comparsa della sezione. Usa Sequenza dentro MotionProvider e limita il riferimento alla scena. Il ripristino del movimento non riavvia l’ingresso.'],
   'Copertine dei Fondamenti': ['Copertina', 'L’indice di Studio usa Cover con la voce da disegnare, per esempio colori, raggi o movimento. Applica motion-cover al link o al pulsante che riceve il passaggio del mouse.'],
   'Cambio di simbolo': ['Simboli', 'Video sovrappone i simboli di riproduzione, pausa e riavvio. Per altri simboli imposta data-visible sul singolo SVG.'],
   'Cambio di tinta': ['Tinta', 'Badge interpola solo le due tinte della variante. Passa insieme il colore del testo e quello del fondo.'],

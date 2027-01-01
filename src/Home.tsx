@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, Mail, Menu, Plus, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { Button } from './components/Button'
@@ -12,8 +12,8 @@ import { SmokeEffect } from './motion/SmokeEffect'
 import { SiteFooter } from './components/SiteFooter'
 import { PageScroll } from './components/PageScroll'
 import { useReducedMotionPreference } from './components/MotionProvider'
-import { gsap, useGSAP } from './lib/gsap'
-import { motionTokens } from './lib/motion-tokens'
+import { useTargetLine } from './motion/useTargetLine'
+import { useSceneEntrance } from './motion/useSceneEntrance'
 import { legalConfig } from './lib/legal-config'
 import './Home.css'
 
@@ -41,28 +41,8 @@ const profiles = [
 function Navigation() {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
-  const indicator = useRef<HTMLSpanElement>(null)
-  const position = useRef('')
   const [target, setTarget] = useState<HTMLAnchorElement | null>(null)
-
-  useLayoutEffect(() => {
-    const line = indicator.current!
-    if (!target) return
-    const align = (animate: boolean) => {
-      const { left, width } = target.getBoundingClientRect()
-      const x = left - target.parentElement!.getBoundingClientRect().left
-      const transform = `translateX(${x}px) scaleX(${width})`
-      if (transform === position.current) return
-      position.current = transform
-      line.classList.toggle('moving', animate)
-      line.style.transform = transform
-    }
-    align(Number(getComputedStyle(line).opacity) > 0)
-    const observer = new ResizeObserver(() => align(false))
-    observer.observe(target.parentElement!)
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [target])
+  const indicator = useTargetLine(target)
   return (
     <div
       className="bar-header scroll-header"
@@ -113,7 +93,7 @@ function Navigation() {
             <NavigationLink matchLocation href="#cocktail">I cocktail</NavigationLink>
             <NavigationLink matchLocation className="bar-contact" href="#contatti" surface="secondary"
               icon={ArrowDown} iconPosition="end">Contattaci</NavigationLink>
-            <span ref={indicator} className="bar-indicator" data-visible={!!target} aria-hidden="true" />
+            <span ref={indicator} className="bar-indicator motion-target-line" data-visible={!!target} aria-hidden="true" />
           </nav>
         }
       />
@@ -215,7 +195,7 @@ function Cocktails({ choice, choose }: { choice: Choice, choose: (choice: Choice
 export default function Home() {
   const root = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotionPreference()
-  const skipEntrances = useRef(false)
+  useSceneEntrance(root, reduced)
   const [choice, choose] = useState<Choice>({ index: 0, expanded: true })
 
   function move(direction: number) {
@@ -224,43 +204,6 @@ export default function Home() {
       expanded: true,
     }))
   }
-
-  useGSAP(() => {
-    if (reduced) {
-      skipEntrances.current = true
-      root.current?.getAnimations({ subtree: true }).forEach(animation => animation.cancel())
-      return
-    }
-    if (skipEntrances.current || !('IntersectionObserver' in window)) return
-
-    // Prepare each entrance inside the GSAP context. Scrolling only starts it once.
-    const entrances = new Map<Element, gsap.core.Tween>()
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue
-        observer.unobserve(target)
-        entrances.get(target)?.play()
-      }
-    }, { rootMargin: '48px' })
-    for (const scene of root.current!.querySelectorAll('main > *')) {
-      const parts = scene.querySelectorAll('[data-enter]')
-      if (!parts.length) continue
-      entrances.set(scene, gsap.from(parts, {
-        paused: true,
-        opacity: 0.65,
-        y: motionTokens.distance.reveal,
-        stagger: motionTokens.stagger,
-        duration: motionTokens.duration.entrance,
-        ease: motionTokens.ease.editorial,
-        clearProps: 'opacity,transform',
-      }))
-      observer.observe(scene)
-    }
-    return () => {
-      observer.disconnect()
-      entrances.clear()
-    }
-  }, { scope: root, dependencies: [reduced], revertOnUpdate: true })
 
   return (
     <Cursor className="loruni-bar" data-surface="dark" ref={root} id="inizio" enabled={!reduced}>

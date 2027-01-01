@@ -3,8 +3,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .bar-indicator { transition: opacity var(--motion-quick); }
-  .bar-indicator.moving { transition: opacity var(--motion-quick), transform var(--motion-glide); }
   .bar-hero::before { transition: opacity var(--motion-scene), transform var(--motion-zoom); }
   .bar-photos {
     clip-path: inset(0 round var(--dimensions-radius-full));

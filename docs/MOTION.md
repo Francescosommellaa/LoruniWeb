@@ -30,7 +30,7 @@
 | Comandi, simboli, tinte | `MotionGlyph`, `Eye`, `Cross`, `motion-swap`, `motion-palette`, `motion-surface`, `motion-crossfade` | Stato accessibile, simbolo visibile e colori della variante. |
 | Menu e pannelli | `Exploration`, `useSectionLine`, `useChevron`, `Reveal`, `motion-panel`, `motion-dismiss` | Elemento selezionato, apertura, posizione, focus e momento dello smontaggio. |
 | Stato e attesa | `motion-rise`, `motion-scale`, `motion-progress`, `Pulse`, `Shimmer`, `motion-shake` | Percorso, intensità, visibilità, attivazione e identità del ciclo. |
-| Pagina e contenuti | `usePageScroll`, `scrollToStep`, `horizontalWheel`, `useThemeTransition`, `Cover`, `ImpulsoSoft`, `Nebbia`, `animateCursor`, `SmokeEffect` | Un solo gestore per superficie, destinazione e pulizia al cambio di pagina. |
+| Pagina e contenuti | `useTargetLine`, `useSceneEntrance`, `usePageScroll`, `scrollToStep`, `horizontalWheel`, `useThemeTransition`, `Cover`, `ImpulsoSoft`, `Nebbia`, `animateCursor`, `SmokeEffect` | Un solo gestore per superficie, destinazione e pulizia al cambio di pagina. |
 
 Per aggiungere un uso, importa la primitiva nel controllo e associa l’esempio compilabile in [Bindings](../studio/motion/Bindings.tsx) alla [ricetta](../studio/motion/recipes.ts). Tieni le dimensioni, la semantica e i colori finali nel controllo. Per la verifica esegui i [controlli di audit](DESIGN-SYSTEM-AUDIT.md).
 
@@ -387,7 +387,7 @@ Dopo entrambe le build esegui `node scripts/check-page-scroll.mjs <percorso-play
 
 31 dicembre 2026 · La home apre con il ritratto di un cocktail, racconta il bar, permette di esplorare i tre gusti e termina con il recapito. La galleria e i pannelli condividono la scelta. Cambiando foto si aggiornano nome, avanzamento, luce di fondo e profilo aperto. «Esplora i cocktail» raggiunge quel profilo con l’ancora nativa. Scegliendo un altro gusto si aggiorna anche la galleria. Chiudendo la descrizione resta visibile l’ultima foto. Button mantiene il segno più o meno e CollapsePanel gestisce l’apertura, il rientro e lo stato inerte.
 
-Ogni sezione entra una volta con uno sfalsamento di 65 ms. Un solo IntersectionObserver avvia i tween GSAP locali. Testi e azioni restano disponibili durante l’ingresso. In movimento ridotto mostra subito lo stato finale, anche a gesto iniziato. Al ripristino tornano attive le interazioni senza ripetere gli ingressi. Dopo la build verifica anche con `node scripts/check-home-story.mjs <percorso-playwright>` a 1440, 390 e 320 px.
+Ogni sezione entra una volta con uno sfalsamento di 65 ms. `useSceneEntrance` avvia i tween GSAP con un solo IntersectionObserver. La linea dei link a larghezza variabile usa `useTargetLine`, con dissolvenza sul primo ingresso e spostamento tra le destinazioni successive. Testi e azioni restano disponibili durante l’ingresso. In movimento ridotto mostra subito lo stato finale, anche a gesto iniziato. Al ripristino tornano attive le interazioni senza ripetere gli ingressi. Dopo la build verifica anche con `node scripts/check-home-story.mjs <percorso-playwright>` a 1440, 390 e 320 px.
 
 1 gennaio 2027 · #334. Nella home il fumo segue solo le tre fotografie grandi, nella galleria, sul brindisi e nel dettaglio dei gusti. Lascia liberi Contatti, margini e testo sovrapposto. Mantieni Cursor senza lente, scorrimento verticale e zoom su touch. Movimento ridotto e colori forzati ripristinano il puntatore di sistema e fermano il fumo. I link conservano le destinazioni native. Verificare con `node scripts/check-home-cursor.mjs <percorso-playwright>`.
 
@@ -420,4 +420,4 @@ La verifica browser ha rilevato che il primo bootstrap fermava GSAP al cambio li
 
 `src/lib/gsap.ts` registra `useGSAP`. Importare e registrare ScrollTrigger qui quando esiste una prima scena reale, con cleanup locale, letture/scritture raggruppate e refresh motivati da modifiche del layout. Non chiamare `killAll()` per smontare un componente.
 
-`src/lib/motion-tokens.ts` contiene solo i valori usati dalla schermata iniziale. Sono valori di implementazione da calibrare sui contenuti reali, non motion guideline approvate. Gli esempi delle skill non giustificano creare token, hook o motori duplicati.
+`src/motion/scene-tokens.ts` contiene solo i valori usati dalla schermata iniziale. Sono valori di implementazione da calibrare sui contenuti reali, non motion guideline approvate. Gli esempi delle skill non giustificano creare token, hook o motori duplicati.
