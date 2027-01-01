@@ -2,6 +2,24 @@
   container: foundation / inline-size;
 }
 
+.foundation-documentation .scale {
+  padding: var(--dimensions-spacing-8) var(--gap);
+}
+@container foundation (width < 30rem) {
+  .foundation-documentation .scale > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--dimensions-spacing-8);
+  }
+  .foundation-documentation .scale span { grid-area: 1 / 2; }
+  .foundation-documentation .scale i { grid-area: 2 / 1 / 3 / -1; }
+}
+@container foundation (width < 12rem) {
+  .foundation-documentation .scale { padding-inline: var(--dimensions-spacing-8); }
+  .foundation-documentation .scale code { grid-column: 1 / -1; }
+  .foundation-documentation .scale span { grid-area: 2 / 1 / 3 / -1; text-align: start; }
+  .foundation-documentation .scale i { grid-row: 3; }
+}
+
 @container foundation (width < 22rem) {
   .foundation-documentation .code-actions { flex-wrap: wrap; }
 }

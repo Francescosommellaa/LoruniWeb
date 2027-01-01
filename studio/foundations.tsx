@@ -32,29 +32,6 @@ export function Scale({ kind }: { kind: 'spacing' | 'radius' | 'control-height' 
   )
 }
 
-export function Radii() {
-  return (
-    <>
-      <h2>Raggi concentrici</h2>
-      <div className="geometry">
-        <div className="outer"><div>16 px</div></div>
-        <div>
-          <strong>24 px − 8 px = 16 px</strong>
-          <p>Parti dal raggio esterno e sottrai la distanza fra i due profili, bordo incluso. Qui il raggio 2XL racchiude un XL con 8 px di spazio su ogni lato.</p>
-        </div>
-      </div>
-      <p>La regola vale per profili paralleli. Se lo spazio è pari o superiore al raggio, l’angolo interno diventa retto. Per cerchi e capsule usa Full.</p>
-      <h2>Controlli rettangolari</h2>
-      <p>Usa 8 px per Compact, 12 px per Default e Touch, 16 px per Large. Il Button Large usa l’altezza Touch di 48 px. Il raggio resta di 12 px anche quando un campo di testo cresce su più righe.</p>
-      <p>Il quadrato della Checkbox usa un raggio di 6 px. Il token --radius-indicator sottrae Border Strong (2 px) a Radius M (8 px).</p>
-      <h2>Raggi</h2>
-      <Scale kind="radius" />
-      <h2>Bordi</h2>
-      <Scale kind="border" />
-    </>
-  )
-}
-
 const materials = [
   {
     title: 'Superficie',
