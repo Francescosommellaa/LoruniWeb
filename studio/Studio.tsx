@@ -15,6 +15,7 @@ import { FoundationDocumentation } from './FoundationDocumentation'
 import { colorsGuide } from './ColorsGuide'
 import { typographyGuide } from './TypographyGuide'
 import { gradientsGuide } from './GradientsGuide'
+import { spacingGuide } from './SpacingGuide'
 import { markVariants } from './marks'
 import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
@@ -80,7 +81,7 @@ const topics = [
   { id: 'colori', title: 'Colori', guide: colorsGuide },
   { id: 'tipografia', title: 'Tipografia', guide: typographyGuide },
   { id: 'gradienti', title: 'Gradienti', guide: gradientsGuide },
-  { id: 'spaziature', title: 'Spaziature', intro: 'Avvicina gli elementi che appartengono allo stesso gruppo. Aumenta lo spazio tra gruppi e sezioni. Le misure in pixel sono riferite a una base di 16 px.', content: () => <Scale kind="spacing" /> },
+  { id: 'spaziature', title: 'Spaziature', guide: spacingGuide },
   { id: 'raggi', title: 'Raggi e bordi', intro: 'Per le superfici annidate mantieni, quando possibile, lo stesso centro di curvatura.', content: Radii },
   { id: 'materiali', title: 'Materiali', intro: 'Ogni materiale combina fondo, bordo, raggio e ombra. Scegli il livello più basso che distingue il contenuto da ciò che lo circonda.', content: Materials },
   { id: 'dimensioni', title: 'Dimensioni', intro: 'Distingui la dimensione dell’icona dall’area che risponde al tocco. Nei controlli touch usa l’altezza dedicata.', content: () => <><h2>Altezza dei controlli</h2><Scale kind="control-height" /><h2>Icone</h2><Scale kind="icon" /></> },
