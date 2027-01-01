@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
+import { openFoundations } from './foundations-nav.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -32,12 +33,14 @@ async function check(width, height) {
   await visit(page.locator('main a[href="#componenti/button"]'))
   await heading.waitFor()
   await visit(menu.locator('a[href="#fondamenti"]'))
+  if (touch) await openFoundations(page)
   const sizes = page.locator('.reader nav a[href="#fondamenti/dimensioni"]')
   assert.ok(await sizes.isVisible())
   await visit(sizes)
   await page.waitForURL(url + '#fondamenti/dimensioni')
   await page.locator('.scale').first().waitFor()
   await page.goBack()
+  if (touch) await openFoundations(page)
   await sizes.waitFor()
   await page.goBack()
   await heading.waitFor()

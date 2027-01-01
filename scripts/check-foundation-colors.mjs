@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
+import { openFoundations } from './foundations-nav.mjs'
 import { setTheme } from './studio-theme.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -61,8 +62,10 @@ try {
     const nav = page.getByRole('navigation', { name: 'Fondamenti', exact: true })
     await page.goto(base + '#fondamenti')
     await nav.waitFor()
+    if (touch) await openFoundations(page)
     assert.equal(await nav.getByRole('link').count(), 9)
     for (const theme of ['light', 'dark']) {
+      if (touch && theme === 'dark') await openFoundations(page)
       await activate(nav.getByRole('link', { name: 'Colori', exact: true }))
       await page.waitForURL(base + '#fondamenti/colori')
       await setTheme(page, theme)
