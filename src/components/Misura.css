@@ -93,13 +93,12 @@
   stroke-dasharray: var(--misura-value) 100;
 }
 .loruni-misura[data-pending] svg { rotate: 2turn; }
+.loruni-misura, .misura-pie { --progress-property: --misura-value; }
 @starting-style {
   .loruni-misura[data-pending] svg { rotate: 0turn; }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .loruni-misura:not([data-pending]), .misura-pie { transition: --misura-value 320ms ease-in-out; }
-  .loruni-misura:not([data-pending]) .misura-fill { transition: stroke 170ms ease-in-out; }
-  .loruni-misura[data-pending] svg { transition: rotate 1600ms ease-in-out; }
+  .loruni-misura[data-pending] svg { transition: rotate var(--motion-turn); }
 }
 @media (forced-colors: active) {
   .misura-pie { stroke: CanvasText; }

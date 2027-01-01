@@ -10,7 +10,6 @@
   gap: var(--dimensions-spacing-8);
   max-inline-size: 44ch;
   text-wrap: balance;
-  transition: none;
 }
 .empty-state-icon {
   display: grid;
@@ -39,10 +38,4 @@
   justify-content: center;
   gap: var(--dimensions-spacing-8) var(--dimensions-spacing-20);
   max-inline-size: 100%;
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .empty-state-copy { transition: translate 210ms ease-in-out; }
-  @starting-style {
-    .empty-state-copy { translate: 0 var(--dimensions-spacing-4); }
-  }
 }

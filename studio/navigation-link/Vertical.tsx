@@ -1,3 +1,4 @@
+import { Exploration } from '../../src/motion/Exploration'
 import { NavigationLink } from '../../src/components/NavigationLink'
 
 export type MenuProps = {
@@ -21,6 +22,7 @@ export function VerticalMenu({ items, current, label }: MenuProps) {
           {items.map(item => <span key={item.href}>{item.title}</span>)}
         </span>
       )}
+      <Exploration />
     </nav>
   )
 }

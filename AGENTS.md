@@ -125,6 +125,14 @@ e non rilasciarla; prosegui solo con il lavoro indipendente.
 
 GSAP per coreografie/scroll, Motion per feedback/stato discreto, CSS per effetti semplici. Un solo writer per proprietà, cleanup scoped e reduced motion. Al cambio della preferenza di movimento, interrompi la coreografia e disabilita anche il replay finché la riduzione è attiva. Mantieni leggibili i contenuti e utilizzabili gli altri controlli. Niente listener scroll/RAF duplicati o stato React per frame. Niente smoothing aggiuntivo senza una necessità dimostrata.
 
+## Regola permanente del Motion System
+
+Decisione vincolante del titolare del 1 gennaio 2027 per tutto il Design System. Centralizza il meccanismo, armonizza il movimento, preserva l’identità. Prima di introdurre un gesto consulta [Movimento](docs/MOTION.md) e le primitive in `src/motion/`. Usa i token e i meccanismi comuni. Unifica anche le simulazioni dello stesso comportamento e parametrizza durata, curva, direzione, intensità, dissolvenza e condizioni di attivazione. Non duplicare localmente una soluzione equivalente.
+
+Conserva forma, natura, comportamento e varianti intenzionali approvate. Non accorpare effetti con scopi diversi per la sola somiglianza visiva. Il titolare autorizza la manutenzione tecnica e l’armonizzazione della stessa famiglia. Per modifiche sostanziali a un effetto approvato chiedi prima il suo consenso esplicito. Restano valide le regole di integrità delle prove.
+
+A ogni audit del Design System esegui `pnpm motion:check` e la [verifica del riuso](docs/DESIGN-SYSTEM-AUDIT.md#verifica-del-riuso). Riporta anche differenze intenzionali, duplicazioni residue e limiti. Una scansione statica da sola non dimostra l’equivalenza visiva.
+
 ## Privacy della landing e sviluppi futuri
 
 LORUNI è una landing di un cocktail bar, senza pagamenti/account/prenotazioni online. Le decisioni del titolare sono centralizzate in `src/lib/privacy-policy.ts`, con procedura in `docs/PRIVACY-OPERATIONS.md`. MFA confermata dal titolare; DPO e DPIA non richiesti per il perimetro attuale, da rivalutare solo se cambia il rischio/trattamento.

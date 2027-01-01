@@ -102,40 +102,40 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   :is(.action-dialog, .action-command):enabled:not([aria-disabled]) svg:not(.button-shaker) {
-    transition: translate var(--icon-motion, 210ms ease-in-out), scale 140ms ease-in-out;
+    transition: translate var(--icon-motion), scale var(--motion-anticipate);
   }
   .action-dialog:enabled:not([aria-disabled]) .lucide-clock path {
-    transition: transform var(--icon-motion, 210ms ease-in-out);
+    transition: transform var(--icon-motion);
   }
   .action-step:enabled:not([aria-disabled]) .elastic-indicator {
     &[data-press]:not([data-bounce]) { scale: var(--elastic-press); }
     svg { transition: transform var(--elastic-hover-duration) var(--elastic-easing); }
-    path { transition: transform var(--icon-motion, 210ms ease-in-out); }
+    path { transition: transform var(--icon-motion); }
     &[data-bounce] svg { transform: translateY(var(--step-shift)); }
   }
   .action-password:enabled:not([aria-disabled]) .action-eye :is(g, circle) {
-    transition: transform var(--icon-motion, 210ms ease-in-out), opacity var(--icon-motion, 210ms ease-in-out);
+    transition: transform var(--icon-motion), opacity var(--icon-motion);
   }
   .action-button:enabled:not([aria-disabled]) .action-cross {
-    transition: rotate var(--icon-motion, 210ms ease-in-out), scale 140ms ease-in-out;
+    transition: rotate var(--icon-motion), scale var(--motion-anticipate);
   }
-  .action-cross circle { transition: stroke-dashoffset var(--icon-motion), opacity 145ms ease-in-out; }
+  .action-cross circle { transition: stroke-dashoffset var(--icon-motion), opacity var(--motion-fade); }
   .action-button .button-glyph :is(path, rect) {
-    transition: transform var(--icon-motion), stroke-width var(--icon-motion), opacity 145ms ease-in-out;
+    transition: transform var(--icon-motion), stroke-width var(--icon-motion), opacity var(--motion-fade);
   }
   .action-button:not(.back-to-top) .button-content, .action-feedback {
-    transition: opacity 145ms ease-in-out, transform 180ms ease-in-out;
+    transition: opacity var(--motion-fade), transform var(--motion-exit);
   }
   @starting-style {
     .action-feedback { opacity: 0; transform: scale(.65); }
   }
   .action-feedback .lucide-check path {
     stroke-dasharray: 24;
-    transition: stroke-dashoffset 240ms ease-in-out;
+    transition: stroke-dashoffset var(--motion-draw);
     @starting-style { stroke-dashoffset: -24; }
   }
   .action-button:is(.action-left, .action-right)[data-wave="release"] .button-glyph path {
-    animation: action-step 260ms ease-in-out;
+    animation: action-step var(--motion-nudge);
   }
   @keyframes action-step {
     0%, 100% { translate: 0; }

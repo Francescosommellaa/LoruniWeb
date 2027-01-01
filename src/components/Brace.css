@@ -76,7 +76,7 @@ html:has(dialog[data-page-scrollbar="stable"]:modal) { scrollbar-gutter: stable;
       :where(html, .brace):hover:not(:disabled, :has(> :hover)) { --brace-inset: 0px; }
       @media (prefers-reduced-motion: no-preference) {
         :where(html, .brace) {
-          --brace-transition: --brace-inset 210ms ease-in-out;
+          --brace-transition: --brace-inset var(--motion-detail);
           transition: var(--brace-transition);
         }
       }

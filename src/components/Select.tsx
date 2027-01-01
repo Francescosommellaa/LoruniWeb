@@ -5,7 +5,7 @@ import {
 import { ChevronDown } from 'lucide-react'
 import { ActionButton } from './ActionButton'
 import { SelectIcon, SelectItems, SelectOptions, type SelectOption, type SelectGroup } from './SelectOptions'
-import { prepareSelection } from './select-motion'
+import { prepareSelection } from '../motion/selection'
 import { Field, type FieldProps } from './Field'
 import { positionSelect, prepareSelect, revealOption } from './select-position'
 import '../styles/floating-menu.css'

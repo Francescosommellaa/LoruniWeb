@@ -1,3 +1,5 @@
+import { motionMedia } from './runtime'
+
 function inView(row: HTMLElement, view: DOMRect) {
   const box = row.getBoundingClientRect()
   const center = box.top + box.height / 2
@@ -5,8 +7,8 @@ function inView(row: HTMLElement, view: DOMRect) {
 }
 
 export function nearestChoice(list: HTMLElement, target: HTMLElement) {
-  const view = list.closest('[role="listbox"]')!.getBoundingClientRect()
-  const rows = list.querySelectorAll<HTMLElement>('[role="option"][aria-selected="true"]')
+  const view = (list.closest('[role="listbox"], [popover], .brace-window') ?? list).getBoundingClientRect()
+  const rows = list.querySelectorAll<HTMLElement>('[role="option"][aria-selected="true"], a[href][aria-current]:not([aria-current="false"])')
   return [...rows].filter(row => inView(row, view)).sort((a, b) =>
     Math.abs(a.offsetTop - target.offsetTop) - Math.abs(b.offsetTop - target.offsetTop))[0]
 }
@@ -16,7 +18,7 @@ export function nearestChoice(list: HTMLElement, target: HTMLElement) {
 export function prepareSelection(id?: string) {
   const next = id && document.getElementById(id)
   if (!next || next.matches('[aria-selected="true"]') ||
-    matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return
+    matchMedia(motionMedia.static).matches) return
   const list = next.closest<HTMLElement>('.select-options')
   const menu = list?.closest<HTMLElement>('.select-menu:popover-open')
   if (!list || !menu) return

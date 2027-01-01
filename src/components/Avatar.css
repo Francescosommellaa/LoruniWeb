@@ -27,7 +27,7 @@
 .loruni-avatar > [data-visible="false"] { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .loruni-avatar > [data-visible] {
-    transition: opacity var(--icon-motion, 210ms ease-in-out);
+    transition: opacity var(--icon-motion);
   }
 }
 @media (forced-colors: active) {

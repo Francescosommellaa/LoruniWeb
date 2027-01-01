@@ -19,30 +19,14 @@
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
   font: var(--font-ui-body-m);
-  opacity: 0;
-  transform: var(--modal-start);
-  transition: opacity 180ms ease-in-out, transform 180ms ease-in-out,
-    display 180ms allow-discrete, overlay 180ms allow-discrete;
+  --panel-origin: var(--modal-start);
 }
-.loruni-modal::backdrop {
-  background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 64%, transparent);
-  opacity: 0;
-  transition: opacity 180ms ease-in-out, display 180ms allow-discrete, overlay 180ms allow-discrete;
-}
-.loruni-modal[open] {
-  display: flex;
-  transform: none;
-  transition-property: opacity, transform;
-}
-.loruni-modal[open], .loruni-modal[open]::backdrop {
-  opacity: 1;
-  transition-duration: 270ms;
+.loruni-modal::backdrop { background: color-mix(in srgb, var(--colori-semantici-brand-dominant) 64%, transparent); }
+.loruni-modal[open] { display: flex; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .loruni-modal[open] { transition-property: opacity, transform; }
 }
 .loruni-modal:not([open]), .loruni-modal:not([open])::backdrop { pointer-events: none; }
-@starting-style {
-  .loruni-modal[open] { opacity: 0; transform: var(--modal-start); }
-  .loruni-modal[open]::backdrop { opacity: 0; }
-}
 
 .modal-heading, .modal-actions {
   display: flex;
@@ -105,9 +89,4 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
   .modal-actions > button { flex: 1 1 auto; }
-}
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .loruni-modal, .loruni-modal[open], .loruni-modal::backdrop, .loruni-modal[open]::backdrop {
-    transition: none;
-  }
 }

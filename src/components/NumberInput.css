@@ -97,7 +97,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .number-row[data-step] {
     --direction: 1;
-    animation: number-step var(--elastic-hover-duration) ease-out;
+    animation: number-step var(--elastic-hover-duration) var(--motion-out);
   }
   .number-row[data-step="down"] { --direction: -1; }
 }

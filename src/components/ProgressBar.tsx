@@ -38,7 +38,7 @@ export function ProgressBar({
       <div className="progress-track" id={id} role="progressbar" aria-labelledby={name}
         aria-valuemin={0} aria-valuemax={total} aria-valuenow={current}
         aria-valuetext={phase ? amount + ' · ' + phase : amount}>
-        <span className="progress-fill" style={{ transform: 'translateX(' + (ratio - 1) * 100 + '%)' }} />
+        <span className="progress-fill motion-progress" style={{ transform: 'translateX(' + (ratio - 1) * 100 + '%)' }} />
         {stops.slice(1).map((_, index) =>
           <span key={index} className="progress-stop" style={{ left: (index + 1) / stops.length * 100 + '%' }} />
         )}

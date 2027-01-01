@@ -1,10 +1,11 @@
+import { motionMedia } from '../motion/runtime'
 import { createContext, useContext, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 
 const preference = typeof window === 'undefined'
   ? null
-  : window.matchMedia('(prefers-reduced-motion: reduce)')
+  : window.matchMedia(motionMedia.reduced)
 const subscribe = (onChange: () => void) => {
   preference?.addEventListener('change', onChange)
   return () => preference?.removeEventListener('change', onChange)

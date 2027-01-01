@@ -1,3 +1,4 @@
+import { afterFade } from '../motion/runtime'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { ActionButton } from './ActionButton'
@@ -47,15 +48,7 @@ export function Banner({
     const node = root.current
     if (!node || open) return
     // CSS owns reversal. A live preference change cancels the transition.
-    const fade = node.getAnimations().find(a => a instanceof CSSTransition && a.transitionProperty === 'opacity')
-    const remove = () => setMounted(false)
-    if (!fade) return remove()
-    fade.addEventListener('finish', remove)
-    fade.addEventListener('cancel', remove)
-    return () => {
-      fade.removeEventListener('finish', remove)
-      fade.removeEventListener('cancel', remove)
-    }
+    return afterFade(node, () => setMounted(false))
   }, [open])
 
   if (!title.trim()) throw Error('Banner richiede un titolo')

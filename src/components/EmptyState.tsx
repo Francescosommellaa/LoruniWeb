@@ -12,7 +12,7 @@ export type EmptyStateProps = {
 export function EmptyState({ title, description, heading: Heading = 'h2', icon, children }: EmptyStateProps) {
   return (
     <div className="loruni-empty-state">
-      <div className="empty-state-copy">
+      <div className="empty-state-copy motion-rise">
         {icon && <span className="empty-state-icon" aria-hidden="true">{icon}</span>}
         <Heading className="empty-state-title">{title}</Heading>
         <p>{description}</p>

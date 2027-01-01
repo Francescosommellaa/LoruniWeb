@@ -6,7 +6,7 @@ export function Scia({ children, underlined }: {
   children: string
   underlined?: boolean
 }) {
-  return <span className="scia" data-underlined={underlined || undefined}>{children}</span>
+  return <span className="scia motion-progress" data-underlined={underlined || undefined}>{children}</span>
 }
 
 export function SciaContent({ children, icon, position, inline }: {

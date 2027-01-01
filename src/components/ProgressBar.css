@@ -69,9 +69,7 @@
   background: var(--progress-paper);
 }
 .progress-phase { font: var(--font-ui-body-s); }
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .progress-fill { transition: transform 320ms ease-in-out, background-color 170ms ease-in-out; }
-}
+.progress-fill { --progress-property: transform; }
 @media (forced-colors: active) {
   .progress-track { forced-color-adjust: none; background: GrayText; }
   .loruni-progress[data-surface] .progress-fill { background: Highlight; }

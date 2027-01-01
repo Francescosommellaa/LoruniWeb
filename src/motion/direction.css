@@ -1,0 +1,35 @@
+/* Translate only the glyph. The control owns activation and contact. */
+@media (prefers-reduced-motion: no-preference) {
+  .loruni-button[data-prefix-icon] .button-glyph:first-child,
+  .navigation-link[data-variant="ghost"] .button-glyph:first-child { --glyph-direction: -1; }
+
+  .control-surface:is(:not(:disabled, [aria-disabled]), [data-confirmed]) .button-glyph:last-child:not(:only-child),
+  .loruni-button[data-prefix-icon]:is(:not(:disabled, [aria-disabled]), [data-confirmed]) .button-glyph:first-child {
+    translate: calc(var(--glyph-direction, 1) * var(--icon-shift, 0px)) 0;
+    transition: translate var(--icon-motion);
+  }
+  :is(.next, .hero-link) svg { transition: transform var(--icon-motion); }
+  @media (hover: hover) {
+    :is(.next, .hero-link):where([href]):is(:hover, :focus-visible):not(:active) svg {
+      transform: translateX(var(--motion-distance));
+    }
+  }
+  @media (forced-colors: none) {
+    :is(.link-preview, .link-blank) a:where([href]) > svg { transition: translate var(--icon-motion); }
+    @media (hover: hover) {
+      .navigation-link:where([href])[data-variant="ghost"] .button-glyph:first-child:not(:only-child) {
+        translate: calc(var(--glyph-direction) * var(--icon-shift, 0px)) 0;
+        transition: translate var(--icon-motion);
+      }
+      :is(.link-preview, .link-blank) a:where([href]):hover:not(:active) > svg { translate: var(--motion-distance); }
+    }
+    #bar .bar-link svg, .bar-scroll svg, .bar-gallery svg { transition: transform var(--icon-motion); }
+    #bar .bar-link:is(:hover, :focus-visible) svg, .bar-scroll:is(:hover, :focus-visible) svg {
+      transform: translateY(var(--motion-distance));
+    }
+    .bar-gallery button:first-of-type { --glyph-direction: -1; }
+    .bar-gallery button:is(:hover, :focus-visible) svg {
+      transform: translateX(calc(var(--glyph-direction, 1) * var(--motion-distance)));
+    }
+  }
+}

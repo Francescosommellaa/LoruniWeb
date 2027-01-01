@@ -1,3 +1,4 @@
+import { motion, afterFade } from '../motion/runtime'
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactElement } from 'react'
 import { ArrowUp, ChevronLeft, ChevronRight, Copy, Minus, Plus } from 'lucide-react'
 import { ButtonBody, type ButtonProps } from './Button'
@@ -84,15 +85,7 @@ function Feedback({ icon }: { icon?: ReactElement }) {
   if (icon && icon.type !== last?.type) setLast(icon)
   useLayoutEffect(() => {
     if (icon || !last) return
-    const fade = node.current?.getAnimations().find(a => a instanceof CSSTransition && a.transitionProperty === 'opacity')
-    if (!fade) return setLast(undefined)
-    const finish = () => setLast(undefined)
-    fade.addEventListener('finish', finish)
-    fade.addEventListener('cancel', finish)
-    return () => {
-      fade.removeEventListener('finish', finish)
-      fade.removeEventListener('cancel', finish)
-    }
+    return afterFade(node.current, () => setLast(undefined))
   }, [icon, last])
   return last && <span ref={node} className="action-feedback" data-leaving={!icon || undefined}>{last}</span>
 }
@@ -259,7 +252,7 @@ function ActionControl(props: Exclude<Action & Surface, { action: 'dots' }>) {
     const timer = window.setTimeout(() => {
       setResult(undefined)
       reset()
-    }, confirmed ? 900 : 5000)
+    }, confirmed ? motion.copy : 5000)
     return () => window.clearTimeout(timer)
   }, [result, confirmed])
 

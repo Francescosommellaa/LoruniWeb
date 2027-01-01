@@ -1,7 +1,8 @@
+import { motionMedia } from '../../motion/runtime'
 import { useSyncExternalStore } from 'react'
 
-const fine = matchMedia('(hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference) and (forced-colors: none)')
-const motion = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)')
+const fine = matchMedia(motionMedia.fine)
+const motion = matchMedia(motionMedia.visual)
 function subscribe(update: () => void) {
   fine.addEventListener('change', update)
   return () => fine.removeEventListener('change', update)

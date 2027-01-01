@@ -85,7 +85,7 @@
   .feedback-ratings input:enabled:not(:checked):hover + span::after { opacity: .5; }
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .feedback-ratings input:enabled:not(:checked) + span::after {
-      transition: opacity var(--elastic-hover-duration) ease-in-out;
+      transition: opacity var(--elastic-hover-duration) var(--motion-ease);
     }
   }
 }

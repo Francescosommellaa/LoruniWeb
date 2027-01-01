@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { preview } from 'vite'
+import { settledRow } from './painted-row.mjs'
 import { openFoundations, openFoundationsForTap } from './foundations-nav.mjs'
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] || 'playwright')
@@ -33,7 +34,7 @@ async function check(width, height) {
         style.borderTopWidth === '0px' && style.borderBottomWidth === '0px'))), path + ' · divisori o overflow')
     return rows
   }
-  async function states(rows, centerPrivacyLink = false) {
+  async function states(rows, centerPrivacyLink = false, movingFill = false) {
     const first = rows.first()
     await rows.nth(1).focus()
     await page.keyboard.press('Shift+Tab')
@@ -48,8 +49,9 @@ async function check(width, height) {
     }
     const appearance = async () => {
       await first.evaluate(el => Promise.all(el.getAnimations().map(anim => anim.finished)))
-      return first.evaluate(el => [getComputedStyle(el).backgroundColor, el.offsetWidth, el.offsetHeight,
-        getComputedStyle(el).borderRadius, getComputedStyle(el).paddingInlineStart])
+      const fill = movingFill ? await settledRow(first) : null
+      return first.evaluate((el, pixel) => [pixel ?? getComputedStyle(el).backgroundColor, el.offsetWidth, el.offsetHeight,
+        getComputedStyle(el).borderRadius, getComputedStyle(el).paddingInlineStart], fill)
     }
     const rest = await appearance()
     await first.hover()
@@ -103,7 +105,7 @@ async function check(width, height) {
   }
   await open('#fondamenti/spaziature', '.scale > div')
   if (width < 700) await openFoundations(page)
-  await states(page.locator('.reader nav a'))
+  await states(page.locator('.reader nav a'), false, true)
   await open('#fondamenti/tipografia', '.specimen')
   const panels = await open('#fondamenti/colori', 'article .loruni-collapse[data-size=small] .collapse-trigger')
   assert.deepEqual(await panels.allInnerTexts(), Array(6).fill('Variabili CSS'))

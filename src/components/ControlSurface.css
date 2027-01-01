@@ -10,9 +10,6 @@
   initial-value: 0;
 }
 
-:where(.control-surface, .navigation-link, .loruni-link, .breadcrumbs, .loruni-banner) {
-  --icon-motion: 210ms ease-in-out;
-}
 .control-surface, .number-step[data-size] {
   --height: var(--dimensions-control-height-default);
   --glyph: var(--dimensions-icon-m);
@@ -121,7 +118,7 @@
 /* Studio can hold the same visual state for side-by-side comparison. */
 .control-surface[data-sample="hover"]:not(:disabled, [aria-disabled], [data-confirmed]) {
   --feedback: var(--hover);
-  --icon-shift: var(--dimensions-spacing-4);
+  --icon-shift: var(--motion-distance);
   border-color: var(--hover-stroke, var(--stroke));
   color: var(--hover-text, var(--text));
   box-shadow: var(--shade);
@@ -129,7 +126,7 @@
 @media (hover: hover) {
   .control-surface:hover:not(:disabled, [aria-disabled]) {
     --feedback: var(--hover);
-    --icon-shift: var(--dimensions-spacing-4);
+    --icon-shift: var(--motion-distance);
     border-color: var(--hover-stroke, var(--stroke));
     color: var(--hover-text, var(--text));
     box-shadow: var(--shade);
@@ -182,7 +179,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .control-surface:not(:disabled, [aria-disabled]), .control-surface[data-confirmed] {
-    transition: box-shadow 210ms ease-in-out;
+    transition: box-shadow var(--motion-detail);
   }
   .control-surface:has(> .button-wave) {
     isolation: isolate;
@@ -210,17 +207,17 @@
     background: var(--fill);
     /* On exit the receding smoke alone carries the colour back to rest. */
     opacity: min(1, calc(var(--button-front) * 18));
-    transition: --button-front 320ms ease-in-out;
+    transition: --button-front var(--motion-progress);
   }
   @media (hover: hover) {
     .control-surface:hover:has(> .button-wave) {
-      transition: box-shadow 210ms ease-in-out,
-        background-color 650ms ease-in-out -80ms;
+      transition: box-shadow var(--motion-detail),
+        background-color var(--motion-tint) calc(-1 * var(--motion-overlap-time));
     }
     .control-surface:where(:not([data-sample="active"])):hover .button-wave canvas {
       --button-front: 1;
       opacity: min(1, calc(var(--button-front) * 18), calc((1 - var(--button-front)) * 12));
-      transition-duration: 560ms;
+      transition-duration: var(--motion-wave-time);
     }
   }
   .control-surface[data-sample="hover"] .button-wave canvas { --button-front: 1; }
@@ -230,48 +227,40 @@
   }
   .control-surface:is(:active, [data-wave="contact"], [data-sample="active"]):has(> .button-wave) {
     background-color: var(--fill);
-    transition: box-shadow 120ms ease-in-out;
+    transition: box-shadow var(--motion-press);
   }
   .control-surface:is(:active, [data-wave], [data-sample="active"]) .button-wave canvas {
     opacity: 1;
     --button-cut: 0.36;
   }
   .control-surface:is(:active, [data-wave="contact"]) .button-wave canvas {
-    animation: button-flow 3700ms ease-in-out infinite;
-    transition: --button-front 560ms ease-in-out, --button-cut 320ms ease-in-out;
+    animation: button-flow var(--motion-flow) infinite;
+    transition: --button-front var(--motion-wave), --button-cut var(--motion-progress);
   }
   .control-surface[data-wave="confirmed"] .button-wave canvas {
-    animation: button-flow 3700ms ease-in-out infinite paused;
+    animation: button-flow var(--motion-flow) infinite paused;
     --button-cut: 0.68;
-    transition: --button-front 560ms ease-in-out, --button-cut 380ms ease-in-out;
+    transition: --button-front var(--motion-wave), --button-cut var(--motion-glide);
   }
   .control-surface:is([data-wave="release"], [data-wave="return"]):has(> .button-wave) {
-    --release-time: 620ms;
-    transition: box-shadow 210ms ease-in-out;
-    animation: button-release var(--release-time) linear forwards;
+    --release-time: var(--motion-release-time);
+    transition: box-shadow var(--motion-detail);
+    animation: button-release var(--release-time) var(--motion-linear) forwards;
   }
-  .control-surface[data-wave="return"]:has(> .button-wave) { --release-time: 320ms; }
+  .control-surface[data-wave="return"]:has(> .button-wave) { --release-time: var(--motion-progress-time); }
   .control-surface[data-wave="return"]:not(:hover, [data-sample="hover"]) { animation: none; }
   @media (hover: none) {
     .control-surface[data-wave="return"]:has(> .button-wave) { animation: none; }
   }
   .control-surface:is([data-wave="release"], [data-wave="return"]) .button-wave canvas {
-    animation: button-flow 3700ms ease-in-out infinite paused;
+    animation: button-flow var(--motion-flow) infinite paused;
     --button-cut: 1;
-    transition: --button-front 560ms ease-in-out, --button-cut var(--release-time) ease-in-out;
-  }
-  .control-surface:is(:not(:disabled, [aria-disabled]), [data-confirmed]) .button-glyph:last-child:not(:only-child) {
-    translate: var(--icon-shift, 0px) 0;
-    transition: translate var(--icon-motion);
-  }
-  .loruni-button[data-prefix-icon]:is(:not(:disabled, [aria-disabled]), [data-confirmed]) .button-glyph:first-child {
-    translate: calc(-1 * var(--icon-shift, 0px)) 0;
-    transition: translate var(--icon-motion);
+    transition: --button-front var(--motion-wave), --button-cut var(--release-time) var(--motion-ease);
   }
   .control-surface[data-confirmed] > svg {
-    animation: button-settle 320ms ease-in-out;
+    animation: button-settle var(--motion-progress);
   }
-  .control-surface[data-confirmed] > svg path { animation: button-draw 320ms ease-in-out; }
+  .control-surface[data-confirmed] > svg path { animation: button-draw var(--motion-progress); }
 }
 @keyframes button-flow {
   42% { transform: scaleY(1.13); }

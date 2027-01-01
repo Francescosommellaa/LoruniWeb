@@ -23,7 +23,7 @@
   color: inherit;
 }
 /* The section bar and the reader already supply their own persistent marker. */
-.navigation-link[aria-current="page"]:not(:where(.reader nav a, nav:has(> .indicator) a, .navigation-preview nav a)) {
+.navigation-link[aria-current="page"]:not(:where(.reader nav a, nav:has(> .indicator) a, .vertical-menu a, .navigation-preview nav a)) {
   position: relative;
   &::after {
     content: "";
@@ -61,11 +61,5 @@
   color: var(--entry-ink);
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :where(.navigation-link:not(.control-surface, .scia-anchor)) { transition: background-color 180ms ease-in-out, color 180ms ease-in-out; }
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (hover: hover) {
-  .navigation-link:where([href])[data-variant="ghost"] .button-glyph:first-child:not(:only-child) {
-    translate: calc(-1 * var(--icon-shift, 0px)) 0;
-    transition: translate var(--icon-motion);
-  }
+  :where(.navigation-link:not(.control-surface, .scia-anchor)) { transition: background-color var(--motion-exit), color var(--motion-exit); }
 }

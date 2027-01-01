@@ -4,6 +4,22 @@
 
 29 dicembre 2026 · Dal selettore in alto si diffonde una passata di fumo con sfocatura in movimento. Accompagna la dissolvenza tra i fondi con una trama di fumo che si espande dal comando. Anima solo trasformazione, opacità e sfocatura, senza ridisegnare gradienti e maschere a ogni fotogramma. Mantieni fermi i controlli. Al cambio rapido prevale l’ultima scelta. In movimento ridotto e colori forzati interrompi subito l’effetto, senza riprenderlo al ripristino. Anche l’ingresso delle schede si esegue solo quando si apre la pagina.
 
+## Motion System
+
+1 gennaio 2027 · Regola permanente del titolare, [#347](https://github.com/Francescosommellaa/LoruniWeb/issues/347). Prima di aggiungere un movimento confronta origine, destinazione, bersaglio, interruzione e gesto di ritorno. Per comportamenti equivalenti, anche simulati, usa la stessa primitiva. Mantieni nei controlli le geometrie specifiche e gli eventi che ne esprimono la funzione. Una corrispondenza di durata da sola non basta per accorpare due effetti. Per cambiare in modo sostanziale un effetto approvato serve una decisione esplicita del titolare.
+
+[Parametri CSS](../src/motion/tokens.css) e [condizioni JS](../src/motion/runtime.ts) definiscono tempi, curve e condizioni. In Fondamenti → Movimento i quattro esempi di riuso sono affiancati dai gesti di pressione e selezione, icone di comando, apertura e contenuto, messaggi, attesa e orientamento. Per ogni gesto usa la stessa demo e il codice dell’esempio in `ComponentGuide`. Il collegamento testuale apre la guida corrispondente. Mantieni locale la navigazione simulata dentro le demo. Includi `scripts/check-motion-catalog.mjs` nelle verifiche. Verifica riuso e differenze deliberate a ogni audit.
+
+| Gesto | Riuso e differenze deliberate |
+| --- | --- |
+| Esplorazione | `Exploration` muove un fondo dietro le righe. Select, Combobox, MultiSelect e NestedSelect con Filtri mantengono le scelte visibili, la tastiera e le esclusioni. Menu verticale, Fondamenti compatti e Studio/Sito web mantengono i link. In 400 ms il fondo parte dalla scelta e vi rientra. Senza scelta visibile nella lista scorrevole sfuma in 145 ms. La linea orizzontale usa la stessa corsa, misura le colonne e conserva l’ingresso di 180 ms. |
+| Selezione | La maschera scorre con le scritte ferme. Il menu aperto di navigazione può invertire la selezione. Select la conclude durante la chiusura. |
+| Pannelli | `motion-panel` entra in 270 ms e rientra in 180 ms. Modal e conferma distruttiva salgono, Toast parte dal margine, Tooltip dal controllo e Foglio dal bordo senza dissolvenza. Sospesa conserva l’origine sul pulsante e i 270 ms in chiusura delle liste Select. Collapse usa l’altezza intrinseca e lo stesso ingresso del contenuto. |
+| Ingresso | `motion-scale` porta il simbolo dal 91% al 100% in 210 ms in Error e Icon Circle. Empty State e i filtri salgono di Spacing 4 in 210 ms. Solo i filtri aggiungono la dissolvenza da 145 ms. Per l’ingresso di pagina usa Spacing 8 e opacità iniziale 80%. Ricerca scende da 0%, Slider mantiene l’asse fermo e le informative conservano il testo opaco. |
+| Avanzamento | In 320 ms Scia, Misura e Progress Bar seguono il tracciato proprio di ciascun controllo. Per il cambio di spessore o tinta usa 170 ms. |
+| Direzione | Le frecce orizzontali di Button, Link negli esempi e NavigationLink usano Spacing 4 in 210 ms. Mantieni i rispettivi gesti di pressione e focus. Le icone fisse, le diagonali e i passi dello Scroller restano distinti. |
+| Interruzione | Banner, Toast e Action Button aspettano la fine o la cancellazione della dissolvenza. Status Dot e Skeleton ripetono solo il ciclo nato al montaggio. Il ripristino del movimento non riavvia i cicli interrotti. |
+
 ## Famiglie di movimento
 
 29 dicembre 2026 · I riferimenti descrivono i gesti già presenti nel Design System. Si applicano alla proprietà animata. Nello stesso Button convivono l’Onda organica, la direzione dell’icona e il focus funzionale. L’attivazione resta immediata. Non attendere l’ultimo fotogramma per aggiornare il valore, seguire un indirizzo o escludere un comando.

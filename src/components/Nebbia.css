@@ -52,7 +52,7 @@
     mask-image: linear-gradient(to var(--outside, right),
       transparent calc(50% + var(--dimensions-border-default)),
       black calc(50% + var(--dimensions-spacing-2)), transparent);
-    transition: opacity 180ms ease-in-out, visibility 0s 180ms;
+    transition: opacity var(--motion-exit), visibility var(--motion-instant-time) var(--motion-exit-time);
   }
   .nebbia[data-reverse]::after { --outside: left; }
   .nebbia[data-drag]::after { opacity: .15; visibility: visible; transition: none; }

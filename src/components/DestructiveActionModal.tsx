@@ -54,7 +54,7 @@ export function DestructiveActionModal({
   }
 
   return createPortal(
-    <dialog ref={panel} className="destructive-action-modal material-modal" data-surface={surface}
+    <dialog ref={panel} className="destructive-action-modal motion-panel motion-backdrop material-modal" data-surface={surface}
       aria-labelledby={id + '-title'}
       aria-describedby={id + '-description' + (irreversibleDescription ? ' ' + id + '-warning' : '')}
       onCancel={event => { event.preventDefault(); dismiss() }}

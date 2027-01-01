@@ -41,7 +41,7 @@
   transform: scale(1);
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .video-symbol svg { transition: opacity 180ms ease-in-out, transform var(--icon-motion); }
+  .video-symbol svg { transition: opacity var(--motion-exit), transform var(--icon-motion); }
 }
 .video-controls .loruni-slider { flex: 1; }
 .video-controls .field-label {

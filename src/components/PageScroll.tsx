@@ -1,3 +1,4 @@
+import { motionMedia } from '../motion/runtime'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { BackToTop } from './BackToTop'
 import './PageScroll.css'
@@ -14,7 +15,7 @@ export function PageScroll({ home = false, background, route }: {
   useLayoutEffect(() => {
     const edge = end.current!
     const shell = edge.parentElement!
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const reduced = matchMedia(motionMedia.reduced)
     const position = { previous: 0, limit: 0, bottom: null as boolean | null }
     let restoring = route !== undefined
     if (restoring) shell.removeAttribute('data-descending')
@@ -109,7 +110,7 @@ export function PageScroll({ home = false, background, route }: {
   function returnToTop() {
     destination.current = end.current!.parentElement!
     destination.current.querySelector('main')?.focus({ preventScroll: true })
-    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    window.scrollTo({ top: 0, behavior: matchMedia(motionMedia.reduced).matches ? 'instant' : 'smooth' })
   }
 
   return (

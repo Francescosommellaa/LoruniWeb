@@ -46,15 +46,7 @@
   /* An unavailable command may keep keyboard focus. Keep the ring, stop the pulse. */
   :where([data-impulso-soft]:not(:disabled, [aria-disabled="true"]:not([aria-busy], [data-confirmed]))),
   #cc-main [data-impulso-soft] {
-    animation: impulso-soft 220ms ease-out;
+    animation: impulso-soft var(--motion-pulse-time) var(--motion-out);
     animation-composition: add;
   }
-}
-
-@keyframes impulso-soft {
-  from {
-    box-shadow: 0 0 var(--dimensions-spacing-4) var(--dimensions-spacing-2)
-      color-mix(in srgb, var(--impulso-ink) 22%, transparent);
-  }
-  to { box-shadow: 0 0 var(--dimensions-spacing-12) var(--dimensions-spacing-8) transparent; }
 }

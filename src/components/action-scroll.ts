@@ -1,3 +1,4 @@
+import { motionMedia } from '../motion/runtime'
 // Opposite arrows can interrupt the same rail. Only the latest destination
 // should finish when reduced motion changes mid-scroll.
 const activeScrolls = new WeakMap<HTMLElement, { controller: AbortController, target: number }>()
@@ -13,7 +14,7 @@ export function scrollPage(area: HTMLElement) {
 
 export function scrollToStep(area: HTMLElement, target: number, vertical = false) {
   activeScrolls.get(area)?.controller.abort()
-  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const motion = matchMedia(motionMedia.reduced)
   const position = vertical ? { top: target } : { left: target }
   const finish = () => area.scrollTo({ ...position, behavior: 'instant' })
   if (motion.matches) {

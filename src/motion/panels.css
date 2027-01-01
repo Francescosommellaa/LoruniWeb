@@ -1,0 +1,72 @@
+/* Native dialogs, popovers and measured tooltips keep their own origin and lifetime. */
+.motion-panel, .floating-menu {
+  opacity: 0;
+  transform: var(--panel-origin);
+}
+.motion-panel {
+  transition: opacity var(--motion-exit), transform var(--motion-exit), var(--motion-discrete-exit);
+}
+.motion-panel.motion-edge {
+  opacity: 1;
+  transition: transform var(--motion-exit), var(--motion-discrete-exit);
+}
+.motion-backdrop::backdrop {
+  opacity: 0;
+  transition: opacity var(--motion-exit), var(--motion-discrete-exit);
+}
+.motion-panel:is([open], :popover-open:not(.motion-measured), [data-shown]),
+.floating-menu:popover-open, .motion-backdrop[open]::backdrop {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--motion-open-time);
+}
+@starting-style {
+  .motion-panel:is([open], :popover-open:not(.motion-measured)), .floating-menu:popover-open {
+    opacity: 0;
+    transform: var(--panel-origin);
+  }
+  .motion-panel.motion-edge[open], .floating-menu:popover-open { opacity: 1; }
+  .motion-backdrop[open]::backdrop { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .motion-panel, .motion-panel.motion-edge, .motion-panel:is([open], :popover-open:not(.motion-measured), [data-shown]),
+  .motion-backdrop::backdrop, .motion-backdrop[open]::backdrop { transition: none; }
+}
+
+/* A suspended menu unfolds from the trigger. Its labels follow the surface.
+   Select waits for the confirmation layer before folding the list. */
+@media (prefers-reduced-motion: no-preference) {
+  .floating-menu {
+    --panel-origin: translateY(var(--fold-offset, calc(-1 * var(--motion-entry-distance)))) scale(var(--trigger-ratio), .06);
+    pointer-events: none;
+    transition: transform var(--motion-exit), opacity var(--motion-overlap) var(--motion-fold-delay-time),
+      var(--motion-discrete-exit);
+  }
+  .floating-menu:popover-open {
+    pointer-events: auto;
+    --menu-opening: transform var(--motion-open);
+    transition: var(--menu-opening);
+  }
+  .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 0; transition: var(--motion-content-out); }
+  .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 1; transition: var(--motion-content-in); }
+  @starting-style {
+    .floating-menu:popover-open :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) { opacity: 0; }
+  }
+  /* Keep the native top layer only for the visual exit. Other popovers use their own fold. */
+  .select-menu:not(:popover-open):has(.select-options) {
+    --choice-wait: var(--motion-instant-time);
+    --exit-time: calc(var(--choice-wait) + var(--motion-open-time));
+    transition: transform var(--motion-open) var(--choice-wait),
+      opacity var(--motion-press) calc(var(--choice-wait) + var(--motion-reveal-delay-time)),
+      display var(--exit-time) allow-discrete, overlay var(--exit-time) allow-discrete;
+  }
+  .select-menu:not(:popover-open):has(.select-options) :is([role="option"], .floating-caption, .multiselect-tools, .filter-search) {
+    transition: opacity var(--motion-fade) var(--choice-wait);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-menu { --panel-origin: none; }
+  .floating-menu, .floating-menu :is(a, [role="option"], .floating-caption, .multiselect-tools, .action-options) {
+    transition: none;
+  }
+}

@@ -15,8 +15,7 @@
   overflow: hidden;
   overflow-wrap: anywhere;
   font: var(--font-ui-body-m);
-  transform: var(--offscreen);
-  transition: transform 180ms ease-in-out, display 180ms allow-discrete, overlay 180ms allow-discrete;
+  --panel-origin: var(--offscreen);
 }
 
 .loruni-foglio[data-side="left"] {
@@ -41,13 +40,8 @@
 .loruni-foglio[open] {
   display: flex;
   flex-direction: column;
-  transform: none;
-  transition-duration: 270ms;
 }
 .loruni-foglio:not([open]) { pointer-events: none; }
-@starting-style {
-  .loruni-foglio[open] { transform: var(--offscreen); }
-}
 
 .loruni-foglio::backdrop {
   background: color-mix(in srgb, var(--colori-base-neutral-950) 40%, transparent);
@@ -83,7 +77,4 @@
 
 @media (width < 48rem) {
   .loruni-foglio { --pad: var(--dimensions-spacing-16); }
-}
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .loruni-foglio, .loruni-foglio[open] { transition: none; }
 }

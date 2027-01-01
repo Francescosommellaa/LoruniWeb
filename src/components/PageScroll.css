@@ -14,5 +14,5 @@
   text-align: center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-header { transition: translate 300ms ease-in-out, background-color 240ms ease-in-out; }
+  .scroll-header { transition: translate var(--motion-scroll), background-color var(--motion-draw); }
 }

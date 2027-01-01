@@ -99,15 +99,6 @@
   isolation: isolate;
   overflow: clip;
 }
-.select-highlight {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  top: 0;
-  transition: none;
-  background: var(--menu-hover);
-  border-radius: var(--dimensions-radius-m);
-}
 .select-confirm { display: none; }
 .select-confirm > span {
   position: absolute;
@@ -116,23 +107,6 @@
   box-sizing: border-box;
 }
 .select-menu .select-confirm-caption { color: inherit; }
-@media (prefers-reduced-motion: no-preference) {
-  /* Keep the native top layer only for the visual exit. Other popovers use their own fold. */
-  .select-menu:not(:popover-open):has(.select-options) {
-    --choice-wait: 0ms;
-    --exit-time: calc(var(--choice-wait) + 270ms);
-    transition: transform 270ms ease-in-out var(--choice-wait),
-      opacity 120ms ease-in-out calc(var(--choice-wait) + 150ms),
-      display var(--exit-time) allow-discrete, overlay var(--exit-time) allow-discrete;
-  }
-  .select-menu:not(:popover-open):has(.select-options) :is([role="option"], .floating-caption, .multiselect-tools, .filter-search) {
-    transition: opacity 145ms ease-in-out var(--choice-wait);
-  }
-}
-@keyframes select-confirm {
-  from { clip-path: var(--from-choice); }
-  to { clip-path: var(--to-choice); }
-}
 /* Keep the band behind the labels, and mask rows that cannot be explored. */
 .select-options :is(.floating-caption, [aria-disabled="true"]:not([aria-selected="true"])) { position: relative; }
 .select-options :is(.floating-caption, [aria-disabled="true"]:not([aria-selected="true"]))::before {
@@ -144,12 +118,12 @@
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .select-menu:not(:popover-open):has(.select-confirm) {
-    --choice-wait: calc(var(--selection-duration) - 80ms);
+    --choice-wait: calc(var(--selection-duration) - var(--motion-overlap-time));
   }
   /* Fade the two inks together so the text underneath never bleeds through. */
   .select-menu:not(:popover-open) .select-options:has(.select-confirm) {
     opacity: 0;
-    transition: opacity 145ms ease-in-out var(--choice-wait);
+    transition: opacity var(--motion-fade) var(--choice-wait);
   }
   .select-menu:not(:popover-open) .select-options:has(.select-confirm) :is([role="option"], .floating-caption) {
     opacity: 1;
@@ -167,18 +141,10 @@
     color: var(--menu-paper);
     animation: select-confirm var(--selection-duration) var(--selection-easing) both;
   }
-  .select-highlight {
-    transition: transform var(--selection-duration) var(--selection-easing),
-      height var(--selection-duration) var(--selection-easing), opacity 145ms ease-in-out;
-  }
-  @starting-style {
-    .select-highlight[data-appear] { opacity: 0; }
-  }
 }
 @media (forced-colors: active) {
   /* Cancel the delayed fold too, so restoring colors cannot replay a transfer. */
   .select-menu:not(:popover-open):has(.select-confirm) { transition: none; }
-  .select-highlight { border: var(--dimensions-border-default) solid Highlight; }
 }
 .select-menu [role="option"] {
   cursor: pointer;

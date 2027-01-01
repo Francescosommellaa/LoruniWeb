@@ -38,7 +38,7 @@ export function Error(props: ErrorProps) {
   const { label = 'Errore', size = 'medium', error, children } = props
   return (
     <div className="loruni-error" data-size={size}>
-      <CircleAlert aria-hidden="true" />
+      <CircleAlert className="motion-scale" aria-hidden="true" />
       <div>
         {label && <><strong>{label}</strong>{' · '}</>}
         {error?.message}{error && children != null && ' '}{children}

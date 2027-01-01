@@ -1,3 +1,4 @@
+import { motionMedia } from '../motion/runtime'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ChoiceSwitch, type ChoiceSwitchProps } from './ChoiceSwitch'
 import { Field } from './Field'
@@ -51,7 +52,7 @@ function BinarySwitch(options: BinarySwitchProps) {
   return <div className="loruni-switch elastic-choice" data-size={size} data-label-position={label === undefined ? 'none' : labelPosition}
     onPointerEnter={event => {
       if (event.pointerType !== 'mouse' || event.buttons || input.current!.matches(':disabled')) return
-      const motion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)')
+      const motion = matchMedia(motionMedia.hover)
       if (motion.matches) setHover(motion)
     }}
     onPointerLeave={event => {

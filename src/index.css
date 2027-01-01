@@ -12,7 +12,6 @@
   -moz-osx-font-smoothing: grayscale;
   color-scheme: light;
   --page-gutter: clamp(var(--dimensions-spacing-20), 5vw, var(--dimensions-spacing-96));
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html { scroll-behavior: smooth; }
@@ -44,7 +43,7 @@ button:enabled { cursor: pointer; }
   transform: translateY(-200%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .skip-link { transition: transform 180ms ease-in-out; }
+  .skip-link { transition: transform var(--motion-exit); }
 }
 .skip-link:focus { transform: translateY(0); }
 #main:focus { outline: none; }

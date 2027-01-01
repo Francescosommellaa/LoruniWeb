@@ -1,3 +1,4 @@
+import { motionMedia } from '../motion/runtime'
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Maximize, Minimize, Pause, Play, RotateCcw } from 'lucide-react'
 import { Button } from './Button'
@@ -22,7 +23,7 @@ export type VideoProps = {
 // A timeupdate may render just one player before the media query dispatches
 // change. Publish the new preference to all players in the same event.
 const motion = typeof window === 'undefined' ? null :
-  window.matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)')
+  window.matchMedia(motionMedia.visual)
 const listeners = new Set<() => void>()
 let motionAllowed = motion?.matches ?? false
 const notify = () => {

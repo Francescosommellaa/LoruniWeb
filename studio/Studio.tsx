@@ -1,3 +1,5 @@
+import { gestureCount } from './motion/gestures'
+import { Exploration } from '../src/motion/Exploration'
 import { Cursor, DocumentCursor } from '../src/components/cursor/Cursor'
 import { ThemeSwitch } from '../src/components/ThemeSwitch'
 import { Topbar } from '../src/components/Topbar'
@@ -85,7 +87,7 @@ const topics = [
   { id: 'raggi', title: 'Raggi e bordi', intro: 'Per le superfici annidate mantieni, quando possibile, lo stesso centro di curvatura.', content: Radii },
   { id: 'materiali', title: 'Materiali', intro: 'Ogni materiale combina fondo, bordo, raggio e ombra. Scegli il livello più basso che distingue il contenuto da ciò che lo circonda.', content: Materials },
   { id: 'dimensioni', title: 'Dimensioni', intro: 'Distingui la dimensione dell’icona dall’area che risponde al tocco. Nei controlli touch usa l’altezza dedicata.', content: () => <><h2>Altezza dei controlli</h2><Scale kind="control-height" /><h2>Icone</h2><Scale kind="icon" /></> },
-  { id: 'movimento', title: 'Movimento', intro: 'Un passaggio rapido di luce accompagna il cambio di scena. La sfocatura resta sullo sfondo.', content: Motion },
+  { id: 'movimento', title: 'Movimento', intro: `Esplora quattro animazioni condivise e ${gestureCount} gesti nei componenti. Ogni esempio include il codice per riutilizzarlo.`, content: () => <Motion catalog={componentPages} /> },
   { id: 'marchio', title: 'Marchio', intro: 'Per gli spazi piccoli scegli il logotipo o il pittogramma. Riserva il logo completo ai formati grandi.', content: Marks },
 ]
 
@@ -316,6 +318,7 @@ function SiteSwitcher({ surface }: { surface: 'light' | 'dark' }) {
         <Brace nativeFocus label="Destinazioni" surface={surface}>
           <NavigationLink href="#panoramica" aria-current="true" {...prepare('panoramica')}>Studio</NavigationLink>
           <NavigationLink href="https://loruni.it/" target="_blank" rel="noreferrer" icon={ArrowUpRight}>Sito web</NavigationLink>
+          <Exploration />
         </Brace>
       </div>
     </div>

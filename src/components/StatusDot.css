@@ -61,7 +61,7 @@
   to { opacity: 0; transform: scale(2.5); }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .status-dot-wave { animation: status-dot-pulse 1120ms ease-in-out; }
+  .status-dot-wave { animation: status-dot-pulse var(--motion-status); }
 }
 @media (forced-colors: active) {
   .status-dot-mark { background: CanvasText; }

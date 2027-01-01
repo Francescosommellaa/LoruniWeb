@@ -1,3 +1,4 @@
+import { settledRow } from './painted-row.mjs'
 import { simulate } from './demo-actions.mjs'
 import { navigationReference } from './navigation-reference.mjs'
 // After both builds. Reuse Chrome and an installed copy of Playwright.
@@ -30,14 +31,14 @@ function contrast(a, b) {
 }
 
 // Check the text against the base and the moving front, including a transparent Ghost.
-async function readable(link) {
+async function readable(link, painted) {
   const [text, background, wave] = await link.evaluate(el => {
-    const ink = getComputedStyle(el)
+    const ink = getComputedStyle(el.ariaCurrent === 'page' && el.closest('.vertical-menu')?.querySelector('.vertical-selection') || el)
     const canvas = el.querySelector('canvas')
     return [ink.color, ink.backgroundColor === 'rgba(0, 0, 0, 0)' ? getComputedStyle(document.body).backgroundColor : ink.backgroundColor,
       canvas && getComputedStyle(canvas).color]
   })
-  for (const fill of [background, wave].filter(Boolean)) assert.ok(contrast(text, fill) >= 4.5, text + ' on ' + fill)
+  for (const fill of [painted ?? background, wave].filter(Boolean)) assert.ok(contrast(text, fill) >= 4.5, text + ' on ' + fill)
 }
 
 async function marked(link) {
@@ -91,24 +92,24 @@ try {
     assert.ok(await regular.first().evaluate(a => a.matches(':focus-visible') && getComputedStyle(a).outlineWidth === '2px'))
     const [ring, paper] = await regular.first().evaluate(a => [getComputedStyle(a).outlineColor, getComputedStyle(document.body).backgroundColor])
     assert.ok(contrast(ring, paper) >= 3)
-    async function interaction(link, isCurrent = false) {
+    async function interaction(link, isCurrent = false, movingFill = false) {
       await link.scrollIntoViewIfNeeded()
-      await readable(link)
+      const background = () => movingFill ? settledRow(link) : link.evaluate(a => getComputedStyle(a).backgroundColor)
+      await readable(link, movingFill ? await background() : undefined)
       if (touch) return
       const bounds = await link.boundingBox()
-      const background = () => link.evaluate(a => getComputedStyle(a).backgroundColor)
       const rest = await background()
       await link.hover()
       await page.waitForTimeout(720)
       const hover = await background()
       assert.notEqual(hover, rest, 'il passaggio è riconoscibile')
-      await readable(link)
+      await readable(link, movingFill ? await background() : undefined)
       if (isCurrent) await marked(link)
       await page.mouse.down()
       await page.waitForTimeout(380)
       assert.ok(await link.evaluate(a => a.matches(':active')))
       assert.notEqual(await background(), hover, 'la pressione si distingue dal passaggio')
-      await readable(link)
+      await readable(link, movingFill ? await background() : undefined)
       if (isCurrent) await marked(link)
       assert.deepEqual(await link.boundingBox(), bounds)
       await page.mouse.move(0, 0)
@@ -116,7 +117,8 @@ try {
       await page.waitForTimeout(360)
       assert.deepEqual(await link.boundingBox(), bounds)
     }
-    for (const link of [regular.first(), regular.last(), ...await guide.locator('.navigation-surfaces a').all()]) {
+    for (const link of [regular.first(), regular.last()]) await interaction(link, false, true)
+    for (const link of await guide.locator('.navigation-surfaces a').all()) {
       await interaction(link)
     }
     await navigationReference(page)

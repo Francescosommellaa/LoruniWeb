@@ -1,0 +1,81 @@
+.motion-family {
+  margin-top: var(--dimensions-spacing-32);
+  padding-top: var(--dimensions-spacing-32);
+  border-top: var(--rule);
+}
+.motion-family .example-heading { align-items: flex-start; flex-direction: column; }
+.motion-choices {
+  display: flex;
+  gap: var(--dimensions-spacing-4);
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin-block: var(--dimensions-spacing-8);
+}
+.motion-choices button[aria-pressed=true] { border-color: var(--ink); }
+.motion-family .example-frame, .motion-live { min-width: 0; }
+/* Keep the reference on its own line when the instruction wraps on mobile. */
+@container studio (width < 44rem) {
+  .motion-family .example-heading + p > .loruni-link[data-inline] {
+    display: block;
+    width: fit-content;
+    margin-block-start: var(--dimensions-spacing-4);
+  }
+}
+/* Keep the real hit areas when large text leaves less than a row of space. */
+@container studio (width < 18rem) {
+  .motion-live :is(.action-bar:has(.action-step), .preview-directions) {
+    flex-direction: column;
+    align-items: center;
+  }
+  .motion-live .preview-result {
+    min-width: 0;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .motion-live .misura-row .loruni-misura {
+    max-inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+  .motion-live:has(.multiselect) { overflow-x: auto; }
+  .motion-live .field-demo:has(.multiselect) { min-inline-size: 15rem; }
+}
+.motion-library { container-type: inline-size; }
+.motion-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--dimensions-spacing-32);
+  row-gap: var(--dimensions-spacing-16);
+  align-items: center;
+  padding-block: var(--dimensions-spacing-32);
+  border-top: var(--rule);
+}
+.motion-sample h3 { margin: 0; font: var(--font-ui-heading-m); }
+.motion-sample small { margin-block: var(--dimensions-spacing-4) var(--dimensions-spacing-12); }
+.motion-sample > .loruni-collapse { grid-column: 1 / -1; min-width: 0; }
+.motion-usage { overflow-wrap: anywhere; margin-block: var(--dimensions-spacing-12); font: var(--font-ui-body-s); }
+.motion-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: var(--dimensions-spacing-16);
+  padding: var(--dimensions-spacing-20);
+  border: var(--rule);
+  border-radius: var(--edge);
+}
+.motion-demo .navigation-preview { width: min(100%, 14rem); }
+.motion-values {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--dimensions-spacing-16);
+}
+@container (width < 38rem) {
+  .motion-sample { grid-template-columns: minmax(0, 1fr); }
+}
+@container (width < 20rem) {
+  .motion-demo { padding: var(--dimensions-spacing-12); }
+  .motion-values { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+}

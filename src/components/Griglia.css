@@ -74,7 +74,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .griglia-cella { transition: background-color 210ms ease-in-out; }
+  .griglia-cella { transition: background-color var(--motion-detail); }
 }
 
 .griglia-croci {

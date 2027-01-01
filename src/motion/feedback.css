@@ -1,0 +1,51 @@
+/* Search travels down and pages travel up. A stationary axis and a legal
+   page without fading retain their own names for the navigation lifecycle. */
+@keyframes enter {
+  from {
+    opacity: var(--entry-opacity, var(--motion-entry-opacity));
+    transform: translateY(calc(var(--entry-direction, 1) * var(--motion-entry-distance)));
+  }
+}
+@keyframes slider-enter { from { opacity: var(--motion-entry-opacity); } }
+@keyframes legal-enter { from { transform: translateY(var(--motion-entry-distance)); } }
+
+.motion-scale, .motion-rise, .motion-progress { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-rise.motion-fade {
+    transition: opacity var(--motion-fade), translate var(--motion-detail);
+    @starting-style { opacity: 0; }
+  }
+  @starting-style {
+    .motion-rise { translate: 0 var(--motion-distance); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-scale {
+    transition: scale var(--motion-detail);
+    @starting-style { scale: var(--motion-scale-from); }
+  }
+  .motion-rise:not(.motion-fade) { transition: translate var(--motion-detail); }
+  .motion-progress:not([data-pending]) {
+    transition: var(--progress-property) var(--motion-progress);
+  }
+  .motion-progress.progress-fill {
+    transition: var(--progress-property) var(--motion-progress), background-color var(--motion-detail-fast);
+  }
+  .motion-progress:not([data-pending]) .misura-fill { transition: stroke var(--motion-detail-fast); }
+  .scia-anchor:where([href]) .motion-progress::after { transition: height var(--motion-detail-fast); }
+}
+
+@keyframes impulso-soft {
+  from {
+    box-shadow: 0 0 var(--dimensions-spacing-4) var(--dimensions-spacing-2)
+      color-mix(in srgb, var(--impulso-ink) 22%, transparent);
+  }
+  to { box-shadow: 0 0 var(--dimensions-spacing-12) var(--dimensions-spacing-8) transparent; }
+}
+
+@keyframes elastic-bounce {
+  from { scale: var(--from-scale); }
+  20% { scale: .76; }
+  58% { scale: var(--elastic-peak); }
+  to { scale: 1; }
+}

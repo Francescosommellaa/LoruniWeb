@@ -1,0 +1,128 @@
+.motion-highlight {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  transition: none;
+  background: var(--menu-hover);
+  border-radius: var(--highlight-radius, var(--dimensions-radius-m));
+}
+
+@keyframes select-confirm {
+  from { clip-path: var(--from-choice); }
+  to { clip-path: var(--to-choice); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .motion-highlight {
+    transition: transform var(--selection-duration) var(--selection-easing),
+      height var(--selection-duration) var(--selection-easing), opacity var(--motion-fade);
+  }
+  @starting-style {
+    .motion-highlight[data-appear] { opacity: 0; }
+  }
+}
+@media (forced-colors: active) {
+  .motion-highlight { border: var(--dimensions-border-default) solid Highlight; }
+}
+
+@property --section-slide {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+.section-line.moving { --section-slide: 0; }
+.section-line {
+  pointer-events: none;
+  position: absolute;
+  grid-column: var(--section-track) / span 1;
+  inset: auto 0 var(--dimensions-spacing-4);
+  transition: none;
+  transform-origin: left center;
+  height: var(--dimensions-border-strong);
+  background: var(--accent);
+}
+.section-hover {
+  background: var(--colori-base-vermilion-200);
+  opacity: 0;
+}
+@media (hover: hover) {
+  .section-hover[data-hover] { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .indicator { background: Highlight; }
+  .section-hover { background: CanvasText; }
+}
+
+/* Clip the inverse labels and the fill together so text stays readable throughout the slide. */
+.vertical-menu {
+  --highlight-radius: var(--radius-touch);
+  --menu-gap: var(--dimensions-spacing-4);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--menu-gap);
+}
+.vertical-selection {
+  background: var(--ink, var(--menu-ink));
+  color: var(--paper, var(--menu-paper));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  --step: calc((100% + var(--menu-gap)) / var(--rows));
+  clip-path: inset(calc(var(--step) * var(--row)) 0
+    calc(var(--step) * (var(--rows) - var(--row) - 1)) round var(--radius-touch));
+  grid-auto-rows: inherit;
+  gap: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+.vertical-selection > span {
+  display: flex;
+  align-items: center;
+  padding: var(--dimensions-spacing-8) var(--dimensions-spacing-16);
+  font: var(--font-ui-label-m);
+}
+@media (forced-colors: active) {
+  .vertical-menu .vertical-selection {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-line.moving, .section-hover, .vertical-selection {
+    transition-duration: var(--selection-duration);
+    transition-timing-function: var(--selection-easing);
+  }
+  .section-line.moving {
+    transition-property: --section-slide;
+    --travel: var(--section-slide);
+    /* A new viewport or text size can lay out before the old slide is cancelled. */
+    @supports (opacity: sign(1px)) {
+      --width-change: abs(100vw - var(--slide-viewport));
+      --type-change: abs(1rem - var(--slide-rem));
+      --travel: min(var(--section-slide), max(0, sign(.5px - var(--width-change))), max(0, sign(.01px - var(--type-change))));
+    }
+    transform: translate(calc(var(--travel) * var(--slide-x)), calc(var(--travel) * var(--slide-y)))
+      scaleX(calc(1 + var(--travel) * var(--slide-scale)));
+  }
+  .section-hover { transition-property: opacity; }
+  .section-hover.moving { transition-property: opacity, --section-slide; }
+  .section-hover[data-hover] { transition-duration: var(--motion-exit-time), var(--selection-duration); }
+  .vertical-selection {
+    transition-property: clip-path, background-color;
+    transition-duration: var(--selection-duration), var(--motion-exit-time);
+  }
+}
+
+/* Let the band paint through. Press and the confirmed link own their fills. */
+.vertical-menu .index-entry[href]:not(:active),
+.floating-menu:has(> .motion-highlight) .index-entry[href]:not([aria-current], :active) {
+  background-color: transparent;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .section-line.moving, .section-hover, .vertical-menu .vertical-selection { transition: none; }
+}

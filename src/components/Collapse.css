@@ -85,11 +85,11 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .collapse-panel {
-    transition: grid-template-rows 270ms ease-in-out, overflow 0s 270ms allow-discrete;
+    transition: grid-template-rows var(--motion-open), overflow var(--motion-instant-time) var(--motion-open-time) allow-discrete;
   }
   .collapse-panel[inert] {
-    transition: grid-template-rows 180ms ease-in-out, visibility 0s 180ms;
+    transition: grid-template-rows var(--motion-exit), visibility var(--motion-instant-time) var(--motion-exit-time);
   }
-  .collapse-track { transition: opacity 145ms ease-in-out 65ms; }
-  .collapse-panel[inert] > .collapse-track { opacity: 0; transition: opacity 85ms ease-in-out; }
+  .collapse-track { transition: var(--motion-content-in); }
+  .collapse-panel[inert] > .collapse-track { opacity: 0; transition: var(--motion-content-out); }
 }

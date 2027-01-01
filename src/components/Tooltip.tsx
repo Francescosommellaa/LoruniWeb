@@ -1,3 +1,4 @@
+import { motion } from '../motion/runtime'
 import { cloneElement, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactElement, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ControlHints, type ControlHintProps } from './control-hints'
@@ -161,7 +162,7 @@ function bindTooltip(tip: HTMLElement, delay: number, anchor = tip.parentElement
     hovered = false
     anchor.removeEventListener('pointermove', schedule)
     window.clearTimeout(timer)
-    if (!focused && !touched) timer = window.setTimeout(close, 100)
+    if (!focused && !touched) timer = window.setTimeout(close, motion.tooltip.leave)
   }
   anchor.addEventListener('pointerenter', enter, { signal })
   anchor.addEventListener('pointerleave', leave, { signal })
@@ -205,13 +206,13 @@ function bindTooltip(tip: HTMLElement, delay: number, anchor = tip.parentElement
 
 type PanelProps = Omit<TooltipProps, 'trigger'> & { id: string, anchor?: HTMLElement }
 
-function TooltipPanel({ id, anchor, children, delay = 150, arrow = true, textAlign = 'center', variant }: PanelProps) {
+function TooltipPanel({ id, anchor, children, delay = motion.tooltip.enter, arrow = true, textAlign = 'center', variant }: PanelProps) {
   const panel = useRef<HTMLSpanElement>(null)
   const Icon = variant && icons[variant]
   useLayoutEffect(() => bindTooltip(panel.current!, delay, anchor), [delay, anchor])
   // Portal events travel up the React tree. They belong to the hint alone,
   // including when a calendar or another popover contains the trigger.
-  return <span ref={panel} id={id} role="tooltip" popover="manual" className="loruni-tooltip material-tooltip"
+  return <span ref={panel} id={id} role="tooltip" popover="manual" className="loruni-tooltip motion-panel motion-measured material-tooltip"
     onBeforeToggle={event => event.stopPropagation()} onToggle={event => event.stopPropagation()}
     data-arrow={arrow || undefined} data-variant={variant} style={{ textAlign }}>
     {Icon && <Icon aria-hidden="true" />}

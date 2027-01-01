@@ -88,6 +88,8 @@ main { outline: none; overflow-wrap: anywhere; padding-bottom: var(--dimensions-
   overscroll-behavior: contain;
 }
 #destinations .brace > div {
+  position: relative;
+  isolation: isolate;
   padding: var(--dimensions-spacing-8);
 }
 @media (hover: hover) {
@@ -116,33 +118,6 @@ nav:where(.section-nav) a {
   color: var(--secondary);
 }
 nav:where(.section-nav) a[aria-current] { color: var(--ink); }
-@property --section-slide {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-.section-line.moving { --section-slide: 0; }
-.section-line {
-  pointer-events: none;
-  position: absolute;
-  grid-column: var(--section-track) / span 1;
-  inset: auto 0 var(--dimensions-spacing-4);
-  transition: none;
-  transform-origin: left center;
-  height: var(--dimensions-border-strong);
-  background: var(--accent);
-}
-.section-hover {
-  background: var(--colori-base-vermilion-200);
-  opacity: 0;
-}
-@media (hover: hover) {
-  .section-hover[data-hover] { opacity: 1; }
-}
-@media (forced-colors: active) {
-  .indicator { background: Highlight; }
-  .section-hover { background: CanvasText; }
-}
 .hero {
   position: relative;
   isolation: isolate;
@@ -322,16 +297,11 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
   z-index: 2;
   transition: none;
 }
-.reader > .vertical-menu {
-  display: grid;
-  --menu-gap: var(--dimensions-spacing-4);
-  gap: var(--menu-gap);
-}
 .studio-shell[data-descending] > .scroll-header:not(:has(:focus-visible, :popover-open)) ~ main .reader > nav {
   translate: 0 calc(-1 * var(--nav-lift));
 }
 @media (prefers-reduced-motion: no-preference) {
-  .reader > nav { transition: translate 300ms ease-in-out; }
+  .reader > nav { transition: translate var(--motion-scroll); }
 }
 .reader > .compact-nav {
   --nav-lift: var(--dimensions-spacing-64);
@@ -384,7 +354,6 @@ nav:where(.section-nav) a[aria-current] { color: var(--ink); }
     scroll-margin-top: calc(var(--reader-header) + var(--dimensions-control-height-touch) + var(--dimensions-spacing-24));
   }
 }
-.vertical-menu .vertical-selection { background: var(--ink); color: var(--paper); }
 article { max-width: 56rem; }
 .components { margin: var(--dimensions-spacing-48) auto; }
 .lead {
@@ -611,81 +580,56 @@ article section + p { margin-top: var(--dimensions-spacing-16); }
 .switcher button:active { background: var(--colori-semantici-ui-surface-subtle); }
 nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active { color: var(--colori-base-earth-600); }
 @media (prefers-reduced-motion: no-preference) {
-  .section-line.moving, .section-hover, .vertical-selection {
-    transition-duration: var(--selection-duration);
-    transition-timing-function: var(--selection-easing);
-  }
-  .section-line.moving {
-    transition-property: --section-slide;
-    --travel: var(--section-slide);
-    /* A new viewport or text size can lay out before the old slide is cancelled. */
-    @supports (opacity: sign(1px)) {
-      --width-change: abs(100vw - var(--slide-viewport));
-      --type-change: abs(1rem - var(--slide-rem));
-      --travel: min(var(--section-slide), max(0, sign(.5px - var(--width-change))), max(0, sign(.01px - var(--type-change))));
-    }
-    transform: translate(calc(var(--travel) * var(--slide-x)), calc(var(--travel) * var(--slide-y)))
-      scaleX(calc(1 + var(--travel) * var(--slide-scale)));
-  }
-  .section-hover { transition-property: opacity; }
-  .section-hover.moving { transition-property: opacity, --section-slide; }
-  .section-hover[data-hover] { transition-duration: 180ms, var(--selection-duration); }
-  .vertical-selection {
-    transition-property: clip-path, background-color;
-    transition-duration: var(--selection-duration), 180ms;
-  }
-  article, .hero, .gallery, .index-title { animation: enter 210ms ease-in-out; }
+  article, .hero, .gallery, .index-title { animation: enter var(--motion-detail); }
   .hero::after {
     /* Reveal the light by moving the veil, keeping the large blur static. */
     transform-origin: left center;
-    animation: sweep 320ms ease-in-out;
+    animation: sweep var(--motion-progress);
   }
-  .motion-study .trail { animation: dash 470ms ease-in-out; }
-  .gallery a > span svg, .hero-link { transition: transform 220ms ease-in-out; }
-  :is(.next, .hero-link) svg { transition: transform var(--icon-motion); }
+  .motion-study .trail { animation: dash var(--motion-trail); }
+  .gallery a > span svg, .hero-link { transition: transform var(--motion-pulse); }
   .hero-link:where([href]):active { transform: scale(.98); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .gallery a:where([href]):hover > span svg { transform: translate(2px, -2px); }
-  :is(.next, .hero-link):where([href]):is(:hover, :focus-visible):not(:active) svg { transform: translateX(var(--dimensions-spacing-4)); }
-  .gallery a:where([href]):hover .trail { animation: dash 400ms ease-in-out; }
+  .gallery a:where([href]):hover .trail { animation: dash var(--motion-selection); }
   .gallery a:where([href]):hover .colori i {
-    animation: swatch 320ms ease-in-out calc((4 - var(--index)) * 35ms) backwards;
+    animation: swatch var(--motion-progress) calc((4 - var(--index)) * var(--motion-stack-delay-time)) backwards;
   }
-  .gallery a:where([href]):hover .letters span { --rise: 10cqw; animation: baseline 420ms ease-in-out; }
-  .gallery a:where([href]):hover .letters em { --rise: -10cqw; animation: baseline 400ms ease-in-out 54ms backwards; }
-  .gallery a:where([href]):hover .gradienti .halo { animation: diffuse 460ms ease-in-out; }
-  .gallery a:where([href]):hover .gradienti .art { animation: bloom 460ms ease-in-out; }
+  .gallery a:where([href]):hover .letters span { --rise: 10cqw; animation: baseline var(--motion-lift); }
+  .gallery a:where([href]):hover .letters em { --rise: -10cqw; animation: baseline var(--motion-selection) var(--motion-trace-delay-time) backwards; }
+  .gallery a:where([href]):hover .gradienti .halo { animation: diffuse var(--motion-diffuse); }
+  .gallery a:where([href]):hover .gradienti .art { animation: bloom var(--motion-diffuse); }
   .gallery a:where([href]):hover .gradienti .art::after {
     content: "";
     position: absolute;
     inset: 0;
     background: var(--accent);
     opacity: 0;
-    animation: seed 450ms ease-in-out;
+    animation: seed var(--motion-reveal);
   }
-  .gallery a:where([href]):hover .spaziature i { animation: separate 440ms ease-in-out; }
+  .gallery a:where([href]):hover .spaziature i { animation: separate var(--motion-spread); }
   .gallery a:where([href]):hover .dimensioni i {
-    animation: fan 350ms ease-in-out calc((4 - var(--index)) * 27ms) backwards;
+    animation: fan var(--motion-fan) calc((4 - var(--index)) * var(--motion-fan-delay-time)) backwards;
   }
-  .gallery a:where([href]):hover .dimensioni i:last-child { animation: lead 440ms ease-in-out; }
-  .gallery a:where([href]):hover .raggi g { --delay: 0ms; }
-  .gallery a:where([href]):hover .raggi g:nth-of-type(2) { --delay: 27ms; }
-  .gallery a:where([href]):hover .raggi g:nth-of-type(3) { --delay: 54ms; }
+  .gallery a:where([href]):hover .dimensioni i:last-child { animation: lead var(--motion-spread); }
+  .gallery a:where([href]):hover .raggi g { --delay: var(--motion-instant-time); }
+  .gallery a:where([href]):hover .raggi g:nth-of-type(2) { --delay: var(--motion-fan-delay-time); }
+  .gallery a:where([href]):hover .raggi g:nth-of-type(3) { --delay: var(--motion-trace-delay-time); }
   .gallery a:where([href]):hover .raggi .stroke {
     stroke-dasharray: 1;
-    animation: draw 405ms ease-in-out var(--delay) backwards;
+    animation: draw var(--motion-trace) var(--delay) backwards;
   }
   .gallery a:where([href]):hover .raggi .glow {
     stroke-dasharray: .22 1.25;
     stroke-width: 8;
     stroke-linecap: round;
     filter: blur(2px);
-    animation: travel 405ms ease-in-out var(--delay);
+    animation: travel var(--motion-trace) var(--delay);
   }
-  .gallery a:where([href]):hover .materiali i { --stack: 30.65%; animation: lift 420ms ease-in-out; }
-  .gallery a:where([href]):hover .materiali i + i { --stack: -30.65%; animation-delay: 35ms; animation-fill-mode: backwards; }
-  .gallery a:where([href]):hover .marchio img { animation: reveal-mark 450ms ease-in-out; }
+  .gallery a:where([href]):hover .materiali i { --stack: 30.65%; animation: lift var(--motion-lift); }
+  .gallery a:where([href]):hover .materiali i + i { --stack: -30.65%; animation-delay: var(--motion-stack-delay-time); animation-fill-mode: backwards; }
+  .gallery a:where([href]):hover .marchio img { animation: reveal-mark var(--motion-reveal); }
   .gallery a:where([href]):hover .marchio .art::before {
     content: "";
     position: absolute;
@@ -693,17 +637,14 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
     background: var(--colori-base-vermilion-100);
     filter: blur(3cqw);
     opacity: 0;
-    animation: gleam 450ms ease-in-out;
+    animation: gleam var(--motion-reveal);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .section-line.moving, .vertical-selection, a svg, .hero-link { transition: none; }
+  a svg, .hero-link { transition: none; }
 }
 @keyframes sweep {
   from { transform: scaleX(1.32); }
-}
-@keyframes enter {
-  from { opacity: .8; transform: translateY(var(--dimensions-spacing-8)); }
 }
 @keyframes swatch {
   from { transform: translateX(calc(-12cqw - var(--index) * 14cqw)); filter: blur(1.6cqw); opacity: 0; }
@@ -816,14 +757,14 @@ nav:where(.section-nav) a:where([href]):active, .gallery a:where([href]):active 
 }
 @container studio (width < 17.5rem) {
   .studio-shell { --bar-rows: 5; }
-  header nav.section-nav {
+  header nav.section-nav, .motion-live .navigation-horizontal nav.section-nav {
     grid-auto-flow: row;
     grid-template-columns: max-content;
     justify-content: center;
     gap: 0;
   }
   header .section-nav a { justify-content: center; }
-  header .section-line { grid-area: var(--section-track) / 1 / span 1 / span 1; }
+  header .section-line, .motion-live .navigation-horizontal .section-line { grid-area: var(--section-track) / 1 / span 1 / span 1; }
 }
 @media (max-width: 40rem) {
   .index-group { grid-template-columns: minmax(0, 1fr); }

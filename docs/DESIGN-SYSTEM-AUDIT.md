@@ -6,6 +6,15 @@ Le 20 schede dell’indice sono state aperte in Chrome a 1440, 390 e 320 px. Per
 
 La [#101](https://github.com/Francescosommellaa/LoruniWeb/issues/101) ha esteso Disabled a Link e NavigationLink durante l’audit. Dall’integrazione di `6f67d40` le schede con il confronto sono **17 su 20**. Le altre tre sono Brace, Cursor & Smoke Effect e BackToTop. Si verificano nei rispettivi contesti di scorrimento e trascinamento.
 
+## Verifica del riuso
+
+Dal 1 gennaio 2027 ogni audit del Design System comprende il Motion System. La procedura vale anche per le anteprime e le nuove varianti.
+
+1. Esegui `pnpm motion:check`. Confronta i consumatori di ciascuna primitiva con i controlli in catalogo. Cerca anche copie rinominate, timer, proprietà CSS animate e simulazioni nelle guide.
+2. Per ogni famiglia documenta origine, bersaglio, curva, intensità, dissolvenza, attivazione e condizioni di arresto. Giustifica le differenze per funzione. Unifica i meccanismi duplicati alla fonte. Registra eventuali eccezioni e approvazioni.
+3. Dopo le build esegui `node scripts/check-shared-motion.mjs <playwright>`, `check-motion-catalog.mjs`, `check-motion-interruptions.mjs` e le prove specifiche dei consumatori. Per ogni nuovo gesto verifica che Movimento permetta di provarlo sul componente e offra codice e riferimento alla guida o, per effetti di pagina, un percorso per attivarlo nel contesto reale. Confronta riposo, fotogramma intermedio, inversione, uscita e ripristino nei due temi, con tastiera, mouse, tocco e movimento ridotto. Verifica i colori forzati sugli effetti coinvolti.
+4. Registra gli esiti e le prove negative. Lo script statico individua parametri locali e controlla collegamenti noti. Non riconosce da solo due effetti equivalenti né certifica il comportamento.
+
 ## Cosa è cambiato
 
 | Riscontro riprodotto | Correzione | Prova osservabile |
