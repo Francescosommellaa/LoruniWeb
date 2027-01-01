@@ -1,5 +1,6 @@
 import { useCallback, useRef } from 'react'
 import { flushSync } from 'react-dom'
+import './theme.css'
 import { motionMedia, motion } from './runtime'
 
 function clearTransition() {

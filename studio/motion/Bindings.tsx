@@ -1,5 +1,6 @@
 // These examples are type checked by Studio. Show only the imports used by each example.
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Vapor } from '../../src/components/Vapor'
 import { Cover } from '../../src/motion/Cover'
 import { NavigationLink } from '../../src/components/NavigationLink'
 import { Plus, Check, ChevronDown, Play, Pause, RotateCcw } from 'lucide-react'
@@ -67,7 +68,7 @@ export function Scatto({ position }: { position: number }) {
     previous.current = position
   }, [position])
   return <span ref={track} aria-hidden="true" className="elastic-choice motion-snap"
-    style={{ '--switch-position': position, '--limit': 0.1 } as CSSProperties}>
+    style={{ display: 'inline-block', '--switch-position': position, '--limit': 0.1 } as CSSProperties}>
     <span style={{ display: 'block', translate: 'calc(var(--switch-position) * 100%) 0' }}>●</span>
   </span>
 }
@@ -83,23 +84,20 @@ export function Rimbalzo({ children }: { children: ReactNode }) {
 export function Menu({ action, open, toggle }: {
   action: 'menu' | 'dots', open: boolean, toggle: () => void
 }) {
-  return <button type="button" className={'action-button action-' + action}
-    aria-label="Menu" aria-expanded={open} onClick={toggle}>
-    <span className="button-glyph"><MotionGlyph action={action} /></span>
-  </button>
+  return <Button className={'action-button action-' + action} iconPosition="only"
+    icon={<MotionGlyph action={action} />}
+    aria-label="Menu" aria-expanded={open} onClick={toggle} />
 }
 
 export function Chiudi({ close }: { close: () => void }) {
-  return <button type="button" className="action-button" aria-label="Chiudi" onClick={close}>
-    <span className="button-glyph"><Cross /></span>
-  </button>
+  return <Button className="action-button" aria-label="Chiudi" onClick={close}
+    iconPosition="only" icon={<Cross />} />
 }
 
 export function Occhio({ visible, toggle }: { visible: boolean, toggle: () => void }) {
-  return <button type="button" className="action-button action-password"
-    aria-label={(visible ? 'Nascondi' : 'Mostra') + ' password'} onClick={toggle}>
-    <span className="button-glyph"><Eye visible={visible} /></span>
-  </button>
+  return <Button className="action-button action-password" iconPosition="only"
+    aria-label={(visible ? 'Nascondi' : 'Mostra') + ' password'} onClick={toggle}
+    icon={<Eye visible={visible} />} />
 }
 
 export function Contatore({ increment }: { increment: () => void }) {
@@ -203,7 +201,7 @@ export function Quantita({ value }: { value: number }) {
     previous.current = value
   }, [value])
   return <div ref={row} className="elastic-choice motion-number">
-    <output data-digit="">{value}</output>
+    <output data-digit="" style={{ display: 'inline-block' }}>{value}</output>
   </div>
 }
 
@@ -296,13 +294,22 @@ export function Scorrimento({ children }: { children: ReactNode }) {
 export function Tema({ apply }: { apply: () => void }) {
   const { reveal, cancel } = useThemeTransition()
   useLayoutEffect(() => cancel, [cancel])
-  return <button type="button" onClick={event => reveal(event.currentTarget, apply)}>Tema</button>
+  return <>
+    <Vapor className="theme-vapor" />
+    <button type="button" onClick={event => reveal(event.currentTarget, apply)}>Tema</button>
+  </>
 }
 
-export function Testata({ route }: { route: string }) {
+export function Testata({ route, header, children }: {
+  route: string, header: ReactNode, children: ReactNode
+}) {
   const { end, returnToTop, atBottom } = usePageScroll(false, route)
-  return <div ref={end} className="page-end">
-    <button type="button" onClick={returnToTop} hidden={!atBottom}>Torna in alto</button>
+  return <div>
+    <header className="scroll-header" style={{ position: 'sticky' }}>{header}</header>
+    <main tabIndex={-1}>{children}</main>
+    <div ref={end} className="page-end">
+      <button type="button" onClick={returnToTop} hidden={!atBottom}>Torna in alto</button>
+    </div>
   </div>
 }
 

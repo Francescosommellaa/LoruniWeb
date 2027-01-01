@@ -6,7 +6,7 @@ type Usage = [binding: Binding, description: string]
 
 // The path also identifies the live example. One binding can serve several gestures.
 const usage: Record<string, Usage> = {
-  'button/varianti': ['Onda', 'Button e NavigationLink condividono Wave. Qui il passaggio del mouse attiva l’onda sulla superficie. Per i comandi usa Button o NavigationLink, che gestiscono anche pressione, rilascio e disponibilità tramite useWave.'],
+  'button/varianti': ['Onda', 'Button e NavigationLink condividono Wave. Qui il passaggio del mouse attiva l’onda sulla superficie. Per i comandi usa Button o NavigationLink, che montano Wave per le varianti attive. Button gestisce anche il rilascio tramite useWave.'],
   'checkbox/dimensioni': ['Casella', 'Checkbox e Radio Button usano choicePress sul contenitore. Richiama rebound solo sul segno che cambia.'],
   'radio-button/dimensioni': ['Nucleo', 'Radio Button aggiunge motion-core al nucleo. Il campo selezionato guida la crescita, quello uscente conserva il proprio rientro.'],
   'switch/base': ['Scatto', 'Switch passa a snapSwitch la posizione precedente e quella nuova, zero o uno. Il limite contiene il rimbalzo entro i bordi.'],
@@ -54,9 +54,10 @@ export const shared: Record<string, Usage> = {
 }
 
 const styles: Partial<Record<Binding, string[]>> = {
-  Onda: ['ControlSurface'], Casella: ['Choicebox', 'Checkbox'], Nucleo: ['Choicebox', 'RadioButton'],
+  Onda: ['ControlSurface'], Casella: ['Checkbox'], Nucleo: ['RadioButton'],
   Menu: ['ActionButton'], Chiudi: ['ActionButton'], Occhio: ['ActionButton'],
   Contatore: ['ActionButton'], Copia: ['ControlSurface', 'ActionButton'],
+  Puntatore: ['cursor/cursor'], Testata: ['PageScroll'],
   Apri: ['Collapse'], Lista: ['Select'], Barra: ['Brace'],
 }
 
