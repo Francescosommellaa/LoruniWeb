@@ -10,10 +10,11 @@ import { Vapor } from '../src/components/Vapor'
 import { PageScroll } from '../src/components/PageScroll'
 import { NavigationLink } from '../src/components/NavigationLink'
 import { Separatore } from '../src/components/Separatore'
-import { Gradients, Scale, Radii, Materials, Motion, Marks } from './foundations'
+import { Scale, Radii, Materials, Motion, Marks } from './foundations'
 import { FoundationDocumentation } from './FoundationDocumentation'
 import { colorsGuide } from './ColorsGuide'
 import { typographyGuide } from './TypographyGuide'
+import { gradientsGuide } from './GradientsGuide'
 import { markVariants } from './marks'
 import { linkGuide } from './LinkPage'
 import { navigationGuide } from './NavigationLinkPage'
@@ -78,7 +79,7 @@ import { cursorGuide } from './CursorPage'
 const topics = [
   { id: 'colori', title: 'Colori', guide: colorsGuide },
   { id: 'tipografia', title: 'Tipografia', guide: typographyGuide },
-  { id: 'gradienti', title: 'Gradienti', intro: 'Due sfumature lineari e una radiale. Usa le zone più scure per il testo chiaro e lascia libera la parte luminosa.', content: Gradients },
+  { id: 'gradienti', title: 'Gradienti', guide: gradientsGuide },
   { id: 'spaziature', title: 'Spaziature', intro: 'Avvicina gli elementi che appartengono allo stesso gruppo. Aumenta lo spazio tra gruppi e sezioni. Le misure in pixel sono riferite a una base di 16 px.', content: () => <Scale kind="spacing" /> },
   { id: 'raggi', title: 'Raggi e bordi', intro: 'Per le superfici annidate mantieni, quando possibile, lo stesso centro di curvatura.', content: Radii },
   { id: 'materiali', title: 'Materiali', intro: 'Ogni materiale combina fondo, bordo, raggio e ombra. Scegli il livello più basso che distingue il contenuto da ciò che lo circonda.', content: Materials },

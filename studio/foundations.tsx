@@ -7,29 +7,8 @@ import { Input } from '../src/components/Input'
 import { Link } from '../src/components/Link'
 import { ArrowRight } from 'lucide-react'
 import { markVariants, variants } from './marks'
-import { css, cssBlock, group, label, pixels, value } from './token-values'
-import { Code } from './Code'
+import { css, group, label, pixels, value } from './token-values'
 import '../src/styles/materials.css'
-
-const gradientTitle = (name: string) => label(name, 'gradient-gradients').replace('linear', 'Lineare').replace('radial', 'Radiale')
-
-export function Gradients() {
-  return (
-    <>
-      {group('gradient-gradients').map(name => (
-        <section key={name}>
-          <h2>{gradientTitle(name)}</h2>
-          <div className="gradient" style={{backgroundImage: css(name)}} />
-          <code>{name}</code>
-          <details>
-            <summary>Composizione CSS</summary>
-            <Code language="css" title={gradientTitle(name)} code={cssBlock([name])} />
-          </details>
-        </section>
-      ))}
-    </>
-  )
-}
 
 export function Scale({ kind }: { kind: 'spacing' | 'radius' | 'control-height' | 'border' | 'icon' }) {
   const prefix = 'dimensions-' + kind
