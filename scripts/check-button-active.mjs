@@ -1,3 +1,4 @@
+import { checkWideButtons } from './wide-button.mjs'
 import { buttonReference } from './button-reference.mjs'
 // Use the same built Studio and Chrome as check-button-wave.mjs.
 import assert from 'node:assert/strict'
@@ -12,9 +13,9 @@ const server = process.argv[3] ? null : await preview({
 const url = (process.argv[3] || 'http://127.0.0.1:4196/') + '#componenti/button'
 
 // Compare the inner liquid away from the label and the two moving end caps.
-async function interior(page, button) {
+async function interior(page, button, channel) {
   const png = await page.screenshot({ clip: await button.boundingBox() })
-  return page.evaluate(async bytes => {
+  return page.evaluate(async ([bytes, offset]) => {
     const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }))
     const { width, height } = bitmap
     const ctx = new OffscreenCanvas(width, height).getContext('2d')
@@ -22,29 +23,23 @@ async function interior(page, button) {
     const { data } = ctx.getImageData(0, 0, width, height)
     const pixels = []
     for (let x = Math.ceil(width * 0.32); x < width * 0.68; x += 2) {
-      for (const y of [0.12, 0.18, 0.82, 0.88]) pixels.push(data[(Math.floor(height * y) * width + x) * 4])
+      for (const y of [0.12, 0.18, 0.82, 0.88]) pixels.push(data[(Math.floor(height * y) * width + x) * 4 + offset])
     }
     return pixels
-  }, Array.from(png))
+  }, [Array.from(png), channel])
 }
 
-try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
-  await page.goto(url)
-  const button = page.locator('.button-wide button:first-child')
-  await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
-  await page.evaluate(() => document.fonts.ready)
-  await page.waitForTimeout(420)
+async function verify(page, button, { channel }) {
   await button.hover()
   await page.waitForTimeout(680)
   await page.mouse.down()
   await page.waitForTimeout(660)
   const start = Date.now()
-  const a = await interior(page, button)
+  const a = await interior(page, button, channel)
   await page.waitForTimeout(520)
-  const b = await interior(page, button)
+  const b = await interior(page, button, channel)
   await page.waitForTimeout(Math.max(0, 1650 - (Date.now() - start)))
-  const c = await interior(page, button)
+  const c = await interior(page, button, channel)
   for (const next of [b, c]) {
     const changed = a.filter((v, i) => Math.abs(v - next[i]) >= 8).length / a.length
     console.log('Inner flow', changed)
@@ -83,7 +78,12 @@ try {
       await page.mouse.up()
     }
   }
+  await reference.close()
   console.log('Correnti e quattro Active OK', url)
+}
+
+try {
+  await checkWideButtons(browser, url, 420, verify)
 } finally {
   await browser.close()
   await server?.close()
