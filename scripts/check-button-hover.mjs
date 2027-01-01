@@ -10,14 +10,37 @@ const server = process.argv[3] ? null : await preview({
 })
 const url = (process.argv[3] || 'http://127.0.0.1:4197/') + '#componenti/button'
 
-try {
+function verifyWave(variant, entering, first, middle, last) {
+  assert.ok(middle.folds >= 5, 'correnti interne visibili anche in hover')
+  if (variant === 'primary') {
+    assert.ok(middle.center < middle.edge - 8, 'il centro precede il bordo')
+    assert.ok(entering ? first.edge > last.edge + 30 : last.edge > first.edge + 30)
+  } else {
+    assert.ok(middle.center >= middle.edge + 6, 'Secondary si schiarisce dal centro')
+    assert.equal((entering ? last : first).edge, 246)
+    assert.ok(Math.abs((entering ? first : last).edge - 237) <= 1, 'Secondary a riposo')
+  }
+}
+
+// A uniform fade cannot substitute for the advancing front, even with correct endpoints.
+for (const [variant, start, end] of [['primary', 179, 127], ['secondary', 237, 246]]) {
+  assert.throws(() => verifyWave(variant, true, { edge: start }, { folds: 5, center: end, edge: end }, { edge: end }))
+}
+
+async function verifyButton(variant) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' })
   await page.goto(url)
   const button = page.locator('.button-wide button:first-child')
+  assert.equal(await button.getAttribute('data-variant'), 'secondary')
+  // Button.tsx forwards variant only as data-variant. Keep the wide demo's real
+  // canvas, handlers, contents and geometry for the historical Primary fixture.
+  if (variant === 'primary') await button.evaluate(el => { el.dataset.variant = 'primary' })
   await button.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(420)
 
+  const bounds = await button.boundingBox()
+  assert.equal(await button.getAttribute('data-variant'), variant)
   const sample = async fraction => {
     await button.evaluate(async (el, pos) => {
       for (const transition of el.getAnimations({ subtree: true })) {
@@ -47,10 +70,8 @@ try {
     const first = await sample(0.1)
     const middle = await sample(0.5)
     const last = await sample(0.9)
-    console.log(entering ? 'Ingresso' : 'Uscita', first, middle, last)
-    assert.ok(middle.folds >= 5, 'correnti interne visibili anche in hover')
-    assert.ok(middle.center < middle.edge - 8, 'il centro precede il bordo')
-    assert.ok(entering ? first.edge > last.edge + 30 : last.edge > first.edge + 30)
+    console.log(variant, entering ? 'Ingresso' : 'Uscita', first, middle, last)
+    verifyWave(variant, entering, first, middle, last)
     await button.evaluate(el => el.getAnimations({ subtree: true }).forEach(a => a.finish()))
     await page.waitForTimeout(100)
   }
@@ -66,8 +87,21 @@ try {
   await page.waitForTimeout(90)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await button.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
-  assert.ok((await sample(1)).edge > settled.edge + 30)
-  console.log('Hover, ritorno, inversione e arresto OK', url)
+  const reduced = await sample(1)
+  if (variant === 'primary') assert.ok(reduced.edge > settled.edge + 30)
+  else {
+    assert.equal(settled.edge, 246)
+    assert.deepEqual(reduced, { folds: 0, edge: 237, center: 237 })
+  }
+  await page.close()
+  return bounds
+}
+
+try {
+  const primary = await verifyButton('primary')
+  const secondary = await verifyButton('secondary')
+  assert.deepEqual(primary, secondary, 'stesso ingombro della demo larga')
+  console.log('Primary e Secondary, hover, ritorno, inversione e arresto OK', url)
 } finally {
   await browser.close()
   await server?.close()
